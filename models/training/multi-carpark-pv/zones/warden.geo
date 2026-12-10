@@ -1,0 +1,44 @@
+*Geometry 1.1,GEN,warden                        #  tag file-version, file-format, zone-name
+*date Tue Sep 17 08:43:27 2024
+warden is the staff office and toilets
+# tag, X co-ord,  Y co-ord,  Z co-ord
+*vertex  62.00000  18.00000   0.00000
+*vertex  57.00000  18.00000   0.00000
+*vertex  57.00001   0.00000   0.00000
+*vertex  62.00001   0.00000   0.00000
+*vertex  62.00000  18.00000   3.80000           #   5
+*vertex  57.00000  18.00000   3.80000
+*vertex  57.00001   0.00000   3.80000
+*vertex  62.00001   0.00000   3.80000
+*vertex  61.80000  18.00000   0.20000
+*vertex  57.20000  18.00000   0.20000           #  10
+*vertex  57.20000  18.00000   3.60000
+*vertex  61.80000  18.00000   3.60000
+# 
+# tag, number of vertices followed by list of associated vert
+*edges,10,1,2,6,5,1,9,12,11,10,9
+*edges,4,2,3,7,6
+*edges,4,3,4,8,7
+*edges,4,4,1,5,8
+*edges,4,5,6,7,8                                #   5
+*edges,4,1,4,3,2
+*edges,4,9,10,11,12
+# 
+# surf attributes:
+#tag  Surf name    |Position|Child of     |USE type & subtype |Construction name        |Optical name     |Boundary  + attributes      Index & names
+*surf frame        ,VERT    ,-            ,-        ,-        ,insul_frame              ,OPAQUE           ,ANOTHER      007    016  #   1 to frame:b2_south
+*surf Wall-2       ,VERT    ,-            ,-        ,-        ,stair_block_wl           ,OPAQUE           ,ANOTHER      007    002  #   2 to Wall-2:b2_south
+*surf Wall-3       ,VERT    ,-            ,-        ,-        ,stair_block_wl           ,OPAQUE           ,EXTERIOR     000    000  #   3 external
+*surf Wall-4       ,VERT    ,-            ,-        ,-        ,stair_block_wl           ,OPAQUE           ,EXTERIOR     000    000  #   4 external
+*surf Top-5        ,CEIL    ,-            ,-        ,-        ,concrete_slab            ,OPAQUE           ,SIMILAR      000    000  #   5 identical environment
+*surf Base-6       ,FLOR    ,-            ,-        ,-        ,concrete_slab            ,OPAQUE           ,ANOTHER      022    005  #   6 to Base-6:ground
+*surf glazing      ,VERT    ,frame        ,C-WINDOW ,CLOSED   ,dbl_glz                  ,DCF7671_06nb     ,ANOTHER      007    017  #   7 to glazing:b2_south
+# 
+*insol 3 0 0 0                                  # default insolation distribution
+# 
+# shading directives
+*shad_calc none                                 # no temporal shading requested
+# 
+*insol_calc none                                # no insolation requested
+# 
+*base_list 0 90.00 0                            # zone base

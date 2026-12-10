@@ -1,0 +1,82 @@
+ 
+# Results library: test.res; (Results LCA_atrium)
+# Output period: 00:02 on 01/02/67 to 23:58 on 07/02/67  (STS=04m, OTS=04m)
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+F4_hall                  12.9  04-Feb@11h22         8.7  07-Feb@23h58       10.30     0.808
+F3_hall                  12.6  04-Feb@11h14         9.0  07-Feb@23h58       10.40     0.666
+F2_hall                  12.3  04-Feb@11h09         9.0  07-Feb@23h58       10.25     0.588
+F1_hall                  12.1  04-Feb@11h05         9.0  07-Feb@23h58       10.19     0.539
+F0_hall                  11.5  04-Feb@11h22         9.1  07-Feb@23h58       10.16     0.436
+Elev_0                   10.4  04-Feb@11h41         8.5  07-Feb@23h58        9.50     0.402
+Elev_1                   10.9  04-Feb@11h37         8.7  07-Feb@23h58        9.86     0.468
+Elev_2                   11.2  04-Feb@15h22         8.8  07-Feb@23h58        9.98     0.531
+Elev_3                   11.3  04-Feb@15h18         8.7  07-Feb@23h58       10.00     0.576
+Elev_4                   11.2  04-Feb@15h14         8.4  07-Feb@23h58        9.84     0.652
+ 
+All                      12.9     --                8.4     --              10.05     --
+ 
+ 
+# Infiltration (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+F4_hall                  -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+F3_hall                  -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+F2_hall                  -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+F1_hall                  -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+F0_hall                   4.9  03-Feb@12h01       -25.0  06-Feb@07h01       -6.97     7.396
+Elev_0                   -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+Elev_1                   -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+Elev_2                   -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+Elev_3                   -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+Elev_4                   -0.0  01-Feb@00h02        -0.0  01-Feb@00h02        0.00     0.000
+ 
+All                       4.9     --              -25.0     --              -0.70     --
+ 
+ 
+# Total occupant gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+F4_hall                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+F3_hall                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+F2_hall                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+F1_hall                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+F0_hall                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+Elev_0                    0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+Elev_1                    0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+Elev_2                    0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+Elev_3                    0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+Elev_4                    0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+F4_hall                  53.4  07-Feb@23h58        38.3  01-Feb@15h14       45.19     4.001
+F3_hall                  52.7  07-Feb@23h58        38.4  01-Feb@00h02       45.16     3.765
+F2_hall                  52.7  07-Feb@23h58        38.6  01-Feb@00h02       45.51     3.683
+F1_hall                  52.8  07-Feb@23h58        38.7  01-Feb@00h02       45.79     3.601
+F0_hall                  52.9  07-Feb@23h58        38.7  01-Feb@00h02       46.02     3.618
+Elev_0                   53.5  07-Feb@23h58        39.0  01-Feb@00h02       46.32     3.771
+Elev_1                   53.4  07-Feb@23h58        38.8  01-Feb@00h02       45.96     3.826
+Elev_2                   53.5  07-Feb@23h58        38.7  01-Feb@00h02       45.71     3.907
+Elev_3                   53.5  07-Feb@23h58        38.7  01-Feb@00h02       45.58     3.963
+Elev_4                   53.7  07-Feb@23h58        38.7  01-Feb@15h18       45.52     4.046
+ 
+All                      53.7     --               38.3     --              45.68     --
+ 
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+F4_hall              3673.040  04-Feb@10h05       0.000  01-Feb@00h02     320.558   581.618
+F3_hall              2663.229  04-Feb@10h01       0.000  01-Feb@00h02     141.990   301.274
+F2_hall              2663.233  04-Feb@10h01       0.000  01-Feb@00h02     141.991   301.274
+F1_hall              2663.232  04-Feb@10h01       0.000  01-Feb@00h02     141.991   301.274
+F0_hall              2663.233  04-Feb@10h01       0.000  01-Feb@00h02     141.991   301.274
+Elev_0                  0.000  01-Feb@00h02       0.000  01-Feb@00h02       0.000     0.000
+Elev_1                  0.000  01-Feb@00h02       0.000  01-Feb@00h02       0.000     0.000
+Elev_2                  0.000  01-Feb@00h02       0.000  01-Feb@00h02       0.000     0.000
+Elev_3                  0.000  01-Feb@00h02       0.000  01-Feb@00h02       0.000     0.000
+Elev_4                  0.000  01-Feb@00h02       0.000  01-Feb@00h02       0.000     0.000
+ 
+All                  3673.040     --              0.000     --             88.852     --
+ 

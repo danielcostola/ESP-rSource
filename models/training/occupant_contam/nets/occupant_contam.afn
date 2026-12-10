@@ -1,0 +1,240 @@
+   49   61   61    0.600    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ office_bc       1    0   1.5000       20.000       1.0000       40.312    
+ office_e+       1    0   1.5000       20.000       1.0000       40.312    
+ office_ash      1    0   1.5000       20.000       1.0000       40.312    
+ office_2node    1    0   1.5000       20.000       1.0000       40.312    
+ corridor        1    0   1.5000       20.000       1.0000       36.901    
+ mix_op_man      1    0   3.2500       20.000       1.0000      0.18000    
+ off_bc_ctm      1    0   5.1000       20.000       1.0000       40.312    
+ off_e+_ctm      1    0   5.1000       20.000       1.0000       40.312    
+ off_ash_ctm     1    0   5.1000       20.000       1.0000       40.312    
+ off_2n_ctm      1    0   5.1000       20.000       1.0000       40.312    
+ corrodpr_m      1    0   5.1000       20.000       1.0000       36.901    
+ cl_void_bc      1    0   3.3000       20.000       1.0000       40.780    
+ mix_ctm         1    0   6.8500       20.000       1.0000      0.18000    
+ cl_void_ctm     1    0   6.9000       20.000       1.0000       40.780    
+ off_bc_ho       1    0   8.7000       20.000       1.0000       40.312    
+ off_nat_vnt     1    0   8.7000       20.000       1.0000       40.312    
+ off_2z_nv       1    0   8.7000       20.000       1.0000       40.312    
+ off_2z_ho       1    0   8.7000       20.000       1.0000       40.312    
+ corridor_h      1    0   8.7000       20.000       1.0000       36.901    
+ mix_high        1    0   10.450       20.000       1.0000      0.18000    
+ void_high       1    0   10.500       20.000       1.0000       40.780    
+ ambient         1    3   1.0000       0.0000       1.0000       180.00    
+ BF-Cr01:008     1    3   1.7500       0.0000       1.0000       180.00    
+ BW-Cr01:009     1    3   1.9500       0.0000       1.0000       180.00    
+ BF-Cr02:008     1    3   1.7500       0.0000       1.0000       180.00    
+ BW-Cr02:009     1    3   1.9500       0.0000       1.0000       180.00    
+ BF-Cr03:008     1    3   1.7500       0.0000       1.0000       180.00    
+ BW-Cr03:009     1    3   1.9500       0.0000       1.0000       180.00    
+ BF-Cr04:008     1    3   1.7500       0.0000       1.0000       180.00    
+ BW-Cr04:009     1    3   1.9500       0.0000       1.0000       180.00    
+ BF-Cr07:008     1    3   5.3500       0.0000       1.0000       180.00    
+ BW-Cr07:009     1    3   5.5500       0.0000       1.0000       180.00    
+ BF-Cr08:008     1    3   5.3500       0.0000       1.0000       180.00    
+ BW-Cr08:009     1    3   5.5500       0.0000       1.0000       180.00    
+ BF-Cr09:008     1    3   5.3500       0.0000       1.0000       180.00    
+ BW-Cr09:009     1    3   5.5500       0.0000       1.0000       180.00    
+ BF-Cr10:008     1    3   5.3500       0.0000       1.0000       180.00    
+ BW-Cr10:009     1    3   5.5500       0.0000       1.0000       180.00    
+ BW-EX12:034     1    3   3.2500       0.0000       1.0000       270.00    
+ BW-EX14:034     1    3   6.8500       0.0000       1.0000       270.00    
+ BF-Cr15:008     1    3   8.9500       0.0000       1.0000       180.00    
+ BW-Cr15:009     1    3   9.1500       0.0000       1.0000       180.00    
+ BF-Cr16:008     1    3   9.0070       0.0000       1.0000       180.00    
+ BW-Cr16:009     1    3   9.1500       0.0000       1.0000       180.00    
+ BF-Cr17:008     1    3   9.0070       0.0000       1.0000       180.00    
+ BW-Cr17:009     1    3   9.1500       0.0000       1.0000       180.00    
+ BF-Cr18:008     1    3   8.9500       0.0000       1.0000       180.00    
+ BW-Cr18:009     1    3   9.1500       0.0000       1.0000       180.00    
+ BW-EX21:034     1    3   10.450       0.0000       1.0000       270.00    
+ Component    Type C+ L+ Description
+ DoUcz01:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000008E-02  0.699999988    
+ FrCrz01:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828468    
+ WiCrz01:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI01:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz02:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz02:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828449    
+ WiCrz02:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.39999962    
+ GrMEI02:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz03:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz03:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828468    
+ WiCrz03:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI03:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz04:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz04:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828449    
+ WiCrz04:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI04:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ GrOpz05:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.159999847      0.500000000    
+ DoUcz07:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000008E-02  0.699999988    
+ FrCrz07:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828449    
+ WiCrz07:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI07:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz08:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz08:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828449    
+ WiCrz08:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.39999962    
+ GrMEI08:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz09:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz09:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828468    
+ WiCrz09:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI09:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ DoUcz10:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz10:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828449    
+ WiCrz10:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000057    
+ GrMEI10:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       8.33333377E-03
+ GrOpz11:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.159999847      0.500000000    
+ GrEXz12:034   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ GrEXz14:034   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ DoUcz15:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000008E-02  0.699999988    
+ FrCrz15:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828411    
+ WiCrz15:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000153    
+ GrMEI15:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       1.66666675E-02
+ DoUcz16:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz16:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828411    
+ WiCrz16:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   8.60000038    
+ GrMEI16:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       2.77777785E-04
+ DoUcz17:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz17:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828411    
+ WiCrz17:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   8.60000038    
+ GrMEI17:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       2.77777785E-04
+ DoUcz18:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.60000026E-02  0.699999988    
+ FrCrz18:008   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   19.8828411    
+ WiCrz18:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.40000153    
+ GrMEI18:040    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       1.66666675E-02
+ GrOpz19:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.159999847      0.500000000    
+ GrEXz21:034   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ grill_low     110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ grill_mid     110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ grill_hi      110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.99999991E-02
+ NV_ho_upper   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000      0.400000006    
+ NV_ho_low     110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000      0.400000006    
+ NV_lo_high    110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000      0.400000006    
+ NV_lo_low     110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000      0.400000006    
+ +Node         dHght   -Node         dHght   via Component
+ office_bc    -1.500   corridor     -1.500   DoUcz01:003                             
+ BF-Cr01:008   0.000   office_bc     0.250   FrCrz01:008                             
+ BW-Cr01:009   0.000   office_bc     0.450   WiCrz01:009                             
+ mix_op_man   -0.250   office_bc     1.500   GrMEI01:040                             
+ office_e+    -1.500   corridor     -1.500   DoUcz02:003                             
+ BF-Cr02:008   0.000   office_e+     0.250   FrCrz02:008                             
+ BW-Cr02:009   0.000   office_e+     0.450   WiCrz02:009                             
+ mix_op_man   -0.250   office_e+     1.500   GrMEI02:040                             
+ office_ash   -1.500   corridor     -1.500   DoUcz03:003                             
+ BF-Cr03:008   0.000   office_ash    0.250   FrCrz03:008                             
+ BW-Cr03:009   0.000   office_ash    0.450   WiCrz03:009                             
+ mix_op_man   -0.250   office_ash    1.500   GrMEI03:040                             
+ office_2node -1.500   corridor     -1.500   DoUcz04:003                             
+ BF-Cr04:008   0.000   office_2node  0.250   FrCrz04:008                             
+ BW-Cr04:009   0.000   office_2node  0.450   WiCrz04:009                             
+ mix_op_man   -0.250   office_2node  1.500   GrMEI04:040                             
+ corridor      1.500   cl_void_bc   -0.300   GrOpz05:025                             
+ off_bc_ctm   -1.500   corrodpr_m   -1.500   DoUcz07:003                             
+ BF-Cr07:008   0.000   off_bc_ctm    0.250   FrCrz07:008                             
+ BW-Cr07:009   0.000   off_bc_ctm    0.450   WiCrz07:009                             
+ mix_ctm      -0.250   off_bc_ctm    1.500   GrMEI07:040                             
+ off_e+_ctm   -1.500   corrodpr_m   -1.500   DoUcz08:003                             
+ BF-Cr08:008   0.000   off_e+_ctm    0.250   FrCrz08:008                             
+ BW-Cr08:009   0.000   off_e+_ctm    0.450   WiCrz08:009                             
+ mix_ctm      -0.250   off_e+_ctm    1.500   GrMEI08:040                             
+ off_ash_ctm  -1.500   corrodpr_m   -1.500   DoUcz09:003                             
+ BF-Cr09:008   0.000   off_ash_ctm   0.250   FrCrz09:008                             
+ BW-Cr09:009   0.000   off_ash_ctm   0.450   WiCrz09:009                             
+ mix_ctm      -0.250   off_ash_ctm   1.500   GrMEI09:040                             
+ off_2n_ctm   -1.500   corrodpr_m   -1.500   DoUcz10:003                             
+ BF-Cr10:008   0.000   off_2n_ctm    0.250   FrCrz10:008                             
+ BW-Cr10:009   0.000   off_2n_ctm    0.450   WiCrz10:009                             
+ mix_ctm      -0.250   off_2n_ctm    1.500   GrMEI10:040                             
+ corrodpr_m    1.500   cl_void_ctm  -0.300   GrOpz11:025                             
+ cl_void_bc   -0.050   BW-EX12:034   0.000   GrEXz12:034                             
+ cl_void_ctm  -0.050   BW-EX14:034   0.000   GrEXz14:034                             
+ off_bc_ho    -1.500   corridor_h   -1.500   DoUcz15:003                             
+ BF-Cr15:008   0.000   off_bc_ho     0.250   FrCrz15:008                             
+ BW-Cr15:009   0.000   off_bc_ho     0.450   WiCrz15:009                             
+ mix_high     -0.250   off_bc_ho     1.500   GrMEI15:040                             
+ off_nat_vnt  -1.500   corridor_h   -1.500   DoUcz16:003                             
+ BF-Cr16:008   0.000   off_nat_vnt   0.307   FrCrz16:008                             
+ BW-Cr16:009   0.000   off_nat_vnt   0.450   WiCrz16:009                             
+ mix_high     -0.250   off_nat_vnt   1.500   GrMEI16:040                             
+ off_2z_nv    -1.500   corridor_h   -1.500   DoUcz17:003                             
+ BF-Cr17:008   0.000   off_2z_nv     0.307   FrCrz17:008                             
+ BW-Cr17:009   0.000   off_2z_nv     0.450   WiCrz17:009                             
+ mix_high     -0.250   off_2z_nv     1.500   GrMEI17:040                             
+ off_2z_ho    -1.500   corridor_h   -1.500   DoUcz18:003                             
+ BF-Cr18:008   0.000   off_2z_ho     0.250   FrCrz18:008                             
+ BW-Cr18:009   0.000   off_2z_ho     0.450   WiCrz18:009                             
+ mix_high     -0.250   off_2z_ho     1.500   GrMEI18:040                             
+ corridor_h    1.500   void_high    -0.300   GrOpz19:025                             
+ void_high    -0.050   BW-EX21:034   0.000   GrEXz21:034                             
+ BW-Cr01:009   1.350   mix_op_man    0.050   grill_low                               
+ BW-Cr07:009   1.350   mix_ctm       0.050   grill_mid                               
+ BW-Cr15:009   1.350   mix_high      0.050   grill_hi                                
+ BW-Cr16:009   0.850   off_nat_vnt   1.300   NV_ho_upper                             
+ BW-Cr16:009  -0.850   off_nat_vnt  -0.400   NV_ho_low                               
+ BW-Cr17:009   0.850   off_2z_nv     1.300   NV_lo_high                              
+ BW-Cr17:009  -0.850   off_2z_nv    -0.400   NV_lo_low                               
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level

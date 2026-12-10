@@ -1,0 +1,10 @@
+*HC_CTL                         # heat transfer control for core_A6_ha
+*Days  1                        # number of control day types
+  1                             # number control intervals for all day types
+  6                             # number of surfaces
+# (inner_fr inner_left inner_bk inner_right inner_base inner_top)
+  0.00  24.00                   # start and end time of interval
+  1                             # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ 90.000,90.000,90.000,90.000,90.000,90.000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000

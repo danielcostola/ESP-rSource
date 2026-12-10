@@ -1,0 +1,297 @@
+ 
+# Results library: results.bres; (Results complex_fenestration_BUG)
+# Output period: 00:03 on 01/06/01 to 23:57 on 07/06/01  (STS=06m, OTS=06m)
+# Sensible heating load (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone2                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone3                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+ 
+All                     0.000  01-Jun@00h00       0.000  01-Jun@00h00       --           --
+ 
+ 
+# Sensible cooling load (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                   0.000  04-Jun@02h20      -1.327  02-Jun@13h32      -0.468     0.411
+zone2                   0.000  04-Jun@01h26      -0.793  02-Jun@13h27      -0.228     0.196
+zone3                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+ 
+All                     0.000  01-Jun@00h00      -2.120  02-Jun@13h32       --           --
+ 
+ 
+# Zone db temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                    24.0  01-Jun@00h15        23.3  04-Jun@05h33       23.98     0.094
+zone2                    24.0  01-Jun@11h26        22.8  04-Jun@06h20       23.93     0.209
+zone3                    29.9  02-Jun@15h20        22.9  04-Jun@06h45       25.87     1.687
+ 
+All                      29.9     --               22.8     --              24.59     --
+ 
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                    26.5  02-Jun@14h57        23.8  04-Jun@05h39       25.24     0.619
+zone2                    26.5  02-Jun@13h39        23.0  04-Jun@06h26       24.88     0.753
+zone3                    29.8  02-Jun@15h27        23.1  04-Jun@06h56       25.93     1.631
+ 
+All                      29.8     --               23.0     --              25.35     --
+ 
+ 
+# Control pt temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                    24.0  01-Jun@00h15        23.3  04-Jun@05h33       23.98     0.094
+zone2                    24.0  01-Jun@11h26        22.8  04-Jun@06h20       23.93     0.209
+zone3                    29.9  02-Jun@15h20        22.9  04-Jun@06h45       25.87     1.687
+ 
+All                      29.9     --               22.8     --              24.59     --
+ 
+ 
+# Infiltration (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                    -0.0  01-Jun@00h03        -0.0  01-Jun@00h03        0.00     0.000
+zone2                    -0.0  01-Jun@00h03        -0.0  01-Jun@00h03        0.00     0.000
+zone3                    -0.0  01-Jun@00h03        -0.0  01-Jun@00h03        0.00     0.000
+ 
+All                      -0.0     --               -0.0     --               0.00     --
+ 
+ 
+# Ventilation (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total occupant gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total lighting gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total small power gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Real power consumption (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone2                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone3                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+ 
+All                     0.000     --              0.000     --              0.000     --
+ 
+ 
+# Reactive power consumption (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone2                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone3                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+ 
+All                     0.000     --              0.000     --              0.000     --
+ 
+ 
+# Total casual gain convective (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total casual gain radiant (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                1116.248  03-Jun@16h56       0.000  01-Jun@00h03     329.259   347.736
+zone2                 884.369  05-Jun@12h03       0.000  01-Jun@00h03     236.245   278.455
+zone3                 796.498  05-Jun@12h03       0.000  01-Jun@00h03     214.846   254.231
+ 
+All                  1116.248     --              0.000     --            260.117     --
+ 
+ 
+# Total solar absorbed in zn (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                3811.025  04-Jun@14h26       0.000  01-Jun@00h03    1216.211  1300.093
+zone2                2932.160  04-Jun@12h26       0.000  01-Jun@00h03     749.556   917.236
+zone3                3260.254  04-Jun@12h33       0.000  01-Jun@00h03     819.165  1011.454
+ 
+All                  3811.025     --              0.000     --            928.311     --
+ 
+ 
+# Total casual gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total occupant gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Real power consumption (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone2                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+zone3                   0.000  01-Jun@00h03       0.000  01-Jun@00h03       0.000     0.000
+ 
+All                     0.000     --              0.000     --              0.000     --
+ 
+ 
+# Total lighting gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+# Total small power gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+zone1                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone2                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+zone3                     0.0  01-Jun@00h03         0.0  01-Jun@00h03        0.00     0.000
+ 
+All                       0.0     --                0.0     --               0.00     --
+ 
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 zone1              0.00     0.00     0.0     -78.65    -5.24   157.0       0.00     0.0       0.00     0.0
+  2 zone2              0.00     0.00     0.0     -38.38    -2.56   143.3       0.00     0.0       0.00     0.0
+  3 zone3              0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 
+    All                0.0      0.0      0.     -117.0     -2.6    300.        0.0     0.0        0.0     0.0
+ 
+     0.0 hours when heating required in at least one zone.
+   157.0 hours when cooling required in at least one zone.
+ 
+ Causal energy breakdown (kWh) at air point for zone 1: zone1
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual Equipt                        0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.017      -0.017
+ Convection @ opaque surf: ext       73.748      -0.164
+ Convection @ opaque surf: ptn        5.070       0.000
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          0.000     -78.653
+ Totals                              78.835     -78.835
+ 
+ Causal energy breakdown (kWh) at air point for zone 2: zone2
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual Equipt                        0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.040      -0.040
+ Convection @ opaque surf: ext       28.900      -0.549
+ Convection @ opaque surf: ptn       10.033       0.000
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          0.000     -38.384
+ Totals                              38.974     -38.974
+ 
+ Causal energy breakdown (kWh) at air point for zone 3: zone3
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual Equipt                        0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.330      -0.343
+ Convection @ opaque surf: ext        0.352      -0.889
+ Convection @ opaque surf: ptn        0.633      -0.084
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          0.000       0.000
+ Totals                               1.315      -1.315
+ 
+ Monthly selection of gains & losses (to nearest 100Wh).
+ The model overall base area is   45.00m2.
+ 
+ Zone      Period| Surface convection at face of | Casual Gains (Radiant+Conv)   |Air movement   | Environmental |Solar radiation |
+           in    |   transparent |    opaque     |Occu-  |Lights |Small  |Other  |Infil- |Venti- |   controls    |absorbd|entering|
+           month |facade |other  |facade |other  |pant   |       |Power  |       |tration|lation |Heating|Cooling|within |the     |
+                 |facing |facing |facing |facing |       |       |       |       |       |       |       |       |zone   |zone    |
+ zone1        Jun     47.5     0.0    26.0     5.1     0.0     0.0     0.0     0.0     0.0     0.0     0.0   -78.7   204.3    55.3
+ zone2        Jun      8.5     0.0    19.8    10.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0   -38.4   125.9    39.7
+ zone3        Jun     -3.3     0.0     2.8     0.5     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0   137.6    36.1
+ All zones    Jun      53.      0.     49.     16.      0.      0.      0.      0.      0.      0.      0.   -117.    468.    131.
+ 
+ 
+Frequency in Zones: zone1 zone2 zone3
+Zone db temperature (C)
+ Bin   Data range       Distribution frequency Cumulative frequency  Reverse Cumulative
+                        timesteps hours    %  timesteps hours   %  timesteps hours    %
+  0  <22.8                    0    0.0    0.0       0    0.0    0.0       0    0.0   0.0
+  1  22.8-23.2              144    14.4   2.9     144    14.4   2.9    5040   504.0 100.0
+  2  23.2-23.8              295    29.5   5.9     439    43.9   8.7    4896   489.6  97.1
+  3  23.8-24.2             3278   327.8  65.0    3717   371.7  73.8    4601   460.1  91.3
+  4  24.2-24.8              162    16.2   3.2    3879   387.9  77.0    1323   132.3  26.2
+  5  24.8-25.2              114    11.4   2.3    3993   399.3  79.2    1161   116.1  23.0
+  6  25.2-25.8              119    11.9   2.4    4112   411.2  81.6    1047   104.7  20.8
+  7  25.8-26.2              213    21.3   4.2    4325   432.5  85.8     928    92.8  18.4
+  8  26.2-26.8              201    20.1   4.0    4526   452.6  89.8     715    71.5  14.2
+  9  26.8-27.2              157    15.7   3.1    4683   468.3  92.9     514    51.4  10.2
+ 10  27.2-27.8              151    15.1   3.0    4834   483.4  95.9     357    35.7   7.1
+ 11  27.8-28.2               90     9.0   1.8    4924   492.4  97.7     206    20.6   4.1
+ 12  28.2-28.8               19     1.9   0.4    4943   494.3  98.1     116    11.6   2.3
+ 13  28.8-29.2               22     2.2   0.4    4965   496.5  98.5      97     9.7   1.9
+ 14  29.2-29.8               37     3.7   0.7    5002   500.2  99.2      75     7.5   1.5
+ 15  29.8-30.2               38     3.8   0.8    5040   504.0 100.0      38     3.8   0.8
+ 16  >30.2                     0    0.0    0.0       0    0.0    0.0       0    0.0   0.0
+ 

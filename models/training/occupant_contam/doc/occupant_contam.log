@@ -1,0 +1,97 @@
+
+An exemplar model focused on various ways of representing occupants 
+(simple casual gains and dynamic occupant models) as well as
+IAQ issues in offices (CO2 emissions have been defined). Various
+methods of using mechanical ventilation to control CO2 emissions 
+are included e.g. fixed rate ventilation, stepped ventilation
+based on CO2 levels and ventilation proportional to CO2 levels.
+
+occupant_contam.cfg - air movement is not controlled.
+ocupant_contam_ctl.cfg air movement is controlled for CO2 levels
+occupant_contam_def_ctl.cfg - contaminates are auto-generated.
+
+The later two models yield essenatially the same performance.
+
+The model comprises a portion of an office building over three
+levels, each with four small offices and an adjacent passage.
+Each of the offices is identical in terms of its form and 
+composition and has been included at a moderate level of
+complexity - e.g. furniture and fittings have been included
+as well as the leakage characteristics of the facade. Each
+is ~40.3m^3 and a floor area of 13.5m^2. 
+
+Lighting is 10W/m^2 during office hours with small power at 5-8W/m^2. 
+The building is operational on Saturdays but closed on Sundays and 
+holidays. The model calendar has additional day types for winter
+and summer weekdays so that clothing levels can be seasonally
+adjusted.
+
+On each level, starting from the left is a base case room
+with occupants represented by a simple casual gain with
+imposed sensible and latent gains and a diversified schedule.
+
+The next zone to the right on each level uses a dynamic occupant
+model based on an EnergyPlus polynomial with a diversified schedule
+with of male and female occupants and a metabolic rate of 1.4. 
+Clothing is 0.6 for transition seasons weekdays, 0.4 for summer
+weekdays and 1.1 for winter weekdays.
+
+The next zone to the right on each level uses the ESP-r polynomial
+expression for the dynamic occupants (same metabolic and clothing
+attributes). The right-most zone in each level uses a two node 
+ESP-r core and extremities occupant model. The lowest and middle 
+levels are largely a single occupant with an occasional second 
+occupant. The upper level is mostly two occupants during working 
+hours to look at IAQ issues.
+
+In the ceiling void between each level is a mixing box which
+takes in fresh air and tempers it to between 15-25C during
+working hours and 12-26C otherwise. There is a separately
+controlled flow component to each of the offices below. The
+nominal flow rate is 30m^3/hr for each of the rooms on the
+lower and middle levels. The upper rooms have 60m^3/hr nominal
+capacity. Controls on the lower level are timed controls,
+delivering the nominl rate during office hours. 
+
+The middle level controls the rate of flow based on the CO2 
+concentration. For the base case room ventilation steps up
+of the concentration goes over 1000PPM and again at 1400PPM
+and drops if below 800PPM. For the EPP+ occupant room the
+venting kicks in at 45m^3/hr if over 800PPM.  For the ESP-r
+polynomial room and the two node room the flow rate proportionally 
+increases as the PPM goes over 600PPM to 4x flow at 2000PPM.
+
+The upper high occupancy level the base case room uses the
+same control logic as the middle base case. The next two
+rooms do not use mechanical ventilation, instead these
+have windows opening at the top and bottom and the control
+is based on temperature rather than CO2 levels.  The right
+most room uses the same proportional control as the right-most
+middle level room.   
+
+The environmental control setponts vary depending on the level:
+* lower level heats and cools only to 12C and 26C during
+  non-office hours and 15-25C during office hours so that
+  discomfort can be tracked for different occupant representations
+* middle and upper levels heat and cool to maintain conditions
+  between 20C and 24C during office hours and 12-26c otherwise.
+
+Winter performance:
+
+The CO2 levels are seen to vary with room with time-based control
+generally performing poorly. If ventilation is switched on at a
+fixed rate (x1.5 of the nominal rate) only when the CO2 goes over 
+800PPM the number of running hours is reduced and somewhat lower
+peaks.  The stepped control is an improvement - there is scope
+for adjusting the step points as well as the boosted rate of flow.
+The use of a proportinal control yields a more consistent CO2
+level with only limited hours at the highest rate.
+
+The choice of prescribed casual gain occupants or one of the dynamic
+occupant types alters the magintude of the sensible casual gains.
+It is difficult to find reports of latent casual gains - that facility
+needs more work.
+
+In the lower level zones thermal comfort is poor duirng working
+hours (as expected), and especially bad during non-office hours.
+The other levels have little discomfort during office hours.   

@@ -1,0 +1,10 @@
+*HC_CTL                         # heat transfer control for heater
+*Days  1                        # number of control day types
+  1                             # number control intervals for all day types
+ 11                             # number of surfaces
+# (edge_front edge_r edge_left upper_l Base upper_r edge_back upper_lc upper_ld upper_rc upper_rd)
+  0.00  24.00                   # start and end time of interval
+  1                             # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,40.000,40.000,40.000,-1.0000,40.000,40.000,40.000,40.000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000

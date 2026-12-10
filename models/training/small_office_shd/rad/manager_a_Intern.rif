@@ -1,0 +1,22 @@
+# Radiance RIF file: manager_a_Intern.rif
+#e2r_gen_view   1  1
+#e2r_glaz_type   1
+# geometry source esp-r
+scene= manager_a_Intern.sky
+scene= manager_a_Intern-glz.rad
+scene= manager_a_Intern.mat
+scene= manager_a_Intern-out.rad
+scene= manager_a_Intern-in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  1
+PENUMBRAS= True 
+REPORT=    1
+render=  -av  1.3900  1.3900  1.3900
+ZONE=  Interior     0.00    3.00   -0.10    4.50    0.00    3.00
+OPTFILE= manager_a_Intern.opt
+OCTREE= manager_a_Intern.oct
+PICTURE= manager_a_Intern

@@ -1,0 +1,55 @@
+Notes for exemplar model focused on use of complex fenistration in offices.
+
+In terms of glazing systems, ESP-r offers an alternative to multi-layer
+constructions with paired optical properties called complex fenistration
+(CFC) which can incorporate blinds as well as higher resolution optical
+properties and draws information from the IGDB database.
+
+In this model there are two CFC referenced BGGG & BGGG_2, both of which 
+include an external blind with air gap in front argon filled tripple glazing. 
+The glazings differ in terms of the inner pane of glass.
+
+One of the options with CFC is the ability to control the slat angle 
+CFC of blinds based on various criteria such as the amount of solar
+radiation arriving or a particular time of day. 
+
+The model has two small offices, manager_a which uses BGGG and manager_b
+which uses BGGG_2. 
+
+There are two variants included:  CFC_slat_temporal.cfg which controls the glazing in manager_a via sensing the 
+total solar arriving at the frame of the glazing and adjusts the slat angle. The control applied to manger_b is 
+based on reading directives from a temporal file which sets specific blind angles and dictates whether the blind 
+is up or down i.e. as if from monitoring.
+
+The model CFC_3slat_cutoff.cfg is identical in composition but in this case manager_a CFC's are controlled to 
+close the blinds above a particular radiation level and then have staged control of the blind angle depending 
+on the radiation level.  The control applied to manager_b is a cutoff shade control if the radiaton goes above 
+400W/m^2 in which case the blind closes to 80%.
+
+See *.glz files in the subfolder doc for information on the glazing
+products used. Both CFC constructions additionally feature an external
+venetian type blind which is controlled.
+
+The layout of the rooms was taken from CAD data - e.g. the
+surfaces are positioned in real-space. There is a ~50mm gap
+between the rooms. The partitions are thermally connected
+at the same time the geometry is separated.
+
+In the ctl folder is a temporal file which holds the directives for
+the CFC blinds. The data is 15 minute timesteps. In the doc folder 
+is a spreadsheet and csv file from which the temporal data was scanned.  
+
+The following days-of-the-year are when the blinds are controlled:
+DOY 1 -    33 no CFC control.
+DOY 34 -   44 blind angle set to 75 degrees at various times. (3-13 Feb)
+DOY 45 -  104 no CFC control.
+DOY 105 - 114 blind angle set to 25 degrees most of the day. (15-24 April)
+DOY 115 - 129 no CFC control.
+DOY 130 - 131 blind control for short periods. (10 May)
+DOY 132 - 182 no CFC control.
+DOY 183 - 191 blind control most of day. (2-10 July)
+DOY 192 - 275 no CFC control.
+DOY 276 - 282 bind angle set to 25 degrees most of the day. (3-9 October)
+DOY 283 - 321 no CFC control.
+DOY 322 - 332 blind angle set to 75 degrees most of the day. (18-28 November)
+DOY 333 - 365 no CFC control.

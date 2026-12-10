@@ -1,0 +1,1656 @@
+  
+newmtl unknown_glz
+Ka 1.0000 1.0000 1.0000
+Kd 0.87    0.87    0.87
+Ks 1.0000 1.0000 1.0000  
+Tr 0.65
+illum 2
+192.2500
+  
+newmtl UNKNOWN
+Ka 1.0000 1.0000 1.0000
+Kd 0.5000 0.5000 0.5000
+illum 1
+  
+newmtl ex_UNKNOWN
+Ka 1.0000 1.0000 1.0000
+Kd 0.5000 0.5000 0.5000
+illum 1
+  
+newmtl in_UNKNOWN
+Ka 1.0000 1.0000 1.0000
+Kd 0.5000 0.5000 0.5000
+illum 1
+  
+  
+newmtl door
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl ex_door
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl in_door
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl fictitious
+Ka 1.0000 1.0000 1.0000
+Kd 0.87    0.87    0.87
+Ks 1.0000 1.0000 1.0000  
+Tr 0.65
+illum 2
+192.2500
+  
+newmtl PH_alu_frame
+Ka 1.0000 1.0000 1.0000
+Kd  0.28 0.28 0.28
+illum 1
+  
+newmtl ex_PH_alu_frame
+Ka 1.0000 1.0000 1.0000
+Kd  0.28 0.28 0.28
+illum 1
+  
+newmtl in_PH_alu_frame
+Ka 1.0000 1.0000 1.0000
+Kd  0.28 0.28 0.28
+illum 1
+  
+newmtl steel_pl_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl ex_steel_pl_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl in_steel_pl_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl sensor_case
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl ex_sensor_case
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl in_sensor_case
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl upholstery
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl ex_upholstery
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl in_upholstery
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl steel_gr_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl ex_steel_gr_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl in_steel_gr_3mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl IT_rack_mesh
+Ka 1.0000 1.0000 1.0000
+Kd 0.87    0.87    0.87
+Ks 1.0000 1.0000 1.0000  
+Tr 0.65
+illum 2
+192.2500
+  
+newmtl BSC_Ext_Wall
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl ex_BSC_Ext_Wall
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl in_BSC_Ext_Wall
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl BSC_Door
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl ex_BSC_Door
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl in_BSC_Door
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl breeze block
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl brick honeycomb
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl brick (MK)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Brick outer leaf
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Brick slips
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl inner leaf brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Lt brown brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl outer leaf brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.07 0.07 0.07
+illum 1
+  
+newmtl Paviour brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl refractory_brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl vermic insul brk
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl porotherm100mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl porotherm140mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl thermoplan_175_block
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl thermoplan_425_blk
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl aerated conc block
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl aerated concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl aerated_concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl block inner
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl block white ptd
+Ka 1.0000 1.0000 1.0000
+Kd  0.75 0.75 0.75
+illum 1
+  
+newmtl Cast concrete (UK)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl concrete block
+Ka 1.0000 1.0000 1.0000
+Kd  0.60 0.60 0.60
+illum 1
+  
+newmtl concrete hi-den
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Concrete med density (1800)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl foamed inner blk
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl foamed outer blk
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl foamed slagm
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Glass reinf conc
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl heavy mix concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl light mix concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl no fines concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl refrac insul conc
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl solar_absorb concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl vermic aggr conc
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Stone clr concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.52 0.52 0.52
+illum 1
+  
+newmtl thermalite_aircrete_HS_7
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl white ptd concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.79 0.79 0.79
+illum 1
+  
+newmtl Cast_concrete_dense_reinfor
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl aluminium
+Ka 1.0000 1.0000 1.0000
+Kd  0.80 0.80 0.80
+illum 1
+  
+newmtl beige ptd steel
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl black_coated_copper
+Ka 1.0000 1.0000 1.0000
+Kd  0.04 0.04 0.04
+illum 1
+  
+newmtl black_steel
+Ka 1.0000 1.0000 1.0000
+Kd  0.04 0.04 0.04
+illum 1
+  
+newmtl copper
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl grey cotd alum
+Ka 1.0000 1.0000 1.0000
+Kd  0.28 0.28 0.28
+illum 1
+  
+newmtl lead_sheet_CIBSE
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl steel
+Ka 1.0000 1.0000 1.0000
+Kd  0.80 0.80 0.80
+illum 1
+  
+newmtl steelSheedSBEM
+Ka 1.0000 1.0000 1.0000
+Kd  0.80 0.80 0.80
+illum 1
+  
+newmtl synthetic_magnetite
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl Thermobrite
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl white ptd steel
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl wt cotd alum
+Ka 1.0000 1.0000 1.0000
+Kd  0.68 0.68 0.68
+illum 1
+  
+newmtl light steel door
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl black_steel_mesh
+Ka 1.0000 1.0000 1.0000
+Kd  0.04 0.04 0.04
+illum 1
+  
+newmtl chipboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl cork board
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl fir
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl flooring
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl floorboards
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Hardboard medium
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Hardboard std
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl hardboard siding
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl HighDensityParticleBd
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl MDF
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl oak
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl oak_light_stained
+Ka 1.0000 1.0000 1.0000
+Kd  0.55 0.55 0.55
+illum 1
+  
+newmtl OSB
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl parquet
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl plywood 560d
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl plywood 700d
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Plywood deck
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl plywood lt grain
+Ka 1.0000 1.0000 1.0000
+Kd  0.32 0.32 0.32
+illum 1
+  
+newmtl plywood sheathing
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl softwood
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Softboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl weatherboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl western larch
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl wood block
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl basalt
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl chippings
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl gravel
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl limestone
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl lime cement mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl red granite
+Ka 1.0000 1.0000 1.0000
+Kd  0.45 0.45 0.45
+illum 1
+  
+newmtl sandstone
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl slate
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl white marble
+Ka 1.0000 1.0000 1.0000
+Kd  0.54 0.54 0.54
+illum 1
+  
+newmtl beige gypboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.74 0.74 0.74
+illum 1
+  
+newmtl dense plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl gypsum_fibreboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.78 0.78 0.78
+illum 1
+  
+newmtl gypsum plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl gypsum plasterboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl light plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl lime plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl lime cement plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl perlite plasterboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl perlite plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Plasterboard (ceiling)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Plasterboard (wallboard)
+Ka 1.0000 1.0000 1.0000
+Kd  0.74 0.74 0.74
+illum 1
+  
+newmtl Plasterboard (UK code)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl RK38_baumat_lime_plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl vermiculite plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl White_RK38_baumat_lime_plaster
+Ka 1.0000 1.0000 1.0000
+Kd  0.60 0.60 0.60
+illum 1
+  
+newmtl white gypboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.78 0.78 0.78
+illum 1
+  
+newmtl aged rendering
+Ka 1.0000 1.0000 1.0000
+Kd  0.26 0.26 0.26
+illum 1
+  
+newmtl cast conc screed
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl cement screed
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl dry_render_white
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl granolithic screed
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl ltwt_conc_screed
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl rendering dry
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Render External (UK)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl rendering not-dry
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl render_8pc
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Screed (UK code)
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl white dry render
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl mortar_bridge
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl cement_sand_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Asphalt/asbestos
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl clay tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl ceiling mineral
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl ceiling (plaster)
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl Ceiling tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl concrete tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl cork tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl EDPM rubber
+Ka 1.0000 1.0000 1.0000
+Kd  0.18 0.18 0.18
+illum 1
+  
+newmtl EDPM for facades
+Ka 1.0000 1.0000 1.0000
+Kd  0.08 0.08 0.08
+illum 1
+  
+newmtl floor tiles
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Marley MTC110
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl plastic tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.60 0.60 0.60
+illum 1
+  
+newmtl P.V.C./asbestos
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl PVC_tile_CSTC
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl rubber tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.18 0.18 0.18
+illum 1
+  
+newmtl Slate tile
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl tile bedding
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl Tiles Concrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl ABS_case
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl ABS_pipe
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl asphalt
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl asphalt shingles
+Ka 1.0000 1.0000 1.0000
+Kd  0.05 0.05 0.05
+illum 1
+  
+newmtl bitumen composit
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl bitumen felt
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl bitumen paper
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl dark_abs_case
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl EDPM membrane
+Ka 1.0000 1.0000 1.0000
+Kd  0.08 0.08 0.08
+illum 1
+  
+newmtl HDPE_pipe
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl lamin_bldg_paper
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl mastic roofing
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl PVC_pipe
+Ka 1.0000 1.0000 1.0000
+Kd  0.20 0.20 0.20
+illum 1
+  
+newmtl reflective coat
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl roofing felt
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl uk_wool_felt_underlay
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl asbestos cement
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl asbestos insulation
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl asbestos sheet
+Ka 1.0000 1.0000 1.0000
+Kd  0.04 0.04 0.04
+illum 1
+  
+newmtl cement sheet
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl aerogel
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl cavity wall insul
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl Celotex_GA4000
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl celulose fiber flakes
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl cork insulation
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl cork insul panel
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl cratherm board
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Earth Insulation
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl EPS
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl EPS k 0.04
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl EPS k 0.05
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl expanded PVC
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl felt sheathing
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl fibreboard
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl fiberglass batt
+Ka 1.0000 1.0000 1.0000
+Kd  0.07 0.07 0.07
+illum 1
+  
+newmtl foamed glass 105kg
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl foamed glass chippings
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl glass fibre quilt
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl glass fibre quilt CCHT
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Glass Fibre Thermal Bridging
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl glasswool
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl hard rubber
+Ka 1.0000 1.0000 1.0000
+Kd  0.08 0.08 0.08
+illum 1
+  
+newmtl hemp insulation panels
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl hempcrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl hempcrete_std
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl lambswool felt insulation
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl KarnsStudR11
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl KarnsTrussAir
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl KarnsTrussR19
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl KarnsJoistR19
+Ka 1.0000 1.0000 1.0000
+Kd  0.80 0.80 0.80
+illum 1
+  
+newmtl Kingspan_kooltherm_k
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Kingspan_OPTIM_R vacuum
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl Min wool quilt k 0.04
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Min wool quilt k 0.05 tb
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Min wool quilt betwnstuds
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Mineral wool batt
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Min wool quilt 1030spht
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl mineral fibre
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl Polyurethane foam bd
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl PUR
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl PVC
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl rigid phenolic 35kgm3
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl roof insulation bd
+Ka 1.0000 1.0000 1.0000
+Kd  0.45 0.45 0.45
+illum 1
+  
+newmtl silicon
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl Siporex
+Ka 1.0000 1.0000 1.0000
+Kd  0.60 0.60 0.60
+illum 1
+  
+newmtl straw_bales
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl straw thatch
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl Thermalite
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl Thermalite turbo block
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl UF foam
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl vermiculite_loose
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl woodwool
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl XPS CO2 foamed
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl Xtratherm_PIR
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl EPS_wetherby HD EPS
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl mineral_wool_k0.032
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl mineral wool k=0.044
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl mineral_wool_k0.036
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl XPS+k0.036
+Ka 1.0000 1.0000 1.0000
+Kd  0.70 0.70 0.70
+illum 1
+  
+newmtl blue Wilton
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl cellular rub underlay
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl dk grey Wilton
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl grey cord synth
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl grey loop pile
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl linoleum_CSTC
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl sheeps wool
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl synthetic carpet
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl ttgrey cord synth
+Ka 1.0000 1.0000 1.0000
+Kd  0.22 0.22 0.22
+illum 1
+  
+newmtl Wilton
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl wool felt underlay
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl wool_underlay
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl antisun
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl clear float
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl dispGlz_not_modCond
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl EVA layer
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl fict
+Ka 1.0000 1.0000 1.0000
+Kd  0.99 0.99 0.99
+illum 1
+  
+newmtl glass block
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl glass-ceramic
+Ka 1.0000 1.0000 1.0000
+Kd  0.90 0.90 0.90
+illum 1
+  
+newmtl low_e glass
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl LoE CLEAR
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl low-iron-glass
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl plate glass
+Ka 1.0000 1.0000 1.0000
+Kd  0.95 0.95 0.95
+illum 1
+  
+newmtl porcelain
+Ka 1.0000 1.0000 1.0000
+Kd  0.50 0.50 0.50
+illum 1
+  
+newmtl REF A CLEAR LO
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl REF A CLEAR MID
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl 6mm Antisun
+Ka 1.0000 1.0000 1.0000
+Kd  0.94 0.94 0.94
+illum 1
+  
+newmtl clay_with_40sand
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl Clay underfloor
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl earth infusorial
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl earth (MK)
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl earth std
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl gravel based
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl LECA_10-20mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl LECA-limecrete
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl sand_ISI
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl sand_kiln_dry
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl Earth for CCHT
+Ka 1.0000 1.0000 1.0000
+Kd  0.15 0.15 0.15
+illum 1
+  
+newmtl book_paper
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl corian
+Ka 1.0000 1.0000 1.0000
+Kd  0.60 0.60 0.60
+illum 1
+  
+newmtl fibreboard 250kg
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl gypsum board
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl news_paper
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl NiMH_battery
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl particle board underlay
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl pcb-board
+Ka 1.0000 1.0000 1.0000
+Kd  0.25 0.25 0.25
+illum 1
+  
+newmtl porous fibreboard 270
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl sound impact EPS
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl sheating std
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl shelf_clutter
+Ka 1.0000 1.0000 1.0000
+Kd  0.40 0.40 0.40
+illum 1
+  
+newmtl virtual_loft_space
+Ka 1.0000 1.0000 1.0000
+Kd  0.10 0.10 0.10
+illum 1
+  
+newmtl rockpanel_extreme
+Ka 1.0000 1.0000 1.0000
+Kd  0.25 0.25 0.25
+illum 1
+  
+newmtl block_beam_conc_thermalite
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl cellulose+OSB_9.5mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.69 0.69 0.69
+illum 1
+  
+newmtl cellulose+fir7.5pc
+Ka 1.0000 1.0000 1.0000
+Kd  0.67 0.67 0.67
+illum 1
+  
+newmtl conc_block+lime_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.58 0.58 0.58
+illum 1
+  
+newmtl outer_brick+lime_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.14 0.14 0.14
+illum 1
+  
+newmtl plaster_dabs_in_12mmair_gap
+Ka 1.0000 1.0000 1.0000
+Kd  0.11 0.11 0.11
+illum 1
+  
+newmtl wool+fir_4.16pc
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl joist_7pc_air_93pc_100mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.03 0.03 0.03
+illum 1
+  
+newmtl air_void_80pc_stud_20pc
+Ka 1.0000 1.0000 1.0000
+Kd  0.08 0.08 0.08
+illum 1
+  
+newmtl stud_acoustic_batt
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  
+newmtl 15pc_frame_in_mineral_wool0.32
+Ka 1.0000 1.0000 1.0000
+Kd  0.31 0.31 0.31
+illum 1
+  
+newmtl aerated_block_with_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.36 0.36 0.36
+illum 1
+  
+newmtl mineral_wool_9pc_joist
+Ka 1.0000 1.0000 1.0000
+Kd  0.31 0.31 0.31
+illum 1
+  
+newmtl med_block_with_6pc_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.36 0.36 0.36
+illum 1
+  
+newmtl aeratd_block_6.7pc_mortar
+Ka 1.0000 1.0000 1.0000
+Kd  0.36 0.36 0.36
+illum 1
+  
+newmtl air gap
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Air lowe 12mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Air gap 12mm glz
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Air (k) 12mm glz
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Air (k) 12mm lowe
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Argon (k) 16 mm
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl water
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl argon
+Ka 1.0000 1.0000 1.0000
+Kd  0.35 0.35 0.35
+illum 1
+  
+newmtl air (k) 50mm HF
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 50mm upwards
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 50mm downwards
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 100mm HF
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 100mm upwards
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 100mm downwards
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 25mm HF
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 25mm foil
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl air (k) 50mm foil
+Ka 1.0000 1.0000 1.0000
+Kd  0.01 0.01 0.01
+illum 1
+  
+newmtl Local brick
+Ka 1.0000 1.0000 1.0000
+Kd  0.30 0.30 0.30
+illum 1
+  

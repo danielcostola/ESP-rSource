@@ -58,6 +58,7 @@ C output, IER=0 OK.
       COMMON/PRECTC/ITMCFL(MCOM,MS),TMCT(MCOM,MTMC,5),
      &       TMCA(MCOM,MTMC,ME,5),TMCREF(MCOM,MTMC),TVTR(MCOM,MTMC)
       COMMON/PRECT3/NTMC,NGLAZ(MTMC)
+      CHARACTER TOPTIC*24
       common/PRECT4/TOPTIC(MCOM,MTMC)
       COMMON/TMCB1/IBCMT(MCOM,MTMC)
       COMMON/gzonpik/izgfoc,nzg,nznog(mcom)
@@ -77,8 +78,8 @@ C Version of construction file. If not specified set at 21 (2.1)
       CHARACTER*72 CFILE
       CHARACTER*72 DFILE
       CHARACTER SFILE*72,LTMP*72
-      CHARACTER outs*124,VERT*48,KEY*1,head*31,ETEXT*82
-      character TOPTIC*12,OPTIC*12
+      CHARACTER outs*124,VERT*48,KEY*1,head*31,ETEXT*82,prompt*48
+      character OPTIC*24
       LOGICAL MODGEO,MODCON,TFOUND,XST,again
       logical newgeo   ! To use for testing if new/old geometry file.
       logical warn_ctl ! Advise user to convert legacy tmc control.
@@ -136,13 +137,6 @@ C Set existance of a zone construction file to false.
   248 FORMAT(' Scanning : ',A)
       if(itrc.gt.1) CALL USRMSG(' ',outs,'-')
 
-C Read in the related geometry file into common.
-      call georead(IFIL+1,LGEOM(ICOMP),ICOMP,1,IUOUT,IER)
-      IF(IER.NE.0)THEN
-        CALL USRMSG(' ',' Problem detected in geometry... ','W')
-        RETURN
-      ENDIF
-
 C Refresh the index of the MLC which matches each surface.
       do I=1,NZSUR(icomp)
         icn1=izstocn(icomp,i)
@@ -174,9 +168,9 @@ C geometry facility first.
         helptopic='many_not_attributed'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL PHELPD('unknowns atrib in constr',nbhelp,'-',0,0,IER)
-        CALL EASKAB(outs,'Options:',
+        CALL EASKMBOX(outs,'Options:',
      &    'supply construction attributes now',
-     &    'cancel',IWA,nbhelp)
+     &    'cancel',' ',' ',' ',' ',' ',' ',IWA,nbhelp)
         if(IWA.EQ.1)then
           continue
         else
@@ -193,9 +187,7 @@ C On entry display the current zone. Reset all surface lines to std.
       MODBND=.TRUE.
       again=.false.
       if(.NOT.QUIET)then  ! If auto-update do not display zone.
-        CALL ESCZONE(ICOMP)
         CALL BNDOBJ(0,IER)
-        CALL ERCZONE(ICOMP)
         CALL INLNST(1)
         nzg=1
         nznog(1)=ICOMP
@@ -231,11 +223,10 @@ C Construction file name not yet specified.
         ELSE
           write(outs,'(3a)') 'Found an existing constructions file: ',
      &            LTHRM(ICOMP)(1:lnblnk(LTHRM(ICOMP))),'.'
-          CALL EASKABC(outs,'Options:',
+          CALL EASKMBOX(outs,'Options:',
      &     'use it','recreate via geometry attributes',
-     &     'cancel',IWA,nbhelp)
+     &     'cancel',' ',' ',' ',' ',' ',IWA,nbhelp)
           IF(IWA.EQ.1)THEN
-            call tstamp('>','PRJ: use existing zone constructions')
             CALL ECONST(LTHRM(ICOMP),IFIL+1,ICOMP,0,IUOUT,IER)
             if(ITW(ICOMP).eq.1)then
               CALL ERTWIN(ITRC,IUOUT,IUF,LTWIN(ICOMP),ICOMP,IER)
@@ -260,13 +251,13 @@ C Construction file name not yet specified.
               endif
             endif
           elseif(IWA.EQ.2)then
-            call tstamp('>','PRJ: scan db & rebuild zone construction')
             if(izconstv(ICOMP).eq.21)then
               continue
             else
-              CALL EASKAB(' ','Save constructions:',
+              CALL EASKMBOX(' ','Save constructions:',
      &          'using legacy format with separate tmc file',
-     &          'current format with optical data',IWB,nbhelp)
+     &          'current format with optical data',
+     &          ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
               if(IWB.eq.1)then
                 izconstv(ICOMP)=0
                 iztmcv(ICOMP)=0
@@ -277,7 +268,6 @@ C Construction file name not yet specified.
             endif
             CALL EDZCON(ICOMP,MODGEO,MODCON,IER)
           elseif(IWA.eq.3)then
-            call tstamp('>','PRJ: abandoned rebuild zone construction')
             return
           ENDIF
         ENDIF
@@ -290,16 +280,18 @@ C If in quiet mode: the file should exist => error if we are here.
         ELSE
           write(outs,'(1x,A,A)')LTHRM(ICOMP)(:lnblnk(LTHRM(ICOMP))),
      &        ' not found!'
-          CALL EASKAB(outs,'Options:','respecify',
-     &        'create using this name',IWB,nbhelp)
+          CALL EASKMBOX(outs,'Options:','respecify',
+     &      'create using this name',
+     &      ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
           if(IWB.eq.1)then
             again=.true.
             goto 42
           endif
         ENDIF
-        CALL EASKAB(' ','Save constructions:',
+        CALL EASKMBOX(' ','Save constructions:',
      &    'using legacy format with separate tmc file',
-     &    'current format with optical data',IWB,nbhelp)
+     &    'current format with optical data',
+     &    ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
         if(IWB.eq.1)then
           izconstv(ICOMP)=0
           iztmcv(ICOMP)=0
@@ -496,7 +488,8 @@ C current menu line index. Build up text strings for the menu.
           M=M+1
           CALL EMKEY(L,KEY,IER)
           if(ITMCFL(ICOMP,L).GT.0)then
-            optic=TOPTIC(ICOMP,ITMCFL(ICOMP,L))
+            lnopt=lnblnk(TOPTIC(ICOMP,ITMCFL(ICOMP,L)))
+            write(optic,'(a)') TOPTIC(ICOMP,ITMCFL(ICOMP,L))(1:lnopt)
           else
             optic=' - '
           endif
@@ -596,7 +589,6 @@ C Linear thermal conductivity.
         helptopic='zone_linear_cond'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL PHELPD('linear properties',nbhelp,'-',0,0,IER)
-        call tstamp('>','PRJ: enter linear properties')
         CALL LKMENU(ICOMP)
         GOTO 777
       ELSEIF(IVERT.EQ.(MVERT-4))THEN
@@ -619,8 +611,6 @@ C TMC details, check that something transparent first.
       ELSEIF(IVERT.EQ.(MVERT-5))THEN
 
 C Browse.
-        call tstamp('>','PRJ: list zone constructions')
-
 C Switch to fixed font for text feedback.
         lastmenufont=IMFS
         lastbuttonfont=IFS
@@ -650,7 +640,6 @@ C Produce a menu of data related to this surface.
         CALL KEYIND(MVERT,IVERT,IFOC,IO)
         IS=IFOC
         CALL EPMENSV
-        call tstamp('>','PRJ: enter surface construction')
         CALL EDSCON(ITRU,ICOMP,IS,MODGEO,MODCON,IER)
         CALL EPMENRC
       ELSE
@@ -680,16 +669,19 @@ C Save current information into a zone file
 C and update the system configuration file.
       if(cfgok)then
         IUF=IFIL+2
-        call tstamp('>','PRJ: save zone construction')
 
 C If a legacy zone construction file set izconstv so that
-C a header is included when new file is written.
+C a header is included when new file is written.  Until 
+C the construction file is scanned izconstv is not known.
         if(izconstv(ICOMP).eq.21)then
           continue
         else
-          CALL EASKAB(' ','Save zone constructions:',
-     &    'via legacy format with separate tmc file',
-     &    'current format with optical data',IWB,nbhelp)
+          write(prompt,'(3a)') 'Save constructions for ',
+     &      zname(icomp)(1:lnzname(icomp)),':'
+          CALL EASKMBOX(' ',prompt,
+     &      'via legacy format with separate tmc file',
+     &      'current format with optical data',
+     &      ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
           if(IWB.eq.1)then
             izconstv(ICOMP)=0
             iztmcv(ICOMP)=0
@@ -821,7 +813,7 @@ C If geometry info has changed then save it as well.
             newgeo = .true.
           endif
           if(newgeo)then
-            call geowrite(IUF,LGEOM(ICOMP),ICOMP,ITRU,3,IER)
+            call geowrite2(IUF,LGEOM(ICOMP),ICOMP,ITRU,3,IER)
           else
             CALL EMKGEO(IUF,LGEOM(ICOMP),ICOMP,3,IER)
           endif
@@ -867,6 +859,7 @@ C Parameters
       COMMON/GFONT/IFS,ITFS,IMFS
 
 C Optical and geometric properties.
+      CHARACTER TOPTIC*24
       common/PRECT4/TOPTIC(MCOM,MTMC)
 
       COMMON/PRECTC/ITMCFL(MCOM,MS),TMCT(MCOM,MTMC,5),
@@ -890,7 +883,7 @@ C CFClayers db properties
 
       DIMENSION ISD(25)
       CHARACTER ISD*56
-      CHARACTER KEY*1,HOLD*48,TOPTIC*12,optic*12
+      CHARACTER KEY*1,HOLD*48,optic*24
       integer ISDN,INODA ! max items and current menu item
 
 C Thermal property checking values follow.
@@ -952,7 +945,8 @@ C Setup text for menu.
       write(ISD(3),'(A,A)') 'b construction    : ',
      &  SMLCN(icomp,isur)(1:16)
       if(ITMCFL(ICOMP,ISUR).GT.0)then
-        optic=TOPTIC(ICOMP,ITMCFL(ICOMP,ISUR))
+        lnopt=lnblnk(TOPTIC(ICOMP,ITMCFL(ICOMP,ISUR)))
+        write(optic,'(a)') TOPTIC(ICOMP,ITMCFL(ICOMP,ISUR))(1:lnopt)
         write(ISD(4),'(2A)')'  optical property: ',optic
       else
         optic=' - '
@@ -1010,7 +1004,7 @@ C Multilayer construction has not been defined.
             else
               WRITE(ISD(M),44)KEY,IE,cfcitmindex(ITMCFCDB(ICF,IE)),
      &          THK(ISUR,IE),CON(ISUR,IE),DEN(ISUR,IE),SHT(ISUR,IE)
-  44          FORMAT(A1,I3,I4,F6.3,3F8.2)
+  44          FORMAT(A1,I3,I5,F6.3,3F8.2)
             endif
 
           ELSE ! check_CFC2_or_MLC
@@ -1096,10 +1090,10 @@ C Additional option to choose CFC type.
           ino=2
         endif
         ilno=ino
-        CALL EASKABCD('Select a type for the surface.',' Surface type',
+        CALL EASKMBOX('Select a type for the surface.',' Surface type',
      &      'Opaque (all layers)','Transparent (at least 1 layer)',
      &      'Complex Fenestration Construction',
-     &      'cancel',ino,nbhelp)
+     &      'cancel',' ',' ',' ',' ',ino,nbhelp)
         IF(ilno.eq.ino)GOTO 12
         IF(ino.eq.0)GOTO 12
         IF(ino.EQ.1)THEN
@@ -1137,7 +1131,8 @@ C the OPAQUE/TRANSPARENT flag as well.
           RETURN
         ENDIF
         IF(IC.GT.0)THEN
-          WRITE(SMLCN(icomp,isur),'(A)') mlcname(IC)
+          WRITE(SMLCN(icomp,isur),'(A)') 
+     &      mlcname(IC)(1:lnblnk(mlcname(IC)))
           smlcindex(icomp,isur)=IC   ! update array
           if(mlctype(IC)(1:4).EQ.'TRAN')then
             SOTF(icomp,isur)='TRAN'
@@ -1447,7 +1442,8 @@ C << The logic for dealing with TRAN/OPAQ needs to be updated! >>
             CALL EDMLDB2(modmlc,'-',ISEL,IER)
           endif
           IF(ISEL.GT.0)THEN
-            WRITE(SMLCN(ICOMP,is),'(A)') mlcname(ISEL)
+            WRITE(SMLCN(ICOMP,is),'(A)') 
+     &        mlcname(ISEL)(1:lnblnk(mlcname(ISEL)))
             smlcindex(icomp,is)=ISEL  ! update other surf index
             if(mlctype(ISEL)(1:4).EQ.'TRAN')then
               SOTF(ICOMP,is)='TRAN'
@@ -1613,6 +1609,7 @@ C Parameter
      &              TVTR2(MCOM,MTMC)
 
       COMMON/PRECT3/NTMC,NGLAZ(MTMC)
+      CHARACTER TOPTIC*24
       common/PRECT4/TOPTIC(MCOM,MTMC)
 
       COMMON/TMCB1/IBCMT(MCOM,MTMC)
@@ -1627,7 +1624,7 @@ C Version of construction file. If not specified set at 21 (2.1)
       logical XST
 
       dimension ival(MS)
-      CHARACTER TOPTIC*12,louts*248,lkouts*1000
+      CHARACTER louts*248,lkouts*1000
       character dstmp*24
       character tokens*156,comment*76,aligned_str*156
 
@@ -1850,6 +1847,7 @@ C through each of the existing surfaces and finds unique optical types.
       COMMON/TMCO1/IOTMCFL(MCOM,MS)
 
       COMMON/PRECT3/NTMC,NGLAZ(MTMC)
+      CHARACTER TOPTIC*24
       common/PRECT4/TOPTIC(MCOM,MTMC)
 
       COMMON/TMCB1/IBCMT(MCOM,MTMC)
@@ -1869,7 +1867,7 @@ C Configuration control.
       logical modmlc     ! for selecting MLC
       integer IRT        ! for radio button
 
-      CHARACTER OPT*12,lastopt*12,TOPTIC*12,GDESCR*36
+      CHARACTER OPT*24,lastopt*24,GDESCR*36
       CHARACTER outs*124
       CHARACTER msg*28
 
@@ -1908,7 +1906,8 @@ C Use smlcindex to get matching MLC index
             CALL EDMLDB2(modmlc,'-',ISEL,IER)
           endif
           IF(ISEL.GT.0)THEN
-            WRITE(SMLCN(icomp,is),'(A)') mlcname(ISEL)
+            WRITE(SMLCN(icomp,is),'(A)') 
+     &        mlcname(ISEL)(1:lnblnk(mlcname(ISEL)))
             smlcindex(icomp,is)=ISEL   ! update array
             ICF=ISEL
           ELSE
@@ -1924,8 +1923,9 @@ C optical properties then the user will have to supply this manually.
         WRITE(outs,'(2A)') mlcname(ICF)(1:lnmlcname(ICF)),
      &    ' is not transparent!'
         IF(mlctype(ICF)(1:4).EQ.'OPAQ')THEN
-          CALL EASKAB(outs,' do you want to:','switch to opaque',
-     &    'select a transparent material',IWB,nbhelp)
+          CALL EASKMBOX(outs,' do you want to:','switch to opaque',
+     &      'select a transparent material',
+     &      ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
           if(IWB.eq.1)then
 
 C Switch back to opaque construction.
@@ -1936,7 +1936,8 @@ C Switch back to opaque construction.
               CALL EDMLDB2(modmlc,'-',ISEL,IER)
             endif
             if(ISEL.GT.0)then
-              WRITE(SMLCN(icomp,is),'(A)') mlcname(ISEL)
+              WRITE(SMLCN(icomp,is),'(A)') 
+     &          mlcname(ISEL)(1:lnblnk(mlcname(ISEL)))
               smlcindex(icomp,is)=ISEL   ! update array
               ICF=ISEL
               ITMCFL(ICOMP,IS)=0
@@ -1956,7 +1957,8 @@ C Switch back to opaque construction.
               CALL EDMLDB2(modmlc,'-',ISEL,IER)
             endif
             if(ISEL.GT.0)then
-              WRITE(SMLCN(icomp,is),'(A)') mlcname(ISEL)
+              WRITE(SMLCN(icomp,is),'(A)') 
+     &          mlcname(ISEL)(1:lnblnk(mlcname(ISEL)))
               smlcindex(icomp,is)=ISEL   ! update array
               ICF=ISEL
             else
@@ -1966,14 +1968,15 @@ C Switch back to opaque construction.
         ENDIF
 
 C Check to see if this new construction has a known set of opticals.
-        WRITE(OPT,'(A)') mlcoptical(ICF)(1:12)
+        WRITE(OPT,'(A)') mlcoptical(ICF)(1:lnblnk(mlcoptical(ICF)))
         IF(OPT(1:2).EQ.'  '.OR.OPT(1:7).EQ.'UNKNOWN'.OR.
      &     OPT(1:6).EQ.'OPAQUE')THEN
           WRITE(outs,'(1X,A,A)')SMLCN(icomp,is),
      &      ' has unknown optical properties!'
-          CALL EASKABC(outs,' Do you want to: ',
+          CALL EASKMBOX(outs,' Do you want to: ',
      &      'supply optical properties','select another composite',
-     &      'assign `opaque` to this one',IW,nbhelp)
+     &      'assign `opaque` to this one',
+     &      ' ',' ',' ',' ',' ',IW,nbhelp)
           IF(IW.EQ.1)THEN
 
 C << todo consider how one might treat a cancel request within eoptks
@@ -2004,7 +2007,7 @@ C Save ITMCFL.
         found=.FALSE.
         IF(NTMC.GT.0)THEN
           DO 16 IJJ=1,NTMC
-            if(TOPTIC(ICOMP,IJJ).EQ.OPT)then
+           if(TOPTIC(ICOMP,IJJ)(1:12).EQ.OPT(1:12))then
               found=.TRUE.
               ITMCFL(ICOMP,IS)=IJJ
             endif
@@ -2013,7 +2016,7 @@ C Save ITMCFL.
         IF(.NOT.found)THEN
           NTMC=NTMC+1
           IF(NTMC.GT.MTMC.OR.NTMC.EQ.0)GOTO 94
-          TOPTIC(ICOMP,NTMC)=OPT
+          write(TOPTIC(ICOMP,NTMC),'(a)') OPT(1:lnblnk(OPT))
           ITMCFL(ICOMP,IS)=NTMC
           DO 12 ID=1,5
             TMCT(ICOMP,NTMC,ID)=DG(ID)
@@ -2135,11 +2138,13 @@ C been set during the prior edit.
         if(IBCMT(ICOMP,IT).eq.1)then
           helptopic='detect_existing_opt_ctl'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          WRITE(OUTS,'(2A,I2,A)') 'TMC type ',TOPTIC(ICOMP,IT),IT,
-     &      ' uses a legacy control. Options:'
-          CALL EASKATOG(outs,' ','delete','edit',
+          lnopt=lnblnk(TOPTIC(ICOMP,IT))
+          WRITE(OUTS,'(2A,I2,A)') 'TMC type ',TOPTIC(ICOMP,IT)(1:lnopt),
+     &      IT,' uses a legacy control. Options:'
+          CALL EASKMBOX(outs,' ','delete','edit',
      &     'accept as-is','define alternative optical property',
-     &     'convert to optical control file logic',' ',' ',IWA,nbhelp)
+     &     'convert to optical control file logic',' ',' ',' ',IWA,
+     &     nbhelp)
           if(iwa.eq.1)then
             IBCMT(ICOMP,IT)=0
             GOTO 22
@@ -2157,9 +2162,10 @@ C been set during the prior edit.
 C Accept current alt optics or pick alternative optical properties.
             helptopic='optical_control_summary'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKAB(' ','Options:',
+            CALL EASKMBOX(' ','Options:',
      &        'keep existing alternative optics',
-     &        'select a new set',iwb,nbhelp)
+     &        'select a new set',
+     &        ' ',' ',' ',' ',' ',' ',iwb,nbhelp)
             if(iwb.eq.1)then
               goto 22
             elseif(iwb.eq.2)then
@@ -2211,9 +2217,10 @@ C on the tmc control logic.
             IV=NOCDT(nof)
             write(outs,'(a,i2,a)')
      &      ' Number of optical control day types (currently',IV,') :'
-            CALL EASKABC(outs,'(see help)',
+            CALL EASKMBOX(outs,'(see help)',
      &        'Follow calendar day types','Just one day type',
-     &        'Dates of validity (legacy)',IV,nbhelp)
+     &        'Dates of validity (legacy)',
+     &        ' ',' ',' ',' ',' ',IV,nbhelp)
             if(iv.eq.1)then
               NOCDT(nof)=0
             elseif(iv.eq.2)then
@@ -2317,12 +2324,14 @@ C Save changes to tmc file.
         else
 
 C There is no existing tmc control.
+          lnopt=lnblnk(TOPTIC(ICOMP,IT))
           helptopic='detect_existing_opt_ctl'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          WRITE(OUTS,'(2A,I2,A)') 'For TMC type ',TOPTIC(ICOMP,IT),IT,
-     &      '. Options:'
-          CALL EASKABC(outs,' ','setup legacy tmc control',
-     &      'define alternative optical property','continue',iwa,nbhelp)
+          WRITE(OUTS,'(2A,I2,A)') 'For TMC type ',
+     &      TOPTIC(ICOMP,IT)(1:lnopt),IT,'. Options:'
+          CALL EASKMBOX(outs,' ','setup legacy tmc control',
+     &      'define alternative optical property','continue',
+     &      ' ',' ',' ',' ',' ',iwa,nbhelp)
           if(iwa.eq.1)then
             continue
           elseif(iwa.eq.2)then
@@ -2371,8 +2380,9 @@ C Pick the alternative optical properties.
         NBCTMC(ICOMP,IT)=N1
 
         N2=IBCSUR(ICOMP,IT)
-        CALL EASKAB(' ','Transparent surfaces controlled by:',
-     &    'separate sensors','a single sensor',IW,nbhelp)
+        CALL EASKMBOX(' ','Transparent surfaces controlled by:',
+     &    'separate sensors','a single sensor',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.1)then
           IBCSUR(ICOMP,IT)=0
         else
@@ -2404,41 +2414,41 @@ C For each control period get the appropriate replacement properties.
           N3=NBCTT(ICOMP,IT)
           IRT=1
           if(n3.eq.-99)then
-            call EASKATOG('Controlled on: (currently time)','Confirm',
+            call EASKMBOX('Controlled on: (currently time)','Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           elseif(n3.eq.0)then
-            call EASKATOG('Controlled on: (currently radiation)',
+            call EASKMBOX('Controlled on: (currently radiation)',
      &      'Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           elseif(n3.eq.1)then
-            call EASKATOG(
+            call EASKMBOX(
      &      'Controlled on:(currently ambient temperature)','Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           elseif(n3.eq.2)then
-            call EASKATOG(
+            call EASKMBOX(
      &      'Controlled on: (currently zone temperature)','Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           elseif(n3.eq.3)then
-            call EASKATOG(
+            call EASKMBOX(
      &      'Controlled on: (currently daylight coefficients)',
      &      'Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           elseif(n3.eq.4)then
             call usrmsg('Currently link to Lightswitch 2002 is not',
      &        'available. Please select something else.','W')
-C            call EASKATOG('Controlled on:','(currently Lightswitch)',
+C            call EASKMBOX('Controlled on:','(currently Lightswitch)',
 C     &      'time','incident radiation','ambient temp.','zone temp.',
-C     &      'lux level','LtSwitch','cancel',IRT,nbhelp)
+C     &      'lux level','LtSwitch','cancel',' ',IRT,nbhelp)
           else
-            call EASKATOG('Controlled on: (currently undefined)',
+            call EASKMBOX('Controlled on: (currently undefined)',
      &      'Confirm',
      &      'time','incident radiation','ambient temp.','zone temp.',
-     &      'lux level','LtSwitch (not avail)','cancel',IRT,nbhelp)
+     &      'lux level','LtSwitch (not avail)','cancel',' ',IRT,nbhelp)
           endif
           if(irt.eq.1)then
             NBCTT(ICOMP,IT)= -99
@@ -2541,8 +2551,9 @@ C << todo: consider adding a cancel option >>
 
   77  helptopic='manual_optical_editing'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKAB(' Get optical properties from: ',' ',
-     &  ' manual data input',' optical database',IW,nbhelp)
+      CALL EASKMBOX(' Get optical properties from: ',' ',
+     &  ' manual data input',' optical database',
+     &  ' ',' ',' ',' ',' ',' ',IW,nbhelp)
       IF(IW.EQ.2)THEN
         CALL EDWINO(SOPT,IER)
         IF(SOPT.EQ.'UNKNOWN')RETURN
@@ -2606,7 +2617,7 @@ C For each of the layers provide the absorptions.
 
 C ******* SCNTCNST
 C Loop through referenced mlc and derives the longest timeconstant.
-      subroutine scntcnst(TDM,istd,TCM,ISTC)
+      subroutine scntcnst(TDM,istd,TCM,ISTC,ITCN)
 #include "building.h"
 #include "geometry.h"
 #include "esprdbfile.h"
@@ -2650,8 +2661,13 @@ c homogeneous layer. Locate if the MLC database item is used.
         found=.false.
         do icn=1,ncon
           if(smlcindex(ic1(icn),ie1(icn)).eq.ic) then
-            found=.true.
-            goto 43
+            if(mlctype(ic)(1:4).eq.'CFC2'.or.
+     &         mlctype(ic)(1:3).eq.'CFC')then  ! Skip for CFC.
+              continue
+            else
+              found=.true.
+              goto 43
+            endif
           endif
         enddo
   43    if(found)then
@@ -2720,7 +2736,8 @@ c time constant.
       write(outs,'(A,A)')' Associated MLC construction is',
      &  mlcname(ISTC)(1:lnmlcname(ISTC))
       call edisp(iuout,outs)
-      write(outs,'(A,I3,A)')' Simulation start-up is',ITCNST,' days.'
+      write(outs,'(A,I3,A)')' Suggested simulation start-up is',
+     &  ITCNST,' days.'
       call edisp(iuout,outs)
 
       return

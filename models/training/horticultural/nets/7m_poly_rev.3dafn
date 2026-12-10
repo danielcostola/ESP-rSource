@@ -1,0 +1,92 @@
+*Flow_network 1.0
+*Date,Tue Apr 30 16:44:34 2024
+*Doc,generally tight enclosure with end vents for overheating
+*Domain,Flow,2  # domain for this network
+*windpressure,1.000  # wind speed reduction
+# tag name fluid type assoc zone & surface
+# position & data
+*node,end_z,1,0,end_z,-   # internal unknown pressure
+3.550,2.000,1.475,20.0000,1.0000,65.2213  # position temp data
+*node,heater,1,0,heater,-   # internal unknown pressure
+3.600,7.140,-0.400,20.0000,1.0000,19.9924  # position temp data
+*node,mid_z,1,0,mid_z,-   # internal unknown pressure
+3.550,7.140,1.475,20.0000,1.0000,102.3974  # position temp data
+*node,other_end_z,1,0,other_end_z,-   # internal unknown pressure
+3.550,12.280,1.475,20.0000,1.0000,36.4367  # position temp data
+*node,ambient,1,3,-,-   # boundary wind pressure
+-1.000,-1.000,1.000,0.0000,1.0000,180.0000  # position temp data
+*node,BF-Cr01:019,1,3,end_z,edge_r_a   # boundary wind pressure
+7.900,2.000,0.250,0.0000,1.0000,90.0000  # position temp data
+*node,BF-Cr01:022,1,3,end_z,edge_a   # boundary wind pressure
+-0.800,2.000,0.250,0.0000,1.0000,270.0000  # position temp data
+*node,BF-Cr01:023,1,3,end_z,access_end   # boundary wind pressure
+3.054,-0.900,0.700,0.0000,1.0000,180.0000  # position temp data
+*node,BDABi01:025,1,3,end_z,access_door   # boundary wind pressure
+2.000,-0.900,1.050,0.0000,1.0000,180.0000  # position temp data
+*node,BF-Cr03:019,1,3,mid_z,edge_r_a   # boundary wind pressure
+7.900,7.140,0.250,0.0000,1.0000,90.0000  # position temp data
+*node,BF-Cr03:022,1,3,mid_z,edge_a   # boundary wind pressure
+-0.800,7.140,0.250,0.0000,1.0000,270.0000  # position temp data
+*node,BF-Cr04:019,1,3,other_end_z,edge_r_a   # boundary wind pressure
+7.900,12.280,0.250,0.0000,1.0000,90.0000  # position temp data
+*node,BF-Cr04:022,1,3,other_end_z,edge_a   # boundary wind pressure
+-0.800,12.280,0.250,0.0000,1.0000,270.0000  # position temp data
+*node,BW-Op04:024,1,3,other_end_z,vent   # boundary wind pressure
+3.500,15.180,2.300,0.0000,1.0000,0.0000  # position temp data
+# tag name assoc zone & surface type C+ L+
+# start&end positions  description
+# data
+*cmp,FrCrz01:019,end_z,edge_r_a,120,3,0
+0,7.000,2.000,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.00000000  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz01:022,end_z,edge_a,120,3,0
+0,0.100,2.000,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.00000000  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz01:023,end_z,access_end,120,3,0
+0,3.054,0.000,0.700,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,24.2828407  # Fluid crack width(m) crack length(m)
+*cmp,DABiz01:025,end_z,access_door,130,5,0
+0,2.000,0.000,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.100000001,1.89999998,1.37500000,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBiz01:026,end_z,access_mid,130,5,0
+0,3.520,4.000,0.840,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,2.00000000,2.09999990,1.47500002,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrCrz02:001,heater,edge_front,120,3,0
+0,3.600,0.000,-0.380,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,14.3999996  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz03:019,mid_z,edge_r_a,120,3,0
+0,7.000,7.140,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,13.5599995  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz03:022,mid_z,edge_a,120,3,0
+0,0.100,7.140,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,13.5599995  # Fluid crack width(m) crack length(m)
+*cmp,DoBiz03:024,mid_z,access_b_mid,130,5,0
+0,3.520,10.280,0.840,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,2.00000000,2.09999990,1.47500002,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrCrz04:019,other_end_z,edge_r_a,120,3,0
+0,7.000,12.280,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.00000000  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz04:022,other_end_z,edge_a,120,3,0
+0,0.100,12.280,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.00000000  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz04:024,other_end_z,vent, 40,3,0
+0,3.500,14.280,2.300,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.200000003,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+# connection +node deltaZ  -node deltaZ via component
+*cnn,BF-Cr01:019,  0.000,end_z, -1.225,FrCrz01:019
+*cnn,BF-Cr01:022,  0.000,end_z, -1.225,FrCrz01:022
+*cnn,BF-Cr01:023,  0.000,end_z, -0.775,FrCrz01:023
+*cnn,BDABi01:025,  0.000,end_z, -0.425,DABiz01:025
+*cnn,end_z, -0.635,mid_z, -0.635,DoBiz01:026
+*cnn,BF-Cr03:019,  0.000,mid_z, -1.225,FrCrz03:019
+*cnn,BF-Cr03:022,  0.000,mid_z, -1.225,FrCrz03:022
+*cnn,mid_z, -0.635,other_end_z, -0.635,DoBiz03:024
+*cnn,BF-Cr04:019,  0.000,other_end_z, -1.225,FrCrz04:019
+*cnn,BF-Cr04:022,  0.000,other_end_z, -1.225,FrCrz04:022
+*cnn,BW-Op04:024,  0.000,other_end_z,  0.825,GrOpz04:024
+*cnn,heater,  0.020,ambient, -1.380,FrCrz02:001
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level
+*End_network

@@ -1,0 +1,176 @@
+*connections for rad_rooms_heat
+*Date Tue Aug  6 17:51:28 2024
+    173  # number of connections
+   1   1   0   0   0  #    1 exterior_wl in one_bed_400 is External
+   1   2   3   4   4  #    2 left_ptn in one_bed_400 to right_ptn in one_bed_600
+   1   3   1   0   0  #    3 coridor_ptn in one_bed_400 to Identical environment
+   1   4   1   0   0  #    4 right_ptn in one_bed_400 to Identical environment
+   1   5   3   2   5  #    5 ceiling in one_bed_400 to ceiling in plenum
+   1   6   3   3   7  #    6 floor in one_bed_400 to floor in lower_plen
+   1   7   0   0   0  #    7 frame in one_bed_400 is External
+   1   8   0   0   0  #    8 window in one_bed_400 is External
+   1   9   1   0   0  #    9 door in one_bed_400 to Identical environment
+   1  10   3   1  11  #   10 bed in one_bed_400 to bed_base in one_bed_400
+   1  11   3   1  10  #   11 bed_base in one_bed_400 to bed in one_bed_400
+   1  12   3   5   8  #   12 rad_pnl in one_bed_400 to base in rad_400
+   1  13   3   1  14  #   13 abase_mass in one_bed_400 to abase_mass_ in one_bed_400
+   1  14   3   1  13  #   14 abase_mass_ in one_bed_400 to abase_mass in one_bed_400
+   1  15   3   1  16  #   15 amatress in one_bed_400 to amatress_ in one_bed_400
+   1  16   3   1  15  #   16 amatress_ in one_bed_400 to amatress in one_bed_400
+   1  17   3   1  18  #   17 bseat_mass in one_bed_400 to bseat_mass_ in one_bed_400
+   1  18   3   1  17  #   18 bseat_mass_ in one_bed_400 to bseat_mass in one_bed_400
+   1  19   3   1  20  #   19 barm_mass_l in one_bed_400 to barm_mass_l_ in one_bed_400
+   1  20   3   1  19  #   20 barm_mass_l_ in one_bed_400 to barm_mass_l in one_bed_400
+   1  21   3   1  22  #   21 barm_mass_r in one_bed_400 to barm_mass_r_ in one_bed_400
+   1  22   3   1  21  #   22 barm_mass_r_ in one_bed_400 to barm_mass_r in one_bed_400
+   1  23   3   1  24  #   23 cwdb_front in one_bed_400 to cwdb_front_ in one_bed_400
+   1  24   3   1  23  #   24 cwdb_front_ in one_bed_400 to cwdb_front in one_bed_400
+   1  25   3   1  26  #   25 cwdb_left in one_bed_400 to cwdb_left_ in one_bed_400
+   1  26   3   1  25  #   26 cwdb_left_ in one_bed_400 to cwdb_left in one_bed_400
+   1  27   3   1  28  #   27 cwdb_right in one_bed_400 to cwdb_right_ in one_bed_400
+   1  28   3   1  27  #   28 cwdb_right_ in one_bed_400 to cwdb_right in one_bed_400
+   1  29   3   1  30  #   29 cwdb_top in one_bed_400 to cwdb_top_ in one_bed_400
+   1  30   3   1  29  #   30 cwdb_top_ in one_bed_400 to cwdb_top in one_bed_400
+   1  31   3   1  32  #   31 cwdb_clths in one_bed_400 to cwdb_clths_ in one_bed_400
+   1  32   3   1  31  #   32 cwdb_clths_ in one_bed_400 to cwdb_clths in one_bed_400
+   1  33   3   1  34  #   33 dseat in one_bed_400 to dseat_ in one_bed_400
+   1  34   3   1  33  #   34 dseat_ in one_bed_400 to dseat in one_bed_400
+   1  35   3   1  36  #   35 dstback in one_bed_400 to dstback_ in one_bed_400
+   1  36   3   1  35  #   36 dstback_ in one_bed_400 to dstback in one_bed_400
+   1  37   1   0   0  #   37 eh4dcab_lf in one_bed_400 to Identical environment
+   1  38   1   0   0  #   38 eh4dcab_rt in one_bed_400 to Identical environment
+   1  39   1   0   0  #   39 eh4dcab_fr in one_bed_400 to Identical environment
+   1  40   1   0   0  #   40 eh4dcab_bk in one_bed_400 to Identical environment
+   1  41   1   0   0  #   41 eh4dcab_to in one_bed_400 to Identical environment
+   1  42   1   0   0  #   42 eh4dcab_ba in one_bed_400 to Identical environment
+   2   1   0   0   0  #   43 exterior in plenum is External
+   2   2   1   0   0  #   44 to_passage in plenum to Identical environment
+   2   3   1   0   0  #   45 side_other_b in plenum to Identical environment
+   2   4   1   0   0  #   46 upper_main in plenum to Identical environment
+   2   5   3   1   5  #   47 ceiling in plenum to ceiling in one_bed_400
+   2   6   3   4  12  #   48 ceil_600 in plenum to ceil_600 in one_bed_600
+   2   7   3   5   3  #   49 back_a_edge in plenum to back_a_edge in rad_400
+   2   8   3   5   4  #   50 back_b_edge in plenum to back_b_edge in rad_400
+   2   9   3   5   7  #   51 upper in plenum to upper in rad_400
+   2  10   3   6   3  #   52 back_edge in plenum to back_edge in rad_600
+   2  11   1   0   0  #   53 left_edge in plenum to Identical environment
+   2  12   3   6   6  #   54 upper in plenum to upper in rad_600
+   2  13   3   7  38  #   55 facade_ceil in plenum to facade_ceil in alt_rm_600
+   2  14   3   7  39  #   56 back_ceiling in plenum to back_ceiling in alt_rm_600
+   2  15   3   8   6  #   57 upper_alt in plenum to upper in alt_rad_600
+   2  16   1   0   0  #   58 front_edge in plenum to Identical environment
+   2  17   3   8   3  #   59 back_edge_al in plenum to back_edge in alt_rad_600
+   2  18   1   0   0  #   60 left_edge_al in plenum to Identical environment
+   2  19   0   0   0  #   61 alt_facade in plenum is External
+   2  20   1   0   0  #   62 to_other in plenum to Identical environment
+   2  21   1   0   0  #   63 alt_back in plenum to Identical environment
+   2  22   1   0   0  #   64 alt_upper in plenum to Identical environment
+   2  23   1   0   0  #   65 end_of_600 in plenum to Identical environment
+   3   1   0   0   0  #   66 exterior in lower_plen is External
+   3   2   1   0   0  #   67 Surf-2 in lower_plen to Identical environment
+   3   3   1   0   0  #   68 Surf-3 in lower_plen to Identical environment
+   3   4   1   0   0  #   69 Surf-4 in lower_plen to Identical environment
+   3   5   1   0   0  #   70 rad_pnl in lower_plen to Identical environment
+   3   6   1   0   0  #   71 ceiling in lower_plen to Identical environment
+   3   7   3   1   6  #   72 floor in lower_plen to floor in one_bed_400
+   3   8   3   4   5  #   73 floor_600 in lower_plen to floor in one_bed_600
+   3   9   3   7   5  #   74 floor_alt in lower_plen to floor in alt_rm_600
+   4   1   0   0   0  #   75 exterior_wl in one_bed_600 is External
+   4   2   3   7   4  #   76 left_ptn in one_bed_600 to right_ptn in alt_rm_600
+   4   3   1   0   0  #   77 coridor_ptn in one_bed_600 to Identical environment
+   4   4   3   1   2  #   78 right_ptn in one_bed_600 to left_ptn in one_bed_400
+   4   5   3   3   8  #   79 floor in one_bed_600 to floor_600 in lower_plen
+   4   6   0   0   0  #   80 frame in one_bed_600 is External
+   4   7   0   0   0  #   81 window in one_bed_600 is External
+   4   8   1   0   0  #   82 door in one_bed_600 to Identical environment
+   4   9   3   4  10  #   83 bed in one_bed_600 to bed_base in one_bed_600
+   4  10   3   4   9  #   84 bed_base in one_bed_600 to bed in one_bed_600
+   4  11   3   6   7  #   85 rad_600 in one_bed_600 to base in rad_600
+   4  12   3   2   6  #   86 ceil_600 in one_bed_600 to ceil_600 in plenum
+   4  13   3   4  14  #   87 abase_mass in one_bed_600 to abase_mass_ in one_bed_600
+   4  14   3   4  13  #   88 abase_mass_ in one_bed_600 to abase_mass in one_bed_600
+   4  15   3   4  16  #   89 amatress in one_bed_600 to amatress_ in one_bed_600
+   4  16   3   4  15  #   90 amatress_ in one_bed_600 to amatress in one_bed_600
+   4  17   3   4  18  #   91 bwdb_front in one_bed_600 to bwdb_front_ in one_bed_600
+   4  18   3   4  17  #   92 bwdb_front_ in one_bed_600 to bwdb_front in one_bed_600
+   4  19   3   4  20  #   93 bwdb_left in one_bed_600 to bwdb_left_ in one_bed_600
+   4  20   3   4  19  #   94 bwdb_left_ in one_bed_600 to bwdb_left in one_bed_600
+   4  21   3   4  22  #   95 bwdb_right in one_bed_600 to bwdb_right_ in one_bed_600
+   4  22   3   4  21  #   96 bwdb_right_ in one_bed_600 to bwdb_right in one_bed_600
+   4  23   3   4  24  #   97 bwdb_top in one_bed_600 to bwdb_top_ in one_bed_600
+   4  24   3   4  23  #   98 bwdb_top_ in one_bed_600 to bwdb_top in one_bed_600
+   4  25   3   4  26  #   99 bwdb_clths in one_bed_600 to bwdb_clths_ in one_bed_600
+   4  26   3   4  25  #  100 bwdb_clths_ in one_bed_600 to bwdb_clths in one_bed_600
+   4  27   3   4  28  #  101 cseat_mass in one_bed_600 to cseat_mass_ in one_bed_600
+   4  28   3   4  27  #  102 cseat_mass_ in one_bed_600 to cseat_mass in one_bed_600
+   4  29   3   4  30  #  103 carm_mass_l in one_bed_600 to carm_mass_l_ in one_bed_600
+   4  30   3   4  29  #  104 carm_mass_l_ in one_bed_600 to carm_mass_l in one_bed_600
+   4  31   3   4  32  #  105 carm_mass_r in one_bed_600 to carm_mass_r_ in one_bed_600
+   4  32   3   4  31  #  106 carm_mass_r_ in one_bed_600 to carm_mass_r in one_bed_600
+   4  33   1   0   0  #  107 dh4dcab_lf in one_bed_600 to Identical environment
+   4  34   1   0   0  #  108 dh4dcab_rt in one_bed_600 to Identical environment
+   4  35   1   0   0  #  109 dh4dcab_fr in one_bed_600 to Identical environment
+   4  36   1   0   0  #  110 dh4dcab_bk in one_bed_600 to Identical environment
+   4  37   1   0   0  #  111 dh4dcab_to in one_bed_600 to Identical environment
+   4  38   1   0   0  #  112 dh4dcab_ba in one_bed_600 to Identical environment
+   5   1   1   0   0  #  113 front_edge in rad_400 to Identical environment
+   5   2   1   0   0  #  114 right_edge in rad_400 to Identical environment
+   5   3   3   2   7  #  115 back_a_edge in rad_400 to back_a_edge in plenum
+   5   4   3   2   8  #  116 back_b_edge in rad_400 to back_b_edge in plenum
+   5   5   1   0   0  #  117 back_edge in rad_400 to Identical environment
+   5   6   1   0   0  #  118 left_edge in rad_400 to Identical environment
+   5   7   3   2   9  #  119 upper in rad_400 to upper in plenum
+   5   8   3   1  12  #  120 base in rad_400 to rad_pnl in one_bed_400
+   6   1   1   0   0  #  121 front_edge in rad_600 to Identical environment
+   6   2   1   0   0  #  122 right_edge in rad_600 to Identical environment
+   6   3   3   2  10  #  123 back_edge in rad_600 to back_edge in plenum
+   6   4   1   0   0  #  124 left_edge in rad_600 to Identical environment
+   6   5   1   0   0  #  125 join_400 in rad_600 to Identical environment
+   6   6   3   2  12  #  126 upper in rad_600 to upper in plenum
+   6   7   3   4  11  #  127 base in rad_600 to rad_600 in one_bed_600
+   7   1   0   0   0  #  128 exterior_wl in alt_rm_600 is External
+   7   2   1   0   0  #  129 left_ptn in alt_rm_600 to Identical environment
+   7   3   1   0   0  #  130 coridor_ptn in alt_rm_600 to Identical environment
+   7   4   3   4   2  #  131 right_ptn in alt_rm_600 to left_ptn in one_bed_600
+   7   5   3   3   9  #  132 floor in alt_rm_600 to floor_alt in lower_plen
+   7   6   0   0   0  #  133 frame in alt_rm_600 is External
+   7   7   0   0   0  #  134 window in alt_rm_600 is External
+   7   8   1   0   0  #  135 door in alt_rm_600 to Identical environment
+   7   9   3   7  10  #  136 bed in alt_rm_600 to bed_base in alt_rm_600
+   7  10   3   7   9  #  137 bed_base in alt_rm_600 to bed in alt_rm_600
+   7  11   3   7  12  #  138 abase_mass in alt_rm_600 to abase_mass_ in alt_rm_600
+   7  12   3   7  11  #  139 abase_mass_ in alt_rm_600 to abase_mass in alt_rm_600
+   7  13   3   7  14  #  140 amatress in alt_rm_600 to amatress_ in alt_rm_600
+   7  14   3   7  13  #  141 amatress_ in alt_rm_600 to amatress in alt_rm_600
+   7  15   3   7  16  #  142 bwdb_front in alt_rm_600 to bwdb_front_ in alt_rm_600
+   7  16   3   7  15  #  143 bwdb_front_ in alt_rm_600 to bwdb_front in alt_rm_600
+   7  17   3   7  18  #  144 bwdb_left in alt_rm_600 to bwdb_left_ in alt_rm_600
+   7  18   3   7  17  #  145 bwdb_left_ in alt_rm_600 to bwdb_left in alt_rm_600
+   7  19   3   7  20  #  146 bwdb_right in alt_rm_600 to bwdb_right_ in alt_rm_600
+   7  20   3   7  19  #  147 bwdb_right_ in alt_rm_600 to bwdb_right in alt_rm_600
+   7  21   3   7  22  #  148 bwdb_top in alt_rm_600 to bwdb_top_ in alt_rm_600
+   7  22   3   7  21  #  149 bwdb_top_ in alt_rm_600 to bwdb_top in alt_rm_600
+   7  23   3   7  24  #  150 bwdb_clths in alt_rm_600 to bwdb_clths_ in alt_rm_600
+   7  24   3   7  23  #  151 bwdb_clths_ in alt_rm_600 to bwdb_clths in alt_rm_600
+   7  25   3   7  26  #  152 cseat_mass in alt_rm_600 to cseat_mass_ in alt_rm_600
+   7  26   3   7  25  #  153 cseat_mass_ in alt_rm_600 to cseat_mass in alt_rm_600
+   7  27   3   7  28  #  154 carm_mass_l in alt_rm_600 to carm_mass_l_ in alt_rm_600
+   7  28   3   7  27  #  155 carm_mass_l_ in alt_rm_600 to carm_mass_l in alt_rm_600
+   7  29   3   7  30  #  156 carm_mass_r in alt_rm_600 to carm_mass_r_ in alt_rm_600
+   7  30   3   7  29  #  157 carm_mass_r_ in alt_rm_600 to carm_mass_r in alt_rm_600
+   7  31   1   0   0  #  158 dh4dcab_lf in alt_rm_600 to Identical environment
+   7  32   1   0   0  #  159 dh4dcab_rt in alt_rm_600 to Identical environment
+   7  33   1   0   0  #  160 dh4dcab_fr in alt_rm_600 to Identical environment
+   7  34   1   0   0  #  161 dh4dcab_bk in alt_rm_600 to Identical environment
+   7  35   1   0   0  #  162 dh4dcab_to in alt_rm_600 to Identical environment
+   7  36   1   0   0  #  163 dh4dcab_ba in alt_rm_600 to Identical environment
+   7  37   3   8   7  #  164 base in alt_rm_600 to base in alt_rad_600
+   7  38   3   2  13  #  165 facade_ceil in alt_rm_600 to facade_ceil in plenum
+   7  39   3   2  14  #  166 back_ceiling in alt_rm_600 to back_ceiling in plenum
+   8   1   1   0   0  #  167 front_edge in alt_rad_600 to Identical environment
+   8   2   1   0   0  #  168 right_edge in alt_rad_600 to Identical environment
+   8   3   3   2  17  #  169 back_edge in alt_rad_600 to back_edge_al in plenum
+   8   4   1   0   0  #  170 left_edge in alt_rad_600 to Identical environment
+   8   5   1   0   0  #  171 join_400 in alt_rad_600 to Identical environment
+   8   6   3   2  15  #  172 upper in alt_rad_600 to upper_alt in plenum
+   8   7   3   7  37  #  173 base in alt_rad_600 to base in alt_rm_600

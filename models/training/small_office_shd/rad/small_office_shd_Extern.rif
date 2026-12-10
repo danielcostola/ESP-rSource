@@ -1,0 +1,23 @@
+# Radiance RIF file: small_office_shd_Extern.rif
+#e2r_gen_view   0 -1
+#e2r_glaz_type   1
+# geometry source esp-r
+view= sw -vtv -vp  -41.3 -156.9   59.2 -vd  0.254  0.910 -0.329 -vu  0.00 0.00 1.00 -vh   3.2 -vv   3.2 -vs 0 -vl 0 -vo 0 -va 0
+scene= small_office_shd_Extern.sky
+scene= small_office_shd_Extern-glz.rad
+scene= small_office_shd_Extern.mat
+scene= small_office_shd_Extern-out.rad
+scene= small_office_shd_Extern-in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  1
+PENUMBRAS= True 
+REPORT=    1
+render= -av  8.2000  8.2000  8.2000
+ZONE= Exterior   -10.49   16.59  -11.31   15.76    0.00   13.54
+OPTFILE= small_office_shd_Extern.opt
+OCTREE= small_office_shd_Extern.oct
+PICTURE= small_office_shd_Extern

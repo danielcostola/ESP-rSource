@@ -95,9 +95,11 @@ C elsewhere.
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
 
-C Session log file (for errors etc.).
-      character isfile*72
-      common/logs/isfile
+C Attributes of the session log file.
+      logical ieopened     ! Has session file been started.
+      integer iecount      ! Does it hold error messages.
+      character iefile*72  ! The name of the session file.
+      common/logs/ieopened,iecount,iefile
 
       COMMON/CLMDT1/CLMLOC
       COMMON/CLMSET/ICYEAR,ICDNGH,CLAT,CLONG
@@ -163,7 +165,7 @@ C Set version number and number of metrics.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'weather head 1',IER)
-          CFLOC=OUTSTR(1:42)
+          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'weather head 2',IER)
@@ -226,7 +228,7 @@ C no version number it's version 1.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          CFLOC=OUTSTR(1:42)
+          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'clm head 2',IER)
@@ -278,7 +280,7 @@ C Header line 4: period
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 3',IER)
         elseif(ICDESC.eq.1)then
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          CFLOC=OUTSTR(1:42)
+          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
 
           CALL STRIPC(IUNIT,OUTSTR,99,ND,1,'clm head 2',IER)
           K=0
@@ -439,10 +441,10 @@ C Close ASCIIfile.
       CALL ERPFREE(IUNIT,ISTAT)
       RETURN
 
- 1001 call edisp(ieout,outs)
+ 1001 call to_session(outs)
       WRITE(outs,775)ISTAT
   775 FORMAT(' Error ',I7,' writing weather database metadata')
-      call edisp(ieout,outs)
+      call to_session(outs)
       CALL ERPFREE(IUNIT,ISTAT)
       RETURN
 
@@ -880,10 +882,10 @@ C time difference and ask which algorithm to use.
 C Export weather data to ASCII file (with similar name).
             helptopic='korea_met_conversion'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            call easkabc
-     &       (' ','Diffuse estimation model options:',
-     &       'Muneer','Maxwell','Erbs Klein & Duffie',
-     &       IDIFF,nbhelp)
+            call easkmbox(
+     &        ' ','Diffuse estimation model options:',
+     &        'Muneer','Maxwell','Erbs Klein & Duffie',
+     &        ' ',' ',' ',' ',' ',IDIFF,nbhelp)
 
             helptopic='clm_import_param'
 
@@ -1421,6 +1423,7 @@ C Convert integer values in iclm to normal units.
 
 C Write tab separated data out. Prepend whatever the current weather
 C location description is for the site.
+            lcl=lnblnk(CFLOC)
             WRITE(IAF,'(3A,(a,f6.1))',IOSTAT=ISTAT,ERR=1003)
      &        CFLOC(1:lcl),tab,msg,(tab,RCLM(im),im=1,NCM)
           endif
@@ -1569,10 +1572,10 @@ C Set the radiation flag to Global horizontal
 C Export weather data to ASCII file (with similar name).
       helptopic='korea_met_conversion'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      call easkabc
-     &  ('Available models to approximate diffuse:',
+      call easkmbox(
+     &  'Available models to approximate diffuse:',
      &  ' ','Muneer','Maxwell','Erbs Klein & Duffie',
-     &  IDIFF,nbhelp)
+     &  ' ',' ',' ',' ',' ',IDIFF,nbhelp)
 
 C Set the global variable iapprox_diff to tell underlying calculation
 C method which equation set to use.
@@ -1938,6 +1941,7 @@ C or passed into clm module).
       character actreturn*1  ! users preference
       integer onleft  ! number of left axis
       integer onright ! number of right axis
+      logical MY      ! signal not-multi-year weather
 
       helpinsub='cfiles'  ! set for cfiles
       tab = CHAR(9)
@@ -1971,6 +1975,7 @@ C from a list so might as well exit the program.
           if(unixok)then  ! do not bother if DOS
             write(6,*)outs248(1:lnblnk(outs248))
           endif
+          call to_session('Exited because of input file.')
           close(ieout)
           CALL ERPFREE(ieout,ISTAT)
           CALL EPAGEND
@@ -2100,7 +2105,8 @@ C Take into account the location of the weather file.
       endif
 
       write(LCLIM,'(a)') lltmp(1:lnblnk(lltmp))
-      CALL CLMOPB(3,IER)     ! 3 - if exists use, otherwise create.
+      MY=.false.
+      CALL CLMOPB(MY,3,IER)     ! 3 - if exists use, otherwise create.
       if (CFVER.eq.0) RETURN ! New weather file, return.
       CALL CLMRDBMD(IER)
       IYEAR=ICYEAR
@@ -2108,6 +2114,8 @@ C Take into account the location of the weather file.
 C If unable to open the weather database, wait 3 seconds then
 C abort.
       if (IER.ne.0) then
+        call to_session
+     &    ('Not enough parameters/columns in weather file.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call edisp(iuout,
@@ -2493,7 +2501,7 @@ C actual longitude to get esp-r CLONG
 C Concatenate city state country to CFLOC.
         write(outs,'(5a)') city(1:lnblnk(city)),' ',
      &    provence(1:lnblnk(provence)),' ',country(1:lnblnk(country))
-        CFLOC=OUTS(1:42)
+        write(CFLOC,'(a)') OUTS(1:lnblnk(OUTS))
 
 C Set radiation flag to direct normal.
         IDNGH=0

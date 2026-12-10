@@ -1,0 +1,122 @@
+Results library: test.res; (Results 7m_poly_altgr15k test)
+Output period: 00:05 on 01/02/07 to 23:54 on 07/02/07  (STS=10m, OTS=10m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 end_z              0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  2 heater          1556.78    15.57   168.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  3 mid_z              0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  4 other_end_z        0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 
+    All             1556.8      7.8    168.        0.0      0.0      0.        0.0     0.0        0.0     0.0
+ 
+   168.0 hours when heating required in at least one zone.
+     0.0 hours when cooling required in at least one zone.
+ 
+ Causal energy breakdown (kWh) at air point for zone 1: end_z
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000    -246.442
+ Ventilation air load                66.642      -0.005
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             5.261      -5.271
+ Convection @ opaque surf: ext        0.634      -0.032
+ Convection @ opaque surf: ptn      169.228       0.000
+ Convection @ transp surf: ext        2.123     -10.147
+ Convection @ transp surf: ptn       18.009       0.000
+ No plant input/extract
+ Totals                             261.897    -261.897
+ 
+ Causal energy breakdown (kWh) at air point for zone 2: heater
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000      -0.654
+ Ventilation air load                 0.000       0.000
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.035      -0.035
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn        0.000   -1556.129
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant       1556.781       0.000
+ Totals                            1556.815   -1556.817
+ 
+ Causal energy breakdown (kWh) at air point for zone 3: mid_z
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -23.642
+ Ventilation air load                 0.000    -183.234
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             5.574      -5.582
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn      232.198       0.000
+ Convection @ transp surf: ext        0.000     -39.004
+ Convection @ transp surf: ptn       13.690       0.000
+ No plant input/extract
+ Totals                             251.463    -251.463
+ 
+ Causal energy breakdown (kWh) at air point for zone 4: other_end_z
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -17.408
+ Ventilation air load                 0.023     -63.222
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             1.943      -1.973
+ Convection @ opaque surf: ext        0.068      -0.001
+ Convection @ opaque surf: ptn      128.926       0.000
+ Convection @ transp surf: ext        0.000     -52.347
+ Convection @ transp surf: ptn        3.992       0.000
+ No plant input/extract
+ Totals                             134.951    -134.951
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+end_z                    12.3  07-Feb@14h04         7.5  02-Feb@23h54        8.84     0.688
+heater                   39.4  07-Feb@23h55        38.9  07-Feb@14h45       39.42     0.037
+mid_z                    13.6  07-Feb@14h15         9.7  03-Feb@00h04       10.72     0.572
+other_end_z              14.0  07-Feb@14h25         9.6  01-Feb@00h05       10.96     0.589
+ 
+All                      39.4     --                7.5     --              17.49     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+end_z                    81.3  04-Feb@11h15        49.1  07-Feb@18h04       68.08     6.859
+heater                    9.8  07-Feb@14h34         7.6  01-Feb@00h05        9.06     0.554
+mid_z                    68.6  04-Feb@11h35        42.3  07-Feb@14h34       58.60     5.582
+other_end_z              63.0  01-Feb@11h45        39.0  07-Feb@14h45       54.97     4.935
+ 
+All                      81.3     --                7.6     --              47.68     --
+ 
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+end_z               10349.758  07-Feb@13h04       0.000  01-Feb@00h05     558.740  1672.459
+heater                  0.000  01-Feb@00h05       0.000  01-Feb@00h05       0.000     0.000
+mid_z                6204.103  07-Feb@14h04       0.000  01-Feb@00h05     431.535  1059.716
+other_end_z          4535.438  07-Feb@13h55       0.000  01-Feb@00h05     328.647   794.194
+ 
+All                 10349.758     --              0.000     --            329.730     --
+ 

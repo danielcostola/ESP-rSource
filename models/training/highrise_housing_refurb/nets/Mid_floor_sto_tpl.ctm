@@ -1,0 +1,208 @@
+#ESP-r contaminant file
+../nets/Mid_floor_sto.3dafn #fluid flow file for which this file is defined
+SECTION_1
+#no. of contaminants,timesteps/hour
+    1      8
+SECTION_2
+#name and ambient concentrations (kg/kg) of contaminants
+occupants   
+0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423
+0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423
+#Number of source/sink models and model numbers
+  1 1                                                                                                                           
+SECTION_3
+#first order rate constants (if defined)
+SECTION_4
+#node based information for contaminant
+occupants   
+#node,node no.,initial conc.
+stair_left     1   0.000423
+A1_bed2        2   0.000423
+A1_bed1        3   0.000423
+A1_hall        4   0.000423
+A1_bath        5   0.000423
+A1_store       6   0.000423
+A1_kitchen     7   0.000423
+A1_liv         8   0.000423
+A2_hall        9   0.000423
+A2_bath       10   0.000423
+A2_kitchen    11   0.000423
+A2_bed        12   0.000423
+A2_living     13   0.000423
+A3_kitchen    14   0.000423
+A3_bath       15   0.000423
+A3_hall       16   0.000423
+A3_bedroom    17   0.000423
+A3_living     18   0.000423
+drying        19   0.000423
+refuse        20   0.000423
+lifts         21   0.000423
+left_galery   22   0.000423
+lobby         23   0.000423
+A4_hall       24   0.000423
+A4_bath       25   0.000423
+A4_kitchen    26   0.000423
+A4_bedroom    27   0.000423
+A4_lounge     28   0.000423
+right_wlk     29   0.000423
+stair_right   30   0.000423
+A6_bed2       31   0.000423
+A6_bed1       32   0.000423
+A6_hall       33   0.000423
+A6_bath       34   0.000423
+A6_store      35   0.000423
+A6_kitchen    36   0.000423
+A6_living     37   0.000423
+A5_hall       38   0.000423
+A5_bath       39   0.000423
+A5_kitchen    40   0.000423
+A5_bed        41   0.000423
+A5_living     42   0.000423
+A1_balc       43   0.000423
+A2_balc       44   0.000423
+A3_balc       45   0.000423
+A5_balc       46   0.000423
+A4_balc       47   0.000423
+A6_balc       48   0.000423
+case_A1_lng   49   0.000423
+core_A1_lng   50   0.000423
+case_A1_ha    51   0.000423
+core_A1_ha    52   0.000423
+case_A1_br1   53   0.000423
+core_A1_br1   54   0.000423
+case_A1_bed2  55   0.000423
+core_A1_bed2  56   0.000423
+case_A2_lng   57   0.000423
+core_A2_lng   58   0.000423
+case_A2_ha    59   0.000423
+core_A2_ha    60   0.000423
+case_A2_bed   61   0.000423
+core_A2_bed   62   0.000423
+case_A3_lng   63   0.000423
+core_A3_lng   64   0.000423
+case_A3_ha    65   0.000423
+core_A3_ha    66   0.000423
+case_A3_bed   67   0.000423
+core_A3_bed   68   0.000423
+case_A4_lng   69   0.000423
+core_A4_lng   70   0.000423
+case_A4_ha    71   0.000423
+core_A4_ha    72   0.000423
+case_A4_bed   73   0.000423
+core_A4_bed   74   0.000423
+case_A5_lng   75   0.000423
+core_A5_lng   76   0.000423
+case_A5_ha    77   0.000423
+core_A5_ha    78   0.000423
+case_A5_bed   79   0.000423
+core_A5_bed   80   0.000423
+case_A6_lng   81   0.000423
+core_A6_lng   82   0.000423
+case_A6_ha    83   0.000423
+core_A6_ha    84   0.000423
+case_A6_bed1  85   0.000423
+core_A6_bed1  86   0.000423
+case_A6_bed2  87   0.000423
+core_A6_bed2  88   0.000423
+SECTION_5
+#component based information
+#all filter efficiencies other than nought are listed
+   0 #no. of components having efficiency other than nought
+#contaminant name and no.,component,filter efficiency
+SECTION_6
+#source and sink models
+#number of sources and sinks
+  1
+# Source/sink name, number, type, supplementary data items
+source         1  6 -1.00000 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+SECTION_7
+#source/sink linkage with nodes
+#node,node no.,no. of source/sink models linked,model no.
+stair_left     1   1 1
+A1_bed2        2   1 1
+A1_bed1        3   1 1
+A1_hall        4   1 1
+A1_bath        5   1 1
+A1_store       6   1 1
+A1_kitchen     7   1 1
+A1_liv         8   1 1
+A2_hall        9   1 1
+A2_bath       10   1 1
+A2_kitchen    11   1 1
+A2_bed        12   1 1
+A2_living     13   1 1
+A3_kitchen    14   1 1
+A3_bath       15   1 1
+A3_hall       16   1 1
+A3_bedroom    17   1 1
+A3_living     18   1 1
+drying        19   1 1
+refuse        20   1 1
+lifts         21   1 1
+left_galery   22   1 1
+lobby         23   1 1
+A4_hall       24   1 1
+A4_bath       25   1 1
+A4_kitchen    26   1 1
+A4_bedroom    27   1 1
+A4_lounge     28   1 1
+right_wlk     29   1 1
+stair_right   30   1 1
+A6_bed2       31   1 1
+A6_bed1       32   1 1
+A6_hall       33   1 1
+A6_bath       34   1 1
+A6_store      35   1 1
+A6_kitchen    36   1 1
+A6_living     37   1 1
+A5_hall       38   1 1
+A5_bath       39   1 1
+A5_kitchen    40   1 1
+A5_bed        41   1 1
+A5_living     42   1 1
+A1_balc       43   1 1
+A2_balc       44   1 1
+A3_balc       45   1 1
+A5_balc       46   1 1
+A4_balc       47   1 1
+A6_balc       48   1 1
+case_A1_lng   49   1 1
+core_A1_lng   50   1 1
+case_A1_ha    51   1 1
+core_A1_ha    52   1 1
+case_A1_br1   53   1 1
+core_A1_br1   54   1 1
+case_A1_bed2  55   1 1
+core_A1_bed2  56   1 1
+case_A2_lng   57   1 1
+core_A2_lng   58   1 1
+case_A2_ha    59   1 1
+core_A2_ha    60   1 1
+case_A2_bed   61   1 1
+core_A2_bed   62   1 1
+case_A3_lng   63   1 1
+core_A3_lng   64   1 1
+case_A3_ha    65   1 1
+core_A3_ha    66   1 1
+case_A3_bed   67   1 1
+core_A3_bed   68   1 1
+case_A4_lng   69   1 1
+core_A4_lng   70   1 1
+case_A4_ha    71   1 1
+core_A4_ha    72   1 1
+case_A4_bed   73   1 1
+core_A4_bed   74   1 1
+case_A5_lng   75   1 1
+core_A5_lng   76   1 1
+case_A5_ha    77   1 1
+core_A5_ha    78   1 1
+case_A5_bed   79   1 1
+core_A5_bed   80   1 1
+case_A6_lng   81   1 1
+core_A6_lng   82   1 1
+case_A6_ha    83   1 1
+core_A6_ha    84   1 1
+case_A6_bed1  85   1 1
+core_A6_bed1  86   1 1
+case_A6_bed2  87   1 1
+core_A6_bed2  88   1 1

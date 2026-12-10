@@ -1,0 +1,60 @@
+Keystroke sequence for standard PIF file for selftest...
+
+* preferences
+d record
+b ON
+collector.pif
+-
+d enquire
+a summary
+h heat/cool
+a heating
+h
+b cooling
+b termperatures
+a drybulb
+b
+e resultant
+b
+d control pt
+f zone flux
+a infiltration
+f
+b ventilation
+k electric
+a real
+k
+b reactive
+j casual
+b convective
+j
+c radiant
+d solar
+a outside
+d
+c absorbed
+i RH
+j casual
+a all
+j
+d occupants
+j
+e lighting
+j
+f
+-
+f energy delivered
+h energy balance
+b
+b
+l monthly
+-
+-
+* preferences
+a OFF
+-
+-
+
+
+
+

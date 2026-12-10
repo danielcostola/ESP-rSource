@@ -1,0 +1,88 @@
+*connections for 7m_poly_altgr10ka
+*Date Wed Nov 22 07:57:03 2023
+     85  # number of connections
+   1   1   0   0   0  #    1 end in end_z is External
+   1   2   3   3   1  #    2 separator in end_z >|< end in mid_z
+   1   3   0   0   0  #    3 edge_b in end_z is External
+   1   4   0   0   0  #    4 edge_c in end_z is External
+   1   5   0   0   0  #    5 edge_d in end_z is External
+   1   6   0   0   0  #    6 edge_e in end_z is External
+   1   7   0   0   0  #    7 edge_f in end_z is External
+   1   8   0   0   0  #    8 edge_g in end_z is External
+   1   9   0   0   0  #    9 edge_h in end_z is External
+   1  10   0   0   0  #   10 ridge_l in end_z is External
+   1  11   0   0   0  #   11 ridge_r in end_z is External
+   1  12   0   0   0  #   12 edge_r_h in end_z is External
+   1  13   0   0   0  #   13 edge_r_g in end_z is External
+   1  14   0   0   0  #   14 edge_r_f in end_z is External
+   1  15   0   0   0  #   15 edge_r_e in end_z is External
+   1  16   0   0   0  #   16 edge_r_d in end_z is External
+   1  17   0   0   0  #   17 edge_r_c in end_z is External
+   1  18   0   0   0  #   18 edge_r_b in end_z is External
+   1  19   0   0   0  #   19 edge_r_a in end_z is External
+   1  20   3   2   6  #   20 base_r in end_z >|< upper_r in heater
+   1  21   3   2   4  #   21 base_l in end_z >|< upper_l in heater
+   1  22   0   0   0  #   22 edge_a in end_z is External
+   1  23   0   0   0  #   23 access_end in end_z is External
+   1  24   0   0   0  #   24 access_glz in end_z is External
+   1  25   0   0   0  #   25 access_door in end_z is External
+   1  26   3   3  23  #   26 access_mid in end_z >|< access_mid in mid_z
+   2   1   5   0   0  #   27 edge_front in heater is adiabatic
+   2   2   5   0   0  #   28 edge_r in heater is adiabatic
+   2   3   5   0   0  #   29 edge_left in heater is adiabatic
+   2   4   3   1  21  #   30 upper_l in heater >|< base_l in end_z
+   2   5   4   1   0  #   31 Base in heater >|< ground profile 1
+   2   6   3   1  20  #   32 upper_r in heater >|< base_r in end_z
+   2   7   5   0   0  #   33 edge_back in heater is adiabatic
+   2   8   3   3  21  #   34 upper_lc in heater >|< base_l in mid_z
+   2   9   3   4  21  #   35 upper_ld in heater >|< base_l in other_end_z
+   2  10   3   3  20  #   36 upper_rc in heater >|< base_r in mid_z
+   2  11   3   4  20  #   37 upper_rd in heater >|< base_r in other_end_z
+   3   1   3   1   2  #   38 end in mid_z >|< separator in end_z
+   3   2   3   4   1  #   39 separator_b in mid_z >|< fict_sep in other_end_z
+   3   3   0   0   0  #   40 edge_b in mid_z is External
+   3   4   0   0   0  #   41 edge_c in mid_z is External
+   3   5   0   0   0  #   42 edge_d in mid_z is External
+   3   6   0   0   0  #   43 edge_e in mid_z is External
+   3   7   0   0   0  #   44 edge_f in mid_z is External
+   3   8   0   0   0  #   45 edge_g in mid_z is External
+   3   9   0   0   0  #   46 edge_h in mid_z is External
+   3  10   0   0   0  #   47 ridge_l in mid_z is External
+   3  11   0   0   0  #   48 ridge_r in mid_z is External
+   3  12   0   0   0  #   49 edge_r_h in mid_z is External
+   3  13   0   0   0  #   50 edge_r_g in mid_z is External
+   3  14   0   0   0  #   51 edge_r_f in mid_z is External
+   3  15   0   0   0  #   52 edge_r_e in mid_z is External
+   3  16   0   0   0  #   53 edge_r_d in mid_z is External
+   3  17   0   0   0  #   54 edge_r_c in mid_z is External
+   3  18   0   0   0  #   55 edge_r_b in mid_z is External
+   3  19   0   0   0  #   56 edge_r_a in mid_z is External
+   3  20   3   2  10  #   57 base_r in mid_z >|< upper_rc in heater
+   3  21   3   2   8  #   58 base_l in mid_z >|< upper_lc in heater
+   3  22   0   0   0  #   59 edge_a in mid_z is External
+   3  23   3   1  26  #   60 access_mid in mid_z >|< access_mid in end_z
+   3  24   3   4  23  #   61 access_b_mid in mid_z >|< access_b_mid in other_end_z
+   4   1   3   3   2  #   62 fict_sep in other_end_z >|< separator_b in mid_z
+   4   2   0   0   0  #   63 other_end in other_end_z is External
+   4   3   0   0   0  #   64 edge_b in other_end_z is External
+   4   4   0   0   0  #   65 edge_c in other_end_z is External
+   4   5   0   0   0  #   66 edge_d in other_end_z is External
+   4   6   0   0   0  #   67 edge_e in other_end_z is External
+   4   7   0   0   0  #   68 edge_f in other_end_z is External
+   4   8   0   0   0  #   69 edge_g in other_end_z is External
+   4   9   0   0   0  #   70 edge_h in other_end_z is External
+   4  10   0   0   0  #   71 ridge_l in other_end_z is External
+   4  11   0   0   0  #   72 ridge_r in other_end_z is External
+   4  12   0   0   0  #   73 edge_r_h in other_end_z is External
+   4  13   0   0   0  #   74 edge_r_g in other_end_z is External
+   4  14   0   0   0  #   75 edge_r_f in other_end_z is External
+   4  15   0   0   0  #   76 edge_r_e in other_end_z is External
+   4  16   0   0   0  #   77 edge_r_d in other_end_z is External
+   4  17   0   0   0  #   78 edge_r_c in other_end_z is External
+   4  18   0   0   0  #   79 edge_r_b in other_end_z is External
+   4  19   0   0   0  #   80 edge_r_a in other_end_z is External
+   4  20   3   2  11  #   81 base_r in other_end_z >|< upper_rd in heater
+   4  21   3   2   9  #   82 base_l in other_end_z >|< upper_ld in heater
+   4  22   0   0   0  #   83 edge_a in other_end_z is External
+   4  23   3   3  24  #   84 access_b_mid in other_end_z >|< access_b_mid in mid_z
+   4  24   0   0   0  #   85 vent in other_end_z is External

@@ -123,6 +123,7 @@ C      cmp138s 3 node (ISV=20) Water 3-port diverter with flow balancing
 C      cmp139s 3 node (ISV=20) Flow Branch Water Diverter Junction - Relative Flow 
 C      cmp140s 3 node (ISV=20) Water 3-port Diverter Valve - Relative Flow
 C      cmp141s 2 node (ISV=20) Massless Diverter Valve
+C      cmp144s 1 node (ISV=21) AC cooling coil with flux determined by evaporator inlet conditions
 
 C ******************** MZSDAT ********************
 
@@ -436,7 +437,10 @@ C 2-node stratified storage tank model
          CALL stratified_tank_byp_static(IPCOMP)
       ELSE IF(ITYPE.EQ.143) THEN
          CALL CMP143S(IPCOMP)
-
+      ELSE IF(ITYPE.EQ.144) THEN
+         CALL CMP144S(IPCOMP)
+      ELSE IF(ITYPE.EQ.145) THEN
+         CALL CMP145S(IPCOMP)
       ELSE
         WRITE(IUOUT,*) ' No static template for component ',IPCOMP,ITYPE
         STOP ' MZSDAT: unresolvable error on component type'
@@ -457,8 +461,7 @@ C zones in the model.
       END
 
 C ******************** CMP01S ********************
-C
-C CMP01S establishes for a plant component with plant db code 10 ie.
+C Establishes for a plant component with plant db code 10 ie.
 C 1 node (ISV=21) AC  converging 2-leg junction
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
@@ -526,20 +529,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP02S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
@@ -560,13 +563,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP02S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -581,44 +584,42 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP02S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP02S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP03S ********************
-C
-C CMP03S establishes for a plant component with plant db code 30 ie.
+C Establishes for a plant component with plant db code 30 ie.
 C 1 node (ISV=21) AC  fan
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP03S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,6)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -634,13 +635,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP03S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -655,20 +656,18 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP03S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP03S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP04S ********************
-C
-C CMP04S establishes for a plant component with plant db code 40 ie.
+C Establishes for a plant component with plant db code 40 ie.
 C 1 node (ISV=21) AC  cooling coil & flux control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -676,24 +675,24 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP04S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Negate CDATA(?,1) as this component is a cooling coil
 C and CDATA(?,1) relates to the maximum cooling energy.
       CDATA(IPCOMP,1)=-CDATA(IPCOMP,1)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -708,13 +707,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP04S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -729,20 +728,18 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP04S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP04S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP05S ********************
-C
-C CMP05S establishes for a plant component with plant db code 50 ie.
+C Establishes for a plant component with plant db code 50 ie.
 C 1 node (ISV=21) AC  heating coil & flux control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -750,20 +747,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP05S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -778,13 +775,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP05S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -799,15 +796,14 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP05S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP05S: unresolvable error'
-C
+
       END
 
 C ******************** CMP06S ********************
@@ -877,27 +873,26 @@ C Error handling
       END
 
 C ******************** CMP07S ********************
-C
-C CMP07S establishes for a plant component with plant db code 70 ie.
+C Establishes for a plant component with plant db code 70 ie.
 C 1 node (ISV=21) AC  damper & flow ratio control
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       subroutine cmp07s(ipcomp)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -909,13 +904,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' cmp07s warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -940,27 +935,26 @@ C Error handling
       END
 
 C ******************** CMP08S ********************
-C
-C CMP08S establishes for a plant component with plant db code 80 ie.
+C Establishes for a plant component with plant db code 80 ie.
 C 1 node (ISV=21) AC flow diversion damper
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       subroutine cmp08s(ipcomp)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -972,13 +966,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' cmp08s warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1003,8 +997,7 @@ C Error handling
       END
       
 C ******************** CMP09S ********************
-C
-C CMP09S establishes for a plant component with plant db code 90 ie.
+C Establishes for a plant component with plant db code 90 ie.
 C 1 node (ISV=21) AC  cooling coil & water mass flow rate control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1012,15 +1005,15 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP09S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
@@ -1079,7 +1072,6 @@ C Error handling
       END
 
 C ******************** CMP10S ********************
-C
 C CMP10S establishes for a plant component with plant db code 100 ie.
 C 1 node (ISV=21) AC  cooling coil & water mass flow rate control
 C data derivable from the static manufacturers data already read from
@@ -1088,20 +1080,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP10S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
@@ -1109,7 +1101,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,4)=ADATA(IPCOMP,7)
       BDATA(IPCOMP,5)=ADATA(IPCOMP,8)
       BDATA(IPCOMP,6)=ADATA(IPCOMP,9)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1126,13 +1118,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP10S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1147,20 +1139,18 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP10S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP10S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP11S ********************
-C
-C CMP11S establishes for a plant component with plant db code 110 ie.
+C Establishes for a plant component with plant db code 110 ie.
 C 1 node (ISV=21) AC  heating coil & water mass flow rate control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1168,20 +1158,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP11S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
@@ -1189,7 +1179,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,4)=ADATA(IPCOMP,7)
       BDATA(IPCOMP,5)=ADATA(IPCOMP,8)
       BDATA(IPCOMP,6)=ADATA(IPCOMP,9)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1206,13 +1196,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP11S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1227,20 +1217,18 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP11S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP11S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP12S ********************
-C
-C CMP12S establishes for a plant component with plant db code 120 ie.
+C Establishes for a plant component with plant db code 120 ie.
 C 2 node (ISV=21) AC  plate heat exchanger
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1248,24 +1236,24 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP12S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1279,13 +1267,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP12S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 2 connections only, one per node, and both to air
       NCONS=2
       NCONPN=1
@@ -1302,21 +1290,19 @@ C Check component has 2 connections only, one per node, and both to air
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP12S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
       WRITE(IUOUT,*) '         ie ',NCONPN,' per node, and both to air'
       STOP ' CMP12S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP13S ********************
-C
-C CMP13S establishes for a plant component with plant db code 120 ie.
+C Establishes for a plant component with plant db code 120 ie.
 C 2 node (ISV=21) AC  basic heat exchanger model with moisture recovery
 C the model is based on a simple effectiveness calculation
 C data derivable from the static manufacturers data already read from
@@ -1325,7 +1311,7 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP13S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -1387,8 +1373,7 @@ C Error handling
       END
 
 C ******************** CMP14S ********************
-C
-C CMP14S establishes for a plant component with plant db code 120 ie.
+C Establishes for a plant component with plant db code 120 ie.
 C 2 node (ISV>20) Cooling tower model
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1396,21 +1381,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP14S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1422,13 +1406,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP14S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 2 connections only, one per node, and both to air
       NCONS=2
       NCONPN=1
@@ -1445,46 +1429,44 @@ C Check component has 2 connections only, one per node, and both to air
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP14S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
       WRITE(IUOUT,*) '         ie ',NCONPN,' per node, one to air'
       WRITE(IUOUT,*) '         and one to water'
       STOP ' CMP14S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP15S ********************
-C
-C CMP15S establishes for a plant component with plant db code 150 ie.
+C Establishes for a plant component with plant db code 150 ie.
 C 1 node (ISV=21) AC  fan with mass flow control
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP15S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,6)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1500,13 +1482,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP15S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1521,30 +1503,28 @@ C Check component has 1 connection only, to "moist air"
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP15S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
       STOP ' CMP03S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP20S ********************
-C
-C CMP20S establishes for a plant component with plant db code 200 ie.
+C Establishes for a plant component with plant db code 200 ie.
 C 1 node (ISV=20) WCH boiler & flux control
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP20S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
@@ -1553,7 +1533,7 @@ C
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1567,13 +1547,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP20S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1588,34 +1568,32 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP20S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP20S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP21S ********************
-C
-C CMP21S establishes for a plant component with plant db code 210 ie.
+C Establishes for a plant component with plant db code 210 ie.
 C 2 node (ISV=20) WCH radiator
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP21S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
@@ -1640,13 +1618,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP21S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1661,39 +1639,37 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP21S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP21S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP22S ********************
-C
-C CMP22S establishes for a plant component with plant db code 220 ie.
+C Establishes for a plant component with plant db code 220 ie.
 C 1 node (ISV=20) WCH pipe
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP22S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1705,13 +1681,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP22S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1726,39 +1702,37 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP22S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP22S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP23S ********************
-C
-C CMP23S establishes for a plant component with plant db code 230 ie.
+C Establishes for a plant component with plant db code 230 ie.
 C 1 node (ISV=20) WCH converging 2-leg junction
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP23S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1770,13 +1744,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP23S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 2 connections only, both to water
       NCONS=2
       DO 10 IPCONC=1,MPCONC
@@ -1791,44 +1765,42 @@ C Check component has 2 connections only, both to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP23S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP23S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP24S ********************
-C
-C CMP24S establishes for a plant component with plant db code 240 ie.
+C Establishes for a plant component with plant db code 240 ie.
 C 1 node (ISV=20) WCH pump
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP24S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,6)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1844,13 +1816,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP24S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1865,20 +1837,18 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP24S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP24S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP25S ********************
-C
-C CMP25S establishes for a plant component with plant db code 250 ie.
+C Establishes for a plant component with plant db code 250 ie.
 C C 2 node (ISV=20) WCH boiler with on/off control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1886,20 +1856,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP25S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,3)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,4)
@@ -1911,7 +1881,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,8)=ADATA(IPCOMP,10)
       BDATA(IPCOMP,9)=ADATA(IPCOMP,11)
       BDATA(IPCOMP,10)=ADATA(IPCOMP,12)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -1933,7 +1903,7 @@ C Check user specified number of controlled variables
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP25S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -1948,20 +1918,18 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP25S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP25S: unresolvable error'
-C
+
       END
 C
 C ******************** CMP26S ********************
-C
-C CMP26S establishes for a plant component with plant db code 260 ie.
+C Establishes for a plant component with plant db code 260 ie.
 C C 2 node (ISV=20) WCH boiler with aquastat control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -1969,20 +1937,20 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP26S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,3)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,4)
@@ -1999,7 +1967,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,13)=ADATA(IPCOMP,15)
       BDATA(IPCOMP,14)=ADATA(IPCOMP,16)
       BDATA(IPCOMP,15)=ADATA(IPCOMP,17)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -2015,13 +1983,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=2
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP26S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2036,34 +2004,32 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP26S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP26S: unresolvable error'
-C
+
       END
-C
+
 C ******************** CMP27S ********************
-C
-C CMP27S establishes for a plant component with plant db code 270 ie.
+C Establishes for a plant component with plant db code 270 ie.
 C 8 node (ISV=20) WCH radiator
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP27S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
@@ -2088,13 +2054,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP27S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2109,10 +2075,9 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP27S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
@@ -2121,14 +2086,13 @@ C Error handling
       END
 
 C ******************** CMP28S ********************
-C
-C CMP28S establishes for a plant component with plant db code 280 ie.
+C Establishes for a plant component with plant db code 280 ie.
 C 1 node (ISV=29) Oil-filled electric panel radiator
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP28S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -2181,25 +2145,26 @@ C Error handling
       END
 
 C ******************** CMP29S ********************
-C CMP29S establishes for a plant component with plant db code 280 ie.
+C Establishes for a plant component with plant db code 280 ie.
 C 1 node (ISV=20) WCH flow control valve
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
+
       subroutine cmp29s(ipcomp)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -2211,13 +2176,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' cmp29s warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "water"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2242,8 +2207,7 @@ C Error handling
       END
 
 C ******************** CMP30S ********************
-
-C CMP30S establishes for a plant component with plant db code 300 ie.
+C Establishes for a plant component with plant db code 300 ie.
 C 1 node (ISV=20) water cooler & flux control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2264,11 +2228,11 @@ C corresponding coefficient generator routine
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Negate CDATA(?,1) as this component is a water cooler
 C and CDATA(?,1) relates to the maximum cooling energy.
       CDATA(IPCOMP,1)=-CDATA(IPCOMP,1)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -2283,13 +2247,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP30S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to "moist air"
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2315,8 +2279,7 @@ C Error handling.
 
       END
 C ******************** CMP31S ********************
-C
-C CMP31S establishes for a plant component with plant db code 310 ie.
+C Establishes for a plant component with plant db code 310 ie.
 C C 2 node (ISV=20) WCH calorifier
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2324,27 +2287,27 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP31S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,6)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,7)
       BDATA(IPCOMP,4)=ADATA(IPCOMP,8)
 
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -2358,13 +2321,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP31S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 2 connections only, to water
       NCONS=2
       DO 10 IPCONC=1,MPCONC
@@ -2379,20 +2342,18 @@ C Check component has 2 connections only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP31S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP31S: unresolvable error'
-C
+
       END
 
 C ******************** CMP32S ********************
-C
-C CMP32S establishes for a plant component with plant db code 320 ie.
+C Establishes for a plant component with plant db code 320 ie.
 C 2 node (ISV>20) WCH generic liquid/liquid heat exchanger
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2400,10 +2361,10 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 represents water              (ISV=20)
 C node 2 represents water              (ISV=20)
-C
+
       SUBROUTINE CMP32S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -2457,7 +2418,7 @@ C Check component has 2 connections only, one per node, and both to water
       END IF
    10 CONTINUE
       return
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP32S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
@@ -2469,8 +2430,7 @@ C Error handling
       END
 C
 C ******************** CMP33S ********************
-C
-C CMP33S establishes for a plant component with plant db code 330 ie.
+C Establishes for a plant component with plant db code 330 ie.
 C 2 node (ISV>20) WCH generic gas/liquid heat exchanger
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2478,10 +2438,10 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 represents gas                (ISV=21)
 C node 2 represents water              (ISV=20)
-C
+
       SUBROUTINE CMP33S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -2535,7 +2495,7 @@ C Check component has 2 connections only, one per node, and both to water
       END IF
    10 CONTINUE
       return
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP33S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
@@ -2547,8 +2507,7 @@ C Error handling
       END
 C
 C ******************** CMP34S ********************
-C
-C CMP34S establishes for a plant component with plant db code 340 ie.
+C Establishes for a plant component with plant db code 340 ie.
 C 3 node (ISV>20) WCH
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2560,7 +2519,7 @@ C
 C node 1 represents water              (ISV=20) (2 connections)
 C node 2 represents gas                (ISV=21) (1 connection)
 C node 3 represents gas                (ISV=21)
-C
+
       SUBROUTINE CMP34S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -2625,7 +2584,7 @@ C Check component has at least two connections.
    20 CONTINUE
 
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP34S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be 2 or 3 connection(s)'
@@ -2637,22 +2596,21 @@ C Error handling
       END
 C
 C ******************** CMP35S ********************
-C
-C CMP35S establishes for a plant component with plant db code 350 ie.
+C Establishes for a plant component with plant db code 350 ie.
 C 2 node (ISV=20) WCH basic radiator
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP35S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
@@ -2677,13 +2635,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP35S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2698,20 +2656,18 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+      
 C Error handling
   990 WRITE(IUOUT,*) ' CMP35S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP35S: unresolvable error'
-C
+
       END
 
 C ******************** CMP36S ********************
-C
-C CMP36S establishes for a plant component with plant db code 360 ie.
+C Establishes for a plant component with plant db code 360 ie.
 C 2 node (ISV>19) WCH reversible heat pump 
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -2719,10 +2675,10 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 part of component in contact with water loop (ISV=20)
 C node 2 part of component in moist air stream (ISV=21)
-C
+
       SUBROUTINE CMP36S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -2780,7 +2736,7 @@ C air (node 2)
       END IF
    10 CONTINUE
       return
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP36S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
@@ -2793,18 +2749,17 @@ C Error handling
 
 
 C ******************** CMP37S ********************
-C
-C CMP37S establishes for a plant component with plant db code 370 ie.
+C Establishes for a plant component with plant db code 370 ie.
 C 1 node (ISV=20) WCH air or evaporatively cooled heat rejection device
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP37S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
@@ -2832,13 +2787,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP37S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -2853,40 +2808,38 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP37S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMPS: unresolvable error'
-C
+
       END
-C 
+
 
 C ******************** CMP38S ********************
-C
-C CMP38S establishes for a plant component with plant db code 380 ie.
+C Establishes for a plant component with plant db code 380 ie.
 C 1 node (ISV=20) WCH converging multi-leg junction
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP38S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4) 
@@ -2904,13 +2857,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP38S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has N connections, all to water
       NCONS=NINT(BDATA(IPCOMP,1))
       DO 10 IPCONC=1,MPCONC
@@ -2925,45 +2878,43 @@ C Check component has N connections, all to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP38S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP38S: unresolvable error'
-C
+
       END
-C
+
      
 C ******************** CMP39S ********************
-C
-C CMP39S establishes for a plant component with plant db code 390 ie.
+C Establishes for a plant component with plant db code 390 ie.
 C 1 node (ISV=20) WCH pump with mass flow control
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP39S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,4)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,6)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -2979,13 +2930,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP39S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -3000,21 +2951,19 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP39S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP39S: unresolvable error'
-C
+
       END
-C
+
 
 C ******************** CMP40S ********************
-
-C CMP40S establishes for a plant component with plant db code 400 ie.
+C Establishes for a plant component with plant db code 400 ie.
 C 3 node (ISV>19) AC  cooling coil fed by WCH system
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -3022,24 +2971,24 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 represents solid material (ISV=29)
 C node 2 represents air            (ISV=21)
 C node 3 represents water          (ISV=20)
-C
+
       SUBROUTINE CMP40S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,6)
@@ -3048,7 +2997,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,5)=ADATA(IPCOMP,9)
       BDATA(IPCOMP,6)=ADATA(IPCOMP,10)
       BDATA(IPCOMP,7)=ADATA(IPCOMP,11)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -3063,13 +3012,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP40S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1st connection to "moist air"
 C                     2nd connection to water
       NCONS=2
@@ -3088,22 +3037,19 @@ C                     2nd connection to water
       END IF
    10 CONTINUE
 
-C
-C
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP40S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
       WRITE(IUOUT,*) '         ie  1st connection to air'
       WRITE(IUOUT,*) '             2nd connection to water'
       STOP ' CMP40S: unresolvable error'
-C
+
       END
 C
 C ******************** CMP41S ********************
-C
-C CMP41S establishes for a plant component with plant db code 410 ie.
+C Establishes for a plant component with plant db code 410 ie.
 C 3 node (ISV>19) AC  heating coil fed by WCH system
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -3111,31 +3057,31 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 represents solid material (ISV=29)
 C node 2 represents air            (ISV=21)
 C node 3 represents water          (ISV=20)
-C
+
       SUBROUTINE CMP41S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,5)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,6)
       BDATA(IPCOMP,3)=ADATA(IPCOMP,7)
       BDATA(IPCOMP,4)=ADATA(IPCOMP,8)
       BDATA(IPCOMP,5)=ADATA(IPCOMP,9)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -3150,7 +3096,7 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
@@ -3174,22 +3120,20 @@ C                     2nd connection to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP41S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s)'
       WRITE(IUOUT,*) '         ie  1st connection to air'
       WRITE(IUOUT,*) '             2nd connection to water'
       STOP ' CMP41S: unresolvable error'
-C
+
       END
 
 C ******************** CMP42S ********************
-
-C CMP42S establishes for a plant component with plant db code 420 ie.
+C Establishes for a plant component with plant db code 420 ie.
 C C 2 node (ISV=20) modulating WCH boiler with on/off control
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -3197,11 +3141,11 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP42S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
@@ -3209,7 +3153,7 @@ C
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
      &             ICONDX(MPCOM,MNODEC,MPCONC)
-C
+
 C Establish static data derivable from the data read from database
       BDATA(IPCOMP,1)=ADATA(IPCOMP,3)
       BDATA(IPCOMP,2)=ADATA(IPCOMP,4)
@@ -3232,7 +3176,7 @@ C Establish static data derivable from the data read from database
       BDATA(IPCOMP,19)=ADATA(IPCOMP,21)
       BDATA(IPCOMP,20)=ADATA(IPCOMP,22)
       BDATA(IPCOMP,21)=ADATA(IPCOMP,23)
-C
+
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
          WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
@@ -3249,13 +3193,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP42S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -3270,21 +3214,19 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP42S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
       STOP ' CMP42S: unresolvable error'
-C
+
       END
-C
+
       
 C ******************** CMP43S ********************
-C
-C CMP43S establishes for a plant component with plant db code 430 ie.
+C Establishes for a plant component with plant db code 430 ie.
 C 2 node (ISV>20) AC  cooling coil fed by WCH system
 C data derivable from the static manufacturers data already read from
 C the database and saves it in the static data common block, and also
@@ -3292,10 +3234,10 @@ C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
 C node 1 represents solid&air material (ISV=21)
 C node 2 represents water              (ISV=20)
-C
+
       SUBROUTINE CMP43S(IPCOMP)
 #include "plant.h"
 #include "building.h"
@@ -3371,22 +3313,21 @@ C Error handling
       END
 
 C ******************** CMP44S ********************
-C
-C CMP44S establishes for a plant component with plant db code 440 ie.
+C Establishes for a plant component with plant db code 440 ie.
 C 2 node (ISV=20) WCH basic radiator
 C whether the specified number of controlled variables is OK, and also
 C whether the number of connections to this component is correct
 C and whether the connected nodes are of a type as expected by the
 C corresponding coefficient generator routine
-C
+
       SUBROUTINE CMP44S(IPCOMP)
 #include "plant.h"
 #include "building.h"
-C
+
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/TC/ITC,ICNT
       COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
-C
+
       COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
       COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
       COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
@@ -3411,13 +3352,13 @@ C Trace output
             IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
          END IF
       END IF
-C
+
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*) ' CMP44S warning: user specified wrong number',
      &                ' of controlled variables'
-C
+
 C Check component has 1 connection only, to water
       NCONS=1
       DO 10 IPCONC=1,MPCONC
@@ -3432,10 +3373,9 @@ C Check component has 1 connection only, to water
          GOTO 990
       END IF
    10 CONTINUE
-C
-C
+
       RETURN
-C
+
 C Error handling
   990 WRITE(IUOUT,*) ' CMP44S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
@@ -3524,97 +3464,60 @@ C Initialise parameters
 
 C Assign variables to be used in coeff generator. 
 C ADATA: 
-C Mass of component (solids+liquid) (kg)
-      CompMass=ADATA(IPCOMP,1)
-C Mass weighted average specific heat node (J/kgK)
-      AveSpHt=ADATA(IPCOMP,2)
-C UA modulus for component (W/K)
-      UAMod=ADATA(IPCOMP,3)
+      CompMass=ADATA(IPCOMP,1)   ! Mass of component (solids+liquid) (kg)
+      AveSpHt=ADATA(IPCOMP,2)    ! Mass weighted average specific heat node (J/kgK)
+      UAMod=ADATA(IPCOMP,3)      ! UA modulus for component (W/K)
 
 C BDATA: 
 C COP model [1- fixed 2 - modified Carnot efficiency; 3- cubic polynomial]
       COPModel=NINT(BDATA(IPCOMP,1))
+      COPa0=BDATA(IPCOMP,2)      ! COP empirical coef a0 (or fixed COP, or Eff. modifier)
+      COPa1=BDATA(IPCOMP,3)      ! COP empirical coefficient a1 [Ti]
+      COPa2=BDATA(IPCOMP,4)      ! COP empirical coefficient a2 [Ti^2]
+      COPa3=BDATA(IPCOMP,5)      ! COP empirical coefficient a3 [Ti^3]
 
-C COP empirical coefficient a0 (or fixed COP, or Eff. modifier)
-      COPa0=BDATA(IPCOMP,2)
-
-C COP empirical coefficient a1 [Ti]
-      COPa1=BDATA(IPCOMP,3)
-
-C COP empirical coefficient a2 [Ti^2]
-      COPa2=BDATA(IPCOMP,4)
-
-C COP empirical coefficient a3 [Ti^3]
-      COPa3=BDATA(IPCOMP,5)
-
-C Compressor model (W) 
-      CompModel=NINT(BDATA(IPCOMP,6))
-
-C Comp empirical coefficient a0 (or fixed COP, or Eff. modifier)
-      Compa0=BDATA(IPCOMP,7)
-
-C Comp empirical coefficient a1 
-      Compa1=BDATA(IPCOMP,8)
-
-C Comp empirical coefficient a2 
-      Compa2=BDATA(IPCOMP,9)
-
-C Comp empirical coefficient a3 
-      Compa3=BDATA(IPCOMP,10)
+C Compressor model (W) 1- fixed, 2- 1000.*(C0+(C1*Ta)+(C2*Td)), 3- exponential.
+      CompModel=NINT(BDATA(IPCOMP,6))  ! Compressor model (W) 
+      Compa0=BDATA(IPCOMP,7)     ! Comp empirical coef a0 (or fixed COP, or Eff. modifier)
+      Compa1=BDATA(IPCOMP,8)     ! Comp empirical coefficient a1 
+      Compa2=BDATA(IPCOMP,9)     ! Comp empirical coefficient a2
+      Compa3=BDATA(IPCOMP,10)    ! Comp empirical coefficient a3 
 C ****
-C Compressor pf (-)
-      CompressPf=BDATA(IPCOMP,11)
+      CompressPf=BDATA(IPCOMP,11)! Compressor pf (-)
       IF(CompressPf.LT.SMALL)THEN
         WRITE(OUTS,'(a)')'Error in ASHP: comp pf is close to zero!'
         CALL EDISP(IUOUT,OUTS)
         STOP
-      
       ENDIF
 
-C Pump rating (W)
-      PumpRating=BDATA(IPCOMP,12)
-
-C Pump pf (-)
-      PumpPf=BDATA(IPCOMP,13)
-
-C Flowrate at rated pump power (l/s)
-      RatedFlow=BDATA(IPCOMP,14)
+      PumpRating=BDATA(IPCOMP,12) ! Pump rating (W)
+      PumpPf=BDATA(IPCOMP,13)     ! Pump pf (-)
+      RatedFlow=BDATA(IPCOMP,14)  ! Flowrate at rated pump power (l/s)
       IF(RatedFlow.LT.SMALL)THEN
         WRITE(OUTS,'(a)')'Error in ASHP: rated flow is close to zero!'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
 
-C Fan rating (W)
-      FanRating=BDATA(IPCOMP,15)
-
-C Fan power factor (-)
-      FanPf=BDATA(IPCOMP,16)
+      FanRating=BDATA(IPCOMP,15)  ! Fan rating (W)
+      FanPf=BDATA(IPCOMP,16)      ! Fan power factor (-)
       IF(FanPf.LT.SMALL)THEN
         WRITE(OUTS,'(a)')'Error in ASHP: fan pf is close to zero!'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
 
-C Controller power (W)
-      CtlRating=BDATA(IPCOMP,17)
-
-C Controller power factor (W)
-      CtlPf=BDATA(IPCOMP,18)
+      CtlRating=BDATA(IPCOMP,17)  ! Controller power (W)
+      CtlPf=BDATA(IPCOMP,18)      ! Controller power factor (W)
       IF(CtlPf.LT.SMALL)THEN
         WRITE(OUTS,'(a)')'Error in ASHP: ctl pf is close to zero!'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
 
-C To max (degC)
-      ToutMax=BDATA(IPCOMP,19)
-
-C Ti max (degC)
-      TinMax=BDATA(IPCOMP,20)
-
-C Defrost cycle trigger ambient temp (degC)
-      DefrostT=BDATA(IPCOMP,21)
+      ToutMax=BDATA(IPCOMP,19)     ! To max (degC) seems not to be used.
+      TinMax=BDATA(IPCOMP,20)      ! Ti max (degC)
+      DefrostT=BDATA(IPCOMP,21)    ! Defrost cycle trigger ambient temp (degC)
 
 C Defrost cycle time calc (0-no defrost 1-user def 2-f(RH))
       DefrostCalc=NINT(BDATA(IPCOMP,22))
@@ -3622,46 +3525,31 @@ C Defrost cycle time calc (0-no defrost 1-user def 2-f(RH))
 C Defrost cycle  calc coefficient b1 or fixed defrost time (-)
       Defrostb0=BDATA(IPCOMP,23)
 
-C Defrost cycle  calc coefficient b2 (-)
-      Defrostb1=BDATA(IPCOMP,24)
+      Defrostb1=BDATA(IPCOMP,24)      ! Defrost cycle  calc coefficient b2 (-)
+      DefrostLockout=BDATA(IPCOMP,25) ! Defrost cycle  lockout time (mins)
+      DefrostMinTime=BDATA(IPCOMP,26) ! Min defrost time (mins)
+      DefrostMaxTime=BDATA(IPCOMP,27) ! Max defrost time (mins)
 
-C Defrost cycle  lockout time (mins)
-      DefrostLockout=BDATA(IPCOMP,25)
-
-C Min defrost time (mins)
-      DefrostMinTime=BDATA(IPCOMP,26)
-
-C Max defrost time (mins)
-      DefrostMaxTime=BDATA(IPCOMP,27)
-
-C AmbientTemp compensation on/off
+C AmbientTemp compensation on/off.
       AmbientTempComp=NINT(BDATA(IPCOMP,28))
 
-C Nominal water return temperature (Deg C)
-      NomRetT=BDATA(IPCOMP,29)
+      NomRetT=BDATA(IPCOMP,29)        ! Nominal water return temperature (Deg C)
       IF(NomRetT.GE.TinMax)THEN
         WRITE(OUTS,'(a)')'Error in ASHP Tnom => Tin max'
         call EDISP(IUOUT,OUTS)
         STOP
       ENDIF
 
-C Nominal water return deadband (Deg C)
-      NomRetTDeadB=BDATA(IPCOMP,30)
+      NomRetTDeadB=BDATA(IPCOMP,30)   ! Nominal water return deadband (Deg C)
       IF((NomRetT+0.5*(NomRetTDeadB)).GE.TinMax)THEN
         WRITE(OUTS,'(a)')'Error in ASHP Tnom + TdeadB < Tin max'
         call EDISP(IUOUT,OUTS)
         STOP
       ENDIF
 
-C Ambient temperature for temp compensation start [Deg C]
-      TempCompS=BDATA(IPCOMP,31)
-
-C Ambient temperature for temp compensation end [Deg C]
-      TempCompE=BDATA(IPCOMP,32)
-
-C Temp compensation gradient (-)
-      TempCompc0=BDATA(IPCOMP,33)
-
+      TempCompS=BDATA(IPCOMP,31)  ! Ambient temperature for temp compensation start [C]
+      TempCompE=BDATA(IPCOMP,32)  ! Ambient temperature for temp compensation end [C]
+      TempCompc0=BDATA(IPCOMP,33) ! Temp compensation gradient (-)
 
 C Trace output
       IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
@@ -6132,11 +6020,375 @@ C                     2nd connection to air
    10 CONTINUE
       RETURN
 
-C
 C Error handling
   990 WRITE(IUOUT,*) ' CMP99S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' 1st to water 2nd to'
       WRITE(IUOUT,*) '         ambient.'
       STOP ' CMP99S: unresolvable error'
-C
+      END
+
+C ******************** CMP144S ********************
+C Establishes for a plant component with plant db code 144 ie.
+C 1 node (ISV=21) AC  cooling coil & ON OFF control
+C data derivable from the static manufacturers data already read from
+C the database and saves it in the static data common block, and also
+C whether the specified number of controlled variables is OK, and also
+C whether the number of connections to this component is correct
+C and whether the connected nodes are of a type as expected by the
+C corresponding coefficient generator routine
+
+      SUBROUTINE CMP144S(IPCOMP)
+#include "plant.h"
+#include "building.h"
+
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      COMMON/TC/ITC,ICNT
+      COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
+      COMMON/C13PS/NPMCOE,NPNOD,NPMTYP
+
+      COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
+      COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
+      COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
+     &             ICONDX(MPCOM,MNODEC,MPCONC)
+
+      COMMON/ATPRES/PATMOS
+      COMMON/WBULBO/IOPT
+      
+      REAL :: fRatio
+
+C First check that plant simulation is TYPE 3 (Energy+2 phase).
+      IF(NPMTYP .NE. 3)THEN
+         WRITE(IUOUT,*) ' CMP144S: Plant simulation type ',NPMTYP,
+     &    ' is not supported for this component.'
+         WRITE(IUOUT,*) ' Must be Type 3 (Energy + 2 phase).'
+         STOP ' CMP144S: unresolvable error'
+      ENDIF
+
+C Establish static data derivable from the data read from database.
+      NITMS=23
+      DO 5 I=1,NITMS-3
+          BDATA(IPCOMP,I)=ADATA(IPCOMP,I+3)
+  5   CONTINUE
+
+C Validate the static data.
+      IF(BDATA(IPCOMP,1)<= 0.) THEN
+          WRITE(IUOUT,*) ' CMP144S: Capacity ',BDATA(IPCOMP,1),
+     &                '. Must be greater than zero.'
+          STOP ' CMP144S: unresolvable error'
+      ELSEIF(BDATA(IPCOMP,2)<= 0. .OR.BDATA(IPCOMP,2)> 1.)THEN
+          WRITE(IUOUT,*) ' CMP144S: SHR ',BDATA(IPCOMP,2),
+     &                ' is outside valid range of 0 to 1.'
+          STOP ' CMP144S: unresolvable error'
+      ELSEIF(BDATA(IPCOMP,3)<= 0.)THEN
+          WRITE(IUOUT,*) ' CMP144S: COP ',BDATA(IPCOMP,3),
+     &                ' cannot be less than or equal to zero.'
+          STOP ' CMP144S: unresolvable error'
+      ELSEIF(BDATA(IPCOMP,4)<= 0.)THEN
+          WRITE(IUOUT,*) ' CMP144S: Rated flow ',BDATA(IPCOMP,4),
+     &                ' cannot be less than or equal to zero.'
+          STOP ' CMP144S: unresolvable error'
+      ENDIF
+C Check the validity of the curves
+      CALL validateCMP144Sinput(IPCOMP)
+C Check the rated flow versus capacity ratio
+      fRatio=BDATA(IPCOMP,4)/BDATA(IPCOMP,1)
+      IF(fRatio<0.00004027 .OR. fRatio>0.00006041) ! From Coil:Cooling:DX:SingleSpeed documentation
+     &    WRITE(IUOUT,*) ' CMP144S warning: flow to capacity ',
+     &            'ratio outside typical range. ', fRatio
+
+C Determine the rated bypass factor and coil geometry parameter
+      CALL getBypassFactorCMP144(IPCOMP)
+
+C Trace output
+      IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
+         WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
+         WRITE(ITU,*) ' 1 node (ISV=21) AC  cooling coil &',
+     &                ' empirical performance'
+         NITMS=3
+         WRITE(ITU,*) ' ADATA ',(ADATA(IPCOMP,J),J=1,NITMS)
+         NITMS=20
+         WRITE(ITU,*) ' BDATA ',(BDATA(IPCOMP,J),J=1,NITMS)
+         NITMS=1
+         WRITE(ITU,*) ' CDATA ',(CDATA(IPCOMP,J),J=1,NITMS)
+         IF(ITU.EQ.IUOUT) THEN
+            IX1=(IPCOMP/5)*5
+            IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
+         END IF
+      END IF
+
+C Check user specified number of controlled variables
+      NCITM=1
+      IF(NCI(IPCOMP).NE.NCITM)
+     &   WRITE(ITU,*) ' CMP144S warning: user specified wrong number',
+     &                ' of controlled variables'
+
+C Check component has 1 connection only, to "moist air"
+      NCONS=1
+      DO 10 IPCONC=1,MPCONC
+      IPCON=ICONDX(IPCOMP,1,IPCONC)
+      IF(IPCONC.LE.NCONS) THEN
+         IF(IPCON.EQ.0) THEN
+            GOTO 990
+         ELSE IF(ICONTP(IPCON).NE.21) THEN
+            GOTO 990
+         END IF
+      ELSE IF(IPCON.NE.0) THEN
+         GOTO 990
+      END IF
+   10 CONTINUE
+
+      RETURN
+
+C Error handling
+  990 WRITE(IUOUT,*) ' CMP144S: connection error for component ',IPCOMP
+      WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
+      STOP ' CMP144S: unresolvable error'
+
+      END
+      
+      SUBROUTINE validateCMP144Sinput(IPCOMP)
+#include "plant.h"
+#include "building.h"
+
+      COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+      INTEGER, INTENT(IN) :: IPCOMP
+      REAL :: fFactor
+      LOGICAL :: CLOSEA
+      REAL, PARAMETER :: twb = 19.4, tdb = 35.0 ! AHRI test conditions
+
+C Check Total cooling capacity modifier curve
+      fFactor=BDATA(IPCOMP,5)+(BDATA(IPCOMP,6)*twb)+
+     &   (BDATA(IPCOMP,7)*(twb**2.0))+(BDATA(IPCOMP,8)*tdb)+
+     &   (BDATA(IPCOMP,9)*(tdb**2.0))+(BDATA(IPCOMP,10)*1.)+
+     &   (BDATA(IPCOMP,11)*1.)+(BDATA(IPCOMP,12)*twb*tdb)
+      CALL ECLOSE(fFactor,1.,0.05,CLOSEA)
+      IF(.NOT.CLOSEA)
+     &   WRITE(IUOUT,*) ' CMP144S warning: Total cooling capacity',
+     &       ' modifier does not equal 1 at test conditions. ',fFactor
+
+C Check Energy input ratio modifier curve
+      fFactor=BDATA(IPCOMP,13)+(BDATA(IPCOMP,14)*twb)+
+     &   (BDATA(IPCOMP,15)*(twb**2.0))+(BDATA(IPCOMP,16)*tdb)+
+     &   (BDATA(IPCOMP,17)*(tdb**2.0))+(BDATA(IPCOMP,18)*1.)+
+     &   (BDATA(IPCOMP,19)*1.)+(BDATA(IPCOMP,20)*twb*tdb)
+      CALL ECLOSE(fFactor,1.,0.05,CLOSEA)
+      IF(.NOT.CLOSEA)
+     &   WRITE(IUOUT,*) ' CMP144S warning: Energy input ratio',
+     &       ' modifier does not equal 1 at test conditions. ',fFactor
+      
+      END
+
+
+      SUBROUTINE getBypassFactorCMP144(IPCOMP)
+#include "plant.h"
+#include "building.h"
+
+      COMMON/PDBDT/ADATA(MPCOM,MADATA),BDATA(MPCOM,MBDATA)
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+      INTEGER, INTENT(IN) :: IPCOMP
+      REAL :: fSlopeRated
+      REAL :: fSHRrated, fQtotRated, fQsensRated, fQlatRated
+      REAL :: fFlowRated, fCpIn, fCpOut, fEnthIn, fEnthOut
+      REAL :: fEnthADP
+      REAL :: fTdbOut   ! Coil outlet drybulb temperature [oC]
+      REAL :: fRHOut    ! Coil outlet relative humidity
+      REAL :: fWOut     ! humidity ratio of outlet air [kg_w/kg_a]
+      REAL :: fWadp     ! humidity ratio at apparatus dewpoint [kg_w/kg_a]
+      REAL :: fTadp     ! Drybulb temperature at apparatus dewpoint [oC]
+      REAL :: fBFrated     ! Bypass factor at rated conditions
+      REAL :: fAo   ! Coil geometry parameter
+      REAL :: fHTinWout   ! Coil geometry parameter
+C     FUNCTION DECLARATIONS
+      REAL :: HUMRT1, ENTHP2, PCRH2
+
+C     ITERATION VARIABLES
+      REAL :: fFuncOne, fFuncTwo, fTOne, fTTwo, fWOne, fWTwo, fErrApp
+      INTEGER :: iIter
+      
+      REAL, PARAMETER :: fTwbIn = 19.4, fTdbIn = 26.7, fWIn = 0.01112 ! AHRI/ASHRAE test conditions
+      REAL, PARAMETER :: fSpecVolIn = 0.849, fHeatVap = 2.47E6 ! AHRI/ASHRAE test conditions
+      REAL, PARAMETER :: fDelta=10E-6 ! Perturbation value for modified secant method
+      REAL, PARAMETER :: fErrStop=0.000005 ! Error stopping criteria
+      INTEGER, PARAMETER :: iItermax=100 ! Maximum number of iterations
+      
+      ! Load the rated data
+      fQtotRated = BDATA(IPCOMP,1) ! Pull in the rated total cooling capacity [W] from BDATA
+      fSHRrated = BDATA(IPCOMP,2) ! Pull in the SHR rated value from BDATA
+      fFlowRated = BDATA(IPCOMP,4) ! Pull in the rated flow rate value [m3/s] from BDATA
+      fQsensRated = fQtotRated * fSHRrated ! Sensible capacity at rated conditions [W]
+      fQlatRated = fQtotRated - fQsensRated ! Latent capacity at rated conditions [W]
+
+      ! Determine the humidity ratio at the outlet using latent cooling
+      ! See ASHRAE 37-2009
+      fWOut = fWIn-(fQlatRated*fSpecVolIn)/(fFlowRated*fHeatVap)
+
+      ! Determine outlet temperature
+      fCpIn = 1005.+(1805.*fWIn)  ! Inlet air specific heat [J/kg_da K]
+      fCpOut = 1005.+(1805.*fWOut)  ! Inlet air specific heat [J/kg_da K]
+      fTdbOut = ((fCpIn*fTdbIn)-((fSpecVolIn*fQsensRated)/fFlowRated))/
+     &              fCpOut
+      ! Determine the outlet relative humidity
+      fRHOut = PCRH2(fTdbOut,fWOut,1013.25)
+      If(fRHOut>100.) Then
+         WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+     &                'Calculated outlet relative humidity above 100.'
+         WRITE(IUOUT,*) ' Combination of rated flow rate, total ',
+     &                'cooling, and SHR yields exit conditions '
+         WRITE(IUOUT,*) ' above saturation curve. Possible fix is to ',
+     &                'reduce rated total, increase rated'
+         WRITE(IUOUT,*)'flow, or reduce SHR.'
+         fEnthOut = ENTHP2(fTdbIn,fWIn)*1000.
+     &         -((fSpecVolIn*fQtotRated)/fFlowRated)
+         fTsatOut = TSATH0((fEnthOut/1000.),1013.25)
+         If(fTdbOut<fTsatOut)Then
+            fTdbOut = fTsatOut+0.1
+            fWOut = ((fEnthOut/1000.)+0.026-
+     &               (fTdbOut*1.006))/(2501.+
+     &               (1.805*fTdbOut))
+            fHTinWout = ENTHP2(fTdbIn,fWOut)*1000.
+            WRITE(IUOUT,*) ' getBypassFactorCMP144: adjusting SHR: ', 
+     &                     fSHRrated
+            fSHRrated = (fHTinWout-fEnthOut)/((fSpecVolIn*fQtotRated)/
+     &                   fFlowRated)
+            WRITE(IUOUT,*) ' new rated SHR: ', fSHRrated
+            BDATA(IPCOMP,2) = fSHRrated
+         EndIf
+      EndIf
+      ! Compute the slope rated
+      fSlopeRated = (fWIn-fWOut)/(fTdbIn-fTdbOut)
+
+      ! Search along the saturation curve to find the ADP using the Modified
+      ! Secant Method
+      fTOne = fTdbOut ! Take the outlet drybulb as the initial guess
+      iIter = 1
+      fErrApp = fErrStop+1.
+      findADP: DO while (fErrApp>fErrStop .AND. iIter < iItermax)
+         ! Point one function value
+         fWOne = HUMRT1(fTOne,100.,1013.25,2) ! PATMOS not initialized, use standard pressure
+         fFuncOne = fSlopeRated-((fWIn-fWOne)/(fTdbIn-fTOne))
+         
+         ! Point two function value
+         fTTwo = fTOne+(fDelta*fTOne)
+         fWTwo = HUMRT1(fTTwo,100.,1013.25,2)
+         fFuncTwo = fSlopeRated-((fWIn-fWTwo)/(fTdbIn-fTTwo))
+         
+         ! Update guess for Tadp
+         fTadp = fTOne-((fDelta*fTOne*fFuncOne)/(fFuncTwo-fFuncOne))
+         ! Check to see if temperature is rational
+         IF(fTadp <= -273) THEN
+            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+     &                'Bypass iterated to below absolute zero.'
+          STOP ' CMP135S: unresolvable error'
+         ELSEIF(fTadp>50.) THEN
+            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+     &                'Bypass iterated to above 50 oC.'
+          STOP ' CMP135S: unresolvable error'
+         ENDIF
+         ! Get the approximate error
+         fErrApp = abs((fTadp-fTOne)/fTadp)
+         iIter = iIter+1
+         fTOne = fTadp
+         IF(iIter == iItermax) THEN
+            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+     &                'Max iterations exceed.'
+            WRITE(IUOUT,*) ' The rated SHR:',fSHRrated, 
+     &                ' may be causing this. The line defined by the ',
+     &                'coil rated inlet air conditions and rated ',
+     &                'SHR must intersect the saturation curve.'
+            WRITE(IUOUT,*) ' If the rated SHR is too low then the ', 
+     &                'intersection may not occur and the bypass ',
+     &                'calc will not converge.'
+            STOP ' CMP135S: unresolvable error'
+         ENDIF
+      ENDDO findADP
+      
+      ! Retrieve Enthaplies at inlet, outlet, and ADP
+      fEnthIn = ENTHP2(fTdbIn,fWIn) ! [kJ/kg]
+      fEnthOut = ENTHP2(fTdbOut,fWOut)
+      fWadp = HUMRT1(fTadp,100.,1013.25,2)
+      fEnthADP = ENTHP2(fTadp,fWadp)
+      
+      ! Compute the bypass factor at rated conditions
+      fBFrated = (fEnthOut-fEnthADP)/(fEnthIn-fEnthADP)
+      IF(fBFrated<0) Then
+         WRITE(IUOUT,*) ' getBypassFactorCMP144: bypass factor ',
+     &         fBFrated, ' is less than zero.'
+         fBFrated=0. 
+         STOP ' CMP135S: unresolvable error'
+      ELSEIF(fBFrated>1.) Then
+         fBFrated = 1.
+      ENDIF
+      
+      ! Compute the coil geometry parameter
+      IF(fBFrated > 0.) THEN
+         fAo = -1*(fFlowRated/fSpecVolIn)*LOG(fBFrated)
+      ELSE
+         fAo = 0.
+      ENDIF
+      BDATA(IPCOMP,21) = fAo ! Store at end of BDATA for later retrieval
+
+      end subroutine getBypassFactorCMP144
+
+C ******************** CMP145S ********************
+C Establishes for a plant component with plant db code 1360 i.e.
+C 1 node (ISV>21)     moist air flow source
+C whether the specified number of controlled variables is OK, and also
+C whether the number of connections to this component is correct
+C and whether the connected nodes are of a type as expected by the
+C corresponding coefficient generator routine
+
+      SUBROUTINE CMP145S(IPCOMP)
+#include "plant.h"
+#include "building.h"
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      COMMON/TC/ITC,ICNT
+      COMMON/TRACE/ITCF,ITRACE(MTRACE),IZNTRC(MCOM),ITU
+
+      COMMON/C9/NPCOMP,NCI(MPCOM),CDATA(MPCOM,MMISCD)
+      COMMON/PCOND/CONVAR(MPCON,MCONVR),ICONTP(MPCON),
+     &             ICONDX(MPCOM,MNODEC,MPCONC)
+
+C Trace output.
+      IF(ITC.GT.0.AND.ITRACE(35).NE.0) THEN
+         WRITE(ITU,*) ' Component ',IPCOMP,' pre-simulation data for a:'
+         WRITE(ITU,*) ' 1 node (ISV>21) moist air flow source'
+         IF(ITU.EQ.IUOUT) THEN
+            IX1=(IPCOMP/5)*5
+            IF(IX1.EQ.IPCOMP.OR.IPCOMP.EQ.NPCOMP) call epagew
+         END IF
+      END IF
+
+C Check user specified number of controlled variables.
+      NCITM=3
+      IF(NCI(IPCOMP).NE.NCITM)
+     &   WRITE(ITU,*) ' CMP145S warning: user specified wrong number',
+     &                ' of controlled variables'
+
+C Check component has 1 connection only, to 'moist air'.
+      NCONS=1
+      DO 10 IPCONC=1,MPCONC
+      IPCON=ICONDX(IPCOMP,1,IPCONC)
+      IF(IPCON.GT.0)THEN
+        IF(IPCONC.LE.NCONS) THEN
+            IF(IPCON.EQ.0) THEN
+                GOTO 990
+            ELSE IF(ICONTP(IPCON).NE.21) THEN
+                GOTO 990
+            END IF
+        ELSE IF(IPCON.NE.0) THEN
+            GOTO 990
+        END IF
+      ENDIF
+   10 CONTINUE
+
+      RETURN
+
+C Error handling
+  990 WRITE(IUOUT,*) ' CMP145S: connection error for component ',IPCOMP
+      WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
+      STOP ' CMP145S: unresolvable error'
+
       END

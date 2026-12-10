@@ -1,0 +1,2783 @@
+*SELFTEST
+*help	The models contained in the following sections demonstrate
+*help	performance differences between two ESP-r versions.
+*help   
+*help	It is possible to run individual tests or multiple selections.
+*help   Please ensure relevant model and report folders exist!
+*help   Edit entries to match ESP-r distribution locations.
+*bin_path_std /home/jon/esp-r_std/bin/
+*bin_path_tst /opt/esp-r/bin/
+*model_path  /opt/esp-r/validation/selftest/
+*report_path_std /opt/esp-r/validation/selftest/std_reports/
+*report_path_tst /opt/esp-r/validation/selftest/tst_reports/
+*tollerance 1.0
+*verbose YES
+*output FILE /opt/esp-r/validation/selftest/all_self.txt
+*label  -- standard tester models --
+*item	
+*group	basic and detailed AIM
+*help	A set of models demonstrating ESP-r's functionality.
+*item
+*name	basic_AIM_MAX
+*cfg	basic_AIM_MAX.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    basic_AIM.pif
+*res    results.bres
+*rep    basic_AIM_MAX_test_s4.dat
+*sum    basic_AIM_MAX_test_s4.summary
+*item
+*name	basic_AIM_MAX_S5
+*cfg	basic_AIM_MAX.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_AIM_MAX_test_s5.summary
+*h3k    basic_AIM_MAX_test_s5.h3k
+*item
+*name	basic_AIM_MIN
+*cfg	basic_AIM_MIN.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    basic_AIM.pif
+*res    results.bres
+*rep    basic_AIM_MIN_test_s4.dat
+*sum    basic_AIM_MIN_test_s4.summary
+*item
+*name	basic_AIM_MIN_S5
+*cfg	basic_AIM_MIN.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_AIM_MIN_test_s5.summary
+*h3k    basic_AIM_MIN_test_s5.h3k
+*item
+*name	basic_AIM_reference
+*cfg	basic_AIM_reference.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    basic_AIM.pif
+*res    results.bres
+*rep    basic_AIM_reference_test_s4.dat
+*sum    basic_AIM_reference_test_s4.summary
+*item
+*name	basic_AIM_reference_S5
+*cfg	basic_AIM_reference.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_AIM_reference_test_s5.summary
+*h3k    basic_AIM_reference_test_s5.h3k
+*item
+*name	basic_AIM_TIGHT
+*cfg	basic_AIM_TIGHT.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    basic_AIM.pif
+*res    results.bres
+*rep    basic_AIM_TIGHT_test_s4.dat
+*sum    basic_AIM_TIGHT_test_s4.summary
+*item
+*name	basic_AIM_TIGHT_S5
+*cfg	basic_AIM_TIGHT.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_AIM_TIGHT_test_s5.summary
+*h3k    basic_AIM_TIGHT_test_s5.h3k
+*item
+*name	detailed_AIM_MAX
+*cfg	detailed_AIM_MAX.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_MAX_test_s4.dat
+*sum    detailed_AIM_MAX_test_s4.summary
+*item
+*name	detailed_AIM_MAX_S5
+*cfg	detailed_AIM_MAX.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_MAX_test_s5.summary
+*h3k    detailed_AIM_MAX_test_s5.h3k
+*item
+*name	detailed_AIM_MAX_ver1
+*cfg	detailed_AIM_MAX_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_MAX_ver1_test_s4.dat
+*sum    detailed_AIM_MAX_ver1_test_s4.summary
+*item
+*name	detailed_AIM_MAX_ver1_S5
+*cfg	detailed_AIM_MAX_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_MAX_ver1_test_s5.summary
+*h3k    detailed_AIM_MAX_ver1_test_s5.h3k
+*item
+*name	detailed_AIM_MIN
+*cfg	detailed_AIM_MIN.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_MIN_test_s4.dat
+*sum    detailed_AIM_MIN_test_s4.summary
+*item
+*name	detailed_AIM_MIN_S5
+*cfg	detailed_AIM_MIN.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_MIN_test_s5.summary
+*h3k    detailed_AIM_MIN_test_s5.h3k
+*item
+*name	detailed_AIM_MIN-V1
+*cfg	detailed_AIM_MIN_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_MIN_ver1_test_s4.dat
+*sum    detailed_AIM_MIN_ver1_test_s4.summary
+*item
+*name	detailed_AIM_MIN_V1_S5
+*cfg	detailed_AIM_MIN_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_MIN_ver1_test_s5.summary
+*h3k    detailed_AIM_MIN_ver1_test_s5.h3k
+*item
+*name	detailed_AIM_TIGHT
+*cfg	detailed_AIM_TIGHT.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_TIGHT_test_s4.dat
+*sum    detailed_AIM_TIGHT_test_s4.summary
+*item
+*name	detailed_AIM_TIGHT_S5
+*cfg	detailed_AIM_TIGHT.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_TIGHT_test_s5.summary
+*h3k    detailed_AIM_TIGHT_test_s5.h3k
+*item
+*name	detailed_AIM_TIGHT_v1
+*cfg	detailed_AIM_TIGHT_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_TIGHT_ver1_test_s4.dat
+*sum    detailed_AIM_TIGHT_ver1_test_s4.summary
+*item
+*name	detailed_AIM_TIGHT_v1_S5
+*cfg	detailed_AIM_TIGHT_ver1.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_TIGHT_ver1_test_s5.summary
+*h3k    detailed_AIM_TIGHT_ver1_test_s5.h3k
+*item
+*name	detailed_AIM_reference
+*cfg	detailed_AIM_reference.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s4
+*PIF    detailed_AIM.pif
+*res    results.bres
+*rep    detailed_AIM_reference_test_s4.dat
+*sum    detailed_AIM_reference_test_s4.summary
+*item
+*name	detailed_AIM_ref_S5
+*cfg	detailed_AIM_reference.cfg
+*root	alberta_infil/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_AIM_reference_test_s5.summary
+*h3k    detailed_AIM_reference_test_s5.h3k
+*item
+*name	window_control_s4
+*cfg	bld_simple.cfg
+*root	window_control/cfg/
+*SPS    test_s4
+*PIF    window.pif
+*res    results.res
+*rep    window_control_s4.dat
+*sum    window_control_s4.summary
+*item
+*name	window_control_s5
+*cfg	bld_simple.cfg
+*root	window_control/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.res
+*sum    window_control_s5.summary
+*h3k    window_control_s5.h3k
+#
+*item	
+*group	basic and detailed basesimp
+*help	A set of models demonstrating ESP-r's functionality.
+*item
+*name	basic_BSM_MAX
+*cfg	basic_BSM_MAX.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    basic_BSM.pif
+*res    results.bres
+*rep    basic_BSM_MAX_test_s4.dat
+*sum    basic_BSM_MAX_test_s4.summary
+*item
+*name	basic_BSM_MAX_S5
+*cfg	basic_BSM_MAX.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_BSM_MAX_test_s5.summary
+*h3k    basic_BSM_MAX_test_s5.h3k
+*item
+*name	basic_BSM_MIN
+*cfg	basic_BSM_MIN.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    basic_BSM.pif
+*res    results.bres
+*rep    basic_BSM_MIN_test_s4.dat
+*sum    basic_BSM_MIN_test_s4.summary
+*item
+*name	basic_BSM_MIN_S5
+*cfg	basic_BSM_MIN.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_BSM_MIN_test_s5.summary
+*h3k    basic_BSM_MIN_test_s5.h3k
+*item
+*name	basic_BSM_reference
+*cfg	basic_BSM_reference.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    basic_BSM.pif
+*res    results.bres
+*rep    basic_BSM_reference_test_s4.dat
+*sum    basic_BSM_reference_test_s4.summary
+*item
+*name	basic_BSM_reference_S5
+*cfg	basic_BSM_reference.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_BSM_reference_test_s5.summary
+*h3k    basic_BSM_reference_test_s5.h3k
+*item
+*name	basic_BSM_MAX_MM
+*cfg	basic_BSM_MAX_MooreModel.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    basic_BSM.pif
+*res    results.bres
+*rep    basic_BSM_MAX_MooreModel_test_s4.dat
+*sum    basic_BSM_MAX_MooreModel_test_s4.summary
+*item
+*name	basic_BSM_MAX_MM_S5
+*cfg	basic_BSM_MAX_MooreModel.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    basic_BSM_MAX_MooreModel_test_s5.summary
+*h3k    basic_BSM_MAX_MooreModel_test_s5.h3k
+*item
+*name	detailed_BSM_MAX
+*cfg	detailed_BSM_MAX.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    detailed_BSM.pif
+*res    results.bres
+*rep    detailed_BSM_MAX_test_s4.dat
+*sum    detailed_BSM_MAX_test_s4.summary
+*item
+*name	detailed_BSM_MAX_S5
+*cfg	detailed_BSM_MAX.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_BSM_MAX_test_s5.summary
+*h3k    detailed_BSM_MAX_test_s5.h3k
+*item
+*name	detailed_BSM_MIN
+*cfg	detailed_BSM_MIN.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    detailed_BSM.pif
+*res    results.bres
+*rep    detailed_BSM_MIN_test_s4.dat
+*sum    detailed_BSM_MIN_test_s4.summary
+*item
+*name	detailed_BSM_MIN_S5
+*cfg	detailed_BSM_MIN.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_BSM_MIN_test_s5.summary
+*h3k    detailed_BSM_MIN_test_s5.h3k
+*item
+*name	detailed_BSM_reference
+*cfg	detailed_BSM_reference.cfg
+*root	basesimp/cfg/
+*SPS    test_s4
+*PIF    detailed_BSM.pif
+*res    results.bres
+*rep    detailed_BSM_reference_test_s4.dat
+*sum    detailed_BSM_reference_test_s4.summary
+*item
+*name	detailed_BSM_reference_S5
+*cfg	detailed_BSM_reference.cfg
+*root	basesimp/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    detailed_BSM_reference_test_s5.summary
+*h3k    detailed_BSM_reference_test_s5.h3k
+#
+*item	
+*group	CCHT basic and detailed house
+*help	A set of models demonstrating ESP-r's functionality.
+*item
+*name	basic_ctl_winter
+*cfg	basic_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    basic_win_sl4_ts1.pif
+*res    results.bres
+*rep    basic_ctl_win_sl4.dat
+*sum    basic_ctl_win_sl4.summary
+*item
+*name	basic_ctl_summer
+*cfg	basic_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    basic_sum_sl4_ts1.pif
+*res    results.bres
+*rep    basic_ctl_sum_sl4.dat
+*sum    basic_ctl_sum_sl4.summary
+*item
+*name	basic_ctl_annual
+*cfg	basic_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    basic_ann_sl4_ts1.pif
+*res    results.bres
+*rep    basic_ctl_ann_sl4.dat
+*sum    basic_ctl_ann_sl4.summary
+*item
+*name	basic_ctl_winter_S5
+*cfg	basic_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    basic_ctl_win_sl5.summary
+*h3k    basic_ctl_win_sl5.h3k
+*item
+*name	basic_ctl_summer_S5
+*cfg	basic_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    basic_ctl_sum_sl5.summary
+*h3k    basic_ctl_sum_sl5.h3k
+*item
+*name	basic_no_ctl_winter
+*cfg	basic_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    basic_win_sl4_ts1.pif
+*res    results.bres
+*rep    basic_no_ctl_win_sl4.dat
+*sum    basic_no_ctl_win_sl4.summary
+*item
+*name	basic_no_ctl_summer
+*cfg	basic_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    basic_sum_sl4_ts1.pif
+*res    results.bres
+*rep    basic_no_ctl_sum_sl4.dat
+*sum    basic_no_ctl_sum_sl4.summary
+*item
+*name	basic_no_ctl_annual
+*cfg	basic_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    basic_ann_sl4_ts1.pif
+*res    results.bres
+*rep    basic_no_ctl_ann_sl4.dat
+*sum    basic_no_ctl_ann_sl4.summary
+*item
+*name	basic_no_ctl_winter_S5
+*cfg	basic_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    basic_no_ctl_win_sl5.summary
+*h3k    basic_no_ctl_win_sl5.h3k
+*item
+*name	basic_no_ctl_summer_S5
+*cfg	basic_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    basic_no_ctl_sum_sl5.summary
+*h3k    basic_no_ctl_sum_sl5.h3k
+*item
+*name	detailed_ctl_winter
+*cfg	detailed_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    detailed_win_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_ctl_win_sl4.dat
+*sum    detailed_ctl_win_sl4.summary
+*item
+*name	detailed_ctl_summer
+*cfg	detailed_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    detailed_sum_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_ctl_sum_sl4.dat
+*sum    detailed_ctl_sum_sl4.summary
+*item
+*name	detailed_ctl_annual
+*cfg	detailed_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    detailed_ann_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_ctl_ann_sl4.dat
+*sum    detailed_ctl_ann_sl4.summary
+*item
+*name	detailed_ctl_winter_S5
+*cfg	detailed_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_ctl_win_sl5.summary
+*h3k    detailed_ctl_win_sl5.h3k
+*item
+*name	detailed_ctl_summer_S5
+*cfg	detailed_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_ctl_sum_sl5.summary
+*h3k    detailed_ctl_sum_sl5.h3k
+*item
+*name	detailed_no_ctl_winter
+*cfg	detailed_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    detailed_win_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_win_sl4.dat
+*sum    detailed_no_ctl_win_sl4.summary
+*item
+*name	detailed_no_ctl_summer
+*cfg	detailed_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    detailed_sum_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_sum_sl4.dat
+*sum    detailed_no_ctl_sum_sl4.summary
+*item
+*name	detailed_no_ctl_annual
+*cfg	detailed_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    detailed_ann_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_ann_sl4.dat
+*sum    detailed_no_ctl_ann_sl4.summary
+*item
+*name	detailed_no_ctl_winter_S5
+*cfg	detailed_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_no_ctl_win_sl5.summary
+*h3k    detailed_no_ctl_win_sl5.h3k
+*item
+*name	detailed_no_ctl_summer_S5
+*cfg	detailed_no_ctl.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_no_ctl_sum_sl5.summary
+*h3k    detailed_no_ctl_sum_sl5.h3k
+*item
+*name	detailed_no_ctl_gns_winter
+*cfg	detailed_no_ctl_no_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    detailed_win_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_no_gains_win_sl4.dat
+*sum    detailed_no_ctl_no_gains_win_sl4.summary
+*item
+*name	detailed_no_ctl_no_gains_summer
+*cfg	detailed_no_ctl_no_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    detailed_sum_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_no_gains_sum_sl4.dat
+*sum    detailed_no_ctl_no_gains_sum_sl4.summary
+*item
+*name	detailed_no_ctl_gns_annual
+*cfg	detailed_no_ctl_no_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    detailed_ann_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_no_ctl_no_gains_ann_sl4.dat
+*sum    detailed_no_ctl_no_gains_ann_sl4.summary
+*item
+*name	detailed_no_ctl_gns_win_S5
+*cfg	detailed_no_ctl_no_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_no_ctl_no_gains_win_sl5.summary
+*h3k    detailed_no_ctl_no_gains_win_sl5.h3k
+*item
+*name	detailed_no_ctl_gns_sum_S5
+*cfg	detailed_no_ctl_no_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_no_ctl_no_gains_sum_sl5.summary
+*h3k    detailed_no_ctl_no_gains_sum_sl5.h3k
+*item
+*name	detailed_airflow_winter
+*cfg	detailed_airflow.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    detailed_win_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_win_sl4.dat
+*sum    detailed_airflow_win_sl4.summary
+*item
+*name	detailed_airflow_summer
+*cfg	detailed_airflow.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    detailed_sum_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_sum_sl4.dat
+*sum    detailed_airflow_sum_sl4.summary
+*item
+*name	detailed_airflow_annual
+*cfg	detailed_airflow.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    detailed_ann_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_ann_sl4.dat
+*sum    detailed_airflow_ann_sl4.summary
+*item
+*name	detailed_airflow_winter_S5
+*cfg	detailed_airflow.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_airflow_win_sl5.summary
+*h3k    detailed_airflow_win_sl5.h3k
+*item
+*name	detailed_airflow_summer_S5
+*cfg	detailed_airflow.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_airflow_sum_sl5.summary
+*h3k    detailed_airflow_sum_sl5.h3k
+*item
+*name	detailed_airflow_gains_winter
+*cfg	detailed_airflow_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl4_ts1
+*PIF    detailed_win_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_gains_win_sl4.dat
+*sum    detailed_airflow_gains_win_sl4.summary
+*item
+*name	detailed_airflow_gains_summer
+*cfg	detailed_airflow_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl4_ts1
+*PIF    detailed_sum_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_gains_sum_sl4.dat
+*sum    detailed_airflow_gains_sum_sl4.summary
+*item
+*name	detailed_airflow_gains_annual
+*cfg	detailed_airflow_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    ann_sl4_ts1
+*PIF    detailed_ann_sl4_ts1.pif
+*res    results.bres
+*rep    detailed_airflow_gains_ann_sl4.dat
+*sum    detailed_airflow_gains_ann_sl4.summary
+*item
+*name	detailed_airflow_gains_winter_S5
+*cfg	detailed_airflow_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    win_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_airflow_gains_win_sl5.summary
+*h3k    detailed_airflow_gains_win_sl5.h3k
+*item
+*name	detailed_airflow_gains_summer_S5
+*cfg	detailed_airflow_gains.cfg
+*root	ccht_benchmark/cfg/
+*SPS    sum_sl5_ts1
+*PIF    SL5
+*res    results.bres
+*sum    detailed_airflow_gains_sum_sl5.summary
+*h3k    detailed_airflow_gains_sum_sl5.h3k
+*item
+*name	multi-year_legacy_assessment_S5
+*cfg	multi_year_simulations_legacy.cfg
+*root	multi_year_simulations/cfg/
+*SPS    test
+*PIF    SL5
+*res    results.bres
+*sum    multi-year_legacy_assessment_sl5.summary
+*h3k    multi-year_legacy_assessment_sl5.h3k
+*item
+*name	multi-year_assessment_S5
+*cfg	multi_year_simulations.cfg
+*root	multi_year_simulations/cfg/
+*SPS    test
+*PIF    SL5
+*res    results.bres
+*sum    multi-year_assessment_sl5.summary
+*h3k    multi-year_assessment_sl5.h3k
+*item
+*name	h3kreports_s4
+*cfg	save_to_disk.cfg
+*root	h3kreports/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    h3kreports_s4.dat
+*sum    h3kreports_s4.summary
+*item
+*name	h3kreports_S5
+*cfg	save_to_disk.cfg
+*root	h3kreports/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    h3kreports_s5.summary
+*h3k    h3kreports_s5.h3k
+#
+*item
+*group	complex fenistration (CFC) & PV
+*help	Focus on CFC representations of blinds drapes insect screens as well as PV.
+*item
+*name	CFC_venetian_blinds_S4
+*cfg	complex_fenestration_VBD.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    CFC_venetian_blinds_s4.dat
+*sum    CFC_venetian_blinds_s4.summary
+*item
+*name	CFC_venetian_blinds_S5
+*cfg	complex_fenestration_VBD.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    CFC_venetian_blinds_s5.summary
+*h3k    CFC_venetian_blinds_s5.h3k
+*item
+*name	CFC_roller_blinds_S4
+*cfg	complex_fenestration_RLD.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    CFC_roller_blinds_s4.dat
+*sum    CFC_roller_blinds_s4.summary
+*item
+*name	CFC_roller_blinds_S5
+*cfg	complex_fenestration_RLD.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    CFC_roller_blinds_s5.summary
+*h3k    CFC_roller_blinds_s5.h3k
+*item
+*name	CFC_drapes_S4
+*cfg	complex_fenestration_DRP.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    CFC_drapes_s4.dat
+*sum    CFC_drapes_s4.summary
+*item
+*name	CFC_drapes_S5
+*cfg	complex_fenestration_DRP.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    CFC_drapes_s5.summary
+*h3k    CFC_drapes_s5.h3k
+*item
+*name	CFC_imptd_venetian_blinds_S4
+*cfg	complex_fenestration.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    CFC_imptd_venetian_blinds_s4.dat
+*sum    CFC_imptd_venetian_blinds_s4.summary
+*item
+*name	CFC_imptd_venetian_blinds_S5
+*cfg	complex_fenestration.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    CFC_imptd_venetian_blinds_s5.summary
+*h3k    CFC_imptd_venetian_blinds_s5.h3k
+*item
+*name	CFC_insect_screens_S4
+*cfg	complex_fenestration_BUG.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    CFC_insect_screens_s4.dat
+*sum    CFC_insect_screens_s4.summary
+*item
+*name	CFC_insect_screens_S5
+*cfg	complex_fenestration_BUG.cfg
+*root	complex_fenestration/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    CFC_insect_screens_s5.summary
+*h3k    CFC_insect_screens_s5.h3k
+*item
+*name	PV_panel_pyrano_S4
+*cfg	pv_2000Glo.cfg
+*root	pv_example/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    PV_panel_pyrano_s4.dat
+*sum    PV_panel_pyrano_s4.summary
+*item
+*name	PV_panel_pyrano_S5
+*cfg	pv_2000Glo.cfg
+*root	pv_example/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    PV_panel_pyrano_s5.summary
+*h3k    PV_panel_pyrano_s5.h3k
+*item
+*name	bld_PVTest2_S4
+*cfg	PVTest2.cfg
+*root	bld_PV/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    bld_PVTest2_s4.dat
+*sum    bld_PVTest2_s4.summary
+*item
+*name	bld_PVTest2_S5
+*cfg	PVTest2.cfg
+*root	bld_PV/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    bld_PVTest2_s5.summary
+*h3k    bld_PVTest2_s5.h3k
+#
+*item	
+*group	idealized HVAC
+*help	A set of models demonstrating ESP-r's functionality.
+*item
+*name	ashp_bb_cont_win_s4
+*cfg	ashp_baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ashp_baseboard_cont_win_sl4.dat
+*sum    ashp_baseboard_cont_win_sl4.summary
+*item
+*name	ashp_bb_cont_sum_s4
+*cfg	ashp_baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ashp_baseboard_cont_sum_sl4.dat
+*sum    ashp_baseboard_cont_sum_sl4.summary
+*item
+*name	ashp_bb_cont_win_s5
+*cfg	ashp_baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_baseboard_cont_win_sl5.summary
+*h3k    ashp_baseboard_cont_win_sl5.h3k
+*item
+*name	ashp_bb_cont_sum_s5
+*cfg	ashp_baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_baseboard_cont_sum_sl5.summary
+*h3k    ashp_baseboard_cont_sum_sl5.h3k
+*item
+*name	ashp_bl_au_no-cap_win_s4
+*cfg	ashp_boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ashp_bl_au_no-cap_win_s4.dat
+*sum    ashp_bl_au_no-cap_win_s4.summary
+*item
+*name	ashp_bl_au_no-cap_sum_s4
+*cfg	ashp_boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ashp_bl_au_no-cap_sum_sl4.dat
+*sum    ashp_bl_au_no-cap_sum_sl4.summary
+*item
+*name	ashp_bl_au_no-cap_win_s5
+*cfg	ashp_boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_bl_au_no-cap_win_sl5.summary
+*h3k    ashp_bl_au_no-cap_win_sl5.h3k
+*item
+*name	ashp_bl_au_no-cap_sum_s5
+*cfg	ashp_boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_bl_au_no-cap_sum_sl5.summary
+*h3k    ashp_bl_au_no-cap_sum_sl5.h3k
+*item
+*name	ashp_cl_au_conv_win_s4
+*cfg	ashp_cool_auto_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ashp_cl_au_conv_win_s4.dat
+*sum    ashp_cl_au_conv_win_s4.summary
+*item
+*name	ashp_cl_au_conv_sum_s4
+*cfg	ashp_cool_auto_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ashp_cl_au_conv_sum_sl4.dat
+*sum    ashp_cl_au_conv_sum_sl4.summary
+*item
+*name	ashp_cl_au_conv_win_s5
+*cfg	ashp_cool_auto_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_cl_au_conv_win_sl5.summary
+*h3k    ashp_cl_au_conv_win_sl5.h3k
+*item
+*name	ashp_cl_au_conv_sum_s5
+*cfg	ashp_cool_auto_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_cl_au_conv_sum_sl5.summary
+*h3k    ashp_cl_au_conv_sum_sl5.h3k
+*item
+*name	ashp_cl_cont_conv_win_s4
+*cfg	ashp_cool_cont_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ashp_cl_cont_conv_win_s4.dat
+*sum    ashp_cl_cont_conv_win_s4.summary
+*item
+*name	ashp_cl_cont_conv_sum_s4
+*cfg	ashp_cool_cont_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ashp_cl_cont_conv_sum_sl4.dat
+*sum    ashp_cl_cont_conv_sum_sl4.summary
+*item
+*name	ashp_cl_cont_conv_win_s5
+*cfg	ashp_cool_cont_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_cl_cont_conv_win_sl5.summary
+*h3k    ashp_cl_cont_conv_win_sl5.h3k
+*item
+*name	ashp_cl_cont_conv_sum_s5
+*cfg	ashp_cool_cont_conv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_cl_cont_conv_sum_sl5.summary
+*h3k    ashp_cl_cont_conv_sum_sl5.h3k
+*item
+*name	ashp_furn_au_balv_win_s4
+*cfg	ashp_furnace_auto_balv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ashp_furn_au_balv_win_s4.dat
+*sum    ashp_furn_au_balv_win_s4.summary
+*item
+*name	ashp_furn_au_balv_sum_s4
+*cfg	ashp_furnace_auto_balv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ashp_furn_au_balv_sum_sl4.dat
+*sum    ashp_furn_au_balv_sum_sl4.summary
+*item
+*name	ashp_furn_au_balv_win_s5
+*cfg	ashp_furnace_auto_balv.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_furn_au_balv_win_sl5.summary
+*h3k    ashp_furn_au_balv_win_sl5.h3k
+*item
+*name	ashp_furn_au_balv_sum_s5
+*cfg	ashp_furnace_auto_balv.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ashp_furn_au_balv_sum_sl5.summary
+*h3k    ashp_furn_au_balv_sum_sl5.h3k
+*item
+*name	bb_auto_win_s4
+*cfg	baseboard_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bb_auto_win_s4.dat
+*sum    bb_auto_win_s4.summary
+*item
+*name	bb_auto_sum_s4
+*cfg	baseboard_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bb_auto_sum_sl4.dat
+*sum    bb_auto_sum_sl4.summary
+*item
+*name	bb_auto_win_s5
+*cfg	baseboard_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_auto_win_sl5.summary
+*h3k    bb_auto_win_sl5.h3k
+*item
+*name	bb_auto_sum_s5
+*cfg	baseboard_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_auto_sum_sl5.summary
+*h3k    bb_auto_sum_sl5.h3k
+*item
+*name	bb_auto_no-cap_win_s4
+*cfg	baseboard_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bb_auto_no-cap_win_s4.dat
+*sum    bb_auto_no-cap_win_s4.summary
+*item
+*name	bb_auto_no-cap_sum_s4
+*cfg	baseboard_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bb_auto_no-cap_sum_sl4.dat
+*sum    bb_auto_no-cap_sum_sl4.summary
+*item
+*name	bb_auto_no-cap_win_s5
+*cfg	baseboard_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_auto_no-cap_win_sl5.summary
+*h3k    bb_auto_no-cap_win_sl5.h3k
+*item
+*name	bb_auto_no-cap_sum_s5
+*cfg	baseboard_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_auto_no-cap_sum_sl5.summary
+*h3k    bb_auto_no-cap_sum_sl5.h3k
+*item
+*name	bb_cont_win_s4
+*cfg	baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bb_cont_win_s4.dat
+*sum    bb_cont_win_s4.summary
+*item
+*name	bb_cont_sum_s4
+*cfg	baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bb_cont_sum_sl4.dat
+*sum    bb_cont_sum_sl4.summary
+*item
+*name	bb_cont_win_s5
+*cfg	baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_cont_win_sl5.summary
+*h3k    bb_cont_win_sl5.h3k
+*item
+*name	bb_cont_sum_s5
+*cfg	baseboard_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bb_cont_sum_sl5.summary
+*h3k    bb_cont_sum_sl5.h3k
+*item
+*name	bl_auto_win_s4
+*cfg	boiler_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bl_auto_win_s4.dat
+*sum    bl_auto_win_s4.summary
+*item
+*name	bl_auto_sum_s4
+*cfg	boiler_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bl_auto_sum_sl4.dat
+*sum    bl_auto_sum_sl4.summary
+*item
+*name	bl_auto_win_s5
+*cfg	boiler_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_auto_win_sl5.summary
+*h3k    bl_auto_win_sl5.h3k
+*item
+*name	bl_auto_sum_s5
+*cfg	boiler_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_auto_sum_sl5.summary
+*h3k    bl_auto_sum_sl5.h3k
+*item
+*name	bl_auto_no-cap_win_s4
+*cfg	boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bl_auto_no-cap_win_s4.dat
+*sum    bl_auto_no-cap_win_s4.summary
+*item
+*name	bl_auto_no-cap_sum_s4
+*cfg	boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bl_auto_no-cap_sum_sl4.dat
+*sum    bl_auto_no-cap_sum_sl4.summary
+*item
+*name	bl_auto_no-cap_win_s5
+*cfg	boiler_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_auto_no-cap_win_sl5.summary
+*h3k    bl_auto_no-cap_win_sl5.h3k
+*item
+*name	bl_auto_no-cap_sum_s5
+*cfg	boiler_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_auto_no_cap_sum_sl5.summary
+*h3k    bl_auto_no_cap_sum_sl5.h3k
+*item
+*name	bl_cont_win_s4
+*cfg	boiler_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bl_cont_win_s4.dat
+*sum    bl_cont_win_s4.summary
+*item
+*name	bl_cont_sum_s4
+*cfg	boiler_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bl_cont_sum_sl4.dat
+*sum    bl_cont_sum_sl4.summary
+*item
+*name	bl_cont_win_s5
+*cfg	boiler_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_cont_win_sl5.summary
+*h3k    bl_cont_win_sl5.h3k
+*item
+*name	bl_cont_sum_s5
+*cfg	boiler_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_cont_sum_sl5.summary
+*h3k    bl_cont_sum_sl5.h3k
+*item
+*name	bl_cont_no-cap_win_s4
+*cfg	boiler_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    bl_cont_no-cap_win_s4.dat
+*sum    bl_cont_no-cap_win_s4.summary
+*item
+*name	bl_cont_no-cap_sum_s4
+*cfg	boiler_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    bl_cont_no-cap_sum_sl4.dat
+*sum    bl_cont_no-cap_sum_sl4.summary
+*item
+*name	bl_cont_no-cap_win_s5
+*cfg	boiler_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_cont_no-cap_win_sl5.summary
+*h3k    bl_cont_no-cap_win_sl5.h3k
+*item
+*name	bl_cont_no-cap_sum_s5
+*cfg	boiler_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    bl_cont_no_cap_sum_sl5.summary
+*h3k    bl_cont_no_cap_sum_sl5.h3k
+*item
+*name	ccht_dhw_win_s4
+*cfg	ccht_dhw.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_dhw_win_s4.dat
+*sum    ccht_dhw_win_s4.summary
+*item
+*name	ccht_dhw_sum_s4
+*cfg	ccht_dhw.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_dhw_sum_sl4.dat
+*sum    ccht_dhw_sum_sl4.summary
+*item
+*name	ccht_dhw_win_s5
+*cfg	ccht_dhw.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_dhw_win_sl5.summary
+*h3k    ccht_dhw_win_sl5.h3k
+*item
+*name	ccht_dhw_sum_s5
+*cfg	ccht_dhw.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_dhw_sum_sl5.summary
+*h3k    ccht_dhw_sum_sl5.h3k
+*item
+*name	ccht_dhw_MM_win_s4
+*cfg	ccht_dhw_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_dhw_MM_win_s4.dat
+*sum    ccht_dhw_MM_win_s4.summary
+*item
+*name	ccht_dhw_MM_sum_s4
+*cfg	ccht_dhw_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_dhw_MM_sum_sl4.dat
+*sum    ccht_dhw_MM_sum_sl4.summary
+*item
+*name	ccht_dhw_MM_win_s5
+*cfg	ccht_dhw_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_dhw_MM_win_sl5.summary
+*h3k    ccht_dhw_MM_win_sl5.h3k
+*item
+*name	ccht_dhw_MM_sum_s5
+*cfg	ccht_dhw_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_dhw_MM_sum_sl5.summary
+*h3k    ccht_dhw_MM_sum_sl5.h3k
+*item
+*name	ccht_gcep_win_s4
+*cfg	ccht_gcep.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gcep_win_s4.dat
+*sum    ccht_gcep_win_s4.summary
+*item
+*name	ccht_gcep_sum_s4
+*cfg	ccht_gcep.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gcep_sum_sl4.dat
+*sum    ccht_gcep_sum_sl4.summary
+*item
+*name	ccht_gcep_win_s5
+*cfg	ccht_gcep.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gcep_win_sl5.summary
+*h3k    ccht_gcep_win_sl5.h3k
+*item
+*name	ccht_gcep_sum_s5
+*cfg	ccht_gcep.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gcep_sum_sl5.summary
+*h3k    ccht_gcep_sum_sl5.h3k
+*item
+*name	ccht_gshp.H4_win_s4
+*cfg	ccht_gshp.H4.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gshp.H4_win_sl4.dat
+*sum    ccht_gshp.H4_win_sl4.summary
+*item
+*name	ccht_gshp.H4_sum_s4
+*cfg	ccht_gshp.H4.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gshp.H4_sum_sl4.dat
+*sum    ccht_gshp.H4_sum_sl4.summary
+*item
+*name	ccht_gshp.H4_win_s5
+*cfg	ccht_gshp.H4.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.H4_win_sl5.summary
+*h3k    ccht_gshp.H4_win_sl5.h3k
+*item
+*name	ccht_gshp.H4_sum_s5
+*cfg	ccht_gshp.H4.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.H4_sum_sl5.summary
+*h3k    ccht_gshp.H4_sum_sl5.h3k
+*item
+*name	ccht_gshp.H4_MM_win_s4
+*cfg	ccht_gshp.H4_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gshp.H4_MM_win_sl4.dat
+*sum    ccht_gshp.H4_MM_win_sl4.summary
+*item
+*name	ccht_gshp.H4_MM_sum_s4
+*cfg	ccht_gshp.H4_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gshp.H4_MM_sum_sl4.dat
+*sum    ccht_gshp.H4_MM_sum_sl4.summary
+*item
+*name	ccht_gshp.H4_MM_win_s5
+*cfg	ccht_gshp.H4_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.H4_MM_win_sl5.summary
+*h3k    ccht_gshp.H4_MM_win_sl5.h3k
+*item
+*name	ccht_gshp.H4_MM_sum_s5
+*cfg	ccht_gshp.H4_MooreModel.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.H4_MM_sum_sl5.summary
+*h3k    ccht_gshp.H4_MM_sum_sl5.h3k
+*item
+*name	ccht_gshp.HS_win_s4
+*cfg	ccht_gshp.HS.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gshp.HS_win_sl4.dat
+*sum    ccht_gshp.HS_win_sl4.summary
+*item
+*name	ccht_gshp.HS_sum_s4
+*cfg	ccht_gshp.HS.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gshp.HS_sum_sl4.dat
+*sum    ccht_gshp.HS_sum_sl4.summary
+*item
+*name	ccht_gshp.HS_win_s5
+*cfg	ccht_gshp.HS.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.HS_win_sl5.summary
+*h3k    ccht_gshp.HS_win_sl5.h3k
+*item
+*name	ccht_gshp.HS_sum_s5
+*cfg	ccht_gshp.HS.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.HS_sum_sl5.summary
+*h3k    ccht_gshp.HS_sum_sl5.h3k
+*item
+*name	ccht_gshp.SL_win_s4
+*cfg	ccht_gshp.SL.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gshp.SL_win_sl4.dat
+*sum    ccht_gshp.SL_win_sl4.summary
+*item
+*name	ccht_gshp.SL_sum_s4
+*cfg	ccht_gshp.SL.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gshp.SL_sum_sl4.dat
+*sum    ccht_gshp.SL_sum_sl4.summary
+*item
+*name	ccht_gshp.SL_win_s5
+*cfg	ccht_gshp.SL.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.SL_win_sl5.summary
+*h3k    ccht_gshp.SL_win_sl5.h3k
+*item
+*name	ccht_gshp.SL_sum_s5
+*cfg	ccht_gshp.SL.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.SL_sum_sl5.summary
+*h3k    ccht_gshp.SL_sum_sl5.h3k
+*item
+*name	ccht_gshp.V1_win_s4
+*cfg	ccht_gshp.V1.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_gshp.V1_win_sl4.dat
+*sum    ccht_gshp.V1_win_sl4.summary
+*item
+*name	ccht_gshp.V1_sum_s4
+*cfg	ccht_gshp.V1.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_gshp.V1_sum_sl4.dat
+*sum    ccht_gshp.V1_sum_sl4.summary
+*item
+*name	ccht_gshp.V1_win_s5
+*cfg	ccht_gshp.V1.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.V1_win_sl5.summary
+*h3k    ccht_gshp.V1_win_sl5.h3k
+*item
+*name	ccht_gshp.V1_sum_s5
+*cfg	ccht_gshp.V1.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_gshp.V1_sum_sl5.summary
+*h3k    ccht_gshp.V1_sum_sl5.h3k
+*item
+*name	ccht_slr_flag_win_s4
+*cfg	ccht_slr_flag.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ccht_slr_flag_win_sl4.dat
+*sum    ccht_slr_flag_win_sl4.summary
+*item
+*name	ccht_slr_flag_sum_s4
+*cfg	ccht_slr_flag.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ccht_slr_flag_sum_sl4.dat
+*sum    ccht_slr_flag_sum_sl4.summary
+*item
+*name	ccht_slr_flag_win_s5
+*cfg	ccht_slr_flag.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_slr_flag_win_sl5.summary
+*h3k    ccht_slr_flag_win_sl5.h3k
+*item
+*name	ccht_slr_flag_sum_s5
+*cfg	ccht_slr_flag.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ccht_slr_flag_sum_sl5.summary
+*h3k    ccht_slr_flag_sum_sl5.h3k
+*item
+*name	ext_longwave_rad_win_s4
+*cfg	ext_longwave_rad.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    ext_longwave_rad_win_sl4.dat
+*sum    ext_longwave_rad_win_sl4.summary
+*item
+*name	ext_longwave_rad_sum_s4
+*cfg	ext_longwave_rad.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    ext_longwave_rad_sum_sl4.dat
+*sum    ext_longwave_rad_sum_sl4.summary
+*item
+*name	ext_longwave_rad_win_s5
+*cfg	ext_longwave_rad.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ext_longwave_rad_win_sl5.summary
+*h3k    ext_longwave_rad_win_sl5.h3k
+*item
+*name	ext_longwave_rad_sum_s5
+*cfg	ext_longwave_rad.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    ext_longwave_rad_sum_sl5.summary
+*h3k    ext_longwave_rad_sum_sl5.h3k
+*item
+*name	furnace_auto_win_s4
+*cfg	furnace_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    furnace_auto_win_sl4.dat
+*sum    furnace_auto_win_sl4.summary
+*item
+*name	furnace_auto_sum_s4
+*cfg	furnace_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    furnace_auto_sum_sl4.dat
+*sum    furnace_auto_sum_sl4.summary
+*item
+*name	furnace_auto_win_s5
+*cfg	furnace_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_auto_win_sl5.summary
+*h3k    furnace_auto_win_sl5.h3k
+*item
+*name	furnace_auto_sum_s5
+*cfg	furnace_auto.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_auto_sum_sl5.summary
+*h3k    furnace_auto_sum_sl5.h3k
+*item
+*name	furnace_auto_no-cap_win_s4
+*cfg	furnace_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    furnace_auto_no-cap_win_sl4.dat
+*sum    furnace_auto_no-cap_win_sl4.summary
+*item
+*name	furnace_auto_no-cap_sum_s4
+*cfg	furnace_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    furnace_auto_no-cap_sum_sl4.dat
+*sum    furnace_auto_no-cap_sum_sl4.summary
+*item
+*name	furnace_auto_no-cap_win_s5
+*cfg	furnace_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_auto_no-cap_win_sl5.summary
+*h3k    furnace_auto_no-cap_win_sl5.h3k
+*item
+*name	furnace_auto_no-cap_sum_s5
+*cfg	furnace_auto_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_auto_no-cap_sum_sl5.summary
+*h3k    furnace_auto_no-cap_sum_sl5.h3k
+*item
+*name	furnace_cont_win_s4
+*cfg	furnace_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    furnace_cont_win_sl4.dat
+*sum    furnace_cont_win_sl4.summary
+*item
+*name	furnace_cont_sum_s4
+*cfg	furnace_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    furnace_cont_sum_sl4.dat
+*sum    furnace_cont_sum_sl4.summary
+*item
+*name	furnace_cont_win_s5
+*cfg	furnace_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_cont_win_sl5.summary
+*h3k    furnace_cont_win_sl5.h3k
+*item
+*name	furnace_cont_sum_s5
+*cfg	furnace_cont.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_cont_sum_sl5.summary
+*h3k    furnace_cont_sum_sl5.h3k
+*item
+*name	furnace_cont_no-cap_win_s4
+*cfg	furnace_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl4
+*PIF    test_win.pif
+*res    results.bres
+*rep    furnace_cont_no-cap_win_sl4.dat
+*sum    furnace_cont_no-cap_win_sl4.summary
+*item
+*name	furnace_cont_no-cap_sum_s4
+*cfg	furnace_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    furnace_cont_no-cap_sum_sl4.dat
+*sum    furnace_cont_no-cap_sum_sl4.summary
+*item
+*name	furnace_cont_no-cap_win_s5
+*cfg	furnace_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_cont_no-cap_win_sl5.summary
+*h3k    furnace_cont_no-cap_win_sl5.h3k
+*item
+*name	furnace_cont_no-cap_sum_s5
+*cfg	furnace_cont_no-cap.cfg
+*root	idealized_hvac/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    furnace_cont_no-cap_sum_sl5.summary
+*h3k    furnace_cont_no-cap_sum_sl5.h3k
+#
+*item
+*group	ground reflectivity & CETC ventilation
+*help	Includes constant simple and advanced albedo models.
+*item
+*name	simple_albedo_s4
+*cfg	simple_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s4
+*PIF    albedo.pif
+*res    results.bres
+*rep    simple_albedo_test_s4.dat
+*sum    simple_albedo_test_s4.summary
+*item
+*name	simple_albedo_s5
+*cfg	simple_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    simple_albedo_test_s5.summary
+*h3k    simple_albedo_test_s5.h3k
+*item
+*name   constant_albedo_s4
+*cfg	constant_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s4
+*PIF    albedo.pif
+*res    results.bres
+*rep    constant_albedo_test_s4.dat
+*sum    constant_albedo_test_s4.summary
+*item
+*name	constant_albedo_s5
+*cfg	constant_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    constant_albedo_test_s5.summary
+*h3k    constant_albedo_test_s5.h3k
+*item
+*name	advanced_albedo_s4
+*cfg	advanced_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s4
+*PIF    albedo.pif
+*res    results.bres
+*rep    advanced_albedo_test_s4.dat
+*sum    advanced_albedo_test_s4.summary
+*item
+*name	advanced_albedo_s5
+*cfg	advanced_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    advanced_albedo_test_s5.summary
+*h3k    advanced_albedo_test_s5.h3k
+*item
+*name	advanced_albedo_full_s4
+*cfg	advanced_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    full_s4
+*PIF    albedo.pif
+*res    results.bres
+*rep    advanced_albedo_full_s4.dat
+*sum    advanced_albedo_full_s4.summary
+*item
+*name	advanced_albedo_full_s5
+*cfg	advanced_albedo.cfg
+*root	bld_ground_reflectivity/cfg/
+*SPS    full_s5
+*PIF    SL5
+*res    results.bres
+*sum    advanced_albedo_full_s5.summary
+*h3k    advanced_albedo_full_s5.h3k
+*item
+*name	cetc_CVS_ERV_s4
+*cfg	CVS_ERV.cfg
+*root	Ventilation/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    cetc_CVS_ERV_s4.dat
+*sum    cetc_CVS_ERV_s4.summary
+*item
+*name	cetc_CVS_ERV_s5
+*cfg	CVS_ERV.cfg
+*root	Ventilation/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_CVS_ERV_s5.summary
+*h3k    cetc_CVS_ERV_s5.h3k
+*item
+*name	cetc_CVS_Fan_s4
+*cfg	CVS_Fan.cfg
+*root	Ventilation/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    cetc_CVS_Fan_s4.dat
+*sum    cetc_CVS_Fan_s4.summary
+*item
+*name	cetc_CVS_Fan_s5
+*cfg	CVS_Fan.cfg
+*root	Ventilation/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_CVS_Fan_s5.summary
+*h3k    cetc_CVS_Fan_s5.h3k
+*item
+*name	cetc_CVS_HRV_s4
+*cfg	CVS_HRV.cfg
+*root	Ventilation/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    cetc_CVS_HRV_s4.dat
+*sum    cetc_CVS_HRV_s4.summary
+*item
+*name	cetc_CVS_HRV_s5
+*cfg	CVS_HRV.cfg
+*root	Ventilation/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_CVS_HRV_s5.summary
+*h3k    cetc_CVS_HRV_s5.h3k
+*item
+*name	cetc_CVS_None_s4
+*cfg	CVS_None.cfg
+*root	Ventilation/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    cetc_CVS_None_s4.dat
+*sum    cetc_CVS_None_s4.summary
+*item
+*name	cetc_CVS_None_s5
+*cfg	CVS_None.cfg
+*root	Ventilation/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_CVS_None_s5.summary
+*h3k    cetc_CVS_None_s5.h3k
+
+#
+*item
+*group	Annex 42
+*help	Includes models testing features used in Annex 42 research.
+*item
+*name	plt_pre_A42_SOFC_const_win_s4
+*cfg	const-elec.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s4
+*PIF    test_win.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_const_win_s4.dat
+*sum    plt_pre_A42_SOFC_const_win_s4.summary
+*item
+*name	plt_pre_A42_SOFC_const_win_s5
+*cfg	const-elec.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_const_win_s5.summary
+*h3k    plt_pre_A42_SOFC_const_win_s5.h3k
+*item
+*name	plt_pre_A42_SOFC_const_sum_s4
+*cfg	const-elec.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_const_sum_s4.dat
+*sum    plt_pre_A42_SOFC_const_sum_s4.summary
+*item
+*name	plt_pre_A42_SOFC_const_sum_s5
+*cfg	const-elec.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_const_sum_s5.summary
+*h3k    plt_pre_A42_SOFC_const_sum_s5.h3k
+*item
+*name	plt_pre_A42_SOFC_follow_win_s4
+*cfg	elec-load-follow.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s4
+*PIF    test_win.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_follow_win_s4.dat
+*sum    plt_pre_A42_SOFC_follow_win_s4.summary
+*item
+*name	plt_pre_A42_SOFC_follow_win_s5
+*cfg	elec-load-follow.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_follow_win_s5.summary
+*h3k    plt_pre_A42_SOFC_follow_win_s5.h3k
+*item
+*name	plt_pre_A42_SOFC_follow_sum_s4
+*cfg	elec-load-follow.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_follow_sum_s4.dat
+*sum    plt_pre_A42_SOFC_follow_sum_s4.summary
+*item
+*name	plt_pre_A42_SOFC_follow_sum_s5
+*cfg	elec-load-follow.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_follow_sum_s5.summary
+*h3k    plt_pre_A42_SOFC_follow_sum_s5.h3k
+*item
+*name	plt_pre_A42_SOFC_parasitic_win_s4
+*cfg	parasitics.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s4
+*PIF    test_win.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_parasitic_win_s4.dat
+*sum    plt_pre_A42_SOFC_parasitic_win_s4.summary
+*item
+*name	plt_pre_A42_SOFC_parasitic_win_s5
+*cfg	parasitics.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    win_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_parasitic_win_s5.summary
+*h3k    plt_pre_A42_SOFC_parasitic_win_s5.h3k
+*item
+*name	plt_pre_A42_SOFC_parasitic_sum_s4
+*cfg	parasitics.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s4
+*PIF    test_sum.pif
+*res    results.bres
+*rep    plt_pre_A42_SOFC_parasitic_sum_s4.dat
+*sum    plt_pre_A42_SOFC_parasitic_sum_s4.summary
+*item
+*name	plt_pre_A42_SOFC_parasitic_sum_s5
+*cfg	parasitics.cfg
+*root	plt_pre_A42_SOFC_model/cfg/
+*SPS    sum_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_SOFC_parasitic_sum_s5.summary
+*h3k    plt_pre_A42_SOFC_parasitic_sum_s5.h3k
+*item
+*name	plt_pre_A42_PEMFC_s4
+*cfg	ccht.cfg
+*root	plt_pre_A42_PEMFC_model/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_pre_A42_PEMFC_s4.dat
+*sum    plt_pre_A42_PEMFC_s4.summary
+*item
+*name	plt_pre_A42_PEMFC_s5
+*cfg	ccht.cfg
+*root	plt_pre_A42_PEMFC_model/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_pre_A42_PEMFC_s5.summary
+*h3k    plt_pre_A42_PEMFC_s5.h3k
+*item
+*name	A42_SOFC_constant_s4
+*cfg	SOFC_constant.cfg
+*root	Annex42_fuel_cell/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    A42_SOFC_constant_s4.dat
+*sum    A42_SOFC_constant_s4.summary
+*item
+*name	A42_SOFC_constant_s5
+*cfg	SOFC_constant.cfg
+*root	Annex42_fuel_cell/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    A42_SOFC_constant_s5.summary
+*h3k    A42_SOFC_constant_s5.h3k
+*item
+*name	bld_hc_ISO15099_s4
+*cfg	HC.cfg
+*root	bld_hc_ISO15099/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    bld_hc_ISO15099_s4.dat
+*sum    bld_hc_ISO15099_s4.summary
+*item
+*name	bld_hc_ISO15099_s5
+*cfg	HC.cfg
+*root	bld_hc_ISO15099/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    bld_hc_ISO15099_s5.summary
+*h3k    bld_hc_ISO15099_s5.h3k
+*item
+*name	bld_nohc_ISO15099_s4
+*cfg	HC_no-ISO.cfg
+*root	bld_hc_ISO15099/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    bld_nohc_ISO15099_s4.dat
+*sum    bld_nohc_ISO15099_s4.summary
+*item
+*name	bld_nohc_ISO15099_s5
+*cfg	HC_no-ISO.cfg
+*root	bld_hc_ISO15099/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    bld_nohc_ISO15099_s5.summary
+*h3k    bld_nohc_ISO15099_s5.h3k
+#
+*item
+*group	small offices
+*help	Includes cellular_miso.
+*item
+*name	cellular_miso_s4
+*cfg	cellular_miso.cfg
+*root	cellular_miso/cfg/
+*SPS    test_s4
+*PIF    cellular_miso.pif
+*res    results.bres
+*rep    cellular_miso_s4.dat
+*sum    cellular_miso_s4.summary
+*item
+*name	cellular_miso_s5
+*cfg	cellular_miso.cfg
+*root	cellular_miso/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cellular_miso_s5.summary
+*h3k    cellular_miso_s5.h3k
+*item
+*name	office_operations_s4
+*cfg	office_operations.cfg
+*root	cellular_offices/cfg/
+*SPS    test_s4
+*PIF    office_operations.pif
+*res    results.bres
+*rep    office_operations_s4.dat
+*sum    office_operations_s4.summary
+*item
+*name	office_operations_s5
+*cfg	office_operations.cfg
+*root	cellular_offices/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    office_operations_s5.summary
+*h3k    office_operations_s5.h3k
+*item
+*name	shading_s4
+*cfg	obs_4_eachface.cfg
+*root	shading/cfg/
+*SPS    test_s4
+*PIF    obs_4_eachface.pif
+*res    results.bres
+*rep    obs_4_eachface_s4.dat
+*sum    obs_4_eachface_s4.summary
+*item
+*name	shading_s5
+*cfg	obs_4_eachface.cfg
+*root	shading/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    obs_4_eachface_s5.summary
+*h3k    obs_4_eachface_s5.h3k
+*item
+*name	shading_sloped_s4
+*cfg	bld_simple_shd.cfg
+*root	sloped_obstr/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    shading_sloped_s4.dat
+*sum    shading_sloped_s4.summary
+*item
+*name	shading_sloped_s5
+*cfg	bld_simple_shd.cfg
+*root	sloped_obstr/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    shading_sloped_s5.summary
+*h3k    shading_sloped_s5.h3k
+#
+*item
+*group	CETC DHW tests
+*help	Includes dhw_bcd and system variants.
+*item
+*name	dhw_bcd_s4
+*cfg	bld_simple.cfg
+*root	dhw_bcd/cfg/
+*SPS    test_s4
+*PIF    dhw_bcd.pif
+*res    results.bres
+*rep    dhw_bcd_s4.dat
+*sum    dhw_bcd_s4.summary
+*item
+*name	dhw_bcd_s5
+*cfg	bld_simple.cfg
+*root	dhw_bcd/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    dhw_bcd_s5.summary
+*h3k    dhw_bcd_s5.h3k
+*item
+*name	plt_elec_HWT_s4
+*cfg	ccht_elec_tank.cfg
+*root	plt_electric_HWT/cfg/
+*SPS    test_s4
+*PIF    plt_HWT.pif
+*res    results.bres
+*rep    plt_elec_HWT_s4.dat
+*sum    plt_elec_HWT_s4.summary
+*item
+*name	plt_elec_HWT_s5
+*cfg	ccht_elec_tank.cfg
+*root	plt_electric_HWT/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_elec_HWT_s5.summary
+*h3k    plt_elec_HWT_s5.h3k
+*item
+*name	plt_SDHW_s2_water_s4
+*cfg	system2_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system2_water_s4.dat
+*sum    plt_SDHW_system2_water_s4.summary
+*item
+*name	plt_SDHW_s2_water_s5
+*cfg	system2_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system2_water_s5.summary
+*h3k    plt_SDHW_system2_water_s5.h3k
+*item
+*name	plt_SDHW_s3_water_s4
+*cfg	system3_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system3_water_s4.dat
+*sum    plt_SDHW_system3_water_s4.summary
+*item
+*name	plt_SDHW_s3_water_s5
+*cfg	system3_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system3_water_s5.summary
+*h3k    plt_SDHW_system3_water_s5.h3k
+*item
+*name	plt_SDHW_s4_water_s4
+*cfg	system4_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system4_water_s4.dat
+*sum    plt_SDHW_system4_water_s4.summary
+*item
+*name	plt_SDHW_s4_water_s5
+*cfg	system4_water.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system4_water_s5.summary
+*h3k    plt_SDHW_system4_water_s5.h3k
+*item
+*name	plt_SDHW_s2_strat_tank_s4
+*cfg	system2_strat_tank.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system2_strat_tank_s4.dat
+*sum    plt_SDHW_system2_strat_tank_s4.summary
+*item
+*name	plt_SDHW_s2_strat_tank_s5
+*cfg	system2_strat_tank.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system2_strat_tank_s5.summary
+*h3k    plt_SDHW_system2_strat_tank_s5.h3k
+
+*item
+*name	plt_SDHW_s2_50pgly_s4
+*cfg	system2_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system2_50pgly_s4.dat
+*sum    plt_SDHW_system2_50pgly_s4.summary
+*item
+*name	plt_SDHW_s2_50pgly_s5
+*cfg	system2_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system2_50pgly_s5.summary
+*h3k    plt_SDHW_system2_50pgly_s5.h3k
+*item
+*name	plt_SDHW_s3_50pgly_s4
+*cfg	system3_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system3_50pgly_s4.dat
+*sum    plt_SDHW_system3_50pgly_s4.summary
+*item
+*name	plt_SDHW_s3_50pgly_s5
+*cfg	system3_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system3_50pgly_s5.summary
+*h3k    plt_SDHW_system3_50pgly_s5.h3k
+*item
+*name	plt_SDHW_s4_50pgly_s4
+*cfg	system4_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_system4_50pgly_s4.dat
+*sum    plt_SDHW_system4_50pgly_s4.summary
+*item
+*name	plt_SDHW_s4_50pgly_s5
+*cfg	system4_50_per_cent_glycol.cfg
+*root	plt_SDHW/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_system4_50pgly_s5.summary
+*h3k    plt_SDHW_system4_50pgly_s5.h3k
+#
+*item
+*group	CETC electrical tests
+*help	Includes elec-gain-into-zone.
+*item
+*name	ccht-elec-gain-into-zone_s4
+*cfg	ccht-elec-gain-into-zone.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s4
+*PIF    elec.pif
+*res    results.bres
+*rep    ccht-elec-gain-into-zone_s4.dat
+*sum    ccht-elec-gain-into-zone_s4.summary
+*item
+*name	ccht-elec-gain-into-zone_s5
+*cfg	ccht-elec-gain-into-zone.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    ccht-elec-gain-into-zone_s5.summary
+*h3k    ccht-elec-gain-into-zone_s5.h3k
+*item
+*name	ccht-elec-gain-into-zone2.0_s4
+*cfg	ccht-elec-gain-into-zone2.0.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s4
+*PIF    elec.pif
+*res    results.bres
+*rep    ccht-elec-gain-into-zone2.0_s4.dat
+*sum    ccht-elec-gain-into-zone2.0_s4.summary
+*item
+*name	ccht-elec-gain-into-zone2.0_s5
+*cfg	ccht-elec-gain-into-zone2.0.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    ccht-elec-gain-into-zone2.0_s5.summary
+*h3k    ccht-elec-gain-into-zone2.0_s5.h3k
+*item
+*name	ccht-elec-gain-into-zone2.1_s4
+*cfg	ccht-elec-gain-into-zone2.1.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s4
+*PIF    elec.pif
+*res    results.bres
+*rep    ccht-elec-gain-into-zone2.1_s4.dat
+*sum    ccht-elec-gain-into-zone2.1_s4.summary
+*item
+*name	ccht-elec-gain-into-zone2.1_s5
+*cfg	ccht-elec-gain-into-zone2.1.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    ccht-elec-gain-into-zone2.1_s5.summary
+*h3k    ccht-elec-gain-into-zone2.1_s5.h3k
+*item
+*name	ccht-elec-gain-into-zone2.15_s4
+*cfg	ccht-elec-gain-into-zone2.15.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s4
+*PIF    elec.pif
+*res    results.bres
+*rep    ccht-elec-gain-into-zone2.15_s4.dat
+*sum    ccht-elec-gain-into-zone2.15_s4.summary
+*item
+*name	ccht-elec-gain-into-zone2.15_s5
+*cfg	ccht-elec-gain-into-zone2.15.cfg
+*root	elec_gain_into_zone/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    ccht-elec-gain-into-zone2.15_s5.summary
+*h3k    ccht-elec-gain-into-zone2.15_s5.h3k
+*item
+*name	plt_elec_net_s4
+*cfg	elec_net.cfg
+*root	plt_elec_net/cfg/
+*SPS    test_s4
+*PIF    plt_elec.pif
+*res    results.bres
+*rep    plt_elec_net_s4.dat
+*sum    plt_elec_net_s4.summary
+*item
+*name	plt_elec_net_s5
+*cfg	elec_net.cfg
+*root	plt_elec_net/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_elec_net_s5.summary
+*h3k    plt_elec_net_s5.h3k
+*item
+*name	Lion_battery_s4
+*cfg	Lion_battery.cfg
+*root	Lion_battery/cfg/
+*SPS    test_s4
+*PIF    battery.pif
+*res    results.bres
+*rep    Lion_battery_s4.dat
+*sum    Lion_battery_s4.summary
+*item
+*name	Lion_battery_s5
+*cfg	Lion_battery.cfg
+*root	Lion_battery/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    Lion_battery_s5.summary
+*h3k    Lion_battery_s5.h3k
+*item
+*name	elec-follow_s4
+*cfg	elec-follow.cfg
+*root	plt_lookup_table/cfg/
+*SPS    test_s4
+*PIF    elec.pif
+*res    results.bres
+*rep    elec-follow_s4.dat
+*sum    elec-follow_s4.summary
+*item
+*name	elec-follow_s5
+*cfg	elec-follow.cfg
+*root	plt_lookup_table/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    elec-follow_s5.summary
+*h3k    elec-follow_s5.h3k
+*item
+*name	cetc_battery_model_h2-ctl_s4
+*cfg	h2-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s4
+*PIF    h2-ctrl.pif
+*res    results.bres
+*rep    cetc_battery_model_h2-ctl_s4.dat
+*sum    cetc_battery_model_h2-ctl_s4.summary
+*item
+*name	cetc_battery_model_h2-ctl_s5
+*cfg	h2-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_battery_model_h2-ctl_s5.summary
+*h3k    cetc_battery_model_h2-ctl_s5.h3k
+*item
+*name	cetc_battery_model_h2-no-ctl_s4
+*cfg	h2-no-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s4
+*PIF    h2-no-ctrl.pif
+*res    results.bres
+*rep    cetc_battery_model_h2-no-ctl_s4.dat
+*sum    cetc_battery_model_h2-no-ctl_s4.summary
+*item
+*name	cetc_battery_model_h2-no-ctl_s5
+*cfg	h2-no-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_battery_model_h2-no-ctl_s5.summary
+*h3k    cetc_battery_model_h2-no-ctl_s5.h3k
+*item
+*name	cetc_battery_model_h2-tmt-ctl_s4
+*cfg	h2-tmt-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s4
+*PIF    h2-tmt-ctrl.pif
+*res    results.bres
+*rep    cetc_battery_model_h2-tmt-ctl_s4.dat
+*sum    cetc_battery_model_h2-tmt-ctl_s4.summary
+*item
+*name	cetc_battery_model_h2-tmt-ctl_s5
+*cfg	h2-tmt-ctrl.cfg
+*root	cetc_battery_model/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    cetc_battery_model_h2-tmt-ctl_s5.summary
+*h3k    cetc_battery_model_h2-tmt-ctl_s5.h3k
+#
+*item
+*group	CETC plant and solar system tests
+*help	Includes several plant-only and building & plant models.
+*item
+*name	plant_boundary_ct_flow_s5
+*cfg	connected_flow.cfg
+*root	plt_boundary_conditions/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_connected_flow_s5.summary
+*item
+*name	plant_boundary_unct_flow_s5
+*cfg	unconnected_flow.cfg
+*root	plt_boundary_conditions/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_unconnected_flow_s5.summary
+*item
+*name	plant_boundary_ct_temp_s5
+*cfg	connected_temperature.cfg
+*root	plt_boundary_conditions/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_connected_temperature_s5.summary
+*item
+*name	plant_boundary_unct_temp_s5
+*cfg	unconnected_temperature.cfg
+*root	plt_boundary_conditions/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_unconnected_temperature_s5.summary
+*item
+*name	plant_stratified_tank_T1_s5
+*cfg	Test1.cfg
+*root	plt_stratified_tank/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_stratified_tank_T1_s5.summary
+*item
+*name	plant_stratified_tank_T2_s5
+*cfg	Test2.cfg
+*root	plt_stratified_tank/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_stratified_tank_T2_s5.summary
+*item
+*name	plant_stratified_tank_T3_s5
+*cfg	Test3.cfg
+*root	plt_stratified_tank/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_stratified_tank_T3_s5.summary
+*item
+*name	plant_solar_collector_s4
+*cfg	IPH.cfg
+*root	plt_solar_collector/cfg/
+*SPS    test_s4
+*PIF    collector.pif
+*res    results.bres
+*rep    plt_solar_collector_s4.dat
+*sum    plt_solar_collector_s4.summary
+*item
+*name	plant_solar_collector_s5
+*cfg	IPH.cfg
+*root	plt_solar_collector/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_solar_collector_s5.summary
+*h3k    plt_solar_collector_s5.h3k
+*item
+*name	plt_SDHW_NCHE_complete_s4
+*cfg	NCHE_complete.cfg
+*root	plt_NCHE/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_NCHE_complete_s4.dat
+*sum    plt_SDHW_NCHE_complete_s4.summary
+*item
+*name	plt_SDHW_NCHE_complete_s5
+*cfg	NCHE_complete.cfg
+*root	plt_NCHE/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_NCHE_complete_s5.summary
+*h3k    plt_SDHW_NCHE_complete_s5.h3k
+*item
+*name	plt_SDHW_noNCHE_s4
+*cfg	noNCHE.cfg
+*root	plt_NCHE/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_SDHW_noNCHE_s4.dat
+*sum    plt_SDHW_noNCHE_s4.summary
+*item
+*name	plt_SDHW_noNCHE_s5
+*cfg	noNCHE.cfg
+*root	plt_NCHE/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_SDHW_noNCHE_s5.summary
+*h3k    plt_SDHW_noNCHE_s5.h3k
+*item
+*name	plt_SDHW_basic_s5
+*cfg	NCHE_basic.cfg
+*root	plt_NCHE/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.pres
+*sum    plt_SDHW_basic_s5.summary
+*h3k    plt_SDHW_basic_s5.h3k
+*item
+*name	plt_zn_no_gain_coupling_s4
+*cfg	plt_multizone_nogain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_zn_no_gain_coupling_s4.dat
+*sum    plt_zn_no_gain_coupling_s4.summary
+*item
+*name	plt_zn_no_gain_coupling_s5
+*cfg	plt_multizone_nogain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_zn_no_gain_coupling_s5.summary
+*h3k    plt_zn_no_gain_coupling_s5.h3k
+*item
+*name	plt_zn_heat_gain_coupling_s4
+*cfg	plt_multizone_zone_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_zn_heat_gain_coupling_s4.dat
+*sum    plt_zn_heat_gain_coupling_s4.summary
+*item
+*name	plt_zn_heat_gain_coupling_s5
+*cfg	plt_multizone_zone_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_zn_heat_gain_coupling_s5.summary
+*h3k    plt_zn_heat_gain_coupling_s5.h3k
+*item
+*name	plt_surf_heat_gain_coupling_s4
+*cfg	plt_multizone_surface_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_surf_heat_gain_coupling_s4.dat
+*sum    plt_surf_heat_gain_coupling_s4.summary
+*item
+*name	plt_surf_heat_gain_coupling_s5
+*cfg	plt_multizone_surface_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_surf_heat_gain_coupling_s5.summary
+*h3k    plt_surf_heat_gain_coupling_s5.h3k
+*item
+*name	plt_constr_heat_gain_coupling_s4
+*cfg	plt_multizone_construction_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s4
+*PIF    test.pif
+*res    results.bres
+*rep    plt_constr_heat_gain_coupling_s4.dat
+*sum    plt_constr_heat_gain_coupling_s4.summary
+*item
+*name	plt_constr_heat_gain_coupling_s5
+*cfg	plt_multizone_construction_gain.cfg
+*root	plt_zone_heat_gain_coupling/cfg/
+*SPS    test_s5
+*PIF    SL5
+*res    results.bres
+*sum    plt_constr_heat_gain_coupling_s5.summary
+*h3k    plt_constr_heat_gain_coupling_s5.h3k
+*item
+*name	plt_rad_floor_win_s4
+*cfg	rhc-plant.cfg
+*root	plt_radiant_floor/cfg/
+*SPS    win_sl4
+*PIF    win_test.pif
+*res    results.bres
+*rep    plt_rad_floor_win_s4.dat
+*sum    plt_rad_floor_win_s4.summary
+*item
+*name	plt_rad_floor_sum_s4
+*cfg	rhc-plant.cfg
+*root	plt_radiant_floor/cfg/
+*SPS    sum_sl4
+*PIF    sum_test.pif
+*res    results.bres
+*rep    plt_rad_floor_sum_sl4.dat
+*sum    plt_rad_floor_sum_sl4.summary
+*item
+*name	plt_rad_floor_win_S5
+*cfg	rhc-plant.cfg
+*root	plt_radiant_floor/cfg/
+*SPS    win_sl5
+*PIF    SL5
+*res    results.bres
+*sum    plt_rad_floor_win_sl5.summary
+*h3k    plt_rad_floor_win_sl5.h3k
+*item
+*name	plt_rad_floor_sum_S5
+*cfg	rhc-plant.cfg
+*root	plt_radiant_floor/cfg/
+*SPS    sum_sl5
+*PIF    SL5
+*res    results.bres
+*sum    plt_rad_floor_sum_sl5.summary
+*h3k    plt_rad_floor_sum_sl5.h3k
+
+*end

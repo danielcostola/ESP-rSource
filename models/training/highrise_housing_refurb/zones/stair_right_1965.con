@@ -1,0 +1,90 @@
+*Constructions 2.1                              # thermophysical properties of stair_right
+*date Mon Aug  5 17:44:42 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     4     1   0.91   0.90   0.50   0.93   0    #   1  end_facade   MSF_cavity_wall_no_PIR
+     4     1   0.91   0.90   0.50   0.93   0    #   2  fac_a        MSF_cavity_wall_no_PIR
+     4     1   0.91   0.90   0.50   0.93   0    #   3  fac_b        MSF_cavity_wall_no_PIR
+     4     1   0.91   0.90   0.50   0.93   0    #   4  fac_c        MSF_cavity_wall_no_PIR
+     4     0   0.91   0.91   0.50   0.50   0    #   5  to_walkway   struc wall between flats
+     4     1   0.91   0.90   0.50   0.93   0    #   6  to_hall      MSF_cavity_wall_no_PIR
+     4     0   0.91   0.91   0.50   0.50   0    #   7  to_wardr     struc wall between flats
+     4     0   0.91   0.91   0.50   0.50   0    #   8  to_br2_a     struc wall between flats
+     4     0   0.91   0.91   0.50   0.50   0    #   9  to_br2_b     struc wall between flats
+     4     0   0.91   0.91   0.50   0.50   0    #  10  to_br2_c     struc wall between flats
+     1     0   0.90   0.90   0.70   0.70   0    #  11  up_platf     stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  12  platform     stair_and_steps
+     1     0   0.90   0.90   0.65   0.65   0    #  13  door_a       door
+     1     0   0.90   0.90   0.65   0.65   0    #  14  frame        sash_fr55mm
+     1     0   0.90   0.90   0.70   0.70   0    #  15  landing      stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  16  up_landing   stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  17  stair_a      stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  18  stair_b      stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  19  stair_au     stair_and_steps
+     1     0   0.90   0.90   0.70   0.70   0    #  20  stair_bup    stair_and_steps
+     1     0   0.83   0.83   0.05   0.05   1    #  21  stair_glaze  single_glaz
+# air gap layer positions and restances
+  2  0.180                                      # for end_facade
+  2  0.180                                      # and for fac_a
+  2  0.180                                      # and for fac_b
+  2  0.180                                      # and for fac_c
+  2  0.180                                      # and for to_hall
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   1   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   2   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   3   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   4   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   5   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   6   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   7   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   8   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   9   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #  10   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  11   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  12   1 Cast concrete (UK)
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  13   1 oak
+     0.1300     630.0    2760.0  0.0550   0   0.00 0.00000 0.00000  #  14   1 softwood
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  15   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  16   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  17   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  18   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  19   1 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.2000   0   0.00 0.00000 0.00000  #  20   1 Cast concrete (UK)
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  21   1 clear float
+*tmc YES                                        # optical properties:
+   1  SCF8783_06nb                              # layers in tmc type 1
+  0.779  0.759  0.717  0.581  0.348  0.870      # transmission @ 5 angles & visible tr.
+  0.149  0.163  0.173  0.179  0.169             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

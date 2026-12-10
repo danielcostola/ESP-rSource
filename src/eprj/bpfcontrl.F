@@ -196,7 +196,7 @@ C blank, call ezctli to clear commons and save the configuration file.
         if(cfgok)then
           call ezctli
           LCTLF='  '
-          CALL EMKCFG('-',IER)
+          CALL EMKCFG('s',IER)
           call usrmsg(' ',' ','-')
         else
           call usrmsg('Cannot save control data while in browse',
@@ -230,7 +230,7 @@ C de-referencing the file.
      &        'A blank control file name returned. Clearing data.') 
             call ezctli
             LCTLF='  '
-            CALL EMKCFG('-',IER)
+            CALL EMKCFG('s',IER)
             goto 44
           endif
         else
@@ -240,7 +240,7 @@ C de-referencing the file.
           call edisp(iuout,'No control file selected. Clearing data.') 
           call ezctli
           LCTLF='  '
-          CALL EMKCFG('-',IER)
+          CALL EMKCFG('s',IER)
           goto 44
         endif
       endif
@@ -251,15 +251,16 @@ C de-referencing the file.
       IF(XST)THEN
         CALL EZCTLR(ICTLF,ITRC,IUOUT,IER)
       else
-        CALL EASKAB(' File not found.','Options:',
-     &    'specify another','make new file',IW,0)
+        CALL EASKMBOX(' File not found.','Options:',
+     &    'specify another','make new file',
+     &    ' ',' ',' ',' ',' ',' ',IW,0)
         if(IW.eq.1)goto 44
 
 C Set scope and defaults and ask user which control to focus on first.
         hcffpattern(1)='HEATCOOL'; hcffpattern(2)='-'
-        CALL EASKABCD('Extent of ideal environmental controls: ',
+        CALL EASKMBOX('Extent of ideal environmental controls: ',
      &    ' ','heating only','cooling only','heating & cooling',
-     &    'unknown',IW,nbhelp)
+     &    'unknown',' ',' ',' ',' ',IW,nbhelp)
         if(iw.eq.1)then
           hcffpattern(1)='HEATONLY'; hcffpattern(2)='-'
         elseif(iw.eq.2)then
@@ -359,7 +360,7 @@ C of the menu.
             if(listct.GE.IST.AND.(listct.LE.(IST+MIFULL)))then
               m=m+1
               mptback(m)=II ! set pointer from position in display list to the control loop
-              CALL EMKEY(M-MHEAD+4,KEY,IER)
+              CALL EMKEY(M-MHEAD+5,KEY,IER)
               if(nbcdt(ii).eq.0.and.IJ.eq.1)then
                 iperptbk(m)=1
                 WRITE(VERT(M),'(A1,I4,1x,a,1x,a12,3I4)') KEY,II,
@@ -689,9 +690,9 @@ c Remember zero implies no control.
           else
 
 C Offer choice of looping through all zones or updating specific zones to a control loop.
-            CALL EASKABC(' ','Options:',
+            CALL EASKMBOX(' ','Options:',
      &        'loop through all zones','select subset of zones to link',
-     &        'abort',IW,nbhelp)
+     &        'abort',' ',' ',' ',' ',' ',IW,nbhelp)
             if(iw.eq.1)then
               do IJ=1,NZ
                 write(outs,'(3A,I2,A)')'for ',zname(IJ),'(',IJ,')?'
@@ -751,9 +752,9 @@ C Flag that links made.
       ELSEIF(IVERT.EQ.6)THEN
 
 C Set the scope.
-        CALL EASKABCD('Extent of ideal environmental controls: ',
+        CALL EASKMBOX('Extent of ideal environmental controls: ',
      &    ' ','heating only','cooling only','heating & cooling',
-     &    'unknown',IW,nbhelp)
+     &    'unknown',' ',' ',' ',' ',IW,nbhelp)
         if(iw.eq.1)then
           hcffpattern(1)='HEATONLY'; hcffpattern(2)='-'
         elseif(iw.eq.2)then
@@ -808,8 +809,7 @@ C Ask user if they want to save any changes to control file.
           IF(OK)THEN
             ICTLF=IFIL+1
             CALL CTLWRT(ICTLF,IER)
-C            call edisp(IUOUT,'Saving system configuration file.')
-            CALL EMKCFG('-',IER)
+            CALL EMKCFG('s',IER)
           ENDIF
         endif
         if(IRETURN.EQ.1)then
@@ -836,8 +836,7 @@ C and save the system configuration file.
         if(cfgok)then
           ICTLF=IFIL+1
           CALL CTLWRT(ICTLF,IER)
-C          call edisp(IUOUT,'Saving system configuration file.')
-          CALL EMKCFG('-',IER)
+          CALL EMKCFG('s',IER)
         else
           call usrmsg('Cannot save control data while in browse',
      &                'mode. You must first `own` the model.','W')
@@ -932,9 +931,9 @@ C List control data.
 C Add or delete a zone control function.
 C Warn user to update any connections to plant loops.
         IW=1
-        CALL EASKATOG(' ','Options:','delete control loop',
+        CALL EASKMBOX(' ','Options:','delete control loop',
      &     'add control loop','copy control loop',
-     &     'cancel',' ',' ',' ',IW,nbhelp)
+     &     'cancel',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.1)then
           call ADDCNTL(icfoc,'D')
         elseif(IW.eq.2)then
@@ -1165,9 +1164,12 @@ C Edit sensor location.
             IFSN(II,1)=isn1; IFSN(II,2)=isn2
             IFSN(II,3)=isn3; IFSN(II,4)=isn4
 
-C Note isense is sensed flow condition used tp determine the flow controller type.    
-            IFCTYP(II,1,1)=isense
-            nfsup(ii)=nsupl
+C Isense is sensed flow condition used tp determine the flow controller type.
+C Isense would not be set if user 'accepted current' so test this case.
+            if(isense.gt.0)then    
+              IFCTYP(II,1,1)=isense
+              nfsup(ii)=nsupl
+            endif
 
 C Because changes in flow sensor usually require changes to actuation
 C call the flow actuation interactions now.
@@ -1487,6 +1489,7 @@ C High level control scope key words.
 
       CHARACTER outs*124,SSTR*96,TMP*96,SALT*40,hold*40,KEY*1
       character outsa*84,outsb*84,outsc*84,ltmp*248,SSTRB*48,daytype*28
+      character menuc*1
       logical close1,close2,useold
 
       integer iclawt   ! control law index passed back from editctlperiod
@@ -1593,8 +1596,9 @@ C Explanation
       elseif(IVERT.EQ.mvert-2)then
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(0,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -1855,11 +1859,12 @@ C (Q=m'Cp(Ts' + Ta'))
           if ( close1 ) then
             helptopic='sys_bctl_plant_link'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKAB(
+            CALL EASKMBOX(
      &        'Zone heat injection calculation method.',
      &        'Options:',
      &        'sequential boundary conditions',
-     &        'concurrent boundary conditions',IW,nbhelp)
+     &        'concurrent boundary conditions',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
 
             if (IW .eq. 2) cm(4) = 5.0
 
@@ -1988,13 +1993,11 @@ C string to remind the user.
               call edisp(iuout,' Auxliary Sensor Details')              
               write(outs,'(4F9.2)')cm(ndx),cm(ndx+1),cm(ndx+2),cm(ndx+3)
               call edisp(iuout,outs)
-              icsn(1)=nint(cm(ndx))
-              icsn(2)=nint(cm(ndx+1))
-              icsn(3)=nint(cm(ndx+2))
-              icsn(4)=nint(cm(ndx+3))
+              icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+              icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
               icsn(5)=0
               SSTR=' '
-              call decodesensor(0,icsn,SSTR,SSTRB,ier)
+              call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
               call edisp(iuout,SSTR)
               if(INT(cm(7)).eq.4)then
                 ndx=12+(L-1)+4*(I6-1)         
@@ -2038,13 +2041,11 @@ C Auxiliary sensor details,
 
 C Collect up the current information and generate a descriptive
 C string to remind the user.
-            icsn(1)=nint(cm(ndx))
-            icsn(2)=nint(cm(ndx+1))
-            icsn(3)=nint(cm(ndx+2))
-            icsn(4)=nint(cm(ndx+3))
+            icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+            icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
             icsn(5)=0
             SSTR=' '
-            call decodesensor(0,icsn,SSTR,SSTRB,ier)
+            call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
             call edisp(iuout,SSTR)
             CALL EASKR(cm(ndx),' ',
      &        'Aux. sensor detail 1st item?',
@@ -2107,13 +2108,11 @@ C Match temp to a function of multi-sensor values (on-off mode).
 
 C Collect up the current information and generate a descriptive
 C string to remind the user.
-              icsn(1)=nint(cm(ndx))
-              icsn(2)=nint(cm(ndx+1))
-              icsn(3)=nint(cm(ndx+2))
-              icsn(4)=nint(cm(ndx+3))
+              icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+              icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
               icsn(5)=0
               SSTR=' '
-              call decodesensor(0,icsn,SSTR,SSTRB,ier)
+              call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
               call edisp(iuout,SSTR)
               if(INT(cm(7)).eq.4)then
                 ndx=12+(L-1)+4*(I6-1)         
@@ -2153,13 +2152,11 @@ C Auxiliary sensor details,
 
 C Collect up the current information and generate a descriptive
 C string to remind the user.
-            icsn(1)=nint(cm(ndx))
-            icsn(2)=nint(cm(ndx+1))
-            icsn(3)=nint(cm(ndx+2))
-            icsn(4)=nint(cm(ndx+3))
+            icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+            icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
             icsn(5)=0
             SSTR=' '
-            call decodesensor(0,icsn,SSTR,SSTRB,ier)
+            call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
             call edisp(iuout,SSTR)
             CALL EASKR(cm(ndx),' ','Aux. sen detail 1st item ?',
      &        -3.,'F',0.,'-',0.,'Aux. sen detail 1st item',IER,nbhelp)
@@ -2388,13 +2385,11 @@ C Aux sensor can be dbT or mixed i.e. -2 zone nb convec%.
 
 C Collect up the current information and generate a descriptive
 C string to remind the user.
-              icsn(1)=nint(cm(ndx))
-              icsn(2)=nint(cm(ndx+1))
-              icsn(3)=nint(cm(ndx+2))
-              icsn(4)=nint(cm(ndx+3))
+              icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+              icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
               icsn(5)=0
               SSTR=' '
-              call decodesensor(0,icsn,SSTR,SSTRB,ier)
+              call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
               call edisp(iuout,SSTR)
 140         continue   
           endif
@@ -2415,13 +2410,11 @@ C string to remind the user.
 
 C << again check if we really could use anything other than another
 C << air node to sense.
-            icsn(1)=nint(cm(ndx))
-            icsn(2)=nint(cm(ndx+1))
-            icsn(3)=nint(cm(ndx+2))
-            icsn(4)=nint(cm(ndx+3))
+            icsn(1)=nint(cm(ndx)); icsn(2)=nint(cm(ndx+1))
+            icsn(3)=nint(cm(ndx+2)); icsn(4)=nint(cm(ndx+3))
             icsn(5)=0
             SSTR=' '
-            call decodesensor(0,icsn,SSTR,SSTRB,ier)
+            call decodesensor(0,icsn,SSTR,SSTRB,MENUC,ier)
             call edisp(iuout,SSTR)
             call edisp(iuout,' ')
             WRITE(outs,'(a,i2,a)')' For aux sensor ',L,' define....'
@@ -2469,8 +2462,9 @@ C Latent/evaporative source, see bcl20 for details.
           ubasw= cm(11) 
 
 C Ask for data.
-          CALL EASKAB('Wetted surface options:',' ',
-     &    'Wet opaque surface','Swimming pool surface',IW,nbhelp)
+          CALL EASKMBOX('Wetted surface options:',' ',
+     &      'Wet opaque surface','Swimming pool surface',
+     &      ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           mode = IW-1
           if(mode.eq.0)then
 C Surface area and HTC picked up from ESP-r
@@ -2733,8 +2727,9 @@ C Explanation
       elseif(IVERT.EQ.mvert-2)then
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(5,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -2825,8 +2820,8 @@ C Ask for miscel. data. iolaw zero sticks with default optical properties.
      &    'ON or OFF and do not define sensor or actuator')
           call edisp(iuout,outs)
           cm(1)=1
-          CALL EASKAB('Is optical control active in this period?',' ',
-     &        'No','Yes',iad,nbhelp)
+          CALL EASKMBOX('Is optical control active in this period?',
+     &      ' ','No','Yes',' ',' ',' ',' ',' ',' ',iad,nbhelp)
           cm(2)=real(iad - 1)
           ioan(ii,1)=-98
           iosn(ii,1)=-98
@@ -3119,8 +3114,9 @@ C Explanation
       elseif(IVERT.EQ.mvert-2)then
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(icfoc,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -3430,8 +3426,9 @@ C Explanation
       elseif(IVERT.EQ.mvert-2)then
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(1,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -4077,8 +4074,8 @@ C Multi-sensor of control loops
      &      1,'-',mcF,'-',1,'ctl loop number',IER,nbhelp)
             CM(ICLP*2)=ICLN
             IF(ICLP.NE.NCLP)THEN
-              CALL EASKAB('Logical relationship with next loop',' ',
-     &        '.OR.','.AND.',iad,nbhelp)
+              CALL EASKMBOX('Logical relationship with next loop',
+     &        ' ','.OR.','.AND.',' ',' ',' ',' ',' ',' ',iad,nbhelp)
               CM(ICLP*2+1)=IAD
             ENDIF
  1454     CONTINUE
@@ -4408,8 +4405,9 @@ C Explanation
       elseif(IVERT.EQ.mvert-2)then
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(2,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -4585,22 +4583,23 @@ C<< To include feed back to text feedback area using USRMSG
             GOTO 56
           ELSEIF(NSEN.EQ.1)THEN
             INOT=1
-            CALL EASKAB('Choose whether NOT or SLAVE',' ','NOT','SLAVE'
-     &      ,INOT,nbhelp)
+            CALL EASKMBOX('Choose whether NOT or SLAVE',' ','NOT',
+     &        'SLAVE',' ',' ',' ',' ',' ',' ',INOT,nbhelp)
           ENDIF
           IF(NSEN.EQ.1)GOTO 69
  
 C Default position: 1=open,0=closed
-          CALL EASKAB('Default position? ',' ','closed','open',
-     &      IW,nbhelp)
+          CALL EASKMBOX('Default position? ',' ','closed','open',
+     &      ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           cm(2)=IW-1
 
 C Auxiliary sensor details,
           DO 358 ISEN=1,NSEN
             ndx=4+8*(ISEN-1)
             WRITE(OUTS,'(A,I3)')'What to sense for sensor number ',ISEN
-            CALL EASKAB(OUTS,' ','Climate variable','Node temperature'
-     &      ,IW,nbhelp)
+            CALL EASKMBOX(OUTS,' ',
+     &        'Climate variable','Node temperature',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
             IF(IW.EQ.1)THEN
               CM(NDX)=-3.
               idno=1
@@ -4639,8 +4638,8 @@ C Auxiliary sensor details,
             CALL EASKR(cm(ndx+4),' ',' Aux sensor set-point ? ',
      &        -100.,'F',0.,'-',0.,' Aux sensor set-point',IER,nbhelp)
             write(msg2,'(a,f5.2)') ' setpoint ',cm(ndx+4)
-            CALL EASKAB(' ','Action flag?','Direct','Inverse',
-     &                 IW,nbhelp)
+            CALL EASKMBOX(' ','Action flag?','Direct','Inverse',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
             IF(IW.EQ.1)THEN
               cm(ndx+5)=1.0
             ELSEIF(IW.EQ.2)THEN
@@ -4656,8 +4655,9 @@ C            CALL EASKR(cm(ndx+6),' ',' Aux sensor "fraction ON"? ',
 C     &        0.,'F',1.,'F',1.,' Aux sensor set-point',IER,nbhelp)
             cm(ndx+6)=0.
             IF(ISEN.LT.NSEN.OR.ISEN.EQ.1)
-     &      CALL EASKABC('Logical action variable',
-     &      'with next sensor','AND','OR','NOT',iad,nbhelp)
+     &      CALL EASKMBOX('Logical action variable',
+     &        'with next sensor','AND','OR','NOT',
+     &        ' ',' ',' ',' ',' ',iad,nbhelp)
             IF(IAD.EQ.1)THEN
               CM(NDX+7)=1.0
               msg4=' AND'
@@ -4777,13 +4777,15 @@ C PI controller
           CALL EGETWR(HOLD,K,cm(5),1.E-6,1.E6,'F','Prop band',IER)
           CALL EGETWR(HOLD,K,cm(6),1.E-6,1.E6,'F','Int reset time',IER)
           IAD=0
-          CALL EASKAB(' ','Action flag:','direct','inverse',iad,nbhelp)
+          CALL EASKMBOX(' ','Action flag:','direct','inverse',
+     &      ' ',' ',' ',' ',' ',' ',iad,nbhelp)
           IF(IAD.EQ.2)IAD=-1
           CM(7)=REAL(IAD)
           IAD=0
           CM(8)=0.
-          CALL EASKABC(' ','Sensor to use:',
-     &    'this loop`s sensor','multisensor loop','cancel',iad,nbhelp)
+          CALL EASKMBOX(' ','Sensor to use:',
+     &      'this loop`s sensor','multisensor loop','cancel',
+     &      ' ',' ',' ',' ',' ',iad,nbhelp)
           IF(IAD.EQ.2)THEN
             CALL EASKR(ocli,' ','Control loop index?',
      &      0.,'-',24.,'-',0.,'control loop index',IER,nbhelp)
@@ -4901,8 +4903,9 @@ C Explanation
 
 
 C Add or delete a period.
-        CALL EASKABC(' ','Options:',
-     &    'add period','delete period','cancel',iad,nbhelp)
+        CALL EASKMBOX(' ','Options:',
+     &    'add period','delete period','cancel',
+     &    ' ',' ',' ',' ',' ',iad,nbhelp)
         if(iad.eq.1)then
           call addctldp(3,II,JJ,'A')
         elseif(iad.eq.2)then
@@ -5108,9 +5111,9 @@ C upon whether the last output from the loop was on/off respectively.
                   IONE=1
                 ENDIF
                 IADR=1
-                CALL EASKATOG('Logical action variable',
+                CALL EASKMBOX('Logical action variable',
      &          'with next sensor','AND','OR','NOT','SLAVE',
-     &          'MAX','MIN',' ',IADR,nbhelp)
+     &          'MAX','MIN',' ',' ',IADR,nbhelp)
                 CM(ICLP*3+1)=REAL(IADR)
               ELSE
                 CM(ICLP*3+1)=CM((ICLP-1)*3+1)
@@ -5161,7 +5164,7 @@ C Extract from working array to gmiscd() common structure
       END
 
 C **************** senloc 
-C senloc presents  a list of applicable sensor locations depending
+C Presents  a list of applicable sensor locations depending
 C on the control domain and includes explicit zones list.
 C It is passed a prompt, menu title and returns 4 sensor indicators
 C (isn1,isn2,isn3,isn4). isense is the condition sensed in the case of 
@@ -5176,6 +5179,7 @@ C flow connections.It is assumed that the user will make one selection only.
 #include "epara.h"
 #include "control.h"
 #include "help.h"
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
@@ -5192,10 +5196,12 @@ C Usual proportional fonts set when prj started.
       LOGICAL SELECT,OK
       LOGICAL active_option
       CHARACTER*(*) prompt,title,errmsg
+      dimension icsn(5)   ! for passing sensor location to decodesensor
+      integer icsn
 
       DIMENSION SALT(3),IVALS(3),VERT(35),ICPK(MCONTM)
-      CHARACTER VERT*39,KEY*1,prompt2*36
-      character outs*124,SALT*40
+      CHARACTER VERT*42,KEY*1,prompt2*36,MENUC*1
+      character outs*124,SALT*40,SSTR*96,SSTRB*48
       integer isn1T,isn2T,isn3T,isn4T,ilayt   ! temporary values for editing.
       integer MVERT,IVERT ! max items and current menu item
 
@@ -5209,22 +5215,24 @@ C Save current fonts and switch to the standard prj fonts.
 C Initialise zone menu variables based on window size. 
 C IVERT is the menu position, MVERT the current number of menu lines.
    3  SELECT=.FALSE.
+      MCTL=3
       if(icfoc.eq.0)then
         MHEAD=14
+        MCTL=4     ! Allow accept current
       elseif(icfoc.eq.1)then
         MHEAD=13
       elseif(icfoc.eq.2)then
         MHEAD=13
+        MCTL=4     ! Allow accept current
       elseif(icfoc.eq.3)then
         MHEAD=2
       elseif(icfoc.eq.4)then
         MHEAD=2
       elseif(icfoc.eq.5)then
-        MHEAD=6
+        MHEAD=12
       elseif(icfoc.eq.6)then
         MHEAD=13
       endif
-      MCTL=3
       ILEN=NCOMP
       IPACT=CREATE
       CALL EKPAGE(IPACT)
@@ -5237,21 +5245,74 @@ C Build up text strings for the menu. And scan for the relevant
 C help text blocks for the current control domain.
    33 M=MHEAD
       if(icfoc.eq.0)then    ! zones focus
+        icsn(1)=IBSN(II,1)  ! find which menu item it matches
+        icsn(2)=IBSN(II,2); icsn(3)=IBSN(II,3);  icsn(4)=IBSN(II,4)
+        call decodesensor(icfoc,icsn,SSTR,SSTRB,MENUC,ier)
+C Debug.
+C        write(6,*) 'decode icfoc icsn',icfoc,icsn,menuc
         helptopic='senslocation_bld'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        WRITE(VERT(1),'(a)') 'a senses current zone db temp         '
-        WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT  '
+        if(MENUC.eq.'a')then
+          WRITE(VERT(1),'(a)') 'a senses current zone db temp        *'
+        else
+          WRITE(VERT(1),'(a)') 'a senses current zone db temp         '
+        endif
+        if(MENUC.eq.'b')then
+          WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT *'
+        else
+          WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT  '
+        endif
         WRITE(VERT(3),'(a)') '  senses an ambient condition...      '
-        WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
-        WRITE(VERT(5),'(a)') 'd   sol-air temperature               '
-        WRITE(VERT(6),'(a)') 'e   wind speed                        '
-        WRITE(VERT(7),'(a)') 'f   wind direction                    '
-        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar radiation'
-        WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
-        WRITE(VERT(10),'(a)')'i   external relative humidity        '
-        WRITE(VERT(11),'(a)')'j references temporal file item       '
-        WRITE(VERT(12),'(a)')'k uses value from function generator  '
-        WRITE(VERT(13),'(a)')'l changes thermophysical properties   '
+        if(MENUC.eq.'c')then
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature             *'
+        else
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
+        endif
+        if(MENUC.eq.'d')then
+          WRITE(VERT(5),'(a)') 'd   sol-air temperature              *'
+        else
+          WRITE(VERT(5),'(a)') 'd   sol-air temperature               '
+        endif
+        if(MENUC.eq.'e')then
+          WRITE(VERT(6),'(a)') 'e   wind speed                       *'
+        else
+          WRITE(VERT(6),'(a)') 'e   wind speed                        '
+        endif
+        if(MENUC.eq.'f')then
+          WRITE(VERT(7),'(a)') 'f   wind direction                   *'
+        else
+          WRITE(VERT(7),'(a)') 'f   wind direction                    '
+        endif
+        if(MENUC.eq.'g')then
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad     *'
+        else
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad      '
+        endif
+        if(MENUC.eq.'h')then
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation    *'
+        else
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
+        endif
+        if(MENUC.eq.'i')then
+          WRITE(VERT(10),'(a)')'i   external relative humidity       *'
+        else
+          WRITE(VERT(10),'(a)')'i   external relative humidity        '
+        endif
+        if(MENUC.eq.'j')then
+          WRITE(VERT(11),'(a)')'j references temporal file item      *'
+        else
+          WRITE(VERT(11),'(a)')'j references temporal file item       '
+        endif
+        if(MENUC.eq.'k')then
+          WRITE(VERT(12),'(a)')'k uses value from function generator *'
+        else
+          WRITE(VERT(12),'(a)')'k uses value from function generator  '
+        endif
+        if(MENUC.eq.'l')then
+          WRITE(VERT(13),'(a)')'l changes thermophysical properties  *'
+        else
+          WRITE(VERT(13),'(a)')'l changes thermophysical properties   '
+        endif
         WRITE(VERT(14),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.1)then
         helptopic='senslocation_plant'
@@ -5263,27 +5324,71 @@ C help text blocks for the current control domain.
         WRITE(VERT(5),'(a)') 'd   sol-air temperature               '
         WRITE(VERT(6),'(a)') 'e   wind speed                        '
         WRITE(VERT(7),'(a)') 'f   wind direction                    '
-        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar radiation'
+        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad      '
         WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
         WRITE(VERT(10),'(a)')'i   external relative humidity        '
         WRITE(VERT(11),'(a)')'j references temporal file item       '
         WRITE(VERT(12),'(a)')'k uses value from function generator  '
         WRITE(VERT(13),'(a)')'  ------------------------------------'
-      elseif(icfoc.eq.2)then
+      elseif(icfoc.eq.2)then   ! Flow domain
+        icsn(1)=IFSN(II,1)     ! Find which menu item it matches.
+        icsn(2)=IFSN(II,2); icsn(3)=IFSN(II,3);  icsn(4)=IFSN(II,4)
+        call decodesensor(icfoc,icsn,SSTR,SSTRB,MENUC,ier)
+C        write(6,*) 'decode flow icfoc icsn',icfoc,icsn,menuc
         helptopic='senslocation_flow'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        WRITE(VERT(1),'(a)') 'a senses plant component node T       '
-        WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT  '
+        if(MENUC.eq.'a')then
+          WRITE(VERT(1),'(a)') 'a senses plant component node T      *'
+        else
+          WRITE(VERT(1),'(a)') 'a senses plant component node T       '
+        endif
+        if(MENUC.eq.'b')then
+          WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT *'
+        else
+          WRITE(VERT(2),'(a)') 'b senses mix of zone db temp and MRT  '
+        endif
         WRITE(VERT(3),'(a)') '  senses an ambient condition...      '
-        WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
+        if(MENUC.eq.'c')then
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature             *'
+        else
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
+        endif
         WRITE(VERT(5),'(a)') '    not applicable'
-        WRITE(VERT(6),'(a)') 'e   wind speed                        '
-        WRITE(VERT(7),'(a)') 'f   wind direction                    '
-        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar radiation'
-        WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
-        WRITE(VERT(10),'(a)')'i   external relative humidity        '
-        WRITE(VERT(11),'(a)')'j senses flow node or connection      '
-        WRITE(VERT(12),'(a)')'k senses casual gain                  '
+        if(MENUC.eq.'e')then
+          WRITE(VERT(6),'(a)') 'e   wind speed                       *'
+        else
+          WRITE(VERT(6),'(a)') 'e   wind speed                        '
+        endif
+        if(MENUC.eq.'f')then
+          WRITE(VERT(7),'(a)') 'f   wind direction                   *'
+        else
+          WRITE(VERT(7),'(a)') 'f   wind direction                    '
+        endif
+        if(MENUC.eq.'g')then
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad     *'
+        else
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad      '
+        endif
+        if(MENUC.eq.'h')then
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation    *'
+        else
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
+        endif
+        if(MENUC.eq.'i')then
+          WRITE(VERT(10),'(a)')'i   external relative humidity       *'
+        else
+          WRITE(VERT(10),'(a)')'i   external relative humidity        '
+        endif
+        if(MENUC.eq.'j')then
+          WRITE(VERT(11),'(a)')'j senses flow node or connection     *'
+        else
+          WRITE(VERT(11),'(a)')'j senses flow node or connection      '
+        endif
+        if(MENUC.eq.'k')then
+          WRITE(VERT(12),'(a)')'k senses casual gain                 *'
+        else
+          WRITE(VERT(12),'(a)')'k senses casual gain                  '
+        endif
         WRITE(VERT(13),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.3)then
         helptopic='senslocation_nothing'
@@ -5296,19 +5401,52 @@ C help text blocks for the current control domain.
         WRITE(VERT(1),'(a)') 'a power control not yet implemented   '
         WRITE(VERT(2),'(a)') '  ------------------------------------'
       elseif(icfoc.eq.5)then
+        icsn(1)=IOSN(II,1)     ! Find which menu item it matches.
+        icsn(2)=IOSN(II,2); icsn(3)=IOSN(II,3);  icsn(4)=IOSN(II,4)
+        call decodesensor(icfoc,icsn,SSTR,SSTRB,MENUC,ier)
+C        write(6,*) 'decode optic icfoc icsn',icfoc,icsn,sstr(1:40),
+C     &    ' ',menuc
         helptopic='senslocation_optical'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        WRITE(VERT(1),'(a)') 'a senses zone db temp                 '
-        WRITE(VERT(2),'(a)') 'b not applicable  '
+        WRITE(VERT(1),'(a)') 'a not applicable                      '
+        WRITE(VERT(2),'(a)') 'b not applicable                      '
         WRITE(VERT(3),'(a)') '  senses an ambient condition...      '
-        WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
+        if(MENUC.eq.'c')then
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature             *'
+        else
+          WRITE(VERT(4),'(a)') 'c   dry bulb temperature              '
+        endif
         WRITE(VERT(5),'(a)') 'd   not applicable                    '
-        WRITE(VERT(6),'(a)') 'e   wind speed                        '
-        WRITE(VERT(7),'(a)') 'f   wind direction                    '
-        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar radiation'
-        WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
-        WRITE(VERT(10),'(a)')'i   incident radiation at ext. surface'
-        WRITE(VERT(11),'(a)')'j senses lux levels                   '
+        if(MENUC.eq.'e')then
+          WRITE(VERT(6),'(a)') 'e   wind speed                       *'
+        else
+          WRITE(VERT(6),'(a)') 'e   wind speed                        '
+        endif
+        if(MENUC.eq.'f')then
+          WRITE(VERT(7),'(a)') 'f   wind direction                   *'
+        else
+          WRITE(VERT(7),'(a)') 'f   wind direction                    '
+        endif
+        if(MENUC.eq.'g')then
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad     *'
+        else
+          WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad      '
+        endif
+        if(MENUC.eq.'h')then
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation    *'
+        else
+          WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
+        endif
+        if(MENUC.eq.'i')then
+          WRITE(VERT(10),'(a)')'i incident radiation at ext. surface *'
+        else
+          WRITE(VERT(10),'(a)')'i incident radiation at ext. surface  '
+        endif
+        if(MENUC.eq.'j')then
+          WRITE(VERT(11),'(a)')'j senses lux levels                  *'
+        else
+          WRITE(VERT(11),'(a)')'j senses lux levels                   '
+        endif
         WRITE(VERT(12),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.6)then    ! complex fenestration
         helptopic='senslocation_CFC'
@@ -5320,7 +5458,7 @@ C help text blocks for the current control domain.
         WRITE(VERT(5),'(a)') 'd   sol-air temperature               '
         WRITE(VERT(6),'(a)') 'e   wind speed                        '
         WRITE(VERT(7),'(a)') 'f   wind direction                    '
-        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar radiation'
+        WRITE(VERT(8),'(a)') 'g   diffuse horizontal solar rad      '
         WRITE(VERT(9),'(a)') 'h   direct normal solar radiation     '
         WRITE(VERT(10),'(a)')'i   direct solar radiation on surface '
         WRITE(VERT(11),'(a)')'j senses lux levels (not working)     '
@@ -5329,7 +5467,11 @@ C help text blocks for the current control domain.
       endif
       M=M+1
       CALL EMKEY(M,KEY,IER)
-      WRITE(VERT(M),'(2a)')KEY,' senses temp in a specific zone'
+      if(MENUC.eq.'o'.or.MENUC.eq.KEY)then
+        WRITE(VERT(M),'(2a)')KEY,' senses temp in a specific zone *'
+      else
+        WRITE(VERT(M),'(2a)')KEY,' senses temp in a specific zone'
+      endif
 
 C Number of actual items displayed.
       MVERT=M+MCTL
@@ -5341,9 +5483,35 @@ C If a long list include page facility text and info on portion seen.
         WRITE(VERT(M+1),15)IPM,MPM 
    15   FORMAT ('0 page part: ',I1,' -- of:',I1)
       ENDIF
-      VERT(M+2)  ='? help                  '
-      VERT(M+3)  ='- exit menu             '
+      if(icfoc.eq.0.or.icfoc.eq.2)then
+        write(outs,'(2a)') 'Current sensor is: ',SSTR(1:lnblnk(SSTR))
+        call edisp(iuout,outs)
+        VERT(M+2)  ='* accept current (*)    '
+        VERT(M+3)  ='? help                  '
+        VERT(M+4)  ='- exit menu             '
+      else
+        VERT(M+2)  ='? help                  '
+        VERT(M+3)  ='- exit menu             '
+      endif
       write(prompt2,'(a)')' '
+
+C Echo the current sensor information.
+      CALL EVCNTRL(icfoc,II,1,1,'S',SSTR)
+      LN=max(1,LNBLNK(SSTR))
+      if(icfoc.eq.0)then
+        if(IBSN(II,4).eq.0)then
+          WRITE(outs,'(a,i2,2a)') ' The sensor for function ',
+     &      II,' ',SSTR(1:LN)
+        else
+          WRITE(outs,'(a,i2,3a,i2)') ' The sensor for function ',
+     &      II,' ',SSTR(1:LN),' with nested loop ',IBSN(II,4)
+        endif
+      else
+        WRITE(outs,'(a,i2,2a)') ' The sensor for function ',
+     &    II,' ',SSTR(1:LN)
+      endif
+      call edisp(iuout,' ')
+      call edisp(iuout,outs)
 
 C Display the menu.
       call usrmsg(PROMPT,PROMPT2,'-')
@@ -5361,14 +5529,33 @@ C If no selection has been made before exit then display error message.
         RETURN
       ELSEIF(IVERT.EQ.(MVERT-1))THEN
 
-C Produce help text based on blocks of text related to the specific
-C control domain.
+C Produce help text related to the specific control domain.
         CALL PHELPD('control top section',nbhelp,'-',0,0,IER)
         goto 92
-      ELSEIF(IVERT.EQ.(MVERT-2))THEN
-
-C If there are enough items allow paging control via EKPAGE.
-        IF(IPFLG.EQ.1)THEN
+      ELSEIF(IVERT.EQ.MVERT-2)then
+        if(icfoc.eq.0.or.icfoc.eq.2)then ! Accept current via the
+          if(icfoc.eq.0)then             ! current common block values.
+            isn1=IBSN(II,1); isn2=IBSN(II,2); isn3=IBSN(II,3)
+            isn4=IBSN(II,4)
+          elseif(icfoc.eq.2)then
+            isn1=IFSN(II,1); isn2=IFSN(II,2); isn3=IFSN(II,3)
+            isn4=IFSN(II,4)
+          endif
+          IMFS=irecimfs; ITFS=irecitfs; IFS=irecifs ! reset to calling routine fonts
+          call userfonts(IFS,ITFS,IMFS)
+          RETURN
+        ELSE
+          IF(IPFLG.EQ.1)THEN            ! Allow paging control for non-zone domains.
+            IPACT=EDIT
+            CALL EKPAGE(IPACT)
+            IVERT=-2
+            goto 33
+          ELSE
+            goto 92
+          ENDIF
+        ENDIF
+      ELSEIF(IVERT.EQ.(MVERT-3).and.(icfoc.eq.0.or.icfoc.eq.2))THEN
+        IF(IPFLG.EQ.1)THEN               ! Allow paging control for zone domain.
           IPACT=EDIT
           CALL EKPAGE(IPACT)
           IVERT=-2
@@ -5376,9 +5563,7 @@ C If there are enough items allow paging control via EKPAGE.
         ELSE
           goto 92
         ENDIF
-      ELSEIF(IVERT.EQ.(MVERT-3))THEN
-
-C Ask for the specific zone.
+      ELSEIF(IVERT.EQ.(MVERT-4).and.icfoc.eq.0)THEN ! Ask for specific zone.
         CALL EPMENSV
         idef=0
         call askzone(isn1,idef,'Select associated zone','-',
@@ -5386,8 +5571,8 @@ C Ask for the specific zone.
         CALL EPMENRC
         SELECT=.TRUE.
         if(icfoc.ne.5)then
-          CALL EASKABC(' ','Location: ','air point',
-     &      'surface','cancel',IW,nbhelp)
+          CALL EASKMBOX(' ','Location: ','air point',
+     &      'surface','cancel',' ',' ',' ',' ',' ',IW,nbhelp)
         elseif(icfoc.eq.5)then
 
 C For optical controls, always assume zone air point
@@ -5402,8 +5587,9 @@ C For optical controls, always assume zone air point
           CALL EPMENSV
           call EASKSUR(isn1,isn2,'-','Available surfaces.',' ',IER)
           CALL EPMENRC
-          CALL EASKABC(' ','Location:',
-     &      'inside surface','internal node','cancel',IWN,nbhelp)
+          CALL EASKMBOX(' ','Location:',
+     &      'inside surface','internal node','cancel',
+     &      ' ',' ',' ',' ',' ',IWN,nbhelp)
           if(IWN.eq.1)then
             isn3=0
           elseif(IWN.eq.2)then
@@ -5429,19 +5615,17 @@ C Work with local variables and only instantiate if ier is zero.
 C In the case of mass flow this choice implies no supplemental
 C items, but return isense as the control law.
         if(icfoc.eq.2)isense=1
-      elseif(ivert.eq.1.and.(icfoc.eq.0.or.icfoc.eq.5))then
+      elseif(ivert.eq.1.and.(icfoc.eq.0))then
 
 C Senses current zone db temp if ideal.
         isn1=0; isn2=0; isn3=0; nsup=0
       elseif(ivert.eq.1.and.icfoc.eq.5)then
 
-C Senses specific zone db temp.
-        CALL EPMENSV
-        idef=0
-        call askzone(isn2,idef,'Select associated zone','-',
-     &    'Specific zone',34,ier)
-        CALL EPMENRC
-        isn1=1; isn3=0; nsup=0
+C Senses specific zone db temp warn user to use a different item.
+        call edisp(iuout,' ')
+        call edisp(iuout,'Optical control need a specific zone. Choose')
+        call edisp(iuout,'option m.')
+        goto 3
       elseif(ivert.eq.1.and.(icfoc.eq.1.or.icfoc.eq.2))then
 
 C Senses output (plant control) or temperature (flow control) of a plant component.
@@ -5464,9 +5648,9 @@ C Offer the user a cancel option.
 
 C Optionally allow user to detect the temperature between
 C two nodes. 
-        call EAskAB('Does sensor measure the temperature ',
-     &              'difference between two nodes?',
-     &              'yes', 'no', iWhich, nbhelp )
+        call easkmbox('Does sensor measure the temperature',
+     &    'difference between two nodes?',
+     &    'yes', 'no',' ',' ',' ',' ',' ',' ',iWhich,nbhelp)
 
 
 
@@ -5516,8 +5700,9 @@ C Power control sensor not yet implemented, return zeros.
 
 C Senses mix of zone db temp and MRT.
         isn1T=-2
-        call EASKAB(' ','Options:',
-     &    'current zone','a specific zone',IW,nbehlp)
+        call EASKMBOX(' ','Options:',
+     &    'current zone','a specific zone',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbehlp)
         if(IW.eq.1)then
           isn2T=0   ! indicate the curren zone
         else
@@ -5556,7 +5741,7 @@ C Senses outside db.
 
 C Senses sol-air temperature.
         nsup=0; isn1=-3; isn2=1; isn3=0
-        if(icfoc.eq.2)isense=0
+        if(icfoc.eq.2.or.icfoc.eq.5)isense=0
       elseif(ivert.eq.10.and.icfoc.eq.5)then
 
 C Senses incident solar radiation on a surface. Ask for the specific zone.
@@ -5595,8 +5780,9 @@ C blind control) or Lux level
         active_option=.true.
         do while(active_option)
         
-          call EASKAB(' ','Available lux level controls:',
-     &      'Light Switch (N/A)','Lux level',IW,nbehlp)
+          call EASKMBOX(' ','Available lux level controls:',
+     &      'Light Switch (N/A)','Lux level',
+     &      ' ',' ',' ',' ',' ',' ',IW,nbehlp)
           if(IW.eq.1)then
             active_option=.true.
 C Light Switch (manual blind control)
@@ -5684,8 +5870,9 @@ C  isn1= -4  always
 C  isn2  index node/connection
 C  isn3  2nd index node (for differences), or contaminant number
 C  isn4=  0 node, 1=connection (tie in with type later), 2 contaminant control
-        CALL EASKABC(' ','Sensor at:','network node',
-     &    'network connection','cancel',IW,nbhelp)
+        CALL EASKMBOX(' ','Sensor at:','network node',
+     &    'network connection','cancel',
+     &    ' ',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.1)then
 
 C Flow controller. Note: there is only one `type` per flow function 
@@ -5822,6 +6009,13 @@ C Changes thermophysical properties.
      &    0,'-',0,'-',0,'lower air',IERI,nbhelp)
         if(ieri.eq.-3) goto 3
         isn1=isn1T; isn2=isn2T; isn3=isn3T
+
+      elseif(ivert.eq.14.and.(icfoc.eq.0))then
+
+C Acept current sensor and exit.
+        IMFS=irecimfs; ITFS=irecitfs; IFS=irecifs  ! reset to calling routine fonts
+        call userfonts(IFS,ITFS,IMFS)
+        RETURN
       else
 
 C Not one of the legal menu choices.
@@ -5873,6 +6067,7 @@ C flow connections.It is assumed that the user will make one selection only.
 #include "CFC_common.h"
 #include "help.h"
 
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
@@ -5889,8 +6084,8 @@ C Usual proportional fonts used for non-control facilities.
 
 C Pointer from surface to associated optical control.
       COMMON/TMCO1/IOTMCFL(MCOM,MS)
+      CHARACTER TOPTIC*24
       common/PRECT4/TOPTIC(MCOM,MTMC)
-      CHARACTER TOPTIC*12
       
       integer ncomp,ncon
       COMMON/C1/NCOMP,NCON
@@ -5899,10 +6094,12 @@ C Pointer from surface to associated optical control.
      &               ndcon(mpcom,mnodec)
       LOGICAL SELECT
       CHARACTER*(*) prompt,title,errmsg
-      CHARACTER optic*12
+      CHARACTER optic*24,menuc*1
+      dimension ican(6)   ! for passing sensor location to decodesensor
+      integer ican
 
       DIMENSION VERT(35)
-      CHARACTER VERT*40,KEY*1,prompt2*36
+      CHARACTER VERT*40,KEY*1,prompt2*36,SSTR*96,SSTRB*48
       character outs*124
       integer ian1T,ian2T,ian3T,ilayt  ! local variable for editing.
       logical vb_xst ! local variable to check if slat type blind exists in CFC
@@ -5922,12 +6119,15 @@ C Save current fonts and switch to the standard prj fonts.
 C Initialise zone menu variables based on window size. 
 C IVERT is the menu position, MVERT the current number of menu lines.
    3  SELECT=.FALSE.
+      MCTL=3
       if(icfoc.eq.0)then      ! Zone actuator
-        MHEAD=3
+        MHEAD=3               ! Allow accept current
+        MCTL=4
       elseif(icfoc.eq.1)then  ! Plant actuator
         MHEAD=2
       elseif(icfoc.eq.2)then  ! Mass flow actuator
         MHEAD=3
+        MCTL=4
       elseif(icfoc.eq.3)then  ! Global actuator
         MHEAD=2
       elseif(icfoc.eq.4)then  ! Power flow actuator
@@ -5937,7 +6137,6 @@ C IVERT is the menu position, MVERT the current number of menu lines.
       elseif(icfoc.eq.6)then  ! CFC actuator
         MHEAD=10
       endif
-      MCTL=3
       ILEN=NCOMP
       IPACT=CREATE
       CALL EKPAGE(IPACT)
@@ -5976,10 +6175,24 @@ C Initial menu entry setup.
 C Build up text strings for the menu. 
    33 M=MHEAD
       if(icfoc.eq.0)then
+        ican(1)=IBAN(II,1); ican(2)=IBAN(II,2)
+        ican(3)=IBAN(II,3); ican(6)=IBSN(II,1)
+        call decodeactuator(icfoc,ican,SSTR,SSTRB,MENUC,ier)
+C        write(6,*) 'decodeact ican sstr menuc ',ican,' ',
+C     &    sstr(1:lnblnk(sstr)),' ',menuc
+
         helptopic='actlocation_bld'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        WRITE(VERT(1),'(a)')'a at current zone air point           '
-        WRITE(VERT(2),'(a)')'b mix of convection and radiation     '
+        if(MENUC.eq.'a')then
+          WRITE(VERT(1),'(a)')'a at current zone air point          *'
+        else
+          WRITE(VERT(1),'(a)')'a at current zone air point           '
+        endif
+        if(MENUC.eq.'b')then
+          WRITE(VERT(2),'(a)')'b mix of convection and radiation    *'
+        else
+          WRITE(VERT(2),'(a)')'b mix of convection and radiation     '
+        endif
         WRITE(VERT(3),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.1)then
         helptopic='actlocation_plant'
@@ -5987,10 +6200,24 @@ C Build up text strings for the menu.
         WRITE(VERT(1),'(a)')'a node within a plant component       '
         WRITE(VERT(2),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.2)then
+        ican(1)=IFAN(II,1); ican(2)=IFAN(II,2)
+        ican(3)=IFAN(II,3)
+        call decodeactuator(icfoc,ican,SSTR,SSTRB,MENUC,ier)
+C        write(6,*) 'decodeact flow ican sstr menuc ',ican,' ',
+C     &    sstr(1:lnblnk(sstr)),' ',menuc
         helptopic='actlocation_flow'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        WRITE(VERT(1),'(a)')'a single flow connection              '
-        WRITE(VERT(2),'(a)')'b flow component (& assoc connections)'
+
+        if(MENUC.eq.'a')then
+          WRITE(VERT(1),'(a)')'a single flow connection             *'
+        else
+          WRITE(VERT(1),'(a)')'a single flow connection              '
+        endif
+        if(MENUC.eq.'b')then
+          WRITE(VERT(2),'(a)')'b flow component (& assoc connects) *'
+        else
+          WRITE(VERT(2),'(a)')'b flow component (& assoc connects)  '
+        endif
         if(IFCTYP(II,1,1).eq.41)vert(2)='b contaminant source      '
         WRITE(VERT(3),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.3)then
@@ -6004,6 +6231,12 @@ C Build up text strings for the menu.
         WRITE(VERT(1),'(a)')'a power actuator not yet implemented  '
         WRITE(VERT(2),'(a)')'  ------------------------------------'
       elseif(icfoc.eq.5)then
+        ican(1)=IOAN(II,1); ican(2)=IOAN(II,2)
+        ican(3)=IOAN(II,3)
+        call decodeactuator(icfoc,ican,SSTR,SSTRB,MENUC,ier)
+C        write(6,*) 'decodeact optic ican sstr menuc ',ican,' ',
+C     &    sstr(1:lnblnk(sstr)),' ',menuc
+     
         helptopic='actlocation_optical'
         call gethelptext(helpinsub,helptopic,nbhelp)
         WRITE(VERT(1),'(a)')'a optical properties (tmc type)       '
@@ -6022,15 +6255,22 @@ C Build up text strings for the menu.
         WRITE(VERT(9),'(a)')'i shade ON/OFF & slat angle via tdf    '
         WRITE(VERT(10),'(a)')'  -------------------------------------'
       endif
-      DO 10 L=1,ILEN
-        IF(L.GE.IST.AND.(L.LE.(IST+MIFULL)))THEN
-          if(icfoc.eq.0)then
+
+C If building domain the include a list of actuation zones. 
+      if(icfoc.eq.0)then
+        do L=1,ILEN
+          IF(L.GE.IST.AND.(L.LE.(IST+MIFULL)))THEN
             M=M+1
             CALL EMKEY(M,KEY,IER)
-            WRITE(VERT(M),'(3a)')KEY,' air point or surf in ',zname(L)
+            if(MENUC.eq.'d'.or.MENUC.eq.KEY)then
+              WRITE(VERT(M),'(4a)')KEY,' air point or surf in ',
+     &          zname(L),' *'
+            else
+              WRITE(VERT(M),'(3a)')KEY,' air point or surf in ',zname(L)
+            endif
           endif
-        ENDIF
-   10 CONTINUE
+        enddo
+      endif
 
 C Number of actual items displayed.
       MVERT=M+MCTL
@@ -6042,8 +6282,16 @@ C If a long list include page facility text and info on portion seen.
         WRITE(VERT(M+1),15)IPM,MPM 
    15   FORMAT ('0 page part: ',I1,' -- of:',I1)
       ENDIF
-      VERT(M+2)  ='? help                  '
-      VERT(M+3)  ='- exit menu             '
+      if(icfoc.eq.0.or.icfoc.eq.2)then      ! Zone or flow actuator
+        write(outs,'(2a)') 'Current actuator is: ',SSTR(1:lnblnk(SSTR))
+        call edisp(iuout,outs)
+        VERT(M+2)  ='* accept current (*)    '
+        VERT(M+3)  ='? help                  '
+        VERT(M+4)  ='- exit menu             '
+      else
+        VERT(M+2)  ='? help                  '
+        VERT(M+3)  ='- exit menu             '
+      endif
       write(prompt2,'(a)')' '
 
 C Display the menu.
@@ -6064,14 +6312,36 @@ C If no selection has been made before exit then display error message.
 
 C Produce help text for the relevant domain.
         CALL PHELPD('control actuation point',nbhelp,'-',0,0,IER)
-      ELSEIF(IVERT.EQ.(MVERT-2))THEN
+      ELSEIF(IVERT.EQ.MVERT-2)then
+        if(icfoc.eq.0.or.icfoc.eq.2)then ! Accept current item.
+          if(icfoc.eq.0)then
+            ian1=IBAN(II,1); ian2=IBAN(II,2);ian3=IBAN(II,3)
+          elseif(icfoc.eq.2)then
+            ian1=IFAN(II,1); ian2=IFAN(II,2);ian3=IFAN(II,3)
+          endif
+          IMFS=irecimfs; ITFS=irecitfs; IFS=irecifs  ! reset to calling routine fonts
+          call userfonts(IFS,ITFS,IMFS)
+          RETURN
+        ELSE
 
 C If there are enough items allow paging control via EKPAGE.
-        IF(IPFLG.EQ.1)THEN
-          IPACT=EDIT
-          CALL EKPAGE(IPACT)
-          IVERT=-2
-          goto 33
+          IF(IPFLG.EQ.1)THEN
+            IPACT=EDIT
+            CALL EKPAGE(IPACT)
+            IVERT=-2
+            goto 33
+          ENDIF
+        ENDIF
+      ELSEIF(IVERT.EQ.MVERT-3)then
+        IF(icfoc.eq.0.or.icfoc.eq.2)THEN
+          IF(IPFLG.EQ.1)THEN                     ! Allow paging control.
+            IPACT=EDIT
+            CALL EKPAGE(IPACT)
+            IVERT=-2
+            goto 33
+          ELSE
+            goto 92
+          ENDIF
         ENDIF
       ELSEIF(IVERT.GT.MHEAD.AND.IVERT.LT.(MVERT-MCTL+1))THEN
 
@@ -6079,17 +6349,17 @@ C Decode from the potentially long list to the zone number via KEYIND.
         CALL KEYIND(MVERT,IVERT,IFOC,IO)
         SELECT=.TRUE.
         ian1 = IFOC
-        CALL EASKABC(' ','Location: ','air point',
-     &    'surface','cancel',IW,nbhelp)
+        CALL EASKMBOX(' ','Location: ','air point',
+     &    'surface','cancel',' ',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.1)then
           ian2=0; ian3=0
         elseif(IW.eq.2)then
           CALL EPMENSV
           call EASKSUR(ian1,ian2,'-','Available surfaces.',' ',IER)
           CALL EPMENRC
-          CALL EASKABC(' ','Location:',
+          CALL EASKMBOX(' ','Location:',
      &      'inside surface','internal node','cancel',
-     &      IWN,nbhelp)
+     &      ' ',' ',' ',' ',' ',IWN,nbhelp)
           if(IWN.eq.1)then
             ian3=0
             goto 33
@@ -6205,7 +6475,8 @@ C << what if multiple controllable tmcs in zone? >>
 C << ?? also check 
             if(IBCMT(isn1,ITMC).ne.0)then  ! detect legacy or pointer to loop
               optic=TOPTIC(isn1,ITMCFL(isn1,ij))
-              write(outs,'(a,i2,3a)') 'Optical set ',itmc,' ',optic,
+              write(outs,'(a,i2,3a)') 'Optical set ',itmc,' ',
+     &          optic(1:lnblnk(optic)),
      &          ' has an alternative set of properties.'
               call edisp(iuout,outs)
               IOTMCFL(isn1,ij)=ii  ! point surface to control ii
@@ -6275,8 +6546,9 @@ C Check that selected CFC type contains a shading layer.
 
 C Actuates radiant convective mix.
         ian1T=-2
-        call EASKAB(' ','Options:',
-     &    'current zone','a specific zone',IW,nbehlp)
+        call EASKMBOX(' ','Options:',
+     &    'current zone','a specific zone',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbehlp)
         if(IW.eq.1)then
           ian2T=0   ! indicate the current zone
         else

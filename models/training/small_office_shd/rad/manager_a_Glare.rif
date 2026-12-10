@@ -1,0 +1,25 @@
+# Radiance RIF file: manager_a_Glare.rif
+#e2r_gen_view   1  1
+#e2r_glaz_type   1
+# geometry source esp-r
+view= chair -vtv -vp    1.5    2.2    1.5 -vd -0.087 -0.996  0.000 -vu  0.00 0.00 1.00 -vh  90.0 -vv  60.0 -vs 0 -vl 0 -vo 0 -va 0
+view= glr_chair -vth -vp    1.4    3.0    1.5 -vd -0.087 -0.996  0.000 -vu  0.00 0.00 1.00 -vh 180.0 -vv 180.0 -vs 0 -vl 0 -vo 0 -va 0
+view= glr_fr_ch -vth -vp    1.5    1.4    1.5 -vd -0.423 -0.906  0.000 -vu  0.00 0.00 1.00 -vh 180.0 -vv 180.0 -vs 0 -vl 0 -vo 0 -va 0
+scene= manager_a_Glare.sky
+scene= manager_a_Glare-glz.rad
+scene= manager_a_Glare.mat
+scene= manager_a_Glare-out.rad
+scene= manager_a_Glare-in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  2
+PENUMBRAS= True 
+REPORT=    1
+render= -av 0 0 0
+ZONE= Interior     0.00    3.00   -0.10    4.50    0.00    3.00
+OPTFILE= manager_a_Glare.opt
+OCTREE= manager_a_Glare.oct
+PICTURE= manager_a_Glare

@@ -1,0 +1,652 @@
+*Performance information file
+1 results.dat # Output file
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      8     1     0     1     1    -3     6     2    12
+*slab Sensible heating load (kW)
+*glab TheSpace
+*data      8     2     0     1     1    -3     6     2    12
+*slab Sensible heating load (kW)
+*glab hungCeiling
+*data      8     3     0     1     1    -3     6     2    12
+*slab Sensible heating load (kW)
+*glab TheChannel
+*data      8     4     0     1     1    -3     6     2    12
+*slab Sensible heating load (kW)
+*glab mixBottom
+*data      8     5     0     1     1    -3     6     2    12
+*slab Sensible heating load (kW)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      9     1     0     1     1    -3     6     2    12
+*slab Sensible cooling load (kW)
+*glab TheSpace
+*data      9     2     0     1     1    -3     6     2    12
+*slab Sensible cooling load (kW)
+*glab hungCeiling
+*data      9     3     0     1     1    -3     6     2    12
+*slab Sensible cooling load (kW)
+*glab TheChannel
+*data      9     4     0     1     1    -3     6     2    12
+*slab Sensible cooling load (kW)
+*glab mixBottom
+*data      9     5     0     1     1    -3     6     2    12
+*slab Sensible cooling load (kW)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      1     1     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab TheSpace
+*data      1     2     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab hungCeiling
+*data      1     3     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab TheChannel
+*data      1     4     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab mixBottom
+*data      1     5     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab TheSpace
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab hungCeiling
+*data      6     3     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab TheChannel
+*data      6     4     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mixBottom
+*data      6     5     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      3     1     0     0     1     1     9     1    12
+*slab Control pt temperature (C)
+*glab TheSpace
+*data      3     2     0     0     1     1     9     1    12
+*slab Control pt temperature (C)
+*glab hungCeiling
+*data      3     3     0     0     1     1     9     1    12
+*slab Control pt temperature (C)
+*glab TheChannel
+*data      3     4     0     0     1     1     9     1    12
+*slab Control pt temperature (C)
+*glab mixBottom
+*data      3     5     0     0     1     1     9     1    12
+*slab Control pt temperature (C)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     11     1     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab TheSpace
+*data     11     2     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab hungCeiling
+*data     11     3     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab TheChannel
+*data     11     4     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab mixBottom
+*data     11     5     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     12     1     0     0     1    -3     9     2    12
+*slab Ventilation (W)
+*glab TheSpace
+*data     12     2     0     0     1    -3     9     2    12
+*slab Ventilation (W)
+*glab hungCeiling
+*data     12     3     0     0     1    -3     9     2    12
+*slab Ventilation (W)
+*glab TheChannel
+*data     12     4     0     0     1    -3     9     2    12
+*slab Ventilation (W)
+*glab mixBottom
+*data     12     5     0     0     1    -3     9     2    12
+*slab Ventilation (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab TheSpace
+*data     15     2     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab hungCeiling
+*data     15     3     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab TheChannel
+*data     15     4     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab mixBottom
+*data     15     5     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab TheSpace
+*data     15     2     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab hungCeiling
+*data     15     3     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab TheChannel
+*data     15     4     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab mixBottom
+*data     15     5     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab TheSpace
+*data     15     2     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab hungCeiling
+*data     15     3     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab TheChannel
+*data     15     4     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab mixBottom
+*data     15     5     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     27     1     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab TheSpace
+*data     27     2     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab hungCeiling
+*data     27     3     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab TheChannel
+*data     27     4     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab mixBottom
+*data     27     5     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     28     1     0     0     1    -4     6     2    12
+*slab Reactive power consumption (W)
+*glab TheSpace
+*data     28     2     0     0     1    -4     6     2    12
+*slab Reactive power consumption (W)
+*glab hungCeiling
+*data     28     3     0     0     1    -4     6     2    12
+*slab Reactive power consumption (W)
+*glab TheChannel
+*data     28     4     0     0     1    -4     6     2    12
+*slab Reactive power consumption (W)
+*glab mixBottom
+*data     28     5     0     0     1    -4     6     2    12
+*slab Reactive power consumption (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     2     0     1    -3    10     2    12
+*slab Total casual gain convective (W)
+*glab TheSpace
+*data     15     2     2     0     1    -3    10     2    12
+*slab Total casual gain convective (W)
+*glab hungCeiling
+*data     15     3     2     0     1    -3    10     2    12
+*slab Total casual gain convective (W)
+*glab TheChannel
+*data     15     4     2     0     1    -3    10     2    12
+*slab Total casual gain convective (W)
+*glab mixBottom
+*data     15     5     2     0     1    -3    10     2    12
+*slab Total casual gain convective (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     3     0     1    -3    11     2    12
+*slab Total casual gain radiant (W)
+*glab TheSpace
+*data     15     2     3     0     1    -3    11     2    12
+*slab Total casual gain radiant (W)
+*glab hungCeiling
+*data     15     3     3     0     1    -3    11     2    12
+*slab Total casual gain radiant (W)
+*glab TheChannel
+*data     15     4     3     0     1    -3    11     2    12
+*slab Total casual gain radiant (W)
+*glab mixBottom
+*data     15     5     3     0     1    -3    11     2    12
+*slab Total casual gain radiant (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     38     1     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab TheSpace
+*data     38     2     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab hungCeiling
+*data     38     3     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab TheChannel
+*data     38     4     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab mixBottom
+*data     38     5     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     40     1     0     0     1  -104     9     2    12
+*slab Total solar absorbed in zn (W)
+*glab TheSpace
+*data     40     2     0     0     1  -104     9     2    12
+*slab Total solar absorbed in zn (W)
+*glab hungCeiling
+*data     40     3     0     0     1  -104     9     2    12
+*slab Total solar absorbed in zn (W)
+*glab TheChannel
+*data     40     4     0     0     1  -104     9     2    12
+*slab Total solar absorbed in zn (W)
+*glab mixBottom
+*data     40     5     0     0     1  -104     9     2    12
+*slab Total solar absorbed in zn (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab TheSpace
+*data     15     2     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab hungCeiling
+*data     15     3     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab TheChannel
+*data     15     4     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab mixBottom
+*data     15     5     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab TheSpace
+*data     15     2     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab hungCeiling
+*data     15     3     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab TheChannel
+*data     15     4     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab mixBottom
+*data     15     5     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     27     1     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab TheSpace
+*data     27     2     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab hungCeiling
+*data     27     3     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab TheChannel
+*data     27     4     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab mixBottom
+*data     27     5     0     0     1    -4     5     2    12
+*slab Real power consumption (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab TheSpace
+*data     15     2     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab hungCeiling
+*data     15     3     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab TheChannel
+*data     15     4     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab mixBottom
+*data     15     5     5     0     1    -3    14     2    12
+*slab Total lighting gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab TheSpace
+*data     15     2     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab hungCeiling
+*data     15     3     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab TheChannel
+*data     15     4     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab mixBottom
+*data     15     5     6     0     1    -3    15     2    12
+*slab Total small power gain (W)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+ 10 # energy demands
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     60     1     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab TheSpace
+*data     60     2     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab hungCeiling
+*data     60     3     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab TheChannel
+*data     60     4     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mixBottom
+*data     60     5     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  9 # zone energy balance
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     61     1     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab TheSpace
+*data     61     2     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab hungCeiling
+*data     61     3     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab TheChannel
+*data     61     4     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab mixBottom
+*data     61     5     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+ 13 # monthly reporting
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis monthly-column-choices
+*data     64     1     0     1     1    -3     6     4     1     1     1     1     1     1
+*slab Monthly zonal gains/losses
+*glab TheSpace
+*data     64     2     0     1     1    -3     6     4     1     1     1     1     1     1
+*slab Monthly zonal gains/losses
+*glab hungCeiling
+*data     64     3     0     1     1    -3     6     4     1     1     1     1     1     1
+*slab Monthly zonal gains/losses
+*glab TheChannel
+*data     64     4     0     1     1    -3     6     4     1     1     1     1     1     1
+*slab Monthly zonal gains/losses
+*glab mixBottom
+*data     64     5     0     1     1    -3     6     4     1     1     1     1     1     1
+*slab Monthly zonal gains/losses
+*glab mixTop
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  2 # histogram
+# Start  day month  hour finish day month hour output-ts averaging
+*period     9     7     1    15     7    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data      1     1     0     0     1     1     6     1
+*slab Zone db temperature (C)
+*glab TheSpace
+*data      1     2     0     0     1     1     6     1
+*slab Zone db temperature (C)
+*glab hungCeiling
+*data      1     3     0     0     1     1     6     1
+*slab Zone db temperature (C)
+*glab TheChannel
+*data      1     4     0     0     1     1     6     1
+*slab Zone db temperature (C)
+*glab mixBottom
+*data      1     5     0     0     1     1     6     1
+*slab Zone db temperature (C)
+*glab mixTop
+*end 
+# --------------------------------- 

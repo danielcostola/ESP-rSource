@@ -1,0 +1,1092 @@
+*Flow_network 1.0
+*Date,Thu Oct 19 16:47:18 2023
+*Doc,initial generated flow network with storage heaters
+*Domain,Flow,2  # domain for this network
+*windpressure,0.652  # wind speed reduction
+# tag name fluid type assoc zone & surface
+# position & data
+*node,stair_left,1,0,stair_left,-   # internal unknown pressure
+2.400,1.500,1.258,20.0000,1.0000,25.3517  # position temp data
+*node,A1_bed2,1,0,A1_bed2,-   # internal unknown pressure
+2.450,3.650,1.258,20.0000,1.0000,18.4250  # position temp data
+*node,A1_bed1,1,0,A1_bed1,-   # internal unknown pressure
+2.850,6.350,1.258,20.0000,1.0000,30.6985  # position temp data
+*node,A1_hall,1,0,A1_hall,-   # internal unknown pressure
+5.400,4.850,1.258,20.0000,1.0000,19.1041  # position temp data
+*node,A1_bath,1,0,A1_bath,-   # internal unknown pressure
+6.700,3.250,1.258,20.0000,1.0000,9.5069  # position temp data
+*node,A1_store,1,0,A1_store,-   # internal unknown pressure
+7.000,5.900,1.258,20.0000,1.0000,12.8771  # position temp data
+*node,A1_kitchen,1,0,A1_kitchen,-   # internal unknown pressure
+6.700,9.500,1.258,20.0000,1.0000,22.1325  # position temp data
+*node,A1_liv,1,0,A1_liv,-   # internal unknown pressure
+2.950,9.500,1.258,20.0000,1.0000,46.6913  # position temp data
+*node,A2_hall,1,0,A2_hall,-   # internal unknown pressure
+9.950,3.750,1.258,20.0000,1.0000,16.5639  # position temp data
+*node,A2_bath,1,0,A2_bath,-   # internal unknown pressure
+10.200,3.250,1.258,20.0000,1.0000,8.8027  # position temp data
+*node,A2_kitchen,1,0,A2_kitchen,-   # internal unknown pressure
+12.600,3.650,1.258,20.0000,1.0000,14.5370  # position temp data
+*node,A2_bed,1,0,A2_bed,-   # internal unknown pressure
+9.350,7.600,1.258,20.0000,1.0000,27.9571  # position temp data
+*node,A2_living,1,0,A2_living,-   # internal unknown pressure
+12.100,8.050,1.258,20.0000,1.0000,40.0013  # position temp data
+*node,A3_kitchen,1,0,A3_kitchen,-   # internal unknown pressure
+15.050,3.650,1.258,20.0000,1.0000,14.7633  # position temp data
+*node,A3_bath,1,0,A3_bath,-   # internal unknown pressure
+17.500,3.200,1.258,20.0000,1.0000,8.3500  # position temp data
+*node,A3_hall,1,0,A3_hall,-   # internal unknown pressure
+18.100,3.750,1.258,20.0000,1.0000,20.3868  # position temp data
+*node,A3_bedroom,1,0,A3_bedroom,-   # internal unknown pressure
+18.450,7.550,1.258,20.0000,1.0000,27.2780  # position temp data
+*node,A3_living,1,0,A3_living,-   # internal unknown pressure
+15.500,8.050,1.258,20.0000,1.0000,42.3152  # position temp data
+*node,drying,1,0,drying,-   # internal unknown pressure
+22.000,9.500,1.258,20.0000,1.0000,24.1445  # position temp data
+*node,refuse,1,0,refuse,-   # internal unknown pressure
+22.000,7.500,1.400,20.0000,1.0000,16.0963  # position temp data
+*node,lifts,1,0,lifts,-   # internal unknown pressure
+21.200,4.450,1.258,20.0000,1.0000,23.3397  # position temp data
+*node,left_galery,1,0,left_galery,-   # internal unknown pressure
+12.150,1.250,1.258,20.0000,1.0000,73.1125  # position temp data
+*node,lobby,1,0,lobby,-   # internal unknown pressure
+21.900,3.500,1.258,20.0000,1.0000,38.1785  # position temp data
+*node,A4_hall,1,0,A4_hall,-   # internal unknown pressure
+26.200,3.750,1.258,20.0000,1.0000,16.2872  # position temp data
+*node,A4_bath,1,0,A4_bath,-   # internal unknown pressure
+26.350,3.250,1.258,20.0000,1.0000,8.8278  # position temp data
+*node,A4_kitchen,1,0,A4_kitchen,-   # internal unknown pressure
+28.900,3.650,1.258,20.0000,1.0000,14.4364  # position temp data
+*node,A4_bedroom,1,0,A4_bedroom,-   # internal unknown pressure
+25.550,7.550,1.258,20.0000,1.0000,27.4541  # position temp data
+*node,A4_lounge,1,0,A4_lounge,-   # internal unknown pressure
+28.450,8.000,1.258,20.0000,1.0000,40.0517  # position temp data
+*node,right_wlk,1,0,right_wlk,-   # internal unknown pressure
+31.750,1.250,1.258,20.0000,1.0000,74.0683  # position temp data
+*node,stair_right,1,0,stair_right,-   # internal unknown pressure
+41.600,1.500,1.258,20.0000,1.0000,25.3517  # position temp data
+*node,A6_bed2,1,0,A6_bed2,-   # internal unknown pressure
+41.550,3.650,1.258,20.0000,1.0000,18.4251  # position temp data
+*node,A6_bed1,1,0,A6_bed1,-   # internal unknown pressure
+41.150,6.350,1.258,20.0000,1.0000,30.6985  # position temp data
+*node,A6_hall,1,0,A6_hall,-   # internal unknown pressure
+38.600,4.850,1.258,20.0000,1.0000,19.1041  # position temp data
+*node,A6_bath,1,0,A6_bath,-   # internal unknown pressure
+37.300,3.250,1.258,20.0000,1.0000,9.5069  # position temp data
+*node,A6_store,1,0,A6_store,-   # internal unknown pressure
+37.000,5.900,1.258,20.0000,1.0000,12.8770  # position temp data
+*node,A6_kitchen,1,0,A6_kitchen,-   # internal unknown pressure
+37.300,9.500,1.258,20.0000,1.0000,22.1325  # position temp data
+*node,A6_living,1,0,A6_living,-   # internal unknown pressure
+41.050,9.500,1.258,20.0000,1.0000,46.6913  # position temp data
+*node,A5_hall,1,0,A5_hall,-   # internal unknown pressure
+34.050,3.750,1.258,20.0000,1.0000,16.5639  # position temp data
+*node,A5_bath,1,0,A5_bath,-   # internal unknown pressure
+33.800,3.250,1.258,20.0000,1.0000,8.8027  # position temp data
+*node,A5_kitchen,1,0,A5_kitchen,-   # internal unknown pressure
+31.400,3.650,1.258,20.0000,1.0000,14.5370  # position temp data
+*node,A5_bed,1,0,A5_bed,-   # internal unknown pressure
+34.650,7.600,1.258,20.0000,1.0000,27.9571  # position temp data
+*node,A5_living,1,0,A5_living,-   # internal unknown pressure
+31.900,8.050,1.258,20.0000,1.0000,40.0013  # position temp data
+*node,A1_balc,1,0,A1_balc,-   # internal unknown pressure
+0.700,6.350,1.258,20.0000,1.0000,7.0421  # position temp data
+*node,A2_balc,1,0,A2_balc,-   # internal unknown pressure
+9.150,10.700,1.258,20.0000,1.0000,8.4883  # position temp data
+*node,A3_balc,1,0,A3_balc,-   # internal unknown pressure
+18.550,10.300,1.258,20.0000,1.0000,7.2936  # position temp data
+*node,A5_balc,1,0,A5_balc,-   # internal unknown pressure
+34.850,10.700,1.258,20.0000,1.0000,8.4883  # position temp data
+*node,A4_balc,1,0,A4_balc,-   # internal unknown pressure
+25.450,10.250,1.258,20.0000,1.0000,6.5643  # position temp data
+*node,A6_balc,1,0,A6_balc,-   # internal unknown pressure
+43.300,6.350,1.258,20.0000,1.0000,7.0421  # position temp data
+*node,case_A1_lng,1,0,case_A1_lng,-   # internal unknown pressure
+5.400,8.804,0.550,20.0000,1.0000,0.0860  # position temp data
+*node,core_A1_lng,1,0,core_A1_lng,-   # internal unknown pressure
+5.400,8.809,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A1_ha,1,0,case_A1_ha,-   # internal unknown pressure
+6.000,4.804,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A1_ha,1,0,core_A1_ha,-   # internal unknown pressure
+6.000,4.809,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A1_br1,1,0,case_A1_br1,-   # internal unknown pressure
+4.400,5.304,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A1_br1,1,0,core_A1_br1,-   # internal unknown pressure
+4.400,5.309,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A1_bed2,1,0,case_A1_bed2,-   # internal unknown pressure
+3.400,3.104,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A1_bed2,1,0,core_A1_bed2,-   # internal unknown pressure
+3.400,3.109,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A2_lng,1,0,case_A2_lng,-   # internal unknown pressure
+13.500,10.004,0.550,20.0000,1.0000,0.0860  # position temp data
+*node,core_A2_lng,1,0,core_A2_lng,-   # internal unknown pressure
+13.500,10.009,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A2_ha,1,0,case_A2_ha,-   # internal unknown pressure
+9.100,3.604,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A2_ha,1,0,core_A2_ha,-   # internal unknown pressure
+9.100,3.609,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A2_bed,1,0,case_A2_bed,-   # internal unknown pressure
+10.500,9.204,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A2_bed,1,0,core_A2_bed,-   # internal unknown pressure
+10.500,9.209,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A3_lng,1,0,case_A3_lng,-   # internal unknown pressure
+16.900,9.004,0.550,20.0000,1.0000,0.0860  # position temp data
+*node,core_A3_lng,1,0,core_A3_lng,-   # internal unknown pressure
+16.900,9.009,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A3_ha,1,0,case_A3_ha,-   # internal unknown pressure
+20.300,3.704,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A3_ha,1,0,core_A3_ha,-   # internal unknown pressure
+20.300,3.709,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A3_bed,1,0,case_A3_bed,-   # internal unknown pressure
+19.600,9.104,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A3_bed,1,0,core_A3_bed,-   # internal unknown pressure
+19.600,9.109,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A4_lng,1,0,case_A4_lng,-   # internal unknown pressure
+29.800,9.904,0.550,20.0000,1.0000,0.0860  # position temp data
+*node,core_A4_lng,1,0,core_A4_lng,-   # internal unknown pressure
+29.800,9.909,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A4_ha,1,0,case_A4_ha,-   # internal unknown pressure
+25.200,3.604,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A4_ha,1,0,core_A4_ha,-   # internal unknown pressure
+25.200,3.609,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A4_bed,1,0,case_A4_bed,-   # internal unknown pressure
+26.700,9.104,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A4_bed,1,0,core_A4_bed,-   # internal unknown pressure
+26.700,9.109,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A5_lng,1,0,case_A5_lng,-   # internal unknown pressure
+33.100,9.104,0.550,20.0000,1.0000,0.0859  # position temp data
+*node,core_A5_lng,1,0,core_A5_lng,-   # internal unknown pressure
+33.100,9.109,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A5_ha,1,0,case_A5_ha,-   # internal unknown pressure
+35.800,3.604,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A5_ha,1,0,core_A5_ha,-   # internal unknown pressure
+35.800,3.609,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A5_bed,1,0,case_A5_bed,-   # internal unknown pressure
+35.800,9.104,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A5_bed,1,0,core_A5_bed,-   # internal unknown pressure
+35.800,9.109,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A6_lng,1,0,case_A6_lng,-   # internal unknown pressure
+43.500,10.704,0.550,20.0000,1.0000,0.0859  # position temp data
+*node,core_A6_lng,1,0,core_A6_lng,-   # internal unknown pressure
+43.500,10.709,0.550,20.0000,1.0000,0.0529  # position temp data
+*node,case_A6_ha,1,0,case_A6_ha,-   # internal unknown pressure
+39.200,5.304,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A6_ha,1,0,core_A6_ha,-   # internal unknown pressure
+39.200,5.309,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A6_bed1,1,0,case_A6_bed1,-   # internal unknown pressure
+42.700,7.304,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A6_bed1,1,0,core_A6_bed1,-   # internal unknown pressure
+42.700,7.309,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,case_A6_bed2,1,0,case_A6_bed2,-   # internal unknown pressure
+43.400,3.804,0.550,20.0000,1.0000,0.0700  # position temp data
+*node,core_A6_bed2,1,0,core_A6_bed2,-   # internal unknown pressure
+43.400,3.809,0.550,20.0000,1.0000,0.0409  # position temp data
+*node,BW-Ve01:014,1,3,stair_left,glaze_frm   # boundary wind pressure
+-0.600,1.688,2.136,0.0000,1.0000,270.0000  # position temp data
+*node,BW-SL01:021,1,3,stair_left,glaze_a   # boundary wind pressure
+-0.600,1.500,0.420,0.0000,1.0000,270.0000  # position temp data
+*node,BW-SU01:021,1,3,stair_left,glaze_a   # boundary wind pressure
+-0.600,1.500,2.016,0.0000,1.0000,270.0000  # position temp data
+*node,BW-Ve02:016,1,3,A1_bed2,frame   # boundary wind pressure
+-0.600,3.804,2.136,0.0000,1.0000,270.0000  # position temp data
+*node,BW-Cr02:017,1,3,A1_bed2,glaze   # boundary wind pressure
+-0.600,3.700,1.602,0.0000,1.0000,270.0000  # position temp data
+*node,BW-Ve07:012,1,3,A1_kitchen,frame   # boundary wind pressure
+6.924,12.400,2.136,0.0000,1.0000,0.0001  # position temp data
+*node,BW-Cr07:013,1,3,A1_kitchen,kit_glaze   # boundary wind pressure
+6.800,12.400,1.602,0.0000,1.0000,0.0000  # position temp data
+*node,BW-EX07:014,1,3,A1_kitchen,extract   # boundary wind pressure
+7.500,12.400,0.800,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Ve08:016,1,3,A1_liv,frame   # boundary wind pressure
+3.184,12.400,2.136,0.0000,1.0000,0.0001  # position temp data
+*node,BW-Cr08:017,1,3,A1_liv,A1_lng_glas   # boundary wind pressure
+2.950,12.400,1.602,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Ve13:013,1,3,A2_living,A2_liv_frame   # boundary wind pressure
+12.424,11.700,2.136,0.0000,1.0000,359.9999  # position temp data
+*node,BW-Cr13:015,1,3,A2_living,A2_liv_glaze   # boundary wind pressure
+12.200,11.700,1.602,0.0000,1.0000,360.0000  # position temp data
+*node,BW-Ve18:013,1,3,A3_living,frame   # boundary wind pressure
+15.624,11.700,2.136,0.0000,1.0000,359.9999  # position temp data
+*node,BW-Cr18:015,1,3,A3_living,A3_li_glass   # boundary wind pressure
+15.400,11.700,1.602,0.0000,1.0000,360.0000  # position temp data
+*node,BW-SL19:011,1,3,drying,glaze_a   # boundary wind pressure
+22.000,11.600,0.300,0.0000,1.0000,0.0000  # position temp data
+*node,BW-SU19:011,1,3,drying,glaze_a   # boundary wind pressure
+22.000,11.600,2.136,0.0000,1.0000,0.0000  # position temp data
+*node,BW-SL22:024,1,3,left_galery,glaze_a   # boundary wind pressure
+6.300,-0.600,1.068,0.0000,1.0000,180.0000  # position temp data
+*node,BW-SU22:024,1,3,left_galery,glaze_a   # boundary wind pressure
+6.300,-0.600,2.136,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr23:016,1,3,lobby,glaze_a   # boundary wind pressure
+21.950,-0.600,1.602,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve28:013,1,3,A4_lounge,A4_liv_frame   # boundary wind pressure
+28.724,11.600,2.136,0.0000,1.0000,0.0001  # position temp data
+*node,BW-Cr28:015,1,3,A4_lounge,A4_li_glass   # boundary wind pressure
+28.500,11.600,1.602,0.0000,1.0000,0.0000  # position temp data
+*node,BW-SL29:029,1,3,right_wlk,fac_a_glaz   # boundary wind pressure
+27.000,-0.600,1.068,0.0000,1.0000,180.0000  # position temp data
+*node,BW-SU29:029,1,3,right_wlk,fac_a_glaz   # boundary wind pressure
+27.000,-0.600,2.136,0.0000,1.0000,180.0000  # position temp data
+*node,BW-SL29:031,1,3,right_wlk,fac_b_c_glaz   # boundary wind pressure
+33.150,-0.600,1.068,0.0000,1.0000,180.0000  # position temp data
+*node,BW-SU29:031,1,3,right_wlk,fac_b_c_glaz   # boundary wind pressure
+33.150,-0.600,2.136,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr29:033,1,3,right_wlk,fac_de_glas   # boundary wind pressure
+37.850,-0.600,1.602,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve30:014,1,3,stair_right,frame   # boundary wind pressure
+44.600,1.684,2.136,0.0000,1.0000,90.0000  # position temp data
+*node,BW-SL30:021,1,3,stair_right,stair_glaze   # boundary wind pressure
+44.600,1.500,0.460,0.0000,1.0000,90.0000  # position temp data
+*node,BW-SU30:021,1,3,stair_right,stair_glaze   # boundary wind pressure
+44.600,1.500,1.976,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Ve31:016,1,3,A6_bed2,A6_be_frame   # boundary wind pressure
+44.600,3.684,2.136,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr31:017,1,3,A6_bed2,A6_be_glass   # boundary wind pressure
+44.600,3.700,1.602,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Ve36:012,1,3,A6_kitchen,A6_ki_frame   # boundary wind pressure
+37.324,12.400,2.136,0.0000,1.0000,0.0001  # position temp data
+*node,BW-Cr36:013,1,3,A6_kitchen,A6_ki_glass   # boundary wind pressure
+37.200,12.400,1.602,0.0000,1.0000,0.0000  # position temp data
+*node,BW-EX36:014,1,3,A6_kitchen,extract   # boundary wind pressure
+38.100,12.400,0.600,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Ve37:016,1,3,A6_living,A6_li_frame   # boundary wind pressure
+41.284,12.400,2.136,0.0000,1.0000,0.0001  # position temp data
+*node,BW-Cr37:017,1,3,A6_living,A6_li_glass   # boundary wind pressure
+41.050,12.400,1.602,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Ve42:013,1,3,A5_living,A5_li_frame   # boundary wind pressure
+32.024,11.700,2.136,0.0000,1.0000,359.9999  # position temp data
+*node,BW-Cr42:015,1,3,A5_living,A5_li_glass   # boundary wind pressure
+31.800,11.700,1.602,0.0000,1.0000,360.0000  # position temp data
+*node,BW-SL43:013,1,3,A1_balc,bal_glass   # boundary wind pressure
+-0.600,6.350,1.228,0.0000,1.0000,270.0000  # position temp data
+*node,BW-SU43:013,1,3,A1_balc,bal_glass   # boundary wind pressure
+-0.600,6.350,2.355,0.0000,1.0000,270.0000  # position temp data
+*node,BW-SL44:012,1,3,A2_balc,bal_glass   # boundary wind pressure
+9.376,12.021,1.228,0.0000,1.0000,14.5346  # position temp data
+*node,BW-SU44:012,1,3,A2_balc,bal_glass   # boundary wind pressure
+9.376,12.021,2.355,0.0000,1.0000,14.5346  # position temp data
+*node,BW-SL45:013,1,3,A3_balc,bal_glass   # boundary wind pressure
+18.550,11.700,1.228,0.0000,1.0000,360.0000  # position temp data
+*node,BW-SU45:013,1,3,A3_balc,bal_glass   # boundary wind pressure
+18.550,11.700,2.355,0.0000,1.0000,360.0000  # position temp data
+*node,BW-SL46:012,1,3,A5_balc,A5_bal_glas   # boundary wind pressure
+34.624,12.021,1.228,0.0000,1.0000,345.4656  # position temp data
+*node,BW-SU46:012,1,3,A5_balc,A5_bal_glas   # boundary wind pressure
+34.624,12.021,2.355,0.0000,1.0000,345.4656  # position temp data
+*node,BW-SL47:013,1,3,A4_balc,A4_glass   # boundary wind pressure
+25.450,11.600,1.228,0.0000,1.0000,0.0000  # position temp data
+*node,BW-SU47:013,1,3,A4_balc,A4_glass   # boundary wind pressure
+25.450,11.600,2.355,0.0000,1.0000,0.0000  # position temp data
+*node,BW-SL48:013,1,3,A6_balc,A6_glass   # boundary wind pressure
+44.600,6.350,1.228,0.0000,1.0000,90.0000  # position temp data
+*node,BW-SU48:013,1,3,A6_balc,A6_glass   # boundary wind pressure
+44.600,6.350,2.355,0.0000,1.0000,90.0000  # position temp data
+# tag name assoc zone & surface type C+ L+
+# start&end positions  description
+# data
+*cmp,DoCrz01:013,stair_left,door_a,120,3,0
+0,4.500,1.100,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.800000012  # Fluid crack width(m) crack length(m)
+*cmp,FrVez01:014,stair_left,glaze_frm,110,2,0
+0,0.300,1.688,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,4.99999989E-03  # Fluid opening area(m)
+*cmp,WiSLz01:021,stair_left,glaze_a, 40,3,0
+0,0.300,1.500,0.420,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.351120025,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz01:021,stair_left,glaze_a, 40,3,0
+0,0.300,1.500,2.016,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.351120025,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz02:015,A1_bed2,door_b,130,5,0
+0,4.600,4.050,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez02:016,A1_bed2,frame,110,2,0
+0,0.300,3.804,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,3.00000072E-03  # Fluid opening area(m)
+*cmp,WiCrz02:017,A1_bed2,glaze,120,3,0
+0,0.300,3.700,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25599957  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz02:024,A1_bed2,low_grill, 40,3,0
+0,3.300,3.104,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.699999988  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz02:025,A1_bed2,upper_grill, 40,3,0
+0,3.300,3.104,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz03:012,A1_bed1,door_a,130,5,0
+0,4.600,6.350,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez03:013,A1_bed1,frame,110,2,0
+0,1.100,6.404,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,3.00000072E-03  # Fluid opening area(m)
+*cmp,WiCrz03:014,A1_bed1,glaze,120,3,0
+0,1.100,6.300,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25599909  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz03:021,A1_bed1,low_grill, 40,3,0
+0,4.300,5.304,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.800000012  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz03:022,A1_bed1,upper_grill, 40,3,0
+0,4.300,5.304,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58395767E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz04:014,A1_hall,door_a, 40,3,0
+0,5.200,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.99999996E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz04:015,A1_hall,door_b,130,5,0
+0,5.800,3.200,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.00000000,1.50000000,0.400000006  # Fluid width height ref ht discharge factor
+*cmp,DoCrz04:016,A1_hall,door_c,120,3,0
+0,6.200,5.900,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.800000191  # Fluid crack width(m) crack length(m)
+*cmp,DoBIz04:017,A1_hall,door_d,130,5,0
+0,5.100,7.500,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599999905,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz04:020,A1_hall,door_linen,120,3,0
+0,6.200,7.000,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.600000381  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz04:027,A1_hall,low_grill, 40,3,0
+0,5.900,4.804,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399995E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz04:028,A1_hall,upper_grill, 40,3,0
+0,5.900,4.804,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58401728E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez05:009,A1_bath,frame_batha,110,2,0
+0,6.596,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,3.00000072E-03  # Fluid opening area(m)
+*cmp,WiCrz05:010,A1_bath,gla_bath_a1,120,3,0
+0,6.700,2.200,1.752,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,2.65599918  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz05:011,A1_bath,A1_ba_noPIR, 30,2,0
+0,6.700,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,4.16666688E-03  # Fluid flow rate (m^3/s)
+*cmp,DoBIz07:011,A1_kitchen,door_a,130,5,0
+0,5.600,9.950,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.699999809,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez07:012,A1_kitchen,frame,110,2,0
+0,6.924,11.500,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,3.50000011E-03  # Fluid opening area(m)
+*cmp,WiCrz07:013,A1_kitchen,kit_glaze,120,3,0
+0,6.800,11.500,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.65599966  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz07:014,A1_kitchen,extract, 30,2,0
+0,7.500,11.500,0.800,Constant vol. flow rate component   m = rho.a               
+1.00000000,9.16666631E-03  # Fluid flow rate (m^3/s)
+*cmp,DoCrz08:015,A1_liv,door_c,120,3,0
+0,0.650,8.100,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.499999970  # Fluid crack width(m) crack length(m)
+*cmp,FrVez08:016,A1_liv,frame,110,2,0
+0,3.184,11.500,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.24999916E-03  # Fluid opening area(m)
+*cmp,WiCrz08:017,A1_liv,A1_lng_glas,120,3,0
+0,2.950,11.500,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.85599995  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz08:024,A1_liv,low_grill, 40,3,0
+0,5.300,8.804,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98400617E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz08:025,A1_liv,upper_grill, 40,3,0
+0,5.300,8.804,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98397636E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz09:014,A2_hall,door_a, 40,3,0
+0,8.600,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000001E-02,0.400000006  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz09:015,A2_hall,door_b,130,5,0
+0,10.300,4.300,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,3.00000000,1.50000000,0.400000006  # Fluid width height ref ht discharge factor
+*cmp,DoBIz09:017,A2_hall,door_d,130,5,0
+0,11.900,4.700,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599999905,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBIz09:018,A2_hall,door_e,130,5,0
+0,11.200,5.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.600000381,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz09:019,A2_hall,door_f,130,5,0
+0,8.450,5.300,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOPz09:026,A2_hall,low_grill, 40,3,0
+0,9.000,3.604,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz09:027,A2_hall,upper_grill, 40,3,0
+0,9.000,3.604,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez10:009,A2_bath,frame,110,2,0
+0,10.316,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,2.49999994E-03  # Fluid opening area(m)
+*cmp,WiCrz10:011,A2_bath,A2_ba_glz,120,3,0
+0,10.400,2.200,1.752,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,2.25599861  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz10:012,A2_bath,to_walk_noPI, 30,2,0
+0,10.200,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,4.11111116E-03  # Fluid flow rate (m^3/s)
+*cmp,FrVez11:013,A2_kitchen,frame_A2_kit,110,2,0
+0,12.276,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,3.50000127E-03  # Fluid opening area(m)
+*cmp,WiCrz11:015,A2_kitchen,A2_ki_glass,120,3,0
+0,12.400,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.65599966  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz11:016,A2_kitchen,to_walk_noPI, 30,2,0
+0,12.600,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,6.11111103E-03  # Fluid flow rate (m^3/s)
+*cmp,FrVez12:014,A2_bed,A2_be_frame,110,2,0
+0,9.404,9.900,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,5.90000022E-03  # Fluid opening area(m)
+*cmp,WiCrz12:015,A2_bed,A2_be_glass,120,3,0
+0,9.300,9.900,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25600004  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz12:022,A2_bed,low_grill, 40,3,0
+0,10.400,9.204,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz12:023,A2_bed,upper_grill, 40,3,0
+0,10.400,9.204,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58405304E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz13:012,A2_living,door_b,120,3,0
+0,10.500,10.400,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.599999428  # Fluid crack width(m) crack length(m)
+*cmp,FrVez13:013,A2_living,A2_liv_frame,110,2,0
+0,12.424,10.800,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,9.99999885E-03  # Fluid opening area(m)
+*cmp,WiCrz13:015,A2_living,A2_liv_glaze,120,3,0
+0,12.200,10.800,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.65600014  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz13:022,A2_living,low_grill, 40,3,0
+0,13.400,10.004,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98397655E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz13:023,A2_living,upper_grill, 40,3,0
+0,13.400,10.004,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98402423E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz14:012,A3_kitchen,door_a,130,5,0
+0,15.700,4.600,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599999905,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez14:014,A3_kitchen,A3_ki_frame,110,2,0
+0,15.176,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,5.49999904E-03  # Fluid opening area(m)
+*cmp,WiCrz14:015,A3_kitchen,A3_ki_glass,120,3,0
+0,15.300,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.65599966  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz14:016,A3_kitchen,A3_ki_noPIR, 30,2,0
+0,15.050,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,6.11111103E-03  # Fluid flow rate (m^3/s)
+*cmp,DoCrz15:009,A3_bath,door_a,130,5,0
+0,17.450,4.200,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.00000000,1.50000000,0.400000006  # Fluid width height ref ht discharge factor
+*cmp,FrVez15:010,A3_bath,A3_ba_frame,110,2,0
+0,17.336,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.25000289E-03  # Fluid opening area(m)
+*cmp,WiCrz15:011,A3_bath,A3_ba_glass,120,3,0
+0,17.450,2.200,1.752,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,2.85600281  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz15:012,A3_bath,A3_ba_noPIR, 30,2,0
+0,17.500,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,3.88888898E-03  # Fluid flow rate (m^3/s)
+*cmp,DoCrz16:017,A3_hall,ext_door, 40,3,0
+0,19.100,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000001E-02,0.400000006  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz16:020,A3_hall,door_br,130,5,0
+0,19.350,5.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBIz16:021,A3_hall,door_liv,130,5,0
+0,16.600,5.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.600000381,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOPz16:028,A3_hall,low_grill, 40,3,0
+0,20.200,3.704,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz16:029,A3_hall,upper_grill, 40,3,0
+0,20.200,3.704,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez17:013,A3_bedroom,A3_be_frame,110,2,0
+0,18.464,9.800,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.24999776E-03  # Fluid opening area(m)
+*cmp,WiCrz17:014,A3_bedroom,A3_be_glass,120,3,0
+0,18.350,9.800,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.45599890  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz17:021,A3_bedroom,low_grill, 40,3,0
+0,19.500,9.104,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399343E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz17:022,A3_bedroom,upper_grill, 40,3,0
+0,19.500,9.104,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58405304E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez18:013,A3_living,frame,110,2,0
+0,15.624,10.800,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,1.00000016E-02  # Fluid opening area(m)
+*cmp,DoCrz18:014,A3_living,balc_door,120,3,0
+0,17.100,10.250,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.700000763  # Fluid crack width(m) crack length(m)
+*cmp,WiCrz18:015,A3_living,A3_li_glass,120,3,0
+0,15.400,10.800,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.65600204  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz18:022,A3_living,low_grill, 40,3,0
+0,16.800,9.004,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98398829E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz18:023,A3_living,upper_grill, 40,3,0
+0,16.800,9.004,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98407173E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz19:010,drying,door_a,130,5,0
+0,22.650,8.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.700000763,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,WiSLz19:011,drying,glaze_a, 40,3,0
+0,22.000,10.700,0.300,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.826199651,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz19:011,drying,glaze_a, 40,3,0
+0,22.000,10.700,2.136,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.826199651,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz20:010,refuse,door_a,130,5,0
+0,22.900,6.700,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.600000381,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz21:013,lifts,door_a,120,3,0
+0,22.400,3.650,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.899999857  # Fluid crack width(m) crack length(m)
+*cmp,DoCrz21:014,lifts,door_b,120,3,0
+0,22.400,5.450,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,1.09999990  # Fluid crack width(m) crack length(m)
+*cmp,WiSLz22:024,left_galery,glaze_a, 40,3,0
+0,6.300,0.300,1.068,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347099960,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz22:024,left_galery,glaze_a, 40,3,0
+0,6.300,0.300,2.136,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347099960,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz22:031,left_galery,door_pub,130,5,0
+0,19.800,1.200,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,1.39999998,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBIz23:015,lobby,door_a,130,5,0
+0,24.000,1.200,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,1.19999993,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,WiCrz23:016,lobby,glaze_a,120,3,0
+0,21.950,0.300,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,9.53599739  # Fluid crack width(m) crack length(m)
+*cmp,DoCrz24:012,A4_hall,door_a, 40,3,0
+0,24.700,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000001E-02,0.400000006  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz24:013,A4_hall,door_b,120,3,0
+0,26.300,4.300,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.600000381  # Fluid crack width(m) crack length(m)
+*cmp,DoBIz24:015,A4_hall,door_d,130,5,0
+0,28.200,4.800,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599999905,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBIz24:016,A4_hall,door_e,130,5,0
+0,27.450,5.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.699998856,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz24:017,A4_hall,door_f,130,5,0
+0,24.700,5.300,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOPz24:024,A4_hall,low_grill, 40,3,0
+0,25.100,3.604,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz24:025,A4_hall,upper_grill, 40,3,0
+0,25.100,3.604,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez25:009,A4_bath,A4_ba_frame,110,2,0
+0,26.336,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.25000289E-03  # Fluid opening area(m)
+*cmp,WiCrz25:011,A4_bath,A4_ba_glass,120,3,0
+0,26.450,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.45600271  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz25:012,A4_bath,A4_ba_noPIR, 30,2,0
+0,26.350,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,3.88888898E-03  # Fluid flow rate (m^3/s)
+*cmp,FrVez26:013,A4_kitchen,A4_ki_frame,110,2,0
+0,28.436,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.25000289E-03  # Fluid opening area(m)
+*cmp,WiCrz26:015,A4_kitchen,A4_ki_glass,120,3,0
+0,28.550,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.45600271  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz26:016,A4_kitchen,A4_ki_noPIR, 30,2,0
+0,29.033,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,6.11111103E-03  # Fluid flow rate (m^3/s)
+*cmp,FrVez27:014,A4_bedroom,A4_be_frame,110,2,0
+0,25.604,9.800,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.00000191E-03  # Fluid opening area(m)
+*cmp,WiCrz27:015,A4_bedroom,A4_be_glass,120,3,0
+0,25.500,9.800,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25600195  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz27:022,A4_bedroom,low_grill, 40,3,0
+0,26.600,9.104,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399343E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz27:023,A4_bedroom,upper_grill, 40,3,0
+0,26.600,9.104,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58405304E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz28:011,A4_lounge,door_a,120,3,0
+0,26.900,10.300,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.600000381  # Fluid crack width(m) crack length(m)
+*cmp,FrVez28:013,A4_lounge,A4_liv_frame,110,2,0
+0,28.724,10.700,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,1.00000035E-02  # Fluid opening area(m)
+*cmp,WiCrz28:015,A4_lounge,A4_li_glass,120,3,0
+0,28.500,10.700,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.65600395  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz28:022,A4_lounge,low_grill, 40,3,0
+0,29.700,9.904,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98398829E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz28:023,A4_lounge,upper_grill, 40,3,0
+0,29.700,9.904,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98411942E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz29:011,right_wlk,door_rst,120,3,0
+0,39.500,1.100,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.800000012  # Fluid crack width(m) crack length(m)
+*cmp,DoCrz29:022,right_wlk,door_a6, 40,3,0
+0,38.800,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000001E-02,0.400000006  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz29:027,right_wlk,door_A5, 40,3,0
+0,35.400,2.200,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000001E-02,0.400000006  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz29:029,right_wlk,fac_a_glaz, 40,3,0
+0,27.000,0.300,1.068,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.747599781,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz29:029,right_wlk,fac_a_glaz, 40,3,0
+0,27.000,0.300,2.136,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.747599781,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz29:031,right_wlk,fac_b_c_glaz, 40,3,0
+0,33.150,0.300,1.068,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.707549870,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz29:031,right_wlk,fac_b_c_glaz, 40,3,0
+0,33.150,0.300,2.136,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.707549870,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz29:033,right_wlk,fac_de_glas,120,3,0
+0,37.850,0.300,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,7.13599968  # Fluid crack width(m) crack length(m)
+*cmp,WiCrz29:044,right_wlk,A5_ki_glass,120,3,0
+0,31.600,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.65599966  # Fluid crack width(m) crack length(m)
+*cmp,FrVez29:046,right_wlk,frame,110,2,0
+0,33.516,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.50000013E-03  # Fluid opening area(m)
+*cmp,WiCrz29:047,right_wlk,A5_ba_glass,120,3,0
+0,33.600,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,2.85600042  # Fluid crack width(m) crack length(m)
+*cmp,FrVez29:050,right_wlk,A6_ba_frame,110,2,0
+0,37.196,2.200,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.00000191E-03  # Fluid opening area(m)
+*cmp,WiCrz29:051,right_wlk,A6_ba_glass,120,3,0
+0,37.300,2.200,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25600195  # Fluid crack width(m) crack length(m)
+*cmp,FrVez30:014,stair_right,frame,110,2,0
+0,43.700,1.684,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,8.99999961E-03  # Fluid opening area(m)
+*cmp,WiSLz30:021,stair_right,stair_glaze, 40,3,0
+0,43.700,1.500,0.460,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.318359941,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz30:021,stair_right,stair_glaze, 40,3,0
+0,43.700,1.500,1.976,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.318359941,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz31:015,A6_bed2,door_b,130,5,0
+0,39.400,4.050,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez31:016,A6_bed2,A6_be_frame,110,2,0
+0,43.700,3.684,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.00000052E-03  # Fluid opening area(m)
+*cmp,WiCrz31:017,A6_bed2,A6_be_glass,120,3,0
+0,43.700,3.700,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25599957  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz31:024,A6_bed2,low_grill, 40,3,0
+0,43.300,3.804,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz31:025,A6_bed2,upper_grill, 40,3,0
+0,43.300,3.804,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58398151E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoBIz32:012,A6_bed1,door_a,130,5,0
+0,39.400,6.350,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.699999809,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez32:013,A6_bed1,A6_be_frame,110,2,0
+0,42.900,6.196,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.00000052E-03  # Fluid opening area(m)
+*cmp,WiCrz32:014,A6_bed1,A6_be_glass,120,3,0
+0,42.900,6.300,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25599909  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz32:021,A6_bed1,low_grill, 40,3,0
+0,42.600,7.304,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz32:022,A6_bed1,upper_grill, 40,3,0
+0,42.600,7.304,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz33:011,A6_hall,door_b,120,3,0
+0,38.200,3.200,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.599999905  # Fluid crack width(m) crack length(m)
+*cmp,DoBIz33:012,A6_hall,door_d,130,5,0
+0,38.900,7.500,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.600002289,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz33:017,A6_hall,door_sto,120,3,0
+0,37.800,7.000,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.600000381  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz33:026,A6_hall,low_grill, 40,3,0
+0,39.100,5.304,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz33:027,A6_hall,upper_grill, 40,3,0
+0,39.100,5.304,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58395767E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrEXz34:011,A6_bath,A6_ba_no_PIR, 30,2,0
+0,37.300,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,4.16666688E-03  # Fluid flow rate (m^3/s)
+*cmp,DoBIz36:011,A6_kitchen,door_a,130,5,0
+0,38.400,9.950,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.699999809,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,FrVez36:012,A6_kitchen,A6_ki_frame,110,2,0
+0,37.324,11.500,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.50000386E-03  # Fluid opening area(m)
+*cmp,WiCrz36:013,A6_kitchen,A6_ki_glass,120,3,0
+0,37.200,11.500,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.65600348  # Fluid crack width(m) crack length(m)
+*cmp,GrEXz36:014,A6_kitchen,extract, 30,2,0
+0,38.100,11.500,0.600,Constant vol. flow rate component   m = rho.a               
+1.00000000,9.38888825E-03  # Fluid flow rate (m^3/s)
+*cmp,DoCrz37:015,A6_living,door_c,120,3,0
+0,43.350,8.100,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.500000000  # Fluid crack width(m) crack length(m)
+*cmp,FrVez37:016,A6_living,A6_li_frame,110,2,0
+0,41.284,11.500,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,1.02499994E-02  # Fluid opening area(m)
+*cmp,WiCrz37:017,A6_living,A6_li_glass,120,3,0
+0,41.050,11.500,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.85600090  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz37:024,A6_living,low_grill, 40,3,0
+0,43.400,10.704,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98400021E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz37:025,A6_living,upper_grill, 40,3,0
+0,43.400,10.704,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98402405E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz38:015,A5_hall,door_b,120,3,0
+0,33.700,4.300,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.599998474  # Fluid crack width(m) crack length(m)
+*cmp,DoBIz38:017,A5_hall,door_d,130,5,0
+0,32.100,4.700,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599999905,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoBIz38:018,A5_hall,door_e,130,5,0
+0,32.800,5.300,1.050,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.599998474,2.09999990,1.25750005,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,DoCrz38:019,A5_hall,door_f,130,5,0
+0,35.550,5.300,0.000,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.200000003,2.09999990,1.29999995,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOPz38:026,A5_hall,low_grill, 40,3,0
+0,35.700,3.604,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399940E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz38:027,A5_hall,upper_grill, 40,3,0
+0,35.700,3.604,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58400536E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrEXz39:012,A5_bath,A5_ba_noPIR, 30,2,0
+0,33.800,2.200,0.100,Constant vol. flow rate component   m = rho.a               
+1.00000000,3.88888898E-03  # Fluid flow rate (m^3/s)
+*cmp,GrEXz40:013,A5_kitchen,A5_ki_frame, 30,2,0
+0,31.476,2.200,1.511,Constant vol. flow rate component   m = rho.a               
+1.00000000,6.11111103E-03  # Fluid flow rate (m^3/s)
+*cmp,FrVez41:014,A5_bed,A5_be_frame,110,2,0
+0,34.804,9.900,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,6.00000191E-03  # Fluid opening area(m)
+*cmp,WiCrz41:015,A5_bed,A5_be_glass,120,3,0
+0,34.700,9.900,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,3.25600195  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz41:022,A5_bed,low_grill, 40,3,0
+0,35.700,9.104,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58399343E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz41:023,A5_bed,upper_grill, 40,3,0
+0,35.700,9.104,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.58405304E-02,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,DoCrz42:012,A5_living,door_b,120,3,0
+0,33.500,10.400,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,1.99999996E-02,0.599999428  # Fluid crack width(m) crack length(m)
+*cmp,FrVez42:013,A5_living,A5_li_frame,110,2,0
+0,32.024,10.800,2.136,Specific air flow opening           m = rho.f(A,dP)         
+1.00000000,1.09999990E-02  # Fluid opening area(m)
+*cmp,WiCrz42:015,A5_living,A5_li_glass,120,3,0
+0,31.800,10.800,1.602,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,4.99999989E-03,5.65600014  # Fluid crack width(m) crack length(m)
+*cmp,GrOPz42:022,A5_living,low_grill, 40,3,0
+0,33.000,9.104,0.210,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98399425E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOPz42:023,A5_living,upper_grill, 40,3,0
+0,33.000,9.104,0.890,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.98407173E-02,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz43:013,A1_balc,bal_glass, 40,3,0
+0,0.300,6.350,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.447982460,0.500000000  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz43:013,A1_balc,bal_glass, 40,3,0
+0,0.300,6.350,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.447982460,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz44:012,A2_balc,bal_glass, 40,3,0
+0,9.150,11.150,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347857833,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz44:012,A2_balc,bal_glass, 40,3,0
+0,9.150,11.150,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347857833,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz45:013,A3_balc,bal_glass, 40,3,0
+0,18.550,10.800,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.363457471,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz45:013,A3_balc,bal_glass, 40,3,0
+0,18.550,10.800,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.363457471,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz46:012,A5_balc,A5_bal_glas, 40,3,0
+0,34.850,11.150,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347857147,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz46:012,A5_balc,A5_bal_glas, 40,3,0
+0,34.850,11.150,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.347857147,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz47:013,A4_balc,A4_glass, 40,3,0
+0,25.450,10.700,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.363457471,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz47:013,A4_balc,A4_glass, 40,3,0
+0,25.450,10.700,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.363457471,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSLz48:013,A6_balc,A6_glass, 40,3,0
+0,43.700,6.350,1.228,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.447982460,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiSUz48:013,A6_balc,A6_glass, 40,3,0
+0,43.700,6.350,2.355,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.447982460,0.600000024  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrCRz49:011,case_A1_lng,inner_base,120,3,0
+0,5.400,8.809,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.981999874  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz51:011,case_A1_ha,inner_base,120,3,0
+0,6.000,4.809,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz53:011,case_A1_br1,inner_base,120,3,0
+0,4.400,5.309,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000065  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz55:011,case_A1_bed2,inner_base,120,3,0
+0,3.400,3.109,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000303  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz57:011,case_A2_lng,inner_base,120,3,0
+0,13.500,10.009,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.982000351  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz59:011,case_A2_ha,inner_base,120,3,0
+0,9.100,3.609,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.781999588  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz61:011,case_A2_bed,inner_base,120,3,0
+0,10.500,9.209,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz63:011,case_A3_lng,inner_base,120,3,0
+0,16.900,9.009,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.982000351  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz65:011,case_A3_ha,inner_base,120,3,0
+0,20.300,3.709,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz67:011,case_A3_bed,inner_base,120,3,0
+0,19.600,9.109,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz69:011,case_A4_lng,inner_base,120,3,0
+0,29.800,9.909,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.982000351  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz71:011,case_A4_ha,inner_base,120,3,0
+0,25.200,3.609,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz73:011,case_A4_bed,inner_base,120,3,0
+0,26.700,9.109,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782000542  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz75:011,case_A5_lng,inner_base,120,3,0
+0,33.100,9.109,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.982002258  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz77:011,case_A5_ha,inner_base,120,3,0
+0,35.800,3.609,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.781998634  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz79:011,case_A5_bed,inner_base,120,3,0
+0,35.800,9.109,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.781998634  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz81:011,case_A6_lng,inner_base,120,3,0
+0,43.500,10.709,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.981998444  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz83:011,case_A6_ha,inner_base,120,3,0
+0,39.200,5.309,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.781998634  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz85:011,case_A6_bed1,inner_base,120,3,0
+0,42.700,7.309,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.781998634  # Fluid crack width(m) crack length(m)
+*cmp,GrCRz87:011,case_A6_bed2,inner_base,120,3,0
+0,43.400,3.809,0.250,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,0.782002449  # Fluid crack width(m) crack length(m)
+# connection +node deltaZ  -node deltaZ via component
+*cnn,stair_left, -1.258,left_galery, -1.258,DoCrz01:013
+*cnn,BW-Ve01:014,  0.000,stair_left,  0.878,FrVez01:014
+*cnn,BW-SL01:021,  0.000,stair_left, -0.838,WiSLz01:021
+*cnn,BW-SU01:021,  0.000,stair_left,  0.758,WiSUz01:021
+*cnn,A1_bed2, -1.258,A1_hall, -1.258,DoCrz02:015
+*cnn,BW-Ve02:016,  0.000,A1_bed2,  0.878,FrVez02:016
+*cnn,BW-Cr02:017,  0.000,A1_bed2,  0.344,WiCrz02:017
+*cnn,A1_bed2, -1.048,case_A1_bed2, -0.340,GrOPz02:024
+*cnn,A1_bed2, -0.368,case_A1_bed2,  0.340,GrOPz02:025
+*cnn,A1_bed1, -1.258,A1_hall, -1.258,DoCrz03:012
+*cnn,A1_bed1,  0.878,A1_balc,  0.878,FrVez03:013
+*cnn,A1_bed1,  0.344,A1_balc,  0.344,WiCrz03:014
+*cnn,A1_bed1, -1.048,case_A1_br1, -0.340,GrOPz03:021
+*cnn,A1_bed1, -0.368,case_A1_br1,  0.340,GrOPz03:022
+*cnn,A1_hall, -1.258,left_galery, -1.258,DoCrz04:014
+*cnn,A1_hall,  0.242,A1_bath,  0.242,DoCrz04:015
+*cnn,A1_hall, -1.258,A1_store, -1.258,DoCrz04:016
+*cnn,A1_hall, -0.208,A1_liv, -0.208,DoBIz04:017
+*cnn,A1_hall, -1.258,A1_store, -1.258,DoCrz04:020
+*cnn,A1_hall, -1.048,case_A1_ha, -0.340,GrOPz04:027
+*cnn,A1_hall, -0.368,case_A1_ha,  0.340,GrOPz04:028
+*cnn,A1_bath,  0.878,left_galery,  0.878,FrVez05:009
+*cnn,A1_bath,  0.494,left_galery,  0.494,WiCrz05:010
+*cnn,A1_bath, -1.158,left_galery, -1.158,GrEXz05:011
+*cnn,A1_kitchen, -0.208,A1_liv, -0.208,DoBIz07:011
+*cnn,BW-Ve07:012,  0.000,A1_kitchen,  0.878,FrVez07:012
+*cnn,BW-Cr07:013,  0.000,A1_kitchen,  0.344,WiCrz07:013
+*cnn,A1_kitchen, -0.458,BW-EX07:014,  0.000,GrEXz07:014
+*cnn,A1_liv, -1.258,A1_balc, -1.258,DoCrz08:015
+*cnn,BW-Ve08:016,  0.000,A1_liv,  0.878,FrVez08:016
+*cnn,BW-Cr08:017,  0.000,A1_liv,  0.344,WiCrz08:017
+*cnn,A1_liv, -1.048,case_A1_lng, -0.340,GrOPz08:024
+*cnn,A1_liv, -0.368,case_A1_lng,  0.340,GrOPz08:025
+*cnn,A2_hall, -1.258,left_galery, -1.258,DoCrz09:014
+*cnn,A2_hall,  0.242,A2_bath,  0.242,DoCrz09:015
+*cnn,A2_hall, -0.208,A2_kitchen, -0.208,DoBIz09:017
+*cnn,A2_hall, -0.208,A2_living, -0.208,DoBIz09:018
+*cnn,A2_hall, -1.258,A2_bed, -1.258,DoCrz09:019
+*cnn,A2_hall, -1.048,case_A2_ha, -0.340,GrOPz09:026
+*cnn,A2_hall, -0.368,case_A2_ha,  0.340,GrOPz09:027
+*cnn,A2_bath,  0.878,left_galery,  0.878,FrVez10:009
+*cnn,A2_bath,  0.494,left_galery,  0.494,WiCrz10:011
+*cnn,A2_bath, -1.158,left_galery, -1.158,GrEXz10:012
+*cnn,A2_kitchen,  0.878,left_galery,  0.878,FrVez11:013
+*cnn,A2_kitchen,  0.344,left_galery,  0.344,WiCrz11:015
+*cnn,A2_kitchen, -1.158,left_galery, -1.158,GrEXz11:016
+*cnn,A2_bed,  0.878,A2_balc,  0.878,FrVez12:014
+*cnn,A2_bed,  0.344,A2_balc,  0.344,WiCrz12:015
+*cnn,A2_bed, -1.048,case_A2_bed, -0.340,GrOPz12:022
+*cnn,A2_bed, -0.368,case_A2_bed,  0.340,GrOPz12:023
+*cnn,A2_living, -1.258,A2_balc, -1.258,DoCrz13:012
+*cnn,BW-Ve13:013,  0.000,A2_living,  0.878,FrVez13:013
+*cnn,BW-Cr13:015,  0.000,A2_living,  0.344,WiCrz13:015
+*cnn,A2_living, -1.048,case_A2_lng, -0.340,GrOPz13:022
+*cnn,A2_living, -0.368,case_A2_lng,  0.340,GrOPz13:023
+*cnn,A3_kitchen, -0.208,A3_hall, -0.208,DoBIz14:012
+*cnn,A3_kitchen,  0.878,left_galery,  0.878,FrVez14:014
+*cnn,A3_kitchen,  0.344,left_galery,  0.344,WiCrz14:015
+*cnn,A3_kitchen, -1.158,left_galery, -1.158,GrEXz14:016
+*cnn,A3_bath,  0.242,A3_hall,  0.242,DoCrz15:009
+*cnn,A3_bath,  0.878,left_galery,  0.878,FrVez15:010
+*cnn,A3_bath,  0.494,left_galery,  0.494,WiCrz15:011
+*cnn,A3_bath, -1.158,left_galery, -1.158,GrEXz15:012
+*cnn,A3_hall, -1.258,left_galery, -1.258,DoCrz16:017
+*cnn,A3_hall, -0.208,A3_bedroom, -0.208,DoBIz16:020
+*cnn,A3_hall, -0.208,A3_living, -0.208,DoBIz16:021
+*cnn,A3_hall, -1.048,case_A3_ha, -0.340,GrOPz16:028
+*cnn,A3_hall, -0.368,case_A3_ha,  0.340,GrOPz16:029
+*cnn,A3_bedroom,  0.878,A3_balc,  0.878,FrVez17:013
+*cnn,A3_bedroom,  0.344,A3_balc,  0.344,WiCrz17:014
+*cnn,A3_bedroom, -1.048,case_A3_bed, -0.340,GrOPz17:021
+*cnn,A3_bedroom, -0.368,case_A3_bed,  0.340,GrOPz17:022
+*cnn,BW-Ve18:013,  0.000,A3_living,  0.878,FrVez18:013
+*cnn,A3_living, -1.258,A3_balc, -1.258,DoCrz18:014
+*cnn,BW-Cr18:015,  0.000,A3_living,  0.344,WiCrz18:015
+*cnn,A3_living, -1.048,case_A3_lng, -0.340,GrOPz18:022
+*cnn,A3_living, -0.368,case_A3_lng,  0.340,GrOPz18:023
+*cnn,drying, -0.208,refuse, -0.208,DoBIz19:010
+*cnn,BW-SL19:011,  0.000,drying, -0.958,WiSLz19:011
+*cnn,BW-SU19:011,  0.000,drying,  0.878,WiSUz19:011
+*cnn,refuse, -0.208,lobby, -0.208,DoBIz20:010
+*cnn,lifts, -1.258,lobby, -1.258,DoCrz21:013
+*cnn,lifts, -1.258,lobby, -1.258,DoCrz21:014
+*cnn,BW-SL22:024,  0.000,left_galery, -0.190,WiSLz22:024
+*cnn,BW-SU22:024,  0.000,left_galery,  0.878,WiSUz22:024
+*cnn,left_galery, -0.208,lobby, -0.208,DoBIz22:031
+*cnn,lobby, -0.208,right_wlk, -0.208,DoBIz23:015
+*cnn,BW-Cr23:016,  0.000,lobby,  0.344,WiCrz23:016
+*cnn,A4_hall, -1.258,right_wlk, -1.258,DoCrz24:012
+*cnn,A4_hall, -1.258,A4_bath, -1.258,DoCrz24:013
+*cnn,A4_hall, -0.208,A4_kitchen, -0.208,DoBIz24:015
+*cnn,A4_hall, -0.208,A4_lounge, -0.208,DoBIz24:016
+*cnn,A4_hall, -1.258,A4_bedroom, -1.258,DoCrz24:017
+*cnn,A4_hall, -1.048,case_A4_ha, -0.340,GrOPz24:024
+*cnn,A4_hall, -0.368,case_A4_ha,  0.340,GrOPz24:025
+*cnn,A4_bath,  0.878,right_wlk,  0.878,FrVez25:009
+*cnn,A4_bath,  0.344,right_wlk,  0.344,WiCrz25:011
+*cnn,A4_bath, -1.158,right_wlk, -1.158,GrEXz25:012
+*cnn,A4_kitchen,  0.878,right_wlk,  0.878,FrVez26:013
+*cnn,A4_kitchen,  0.344,right_wlk,  0.344,WiCrz26:015
+*cnn,A4_kitchen, -1.158,right_wlk, -1.158,GrEXz26:016
+*cnn,A4_bedroom,  0.878,A4_balc,  0.878,FrVez27:014
+*cnn,A4_bedroom,  0.344,A4_balc,  0.344,WiCrz27:015
+*cnn,A4_bedroom, -1.048,case_A4_bed, -0.340,GrOPz27:022
+*cnn,A4_bedroom, -0.368,case_A4_bed,  0.340,GrOPz27:023
+*cnn,A4_lounge, -1.258,A4_balc, -1.258,DoCrz28:011
+*cnn,BW-Ve28:013,  0.000,A4_lounge,  0.878,FrVez28:013
+*cnn,BW-Cr28:015,  0.000,A4_lounge,  0.344,WiCrz28:015
+*cnn,A4_lounge, -1.048,case_A4_lng, -0.340,GrOPz28:022
+*cnn,A4_lounge, -0.368,case_A4_lng,  0.340,GrOPz28:023
+*cnn,right_wlk, -1.258,stair_right, -1.258,DoCrz29:011
+*cnn,right_wlk, -1.258,A6_hall, -1.258,DoCrz29:022
+*cnn,right_wlk, -1.258,A5_hall, -1.258,DoCrz29:027
+*cnn,BW-SL29:029,  0.000,right_wlk, -0.190,WiSLz29:029
+*cnn,BW-SU29:029,  0.000,right_wlk,  0.878,WiSUz29:029
+*cnn,BW-SL29:031,  0.000,right_wlk, -0.190,WiSLz29:031
+*cnn,BW-SU29:031,  0.000,right_wlk,  0.878,WiSUz29:031
+*cnn,BW-Cr29:033,  0.000,right_wlk,  0.344,WiCrz29:033
+*cnn,right_wlk,  0.344,A5_kitchen,  0.344,WiCrz29:044
+*cnn,right_wlk,  0.878,A5_bath,  0.878,FrVez29:046
+*cnn,right_wlk,  0.344,A5_bath,  0.344,WiCrz29:047
+*cnn,right_wlk,  0.878,A6_bath,  0.878,FrVez29:050
+*cnn,right_wlk,  0.344,A6_bath,  0.344,WiCrz29:051
+*cnn,BW-Ve30:014,  0.000,stair_right,  0.878,FrVez30:014
+*cnn,BW-SL30:021,  0.000,stair_right, -0.798,WiSLz30:021
+*cnn,BW-SU30:021,  0.000,stair_right,  0.718,WiSUz30:021
+*cnn,A6_bed2, -1.258,A6_hall, -1.258,DoCrz31:015
+*cnn,BW-Ve31:016,  0.000,A6_bed2,  0.878,FrVez31:016
+*cnn,BW-Cr31:017,  0.000,A6_bed2,  0.344,WiCrz31:017
+*cnn,A6_bed2, -1.048,case_A6_bed2, -0.340,GrOPz31:024
+*cnn,A6_bed2, -0.368,case_A6_bed2,  0.340,GrOPz31:025
+*cnn,A6_bed1, -0.208,A6_hall, -0.208,DoBIz32:012
+*cnn,A6_bed1,  0.878,A6_balc,  0.878,FrVez32:013
+*cnn,A6_bed1,  0.344,A6_balc,  0.344,WiCrz32:014
+*cnn,A6_bed1, -1.048,case_A6_bed1, -0.340,GrOPz32:021
+*cnn,A6_bed1, -0.368,case_A6_bed1,  0.340,GrOPz32:022
+*cnn,A6_hall, -1.258,A6_bath, -1.258,DoCrz33:011
+*cnn,A6_hall, -0.208,A6_living, -0.208,DoBIz33:012
+*cnn,A6_hall, -1.258,A6_store, -1.258,DoCrz33:017
+*cnn,A6_hall, -1.048,case_A6_ha, -0.340,GrOPz33:026
+*cnn,A6_hall, -0.368,case_A6_ha,  0.340,GrOPz33:027
+*cnn,A6_bath, -1.158,right_wlk, -1.158,GrEXz34:011
+*cnn,A6_kitchen, -0.208,A6_living, -0.208,DoBIz36:011
+*cnn,BW-Ve36:012,  0.000,A6_kitchen,  0.878,FrVez36:012
+*cnn,BW-Cr36:013,  0.000,A6_kitchen,  0.344,WiCrz36:013
+*cnn,A6_kitchen,  0.000,BW-EX36:014,  0.000,GrEXz36:014
+*cnn,A6_living, -1.258,A6_balc, -1.258,DoCrz37:015
+*cnn,BW-Ve37:016,  0.000,A6_living,  0.878,FrVez37:016
+*cnn,BW-Cr37:017,  0.000,A6_living,  0.344,WiCrz37:017
+*cnn,A6_living, -1.048,case_A6_lng, -0.340,GrOPz37:024
+*cnn,A6_living, -0.368,case_A6_lng,  0.340,GrOPz37:025
+*cnn,A5_hall, -1.258,A5_bath, -1.258,DoCrz38:015
+*cnn,A5_hall, -0.208,A5_kitchen, -0.208,DoBIz38:017
+*cnn,A5_hall, -0.208,A5_living, -0.208,DoBIz38:018
+*cnn,A5_hall, -1.258,A5_bed, -1.258,DoCrz38:019
+*cnn,A5_hall, -1.048,case_A5_ha, -0.340,GrOPz38:026
+*cnn,A5_hall, -0.368,case_A5_ha,  0.340,GrOPz38:027
+*cnn,A5_bath, -1.158,right_wlk, -1.158,GrEXz39:012
+*cnn,A5_kitchen,  0.254,right_wlk,  0.254,GrEXz40:013
+*cnn,A5_bed,  0.878,A5_balc,  0.878,FrVez41:014
+*cnn,A5_bed,  0.344,A5_balc,  0.344,WiCrz41:015
+*cnn,A5_bed, -1.048,case_A5_bed, -0.340,GrOPz41:022
+*cnn,A5_bed, -0.368,case_A5_bed,  0.340,GrOPz41:023
+*cnn,A5_living, -1.258,A5_balc, -1.258,DoCrz42:012
+*cnn,BW-Ve42:013,  0.000,A5_living,  0.878,FrVez42:013
+*cnn,BW-Cr42:015,  0.000,A5_living,  0.344,WiCrz42:015
+*cnn,A5_living, -1.048,case_A5_lng, -0.340,GrOPz42:022
+*cnn,A5_living, -0.368,case_A5_lng,  0.340,GrOPz42:023
+*cnn,BW-SL43:013,  0.000,A1_balc, -0.030,WiSLz43:013
+*cnn,BW-SU43:013,  0.000,A1_balc,  1.097,WiSUz43:013
+*cnn,BW-SL44:012,  0.000,A2_balc, -0.030,WiSLz44:012
+*cnn,BW-SU44:012,  0.000,A2_balc,  1.097,WiSUz44:012
+*cnn,BW-SL45:013,  0.000,A3_balc, -0.030,WiSLz45:013
+*cnn,BW-SU45:013,  0.000,A3_balc,  1.097,WiSUz45:013
+*cnn,BW-SL46:012,  0.000,A5_balc, -0.030,WiSLz46:012
+*cnn,BW-SU46:012,  0.000,A5_balc,  1.097,WiSUz46:012
+*cnn,BW-SL47:013,  0.000,A4_balc, -0.030,WiSLz47:013
+*cnn,BW-SU47:013,  0.000,A4_balc,  1.097,WiSUz47:013
+*cnn,BW-SL48:013,  0.000,A6_balc, -0.030,WiSLz48:013
+*cnn,BW-SU48:013,  0.000,A6_balc,  1.097,WiSUz48:013
+*cnn,case_A1_lng, -0.300,core_A1_lng, -0.300,GrCRz49:011
+*cnn,case_A1_ha, -0.300,core_A1_ha, -0.300,GrCRz51:011
+*cnn,case_A1_br1, -0.300,core_A1_br1, -0.300,GrCRz53:011
+*cnn,case_A1_bed2, -0.300,core_A1_bed2, -0.300,GrCRz55:011
+*cnn,case_A2_lng, -0.300,core_A2_lng, -0.300,GrCRz57:011
+*cnn,case_A2_ha, -0.300,core_A2_ha, -0.300,GrCRz59:011
+*cnn,case_A2_bed, -0.300,core_A2_bed, -0.300,GrCRz61:011
+*cnn,case_A3_lng, -0.300,core_A3_lng, -0.300,GrCRz63:011
+*cnn,case_A3_ha, -0.300,core_A3_ha, -0.300,GrCRz65:011
+*cnn,case_A3_bed, -0.300,core_A3_bed, -0.300,GrCRz67:011
+*cnn,case_A4_lng, -0.300,core_A4_lng, -0.300,GrCRz69:011
+*cnn,case_A4_ha, -0.300,core_A4_ha, -0.300,GrCRz71:011
+*cnn,case_A4_bed, -0.300,core_A4_bed, -0.300,GrCRz73:011
+*cnn,case_A5_lng, -0.300,core_A5_lng, -0.300,GrCRz75:011
+*cnn,case_A5_ha, -0.300,core_A5_ha, -0.300,GrCRz77:011
+*cnn,case_A5_bed, -0.300,core_A5_bed, -0.300,GrCRz79:011
+*cnn,case_A6_lng, -0.300,core_A6_lng, -0.300,GrCRz81:011
+*cnn,case_A6_ha, -0.300,core_A6_ha, -0.300,GrCRz83:011
+*cnn,case_A6_bed1, -0.300,core_A6_bed1, -0.300,GrCRz85:011
+*cnn,case_A6_bed2, -0.300,core_A6_bed2, -0.300,GrCRz87:011
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level
+*End_network

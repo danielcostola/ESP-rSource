@@ -1,0 +1,7 @@
+This directory contains test cases for a SOFC cogeneration model
+developed on behalf of Fuel Cell Technologies Ltd of Kingston, 
+Ontario.
+
+In this configuration, the non-HVAC electrical loads and the control
+of the SOFC's electrical output are controlled within the SOFC
+plant component coefficient generator.

@@ -1,0 +1,27 @@
+This folder contains test cases that include couplings
+between plant component heat output and  
+zone/surface/construction node heat injection. The base
+model comprises adjacent zones that are 
+regulated by ideal controllers to a temperature of 15C.
+
+The following models are provided:
+
+ - plt_multizone_nogain_test.cfg:
+ 
+   Base model with no containment heat injection.
+
+ - plt_multizone_construction_gain_test.cfg: 
+ 
+   Tests heat injection from a component to a node 
+   within an interior partition. 
+   
+ - plt_multizone_surface_gain_test.cfg:
+ 
+   Tests radiant heat injection from a component at 
+   the inside surface of an interior partition.
+   
+ - plt_multizone_zone_gain_test.cfg:
+ 
+   Tests radiant and convective heat injection from a 
+   component to a zone with the radiant component
+   apportioned equally between all zone surfaces.

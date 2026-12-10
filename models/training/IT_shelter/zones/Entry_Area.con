@@ -1,0 +1,72 @@
+*Constructions 2.1                              # thermophysical properties of Entry_Area
+*date Tue Sep 17 12:08:05 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     3     0   0.82   0.82   0.30   0.45   0    #   1  Front_wall   BSC_Ext_Wall
+     3     0   0.82   0.82   0.30   0.45   0    #   2  Right_wall   BSC_Ext_Wall
+     1     0   0.82   0.82   0.45   0.45   0    #   3  PSU_wall     steel_gr_3mm
+     1     0   0.99   0.99   0.01   0.01   1    #   4  RI_wall      fictitious
+     1     0   0.82   0.82   0.45   0.45   0    #   5  Equip_wall   steel_gr_3mm
+     1     0   0.99   0.99   0.01   0.01   1    #   6  LI_wall      fictitious
+     3     0   0.82   0.82   0.30   0.45   0    #   7  Left_wall    BSC_Ext_Wall
+     1     0   0.99   0.99   0.01   0.01   1    #   8  Top-8        fictitious
+     9     1   0.90   0.90   0.60   0.85   0    #   9  Floor        BSC_open_floor
+     3     0   0.82   0.82   0.45   0.45   0    #  10  Ext_Door     BSC_Door
+     1     0   0.90   0.90   0.65   0.65   0    #  11  adesk_t      door
+     1     0   0.90   0.90   0.65   0.65   0    #  12  adesk_t_     door
+     3     0   0.90   0.90   0.65   0.65   0    #  13  aseat        upholstery
+     3     0   0.90   0.90   0.65   0.65   0    #  14  aseat_       upholstery
+     3     0   0.90   0.90   0.65   0.65   0    #  15  astback      upholstery
+     3     0   0.90   0.90   0.65   0.65   0    #  16  astback_     upholstery
+     1     0   0.99   0.99   0.01   0.01   1    #  17  opening      fictitious
+# air gap layer positions and restances
+  5  0.170                                      # for Floor
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #   1   1 beige ptd steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       2 Polyurethane foam bd
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       3 white ptd steel
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #   2   1 beige ptd steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       2 Polyurethane foam bd
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       3 white ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   3   1 beige ptd steel
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   4   1 fict
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   5   1 beige ptd steel
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   6   1 fict
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #   7   1 beige ptd steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       2 Polyurethane foam bd
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       3 white ptd steel
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   8   1 fict
+     0.0900     480.0     180.0  0.2000   0   0.00 0.00000 0.00000  #   9   1 earth infusorial
+     0.0900     480.0     180.0  0.2000   0   0.00 0.00000 0.00000  #       2 earth infusorial
+     0.5200    2050.0     184.0  0.2000   0   0.00 0.00000 0.00000  #       3 gravel based
+     1.4000    2100.0     653.0  0.1000   0   0.00 0.00000 0.00000  #       4 heavy mix concrete
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       5 AIR
+    50.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       6 steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       7 Polyurethane foam bd
+    50.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       8 steel
+     0.1900    1200.0    1470.0  0.0050   0   0.00 0.00000 0.00000  #       9 linoleum_CSTC
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #  10   1 beige ptd steel
+     0.0300      30.0    1764.0  0.0450   0   0.00 0.00000 0.00000  #       2 UF foam
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       3 beige ptd steel
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  11   1 oak
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  12   1 oak
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #  13   1 wool felt underlay
+     0.0600     198.0    1360.0  0.0250   0   0.00 0.00000 0.00000  #       2 sheeps wool
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #       3 wool felt underlay
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #  14   1 wool felt underlay
+     0.0600     198.0    1360.0  0.0250   0   0.00 0.00000 0.00000  #       2 sheeps wool
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #       3 wool felt underlay
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #  15   1 wool felt underlay
+     0.0600     198.0    1360.0  0.0250   0   0.00 0.00000 0.00000  #       2 sheeps wool
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #       3 wool felt underlay
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #  16   1 wool felt underlay
+     0.0600     198.0    1360.0  0.0250   0   0.00 0.00000 0.00000  #       2 sheeps wool
+     0.0400     160.0    1360.0  0.0050   0   0.00 0.00000 0.00000  #       3 wool felt underlay
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #  17   1 fict
+*tmc YES                                        # optical properties:
+   1  SC_fictit                                 # layers in tmc type 1
+  0.998  0.987  0.986  0.985  0.984  0.990      # transmission @ 5 angles & visible tr.
+  0.001  0.001  0.001  0.001  0.001             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

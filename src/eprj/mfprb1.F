@@ -105,9 +105,10 @@ C Set folder separator (fs) to \ or / as required.
 
 C Connection based surface attributes and geometry might be used so
 C call X to ensure these common blocks are up to date.
+C << likely everything is already in memory. There is probably no need
+C << to call zdata.
       NZONES=NCOMP
-      ISFSUM=0
-      CALL ZDATA (0,IER,NZONES,ISFSUM)
+      CALL ZDATA (0,IER,NZONES)
 
 C Temporarily use same file unit as profiles db.
       NDNAM(0)='    '
@@ -208,7 +209,7 @@ C If simulation parameters, clear flow results names.
               sflres(i)='  '
   89        continue
           endif
-          CALL EMKCFG('-',IER)
+          CALL EMKCFG('s',IER)
           call usrmsg(' ',' ','- ')
           return
         endif
@@ -254,7 +255,17 @@ C network in the graphic area.
             MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
             ITSNM=1; ITVNO=1; izgfoc=0
             CALL redraw(IER)
-            call MFWFDRAW('r')  ! Draw flow network.
+            CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &        'minimal','short e.g. c:003 n:005',
+     &        'use full node & component name',' ',' ',' ',' ',' ',
+     &        IW,nbhelp)
+            if(iw.eq.1)then
+              call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+            elseif(iw.eq.2)then
+              call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+            elseif(iw.eq.3)then
+              call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+            endif
           endif
         else
 
@@ -304,9 +315,10 @@ C List contents of file if required.
 C File was not found.
         helptopic='flow_network_file_name'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKABCD('Flow network file not found.','Options:',
+        CALL EASKMBOX('Flow network file not found.','Options:',
      &    'specify another file','make new file',
-     &    'make network from zone schedules','cancel',IW,nbhelp)
+     &    'make network from zone schedules','cancel',
+     &    ' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.1)then
           goto 179
         elseif(iw.eq.2)then
@@ -336,8 +348,9 @@ C reduction factor.
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL PHELPD('create net',nbhelp,'-',0,0,IER)
 
-          CALL EASKABC('Is the new network:',' ',
-     &      'all air','all water','mixed',IMIX,nbhelp)
+          CALL EASKMBOX('Is the new network:',' ',
+     &      'all air','all water','mixed',' ',' ',' ',' ',' ',
+     &      IMIX,nbhelp)
         elseif(iw.eq.3)then
 
 C Place in memory the names of the various flow components and reset
@@ -539,8 +552,9 @@ C Link nodes and zones.
      &         ' is currently linked to: ',NDNAM(ICAAS(IZ))
             helptopic='link_node_to_zone'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKABC(outs,' ','accept',
-     &        'select another','free link',iacc,nbhelp)
+            CALL EASKMBOX(outs,' ','accept',
+     &        'select another','free link',' ',' ',' ',' ',' ',
+     &        iacc,nbhelp)
             if(iacc.eq.1)then
               goto 33
             elseif(iacc.eq.2)then
@@ -555,7 +569,8 @@ C Link nodes and zones.
             call gethelptext(helpinsub,helptopic,nbhelp)
             write(outs,'(A,A)') zname(IZ)(1:lnzname(IZ)),
      &                          ' has no mass flow node.'
-            CALL EASKAB(outs,' ','accept','select a node',iacc,nbhelp)
+            CALL EASKMBOX(outs,' ','accept','select a node',
+     &        ' ',' ',' ',' ',' ',' ',iacc,nbhelp)
             if(iacc.eq.1)then
               ICAAS(IZ)=0
             elseif(iacc.eq.2)then
@@ -573,8 +588,18 @@ C Link nodes and zones.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1; izgfoc=0
           CALL redraw(IER)
-          call MFWFDRAW('r')  ! Draw flow network overlay.
-        endif
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
+         endif
       ELSEIF(INO.EQ.22)THEN
 
 C Transfer data to network flow file and return to main menu.
@@ -729,7 +754,17 @@ C Draw the wireframe and then overlay the flow network.
                 izgfoc=0
                 CALL redraw(IER)
               endif
-              call MFWFDRAW('r')  ! Draw flow network.
+              CALL EASKMBOX('Flow network preview labeling options:',
+     &          ' ','minimal','short e.g. c:003 n:005',
+     &          'use full node & component name',' ',' ',' ',' ',' ',
+     &          IW,nbhelp)
+              if(iw.eq.1)then
+                call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+              elseif(iw.eq.2)then
+                call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+              elseif(iw.eq.3)then
+                call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+              endif
             endif
 
 C Save the newly converted 3D file and use it as LAPROB.
@@ -737,7 +772,7 @@ C Update cfg file.
             write(LAPROB,'(a)') NWKNAM(1:lnblnk(NWKNAM))  ! update LAPROB
             call edisp(iuout,
      &        'Updating configuration flow links...')
-            CALL EMKCFG('-',IER)
+            CALL EMKCFG('s',IER)
             call edisp(iuout,
      &        'Updating configuration flow links...done.')
      
@@ -782,10 +817,10 @@ C Save both 3D and legacy flow network files.
             endif
   42      continue
           if(.not.found)then
-            CALL EASKAB(
+            CALL EASKMBOX(
      &        'No linkages set between the mass flow nodes and the',
      &        'thermal zones. Link now?','Yes','No',
-     &        IW,nbhelp)
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
             if(IW.eq.1)goto 10
           endif
         endif
@@ -794,7 +829,7 @@ C Update the configuration file so that connections and mass flow
 C network are know.
         call edisp(iuout,' ')
         call edisp(iuout,' Updating configuration mass flow links...')
-        CALL EMKCFG('-',IER)
+        CALL EMKCFG('s',IER)
         RETURN
       else
         ino=-1
@@ -890,7 +925,17 @@ C set of dialogs to attribute a new flow node.
             ITSNM=1; ITVNO=1; izgfoc=0
             ITORG=1; ITGRD=1; ITBND=1 ! do not show origin or grid
             CALL redraw(IER)
-            call MFWFDRAW('r')
+            CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &        'minimal','short e.g. c:003 n:005',
+     &        'use full node & component name',' ',' ',' ',' ',' ',
+     &        IW,nbhelp)
+            if(iw.eq.1)then
+              call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+            elseif(iw.eq.2)then
+              call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+            elseif(iw.eq.3)then
+              call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+            endif
           endif
           return
         ENDIF
@@ -920,14 +965,14 @@ C Input node characteristics; start with node fluid
           NDFLD(IFNOD)=2
         else
           if(NDFLD(IFNOD).eq.1)then
-            CALL EASKAB(outs,'(currently air)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently air)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           elseif(NDFLD(IFNOD).eq.2)then
-            CALL EASKAB(outs,'(currently water)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently water)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           else
-            CALL EASKAB(outs,'(currently undefined)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently undefined)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           endif
           NDFLD(IFNOD)=IW
           changed=.true.
@@ -947,9 +992,9 @@ C Node type
         helptopic='node_type_summary'
         call gethelptext(helpinsub,helptopic,nbhelp)
         IVV=1
-        CALL EASKATOG(' ',prt,
+        CALL EASKMBOX(' ',prt,
      &  'internal, unknown','internal, known','boundary, known',
-     &  'boundary, wind induced','cancel',' ',' ',IVV,nbhelp)
+     &  'boundary, wind induced','cancel',' ',' ',' ',IVV,nbhelp)
         IF(IVV.EQ.5) RETURN
         NDTYP(IFNOD)=IVV-1
         IF(NDTYP(IFNOD).EQ.3.AND.NDFLD(IFNOD).NE.1)THEN
@@ -1127,7 +1172,17 @@ C Refresh the network overly now that NNOD has been updated.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1; izgfoc=0
           CALL redraw(IER)
-          call MFWFDRAW('r')
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
  
       ELSEIF(MOD.EQ.'D')THEN
@@ -1187,7 +1242,17 @@ C Refresh the network overly.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1; izgfoc=0
           CALL redraw(IER)
-          call MFWFDRAW('r')
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
 
 C Copy a node in the network
@@ -1405,14 +1470,14 @@ C Node fluid.
           NDFLD(IFNOD)=2
         else
           if(NDFLD(IFNOD).eq.1)then
-            CALL EASKAB(outs,'(currently air)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently air)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           elseif(NDFLD(IFNOD).eq.2)then
-            CALL EASKAB(outs,'(currently water)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently water)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           else
-            CALL EASKAB(outs,'(currently undefined)','air','water',
-     &        IW,nbhelp)
+            CALL EASKMBOX(outs,'(currently undefined)','air','water',
+     &        ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           endif
           NDFLD(IFNOD)=IW
         endif
@@ -1425,9 +1490,9 @@ C Node type.
         call gethelptext(helpinsub,helptopic,nbhelp)
         IVV=1
         last=NDTYP(IFNOD)
-        CALL EASKATOG(' ',prt,
+        CALL EASKMBOX(' ',prt,
      &  'internal, unknown','internal, known','boundary, known',
-     &  'boundary, wind induced','cancel',' ',' ',IVV,nbhelp)
+     &  'boundary, wind induced','cancel',' ',' ',' ',IVV,nbhelp)
         IF(IVV.EQ.5) RETURN
         NDTYP(IFNOD)=IVV-1
         IF(NDTYP(IFNOD).EQ.3.AND.NDFLD(IFNOD).NE.1)THEN
@@ -1659,9 +1724,10 @@ C If the volume of the internal node is not zero ask for temperature.
         ELSEIF(NDTYP(IFNOD).EQ.2)THEN
           helptopic='initail_node_temp'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKAB(' ','temperature flag indicating: ',
+          CALL EASKMBOX(' ','temperature flag indicating: ',
      &    'temperature is a constant',
-     &    'use outside air temperature',IW,nbhelp)
+     &    'use outside air temperature',' ',' ',' ',' ',' ',' ',
+     &    IW,nbhelp)
           SUPNOD(IFNOD,2)=FLOAT(IW-1)
           if(IW.eq.1)then
             CALL EASKR(VAL,' ','Node temperature (C)?',
@@ -1673,9 +1739,10 @@ C If the volume of the internal node is not zero ask for temperature.
      &    (NDTYP(IFNOD).NE.2.AND.SUPNOD(IFNOD,2).gt.0.001)) THEN
           helptopic='initail_node_temp'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKAB('Node temperature: ','(see help)',
-     &    'Set initial or constant value',
-     &    'Set to temperature of another flow node',IW,nbhelp)
+          CALL EASKMBOX('Node temperature: ',' ',
+     &      'Set initial or constant value',
+     &      'Set to temperature of another flow node',
+     &      ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           IT=IW-1
           IF(IT.EQ.0) THEN
              ITND(IFNOD)=0
@@ -1928,8 +1995,8 @@ C Highlight component.
         call gethelptext(helpinsub,helptopic,nbhelp)
 
   422    write(msg,'(2a)') 'Edit component ',CMPID(1:lnblnk(CMPID))
-        CALL EASKABC(' ','Options:',
-     &    'Review details',msg,'Continue',ICLC,nbhelp)
+        CALL EASKMBOX(' ','Options:','Review details',
+     &    msg,'Continue',' ',' ',' ',' ',' ',ICLC,nbhelp)
         
 C Echo summary of this component and confirm user wishes to proceed.
         if(ICLC.eq.1.or.ICLC.eq.2)then
@@ -2130,7 +2197,17 @@ C Now delete the component.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1
           CALL redraw(IER)
-          call MFWFDRAW('r')  ! refresh the network display
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
 
       ELSEIF(MOD.EQ.'C')THEN
@@ -2174,7 +2251,17 @@ C Now delete the component.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1
           CALL redraw(IER)
-          call MFWFDRAW('r')  ! refresh the network display
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
       ENDIF
 
@@ -2260,9 +2347,9 @@ C matching fluid types and return data.
      &      ' via ',CMNAM(ITPCON(IFCN)),': '
 
 C Offer choice of reversing connection or editing connection.
-          CALL EASKABCD(msg,' ','reverse connection',
+          CALL EASKMBOX(msg,' ','reverse connection',
      &      'accept current nodes & pick cmp','edit all',
-     &      'continue',ICLC,nbhelp)
+     &      'continue',' ',' ',' ',' ',ICLC,nbhelp)
           if(ICLC.eq.1)then
             IS=NODNE(IFCN)
             IE=NODPS(IFCN)
@@ -2552,7 +2639,17 @@ C Refresh the network overly now that NCNN has been updated.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1
           CALL redraw(IER)
-          call MFWFDRAW('r')
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
         
       ELSEIF(MOD.EQ.'D')THEN     ! -------- delete connection
@@ -2560,12 +2657,16 @@ C Refresh the network overly now that NCNN has been updated.
         if(MMOD.eq.8.and.IAIRN.eq.3)then
           call draw_connect_assoc(IFCN)
         endif
+        WRITE(outs,'(A12,F6.1,A5,A12,F6.1,2X,A12)')
+     &    NDNAM(NODPS(IFCN)),HGTPS(IFCN),' --> ',NDNAM(NODNE(IFCN)),
+     &    HGTNE(IFCN),CMNAM(ITPCON(IFCN))
+        call edisp(iuout,'  ')
+        call edisp(iuout,outs)
         call easkok(' ','Delete this connection? ',OK,nbhelp)
         if(.NOT.OK)return
 
-C Delete a connection. First check if there is a flow control which
-C is associated with any subsequent connection and decrement IFAN(?,2).
-        IFCN=ICON
+C Delete a connection. If there is a flow control which is
+C associated with any subsequent connection and decrement IFAN(?,2).
         IF(IFCN.LT.NCNN) THEN
           DO 76 I=IFCN,NCNN-1
             NODPS(I)=NODPS(I+1)
@@ -2609,7 +2710,17 @@ C Refresh the network overly.
           MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
           ITSNM=1; ITVNO=1
           CALL redraw(IER)
-          call MFWFDRAW('r')
+          CALL EASKMBOX('Flow network preview labeling options:',' ',
+     &      'minimal','short e.g. c:003 n:005',
+     &      'use full node & component name',' ',' ',' ',' ',' ',
+     &      IW,nbhelp)
+          if(iw.eq.1)then
+            call MFWFDRAW('r','n')  ! Draw flow network with minimal labels.
+          elseif(iw.eq.2)then
+            call MFWFDRAW('r','s')  ! Draw flow network with short labels.
+          elseif(iw.eq.3)then
+            call MFWFDRAW('r','l')  ! Draw flow network lwith standard labels.
+          endif
         endif
  
       ELSEIF(MOD.EQ.'C')THEN     ! -------- copy connection
@@ -2687,9 +2798,9 @@ C Warn if current wind reduction factor is zero
 C Calculation model ?
    11 helptopic='wind_reduction_opts'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKABCD('Which calculation model: ','(see help)',
+      CALL EASKMBOX('Which calculation model: ','(see help)',
      &  'Input a value','Powerlaw','Logarithmic','LBL model',
-     &  ICLC,nbhelp)
+     &  ' ',' ',' ',' ',ICLC,nbhelp)
       ICALC=ICLC-1
 
 C Direct input of wind speed reduction factor.
@@ -3012,8 +3123,9 @@ C Ask if the user wants a connection between these two zones.
               WRITE(OUTS,'(4a)') 'Found connection between ',
      &          NDNAM(ICAAS(IC1(ICN))),' and ',
      &          NDNAM(ICAAS(IC2(ICN)))
-              CALL EASKABC(OUTS,'Make this a fluid flow link?',
-     &          'Yes','No','Exit auto-connect',IOPT,nbhelp)
+              CALL EASKMBOX(OUTS,'Make this a fluid flow link?',
+     &          'Yes','No','Exit auto-connect',
+     &          ' ',' ',' ',' ',' ',IOPT,nbhelp)
               IF(IOPT.EQ.1)THEN
                 IFCN=NCNN+1
                 NODPS(IFCN)=ICAAS(IC1(ICN))
@@ -3632,7 +3744,7 @@ C both of the network flow files.
         write(LAPROB,'(a)') NWKNAM(1:lnblnk(NWKNAM))  ! update LAPROB
         call edisp(iuout,
      &    'Updating configuration flow links...')
-        CALL EMKCFG('-',IER)
+        CALL EMKCFG('s',IER)
         call edisp(iuout,
      &    'Updating configuration flow links...done.')
 

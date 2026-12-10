@@ -1,0 +1,11 @@
+Notes: Two of the three zones have control schemes imposed,
+while the third is free-floating. The simulation period is 
+set as 9/7/67 to 10/7/67, with ideal control imposed on the 
+first day and PID control on the second.
+
+Two PID control loops are defined, one for heating, the other
+for cooling. There are also configuration and control files for
+steady-state conditions. The PID model is pid.cfg, the steady-state
+model is pid.ss.cfg.
+
+The model includes a plant network comprising 12 components.

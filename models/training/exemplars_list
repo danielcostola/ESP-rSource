@@ -1,0 +1,95 @@
+*EXEMPLARTEST
+*help	The models contained in the following sections should track
+*help	the exemplars distributed with ESP-r.
+*help   
+*help   Assumes models have test folder with pif files and archival *.dat files.
+*help   
+*help   Edit bin_path to match your ESP-r distribution and model_path to
+*help	reflect where you have copied exemplar folders to.
+*bin_path /opt/esp-r/bin/
+*model_path  /opt/esp-r/training/
+*report_path /opt/esp-r/training/
+*tollerance 1.0
+*verbose YES
+*help   
+*output FILE /opt/esp-r/training/all_exemplars.txt
+*label  -- distributed exemplar models --
+*item	
+*group	small office models
+*help	A set of ESP-r exemplar models to test.
+*item
+*name	small office monthly shading calcs
+*cfg	small_office_shd.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_shd.pif
+*res    ../tmp/test.bres
+*rep    small_office_shd.dat
+*item
+*name	small office daily shading calcs
+*cfg	small_office_daily.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_daily.pif
+*res    ../tmp/test.bres
+*rep    small_office_daily.dat
+*item
+*name	small office therm bridge Acred Det
+*cfg	small_office_tbAD.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_tbAD.pif
+*res    ../tmp/test.bres
+*rep    small_office_tbAD.dat
+*item
+*name	small_office thermal bridge Part L
+*cfg	small_office_tbPL.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_tbPL.pif
+*res    ../tmp/test.bres
+*rep    small_office_tbPL.dat
+*item
+*name	phase change in ceiling of small_office
+*cfg	phase_change_mat.cfg
+*root	phase_change_mat/cfg/
+*SPS    test
+*PIF    ../test/phase_change_mat.pif
+*res    ../tmp/test.bres
+*rep    phase_change_mat.dat
+*item
+*name	complex fenistration temporal control
+*cfg	CFC_slat_temporal.cfg
+*root	complex_fenistration/cfg/
+*SPS    test
+*PIF    ../test/CFC_slat_temporal.pif
+*res    ../tmp/test.bres
+*rep    CFC_slat_temporal.dat
+*item
+*name	complex fenistration slat position
+*cfg	CFC_3slat_cutoff.cfg
+*root	complex_fenistration/cfg/
+*SPS    test
+*PIF    ../test/CFC_3slat_cutoff.pif
+*res    ../tmp/test.bres
+*rep    CFC_3slat_cutoff.dat
+*item	
+*group	Focused models
+*help	A set of ESP-r exemplar models to test.
+*item
+*name	Life cycle assessments
+*cfg	LCA_atrium.cfg
+*root	LCA_atrium/cfg/
+*SPS    test
+*PIF    ../test/LCA_atrium.pif
+*res    ../tmp/test.res
+*rep    LCA_atrium.dat
+*item
+*name	Acoustic assessments
+*cfg	acoustics_atrium.cfg
+*root	acoustics/cfg/
+*SPS    test
+*PIF    ../test/acoustics_atrium.pif
+*res    ../tmp/test.res
+*rep    acoustics_atrium.dat
+*end

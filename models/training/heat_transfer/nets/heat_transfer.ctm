@@ -1,0 +1,68 @@
+#ESP-r contaminant file
+../nets/heat_transfer.3dafn #fluid flow file for which this file is defined
+SECTION_1
+#no. of contaminants,timesteps/hour
+    1      8
+SECTION_2
+#name and ambient concentrations (kg/kg) of contaminants
+occupants   
+0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423
+0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423 0.000423
+#Number of source/sink models and model numbers
+  1 1                                                                                                                           
+SECTION_3
+#first order rate constants (if defined)
+SECTION_4
+#node based information for contaminant
+occupants   
+#node,node no.,initial conc.
+room_bc_conv   1   0.000423
+room_fan       2   0.000423
+CAV_mixed      3   0.000423
+VAV_mix_CVh    4   0.000423
+VAV_mix_VVh    5   0.000423
+CEN_hc         6   0.000423
+corid_conv     7   0.000423
+void_low       8   0.000423
+room_bc_rad    9   0.000423
+rad_at_fac    10   0.000423
+rad_at_wall   11   0.000423
+floor_heat    12   0.000423
+user_hc       13   0.000423
+warm_wall     14   0.000423
+corid_rad     15   0.000423
+mid_void      16   0.000423
+thin_floor    17   0.000423
+upper_void    18   0.000423
+SECTION_5
+#component based information
+#all filter efficiencies other than nought are listed
+   0 #no. of components having efficiency other than nought
+#contaminant name and no.,component,filter efficiency
+SECTION_6
+#source and sink models
+#number of sources and sinks
+  1
+# Source/sink name, number, type, supplementary data items
+source         1  6 -1.00000 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+SECTION_7
+#source/sink linkage with nodes
+#node,node no.,no. of source/sink models linked,model no.
+room_bc_conv   1   1 1
+room_fan       2   1 1
+CAV_mixed      3   1 1
+VAV_mix_CVh    4   1 1
+VAV_mix_VVh    5   1 1
+CEN_hc         6   1 1
+corid_conv     7   1 1
+void_low       8   1 1
+room_bc_rad    9   1 1
+rad_at_fac    10   1 1
+rad_at_wall   11   1 1
+floor_heat    12   1 1
+user_hc       13   1 1
+warm_wall     14   1 1
+corid_rad     15   1 1
+mid_void      16   1 1
+thin_floor    17   1 1
+upper_void    18   1 1

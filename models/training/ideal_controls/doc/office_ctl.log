@@ -1,0 +1,55 @@
+Includes two model cfg files based on a dozen small offices with 
+associated corridors exploring different environmental controls.
+
+It includes explicit ceiling voids. The upper and lower voids
+are temperature matched to the middle ceiling void.
+
+office_ctl_std.cfg - this includes the following controls associated 
+with specific zones:
+ 
+Zone to contol loop linkages  
+ zone ( 1) room_bc      << control  1 convective - basic ideal controller
+ zone ( 2) room_altVAV  << control 18 alt_VAV_CV - alternative attributes for VAV+CV control
+ zone ( 3) room_ONOFF   << control  4 separateONOFF - a two position ONOFF controller (use with 2m TS) 
+ zone ( 4) room_altonof << control 19 altONOFF  - a two position ONOFF controller (use with 2m TS) 
+ zone ( 5) room_varsup  << control  8 variable_suplyT - CV variable supply T controller
+ zone ( 6) room_altvars << control 14 alt_var_suplyT  - alternative CV variable supply T controller
+ zone ( 7) corid_conv   << control  1 convective  
+ zone ( 8) void_low     << control  6 match mid to low void - so void_low is as mid_void
+ zone ( 9) room_master  << control 10 master     - master control (for slave controllers)
+ zone (10) room_slave1  << control 11 slave_one  - slave control  
+ zone (11) room_slave2  << control 12 slave_two  - slave control with less capacity and more occupants
+ zone (12) floor_heat   << control  5 dummy_floor_heating - minimal heat just for timing
+ zone (13) room_vave    << control  9 VAV_CV     - initial attributes for VAV+CV control
+ zone (14) room_tprop   << control 13 time_prop_ONOFF  - ONOFF with time constraints (use with 2m TS)
+ zone (15) corid_rad    << control  1 convective  
+ zone (16) mid_void     << control  0 no control imposed  
+ zone (17) thin_floor   << control  3 floor_heating    - Injection high HTC with multi-sensor control
+ zone (18) upper_void   << control  7 match mid to high void - so upper_void same as mid_void 
+
+
+office_ctl_pid.cfg  - focuses primarily on controls which required
+shorter timesteps. The specific controls and zones are:
+ 
+Zone to contol loop linkages  
+ zone ( 1) room_bc      << control  1 convective   - basic ideal controller  
+ zone ( 2) room_prop+I  << control  2 proportional - P+I controller (use with 2m TS) 
+ zone ( 3) room_p       << control 16 prop_no_I    - P controller (use with 2m or 5m TS)  
+ zone ( 4) room_3pos    << control 15 threepos     - 3 position floating control (use with 2m TS)
+ zone ( 5) room_pid     << control 18 Prop+P+I+D   - P+I+D controller (use with 2m TS)
+ zone ( 6) room_prop+D  << control 17 prop+D       - P+D controller (use with 2m TS)
+ zone ( 7) corid_conv   << control  1 convective  
+ zone ( 8) void_low     << control  6 match mid to low void  - so void_low is as mid_void 
+ zone ( 9) room_master  << control 10 master_p      - master control based on P 
+ zone (10) room_slave1  << control 11 slave_one     - slave to master control based on P
+ zone (11) room_onoffsh << control  4 separateONOFF - a two position ONOFF controller (use with 2m TS)   
+ zone (12) floor_heat   << control  5 dummy_floor_heating  
+ zone (13) room_vave    << control  9 VAV_CV        - initial attributes for VAV+CV control 
+ zone (14) room_tprop   << control 13 time_prop_ONOFF  - ONOFF with time constraints (use with 2m TS) 
+ zone (15) corid_rad    << control  1 convective  
+ zone (16) mid_void     << control  0 no control imposed  
+ zone (17) thin_floor   << control  3 floor_heating    - Injection high HTC with multi-sensor control  
+ zone (18) upper_void   << control  7 match mid to high void  - so upper_void same as mid_void  
+ 
+ The images folder shows a number of screen captures as the various controls were being tuned.
+ 

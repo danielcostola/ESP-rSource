@@ -24,12 +24,11 @@ C ENETHASH    - low level routine which locates entries in the electrical result
 C ENETGET     - low level routine which reads specific entries from the results file.
 C ENETPROC    - processes the data recovered at each time step, sending the
 C               data to the appropriate processing routine.
-C ************************************************************************************
-C Subroutine ENETRES is the main controlling routine for the recovery and
-C analysis of electrical network output.
-C ************************************************************************************
-      SUBROUTINE ENETRES
 
+C ********* ENETRES **********
+C Main controlling routine for the recovery and analysis of electrical network output.
+
+      SUBROUTINE ENETRES
 #include "building.h"
 #include "plant.h"
 #include "power.h"
@@ -72,14 +71,14 @@ C << to be done >>
         LTMP=EFILEABS(1:LNBLNK(EFILEABS))
       ENDIF
       ELRFLNAM=' '
-      DFILE='libe'
+      DFILE='elr'
       LLEN=LNBLNK(ltmp)
       IF(LLEN.LT.72)LLEN=72
       helptopic='res_electrical_res_lib'
       call gethelptext(helpinsub,helptopic,nbhelp)
       ISTRW=LLEN
-      CALL EASKF(ltmp,'Electrical library name ? ',' ',ISTRW,DFILE,
-     &        'electrical library file',IER,nbhelp)
+      CALL EASKF(ltmp,'Electrical library name?',' ',ISTRW,DFILE,
+     &  'electrical library file',IER,nbhelp)
       ELRFLNAM=LTMP(1:LNBLNK(LTMP))
       CALL USRMSG(' ',' ','-')
       IER=0 
@@ -95,9 +94,9 @@ C Set the record length and file number
 C Open the electrical simulation results file
          CALL EFOPRAN(IELFIL,ELRFLNAM,IELIBW,1,IER)
          IF(IER.LT.0) then
-          helptopic='res_electrical_res_lib'
-          call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Error opening electrical results library!',
+           helptopic='res_electrical_res_lib'
+           call gethelptext(helpinsub,helptopic,nbhelp)
+           CALL EASKOK('Error opening electrical results library!',
      &        'Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 1
@@ -106,8 +105,7 @@ C Open the electrical simulation results file
           ENDIF
         ENDIF
       ELSE
-        CALL EASKOK('Cannot locate file!',
-     &    'Retry?',OK,nbhelp)
+        CALL EASKOK('Cannot locate file!','Retry?',OK,nbhelp)
         IF(.NOT.OK)RETURN
         GOTO 1
       ENDIF
@@ -658,8 +656,9 @@ C Clear all existing selections
       ELSEIF(INO.EQ.NITEMS-5)THEN
 
 C Change the mode
-        CALL EASKABCD(' ','Output type?','graphical',
-     &'tabular','statistical','cancel',IOPT,IER)
+        CALL EASKMBOX(' ','Output type?','graphical',
+     &  'tabular','statistical','cancel',
+     &  ' ',' ',' ',' ',IOPT,IER)
         IF(IOPT.EQ.1) THEN
           MODE='G'
         ELSEIF(IOPT.EQ.2)THEN
@@ -758,8 +757,9 @@ C Toggle time format and day separators.
             ENDIF
             helptopic='res_electrical_separator'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKAB('Include mark between days when ',
-     &        'displaying or writing data :','no','yes',IDH,nbhelp)
+            CALL EASKMBOX('Include mark between days when ',
+     &        'displaying or writing data :','no','yes',
+     &        ' ',' ',' ',' ',' ',' ',IDH,nbhelp)
             IDHFLG=IDH-1
 
           ELSEIF(INO.EQ.NBITM+4)THEN
@@ -769,9 +769,9 @@ C Toggle delimeter.
             helptopic='res_electrical_delimiter'
             call gethelptext(helpinsub,helptopic,nbhelp)
             IWM=1
-            CALL EASKATOG('Column delimeter:',
+            CALL EASKMBOX('Column delimeter:',
      &        ' ','multi-space','single space','tab','comma','tagged',
-     &        'cancel',' ',IWM,nbhelp)
+     &        'cancel',' ',' ',IWM,nbhelp)
             if(iwm.eq.1)then
               delim = '-'
             elseif(iwm.eq.2)then

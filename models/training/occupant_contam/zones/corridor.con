@@ -1,0 +1,98 @@
+*Constructions 2.1                              # thermophysical properties of corridor
+*date Fri Aug  9 07:35:53 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     1     0   0.90   0.90   0.65   0.65   0    #   1  right        door
+     5     2   0.91   0.91   0.22   0.22   0    #   2  wall         gyp_blk_ptn
+     1     0   0.90   0.90   0.65   0.65   0    #   3  left         door
+     2     0   0.90   0.90   0.60   0.30   0    #   4  ceiling      ceiling
+     1     0   0.83   0.83   0.05   0.05   0    #   5  floor        single_glaz
+     1     0   0.90   0.90   0.65   0.65   0    #   6  door         door
+     3     1   0.91   0.91   0.22   0.22   0    #   7  ptn_corid    gyp_gyp_ptn
+     3     0   0.82   0.82   0.72   0.72   0    #   8  part_frame   alum_hollow_frame
+     1     0   0.83   0.83   0.05   0.05   1    #   9  part_glaz    single_glaz
+     3     1   0.91   0.91   0.22   0.22   0    #  10  filler       gyp_gyp_ptn
+     3     0   0.82   0.82   0.72   0.72   0    #  11  part_frm_e+  alum_hollow_frame
+     1     0   0.90   0.90   0.65   0.65   0    #  12  door_e+      door
+     3     1   0.91   0.91   0.22   0.22   0    #  13  ptn_corid_e+ gyp_gyp_ptn
+     1     0   0.83   0.83   0.05   0.05   1    #  14  glass_e+     single_glaz
+     3     0   0.82   0.82   0.72   0.72   0    #  15  part_fr_ash  alum_hollow_frame
+     1     0   0.90   0.90   0.65   0.65   0    #  16  door_ash     door
+     1     0   0.83   0.83   0.05   0.05   1    #  17  glaz_ash     single_glaz
+     3     1   0.91   0.91   0.22   0.22   0    #  18  ptn_door_ash gyp_gyp_ptn
+     3     0   0.82   0.82   0.72   0.72   0    #  19  part_fr_2n   alum_hollow_frame
+     1     0   0.83   0.83   0.05   0.05   1    #  20  ash_glaze    single_glaz
+     1     0   0.90   0.90   0.65   0.65   0    #  21  door_2n      door
+     3     1   0.91   0.91   0.22   0.22   0    #  22  door_fr_2n   gyp_gyp_ptn
+     3     1   0.91   0.91   0.22   0.22   0    #  23  filler_b     gyp_gyp_ptn
+     3     1   0.91   0.91   0.22   0.22   0    #  24  filler_c     gyp_gyp_ptn
+     1     0   0.82   0.82   0.45   0.45   0    #  25  cor_grill    steel_gr_3mm
+# air gap layer positions and restances
+  2  0.170  4  0.170                            # for wall
+  2  0.170                                      # and for ptn_corid
+  2  0.170                                      # and for filler
+  2  0.170                                      # and for ptn_corid_e+
+  2  0.170                                      # and for ptn_door_ash
+  2  0.170                                      # and for door_fr_2n
+  2  0.170                                      # and for filler_b
+  2  0.170                                      # and for filler_c
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #   1   1 oak
+     0.1900     950.0     840.0  0.0130   0   0.00 0.00000 0.00000  #   2   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.5100    1400.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 block inner
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       4 AIR
+     0.1900     950.0     840.0  0.0130   0   0.00 0.00000 0.00000  #       5 white gypboard
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #   3   1 oak
+     0.0400     250.0     840.0  0.1000   0   0.00 0.00000 0.00000  #   4   1 glasswool
+     0.0300     290.0    2000.0  0.0100   0   0.00 0.00000 0.00000  #       2 ceiling mineral
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #   5   1 clear float
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #   6   1 oak
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #   7   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #   8   1 grey cotd alum
+     0.0400      12.0     840.0  0.0040   0   0.00 0.00000 0.00000  #       2 glass fibre quilt
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #       3 grey cotd alum
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #   9   1 clear float
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  10   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #  11   1 grey cotd alum
+     0.0400      12.0     840.0  0.0040   0   0.00 0.00000 0.00000  #       2 glass fibre quilt
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #       3 grey cotd alum
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  12   1 oak
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  13   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  14   1 clear float
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #  15   1 grey cotd alum
+     0.0400      12.0     840.0  0.0040   0   0.00 0.00000 0.00000  #       2 glass fibre quilt
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #       3 grey cotd alum
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  16   1 oak
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  17   1 clear float
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  18   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #  19   1 grey cotd alum
+     0.0400      12.0     840.0  0.0040   0   0.00 0.00000 0.00000  #       2 glass fibre quilt
+   210.0000    2700.0     880.0  0.0040   0   0.00 0.00000 0.00000  #       3 grey cotd alum
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  20   1 clear float
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  21   1 oak
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  22   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  23   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #  24   1 white gypboard
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       3 white gypboard
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  25   1 beige ptd steel
+*tmc YES                                        # optical properties:
+   1  SCF8783_06nb                              # layers in tmc type 1
+  0.779  0.759  0.717  0.581  0.348  0.870      # transmission @ 5 angles & visible tr.
+  0.149  0.163  0.173  0.179  0.169             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

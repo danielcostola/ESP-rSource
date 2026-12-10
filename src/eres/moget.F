@@ -43,7 +43,7 @@ C IGETNO contains all the information needed for specifying which data to recove
 C IGETNO(*,1): The IGET number - metric identifier
 C IGETNO(*,2): The chosen zone
 C IGETNO(*,3): Variable - Surface number, casual gain type.
-C IGETNO(*,4): Generally node number
+C IGETNO(*,4): Node number or part of surface energy balance.
 C IGETNO(*,5): Result set number - default=1 ie the currently chosen set
 C IGETNO(*,6): Line type (see below).
 C IGETNO(*,7): Symbol index (see below).
@@ -432,6 +432,9 @@ C above.
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       common/recov01/pifltog,lpifl
+      character pifltog*4,lpifl*96
+      common/recov03/recovery_active
+      logical recovery_active
       COMMON/DNORGH/IRTYPE
 
       common/recver/izver,ipver,iever
@@ -484,6 +487,8 @@ C Comfort parameters and hash table.
 C Remember if we are dealing with surface information (longer names in reporting).
       logical SLISTR
       common/focussurf/SLISTR
+      integer imshtr,imtcas,imtaiv,imtctl,imtsol,imunit       ! monthly topic inclusion
+      common/monthlyoptions/imshtr,imtcas,imtaiv,imtctl,imtsol,imunit
 
       CHARACTER ITEM(36)*24, MTITLE*22, values*20
       CHARACTER ITEMS(19)*23
@@ -493,7 +498,7 @@ C Remember if we are dealing with surface information (longer names in reporting
       character xfile*144,tg*1,delim*1
       character SUFFIX*8
       character ll1*12,ll2*12,ll3*12
-      CHARACTER outs*124,pifltog*4,lpifl*96,hold*24
+      CHARACTER outs*124,hold*24
       CHARACTER ZSDES*28,ZSDESC*20,ZSDESS*16
       character graftitle*64,grlbl*24,t64*64,t24*24
 
@@ -623,15 +628,24 @@ C IGET = 62 and MENUTYPE 12: Surface energy balance flux paths.
       elseif (MENUTYPE.eq.13) then
 
 C IGET = 64 Monthly gains & losses. Use IGETNO(NGET,4) = 1 as 100Wh & 2 as kWh.
-        helptopic='res_display_100wh'
-        call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKAB(' ','When displaying monthly values round:',
-     &        'to nearest 100Wh','to nearest kWh',IR,nbhelp)
+        if(recovery_active)then
+          continue
+        else
+          helptopic='res_display_100wh'
+          call gethelptext(helpinsub,helptopic,nbhelp)
+          CALL EASKMBOX(' ','When displaying monthly values round:',
+     &      'to nearest 100Wh','to nearest kWh',
+     &      ' ',' ',' ',' ',' ',' ',IR,nbhelp)
+        endif
         MTITLE='Monthly gains/losses'
         MNGET=MZS-1
         NGET=1
         IGETNO(NGET,1)=64
-        IGETNO(NGET,4)=IR
+        if(recovery_active)then
+          IGETNO(NGET,4)=imunit  ! Take from PIF file.
+        else
+          IGETNO(NGET,4)=IR      ! User user response
+        endif
         IGETNO(NGET,6)=-3; IGETNO(NGET,7)=6
         IGETNO(NGET,8)=4;  IGETNO(NGET,9)=12
         SLABEL(NGET)='Monthly zonal gains/losses'; LNSLABEL(NGET)=26
@@ -645,8 +659,9 @@ C IGETNO(NGET,4)=1 denote verbose and 0 to be summary.
         NGET=1
         helptopic='res_rh_for_condensation'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKAB(' Evaluate condensation using:',
-     &    '  ','current zone RH','specified RH',IR,nbhelp)
+        CALL EASKMBOX(' Evaluate condensation using:',
+     &    '  ','current zone RH','specified RH',
+     &    ' ',' ',' ',' ',' ',' ',IR,nbhelp)
         if(IR.eq.1)then
           IGETNO(NGET,3)=0
         else
@@ -655,8 +670,9 @@ C IGETNO(NGET,4)=1 denote verbose and 0 to be summary.
      &      1,'-',100,'-',70,'Specified RH',IER,nbhelp)
           IGETNO(NGET,3)=iv
         endif
-        CALL EASKAB(' Condensation report options:',
-     &    '  ','summary','show each timestep',IR,nbhelp)
+        CALL EASKMBOX(' Condensation report options:',
+     &    '  ','summary','show each timestep',
+     &    ' ',' ',' ',' ',' ',' ',IR,nbhelp)
         if(IR.eq.1)then
           IGETNO(NGET,4)=0
         elseif(IR.eq.2)then
@@ -674,10 +690,9 @@ C IGETNO(NGET,4)=1 denote verbose and 0 to be summary.
         MTITLE='  '
       endif
 
-C If energy demand or energy balance etc, save commands if recording and
-C skip past menu to code that copies data into IGETNO array for each zone.
+C If energy demand or energy balance etc, skip past menu to code that
+C copies data into IGETNO array for each zone.
       if (MENUTYPE.ge.9.and.MENUTYPE.le.14) then
-        if(pifltog(1:3).eq.'ON ')call WRITEPIF(MENUTYPE)
         goto 99
       endif
 
@@ -1519,8 +1534,8 @@ C IGET = 23  Comfort, ask which index and initialise.
           MRTLIST=.true.
           helptopic='comfort_sensor_direction'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKABCD(' ','Sensor facing:','South',
-     &      'East','North','West',ICF,nbhelp)
+          CALL EASKMBOX(' ','Sensor facing:','South',
+     &      'East','North','West',' ',' ',' ',' ',ICF,nbhelp)
           IGETNO(NGET,4)=ICF
           if (ICF.eq.1) then
             SUFFIX=' PDwS'
@@ -3169,7 +3184,7 @@ C Aggregate lighting (r+c) for all currently selected zones.
             SUFFIX=' RadCasG'
             if(IROC.eq.0)then
               SLABEL(NGET)='Total casual gain radiant (W)'
-              LNSLABEL(NGET)=28
+              LNSLABEL(NGET)=29
             elseif(IROC.eq.1)then
               SLABEL(NGET)='Tot casual gn radiant chg (W/h)'
               LNSLABEL(NGET)=31
@@ -3273,8 +3288,8 @@ C IGET = 27 Real power flow.
 C IGET = 28 Reactive power flow.
         helptopic='casual_electrical_select'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKAB(' ','Power flow type:','real','reactive',jpwr,
-     &    nbhelp)
+        CALL EASKMBOX(' ','Power flow type:','real','reactive',
+     &    ' ',' ',' ',' ',' ',' ',jpwr,nbhelp)
 
 C Should set logicals to ask for cas gain type and phase - see surface 
 C and node logic below.
@@ -3318,8 +3333,9 @@ C IGET = 46 component main output.
 C IGET = 47 component secondary output.
         helptopic='embedded_renew_select'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKAB(' ','Component performance metric:',
-     &    'heat/power output','misc. output',ispm,nbhelp)
+        CALL EASKMBOX(' ','Component performance metric:',
+     &    'heat/power output','misc. output',
+     &    ' ',' ',' ',' ',' ',' ',ispm,nbhelp)
 
 C Should set logicals to ask for cas gain type and phase - see surface 
 C and node logic below.
@@ -3401,9 +3417,9 @@ C (and surface if observed surface temp. selected).
   188   continue
         helptopic='res_measured_data_select'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKATOG('Which observed data type',' :',
+        CALL EASKMBOX('Which observed data type',' :',
      &    'zone db T','surface T','zone RH','zone heat',
-     &    'zone cool','  ','  ',IR,nbhelp)
+     &    'zone cool','  ','  ','  ',IR,nbhelp)
         NGET=NGET+1
         if(ir.eq.1)then
           call ASKZON(IZONE,24)
@@ -3543,14 +3559,14 @@ C Data presentation format (actual or rate of change).
 
 C The following lines do not allow access to the 'integrate data'
 C functionality. Uncomment to activate this feature.
-C        CALL EASKABC(outs,'Data display options:',
+C        CALL EASKMBOX(outs,'Data display options:',
 C     &    'parameter','parameter rate of change','cancel',
-C     &    II,6)
+C     &    ' ',' ',' ',' ',' ',II,6)
 C        if(II.ne.3.and.(IROC.ne.(II-1)))then 
 C         IROC=II-1
-        CALL EASKABCD(outs,'Data display options:','integrated',
+        CALL EASKMBOX(outs,'Data display options:','integrated',
      &    'parameter','parameter rate of change','cancel',
-     &    II,nbhelp)
+     &    ' ',' ',' ',' ',II,nbhelp)
         if(II.ne.4.and.(IROC.ne.(II-2)))then 
           IROC=II-2
           call usrmsg (' ','Clearing current selections.','W')
@@ -3577,8 +3593,8 @@ C based, set iocut=-1. If always occupied, set iocut=0.
             helptopic='which_casual_gain_type'
             call gethelptext(helpinsub,helptopic,nbhelp)
  937        IOT=1
-            CALL EASKATOG(' ','Which casual gain represents occupancy:',
-     &         'always occupied',ll1,ll2,ll3,'time',' ',' ',
+            CALL EASKMBOX(' ','Which casual gain represents occupancy:',
+     &         'always occupied',ll1,ll2,ll3,'time',' ',' ',' ',
      &         IOT,nbhelp)
             if (IOT.gt.1.and.IOT.lt.5) then
               call usrmsg('  ','  ','-')
@@ -3669,8 +3685,8 @@ C Set axis limits.
  555      continue
 
 C Preference for horizontal axis.
-          CALL EASKABCD(' ','Horizontal axis division?','default',
-     &      'hours','days','weeks',horaxisdiv,nbhelp)
+          CALL EASKMBOX(' ','Horizontal axis division?','default',
+     &      'hours','days','weeks',' ',' ',' ',' ',horaxisdiv,nbhelp)
 
 C Redraw graph (if applicable).
           if (NGET.gt.0) then
@@ -3694,8 +3710,9 @@ C Toggle time format and day separators.
           endif
           helptopic='export_hash_separator'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKAB('Include mark between days when',
-     &      'displaying or writing data?','no','yes',IDH,nbhelp)
+          CALL EASKMBOX('Include mark between days when',
+     &      'displaying or writing data?','no','yes',
+     &      ' ',' ',' ',' ',' ',' ',IDH,nbhelp)
           IDHFLG=IDH-1
         endif
 
@@ -3732,9 +3749,9 @@ C Toggle delimeter.
           helptopic='tabular_delimiter_choice'
           call gethelptext(helpinsub,helptopic,nbhelp)
           IWM=1
-          CALL EASKATOG(' ','Delimiter between data columns:',
+          CALL EASKMBOX(' ','Delimiter between data columns:',
      &      'normal spaces','single space','tab','comma','tagged',
-     &      'continue',' ',IWM,nbhelp)
+     &      'continue',' ',' ',IWM,nbhelp)
           if(iwm.eq.1)then
             delim = '-'
           elseif(iwm.eq.2)then
@@ -3758,9 +3775,9 @@ C << to modify the range in axis 2 (flux).
         call gethelptext(helpinsub,helptopic,nbhelp)
         IWM=0
         lastireportunit=ireportunit
-        CALL EASKATOG(' ','Units when reporting flux:',
+        CALL EASKMBOX(' ','Units when reporting flux:',
      &    'normal','W or Wh','kW or kWh','cancel',' ',
-     &    ' ',' ',IWM,nbhelp)
+     &    ' ',' ',' ',IWM,nbhelp)
         if(iwm.eq.1)then
           ireportunit = 0
         elseif(iwm.eq.2)then
@@ -3819,8 +3836,9 @@ C Add or clear labels within a graph.
         helptopic='res_graph_label_manage'
         call gethelptext(helpinsub,helptopic,nbhelp)
         if(ngrlbl.eq.0)then
-          CALL EASKAB(' ','Graph label options:',
-     &    'edit/add','cancel',igopt,nbhelp)
+          CALL EASKMBOX(' ','Graph label options:',
+     &      'edit/add','cancel',' ',' ',' ',' ',' ',' ',
+     &      igopt,nbhelp)
           if(igopt.eq.1)then
             igrl=0
             grlbl(1)=' '; grlbl(2)=' '; grlbl(3)=' '; grlbl(4)=' '
@@ -3830,8 +3848,9 @@ C Add or clear labels within a graph.
             goto 1
           endif
         elseif(ngrlbl.gt.0)then
-          CALL EASKABC(' ','Graph label options:',
-     &    'clear','edit/add','cancel',igopt,nbhelp)
+          CALL EASKMBOX(' ','Graph label options:',
+     &    'clear','edit/add','cancel',' ',' ',' ',' ',' ',
+     &    igopt,nbhelp)
           if(igopt.eq.1)then
             ngrlbl=0
             igrl=0
@@ -3942,8 +3961,9 @@ C Check if anchor points defined.
           if (NALOC.gt.0) then
             helptopic='options_for_surf_select'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKAB(' ','Surface selection options:',
-     &        'one at a time','via anchor point list',IAC,nbhelp)
+            CALL EASKMBOX(' ','Surface selection options:',
+     &        'one at a time','via anchor point list',
+     &        ' ',' ',' ',' ',' ',' ',IAC,nbhelp)
           else
             IAC=1
           endif
@@ -4323,8 +4343,11 @@ C Check for duplicate information.
  900    continue
       endif
 
-C If energy demand or energy balance, return.
-      if (MENUTYPE.ge.9.and.MENUTYPE.le.14) return
+C If energy demand or energy balance, write PIF and return.
+      if (MENUTYPE.ge.9.and.MENUTYPE.le.14)then
+        if(pifltog(1:3).eq.'ON ')call WRITEPIF(MENUTYPE)
+        return
+      endif
 
 C Check that there are still picks left.
       if (NGET.lt.MNGET.and.ADDLIN.eq.0) goto 1
@@ -4335,7 +4358,7 @@ C Check that there are still picks left.
          call edisp(iuout,outs)
       endif
 
-C Write GOGET info to tmp file.
+C Write GOGET info to pif file.
       if(pifltog(1:3).eq.'ON ')call WRITEPIF(MENUTYPE)
 
       RETURN
@@ -4431,6 +4454,8 @@ C array IGETNO and KGET.
       COMMON/T4/EMISI(MS),EMISE(MS),ABSI(MS),ABSE(MS)
       integer icascf
       COMMON/CCTL/ICASCF(MCOM)
+      integer ncomp,ncon
+      COMMON/C1/NCOMP,NCON
       COMMON/ZONPIK/NZ,NZNO(MCOM)
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       common/getmenu/menutype,igetind(65),igetflux(65)
@@ -4513,13 +4538,23 @@ C following logic.
         else
 
 C For each of the currently selected zones call GZQMH and add to
-C the aggregate figure.
+C the aggregate figure. To work with PIF file where IGETNO(KGET,2)
+C is zero and NZ is typicaly 1 reset NZZ to be equal to NCOMP.
           N=24*NTS
           do i=1,N
             AGR(i)=0.0  ! clear the AGR array
           end do
-          do 60 izz=1,NZ
-            CALL GZQMH(IDAY,NZNO(izz),IGETNO(KGET,5))
+          if(NZ.eq.1.and.NZ.lt.NCOMP)then
+            NZZ=NCOMP
+          else
+            NZZ=NZ
+          endif
+          do 60 izz=1,NZZ
+             if(IGETNO(KGET,4).eq.2.and.IGETNO(KGET,2).eq.0)then
+               CALL GZQMH(IDAY,izz,IGETNO(KGET,5))
+             else
+               CALL GZQMH(IDAY,IGETNO(KGET,2),IGETNO(KGET,5))
+             endif
             if(ireportunit.eq.0.or.ireportunit.eq.2)then
               do I=1,N
                 AGR(I)=AGR(I)+(GVAL(I)/1000.0) ! selective conversion and sum
@@ -4555,8 +4590,17 @@ C the aggregate figure.
           do i=1,N
             AGR(i)=0.0  ! clear the AGR array
           end do
-          do 65 izz=1,NZ
-            CALL GZQMC(IDAY,NZNO(izz),IGETNO(KGET,5))
+          if(NZ.eq.1.and.NZ.lt.NCOMP)then
+            NZZ=NCOMP
+          else
+            NZZ=NZ
+          endif
+          do 65 izz=1,NZZ
+             if(IGETNO(KGET,4).eq.2.and.IGETNO(KGET,2).eq.0)then
+               CALL GZQMC(IDAY,izz,IGETNO(KGET,5))
+             else
+               CALL GZQMC(IDAY,IGETNO(KGET,2),IGETNO(KGET,5))
+             endif
             if(ireportunit.eq.0.or.ireportunit.eq.2)then
               do I=1,N
                 AGR(I)=AGR(I)+(GVAL(I)/1000.0) ! selective conversion and sum
@@ -4708,18 +4752,32 @@ C If izver >= 4 the read the data directly for individual items.
 
 C For each of the currently selected zones call getallcas and add to
 C aggregate figure for occupant, lights, small power or lights+smallpower.
+C Test directives from PIF file i.e. N is one and IGETNO(KGET,2) = 0.
             N=24*NTS
             do i=1,N
               AGR(i)=0.0  ! clear the AGR array
             end do
+            if(NZ.eq.1.and.NZ.lt.NCOMP)then
+              NZZ=NCOMP
+            else
+              NZZ=NZ
+            endif
             if(IICRCG.ge.25.and.IICRCG.le.28)then
-              do izz=1,NZ
+              do izz=1,NZZ
                 DO J2=ISTART,IEND
-                  call getallcas(IDAY,NZNO(izz),ISET,J2,QCASR,QCASC,
-     &              QCASL,FRAC,
-     &              perocupc,perlightc,perequipc,otherc,perocupr,
-     &              perlightr,perequipr,otherr,perocupl,perlightl,
-     &              perequipl,otherl,theonectld)
+                  if(IGETNO(KGET,2).eq.0)then ! Use izz
+                    call getallcas(IDAY,izz,ISET,J2,QCASR,QCASC,
+     &                QCASL,FRAC,
+     &                perocupc,perlightc,perequipc,otherc,perocupr,
+     &                perlightr,perequipr,otherr,perocupl,perlightl,
+     &                perequipl,otherl,theonectld)
+                  else
+                    call getallcas(IDAY,NZNO(izz),ISET,J2,QCASR,QCASC,
+     &                QCASL,FRAC,
+     &                perocupc,perlightc,perequipc,otherc,perocupr,
+     &                perlightr,perequipr,otherr,perocupl,perlightl,
+     &                perequipl,otherl,theonectld)
+                  endif
                   if(IICRCG.eq.25)then
                     AGR(J2)=AGR(J2)+perocupc+perocupr ! occupant convec+r gain (W)
                   elseif(IICRCG.eq.26)then
@@ -4877,11 +4935,8 @@ C area to 1.
           SAREA=1.
         endif
           
-C Read in the zone geometry, construction data.
-C << Work towards not reading zone files >>
+C Read in the zone construction data.
         IUNIT=IFIL+1
-        call georead(IUNIT,LGEOM(IZ),IZ,0,IUOUT,IER)
-
         CALL ECONST(LTHRM(IZ),IUNIT,IZ,0,IUOUT,IER)
 
 C Set default surface absorptivity.

@@ -1,0 +1,44 @@
+*Operations 2.1                               # zone operation definiions for Entry_Area
+*date Fri Oct 20 13:38:58 2023                # latest file modification
+# infiltration and ventilation notes:
+nothing happens in this zone in terms of occupants lights and small power. There is not infiltration or ventilation.
+# infiltration and ventilation controls:
+   0      0.00      0.00      0.00            # control index (no control of air flow), low middle high setpoints
+    1                                         # number of flow periods during weekdays
+   0  24    0.000    0.000    0     0.00      # start, stop, infil ach ( 0.0000m^3/s)
+    1                                         # number of flow periods during saturday
+   0  24    0.000    0.000    0     0.00      # start, stop, infil ach ( 0.0000m^3/s)
+    1                                         # number of flow periods during sunday
+   0  24    0.000    0.000    0     0.00      # start, stop, infil ach ( 0.0000m^3/s)
+# casual gain type definitions:
+*casual
+# notes on casual gains:
+occassional staff - just on Saturdays power. Background kit other hours or ventilation.
+# casual label     type-key-word   slot index & attributes
+*type Occupt       -                  1   0   0
+*type Lights       lighting           2   0   0
+*type Equipt       equipment          3   0   0
+*end_type 
+# casual gain schedules:
+     3   # number of casual gains in day type: weekdays    
+# slot period  sensible  latent rad_frac conv_frac
+   1   0   8       0.0       0.0   0.50   0.50
+   2   0  24       0.0       0.0   0.50   0.50
+  -3   0  24       7.0       0.0   0.50   0.50
+     9   # number of casual gains in day type: saturday    
+# slot period  sensible  latent rad_frac conv_frac
+   1   0  24       0.0       0.0   0.50   0.50
+   1   8  18     150.0     100.0   0.50   0.50
+   1  18  24       0.0       0.0   0.50   0.50
+  -2   0   8       2.0       0.0   0.50   0.50
+  -2   8  18       6.0       0.0   0.30   0.70
+  -2  18  24       2.0       0.0   0.30   0.70
+  -3   0   8       5.0       0.0   0.50   0.50
+  -3   8  18       8.0       0.0   0.40   0.60
+  -3  18  24       5.0       0.0   0.40   0.60
+     4   # number of casual gains in day type: sunday      
+# slot period  sensible  latent rad_frac conv_frac
+   1   0  24       0.0       0.0   0.50   0.50
+   1  18  24       0.0       0.0   0.50   0.50
+  -2   0  24       2.0       0.0   0.50   0.50
+  -3   0  24       6.0       0.0   0.50   0.50

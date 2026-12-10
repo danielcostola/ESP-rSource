@@ -1,0 +1,17 @@
+System configuration file: models/training/burdie/burdie.cfg
+Synopsis: dwelling with mould growth
+Created: 14/06/96 
+Project reference: 
+Notes: The object of this simulation model is to asses the indoor air 
+quality and mould growth conditions in a poorly insulated dwelling - a
+1940's pre-fabricated construction located on the outskirts of Edinburgh.
+The major defects of the building include:
+  * poor insulation levels,
+  * poorly fitting steel framed windows and doors, and
+  * structure prone to thermal bridging.
+
+These defects give rise to low indoor temperatures, condensation and
+mould growth. Of particular interest is the north bedroom (bedroom 3) 
+which is modelled in greater detail by the introdcuation of a vapour
+flow network to enabling wall surface conditions to be determined for
+mould growth assesments.

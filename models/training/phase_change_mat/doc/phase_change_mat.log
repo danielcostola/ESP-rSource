@@ -1,0 +1,19 @@
+Project notes for phase change material exemplar.
+Notes: 
+
+This exemplar comprises two adjacent small offices which
+have PCM materials embedded in the ceiling of manager_a.
+The phase change information is embedded in the file 
+dbs/pcm26_dsc.spm which references temperature dependencies
+specified in dbs/pcm26.dsc.
+
+To see the impact contrast conditions in the two offices.
+What you might notice is that in the February one week
+test that cooling has been reduced in manageer_a as has
+the peak db and resultant temperatures.  The PCM embedded
+ceiling max is roughly 4C cooler.
+
+The layout of the rooms was taken from CAD data - e.g. the
+surfaces are positioned in real-space. There is a ~50mm gap
+between the rooms. The partitions are thermally connected
+at the same time the geometry is separated.

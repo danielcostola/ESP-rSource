@@ -1,0 +1,9 @@
+*connections for Explicit_Cooling_Coil
+*Date Tue Apr  4 14:56:08 2023
+      6  # number of connections
+   1   1   2  40   0  #    1 Wall-1 in Test_Zone >|< Constant @ 40 dC &    0 W rad
+   1   2   2  40   0  #    2 Wall-2 in Test_Zone >|< Constant @ 40 dC &    0 W rad
+   1   3   2  40   0  #    3 Wall-3 in Test_Zone >|< Constant @ 40 dC &    0 W rad
+   1   4   2  40   0  #    4 Wall-4 in Test_Zone >|< Constant @ 40 dC &    0 W rad
+   1   5   2  40   0  #    5 Top-5 in Test_Zone >|< Constant @ 40 dC &    0 W rad
+   1   6   2  40   0  #    6 Base-6 in Test_Zone >|< Constant @ 40 dC &    0 W rad

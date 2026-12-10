@@ -1,0 +1,34 @@
+ 
+# Results library: test.res; (Results acoustics_atrium)
+# Output period: 00:07 on 01/02/67 to 23:52 on 07/02/67  (STS=15m, OTS=15m)
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+elevator                0.000  01-Feb@00h07       0.000  01-Feb@00h07       0.000     0.000
+atria               13910.420  04-Feb@10h07       0.000  01-Feb@00h07     854.014  1720.447
+ 
+All                 13910.420     --              0.000     --            427.007     --
+ 
+ 
+# Zone db temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+elevator                 12.6  02-Feb@17h37         8.1  07-Feb@23h52       10.76     1.343
+atria                    14.9  03-Feb@14h52         8.3  06-Feb@06h52       11.82     1.751
+ 
+All                      14.9     --                8.1     --              11.29     --
+ 
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+elevator                 12.2  02-Feb@17h37         8.3  07-Feb@23h52       10.71     1.264
+atria                    14.5  03-Feb@14h52         8.8  06-Feb@06h52       11.81     1.555
+ 
+All                      14.5     --                8.3     --              11.26     --
+ 
+ 
+# Infiltration (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+elevator                 -1.3  02-Feb@14h37      -120.1  06-Feb@07h37      -51.29    30.934
+atria                  -320.0  02-Feb@04h52     -1840.3  06-Feb@07h52     -966.08   393.874
+ 
+All                      -1.3     --            -1840.3     --            -508.68     --
+ 

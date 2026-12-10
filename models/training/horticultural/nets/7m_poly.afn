@@ -1,0 +1,22 @@
+    7    3    5    1.000    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ end_z           1    0   1.4750       20.000       0.0000       65.221    
+ heater          1    0 -0.40000       20.000       0.0000       19.992    
+ mid_z           1    0   1.4750       20.000       0.0000       102.40    
+ other_end_z     1    0   1.4750       20.000       0.0000       65.221    
+ south           1    3   1.7530       0.0000       1.0000       180.00    
+ north           1    3   1.7530       0.0000       1.0000       0.0000    
+ left            1    3  0.25000       0.0000       1.0000       90.000    
+ Component    Type C+ L+ Description
+ between       130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000       2.00000000       2.50000000       1.50000000      0.400000006    
+ end_gap       130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.50000000       1.50000000      0.200000003    
+ crack         120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   12.0000000    
+ +Node         dHght   -Node         dHght   via Component
+ south        -0.000   end_z         0.000   end_gap                                 
+ end_z         0.000   mid_z         0.000   between                                 
+ mid_z         0.000   other_end_z   0.000   between                                 
+ north        -0.000   other_end_z   0.000   end_gap                                 
+ left         -0.000   heater        0.000   crack                                   

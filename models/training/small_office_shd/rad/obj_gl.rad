@@ -1,0 +1,53 @@
+# Radiance exterior composition file 
+# (first line of file must not be edited)
+  
+# standard sky and ground for use with 
+# Blender and wavefront files.
+# define sky... 
+  
+skyfunc glow sky_glow
+0  
+0  
+4 .986 .986 1.202  0 
+  
+sky_glow source sky
+0  
+0  
+4 0 0 1 180  
+  
+# define ground... 
+skyfunc glow ground_glow
+0  
+0  
+4 1.276 .957 .319  0 
+  
+ground_glow source ground
+0  
+0  
+4 0 0 -1 180  
+  
+void brightfunc mud
+4 dirt dirt.cal -s 0.5
+0 
+1 0.3
+ 
+mud plastic ground_mat  
+0  
+0  
+5  0.26 0.19 0.06 0 0 
+  
+ground_mat ring groundplane 
+0  
+0  
+8     3.0    2.2  -0.30  0. 0. 1. 0.    30.0
+ 
+# For wavefront users must run
+# obj2mesh -a obj_gl.mat small_office_shd_rv.obj obj_gl.rtm
+# where obj_gl.mat holds wavefront equivalent materials
+# and ??.obj is the wavefront source.
+  
+void mesh site 
+1  obj_gl.rtm  
+0  
+0  
+  

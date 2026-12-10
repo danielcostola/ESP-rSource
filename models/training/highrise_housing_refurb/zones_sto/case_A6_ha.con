@@ -1,0 +1,49 @@
+*Constructions 2.1                              # thermophysical properties of case_A6_ha
+*date Mon Aug  5 17:02:01 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     2     0   0.90   0.82   0.60   0.30   0    #   1  front        storage_panel_to_room
+     2     0   0.90   0.82   0.60   0.30   0    #   2  right        storage_panel_to_room
+     2     0   0.90   0.82   0.60   0.30   0    #   3  to_wall      storage_panel_to_room
+     2     0   0.90   0.82   0.60   0.30   0    #   4  left         storage_panel_to_room
+     2     0   0.90   0.82   0.60   0.30   0    #   5  top          storage_panel_to_room
+     2     0   0.90   0.82   0.60   0.30   0    #   6  base         storage_panel_to_room
+     2     0   0.90   0.80   0.60   0.80   0    #   7  inner_fr     htcore_case->brick
+     2     0   0.90   0.80   0.60   0.80   0    #   8  inner_left   htcore_case->brick
+     2     0   0.90   0.80   0.60   0.80   0    #   9  inner_bk     htcore_case->brick
+     2     0   0.90   0.80   0.60   0.80   0    #  10  inner_right  htcore_case->brick
+     2     0   0.90   0.80   0.60   0.80   0    #  11  inner_base   htcore_case->brick
+     2     0   0.90   0.80   0.60   0.80   0    #  12  inner_top    htcore_case->brick
+     1     0   0.82   0.82   0.45   0.45   0    #  13  low_grill    steel_grill
+     1     0   0.82   0.82   0.45   0.45   0    #  14  upper_grill  steel_grill
+# air gap layer positions and restances
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   1   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   2   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   3   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   4   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   5   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #   6   1 white ptd steel
+     0.0400     105.0    1800.0  0.0080   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #   7   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #   8   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #   9   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #  10   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #  11   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+     3.5000    5000.0    1000.0  0.0500   0   0.00 0.00000 0.00000  #  12   1 synthetic_magnetite
+     0.0400     105.0    1800.0  0.0060   0   0.00 0.00000 0.00000  #       2 mineral fibre
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #  13   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0040   0   0.00 0.00000 0.00000  #  14   1 beige ptd steel
+*tmc NONE                                       # all surfaces are opaque

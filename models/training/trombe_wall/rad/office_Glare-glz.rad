@@ -1,0 +1,123 @@
+# Radiance glazing definitions
+# (first line of file must not be edited)
+  
+void  glass  unknown_glz
+0 
+0 
+3    0.87    0.87    0.87
+  
+void glass single_glz
+0 
+0 
+3    0.91  0.91  0.91
+  
+void glass fictitious
+0 
+0 
+3    1.08  1.08  1.08
+  
+# trombe_low Surface defs..
+  
+  
+#@mkillum e=single_glz d=48 s=32
+single_glz  polygon  trombe_low:front
+0 
+0 
+ 24
+    0.00000    1.00000    0.75000
+    4.00000    1.00000    0.75000
+    4.00000    1.00000    0.00000
+    2.20000    1.00000    0.00000
+    2.20000    1.00000    0.20000
+    2.00000    1.00000    0.20000
+    2.00000    1.00000    0.00000
+    0.00000    1.00000    0.00000
+# skipping fict surface: trombe_low:fict_left                                                                               
+  
+# skipping fict surface: trombe_low:fict_up                                                                                 
+  
+# trombe_mid Surface defs..
+  
+  
+#@mkillum e=single_glz d=48 s=32
+single_glz  polygon  trombe_mid:front
+0 
+0 
+ 12
+    0.00000    1.00000    1.50000
+    4.00000    1.00000    1.50000
+    4.00000    1.00000    0.75000
+    0.00000    1.00000    0.75000
+# skipping fict surface: trombe_mid:fict_left                                                                               
+  
+# skipping fict surface: trombe_mid:fict_up                                                                                 
+  
+# skipping fict surface: trombe_mid:fict_base                                                                               
+  
+# trombe_mid2 Surface defs..
+  
+  
+#@mkillum e=single_glz d=48 s=32
+single_glz  polygon  trombe_mid2:front
+0 
+0 
+ 12
+    0.00000    1.00000    2.25000
+    4.00000    1.00000    2.25000
+    4.00000    1.00000    1.50000
+    0.00000    1.00000    1.50000
+# skipping fict surface: trombe_mid2:fict_left                                                                              
+  
+# skipping fict surface: trombe_mid2:fict_up                                                                                
+  
+# skipping fict surface: trombe_mid2:fict_base                                                                              
+  
+# trombe_up Surface defs..
+  
+  
+#@mkillum e=single_glz d=48 s=32
+single_glz  polygon  trombe_up:front
+0 
+0 
+ 24
+    0.00000    1.00000    3.00000
+    2.00000    1.00000    3.00000
+    2.00000    1.00000    2.80000
+    2.20000    1.00000    2.80000
+    2.20000    1.00000    3.00000
+    4.00000    1.00000    3.00000
+    4.00000    1.00000    2.25000
+    0.00000    1.00000    2.25000
+# skipping fict surface: trombe_up:fict_left                                                                                
+  
+# skipping fict surface: trombe_up:fict_base                                                                                
+  
+  
+# skipping transparent surface: trombe_up:up_in_glz                                                                         
+  
+# bypass Surface defs..
+  
+# skipping fict surface: bypass:fict_low                                                                                    
+  
+# skipping fict surface: bypass:fict_mid                                                                                    
+  
+# skipping fict surface: bypass:fict_mid2                                                                                   
+  
+# skipping fict surface: bypass:fict_up                                                                                     
+  
+# office Surface defs..
+  
+  
+#@mkillum e=single_glz d=48 s=32
+single_glz  polygon  office:up_in_glz
+0 
+0 
+ 24
+    1.10000    1.20000    2.55000
+    0.70000    1.20000    2.55000
+    0.70000    1.20000    2.35000
+    0.10000    1.20000    2.35000
+    0.10000    1.20000    2.90000
+    3.90000    1.20000    2.90000
+    3.90000    1.20000    2.35000
+    1.10000    1.20000    2.35000

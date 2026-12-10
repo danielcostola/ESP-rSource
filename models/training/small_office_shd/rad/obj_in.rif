@@ -1,0 +1,23 @@
+# Radiance RIF file: obj_in.rif
+#e2r_gen_view   1  1
+#e2r_glaz_type   1
+# geometry source esp-r
+view= chair -vtv -vp    1.3    3.4    1.7 -vd -0.000 -1.000  0.000 -vu  0.00 0.00 1.00 -vh  90.0 -vv  60.0 -vs 0 -vl 0 -vo 0 -va 0
+view= off_b -vtv -vp    5.0    3.5    1.6 -vd -0.087 -0.996  0.000 -vu  0.00 0.00 1.00 -vh  90.0 -vv  60.0 -vs 0 -vl 0 -vo 0 -va 0
+scene= obj_in.sky
+scene= obj_in-glz.rad
+scene= obj_in.mat
+scene= obj_in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  1
+PENUMBRAS= True 
+REPORT=    1
+render= -av  1.3900  1.3900  1.3900
+ZONE= Interior     0.00    3.00   -0.10    4.50    0.00    3.00
+OPTFILE= obj_in.opt
+OCTREE= obj_in.oct
+PICTURE= manager_a_Intern

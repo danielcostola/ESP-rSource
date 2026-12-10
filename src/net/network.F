@@ -130,6 +130,10 @@ C This is the main network management routine.
 
 C Graphics and ESP-r default commons
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      logical ieopened     ! Has session file been started.
+      integer iecount      ! Does it hold error messages.
+      character iefile*72  ! The name of the session file.
+      common/logs/ieopened,iecount,iefile
       COMMON/SHOUT/ICOUT
       COMMON/FILEP/IFIL
       COMMON/MOD/MODEL
@@ -141,10 +145,6 @@ C Graphics and ESP-r default commons
       common/appw/iappw,iappx,iappy
       common/appcols/mdispl,nifgrey,ncset,ngset,nzonec
       COMMON/FUNIT/IUCFG,IUPDB
-
-C Session log file (for errors etc.)
-      character iefile*72
-      common/logs/iefile
 
 C To signal to MFWRIT that globals are available.
       logical haveglobal
@@ -233,8 +233,8 @@ C WORDSS array of string tokens from each NWICHNIS.
       character dgtagatr*12,dgmenuatr*32,dgatrib*12
       character ddgtagatr*12,ddgmenuatr*32,ddgatrib*12
 
-      character cVnum*36      ! returned from ESPrVersionNum
-      character pagestitle*68 ! for banner title via epages call
+      character cVnum*38      ! returned from ESPrVersionNum
+      character pagestitle*72 ! for banner title via epages call
 
       integer iglib   ! if 1 then X11, if 2 then GTK, if 3 then text only.
       integer NITEMS,INO ! max items and current menu item
@@ -282,9 +282,6 @@ C Set folder separator (fs) to \ or / as required.
         FS = CHAR(92)
       ENDIF
       WRITE(PATH,'(A1,A1)')'.',FS
-
-C Initial use of default icons file. 
-      ICONDBFL=DICONDBFL
 
 C Set unit numbers for configuration file and plant data
 C base files respectively.
@@ -374,7 +371,31 @@ C Open the session file.
       call dstamp(dstmp) ! get curret time
       write(ieout,'(2a)')'Date,',dstmp
       write(ieout,'(2a)')'User,',uname(1:lnblnk(uname))
+      ieopened=.true.
+      iecount=0
   903 continue
+
+C Find the user's home folder then get user's custom settings.
+C Make temporary use of file unit IAF=IFIL+2.
+      IAF=IFIL+2
+      call usrhome(upath)
+      if(unixok)then
+        write(esprc,'(3a)') upath(1:lnblnk(upath)),fs,'.esprc'
+      else
+        write(esprc,'(3a)') upath(1:lnblnk(upath)),fs,'esprc'
+      endif
+      call scesprc(esprc,IAF,0,IIER)
+
+C Scan the defaults file for default configuration.
+      call escdef(IAF,'-',IER)
+
+C Initial use of default icons file. 
+      ICONDBFL=DICONDBFL
+
+      CALL ESPrVersion("summary",cAppName,IUOUT)
+
+C Use askabout to instantiate the initial help messages (2nd parameter is one).
+      call askabout('enet',1)
 
 C Open the text display box equal to LIMTTY if MMOD = 8.
       IF(MMOD.EQ.8)THEN
@@ -409,11 +430,6 @@ C in the c-interface code.
 C Set reasonable defaults for text mode.
         igw=516; igwh=433; igl=65; igb=467
       ENDIF
-
-      CALL ESPrVersion("summary",cAppName,IUOUT)
-
-C Use askabout to instantiate the initial help messages (2nd parameter is one).
-      call askabout('enet',1)
 
 C Initialise the network on first entry and clear screen and draw grid.
       CALL NWKINIT
@@ -777,7 +793,7 @@ C Set the network type
 
 C Option to read another icon file name. << hardcoded >>
         if(INWKTYP.eq.2.and.NWKTYPSTR(INWKTYP)(1:4).eq.'Flow')then
-          DFILE='/usr/esru/esp-r/databases/icons.db1'
+          DFILE='/opt/esp-r/databases/icons.db1'
         else
           DFILE=DICONDBFL
         endif
@@ -1051,8 +1067,8 @@ C Menu option for zooming in and out of the graph.
         helptopic='grid_spacing'
         call gethelptext(helpinsub,helptopic,nbhelp)
         WRITE(OUTS,'(A,F5.1)')
-     &    'Enter a value between 0.5 and 8.0 currently ',SCALF
-        CALL EASKR(SCALF,'zoom setting?',OUTS,VIEWMN,'F',VIEWMZ,'F',
+     &    'Enter a value between 0.1 and 8.0 currently ',SCALF
+        CALL EASKR(SCALF,'zoom setting?',OUTS,VIEWMN,'W',VIEWMZ,'F',
      &  VIEWMZ,'zoom setting',IER,nbhelp)
 
       ELSEIF(INO.EQ.20)THEN
@@ -1162,8 +1178,9 @@ C Read in a network, clear existing network definitions and refreshing
 C the screen.  << ?? do we need without fill common blocks ?? >>
         helptopic='convert_to_text_network'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        call easkabc('Options:',' ','standard network file read',
-     &    'read & fill flow commons','continue',iwh,nbhelp)
+        call easkmbox('Options:',' ','standard network file read',
+     &    'read & fill flow commons','continue',' ',' ',' ',' ',' ',
+     &    iwh,nbhelp)
         if(iwh.eq.3)then
           goto 5
         endif
@@ -1365,6 +1382,7 @@ C Draw the upper and right extents.
       call u2pixel(XMIN,YMAX,iix3,iiy3)
       call u2pixel(XMAX,YMAX,iix4,iiy4)
       call eswline(iix3,iiy3,iix4,iiy4)
+      call forceflush()
 
 C Check that the grid is ON GRSPC(*)<>0.0
       IF(GON)THEN
@@ -1397,6 +1415,7 @@ C Draw on the X grid lines.
         IF(GX.LT.XMAX) GOTO 10
 
 C Draw on the Y grid lines.
+        call forceflush()
         IF(IVIEW.EQ.1)THEN
           GSPCH=GRSPC(2)
         ELSEIF(IVIEW.EQ.2)THEN
@@ -1419,6 +1438,7 @@ C Return to black lines after drawing grid.
           iicol=0
           call winscl('-',iicol)
         endif
+        call forceflush()
       ENDIF
 
 C Draw on the network description. 
@@ -2489,8 +2509,9 @@ C Depending on if user wants to add/delete/copy/edit a component
 C Adding a connection, ask user preference for mouse input or menu input.
           helptopic='check_mouse_menu'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkabc('Options:',' ','select via mouse',
-     &      'select via menu','continue',iwh,nbhelp)
+          call easkmbox('Options:',' ','select via mouse',
+     &      'select via menu','continue',' ',' ',' ',' ',' ',
+     &      iwh,nbhelp)
           if(iwh.eq.1)then
             call USRMSG(
      &'Connect: button1-start icon; button3-end icon (later highlight',
@@ -4706,8 +4727,8 @@ C Z cog, Z max, zone name and surface name.
           write(outs,'(3a)') 'Use ',
      &      conname(ifoc)(1:lnblnk(conname(ifoc))),' attributes with'
           IRT=1
-          call easkatog(outs,'options:',tl,tc,tt,'other','continue',
-     &      ' ',' ',IRT,nbhelp)
+          call easkmbox(outs,'options:',tl,tc,tt,'other','continue',
+     &      ' ',' ',' ',IRT,nbhelp)
           IF(irt.eq.5)GOTO 72
           AVAL(1)=snacon(ifoc)
 

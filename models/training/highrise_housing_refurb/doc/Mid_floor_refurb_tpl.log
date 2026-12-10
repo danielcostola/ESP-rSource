@@ -1,0 +1,9 @@
+Project notes:
+Title: A middle floor of a high rise housing block based on 1961 
+archive plans and observed refurbishments. The Mid_floor_refurb_tpl.cfg
+uses stocastic populaton based casual gains for a number of the apartments.
+The Mid_floor_refurb.cfg model uses scheduled diversified casual gains.
+
+Infiltration is scheduled and assumes the refurb has slightly
+reduced the leakage in the facade in comparison to the 1965
+version of the building.

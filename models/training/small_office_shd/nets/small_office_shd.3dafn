@@ -1,0 +1,60 @@
+*Flow_network 1.0
+*Date,Mon May 27 18:52:05 2024
+*Doc,fresh air via corridor grill undercuts to offices
+*Domain,Flow,2  # domain for this network
+*windpressure,0.000  # wind speed reduction
+# tag name fluid type assoc zone & surface
+# position & data
+*node,manager_a,1,0,manager_a,-   # internal unknown pressure
+1.500,2.250,1.500,20.0000,1.0000,40.9422  # position temp data
+*node,manager_b,1,0,manager_b,-   # internal unknown pressure
+4.600,2.250,1.500,20.0000,1.0000,40.0361  # position temp data
+*node,corridor,1,0,corridor,-   # internal unknown pressure
+3.050,5.050,1.500,20.0000,1.0000,18.3004  # position temp data
+*node,ambient,1,3,-,-   # boundary wind pressure
+-1.000,-1.000,1.000,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve01:008,1,3,manager_a,frame   # boundary wind pressure
+1.210,-1.000,3.000,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr01:009,1,3,manager_a,glazing   # boundary wind pressure
+1.500,-1.000,1.950,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve02:008,1,3,manager_b,frame   # boundary wind pressure
+4.310,-1.000,3.000,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr02:009,1,3,manager_b,glazing   # boundary wind pressure
+4.600,-1.000,1.950,0.0000,1.0000,180.0000  # position temp data
+# tag name assoc zone & surface type C+ L+
+# start&end positions  description
+# data
+*cmp,DoUcz01:003,manager_a,door, 40,3,0
+0,0.800,4.500,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.20000010E-02,0.699999988  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez01:008,manager_a,frame, 40,3,0
+0,1.210,-0.100,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz01:009,manager_a,glazing,120,3,0
+0,1.500,-0.100,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.40000057  # Fluid crack width(m) crack length(m)
+*cmp,DoUcz02:003,manager_b,door, 40,3,0
+0,5.300,4.500,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.19999954E-02,0.699999988  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez02:008,manager_b,frame, 40,3,0
+0,4.310,-0.100,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:009,manager_b,glazing,120,3,0
+0,4.600,-0.100,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999962  # Fluid crack width(m) crack length(m)
+*cmp,GrMEI03:015,corridor,grill, 30,2,0
+0,3.150,5.100,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,3.33333351E-02  # Fluid flow rate (m^3/s)
+# connection +node deltaZ  -node deltaZ via component
+*cnn,manager_a, -1.500,corridor, -1.500,DoUcz01:003
+*cnn,BW-Ve01:008,  0.000,manager_a,  1.500,FrVez01:008
+*cnn,BW-Cr01:009,  0.000,manager_a,  0.450,WiCrz01:009
+*cnn,manager_b, -1.500,corridor, -1.500,DoUcz02:003
+*cnn,BW-Ve02:008,  0.000,manager_b,  1.500,FrVez02:008
+*cnn,BW-Cr02:009,  0.000,manager_b,  0.450,WiCrz02:009
+*cnn,ambient,  0.000,corridor,  1.500,GrMEI03:015
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level
+*End_network

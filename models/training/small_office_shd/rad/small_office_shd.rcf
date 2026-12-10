@@ -1,0 +1,75 @@
+*ESP-r visualisation scene configuration file.
+*date Sat Jun 15 07:08:33 2024
+*scene
+*rnm manager_a_Intern.rif                                 # Radiance input file.
+*srt manager_a_Intern                                     # Scene root name.
+*rde Scene of manager_a for Internal analysis.            # Scene description.
+*rpu Internal                                             # Intended use.
+*gsrc ESP-r                                               # Source of geometry.
+*wave UNKNOWN                                             # Wavefront source file.
+*wglaze omitted                                           # Wavefront glazing entities.
+*mottle fine                                              # Surface texture.
+*focus manager_a                                          # Focus zone.
+*scene
+*rnm obj_in.rif
+*srt manager_a_Intern_W
+*rde Scene of manager_a for Internal analysis._W
+*rpu Internal
+*gsrc Wavefront
+*wave small_office_shd_layers.obj
+*wglaze omitted
+*mottle fine
+*focus manager_a
+*scene
+*rnm obj_in_mb.rif
+*srt obj_in_mb
+*rde Scene of manager_a for Internal analysis._W_mb
+*rpu Internal
+*gsrc Wavefront
+*wave small_office_shd_layers.obj
+*wglaze omitted
+*mottle fine
+*focus manager_b
+*scene
+*rnm manager_a_Glare.rif
+*srt manager_a_Glare
+*rde Scene of manager_a for Glare analysis.
+*rpu Glare
+*gsrc ESP-r
+*wave UNKNOWN
+*wglaze omitted
+*mottle fine
+*focus manager_a
+*scene
+*rnm obj_gl.rif
+*srt manager_a_Glare_W
+*rde Scene of manager_a for Glare analysis._W
+*rpu Glare
+*gsrc Wavefront
+*wave small_office_shd_rv.obj
+*wglaze omitted
+*mottle medium
+*focus manager_a
+*scene
+*rnm small_office_shd_Extern.rif
+*srt small_office_shd_Extern
+*rde Scene of small_office_shd for External analysis.
+*rpu External
+*gsrc ESP-r
+*wave UNKNOWN
+*wglaze omitted
+*mottle fine
+*focus all
+*paired small_office_shd_Extern_W                         # Paired with.
+*scene
+*rnm obj_ex.rif
+*srt small_office_shd_Extern_W
+*rde Scene of small_office_shd for External analysis._W
+*rpu External
+*gsrc Wavefront
+*wave small_office_shd_rv.obj
+*wglaze omitted
+*mottle medium
+*focus all
+*paired small_office_shd_Extern                           # Paired with.
+*end

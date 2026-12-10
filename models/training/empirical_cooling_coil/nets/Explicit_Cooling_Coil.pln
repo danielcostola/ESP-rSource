@@ -1,0 +1,69 @@
+ESP-r plant file version 2 written on: Mon Apr  3 22:36:18 2023
+# Project title:
+                                                                        
+# Total no. of specified components and simulation type
+    4    3
+#->   1, moist air flow source                                                   
+  Moist_Air_Src    128
+    3        # Component has   3 control variable(s).
+   26.7000000      0.40000000        0.005087
+    0
+#->   2, air cooling coil; 1 node model ; flux control                           
+  Cooling_Coil     127
+    1        # Component has   1 control variable(s).
+   0.00000000    
+   23
+        5.000     #   1 Component total mass (kg)                                       
+       470.00     #   2 Mass weighted average specific heat (J/kgK)                     
+       0.0000     #   3 UA modulus (W/K)                                                
+       6740.6     #   4 Rated net cooling capacity (W)                                
+      0.77400     #   5 Net rated SHR (-)                                             
+       3.7900     #   6 Net rated COP (-)                                             
+      0.37760     #   7 Rated air volume flow (m3/s)                                    
+      1.035e+00   #   8 Total cooling cap a0 (-)                                        
+     -6.763e-02   #   9 Total cooling cap a1 (-)                                        
+      2.733e-03   #  10 Total cooling cap a2 (-)                                        
+      5.032e-04   #  11 Total cooling cap a3 (-)                                        
+     -5.027e-05   #  12 Total cooling cap a4 (-)                                        
+      6.317e-01   #  13 Total cooling cap a5 (-)                                        
+     -1.287e-01   #  14 Total cooling cap a6 (-)                                        
+     -3.196e-04   #  15 Total cooling cap a7 (-)                                        
+      2.970e-02   #  16 EIR c0 (-)                                                      
+      1.016e-01   #  17 EIR c1 (-)                                                      
+     -3.113e-03   #  18 EIR c2 (-)                                                      
+     -6.495e-03   #  19 EIR c3 (-)                                                      
+      6.596e-04   #  20 EIR c4 (-)                                                      
+     -3.837e-01   #  21 EIR c5 (-)                                                      
+      1.872e-01   #  22 EIR c6 (-)                                                      
+     -3.048e-04   #  23 EIR c7 (-)                                                      
+#->   3, air duct; 1 node model                                                  
+  Supply_Duct        6
+    0        # Component has   0 control variable(s).
+    6
+       9.2500     #   1 Component total mass (kg)                                       
+       500.00     #   2 Mass weighted average specific heat (J/kgK)                     
+       0.0000     #   3 UA modulus (W/K)                                                
+      0.12500     #   4 Hydraulic diameter of duct (m)                                  
+       5.0000     #   5 Length of duct section (m)                                      
+      0.12270E-01 #   6 Cross sectional face area (m^2)                                 
+#->   4, air duct; 1 node model                                                  
+  Return_Duct        6
+    0        # Component has   0 control variable(s).
+    6
+       9.2500     #   1 Component total mass (kg)                                       
+       500.00     #   2 Mass weighted average specific heat (J/kgK)                     
+       0.0000     #   3 UA modulus (W/K)                                                
+      0.12500     #   4 Hydraulic diameter of duct (m)                                  
+       5.0000     #   5 Length of duct section (m)                                      
+      0.12270E-01 #   6 Cross sectional face area (m^2)                                 
+# The following is a list of component connections.
+  3          # Total number of connections
+# receiving       node  conncn sending          node  diversion  suppl1   suppl2
+# component              type  component                ratio
+  Cooling_Coil      1     3     Moist_Air_Src     1    1.000                 #  1
+  Supply_Duct       1     3     Cooling_Coil      1    1.000                 #  2
+  Return_Duct       1     4     Supply_Duct       1    1.000     1.00        #  3
+# No containment temperatures defined
+  0
+# No mass flow network defined.
+    0

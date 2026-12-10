@@ -1,0 +1,22 @@
+#?RADIANCE
+findglare -v -ga 10-60:10 -p manager_a_Glare_9h00_near_fac.hdr -dp 512 -ds 0.20 -dj 0.90 -dt 0.10 -dc 0.50 -dr 1 -st 0.10 -ab 2 -aa 0.10 -ad 1536 -as 392 -ar 543 -av 0.1 0.1 0.1 -lr 8 -lw 0.000 obj_gl.oct
+VIEW= -vth -vp 1.1 0.6 1.2 -vd -0.789 -0.614 0 -vu 0 0 1 -vh 180 -vv 180 -vo 0 -va 0 -vs 0 -vl 0
+FORMAT=ascii
+
+BEGIN glare source
+END glare source
+BEGIN indirect illuminance
+	60	5717.161200
+	50	5986.764523
+	40	6270.019054
+	30	6502.827159
+	20	6653.110726
+	10	6742.108782
+	0	6770.266672
+	-10	6711.035680
+	-20	6553.102409
+	-30	6300.650827
+	-40	5969.484577
+	-50	5578.606609
+	-60	5136.463509
+END indirect illuminance

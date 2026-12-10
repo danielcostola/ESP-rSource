@@ -1,0 +1,792 @@
+*connections for Mid_floor_1965
+*Date Mon Aug  5 17:45:39 2024
+    789  # number of connections
+   1   1   0   0   0  #    1 end_facade in stair_left is External
+   1   2   0   0   0  #    2 fac_a in stair_left is External
+   1   3   0   0   0  #    3 fac_b in stair_left is External
+   1   4   0   0   0  #    4 fac_c in stair_left is External
+   1   5   3  22  21  #    5 to_walkway in stair_left to to_stair in left_galery
+   1   6   3   4   3  #    6 to_hall in stair_left to to_stair in A1_hall
+   1   7   1   0   0  #    7 to_wardr in stair_left to Identical environment
+   1   8   3   2   4  #    8 to_br2_a in stair_left to to_stair_a in A1_bed2
+   1   9   3   2   3  #    9 to_br2_b in stair_left to to_stair_b in A1_bed2
+   1  10   3   2   2  #   10 to_br2_c in stair_left to to_stair_c in A1_bed2
+   1  11   1   0   0  #   11 up_platf in stair_left to Identical environment
+   1  12   1   0   0  #   12 platform in stair_left to Identical environment
+   1  13   3  22  27  #   13 door_a in stair_left to door_a in left_galery
+   1  14   0   0   0  #   14 glaze_frm in stair_left is External
+   1  15   1   0   0  #   15 landing in stair_left to Identical environment
+   1  16   1   0   0  #   16 up_landing in stair_left to Identical environment
+   1  17   1   0   0  #   17 stair_a in stair_left to Identical environment
+   1  18   1   0   0  #   18 stair_b in stair_left to Identical environment
+   1  19   1   0   0  #   19 stair_au in stair_left to Identical environment
+   1  20   1   0   0  #   20 stair_bup in stair_left to Identical environment
+   1  21   0   0   0  #   21 glaze_a in stair_left is External
+   2   1   0   0   0  #   22 facade in A1_bed2 is External
+   2   2   3   1  10  #   23 to_stair_c in A1_bed2 to to_br2_c in stair_left
+   2   3   3   1   9  #   24 to_stair_b in A1_bed2 to to_br2_b in stair_left
+   2   4   3   1   8  #   25 to_stair_a in A1_bed2 to to_br2_a in stair_left
+   2   5   1   0   0  #   26 to_wardr_a in A1_bed2 to Identical environment
+   2   6   1   0   0  #   27 to_wardr_b in A1_bed2 to Identical environment
+   2   7   3   4   1  #   28 to_hall in A1_bed2 to to_br2 in A1_hall
+   2   8   3   3   6  #   29 to_lounge in A1_bed2 to to_br2 in A1_bed1
+   2   9   1   0   0  #   30 ro_struc in A1_bed2 to Identical environment
+   2  10   3  43   1  #   31 to_balcony in A1_bed2 to to_balcony in A1_balc
+   2  11   0   0   0  #   32 fac_fill in A1_bed2 is External
+   2  12   1   0   0  #   33 A1_bed_ceil in A1_bed2 to Identical environment
+   2  13   1   0   0  #   34 A1_bed2_flr in A1_bed2 to Identical environment
+   2  14   1   0   0  #   35 door_a in A1_bed2 to Identical environment
+   2  15   3   4  18  #   36 door_b in A1_bed2 to door_to_br2 in A1_hall
+   2  16   0   0   0  #   37 frame in A1_bed2 is External
+   2  17   0   0   0  #   38 glaze in A1_bed2 is External
+   3   1   3   8  10  #   39 struc in A1_bed1 to struc in A1_liv
+   3   2   3  43   2  #   40 fac_struc in A1_bed1 to fac_struc in A1_balc
+   3   3   3  43   3  #   41 facade in A1_bed1 to facade in A1_balc
+   3   4   3  43   4  #   42 facade_strb in A1_bed1 to facade_strb in A1_balc
+   3   5   1   0   0  #   43 struc_b in A1_bed1 to Identical environment
+   3   6   3   2   8  #   44 to_br2 in A1_bed1 to to_lounge in A1_bed2
+   3   7   3   4  11  #   45 to_hall in A1_bed1 to to_br1 in A1_hall
+   3   8   3   8   2  #   46 to_lounge_a in A1_bed1 to to_br1_a in A1_liv
+   3   9   3   8   1  #   47 to_lounge_b in A1_bed1 to to_br1 in A1_liv
+   3  10   1   0   0  #   48 A1_bed1_ceil in A1_bed1 to Identical environment
+   3  11   1   0   0  #   49 A1_bed1flr in A1_bed1 to Identical environment
+   3  12   3   4  19  #   50 door_a in A1_bed1 to door_to_br1 in A1_hall
+   3  13   3  43   5  #   51 frame in A1_bed1 to frame in A1_balc
+   3  14   3  43   6  #   52 glaze in A1_bed1 to glaze in A1_balc
+   4   1   3   2   7  #   53 to_br2 in A1_hall to to_hall in A1_bed2
+   4   2   1   0   0  #   54 to_wardr in A1_hall to Identical environment
+   4   3   3   1   6  #   55 to_stair in A1_hall to to_hall in stair_left
+   4   4   3  22  19  #   56 to_walk in A1_hall to to_a1_hall in left_galery
+   4   5   3   5   2  #   57 to_bath in A1_hall to to_halla in A1_bath
+   4   6   3   5   1  #   58 to_bath_b in A1_hall to to_hallb in A1_bath
+   4   7   3   6   7  #   59 to_store in A1_hall to to_hall_b in A1_store
+   4   8   3   6   6  #   60 to_linen in A1_hall to to_hall_a in A1_store
+   4   9   3   7   1  #   61 to_kitch in A1_hall to to_hall in A1_kitchen
+   4  10   3   8   3  #   62 to_lounge in A1_hall to to_hall in A1_liv
+   4  11   3   3   7  #   63 to_br1 in A1_hall to to_hall in A1_bed1
+   4  12   1   0   0  #   64 A1_hall_ceil in A1_hall to Identical environment
+   4  13   1   0   0  #   65 A1_hall_flr in A1_hall to Identical environment
+   4  14   3  22  28  #   66 door_a in A1_hall to door_a in left_galery
+   4  15   3   5   8  #   67 door_b in A1_hall to door_a in A1_bath
+   4  16   3   6  11  #   68 door_c in A1_hall to door_c in A1_store
+   4  17   3   8  13  #   69 door_d in A1_hall to door_a in A1_liv
+   4  18   3   2  15  #   70 door_to_br2 in A1_hall to door_b in A1_bed2
+   4  19   3   3  12  #   71 door_to_br1 in A1_hall to door_a in A1_bed1
+   4  20   3   6  10  #   72 door_linen in A1_hall to door_a in A1_store
+   5   1   3   4   6  #   73 to_hallb in A1_bath to to_bath_b in A1_hall
+   5   2   3   4   5  #   74 to_halla in A1_bath to to_bath in A1_hall
+   5   3   3  22  18  #   75 to_walkway in A1_bath to to_a1_bath in left_galery
+   5   4   1  -1   0  #   76 to_chase in A1_bath to Similar +- -1C &    0 W rad
+   5   5   3   6   1  #   77 to_store in A1_bath to to_bath in A1_store
+   5   6   1   0   0  #   78 A1_bath_ceil in A1_bath to Identical environment
+   5   7   1   0   0  #   79 A1_bath_flr in A1_bath to Identical environment
+   5   8   3   4  15  #   80 door_a in A1_bath to door_b in A1_hall
+   5   9   3  22  32  #   81 frame_batha in A1_bath to frame_batha in left_galery
+   5  10   3  22  33  #   82 gla_bath_a1 in A1_bath to gla_bath_a1 in left_galery
+   5  11   3  22  34  #   83 A1_ba_noPIR in A1_bath to A1_ba_noPIR in left_galery
+   6   1   3   5   5  #   84 to_bath in A1_store to to_store in A1_bath
+   6   2   1  -1   0  #   85 to_chase in A1_store to Similar +- -1C &    0 W rad
+   6   3   3   9  11  #   86 to_A2_hall in A1_store to to_A1_store in A2_hall
+   6   4   3  12   7  #   87 to_A2_br in A1_store to to_a1_lin in A2_bed
+   6   5   3   7   2  #   88 to_kitch in A1_store to to_store in A1_kitchen
+   6   6   3   4   8  #   89 to_hall_a in A1_store to to_linen in A1_hall
+   6   7   3   4   7  #   90 to_hall_b in A1_store to to_store in A1_hall
+   6   8   1   0   0  #   91 A1_store_cei in A1_store to Identical environment
+   6   9   1   0   0  #   92 A1_store_flr in A1_store to Identical environment
+   6  10   3   4  20  #   93 door_a in A1_store to door_linen in A1_hall
+   6  11   3   4  16  #   94 door_c in A1_store to door_c in A1_hall
+   6  12   3  12   8  #   95 to_a2_bra in A1_store to to_a1_sto in A2_bed
+   7   1   3   4   9  #   96 to_hall in A1_kitchen to to_kitch in A1_hall
+   7   2   3   6   5  #   97 to_store in A1_kitchen to to_kitch in A1_store
+   7   3   3  12   6  #   98 to_A2_bed in A1_kitchen to to_a1_kit in A2_bed
+   7   4   3  44   1  #   99 to_balc in A1_kitchen to to_balc in A2_balc
+   7   5   0   0   0  #  100 bk_facade in A1_kitchen is External
+   7   6   3   8   6  #  101 to_liv_a in A1_kitchen to to_larder in A1_liv
+   7   7   3   8   5  #  102 to_liv_b in A1_kitchen to to_kit_b in A1_liv
+   7   8   3   8   4  #  103 to_liv_c in A1_kitchen to to_kit_a in A1_liv
+   7   9   1   0   0  #  104 A1_kit_ceil in A1_kitchen to Identical environment
+   7  10   1   0   0  #  105 A1_kit_flr in A1_kitchen to Identical environment
+   7  11   3   8  14  #  106 door_a in A1_kitchen to door_b in A1_liv
+   7  12   0   0   0  #  107 frame in A1_kitchen is External
+   7  13   0   0   0  #  108 kit_glaze in A1_kitchen is External
+   7  14   0   0   0  #  109 extract in A1_kitchen is External
+   8   1   3   3   9  #  110 to_br1 in A1_liv to to_lounge_b in A1_bed1
+   8   2   3   3   8  #  111 to_br1_a in A1_liv to to_lounge_a in A1_bed1
+   8   3   3   4  10  #  112 to_hall in A1_liv to to_lounge in A1_hall
+   8   4   3   7   8  #  113 to_kit_a in A1_liv to to_liv_c in A1_kitchen
+   8   5   3   7   7  #  114 to_kit_b in A1_liv to to_liv_b in A1_kitchen
+   8   6   3   7   6  #  115 to_larder in A1_liv to to_liv_a in A1_kitchen
+   8   7   0   0   0  #  116 bk_facade in A1_liv is External
+   8   8   0   0   0  #  117 end_facade in A1_liv is External
+   8   9   3  43   7  #  118 to_balc in A1_liv to to_balc in A1_balc
+   8  10   3   3   1  #  119 struc in A1_liv to struc in A1_bed1
+   8  11   1   0   0  #  120 A1_liv_ceil in A1_liv to Identical environment
+   8  12   1   0   0  #  121 A1_liv_flr in A1_liv to Identical environment
+   8  13   3   4  17  #  122 door_a in A1_liv to door_d in A1_hall
+   8  14   3   7  11  #  123 door_b in A1_liv to door_a in A1_kitchen
+   8  15   3  43   8  #  124 door_c in A1_liv to door_c in A1_balc
+   8  16   0   0   0  #  125 frame in A1_liv is External
+   8  17   0   0   0  #  126 A1_lng_glas in A1_liv is External
+   9   1   1  -1   0  #  127 to_chase in A2_hall to Similar +- -1C &    0 W rad
+   9   2   3  22  16  #  128 to_walkway in A2_hall to to_a2_hall in left_galery
+   9   3   3  10   6  #  129 to_bath_a in A2_hall to to_hall_b in A2_bath
+   9   4   3  10   5  #  130 to_bath_b in A2_hall to to_hall_a in A2_bath
+   9   5   1   0   0  #  131 to_store in A2_hall to Identical environment
+   9   6   3  11   6  #  132 to_kitchen in A2_hall to to_hall in A2_kitchen
+   9   7   1   0   0  #  133 to_wardr in A2_hall to Identical environment
+   9   8   3  13   2  #  134 to_living in A2_hall to to_hall in A2_living
+   9   9   1   0   0  #  135 to_br_ward in A2_hall to Identical environment
+   9  10   3  12   1  #  136 to_bedroom in A2_hall to to_hall in A2_bed
+   9  11   3   6   3  #  137 to_A1_store in A2_hall to to_A2_hall in A1_store
+   9  12   1   0   0  #  138 A2_hall_ceil in A2_hall to Identical environment
+   9  13   1   0   0  #  139 A2_hall_flr in A2_hall to Identical environment
+   9  14   3  22  30  #  140 door_a in A2_hall to door_a2_hall in left_galery
+   9  15   3  10  10  #  141 door_b in A2_hall to door_b in A2_bath
+   9  16   1   0   0  #  142 door_c in A2_hall to Identical environment
+   9  17   3  11  14  #  143 door_d in A2_hall to door_d in A2_kitchen
+   9  18   3  13  11  #  144 door_e in A2_hall to door_a in A2_living
+   9  19   3  12  11  #  145 door_f in A2_hall to door_a in A2_bed
+  10   1   3  22  15  #  146 to_walk in A2_bath to to_a2_bath in left_galery
+  10   2   1  -1   0  #  147 to_chase in A2_bath to Similar +- -1C &    0 W rad
+  10   3   1   0   0  #  148 to_store_a in A2_bath to Identical environment
+  10   4   1   0   0  #  149 to_store_b in A2_bath to Identical environment
+  10   5   3   9   4  #  150 to_hall_a in A2_bath to to_bath_b in A2_hall
+  10   6   3   9   3  #  151 to_hall_b in A2_bath to to_bath_a in A2_hall
+  10   7   1   0   0  #  152 A2_bath_ceil in A2_bath to Identical environment
+  10   8   1   0   0  #  153 A2_bath_flr in A2_bath to Identical environment
+  10   9   3  22  35  #  154 frame in A2_bath to A2_bframe in left_galery
+  10  10   3   9  15  #  155 door_b in A2_bath to door_b in A2_hall
+  10  11   3  22  36  #  156 A2_ba_glz in A2_bath to A2_ba_glz in left_galery
+  10  12   3  22  37  #  157 to_walk_noPI in A2_bath to to_walk_noPI in left_galery
+  11   1   3  22  13  #  158 to_walkway in A2_kitchen to ti_a2_kit in left_galery
+  11   2   3  14   9  #  159 to_lard in A2_kitchen to to_linen in A3_kitchen
+  11   3   3  14   8  #  160 to_a3_kit in A2_kitchen to to_a2kit in A3_kitchen
+  11   4   1   0   0  #  161 to_wardr in A2_kitchen to Identical environment
+  11   5   1   0   0  #  162 to_store in A2_kitchen to Identical environment
+  11   6   3   9   6  #  163 to_hall in A2_kitchen to to_kitchen in A2_hall
+  11   7   1   0   0  #  164 to_linen in A2_kitchen to Identical environment
+  11   8   1   0   0  #  165 to_linen_b in A2_kitchen to Identical environment
+  11   9   1  -1   0  #  166 to_chase in A2_kitchen to Similar +- -1C &    0 W rad
+  11  10   1   0   0  #  167 A2_kit_ceil in A2_kitchen to Identical environment
+  11  11   1   0   0  #  168 A2_kit_flr in A2_kitchen to Identical environment
+  11  12   1   0   0  #  169 door_a in A2_kitchen to Identical environment
+  11  13   3  22  38  #  170 frame_A2_kit in A2_kitchen to frame_A2_kit in left_galery
+  11  14   3   9  17  #  171 door_d in A2_kitchen to door_d in A2_hall
+  11  15   3  22  39  #  172 A2_ki_glass in A2_kitchen to A2_ki_glass in left_galery
+  11  16   3  22  40  #  173 to_walk_noPI in A2_kitchen to A2_k_noPI in left_galery
+  12   1   3   9  10  #  174 to_hall in A2_bed to to_bedroom in A2_hall
+  12   2   1   0   0  #  175 to_store_a in A2_bed to Identical environment
+  12   3   1   0   0  #  176 to_store_b in A2_bed to Identical environment
+  12   4   3  13   8  #  177 to_liv in A2_bed to to_bed in A2_living
+  12   5   3  44   2  #  178 facade in A2_bed to facade in A2_balc
+  12   6   3   7   3  #  179 to_a1_kit in A2_bed to to_A2_bed in A1_kitchen
+  12   7   3   6   4  #  180 to_a1_lin in A2_bed to to_A2_br in A1_store
+  12   8   3   6  12  #  181 to_a1_sto in A2_bed to to_a2_bra in A1_store
+  12   9   1   0   0  #  182 A2_bed_ceil in A2_bed to Identical environment
+  12  10   1   0   0  #  183 A2_bed_flr in A2_bed to Identical environment
+  12  11   3   9  19  #  184 door_a in A2_bed to door_f in A2_hall
+  12  12   1   0   0  #  185 door_b in A2_bed to Identical environment
+  12  13   1   0   0  #  186 door_c in A2_bed to Identical environment
+  12  14   3  44   3  #  187 A2_be_frame in A2_bed to A2_be_frame in A2_balc
+  12  15   3  44   4  #  188 A2_be_glass in A2_bed to A2_be_glass in A2_balc
+  13   1   1   0   0  #  189 to_wardr in A2_living to Identical environment
+  13   2   3   9   8  #  190 to_hall in A2_living to to_living in A2_hall
+  13   3   1   0   0  #  191 to_store_a in A2_living to Identical environment
+  13   4   1   0   0  #  192 to_store_b in A2_living to Identical environment
+  13   5   3  18   8  #  193 to_a3_liv in A2_living to to_a2_liv in A3_living
+  13   6   0   0   0  #  194 facade in A2_living is External
+  13   7   3  44   5  #  195 to_balc in A2_living to liv_to_balc in A2_balc
+  13   8   3  12   4  #  196 to_bed in A2_living to to_liv in A2_bed
+  13   9   1   0   0  #  197 A2_liv_ceil in A2_living to Identical environment
+  13  10   1   0   0  #  198 A2_liv_flr in A2_living to Identical environment
+  13  11   3   9  18  #  199 door_a in A2_living to door_e in A2_hall
+  13  12   3  44   6  #  200 door_b in A2_living to door_b in A2_balc
+  13  13   0   0   0  #  201 A2_liv_frame in A2_living is External
+  13  14   1   0   0  #  202 filler in A2_living to Identical environment
+  13  15   0   0   0  #  203 A2_liv_glaze in A2_living is External
+  14   1   3  22  11  #  204 to_walkway in A3_kitchen to to_a3_kit in left_galery
+  14   2   1  -1   0  #  205 to_chase in A3_kitchen to Similar +- -1C &    0 W rad
+  14   3   1   0   0  #  206 to_linen_a in A3_kitchen to Identical environment
+  14   4   1   0   0  #  207 to_linen_b in A3_kitchen to Identical environment
+  14   5   3  16  11  #  208 to_hall in A3_kitchen to to_kitchen in A3_hall
+  14   6   1   0   0  #  209 to_store in A3_kitchen to Identical environment
+  14   7   1   0   0  #  210 to_liv_str in A3_kitchen to Identical environment
+  14   8   3  11   3  #  211 to_a2kit in A3_kitchen to to_a3_kit in A2_kitchen
+  14   9   3  11   2  #  212 to_linen in A3_kitchen to to_lard in A2_kitchen
+  14  10   1   0   0  #  213 A3_kit_ceil in A3_kitchen to Identical environment
+  14  11   1   0   0  #  214 A3_kit_flr in A3_kitchen to Identical environment
+  14  12   3  16  18  #  215 door_a in A3_kitchen to door_a in A3_hall
+  14  13   1   0   0  #  216 door_b in A3_kitchen to Identical environment
+  14  14   3  22  41  #  217 A3_ki_frame in A3_kitchen to A3_ki_frame in left_galery
+  14  15   3  22  42  #  218 A3_ki_glass in A3_kitchen to A3_ki_glass in left_galery
+  14  16   3  22  49  #  219 A3_ki_noPIR in A3_kitchen to A3_kit_noPIR in left_galery
+  15   1   3  22   9  #  220 to_walk in A3_bath to to_a3_bath in left_galery
+  15   2   3  16  14  #  221 to_hall_a in A3_bath to to_bath_b in A3_hall
+  15   3   3  16  13  #  222 to_hall_b in A3_bath to to_bath_a in A3_hall
+  15   4   1   0   0  #  223 to_linen_a in A3_bath to Identical environment
+  15   5   1   0   0  #  224 to_linen_b in A3_bath to Identical environment
+  15   6   1  -1   0  #  225 to_chase in A3_bath to Similar +- -1C &    0 W rad
+  15   7   1   0   0  #  226 A3_bath_ceil in A3_bath to Identical environment
+  15   8   1   0   0  #  227 A3_bath_flr in A3_bath to Identical environment
+  15   9   3  16  19  #  228 door_a in A3_bath to door_a in A3_hall
+  15  10   3  22  43  #  229 A3_ba_frame in A3_bath to A3_ba_frame in left_galery
+  15  11   3  22  44  #  230 A3_ba_glass in A3_bath to A3_ba_glass in left_galery
+  15  12   3  22  48  #  231 A3_ba_noPIR in A3_bath to A3_ba_noPIR in left_galery
+  16   1   3  22   8  #  232 to_walkway in A3_hall to to_a3_hall in left_galery
+  16   2   1  -1   0  #  233 to_DR_a in A3_hall to Similar +- -1C &    0 W rad
+  16   3   1  -1   0  #  234 to_DR_b in A3_hall to Similar +- -1C &    0 W rad
+  16   4   3  21   8  #  235 to_lift_a in A3_hall to to_a3_clo_b in lifts
+  16   5   3  21   7  #  236 to_lift_b in A3_hall to to_a3_clo_a in lifts
+  16   6   3  21   6  #  237 to_lift_c in A3_hall to to_a3_hall in lifts
+  16   7   3  17   2  #  238 to_bed in A3_hall to to_hall in A3_bedroom
+  16   8   1   0   0  #  239 to_wardrobe in A3_hall to Identical environment
+  16   9   3  18   3  #  240 to_liv in A3_hall to to_hall in A3_living
+  16  10   1   0   0  #  241 to_liv-w in A3_hall to Identical environment
+  16  11   3  14   5  #  242 to_kitchen in A3_hall to to_hall in A3_kitchen
+  16  12   1   0   0  #  243 to_linen in A3_hall to Identical environment
+  16  13   3  15   3  #  244 to_bath_a in A3_hall to to_hall_b in A3_bath
+  16  14   3  15   2  #  245 to_bath_b in A3_hall to to_hall_a in A3_bath
+  16  15   1   0   0  #  246 A3_hall_ceil in A3_hall to Identical environment
+  16  16   1   0   0  #  247 A3_hall_flr in A3_hall to Identical environment
+  16  17   3  22  29  #  248 ext_door in A3_hall to ext_door in left_galery
+  16  18   3  14  12  #  249 door_a in A3_hall to door_a in A3_kitchen
+  16  19   3  15   9  #  250 door_a in A3_hall to door_a in A3_bath
+  16  20   3  17  11  #  251 door_br in A3_hall to door_a in A3_bedroom
+  16  21   3  18  11  #  252 door_liv in A3_hall to door_a in A3_living
+  17   1   1   0   0  #  253 to_wardr_a in A3_bedroom to Identical environment
+  17   2   3  16   7  #  254 to_hall in A3_bedroom to to_bed in A3_hall
+  17   3   3  21   5  #  255 to_lift in A3_bedroom to to_a3_bed in lifts
+  17   4   3  20   7  #  256 to_refuse in A3_bedroom to to_a3_bed in refuse
+  17   5   3  19   7  #  257 to_dry in A3_bedroom to to_bed_a3 in drying
+  17   6   3  45   5  #  258 facade in A3_bedroom to facade in A3_balc
+  17   7   3  18   5  #  259 to_living in A3_bedroom to to_bed in A3_living
+  17   8   1   0   0  #  260 to_wardr in A3_bedroom to Identical environment
+  17   9   1   0   0  #  261 A3_bed_ceil in A3_bedroom to Identical environment
+  17  10   1   0   0  #  262 A3_bed_flr in A3_bedroom to Identical environment
+  17  11   3  16  20  #  263 door_a in A3_bedroom to door_br in A3_hall
+  17  12   1   0   0  #  264 door_b in A3_bedroom to Identical environment
+  17  13   3  45   3  #  265 A3_be_frame in A3_bedroom to A3_be_frame in A3_balc
+  17  14   3  45   4  #  266 A3_be_glass in A3_bedroom to A3_be_glass in A3_balc
+  18   1   1   0   0  #  267 to_wardr in A3_living to Identical environment
+  18   2   1   0   0  #  268 to-wardr_b in A3_living to Identical environment
+  18   3   3  16   9  #  269 to_hall in A3_living to to_liv in A3_hall
+  18   4   1   0   0  #  270 to_br_ward in A3_living to Identical environment
+  18   5   3  17   7  #  271 to_bed in A3_living to to_living in A3_bedroom
+  18   6   3  45   2  #  272 to_balc in A3_living to to_balc in A3_balc
+  18   7   0   0   0  #  273 facade in A3_living is External
+  18   8   3  13   5  #  274 to_a2_liv in A3_living to to_a3_liv in A2_living
+  18   9   1   0   0  #  275 A3_liv_ceil in A3_living to Identical environment
+  18  10   1   0   0  #  276 A3_liv_flr in A3_living to Identical environment
+  18  11   3  16  21  #  277 door_a in A3_living to door_liv in A3_hall
+  18  12   1   0   0  #  278 door_b in A3_living to Identical environment
+  18  13   0   0   0  #  279 frame in A3_living is External
+  18  14   3  45   1  #  280 balc_door in A3_living to balc_door in A3_balc
+  18  15   0   0   0  #  281 A3_li_glass in A3_living is External
+  19   1   3  20   6  #  282 to_refuse in drying to to_dry_b in refuse
+  19   2   3  20   5  #  283 to_store in drying to to_dry_a in refuse
+  19   3   3  27   7  #  284 to_A4_bed in drying to to_dry in A4_bedroom
+  19   4   3  47   6  #  285 to_balc_a4 in drying to to_balc_a4 in A4_balc
+  19   5   0   0   0  #  286 facade in drying is External
+  19   6   3  45   6  #  287 to_balc_a3 in drying to to_balc_a3 in A3_balc
+  19   7   3  17   5  #  288 to_bed_a3 in drying to to_dry in A3_bedroom
+  19   8   1   0   0  #  289 dry_ceiling in drying to Identical environment
+  19   9   1   0   0  #  290 dry_floor in drying to Identical environment
+  19  10   3  20  11  #  291 door_a in drying to door_b in refuse
+  19  11   0   0   0  #  292 glaze_a in drying is External
+  20   1   3  21   4  #  293 to_lift in refuse to to+refuse in lifts
+  20   2   3  23   7  #  294 to_public in refuse to to_refuse_b in lobby
+  20   3   3  23   6  #  295 to_chase in refuse to to-refuse_a in lobby
+  20   4   3  27   8  #  296 to_a4_bed in refuse to to_refuse in A4_bedroom
+  20   5   3  19   2  #  297 to_dry_a in refuse to to_store in drying
+  20   6   3  19   1  #  298 to_dry_b in refuse to to_refuse in drying
+  20   7   3  17   4  #  299 to_a3_bed in refuse to to_refuse in A3_bedroom
+  20   8   1   0   0  #  300 refuse_ceil in refuse to Identical environment
+  20   9   1   0   0  #  301 refise_flr in refuse to Identical environment
+  20  10   3  23  20  #  302 door_a in refuse to door_refuse in lobby
+  20  11   3  19  10  #  303 door_b in refuse to door_a in drying
+  21   1   3  23  10  #  304 to_pub_a in lifts to to_lift_c in lobby
+  21   2   3  23   9  #  305 to_pub_b in lifts to to_lift_b in lobby
+  21   3   3  23   8  #  306 to_pub_c in lifts to to_lift_a in lobby
+  21   4   3  20   1  #  307 to+refuse in lifts to to_lift in refuse
+  21   5   3  17   3  #  308 to_a3_bed in lifts to to_lift in A3_bedroom
+  21   6   3  16   6  #  309 to_a3_hall in lifts to to_lift_c in A3_hall
+  21   7   3  16   5  #  310 to_a3_clo_a in lifts to to_lift_b in A3_hall
+  21   8   3  16   4  #  311 to_a3_clo_b in lifts to to_lift_a in A3_hall
+  21   9   1   0   0  #  312 to_a3_clo_c in lifts to Identical environment
+  21  10   1   0   0  #  313 to_DR in lifts to Identical environment
+  21  11   1   0   0  #  314 lift_upper in lifts to Identical environment
+  21  12   1   0   0  #  315 lift_lower in lifts to Identical environment
+  21  13   3  23  18  #  316 door_a in lifts to door_lift_a in lobby
+  21  14   3  23  19  #  317 door_b in lifts to door_b in lobby
+  22   1   0   0   0  #  318 colm_a in left_galery is External
+  22   2   0   0   0  #  319 fac_a in left_galery is External
+  22   3   0   0   0  #  320 colm_b in left_galery is External
+  22   4   0   0   0  #  321 fac_b in left_galery is External
+  22   5   0   0   0  #  322 colm_c in left_galery is External
+  22   6   0   0   0  #  323 fac_c in left_galery is External
+  22   7   3  23  12  #  324 to_pub in left_galery to to_left in lobby
+  22   8   3  16   1  #  325 to_a3_hall in left_galery to to_walkway in A3_hall
+  22   9   3  15   1  #  326 to_a3_bath in left_galery to to_walk in A3_bath
+  22  10   1   0   0  #  327 chase_c in left_galery to Identical environment
+  22  11   3  14   1  #  328 to_a3_kit in left_galery to to_walkway in A3_kitchen
+  22  12   1   0   0  #  329 chase_b in left_galery to Identical environment
+  22  13   3  11   1  #  330 ti_a2_kit in left_galery to to_walkway in A2_kitchen
+  22  14   1   0   0  #  331 chace_a in left_galery to Identical environment
+  22  15   3  10   1  #  332 to_a2_bath in left_galery to to_walk in A2_bath
+  22  16   3   9   2  #  333 to_a2_hall in left_galery to to_walkway in A2_hall
+  22  17   1   0   0  #  334 chase in left_galery to Identical environment
+  22  18   3   5   3  #  335 to_a1_bath in left_galery to to_walkway in A1_bath
+  22  19   3   4   4  #  336 to_a1_hall in left_galery to to_walk in A1_hall
+  22  20   1   0   0  #  337 filler in left_galery to Identical environment
+  22  21   3   1   5  #  338 to_stair in left_galery to to_walkway in stair_left
+  22  22   1   0   0  #  339 walk_upper in left_galery to Identical environment
+  22  23   1   0   0  #  340 walf_lower in left_galery to Identical environment
+  22  24   0   0   0  #  341 glaze_a in left_galery is External
+  22  25   0   0   0  #  342 glaze_b in left_galery is External
+  22  26   0   0   0  #  343 glaze_c in left_galery is External
+  22  27   3   1  13  #  344 door_a in left_galery to door_a in stair_left
+  22  28   3   4  14  #  345 door_a in left_galery to door_a in A1_hall
+  22  29   3  16  17  #  346 ext_door in left_galery to ext_door in A3_hall
+  22  30   3   9  14  #  347 door_a2_hall in left_galery to door_a in A2_hall
+  22  31   3  23  17  #  348 door_pub in left_galery to door_pub in lobby
+  22  32   3   5   9  #  349 frame_batha in left_galery to frame_batha in A1_bath
+  22  33   3   5  10  #  350 gla_bath_a1 in left_galery to gla_bath_a1 in A1_bath
+  22  34   3   5  11  #  351 A1_ba_noPIR in left_galery to A1_ba_noPIR in A1_bath
+  22  35   3  10   9  #  352 A2_bframe in left_galery to frame in A2_bath
+  22  36   3  10  11  #  353 A2_ba_glz in left_galery to A2_ba_glz in A2_bath
+  22  37   3  10  12  #  354 to_walk_noPI in left_galery to to_walk_noPI in A2_bath
+  22  38   3  11  13  #  355 frame_A2_kit in left_galery to frame_A2_kit in A2_kitchen
+  22  39   3  11  15  #  356 A2_ki_glass in left_galery to A2_ki_glass in A2_kitchen
+  22  40   3  11  16  #  357 A2_k_noPI in left_galery to to_walk_noPI in A2_kitchen
+  22  41   3  14  14  #  358 A3_ki_frame in left_galery to A3_ki_frame in A3_kitchen
+  22  42   3  14  15  #  359 A3_ki_glass in left_galery to A3_ki_glass in A3_kitchen
+  22  43   3  15  10  #  360 A3_ba_frame in left_galery to A3_ba_frame in A3_bath
+  22  44   3  15  11  #  361 A3_ba_glass in left_galery to A3_ba_glass in A3_bath
+  22  45   0   0   0  #  362 fac_a_span in left_galery is External
+  22  46   0   0   0  #  363 fac_b_span in left_galery is External
+  22  47   0   0   0  #  364 fac_c_span in left_galery is External
+  22  48   3  15  12  #  365 A3_ba_noPIR in left_galery to A3_ba_noPIR in A3_bath
+  22  49   3  14  16  #  366 A3_kit_noPIR in left_galery to A3_ki_noPIR in A3_kitchen
+  23   1   0   0   0  #  367 colm_c in lobby is External
+  23   2   0   0   0  #  368 facade in lobby is External
+  23   3   3  29   2  #  369 to_right in lobby to to_right in right_wlk
+  23   4   3  24   9  #  370 to_a4_hall in lobby to to_pub in A4_hall
+  23   5   3  27   9  #  371 to_a4_bed in lobby to to_pub in A4_bedroom
+  23   6   3  20   3  #  372 to-refuse_a in lobby to to_chase in refuse
+  23   7   3  20   2  #  373 to_refuse_b in lobby to to_public in refuse
+  23   8   3  21   3  #  374 to_lift_a in lobby to to_pub_c in lifts
+  23   9   3  21   2  #  375 to_lift_b in lobby to to_pub_b in lifts
+  23  10   3  21   1  #  376 to_lift_c in lobby to to_pub_a in lifts
+  23  11   1   0   0  #  377 to_DR in lobby to Identical environment
+  23  12   3  22   7  #  378 to_left in lobby to to_pub in left_galery
+  23  13   1   0   0  #  379 lobby_ceil in lobby to Identical environment
+  23  14   1   0   0  #  380 lobby_floor in lobby to Identical environment
+  23  15   3  29   1  #  381 door_a in lobby to door_a in right_wlk
+  23  16   0   0   0  #  382 glaze_a in lobby is External
+  23  17   3  22  31  #  383 door_pub in lobby to door_pub in left_galery
+  23  18   3  21  13  #  384 door_lift_a in lobby to door_a in lifts
+  23  19   3  21  14  #  385 door_b in lobby to door_b in lifts
+  23  20   3  20  10  #  386 door_refuse in lobby to door_a in refuse
+  23  21   0   0   0  #  387 fac_spand in lobby is External
+  24   1   3  29   3  #  388 to_walk in A4_hall to to_walk in right_wlk
+  24   2   3  25   6  #  389 to_bath_a in A4_hall to to_hall_b in A4_bath
+  24   3   3  25   5  #  390 to_bath_b in A4_hall to to_hall_a in A4_bath
+  24   4   1   0   0  #  391 to_linen in A4_hall to Identical environment
+  24   5   3  26   7  #  392 to_kitchen in A4_hall to to_hall_a in A4_kitchen
+  24   6   3  28   1  #  393 to_liv in A4_hall to to_hall in A4_lounge
+  24   7   1   0   0  #  394 to_wardrobe in A4_hall to Identical environment
+  24   8   3  27   1  #  395 to_bed in A4_hall to to_hall in A4_bedroom
+  24   9   3  23   4  #  396 to_pub in A4_hall to to_a4_hall in lobby
+  24  10   1   0   0  #  397 A4_hall_ceil in A4_hall to Identical environment
+  24  11   1   0   0  #  398 A4_hall_flr in A4_hall to Identical environment
+  24  12   3  29   4  #  399 door_a in A4_hall to door_a4_hall in right_wlk
+  24  13   3  25  10  #  400 door_b in A4_hall to door_b in A4_bath
+  24  14   1   0   0  #  401 door_c in A4_hall to Identical environment
+  24  15   3  26  14  #  402 door_d in A4_hall to door_d in A4_kitchen
+  24  16   3  28  14  #  403 door_e in A4_hall to door_e in A4_lounge
+  24  17   3  27  12  #  404 door_f in A4_hall to door_a in A4_bedroom
+  25   1   3  29  34  #  405 to_walk in A4_bath to A4_bath_fac in right_wlk
+  25   2   1  -1   0  #  406 to_chase in A4_bath to Similar +- -1C &    0 W rad
+  25   3   1   0   0  #  407 to_linen_a in A4_bath to Identical environment
+  25   4   1   0   0  #  408 to_linen_b in A4_bath to Identical environment
+  25   5   3  24   3  #  409 to_hall_a in A4_bath to to_bath_b in A4_hall
+  25   6   3  24   2  #  410 to_hall_b in A4_bath to to_bath_a in A4_hall
+  25   7   1   0   0  #  411 A4_bath_ceil in A4_bath to Identical environment
+  25   8   1   0   0  #  412 A4_bath_flr in A4_bath to Identical environment
+  25   9   3  29  35  #  413 A4_ba_frame in A4_bath to A4_ba_frame in right_wlk
+  25  10   3  24  13  #  414 door_b in A4_bath to door_b in A4_hall
+  25  11   3  29  36  #  415 A4_ba_glass in A4_bath to A4_ba_glass in right_wlk
+  25  12   3  29  37  #  416 A4_ba_noPIR in A4_bath to A4_ba_noPIR in right_wlk
+  26   1   3  29  38  #  417 to_walk in A4_kitchen to A4_ki_fac in right_wlk
+  26   2   3  29   5  #  418 to_walk_b in A4_kitchen to to_walk_b in right_wlk
+  26   3   3  40   2  #  419 to_a5kit_a in A4_kitchen to to_lard in A5_kitchen
+  26   4   3  40   3  #  420 to_a5_kit_b in A4_kitchen to to_a3_kit in A5_kitchen
+  26   5   1   0   0  #  421 to_liv_st in A4_kitchen to Identical environment
+  26   6   1   0   0  #  422 to_store in A4_kitchen to Identical environment
+  26   7   3  24   5  #  423 to_hall_a in A4_kitchen to to_kitchen in A4_hall
+  26   8   1   0   0  #  424 to_linen_a in A4_kitchen to Identical environment
+  26   9   1   0   0  #  425 to_linen_b in A4_kitchen to Identical environment
+  26  10   1  -1   0  #  426 to_chase in A4_kitchen to Similar +- -1C &    0 W rad
+  26  11   1   0   0  #  427 A4_kit_ceil in A4_kitchen to Identical environment
+  26  12   1   0   0  #  428 A4_kit_flr in A4_kitchen to Identical environment
+  26  13   3  29  39  #  429 A4_ki_frame in A4_kitchen to A4_ki_frame in right_wlk
+  26  14   3  24  15  #  430 door_d in A4_kitchen to door_d in A4_hall
+  26  15   3  29  40  #  431 A4_ki_glass in A4_kitchen to A4_ki_glass in right_wlk
+  26  16   3  29  41  #  432 A4_ki_noPIR in A4_kitchen to A4_ki_noPIR in right_wlk
+  27   1   3  24   8  #  433 to_hall in A4_bedroom to to_bed in A4_hall
+  27   2   1   0   0  #  434 to_wardr_a in A4_bedroom to Identical environment
+  27   3   1   0   0  #  435 to_wardr_b in A4_bedroom to Identical environment
+  27   4   3  28   7  #  436 to_lliv in A4_bedroom to to_bed in A4_lounge
+  27   5   1   0   0  #  437 struc in A4_bedroom to Identical environment
+  27   6   3  47   1  #  438 facade in A4_bedroom to facade in A4_balc
+  27   7   3  19   3  #  439 to_dry in A4_bedroom to to_A4_bed in drying
+  27   8   3  20   4  #  440 to_refuse in A4_bedroom to to_a4_bed in refuse
+  27   9   3  23   5  #  441 to_pub in A4_bedroom to to_a4_bed in lobby
+  27  10   1   0   0  #  442 A4_bed_ceil in A4_bedroom to Identical environment
+  27  11   1   0   0  #  443 A4_bed_flr in A4_bedroom to Identical environment
+  27  12   3  24  17  #  444 door_a in A4_bedroom to door_f in A4_hall
+  27  13   1   0   0  #  445 door_b in A4_bedroom to Identical environment
+  27  14   3  47   2  #  446 A4_be_frame in A4_bedroom to A4_be_frame in A4_balc
+  27  15   3  47   3  #  447 A4_be_glass in A4_bedroom to A4_be_glass in A4_balc
+  28   1   3  24   6  #  448 to_hall in A4_lounge to to_liv in A4_hall
+  28   2   1   0   0  #  449 to_wardr_a in A4_lounge to Identical environment
+  28   3   1   0   0  #  450 to_ward_b in A4_lounge to Identical environment
+  28   4   3  42   5  #  451 to_a6_liv in A4_lounge to to_a3_liv in A5_living
+  28   5   0   0   0  #  452 facade in A4_lounge is External
+  28   6   3  47   4  #  453 to_balc in A4_lounge to to_balc in A4_balc
+  28   7   3  27   4  #  454 to_bed in A4_lounge to to_lliv in A4_bedroom
+  28   8   1   0   0  #  455 to_wardr_c in A4_lounge to Identical environment
+  28   9   1   0   0  #  456 A4_liv_ceil in A4_lounge to Identical environment
+  28  10   1   0   0  #  457 A4_liv_flr in A4_lounge to Identical environment
+  28  11   3  47   5  #  458 door_a in A4_lounge to door_a in A4_balc
+  28  12   1   0   0  #  459 door_b in A4_lounge to Identical environment
+  28  13   0   0   0  #  460 A4_liv_frame in A4_lounge is External
+  28  14   3  24  16  #  461 door_e in A4_lounge to door_e in A4_hall
+  28  15   0   0   0  #  462 A4_li_glass in A4_lounge is External
+  29   1   3  23  15  #  463 door_a in right_wlk to door_a in lobby
+  29   2   3  23   3  #  464 to_right in right_wlk to to_right in lobby
+  29   3   3  24   1  #  465 to_walk in right_wlk to to_walk in A4_hall
+  29   4   3  24  12  #  466 door_a4_hall in right_wlk to door_a in A4_hall
+  29   5   3  26   2  #  467 to_walk_b in right_wlk to to_walk_b in A4_kitchen
+  29   6   0   0   0  #  468 facade in right_wlk is External
+  29   7   1   0   0  #  469 Base in right_wlk to Identical environment
+  29   8   1   0   0  #  470 chase in right_wlk to Identical environment
+  29   9   1   0   0  #  471 Top in right_wlk to Identical environment
+  29  10   1   0   0  #  472 filler in right_wlk to Identical environment
+  29  11   3  30  13  #  473 door_rst in right_wlk to door_a in stair_right
+  29  12   3  30   5  #  474 to_walkway in right_wlk to to_walkway in stair_right
+  29  13   3  33   3  #  475 to_walk_a6 in right_wlk to to_walk in A6_hall
+  29  14   3  38   2  #  476 to_walk_A5_h in right_wlk to to_walkway in A5_hall
+  29  15   0   0   0  #  477 col_b in right_wlk is External
+  29  16   0   0   0  #  478 col_d in right_wlk is External
+  29  17   0   0   0  #  479 col_e in right_wlk is External
+  29  18   1   0   0  #  480 fill_a in right_wlk to Identical environment
+  29  19   1   0   0  #  481 fill_b in right_wlk to Identical environment
+  29  20   1   0   0  #  482 fill_c in right_wlk to Identical environment
+  29  21   1   0   0  #  483 fill_d in right_wlk to Identical environment
+  29  22   3  33  10  #  484 door_a6 in right_wlk to door_a in A6_hall
+  29  23   1   0   0  #  485 base_right in right_wlk to Identical environment
+  29  24   1   0   0  #  486 ceil_right in right_wlk to Identical environment
+  29  25   0   0   0  #  487 fac_b_c in right_wlk is External
+  29  26   0   0   0  #  488 fac_d_e in right_wlk is External
+  29  27   3  38  14  #  489 door_A5 in right_wlk to door_a in A5_hall
+  29  28   0   0   0  #  490 fac_a_spand in right_wlk is External
+  29  29   0   0   0  #  491 fac_a_glaz in right_wlk is External
+  29  30   0   0   0  #  492 fac_bc_span in right_wlk is External
+  29  31   0   0   0  #  493 fac_b_c_glaz in right_wlk is External
+  29  32   0   0   0  #  494 fac_de_spand in right_wlk is External
+  29  33   0   0   0  #  495 fac_de_glas in right_wlk is External
+  29  34   3  25   1  #  496 A4_bath_fac in right_wlk to to_walk in A4_bath
+  29  35   3  25   9  #  497 A4_ba_frame in right_wlk to A4_ba_frame in A4_bath
+  29  36   3  25  11  #  498 A4_ba_glass in right_wlk to A4_ba_glass in A4_bath
+  29  37   3  25  12  #  499 A4_ba_noPIR in right_wlk to A4_ba_noPIR in A4_bath
+  29  38   3  26   1  #  500 A4_ki_fac in right_wlk to to_walk in A4_kitchen
+  29  39   3  26  13  #  501 A4_ki_frame in right_wlk to A4_ki_frame in A4_kitchen
+  29  40   3  26  15  #  502 A4_ki_glass in right_wlk to A4_ki_glass in A4_kitchen
+  29  41   3  26  16  #  503 A4_ki_noPIR in right_wlk to A4_ki_noPIR in A4_kitchen
+  29  42   3  40   1  #  504 A5_ki_fac in right_wlk to to_walkway in A5_kitchen
+  29  43   3  40  13  #  505 A5_ki_frame in right_wlk to A5_ki_frame in A5_kitchen
+  29  44   3  40  15  #  506 A5_ki_glass in right_wlk to A5_ki_glass in A5_kitchen
+  29  45   3  39   1  #  507 A5_ba_fac in right_wlk to A5_ba_fac in A5_bath
+  29  46   3  39   9  #  508 frame in right_wlk to frame in A5_bath
+  29  47   3  39  11  #  509 A5_ba_glass in right_wlk to A5_ba_glass in A5_bath
+  29  48   3  39  12  #  510 A5_ba_noPIR in right_wlk to A5_ba_noPIR in A5_bath
+  29  49   3  34   3  #  511 A6_ba_fac in right_wlk to A6_ba_fac in A6_bath
+  29  50   3  34   9  #  512 A6_ba_frame in right_wlk to A6_ba_frame in A6_bath
+  29  51   3  34  10  #  513 A6_ba_glass in right_wlk to A6_ba_glass in A6_bath
+  29  52   3  34  11  #  514 A6_ba_no_PIR in right_wlk to A6_ba_no_PIR in A6_bath
+  30   1   0   0   0  #  515 end_facade in stair_right is External
+  30   2   0   0   0  #  516 fac_a in stair_right is External
+  30   3   0   0   0  #  517 fac_b in stair_right is External
+  30   4   0   0   0  #  518 fac_c in stair_right is External
+  30   5   3  29  12  #  519 to_walkway in stair_right to to_walkway in right_wlk
+  30   6   3  33   2  #  520 to_hall in stair_right to to_stair in A6_hall
+  30   7   1   0   0  #  521 to_wardr in stair_right to Identical environment
+  30   8   3  31   4  #  522 to_br2_a in stair_right to to_stair_a in A6_bed2
+  30   9   3  31   3  #  523 to_br2_b in stair_right to to_stair_b in A6_bed2
+  30  10   3  31   2  #  524 to_br2_c in stair_right to to_stair_c in A6_bed2
+  30  11   1   0   0  #  525 up_platf in stair_right to Identical environment
+  30  12   1   0   0  #  526 platform in stair_right to Identical environment
+  30  13   3  29  11  #  527 door_a in stair_right to door_rst in right_wlk
+  30  14   0   0   0  #  528 frame in stair_right is External
+  30  15   1   0   0  #  529 landing in stair_right to Identical environment
+  30  16   1   0   0  #  530 up_landing in stair_right to Identical environment
+  30  17   1   0   0  #  531 stair_a in stair_right to Identical environment
+  30  18   1   0   0  #  532 stair_b in stair_right to Identical environment
+  30  19   1   0   0  #  533 stair_au in stair_right to Identical environment
+  30  20   1   0   0  #  534 stair_bup in stair_right to Identical environment
+  30  21   0   0   0  #  535 stair_glaze in stair_right is External
+  31   1   0   0   0  #  536 facade in A6_bed2 is External
+  31   2   3  30  10  #  537 to_stair_c in A6_bed2 to to_br2_c in stair_right
+  31   3   3  30   9  #  538 to_stair_b in A6_bed2 to to_br2_b in stair_right
+  31   4   3  30   8  #  539 to_stair_a in A6_bed2 to to_br2_a in stair_right
+  31   5   1   0   0  #  540 to_wardr_a in A6_bed2 to Identical environment
+  31   6   1   0   0  #  541 to_wardr_b in A6_bed2 to Identical environment
+  31   7   3  33  19  #  542 to_hall in A6_bed2 to br2_to_hall in A6_hall
+  31   8   3  32   6  #  543 to_lounge in A6_bed2 to to_br2 in A6_bed1
+  31   9   1   0   0  #  544 ro_struc in A6_bed2 to Identical environment
+  31  10   3  48   3  #  545 to_balcony in A6_bed2 to to_balcony in A6_balc
+  31  11   0   0   0  #  546 fac_fill in A6_bed2 is External
+  31  12   1   0   0  #  547 A1_bed_ceil in A6_bed2 to Identical environment
+  31  13   1   0   0  #  548 A1_bed2_flr in A6_bed2 to Identical environment
+  31  14   1   0   0  #  549 door_a in A6_bed2 to Identical environment
+  31  15   3  33  18  #  550 door_b in A6_bed2 to door_b2 in A6_hall
+  31  16   0   0   0  #  551 A6_be_frame in A6_bed2 is External
+  31  17   0   0   0  #  552 A6_be_glass in A6_bed2 is External
+  32   1   1   0   0  #  553 struc in A6_bed1 to Identical environment
+  32   2   3  48   4  #  554 fac_struc in A6_bed1 to fac_struc in A6_balc
+  32   3   3  48   5  #  555 facade in A6_bed1 to facade in A6_balc
+  32   4   3  48   6  #  556 facade_strb in A6_bed1 to facade_strb in A6_balc
+  32   5   1   0   0  #  557 struc_b in A6_bed1 to Identical environment
+  32   6   3  31   8  #  558 to_br2 in A6_bed1 to to_lounge in A6_bed2
+  32   7   3  33  14  #  559 to_hall in A6_bed1 to to_hall in A6_hall
+  32   8   3  37   2  #  560 to_lounge_a in A6_bed1 to to_br1_a in A6_living
+  32   9   3  37   1  #  561 to_lounge_b in A6_bed1 to to_br1 in A6_living
+  32  10   1   0   0  #  562 A1_bed1_ceil in A6_bed1 to Identical environment
+  32  11   1   0   0  #  563 A1_bed1flr in A6_bed1 to Identical environment
+  32  12   3  33  13  #  564 door_a in A6_bed1 to door_br1 in A6_hall
+  32  13   3  48   7  #  565 A6_be_frame in A6_bed1 to A6_be_frame in A6_balc
+  32  14   3  48   8  #  566 A6_be_glass in A6_bed1 to A6_be_glass in A6_balc
+  33   1   1   0   0  #  567 to_wardr in A6_hall to Identical environment
+  33   2   3  30   6  #  568 to_stair in A6_hall to to_hall in stair_right
+  33   3   3  29  13  #  569 to_walk in A6_hall to to_walk_a6 in right_wlk
+  33   4   3  34   2  #  570 to_bath in A6_hall to to_halla in A6_bath
+  33   5   3  34   1  #  571 to_bath_b in A6_hall to to_hallb in A6_bath
+  33   6   3  36   1  #  572 to_kitch in A6_hall to to_hall in A6_kitchen
+  33   7   3  37   3  #  573 to_lounge in A6_hall to to_hall in A6_living
+  33   8   1   0   0  #  574 A1_hall_ceil in A6_hall to Identical environment
+  33   9   1   0   0  #  575 A1_hall_flr in A6_hall to Identical environment
+  33  10   3  29  22  #  576 door_a in A6_hall to door_a6 in right_wlk
+  33  11   3  34   8  #  577 door_b in A6_hall to door_a in A6_bath
+  33  12   3  37  13  #  578 door_d in A6_hall to door_a in A6_living
+  33  13   3  32  12  #  579 door_br1 in A6_hall to door_a in A6_bed1
+  33  14   3  32   7  #  580 to_hall in A6_hall to to_hall in A6_bed1
+  33  15   3  35   6  #  581 to_hall_a in A6_hall to to_hall_a in A6_store
+  33  16   3  35   7  #  582 to_hall_b in A6_hall to to_hall_b in A6_store
+  33  17   3  35  10  #  583 door_sto in A6_hall to door_a in A6_store
+  33  18   3  31  15  #  584 door_b2 in A6_hall to door_b in A6_bed2
+  33  19   3  31   7  #  585 br2_to_hall in A6_hall to to_hall in A6_bed2
+  34   1   3  33   5  #  586 to_hallb in A6_bath to to_bath_b in A6_hall
+  34   2   3  33   4  #  587 to_halla in A6_bath to to_bath in A6_hall
+  34   3   3  29  49  #  588 A6_ba_fac in A6_bath to A6_ba_fac in right_wlk
+  34   4   1  -1   0  #  589 to_chase in A6_bath to Similar +- -1C &    0 W rad
+  34   5   3  35   1  #  590 to_store in A6_bath to to_bath in A6_store
+  34   6   1   0   0  #  591 A1_bath_ceil in A6_bath to Identical environment
+  34   7   1   0   0  #  592 A1_bath_flr in A6_bath to Identical environment
+  34   8   3  33  11  #  593 door_a in A6_bath to door_b in A6_hall
+  34   9   3  29  50  #  594 A6_ba_frame in A6_bath to A6_ba_frame in right_wlk
+  34  10   3  29  51  #  595 A6_ba_glass in A6_bath to A6_ba_glass in right_wlk
+  34  11   3  29  52  #  596 A6_ba_no_PIR in A6_bath to A6_ba_no_PIR in right_wlk
+  35   1   3  34   5  #  597 to_bath in A6_store to to_store in A6_bath
+  35   2   1  -1   0  #  598 to_chase in A6_store to Similar +- -1C &    0 W rad
+  35   3   1   0   0  #  599 to_A2_hall in A6_store to Identical environment
+  35   4   3  41   7  #  600 to_A2_br in A6_store to to_a1_lin in A5_bed
+  35   5   3  36   2  #  601 to_kitch in A6_store to to_store in A6_kitchen
+  35   6   3  33  15  #  602 to_hall_a in A6_store to to_hall_a in A6_hall
+  35   7   3  33  16  #  603 to_hall_b in A6_store to to_hall_b in A6_hall
+  35   8   1   0   0  #  604 A1_store_cei in A6_store to Identical environment
+  35   9   1   0   0  #  605 A1_store_flr in A6_store to Identical environment
+  35  10   3  33  17  #  606 door_a in A6_store to door_sto in A6_hall
+  36   1   3  33   6  #  607 to_hall in A6_kitchen to to_kitch in A6_hall
+  36   2   3  35   5  #  608 to_store in A6_kitchen to to_kitch in A6_store
+  36   3   3  41   6  #  609 to_A2_bed in A6_kitchen to to_a1_kit in A5_bed
+  36   4   3  46   6  #  610 to_balc in A6_kitchen to A6_to_balc in A5_balc
+  36   5   0   0   0  #  611 bk_facade in A6_kitchen is External
+  36   6   3  37   6  #  612 to_liv_a in A6_kitchen to to_larder in A6_living
+  36   7   3  37   5  #  613 to_liv_b in A6_kitchen to to_kit_b in A6_living
+  36   8   3  37   4  #  614 to_liv_c in A6_kitchen to to_kit_a in A6_living
+  36   9   1   0   0  #  615 A1_kit_ceil in A6_kitchen to Identical environment
+  36  10   1   0   0  #  616 A1_kit_flr in A6_kitchen to Identical environment
+  36  11   3  37  14  #  617 door_a in A6_kitchen to door_b in A6_living
+  36  12   0   0   0  #  618 A6_ki_frame in A6_kitchen is External
+  36  13   0   0   0  #  619 A6_ki_glass in A6_kitchen is External
+  36  14   0   0   0  #  620 extract in A6_kitchen is External
+  37   1   3  32   9  #  621 to_br1 in A6_living to to_lounge_b in A6_bed1
+  37   2   3  32   8  #  622 to_br1_a in A6_living to to_lounge_a in A6_bed1
+  37   3   3  33   7  #  623 to_hall in A6_living to to_lounge in A6_hall
+  37   4   3  36   8  #  624 to_kit_a in A6_living to to_liv_c in A6_kitchen
+  37   5   3  36   7  #  625 to_kit_b in A6_living to to_liv_b in A6_kitchen
+  37   6   3  36   6  #  626 to_larder in A6_living to to_liv_a in A6_kitchen
+  37   7   0   0   0  #  627 bk_facade in A6_living is External
+  37   8   0   0   0  #  628 end_facade in A6_living is External
+  37   9   3  48   2  #  629 to_balc in A6_living to to_balc in A6_balc
+  37  10   1   0   0  #  630 struc in A6_living to Identical environment
+  37  11   0   0   0  #  631 A1_liv_ceil in A6_living is External
+  37  12   1   0   0  #  632 A1_liv_flr in A6_living to Identical environment
+  37  13   3  33  12  #  633 door_a in A6_living to door_d in A6_hall
+  37  14   3  36  11  #  634 door_b in A6_living to door_a in A6_kitchen
+  37  15   3  48   1  #  635 door_c in A6_living to door_c in A6_balc
+  37  16   0   0   0  #  636 A6_li_frame in A6_living is External
+  37  17   0   0   0  #  637 A6_li_glass in A6_living is External
+  38   1   1  -1   0  #  638 to_chase in A5_hall to Similar +- -1C &    0 W rad
+  38   2   3  29  14  #  639 to_walkway in A5_hall to to_walk_A5_h in right_wlk
+  38   3   3  39   6  #  640 to_bath_a in A5_hall to to_hall_b in A5_bath
+  38   4   3  39   5  #  641 to_bath_b in A5_hall to to_hall_a in A5_bath
+  38   5   1   0   0  #  642 to_store in A5_hall to Identical environment
+  38   6   3  40   6  #  643 to_kitchen in A5_hall to to_hall in A5_kitchen
+  38   7   1   0   0  #  644 to_wardr in A5_hall to Identical environment
+  38   8   3  42   2  #  645 to_living in A5_hall to to_hall in A5_living
+  38   9   1   0   0  #  646 to_br_ward in A5_hall to Identical environment
+  38  10   3  41   1  #  647 to_bedroom in A5_hall to to_hall in A5_bed
+  38  11   1   0   0  #  648 to_A1_store in A5_hall to Identical environment
+  38  12   1   0   0  #  649 A2_hall_ceil in A5_hall to Identical environment
+  38  13   1   0   0  #  650 A2_hall_flr in A5_hall to Identical environment
+  38  14   3  29  27  #  651 door_a in A5_hall to door_A5 in right_wlk
+  38  15   3  39  10  #  652 door_b in A5_hall to door_b in A5_bath
+  38  16   1   0   0  #  653 door_c in A5_hall to Identical environment
+  38  17   3  40  14  #  654 door_d in A5_hall to door_d in A5_kitchen
+  38  18   3  42  11  #  655 door_e in A5_hall to door_a in A5_living
+  38  19   3  41  11  #  656 door_f in A5_hall to door_a in A5_bed
+  39   1   3  29  45  #  657 A5_ba_fac in A5_bath to A5_ba_fac in right_wlk
+  39   2   1  -1   0  #  658 to_chase in A5_bath to Similar +- -1C &    0 W rad
+  39   3   1   0   0  #  659 to_store_a in A5_bath to Identical environment
+  39   4   1   0   0  #  660 to_store_b in A5_bath to Identical environment
+  39   5   3  38   4  #  661 to_hall_a in A5_bath to to_bath_b in A5_hall
+  39   6   3  38   3  #  662 to_hall_b in A5_bath to to_bath_a in A5_hall
+  39   7   1   0   0  #  663 A2_bath_ceil in A5_bath to Identical environment
+  39   8   1   0   0  #  664 A2_bath_flr in A5_bath to Identical environment
+  39   9   3  29  46  #  665 frame in A5_bath to frame in right_wlk
+  39  10   3  38  15  #  666 door_b in A5_bath to door_b in A5_hall
+  39  11   3  29  47  #  667 A5_ba_glass in A5_bath to A5_ba_glass in right_wlk
+  39  12   3  29  48  #  668 A5_ba_noPIR in A5_bath to A5_ba_noPIR in right_wlk
+  40   1   3  29  42  #  669 to_walkway in A5_kitchen to A5_ki_fac in right_wlk
+  40   2   3  26   3  #  670 to_lard in A5_kitchen to to_a5kit_a in A4_kitchen
+  40   3   3  26   4  #  671 to_a3_kit in A5_kitchen to to_a5_kit_b in A4_kitchen
+  40   4   1   0   0  #  672 to_wardr in A5_kitchen to Identical environment
+  40   5   1   0   0  #  673 to_store in A5_kitchen to Identical environment
+  40   6   3  38   6  #  674 to_hall in A5_kitchen to to_kitchen in A5_hall
+  40   7   1   0   0  #  675 to_linen in A5_kitchen to Identical environment
+  40   8   1   0   0  #  676 to_linen_b in A5_kitchen to Identical environment
+  40   9   1  -1   0  #  677 to_chase in A5_kitchen to Similar +- -1C &    0 W rad
+  40  10   1   0   0  #  678 A2_kit_ceil in A5_kitchen to Identical environment
+  40  11   1   0   0  #  679 A2_kit_flr in A5_kitchen to Identical environment
+  40  12   1   0   0  #  680 door_a in A5_kitchen to Identical environment
+  40  13   3  29  43  #  681 A5_ki_frame in A5_kitchen to A5_ki_frame in right_wlk
+  40  14   3  38  17  #  682 door_d in A5_kitchen to door_d in A5_hall
+  40  15   3  29  44  #  683 A5_ki_glass in A5_kitchen to A5_ki_glass in right_wlk
+  41   1   3  38  10  #  684 to_hall in A5_bed to to_bedroom in A5_hall
+  41   2   1   0   0  #  685 to_store_a in A5_bed to Identical environment
+  41   3   1   0   0  #  686 to_store_b in A5_bed to Identical environment
+  41   4   3  42   8  #  687 to_liv in A5_bed to to_bed in A5_living
+  41   5   3  46   1  #  688 facade in A5_bed to facade in A5_balc
+  41   6   3  36   3  #  689 to_a1_kit in A5_bed to to_A2_bed in A6_kitchen
+  41   7   3  35   4  #  690 to_a1_lin in A5_bed to to_A2_br in A6_store
+  41   8   1   0   0  #  691 to_a1_sto in A5_bed to Identical environment
+  41   9   1   0   0  #  692 A2_bed_ceil in A5_bed to Identical environment
+  41  10   1   0   0  #  693 A2_bed_flr in A5_bed to Identical environment
+  41  11   3  38  19  #  694 door_a in A5_bed to door_f in A5_hall
+  41  12   1   0   0  #  695 door_b in A5_bed to Identical environment
+  41  13   1   0   0  #  696 door_c in A5_bed to Identical environment
+  41  14   3  46   2  #  697 A5_be_frame in A5_bed to A5_be_frame in A5_balc
+  41  15   3  46   3  #  698 A5_be_glass in A5_bed to A5_be_glass in A5_balc
+  42   1   1   0   0  #  699 to_wardr in A5_living to Identical environment
+  42   2   3  38   8  #  700 to_hall in A5_living to to_living in A5_hall
+  42   3   1   0   0  #  701 to_store_a in A5_living to Identical environment
+  42   4   1   0   0  #  702 to_store_b in A5_living to Identical environment
+  42   5   3  28   4  #  703 to_a3_liv in A5_living to to_a6_liv in A4_lounge
+  42   6   0   0   0  #  704 facade in A5_living is External
+  42   7   3  46   4  #  705 to_balc in A5_living to to_balc in A5_balc
+  42   8   3  41   4  #  706 to_bed in A5_living to to_liv in A5_bed
+  42   9   1   0   0  #  707 A2_liv_ceil in A5_living to Identical environment
+  42  10   1   0   0  #  708 A2_liv_flr in A5_living to Identical environment
+  42  11   3  38  18  #  709 door_a in A5_living to door_e in A5_hall
+  42  12   3  46   5  #  710 door_b in A5_living to door_b in A5_balc
+  42  13   0   0   0  #  711 A5_li_frame in A5_living is External
+  42  14   1   0   0  #  712 filler in A5_living to Identical environment
+  42  15   0   0   0  #  713 A5_li_glass in A5_living is External
+  43   1   3   2  10  #  714 to_balcony in A1_balc to to_balcony in A1_bed2
+  43   2   3   3   2  #  715 fac_struc in A1_balc to fac_struc in A1_bed1
+  43   3   3   3   3  #  716 facade in A1_balc to facade in A1_bed1
+  43   4   3   3   4  #  717 facade_strb in A1_balc to facade_strb in A1_bed1
+  43   5   3   3  13  #  718 frame in A1_balc to frame in A1_bed1
+  43   6   3   3  14  #  719 glaze in A1_balc to glaze in A1_bed1
+  43   7   3   8   9  #  720 to_balc in A1_balc to to_balc in A1_liv
+  43   8   3   8  15  #  721 door_c in A1_balc to door_c in A1_liv
+  43   9   1   0   0  #  722 A1_bal_floor in A1_balc to Identical environment
+  43  10   1   0   0  #  723 A1_bal_ceil in A1_balc to Identical environment
+  43  11   0   0   0  #  724 spandrel in A1_balc is External
+  43  12   0   0   0  #  725 bal_frame in A1_balc is External
+  43  13   0   0   0  #  726 bal_glass in A1_balc is External
+  44   1   3   7   4  #  727 to_balc in A2_balc to to_balc in A1_kitchen
+  44   2   3  12   5  #  728 facade in A2_balc to facade in A2_bed
+  44   3   3  12  14  #  729 A2_be_frame in A2_balc to A2_be_frame in A2_bed
+  44   4   3  12  15  #  730 A2_be_glass in A2_balc to A2_be_glass in A2_bed
+  44   5   3  13   7  #  731 liv_to_balc in A2_balc to to_balc in A2_living
+  44   6   3  13  12  #  732 door_b in A2_balc to door_b in A2_living
+  44   7   1   0   0  #  733 filler in A2_balc to Identical environment
+  44   8   1   0   0  #  734 A2_bal_floor in A2_balc to Identical environment
+  44   9   1   0   0  #  735 A2_bal_ceil in A2_balc to Identical environment
+  44  10   0   0   0  #  736 bal_frame in A2_balc is External
+  44  11   0   0   0  #  737 bal_spandr in A2_balc is External
+  44  12   0   0   0  #  738 bal_glass in A2_balc is External
+  45   1   3  18  14  #  739 balc_door in A3_balc to balc_door in A3_living
+  45   2   3  18   6  #  740 to_balc in A3_balc to to_balc in A3_living
+  45   3   3  17  13  #  741 A3_be_frame in A3_balc to A3_be_frame in A3_bedroom
+  45   4   3  17  14  #  742 A3_be_glass in A3_balc to A3_be_glass in A3_bedroom
+  45   5   3  17   6  #  743 facade in A3_balc to facade in A3_bedroom
+  45   6   3  19   6  #  744 to_balc_a3 in A3_balc to to_balc_a3 in drying
+  45   7   1   0   0  #  745 filler in A3_balc to Identical environment
+  45   8   1   0   0  #  746 A3_bal_base in A3_balc to Identical environment
+  45   9   1   0   0  #  747 A3_bal_ceil in A3_balc to Identical environment
+  45  10   0   0   0  #  748 fac_corner in A3_balc is External
+  45  11   0   0   0  #  749 bal_frame in A3_balc is External
+  45  12   0   0   0  #  750 bal_spand in A3_balc is External
+  45  13   0   0   0  #  751 bal_glass in A3_balc is External
+  46   1   3  41   5  #  752 facade in A5_balc to facade in A5_bed
+  46   2   3  41  14  #  753 A5_be_frame in A5_balc to A5_be_frame in A5_bed
+  46   3   3  41  15  #  754 A5_be_glass in A5_balc to A5_be_glass in A5_bed
+  46   4   3  42   7  #  755 to_balc in A5_balc to to_balc in A5_living
+  46   5   3  42  12  #  756 door_b in A5_balc to door_b in A5_living
+  46   6   3  36   4  #  757 A6_to_balc in A5_balc to to_balc in A6_kitchen
+  46   7   1   0   0  #  758 fill_a in A5_balc to Identical environment
+  46   8   1   0   0  #  759 A5_bal_top in A5_balc to Identical environment
+  46   9   1   0   0  #  760 A5_bal_base in A5_balc to Identical environment
+  46  10   0   0   0  #  761 A5_spandr in A5_balc is External
+  46  11   0   0   0  #  762 A5_bal_frame in A5_balc is External
+  46  12   0   0   0  #  763 A5_bal_glas in A5_balc is External
+  47   1   3  27   6  #  764 facade in A4_balc to facade in A4_bedroom
+  47   2   3  27  14  #  765 A4_be_frame in A4_balc to A4_be_frame in A4_bedroom
+  47   3   3  27  15  #  766 A4_be_glass in A4_balc to A4_be_glass in A4_bedroom
+  47   4   3  28   6  #  767 to_balc in A4_balc to to_balc in A4_lounge
+  47   5   3  28  11  #  768 door_a in A4_balc to door_a in A4_lounge
+  47   6   3  19   4  #  769 to_balc_a4 in A4_balc to to_balc_a4 in drying
+  47   7   1   0   0  #  770 fill_a in A4_balc to Identical environment
+  47   8   1   0   0  #  771 fill_b in A4_balc to Identical environment
+  47   9   1   0   0  #  772 A4_bal_base in A4_balc to Identical environment
+  47  10   1   0   0  #  773 A4_bal_top in A4_balc to Identical environment
+  47  11   0   0   0  #  774 A4_spandrel in A4_balc is External
+  47  12   0   0   0  #  775 A4_frame in A4_balc is External
+  47  13   0   0   0  #  776 A4_glass in A4_balc is External
+  48   1   3  37  15  #  777 door_c in A6_balc to door_c in A6_living
+  48   2   3  37   9  #  778 to_balc in A6_balc to to_balc in A6_living
+  48   3   3  31  10  #  779 to_balcony in A6_balc to to_balcony in A6_bed2
+  48   4   3  32   2  #  780 fac_struc in A6_balc to fac_struc in A6_bed1
+  48   5   3  32   3  #  781 facade in A6_balc to facade in A6_bed1
+  48   6   3  32   4  #  782 facade_strb in A6_balc to facade_strb in A6_bed1
+  48   7   3  32  13  #  783 A6_be_frame in A6_balc to A6_be_frame in A6_bed1
+  48   8   3  32  14  #  784 A6_be_glass in A6_balc to A6_be_glass in A6_bed1
+  48   9   1   0   0  #  785 A6_bal_top in A6_balc to Identical environment
+  48  10   1   0   0  #  786 A6_bal_base in A6_balc to Identical environment
+  48  11   0   0   0  #  787 A6_spandrel in A6_balc is External
+  48  12   0   0   0  #  788 A6_frame in A6_balc is External
+  48  13   0   0   0  #  789 A6_glass in A6_balc is External

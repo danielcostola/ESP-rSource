@@ -1,0 +1,71 @@
+*Constructions 2.1                              # thermophysical properties of A6_bath
+*date Mon Aug  5 17:58:40 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     3     0   0.91   0.91   0.50   0.50   0    #   1  to_hallb     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   2  to_halla     interior_siporex
+     6     1   0.91   0.91   0.70   0.50   0    #   3  A6_ba_fac    MSF_cav_wall_unfilled_i
+     3     0   0.91   0.91   0.50   0.50   0    #   4  to_chase     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   5  to_store     interior_siporex
+     5     0   0.91   0.90   0.50   0.40   0    #   6  A1_bath_ceil struc_ceil_to_floor
+     5     0   0.90   0.91   0.40   0.50   0    #   7  A1_bath_flr  struc_floor_to_ceil
+     1     0   0.90   0.90   0.65   0.65   0    #   8  door_a       door
+     5     2   0.90   0.90   0.80   0.80   0    #   9  A6_ba_frame  PVC_fr_1.8u
+     3     1   0.83   0.83   0.05   0.05   1    #  10  A6_ba_glass  dbl_glz
+     4     1   0.90   0.91   0.93   0.50   0    #  11  A6_ba_no_PIR MSF_cav_wall_no_PIR_inv
+# air gap layer positions and restances
+  3  0.180                                      # for A6_ba_fac
+  2  0.170  4  0.170                            # and for A6_ba_frame
+  2  0.170                                      # and for A6_ba_glass
+  3  0.180                                      # and for A6_ba_no_PIR
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   1   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   2   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #   3   1 light plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       3 AIR
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #       4 outer leaf brick
+     0.0280      32.0     837.0  0.0500   0   0.00 0.00000 0.00000  #       5 Swisslab PIR Urethane
+     0.5700    1300.0    1000.0  0.0100   0   0.00 0.00000 0.00000  #       6 Render External (UK)
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   4   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   5   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #   6   1 plastic tile
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       2 cement screed
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       4 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       5 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   7   1 dense plaster
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       4 cement screed
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #       5 plastic tile
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #   8   1 oak
+     0.1600    1380.0    1000.0  0.0030   0   0.00 0.00000 0.00000  #   9   1 PVC_pipe
+     0.0000       0.0       0.0  0.0080   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1700    1180.0    1470.0  0.0040   0   0.00 0.00000 0.00000  #       3 EDPM membrane
+     0.0000       0.0       0.0  0.0080   0   0.00 0.00000 0.00000  #       4 AIR
+     0.1600    1380.0    1000.0  0.0030   0   0.00 0.00000 0.00000  #       5 PVC_pipe
+     0.7600    2710.0     837.0  0.0060   0   0.00 0.00000 0.00000  #  10   1 plate glass
+     0.0000       0.0       0.0  0.0120   0   0.00 0.00000 0.00000  #       2 AIR
+     0.7600    2710.0     837.0  0.0060   0   0.00 0.00000 0.00000  #       3 plate glass
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #  11   1 light plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       3 AIR
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #       4 outer leaf brick
+*tmc YES                                        # optical properties:
+   3  DCF7671_06nb                              # layers in tmc type 1
+  0.611  0.583  0.534  0.384  0.170  0.760      # transmission @ 5 angles & visible tr.
+  0.157  0.172  0.185  0.201  0.202             # for each layer absorption @ 5 angles
+  0.001  0.002  0.003  0.004  0.005
+  0.117  0.124  0.127  0.112  0.077
+   0                                            # no alternative optics

@@ -1,0 +1,53 @@
+*Constructions 2.1                              # thermophysical properties of A6_store
+*date Mon Aug  5 17:02:00 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     3     0   0.91   0.91   0.50   0.50   0    #   1  to_bath      interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   2  to_chase     interior_siporex
+     4     0   0.91   0.91   0.50   0.50   0    #   3  to_A2_hall   struc wall between flats
+     4     0   0.91   0.91   0.50   0.50   0    #   4  to_A2_br     struc wall between flats
+     3     0   0.91   0.91   0.50   0.50   0    #   5  to_kitch     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   6  to_hall_a    interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   7  to_hall_b    interior_siporex
+     5     0   0.91   0.90   0.50   0.40   0    #   8  A1_store_cei struc_ceil_to_floor
+     5     0   0.90   0.91   0.40   0.50   0    #   9  A1_store_flr struc_floor_to_ceil
+     1     0   0.90   0.90   0.65   0.65   0    #  10  door_a       door
+# air gap layer positions and restances
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   1   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   2   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   3   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   4   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   5   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   6   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   7   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #   8   1 plastic tile
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       2 cement screed
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       4 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       5 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   9   1 dense plaster
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       4 cement screed
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #       5 plastic tile
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  10   1 oak
+*tmc NONE                                       # all surfaces are opaque
