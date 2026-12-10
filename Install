@@ -1105,6 +1105,11 @@ case $compiler in
    intel)     CFLAGS="$cINCLUDES $cDefType -save -zero $debug_flag $ExtendedDebugFlags";;
 esac
 
+# gcc 14+ rejects K&R-era C (implicit int etc.) unless an older standard is set.
+if [ "$compiler" = "GNU" ] && [ "`$CC -dumpversion | cut -d. -f1`" -ge 14 ] 2>/dev/null; then
+   CFLAGS="$CFLAGS -std=gnu89"
+fi
+
 # Add '-mms-bitfields' and '-mwindows' on Mingw+GTK
 if [ "$platform" = "mingw" ] && [ "$xLibs" = "GTK" ]; then
    CFLAGS="$CFLAGS -mwindows -mms-bitfields"
