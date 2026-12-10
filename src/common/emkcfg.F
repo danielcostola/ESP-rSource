@@ -231,6 +231,8 @@ C Calendar.
 C Solar data directive.
       common/CWEC_SOL/iSlr_half_hr_flg
       integer iSlr_half_hr_flg      ! 0 hour-centered; 1 half-hour centered
+      COMMON/SKYFLG/ISKYFL
+      integer ISKYFL
       
 C Indoor air humidity ratio handling.
       common/EVCOOL/iflgevapC(mcom) 
@@ -920,6 +922,12 @@ C Solar radiation handling and ground reflection models.
           call align_comment(48,tokens,comment,aligned_str)
           write(IFCFG,'(a)') aligned_str(1:lnblnk(aligned_str))
         endif
+        if(ISKYFL.ne.3)then
+          write(tokens,'(a,i3)') '*sky_diffuse ',ISKYFL
+          write(comment,'(a)') 'sky diffuse: 0 Klucher -1 isotropic'
+          call align_comment(48,tokens,comment,aligned_str)
+          write(IFCFG,'(a)') aligned_str(1:lnblnk(aligned_str))
+        endif
         WRITE(IFCFG,'(A,F6.1)',IOSTAT=IOS,ERR=2)  ! Site altitude.
      &    '*sitealt ',sitealt
 
@@ -1293,6 +1301,12 @@ C Simulation parameter presets and other simulation directives.
         else
           write(tokens,'(a,i2)') '*slr_half_hr ',iSlr_half_hr_flg
           write(comment,'(a)') 'solar data half-hour centred'
+          call align_comment(48,tokens,comment,aligned_str)
+          write(IFCFG,'(a)') aligned_str(1:lnblnk(aligned_str))
+        endif
+        if(ISKYFL.ne.3)then
+          write(tokens,'(a,i3)') '*sky_diffuse ',ISKYFL
+          write(comment,'(a)') 'sky diffuse: 0 Klucher -1 isotropic'
           call align_comment(48,tokens,comment,aligned_str)
           write(IFCFG,'(a)') aligned_str(1:lnblnk(aligned_str))
         endif

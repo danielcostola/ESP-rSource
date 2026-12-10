@@ -487,10 +487,9 @@ C based on time-step evaluation; if mixed then impl/expl = 0.5
       IMPEXP=3
       RATIMP=.5
 
-C Default solar treatment, solar ON, Perez model.
+C Default solar treatment, solar ON (sky model ISKYFL is set by ERSYS).
       ISOLAR=0
       iUserSolar = iSolar
-      ISKYFL=3
 
 C Default mass flow simulation iteration parameters are set in MFLWSU
 C Default fluid (air) flow simulation is once per zone timestep

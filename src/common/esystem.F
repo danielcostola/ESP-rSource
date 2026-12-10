@@ -431,6 +431,8 @@ C 'simulation toggles' menu.
 C iSlr_half_hr_flg value = 0 :hour-centered; =1 : half-hour centered.
       common/CWEC_SOL/iSlr_half_hr_flg
       integer iSlr_half_hr_flg,idty
+      COMMON/SKYFLG/ISKYFL  ! sky diffuse model (*sky_diffuse)
+      integer ISKYFL
 
 C Shading/insolation calculation mod.
       common/shad0/ISIcalc,icalcD,icalcM
@@ -590,6 +592,7 @@ C Initialise simulation toggle flags .
 C Set flag indicating that solar radiation data is hour-centered (default).
 C Variable will be reset if 'slr_half_hr' included in .cfg.
       iSlr_half_hr_flg = 0
+      ISKYFL = 3  ! Perez 1990 unless *sky_diffuse in .cfg
 
 C Set site altitude to 0m. This will be overwritten if it is included in .cfg.
       sitealt=0.0
@@ -841,6 +844,8 @@ C Range checking.
       elseif(WORD(1:12).eq.'*slr_half_hr')then ! Solar radiation (half-hour data) flag.
         call egetwi(loutstr,k,iSlr_half_hr_flg,0,1,'W',
      &    'solar half-hour flag',IER)
+      elseif(WORD(1:12).eq.'*sky_diffuse')then
+        call egetwi(loutstr,k,ISKYFL,-1,3,'W','sky diffuse model',IER)
       elseif(WORD(1:9).eq.'*contents')then
         CALL EGETRM(LOUTSTR,K,lmodelqa,'W','model contents',IER)
       elseif(loutstr(1:6).eq.'*notes')then
