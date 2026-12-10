@@ -10,22 +10,22 @@ shading_fraction description_here
 *filters
    0   0   0 X # Occupancy, ROC, anchors
 *metlist
-*data    25    1    7   16    1 -104   10    2
+*data    25    1    7   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-1 ExSolAb
-*data    25    2    7   16    1 -104   10    2
+*data    25    2    7   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-2 ExSolAb
-*data    25    3    7   16    1 -104   10    2
+*data    25    3    7   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-3 ExSolAb
-*data    25    4    1   16    1 -104   10    2
+*data    25    4    1   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-4 ExSolAb
-*data    25    3    8   16    1 -104   10    2
+*data    25    3    8   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-5 ExSolAb
-*data    25    5    2   16    1 -104   10    2
+*data    25    5    2   17    1 -104   10    2
 *slab Surface solar abs outside (W)   
 *glab test-6 ExSolAb
 *end 
