@@ -32,7 +32,7 @@ C  EPICKS:  Allows several selections to be made from an array of strings.
 C  MENUATOL Single item menu pick with items passed via parameters.
 C  ASKOK:   Generic yes/no/default facility returning OK as a logical parameter.
 C  EASKOK:   Generic yes/no facility returning OK as a logical parameter.
-C  EASKATOG: Generic A/B/C... choice facility returning 1-7 according
+C  EASKMBOX: Generic A/B/C...H choice facility returning 1-8 according
 C           to which of the choices has been chosen.
 
 C  EMPAGE:  Low level screen control for paging based on terminal model.
@@ -81,6 +81,14 @@ C     &             1,'F',MCOM,'W',1,'zone number',IER,2)
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG
       CHARACTER MINACT*1,MAXACT*1,A*1,WORD*10,STR1*10,STR2*10
@@ -188,6 +196,10 @@ C In text mode, remind user of current value.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,24,END=666)WORD
    24   FORMAT(A10)
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(LNBLNK(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -288,8 +300,8 @@ C Return to calling module.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKI: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKI: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END
@@ -305,6 +317,14 @@ C Parameters are as defined in EASKI.
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG
       CHARACTER MINACT*1,MAXACT*1,A*1,WORD*16,STR1*16,STR2*16
@@ -403,6 +423,10 @@ C In text mode, remind user of current value.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,24,END=666)WORD
    24   FORMAT(A16)
+        if(ikopened)then    ! Capture keystrokes.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(LNBLNK(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -429,7 +453,7 @@ C use prior/existing real value.
         ENDIF
       ENDIF
 
-C Decode the string into an real.
+C Decode the string into a real.
       read(WORD,*,ERR=89)rvalt
       CALL REL16STR(RVALT,STR1,IW1,IER)
       IF(IER.NE.0)THEN
@@ -509,8 +533,8 @@ C Check RVALT against minimum and respond based on MINACT.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKR: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKR: EOF detected, error in input command.'
+      call pauses(2)
       STOP
       END
 
@@ -525,6 +549,14 @@ C Parameters are as defined in EASKI.
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG
       CHARACTER MINACT*1,MAXACT*1,A*1,WORD*16,STR1*10,STR2*10
@@ -609,6 +641,10 @@ C In text mode, remind user of current value.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,24,END=666)WORD
    24   FORMAT(A16)
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(LNBLNK(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -706,15 +742,15 @@ C Return to calling module
 
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKE: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKE: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END
 
 C ******************** EASKF ********************
 C Asks the user for a file name.
-C Parameters are as defined in EASKI.
+C Parameters are similar to those defined in EASKI.
 
       SUBROUTINE EASKF(FILEN,PROMP1,PROMP2,ISTRW,DSTR,ERMSG,IER,NHELP)
 
@@ -722,6 +758,13 @@ C Parameters are as defined in EASKI.
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
 
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,FILEN,DSTR
@@ -846,6 +889,10 @@ C In text mode, remind user of current string.
         endif
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,'(A144)',END=666)WORD144
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word144(1:lnblnk(word144))
+        endif
         A=WORD144(1:1)
         IF(lnblnk(WORD144).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -928,8 +975,8 @@ C Must have input a character string.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKF: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKF: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END
@@ -964,6 +1011,13 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
 
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,STRVAL,DSTR
@@ -1069,6 +1123,10 @@ C In text mode, remind user of current string.
         endif
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,'(A)',END=666)WORD
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -1164,6 +1222,14 @@ C DSTR is a string to use as a default.
      &   NHELP)
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,STRVAL,DSTR
       character t72*72,t72a*72,t72b*72,t72c*72
       LOGICAL next
@@ -1192,6 +1258,10 @@ C a portion of the text block.
       lt72b=max(1,lnblnk(t72b))
       if(ip248.gt.ip216)write(t72c,'(a)') STRVAL(ip216+1:ip248)
       lt72c=max(1,lnblnk(t72c))
+
+      call edisp(iuout,'Current...')
+      call edisp248(iuout,STRVAL,72)
+      call edisp(iuout,' ')
 
 C Logic supports stepwise scrolling within the text. 243 label
 C is the point for editing the initial portion of the text. 244 label
@@ -1249,7 +1319,13 @@ C When writing out the combined text, put a space between each section.
         write(STRVAL,'(7a)') t72(1:lt72),' ',t72a(1:lt72a),' ',
      &    t72b(1:lt72b),' ',t72c(1:itwid)
       endif
-
+      if(ikopened)then    ! Capture keystroke.
+        ikcount=ikcount+1
+        write(ikout,'(a)') STRVAL(1:lnblnk(STRVAL))
+      endif
+      call edisp(iuout,'Revised...')
+      call edisp248(iuout,STRVAL,72)
+      call edisp(iuout,' ')
       return
       end
 
@@ -1270,6 +1346,14 @@ C DSTR is a string to use as a default.
      &   NHELP)
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,STRVAL,DSTR
       character t72*72,t72a*72,t72b*72,t72c*72,t72d*72
       character t72e*72,t72f*72,t72g*72
@@ -1307,6 +1391,10 @@ C a portion of the text block.
       lt72e=max(1,lnblnk(t72e))
       if(ip496.gt.ip432)write(t72f,'(a)') STRVAL(ip432+1:ip496)
       lt72f=max(1,lnblnk(t72f))
+
+      call edisp(iuout,'Current...')
+      call edisp248(iuout,STRVAL,96)
+      call edisp(iuout,' ')
 
 C Logic supports stepwise scrolling within the text. 243 label
 C is the point for editing the initial portion of the text. 244 label
@@ -1405,7 +1493,13 @@ C When writing out the combined text, put a space between each section.
      &    t72b(1:lt72b),' ',t72c(1:lt72c),' ',t72d(1:lt72d),' ',
      &    t72e(1:lt72e),' ',t72f(1:itwid)
       endif
-
+      if(ikopened)then    ! Capture keystroke.
+        ikcount=ikcount+1
+        write(ikout,'(a)') STRVAL(1:lnblnk(STRVAL))
+      endif
+      call edisp(iuout,'Revised...')
+      call edisp248(iuout,STRVAL,96)
+      call edisp(iuout,' ')
       return
       end
 
@@ -1442,6 +1536,13 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
 
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,CMD,ERMSG,STRVAL,DSTR
@@ -1560,6 +1661,10 @@ C Must have input a character string.
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,'(A72)',END=666)WORD
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -1653,6 +1758,13 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
 
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,CNCL,ERMSG,STRVAL,DSTR
@@ -1764,6 +1876,10 @@ C Must have input a character string.
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,'(A72)',END=666)WORD
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -1856,6 +1972,13 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
 
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,CMD,CMD2,ERMSG,STRVAL,DSTR
@@ -2008,6 +2131,10 @@ C Must have input a character string.
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
         READ(IUIN,'(A72)',END=666)WORD
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') word(1:lnblnk(word))
+        endif
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -2151,7 +2278,7 @@ C Clear IVALS and INPICK.
 C Initial menu entry setup.
    92 IVERT=-3
 
-C Generate text for title (SEL).
+C Generate text for title.
     3 lne=max(1,LNBLNK(ERMSG))
       IF(lne.GT.ISTRW)WRITE(SEL,'(1X,A)')ERMSG(1:ISTRW)
       IF(lne.LE.ISTRW)WRITE(SEL,'(1X,A)')ERMSG(1:lne)
@@ -2357,8 +2484,8 @@ C Not one of the legal menu choices.
 
 C ******************** MENUATOL ********************
 C Presents a list of up to a dozen items to select via a
-C menu format but with the text for each selection passed (as in
-C easkatog). It is assumed that the user will make one selection
+C menu format but with the text for each selection passed
+C as a separate string. It is assumed that the user will make one selection
 C only and if nothing selected it returns an index of zero.
 C
 C It is passed a prompt, menu title, menu width (mw characters),
@@ -2500,9 +2627,9 @@ C Number of actual items displayed.
       if(ISTRW.lt.17)VERT(nopt+1)=  '  ______________'
       if(idindex.gt.0)then
         CALL EMKEY(idindex,KEY,IER)
-        write(VERT(nopt+2),'(3a)') '* default is option `',KEY,'`'
+        write(VERT(nopt+2),'(3a)') '* default (option `',KEY,'`)'
         if(ISTRW.lt.17)write(VERT(nopt+2),'(3a)')
-     &                              '* default is option `',KEY,'`'
+     &                              '* default (option `',KEY,'`)'
       else
         VERT(nopt+2)='                        '
       endif
@@ -2577,6 +2704,14 @@ C If NHELP=-1 there is no default option.
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER*(*) MSG1,MSG2
       CHARACTER ANS*2,MSG3*124,outs*124
       logical ok,dok,DEFLT
@@ -2616,6 +2751,10 @@ C Setup a single line menu to pick from via EASKS.
 
 C Querry yes or no.
         READ(IUIN,'(A2)',IOSTAT=IOS,ERR=1,END=666)ANS
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') ans(1:lnblnk(ans))
+        endif
         IF(ANS(1:1).EQ.'Y'.OR.ANS(1:1).EQ.'y')THEN
           OK=.TRUE.
         ELSEIF(ANS(1:1).EQ.'N'.OR.ANS(1:1).EQ.'n')THEN
@@ -2639,15 +2778,15 @@ C Querry yes or no or default.
         IWI=1
         if (DEFLT) then
           if(DOK)then
-            call EASKATOG(MSG1,MSG2,'yes (d)','no',' ',' ',' ',
-     &      ' ',' ',IWI,newnbhelp)
+            call EASKMBOX(MSG1,MSG2,'yes (d)','no',' ',' ',' ',
+     &      ' ',' ',' ',IWI,newnbhelp)
           else
-            call EASKATOG(MSG1,MSG2,'yes','no (d)',' ',' ',' ',
-     &      ' ',' ',IWI,newnbhelp)
+            call EASKMBOX(MSG1,MSG2,'yes','no (d)',' ',' ',' ',
+     &      ' ',' ',' ',IWI,newnbhelp)
           endif
         else
-          call EASKATOG(MSG1,MSG2,'yes','no',' ',' ',' ',
-     &      ' ',' ',IWI,newnbhelp)
+          call EASKMBOX(MSG1,MSG2,'yes','no',' ',' ',' ',
+     &      ' ',' ',' ',IWI,newnbhelp)
         endif
         IF(IWI.eq.1)THEN
           OK=.TRUE.
@@ -2679,8 +2818,8 @@ C Querry yes or no or default.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'ASKOK: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'ASKOK: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END  ! of ASKOK
@@ -2698,6 +2837,14 @@ C dialogue box at the bottom of the graphic window.
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER*(*) MSG1,MSG2
       CHARACTER ANS*2,MSG3*124,outs*124
       logical ok
@@ -2722,6 +2869,10 @@ C Setup a single line menu to pick from via EASKS.
 
 C Querry yes or no.
         READ(IUIN,'(A2)',IOSTAT=IOS,ERR=1,END=666)ANS
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') ans(1:lnblnk(ans))
+        endif
         IF(ANS(1:1).EQ.'Y'.OR.ANS(1:1).EQ.'y')THEN
           OK=.TRUE.
         ELSEIF(ANS(1:1).EQ.'N'.OR.ANS(1:1).EQ.'n')THEN
@@ -2741,8 +2892,8 @@ C Save off current menu font and if mono-space set to proportional.
 
 C Querry yes or no.
         IWI=1
-        call EASKATOG(MSG1,MSG2,'yes','no',' ',' ',' ',
-     &    ' ',' ',IWI,newnbhelp)
+        call EASKMBOX(MSG1,MSG2,'yes','no',' ',' ',' ',
+     &    ' ',' ',' ',IWI,newnbhelp)
         IF(IWI.eq.1)THEN
           OK=.TRUE.
         ELSEIF(IWI.eq.2)THEN
@@ -2767,30 +2918,29 @@ C Querry yes or no.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKOK: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKOK: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END  ! of EASKOK
 
-C ******************** EASKATOG ********************
-C EASKATOG Generic choice of 3 - 7 items returning 1 to 7 according to
+
+C ******************** EASKMBOX ********************
+C Generic multi choice of 3 - 8 items returning 1 to 8 according to
 C which of the choices has been chosen.
 C MSG1 and MSG2 are prompts (upto 124 char) to be printed.
-C AOPT, BOPT & COPT, DOPT, EOPT, FOPT, GOPT are the text strings describing
-C the options available, (these should not be too long).  If all optons
-C are filled with text then all presneted.  If and option (beginning
-C with FOPT and working backwards is a single blank space then fewer
-C options are presented.
-C In the case of a graphic menu the c function abcdefbox will be called
+C AOPT, BOPT etc are the text strings describing available
+C options, (these should not be too long). Logic works backwards
+C to find the teminal non-blank option.
+C In the case of a graphic menu the c function openmultibox will be called
 C and the messages will appear in a dialogue box at the bottom of the
 C graphic window.
 
-      SUBROUTINE EASKATOG(MSG1,MSG2,AOPT,BOPT,COPT,DOPT,EOPT,FOPT,GOPT,
-     &  IWHICH,NHELP)
+      SUBROUTINE EASKMBOX(MSG1,MSG2,AOPT,BOPT,COPT,DOPT,EOPT,FOPT,GOPT,
+     &  HOPT,IWHICH,NHELP)
 
 C Parameters passed.
-      CHARACTER*(*) MSG1,MSG2,AOPT,BOPT,COPT,DOPT,EOPT,FOPT,GOPT
+      CHARACTER*(*) MSG1,MSG2,AOPT,BOPT,COPT,DOPT,EOPT,FOPT,GOPT,HOPT
       integer IWHICH ! selection passed back
       integer NHELP  ! number of help lines to display
 
@@ -2798,11 +2948,22 @@ C Parameters passed.
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER ANS*2,MSG3*248
-      integer lastfont,iuse
+      integer lastfont,iuse,imaxwid
+      dimension choices(10)
+      character choices*42
+      character itypes*10 
 
 C See how many items there are to present.
-      nopt=7
+      nopt=8
       la=max(1,LNBLNK(AOPT))
       lb=max(1,LNBLNK(BOPT))
       lc=max(1,LNBLNK(COPT))
@@ -2810,12 +2971,23 @@ C See how many items there are to present.
       le=max(1,LNBLNK(EOPT))
       lf=max(1,LNBLNK(FOPT))
       lg=max(1,LNBLNK(GOPT))
+      lh=max(1,LNBLNK(HOPT))
       LN2=max(1,LNBLNK(MSG2))
+      if(lh.le.1)nopt=7
       if(lg.le.1)nopt=6
       if(lf.le.1)nopt=5
       if(le.le.1)nopt=4
       if(ld.le.1)nopt=3
       if(lc.le.1)nopt=2
+      imaxwid=0
+      if(la.gt.imaxwid)imaxwid =la
+      if(lb.gt.imaxwid)imaxwid =lb
+      if(lc.gt.imaxwid)imaxwid =lc
+      if(ld.gt.imaxwid)imaxwid =ld
+      if(le.gt.imaxwid)imaxwid =le
+      if(lf.gt.imaxwid)imaxwid =lf
+      if(lg.gt.imaxwid)imaxwid =lg
+      if(lh.gt.imaxwid)imaxwid =lh
 
 C Print out message according to the combination of strings passed.
 C Setup a single line menu to pick from via EASKS.
@@ -2844,6 +3016,11 @@ C Setup a single line menu to pick from via EASKS.
      &    ' a) ',AOPT(1:la),' b) ',BOPT(1:lb),' c) ',COPT(1:lc),
      &    ' e) ',DOPT(1:ld),' f) ',EOPT(1:le),' g) ',FOPT(1:lf),
      &    ' i) ',GOPT(1:lg),' ? '
+        elseif(nopt.eq.8)then
+          WRITE(MSG3,'(19a)')' ',MSG2(1:LN2),
+     &    ' a) ',AOPT(1:la),' b) ',BOPT(1:lb),' c) ',COPT(1:lc),
+     &    ' e) ',DOPT(1:ld),' f) ',EOPT(1:le),' g) ',FOPT(1:lf),
+     &    ' i) ',GOPT(1:lg),' j) ',HOPT(1:lh),' ? '
         endif
 
 C Generate custom help text.
@@ -2851,6 +3028,10 @@ C Generate custom help text.
         ans = '  '
         call lusrmsg(msg1,msg3,'?')
         read(iuin,'(A2)',END=666)ANS
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') ans(1:lnblnk(ans))
+        endif
 
         IF(ANS(1:1).EQ.'a'.OR.ANS(1:1).EQ.'A')THEN
           IWHICH=1
@@ -2866,6 +3047,8 @@ C Generate custom help text.
           IWHICH=6
         ELSEIF(ANS(1:1).EQ.'i'.OR.ANS(1:1).EQ.'I')THEN
           IWHICH=7
+        ELSEIF(ANS(1:1).EQ.'j'.OR.ANS(1:1).EQ.'J')THEN
+          IWHICH=8
         ELSEIF(ANS(1:1).EQ.'h'.OR.ANS(1:1).EQ.'H'.or.
      &         ANS(1:1).eq.'?')THEN
 
@@ -2891,9 +3074,32 @@ C Save off current menu font and if mono-space set to proportional.
           call userfonts(IUSE,ITFS,IMFS)
         endif
 
-C Querry which one.
-   19   CALL abcdefbox(MSG1,MSG2,AOPT,BOPT,COPT,DOPT,EOPT,FOPT,GOPT,IW)
-        IF(IW.EQ.8)THEN
+C Copy the choice strings into an array to pass to upd_box_choices.
+        do ic=1,10
+          choices(ic) = '  '
+        enddo
+
+        do ic=1,nopt
+          if(ic.eq.1) write(choices(ic),'(a)') AOPT(1:la) 
+          if(ic.eq.2) write(choices(ic),'(a)') BOPT(1:lb) 
+          if(ic.eq.3) write(choices(ic),'(a)') COPT(1:lc) 
+          if(ic.eq.4) write(choices(ic),'(a)') DOPT(1:ld) 
+          if(ic.eq.5) write(choices(ic),'(a)') EOPT(1:le) 
+          if(ic.eq.6) write(choices(ic),'(a)') FOPT(1:lf) 
+          if(ic.eq.7) write(choices(ic),'(a)') GOPT(1:lg) 
+          if(ic.eq.8) write(choices(ic),'(a)') HOPT(1:lh) 
+        enddo
+        iw=imaxwid
+        write(itypes,9)  ! For future options in upd_box_choices.
+   9    format(10('-'))
+
+C Pass choices array into C data structures.
+   19   call upd_box_choices(choices,itypes,nopt,iw)
+
+C Querry which one. Note: openmultibox returns a 9 if help selected.
+        call openmultibox(MSG1,MSG2,IW)
+
+        IF(IW.EQ.9)THEN
 
 C A probable request for help has been received. Print out the lines
 C of help supplied and then provide the prompt again.
@@ -2910,11 +3116,12 @@ C of help supplied and then provide the prompt again.
 
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EASKATOG: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EASKMBOX: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
-      END  ! of EASKATOG
+      END  ! of EASKMBOX
+
 
 C ******************** EMPAGE ********************
 C Low level screen control for paging based on terminal MMOD.
@@ -2924,6 +3131,14 @@ C The available terminal see EPAGES.
 
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER DUMMY*1,blnk*2,blnk2*2,cont*8
 
       cont='continue'
@@ -2938,6 +3153,10 @@ C MMOD=-2 TELETYPE: wait if full, page with blank line.
             WRITE(IUOUT,301)
   301       FORMAT(/,' ',50('-'),'>>',$)
             READ(IUIN,'(A1)',END=666)DUMMY
+            if(ikopened)then    ! Capture keystroke. ??
+              ikcount=ikcount+1
+              write(ikout,'(a)') dummy
+            endif
           ENDIF
           LIMIT=LIMTTY
           RETURN
@@ -2982,7 +3201,7 @@ C If scrolling text display then clear it.
         ELSE
           call winfin
         ENDIF
-      ENDIF      
+      ENDIF
       goto 999
       
 C If an EOF is detected when reading from IUIN, we often get infinite
@@ -3056,7 +3275,7 @@ C menuchw is the initial request for menu width (in characters)
       SUBROUTINE EPAGES(MODEL,IIN,IOUT,iappwi,iapphi,iappx,iappy,
      &  menuchw,TITLE,lntitle)
 
-C Parameters
+C Parameters.
       integer lntitle
       character (len=lntitle) :: TITLE
 
@@ -3169,6 +3388,14 @@ C INO is the number of the item chosen.
       SUBROUTINE EMENU(NAME,ITEMS,NITMS,INO)
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
+
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
       CHARACTER*1 JJ
       CHARACTER*(*) NAME,ITEMS(NITMS)
       CHARACTER*80 tmpa
@@ -3207,7 +3434,7 @@ C to define std upper right position, IRPX,IRPY not used.
         CALL EWMENU(NAME,ITEMS,NITMS,impx,impy,irpx,irpy,INO)
         return
       else
-        IF(INO.GE.1)GO TO 20
+        IF(INO.GE.-1)GO TO 20
 
 C Print out the menu. If text is > 36 char or there are few items
 C then restrict to a single column. If less than 36 characters
@@ -3253,6 +3480,10 @@ C Solicit Reply.
  104    FORMAT(/,' ',a,':?> ',$)
         READ(IUIN,105,iostat=ios,ERR=20,END=666)JJ
  105    FORMAT(A1)
+        if(ikopened)then    ! Capture keystroke.
+          ikcount=ikcount+1
+          write(ikout,'(a)') jj
+        endif
         ICUR=IFIRST(JJ)
 
 C TEST REPLY IS IN MENU
@@ -3280,8 +3511,8 @@ C TEST REPLY IS IN MENU
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EMENU: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EMENU: EOF detected, error in input command. ',jj
+      call pauses(2)
       STOP
 
       END
@@ -3297,9 +3528,6 @@ C items in call to evwmenu.
       character itypes*40
 
 C To conform to Fortran -> C passing conventions on 32bit and 64bit
-C computers cast the parameters passed into ewmenu to local variables
-C of either integer or integer*8 to match the long int variables in
-C the C function evwmenu.  Do reverse cast after return from evwmenu.
 #ifdef OSI
       integer iw,irpxe,irpye,inoe,ipflg,iuresp  ! for use with evwmenu
       integer impx,impy
@@ -3462,7 +3690,6 @@ C the ipixwthll length.
       numul=(ipixwthll-ipix)/int(ivfwul)
       numulcount=numul
       lnul=LEN(ulstring)
-      write(6,*) ipix,numul
       do loop=1,lnul  ! loop through characters
         if(loop.eq.1.or.loop.eq.2)then
           write(ulstring(loop:loop),'(a)') ' '  ! 2 leading blanks
@@ -3817,11 +4044,11 @@ C Use logic similar to that in egdisp.
 C If trace channel etc then just write to file.
         WRITE(ITRU,'(A)',iostat=ios,err=1)MSG(1:lnm)
       ELSEIF(MMOD.EQ.8.AND.ITRU.EQ.IUOUT)THEN
-          LINE=LIMTTY-LIMIT
-          LIMIT=LIMIT-1
-          if (LIMIT.lt.1) LIMIT=1
-          call espad(limit,limtty,line)
-          CALL egdisp(WWMSG,LINE)
+        LINE=LIMTTY-LIMIT
+        LIMIT=LIMIT-1
+        if (LIMIT.lt.1) LIMIT=1
+        call espad(limit,limtty,line)
+        CALL egdisp(WWMSG,LINE)
       ELSEIF(MMOD.EQ.-6)THEN
 
 C Write this to error channel if user specified channel = ICOUT
@@ -3913,11 +4140,11 @@ C Use logic similar to that in egdisp.
 C If trace channel etc then just write to file with no trim.
         WRITE(ITRU,'(A)',iostat=ios,err=1)MSG
       ELSEIF(MMOD.EQ.8.AND.ITRU.EQ.IUOUT)THEN
-          LINE=LIMTTY-LIMIT
-          LIMIT=LIMIT-1
-          if (LIMIT.lt.1) LIMIT=1
-          call espad(limit,limtty,line)
-          CALL egdisp(WWMSG,LINE)
+        LINE=LIMTTY-LIMIT
+        LIMIT=LIMIT-1
+        if (LIMIT.lt.1) LIMIT=1
+        call espad(limit,limtty,line)
+        CALL egdisp(WWMSG,LINE)
       ELSEIF(MMOD.EQ.-6)THEN
 
 C Write this to error channel if user specified channel = ICOUT
@@ -4009,11 +4236,11 @@ C Use logic similar to that in egdisp but add 2 whitespace.
 C If trace channel etc then just write to file.
         WRITE(ITRU,'(A)',iostat=ios,err=1)MSG(1:lnm)
       ELSEIF(MMOD.EQ.8.AND.ITRU.EQ.IUOUT)THEN
-          LINE=LIMTTY-LIMIT
-          LIMIT=LIMIT-1
-          if (LIMIT.lt.1) LIMIT=1
-          call espad(limit,limtty,line)
-          CALL egdisp(WWMSG,LINE)
+        LINE=LIMTTY-LIMIT
+        LIMIT=LIMIT-1
+        if (LIMIT.lt.1) LIMIT=1
+        call espad(limit,limtty,line)
+        CALL egdisp(WWMSG,LINE)
       ELSEIF(MMOD.EQ.-6)THEN
 
 C Write this to error channel if user specified channel = ICOUT
@@ -4120,9 +4347,9 @@ C the users home folder (a place we know we can write to).
           call edisp(iuout,'  ')  ! echo a black line
           write(outs,'(A,A)') 'The current path is: ',path
           call edisp(iuout,outs)
-          CALL EASKABC('You are working in a remote  folder.',
-     &      'Options:','use remote  folder','use local folder',
-     &      'cancel',IW,nbhelp)
+          CALL EASKMBOX('You are working in a remote folder.',
+     &      'Options:','use remote folder','use local folder',
+     &      'cancel',' ',' ',' ',' ',' ',IW,nbhelp)
           if(iw.eq.1)then
             LN=max(1,lnblnk(cfgroot))
             write(sstr,'(4a)') path(1:lnblnk(path)),fs,
@@ -4258,9 +4485,9 @@ C account whether we are browsing the model or own it.
           call edisp(iuout,'  ')  ! echo a black line
           write(outs,'(A,A)') 'The current path is: ',path
           call edisp(iuout,outs)
-          CALL EASKABC('You are working in a remote model folder.',
+          CALL EASKMBOX('You are working in a remote model folder.',
      &      'Options:','use remote model folder','use local folder',
-     &      'cancel',IW,nbhelp)
+     &      'cancel',' ',' ',' ',' ',' ',IW,nbhelp)
           if(iw.eq.1)then
             LN=max(1,lnblnk(cfgroot))
             write(sstr,'(4a)') path(1:lnblnk(path)),fs,
@@ -4320,6 +4547,13 @@ C if for terminal type 8.
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       common/OUTIN/IUOUT,IUIN,IEOUT
 
+C Attributes of session keystroke file.
+      logical ikopened     ! Has keystoke file been started/requested.
+      integer ikcount      ! Number of entries.
+      integer ikout        ! File unit for keystrokes.
+      character ikfile*72  ! The name of the keystroke file.
+      common/logk/ikopened,ikcount,ikout,ikfile
+
 C dh is duplicate help list.
       dimension dh(60),lh(36)
       CHARACTER*(*) MSG,OTHER
@@ -4365,7 +4599,6 @@ C Set coordinates IBX and IBY to zero (so parameter not needed).
       lsmn=MIN0(lnblnk(msg),67)
       lsmn=max(1,LSMN)
       write(outs,'(a,a)',iostat=ios,err=1)'HELP: ',msg(1:lsmn)
-      call tstamp('>',outs)
       ILEN=NHELP
       call HPAGE('create',ILEN,MIFULL,MFULL,IST,IPM,MPM,IPFLG)
       IF(MMOD.EQ.8)THEN
@@ -4422,6 +4655,10 @@ C current line index.
             if(IA(1:1).eq.'b'.or.IA(1:1).eq.'B')iw1=2
             if(IA(1:1).eq.'c'.or.IA(1:1).eq.'C')iw1=3
           endif
+          if(ikopened)then  ! Capture keystroke.
+            ikcount=ikcount+1
+            write(ikout,'(a)') ia(1:lnblnk(ia))
+          endif
         endif
         if(iw1.eq.1)then
           call HPAGE('prev',ILEN,MIFULL,MFULL,IST,IPM,MPM,IPFLG)
@@ -4450,8 +4687,8 @@ C current line index.
       
 C If an EOF is detected when reading from IUIN, we often get infinite
 C looping, creating infinite output. Stop the program.
-  666 write(IUOUT,*)'EHELPD: EOF detected, error in input commands.'
-      call pauses(1)
+  666 write(IUOUT,*)'EHELPD: EOF detected, error in input command.'
+      call pauses(2)
       STOP
 
       END
@@ -4619,6 +4856,7 @@ C ITPPSW current view - perspective/plan/south/west
       CHARACTER path*72
       character doit*248,tmode*8,longtfile*144, hold*24,act*1
       CHARACTER head*19,msg*96,defcog*24,msg2*32
+      character sbound_ty*12,sbound_c2*6,sbound_e2*6
       logical modmlc  ! for selecting MLC
 C      integer lastifs,lastitfs,lastimfs
 
@@ -4925,11 +5163,13 @@ C Select one of the current zones and then a surface.
      &      12,NCOMP,zname,'zone list',IER,1)
           izone=IVALS(1)
           DO 11 I=1,NZSUR(IZONE)
+           call decode_zsbound_lib(izone,I,sbound_ty,sbound_c2,
+     &       sbound_e2)
            lnl=lnblnk(SMLCN(izone,i))
            if(lnl.gt.16) lnl=16  ! truncate MLC name in list
            write(STMP(I),'(5a)') SNAME(izone,i),'|',
      &       SMLCN(izone,i)(1:lnl),
-     &       '|',SOTHER(izone,i,1)(1:16)
+     &       '|',sbound_ty(1:12)
    11     CONTINUE
           INPIC=1
           write(msg2,'(a)') ' name & type & exposure'
@@ -4957,8 +5197,9 @@ C Select one of the current zones and then a surface.
         H(1)='In plan view you can change the viewing parameters;'
         H(2)='the elevations are primarily for model checking.'
         IW=1
-        CALL EASKABCD(' ','View options:','perspective',
-     &    'plan','south elevation','west elevation',IW,2)
+        CALL EASKMBOX(' ','View options:','perspective',
+     &    'plan','south elevation','west elevation',
+     &    ' ',' ',' ',' ',IW,2)
         if(IW-1.ne.ITPPSW)then
           do_redraw =.true.
           MODIFYVIEW=.TRUE.
@@ -4998,10 +5239,10 @@ C Allow this selection by text string.
 
 C Highlight control.
         h(1)='Display of surfaces can be limited to surfaces which'
-        h(1)='match the given filter. '
+        h(2)='match the given filter. '
         IW=1
-        CALL EASKATOG(' ','Highlight options:','normal','composition',
-     &    'opaque/transp.','partial attrib.','cancel',' ',' ',IW,2)
+        CALL EASKMBOX(' ','Highlight options:','normal','composition',
+     &    'opaque/transp.','partial attrib.','cancel',' ',' ',' ',IW,2)
         ITHLS=IW-1
         if(ITHLS.eq.0)then
           MODIFYVIEW=.true.
@@ -5016,8 +5257,9 @@ C Highlight control.
           ITHLZ=ISEL
           MODIFYVIEW=.TRUE.
         elseif(ITHLS.eq.2)then
-          CALL EASKABC(' ','Options:','highlight opaque',
-     &    'highlight transparent','cancel',IW,2)
+          CALL EASKMBOX(' ','Options:','highlight opaque',
+     &    'highlight transparent','cancel',
+     &    ' ',' ',' ',' ',' ',IW,2)
           ITHLZ=IW
           MODIFYVIEW=.TRUE.
         elseif(ITHLS.eq.3)then
@@ -5129,8 +5371,9 @@ C trap this condition.
         if(path.ne.'./'.and.path.ne.' ')then
           write(outs,'(A,A)') 'The current path is: ',path
           call edisp(iuout,outs)
-          CALL EASKAB('You are working in a remote folder.',
-     &    'Options:','use remote folder','use home folder',IW,0)
+          CALL EASKMBOX('You are working in a remote folder.',
+     &      'Options:','use remote folder','use home folder',
+     &      ' ',' ',' ',' ',' ',' ',IW,0)
         endif
 
 C Get file name.
@@ -5208,6 +5451,50 @@ C Not one of the legal menu choices.
       GOTO 92
 
       END
+
+
+C ************* decode_zsbound_lib
+C Decodes zboundarytype values returning three strings. Version
+C for embedding in library.
+
+      subroutine decode_zsbound_lib(iz,is,sbound_ty,sbound_c2,sbound_e2)
+
+#include "building.h"
+#include "geometry.h"
+      integer iz,is
+      character sbound_ty*12,sbound_c2*6,sbound_e2*6
+
+C Form strings for boundary columns based on zboundarytype.
+      if(zboundarytype(iz,is,1).eq.-1)then
+        write(sbound_ty,'(a)')'UNKNOWN'
+      elseif(zboundarytype(iz,is,1).eq.0)then
+        write(sbound_ty,'(a)') 'EXTERIOR'
+      elseif(zboundarytype(iz,is,1).eq.1)then
+        write(sbound_ty,'(a)') 'SIMILAR'
+      elseif(zboundarytype(iz,is,1).eq.2)then
+        write(sbound_ty,'(a)') 'CONSTANT'
+      elseif(zboundarytype(iz,is,1).eq.3)then
+        write(sbound_ty,'(a)') 'ANOTHER'
+      elseif(zboundarytype(iz,is,1).eq.4)then
+        write(sbound_ty,'(a)') 'GROUND'
+      elseif(zboundarytype(iz,is,1).eq.5)then
+        write(sbound_ty,'(a)') 'ADIABATIC'
+      elseif(zboundarytype(iz,is,1).eq.6)then
+        write(sbound_ty,'(a)') 'BASESIMP'
+      elseif(zboundarytype(iz,is,1).eq.7)then
+        write(sbound_ty,'(a)') 'IDENT_CEN'
+      else
+        write(sbound_ty,'(a)')'UNKNOWN'
+      endif
+      if(zboundarytype(iz,is,2).lt.0)then
+        write(sbound_c2,'(i3)') zboundarytype(iz,is,2)
+      else
+        write(sbound_c2,'(i3.3)') zboundarytype(iz,is,2)
+      endif
+      write(sbound_e2,'(i3.3)') zboundarytype(iz,is,3)
+      return
+      end
+
 
 C ******************** ASKMULTIZON ********************
 C Presents a list of zones to select one or more from.

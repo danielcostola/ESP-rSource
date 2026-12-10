@@ -1,0 +1,73 @@
+*Constructions 2.1                              # thermophysical properties of A5_kitchen
+*date Mon Aug  5 17:44:58 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     4     1   0.91   0.90   0.50   0.93   0    #   1  to_walkway   MSF_cavity_wall_no_PIR
+     4     0   0.91   0.91   0.50   0.50   0    #   2  to_lard      struc wall between flats
+     4     0   0.91   0.91   0.50   0.50   0    #   3  to_a3_kit    struc wall between flats
+     3     0   0.91   0.91   0.50   0.50   0    #   4  to_wardr     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   5  to_store     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   6  to_hall      interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   7  to_linen     interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   8  to_linen_b   interior_siporex
+     3     0   0.91   0.91   0.50   0.50   0    #   9  to_chase     interior_siporex
+     5     0   0.91   0.90   0.50   0.40   0    #  10  A2_kit_ceil  struc_ceil_to_floor
+     5     0   0.90   0.91   0.40   0.50   0    #  11  A2_kit_flr   struc_floor_to_ceil
+     1     0   0.90   0.90   0.65   0.65   0    #  12  door_a       door
+     1     0   0.90   0.90   0.65   0.65   0    #  13  A5_ki_frame  sash_fr55mm
+     1     0   0.90   0.90   0.65   0.65   0    #  14  door_d       door
+     1     0   0.83   0.83   0.05   0.05   1    #  15  A5_ki_glass  single_glaz
+# air gap layer positions and restances
+  2  0.180                                      # for to_walkway
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+     0.9600    2000.0     650.0  0.1140   0   0.00 0.00000 0.00000  #   1   1 outer leaf brick
+     0.0000       0.0       0.0  0.0950   0   0.00 0.00000 0.00000  #       2 AIR
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       3 Siporex
+     0.1600     600.0    1000.0  0.0130   0   0.00 0.00000 0.00000  #       4 light plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   2   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #   3   1 dense plaster
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     1.3500    2000.0    1000.0  0.1000   0   0.00 0.00000 0.00000  #       3 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       4 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   4   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   5   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   6   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   7   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   8   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #   9   1 dense plaster
+     0.1440     550.0    1004.0  0.1000   0   0.00 0.00000 0.00000  #       2 Siporex
+     0.5000    1300.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 dense plaster
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #  10   1 plastic tile
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       2 cement screed
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       4 Cast concrete (UK)
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #       5 dense plaster
+     0.5000    1300.0    1000.0  0.0125   0   0.00 0.00000 0.00000  #  11   1 dense plaster
+     1.3500    2000.0    1000.0  0.1750   0   0.00 0.00000 0.00000  #       2 Cast concrete (UK)
+     0.0400     105.0    1800.0  0.0125   0   0.00 0.00000 0.00000  #       3 cork insulation
+     1.4000    2100.0     650.0  0.0620   0   0.00 0.00000 0.00000  #       4 cement screed
+     0.5000    1050.0     837.0  0.0040   0   0.00 0.00000 0.00000  #       5 plastic tile
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  12   1 oak
+     0.1300     630.0    2760.0  0.0550   0   0.00 0.00000 0.00000  #  13   1 softwood
+     0.1900     700.0    2390.0  0.0250   0   0.00 0.00000 0.00000  #  14   1 oak
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  15   1 clear float
+*tmc YES                                        # optical properties:
+   1  SCF8783_06nb                              # layers in tmc type 1
+  0.779  0.759  0.717  0.581  0.348  0.870      # transmission @ 5 angles & visible tr.
+  0.149  0.163  0.173  0.179  0.169             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

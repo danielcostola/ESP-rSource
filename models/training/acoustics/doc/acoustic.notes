@@ -1,0 +1,96 @@
+Notes for acoustic model and associated files.
+
+This model has been adapted from a 2002 model by Stephane Citherlet
+of the EOS office building atria created as part of the DL-e project
+(Daylight Europe). It is a variant of the life cycle assessment
+model of the same building adapted for purposes of acoustics.
+
+The model cfg file is acoustics_atrium.cfg, the BCF file that holds
+the extended construction and materials definitions is acoustics_lca.bcf
+(there is a focused version that only includes acoustic information
+in the file acoustics_only.bcf). Acoustic definitions of occupants 
+and furniture are found in acoustics_atrium.aco.
+
+The adaptations from the life cycle analysis model (LCA_atrium) are
+to merge all of the elevator zones into a single thermal zone and
+all of the zones representing the atria (separated to allow for
+thermal and air flow assessments) into a single zone so all the
+surfaces of the open space participate in the acoustic assessment.
+
+For acoustic assessments the model has been simplified in terms of
+air movement and there are no thermal controls.  The model can
+be assessed via the bps simulation engine but for acoustic assessments
+you will need to invoke the 'aco' module of ESP-r:
+ 
+aco -file acoustics_atrium.cfg
+
+Calculation method
+==================
+The calculation of the reverberation time applies the diffuse-sound
+field theory to calculate the reverberation time via three
+analytical equations: Sabine, Eyring and Millington approaches
+The calculation includes the absorption of the space boundaries,
+the occupants and furniture. Also included is the air absorption,
+which takes into account the air temperature and humidity from
+the thermal simulation.
+
+EOS building
+============
+The headquarters of Energie Ouest Suisse (EOS), a major electricity
+producing company in Switzerland had been widely monitored on
+the thermal and lighting side during the European project "Daylighting
+Design of European Building". 
+
+Here, only the atrium is modelled to present the room acoustics
+assessment that are now available in ESP-r, but it can also be
+used for thermal and lighting simulation.
+
+The EOS building uses a Superglass glazing for the facade windows with
+a U-value of 0.77 W/m2K. It is made of a double clear float glass
+with 2 low emissivity coatings tight in the gas gap. The internal
+windows (between the office and the atrium) are double clear float
+glass filled with air. There is no mechanical ventilation. The building
+is naturally ventilated through the atrium's roof and is simulated with
+a mass flow network.
+
+Acoustic absorption coefficients
+===============================
+The constructions absorption coefficients are defined in the file
+called EOS.bcf. In order to perform the reverberation time calculation,
+you should select this file in the ACO interface. It should hold, for
+each construction itemised in your project, a set of 17 absorption
+coefficients. Please see the EOS.bcf file for more information on its
+structure and on its utilisation.
+
+How to use this example
+=======================
+Please follow this procedure to perform the acoustic analysis.
+
+1) In the main menu of the Acoustic module, select the item
+   menu "b BCF" and enter : acoustics_lca.bcf 
+2) Select "c ACO" and then : acoustics_atrium.aco this loads information
+   on people and furniture.
+3) Then select the zone to include (In this case, atria)
+4) Finally, start the simulation with "k Start calculation"
+
+It is also possible to modify the calculation method by selecting
+"j Calculation method >>" and to rerun the calculation (step 6))
+
+Several options are available:
+- "e Frequency band": Switch between 1 octave and 1/3 octave band
+- "f Display >>": Switch between two numeric formats
+- "g Output": You can define which numerical information to display:
+  a) Only reverberation time
+  b) As a), plus the equivalent surface area
+  c) As b), plus the absorption coefficients of each surface
+- "h Air absorption >>" can be included or not. Although it should be
+always included, this option allows the evaluation of the effect of
+the air absorption
+- If air absorption is included, then "i Air properties:" will be available.
+In this case you can either define a constant air temperature and humidity,
+or pass a file with results from the thermal simulation
+
+The file notes_about_BCF.txt explains about the BCF file format. There
+are additional notes in the ESP-r source 'doc' folder.
+
+

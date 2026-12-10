@@ -1,0 +1,13 @@
+*ESP-r visualisation scene configuration file.
+*date Thu May 16 12:23:38 2024
+*scene
+*rnm Duke_st_r.rif                             # Radiance input file.
+*srt Duke_st_r                                 # Scene root name.
+*rde Scene of Duke_st for External analysis.  # Scene description.
+*rpu External                                  # Intended use.
+*gsrc UNKNOWN                                  # Source of geometry.
+*wave UNKNOWN                                  # Wavefront source file.
+*wglaze omitted                                # Wavefront glazing entities.
+*mottle medium                                 # Surface texture.
+*focus all                                     # Focus zone.
+*end

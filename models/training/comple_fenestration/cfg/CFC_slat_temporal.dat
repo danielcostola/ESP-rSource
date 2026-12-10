@@ -1,0 +1,99 @@
+Results library: test.bres; (Results CFC_slat_temporal)
+Output period: 00:07 on 02/02/67 to 23:52 on 08/02/67  (STS=15m, OTS=15m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 manager_a          0.82     0.06     7.0      -2.82    -0.21    31.8       0.00     0.0       0.00     0.0
+  2 manager_b          0.84     0.06     7.0      -2.85    -0.21    31.2       0.00     0.0       0.00     0.0
+  3 corridor           0.00     0.00     0.0      -4.94    -0.59    57.8       0.00     0.0       0.00     0.0
+ 
+    All                1.7      0.0     14.      -10.6     -0.3    121.        0.0     0.0        0.0     0.0
+ 
+     7.0 hours when heating required in at least one zone.
+    57.8 hours when cooling required in at least one zone.
+ 
+ Causal energy breakdown (kWh) at air point for zone 1: manager_a
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -11.253
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        2.025       0.000
+ Casual Lights                        5.103       0.000
+ Casual Equipt                        2.025       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.505      -0.495
+ Convection @ opaque surf: ext        0.190      -2.385
+ Convection @ opaque surf: ptn        6.715      -1.605
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        1.221      -0.048
+ Convection portion of plant          0.823      -2.821
+ Totals                              18.607     -18.608
+ 
+ Causal energy breakdown (kWh) at air point for zone 2: manager_b
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -11.230
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        2.025       0.000
+ Casual Lights                        5.103       0.000
+ Casual Equipt                        2.025       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.507      -0.497
+ Convection @ opaque surf: ext        0.036      -2.640
+ Convection @ opaque surf: ptn        7.017      -1.543
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        1.248      -0.043
+ Convection portion of plant          0.838      -2.846
+ Totals                              18.799     -18.799
+ 
+ Causal energy breakdown (kWh) at air point for zone 3: corridor
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        3.360       0.000
+ Casual Lights                        6.468       0.000
+ Casual Equipt                        0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.147      -0.149
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn        0.619      -3.716
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.136      -1.921
+ Convection portion of plant          0.000      -4.944
+ Totals                              10.730     -10.730
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a             254.178  04-Feb@10h52       0.000  02-Feb@00h07      28.181    54.414
+manager_b             676.265  08-Feb@10h52       0.000  02-Feb@00h07      46.638   115.268
+corridor                0.000  02-Feb@00h07       0.000  02-Feb@00h07       0.000     0.000
+ 
+All                   676.265     --              0.000     --             24.940     --
+ 
+ 
+# Total solar absorbed in zn (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a            2999.669  08-Feb@10h52       0.000  02-Feb@00h07     218.066   521.097
+manager_b            1994.896  08-Feb@10h52       0.000  02-Feb@00h07     142.652   344.545
+corridor               56.178  08-Feb@10h52       0.000  02-Feb@00h07       4.494    10.204
+ 
+All                  2999.669     --              0.000     --            121.737     --
+ 
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a                24.5  08-Feb@14h22        17.0  06-Feb@05h52       21.13     1.970
+manager_b                24.6  08-Feb@13h37        17.0  06-Feb@05h52       21.11     1.982
+corridor                 25.6  03-Feb@19h52        21.1  06-Feb@06h52       23.50     0.966
+ 
+All                      25.6     --               17.0     --              21.91     --
+ 

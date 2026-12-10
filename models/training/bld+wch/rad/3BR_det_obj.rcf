@@ -1,0 +1,23 @@
+*ESP-r visualisation scene configuration file.
+*date Thu May 16 12:15:01 2024
+*scene
+*rnm 3BR_det_obj_Extern.rif                        # Radiance input file.
+*srt 3BR_det_obj_Extern                            # Scene root name.
+*rde Scene of 3BR_det_obj for External analysis.  # Scene description.
+*rpu External                                      # Intended use.
+*gsrc UNKNOWN                                      # Source of geometry.
+*wave UNKNOWN                                      # Wavefront source file.
+*wglaze UNKNOWN                                    # Wavefront glazing entities.
+*mottle medium                                     # Surface texture.
+*focus all                                         # Focus zone.
+*scene
+*rnm living_Glare.rif
+*srt living_Glare
+*rde Scene of living for Glare analysis.
+*rpu Glare
+*gsrc UNKNOWN
+*wave UNKNOWN
+*wglaze omitted
+*mottle medium
+*focus living
+*end

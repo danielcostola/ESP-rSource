@@ -80,7 +80,7 @@ void	sizehwxy_(long int* sizeh,long int* sizew,long int* ulx,long int* uly);
 void	winlod_(char* name,long int* itime,long int* lix,long int* liy,int len);
 void	winlodpart_(char* name,long int* lreqx,long int* lreqy,long int* lreqwidth,
 	long int* lreqheight,long int* lix,long int* liy,long int* boxulx,
-	long int* boxuly,long int* boxlrx,long int* boxlry,int len);
+	long int* boxuly,long int* boxlrx,long int* boxlry,long int* lc,int len);
 void	jwinit_(long int* term,int msglen,char* msg);
 void	setcscale_();
 void	clrcscale_();
@@ -103,8 +103,7 @@ void	wwcsetend_();
 void	ckaccess_(long int* folder,long int* laccess,long int* lerr,char* fname,int len);
 void	getfilelist_(char* folder,char* act,char* flist,long int nwflist[],long int* nflist,int lenfolder,int lenact,int lenflist);
 void	getfileslist_(char* folder,char* act,long int* nflist,int lenfolder,int lenact);
-void	curproject_(char* fcfgroot,char* fpath,char* fupath,char* fimgpth,char* fdocpth,long int* ibrowse,
-        long int* iincomp,long int* iincon,int len_root,int len_fpath,int len_fupath,int len_fimgpth,int len_fdocpth);
+void	curproject_(char* fcfgroot,char* fpath,long int* iincomp,long int* iincon,int len_root,int len_fpath);
 void    curviews_(float* EVX,float* EVY,float* EVZ,float* VX,float* VY,float* VZ,float* EAN,long int* JITZNM,long int* JITSNM,
         long int* JITVNO,long int* JITOBS,long int* JITSNR,long int* JITGRD,long int* JITORG,float* DIS,long int* JITBND,
         long int* JITDSP,long int* JITHLS,long int* JITHLZ,long int* JITPPSW);
@@ -175,6 +174,7 @@ void	abbox_(char* msg1,char* msg2,char* opta,char* optb,long int* ok,
 void	abcdefbox_(char* msg1,char* msg2,char* opta,char* optb,char* optc,char* optd,
 	char* opte,char* optf,char* optg,long int* ok,int len1,int len2,int len3,
 	int len4,int len5,int len6,int len7,int len8,int len9);
+void	openmultibox_(char* msg1,char* msg2,long int* ok,int len1,int len2);
 void	opengdisp_(long int* menu_char,long int* displ_l,long int* dialogue_l,
 	long int* gdw,long int* gdh);
 void	egdisp_(char* msg,long int* line,int len);
@@ -189,6 +189,8 @@ void 	etplot_(float* ux,float* uy,long int* updown,long int* sym);
 void	edlinewwc_(long int* x1,long int* y1,long int* x2,long int* y2,long int* ipdis);
 void	edline_(long int* x1,long int* y1,long int* x2,long int* y2,long int* ipdis);
 void	drawdwl(int xa,int ya,int xb,int yb);
+void	etwlinewwc_(long int* x1,long int* y1,long int* x2,long int* y2);
+void	etwline_(long int* x1,long int* y1,long int* x2,long int* y2);
 void	edwlinewwc_(long int* x1,long int* y1,long int* x2,long int* y2);
 void	edwline_(long int* x1,long int* y1,long int* x2,long int* y2);
 void 	eswlinewwc_(long int* x1,long int* y1,long int* x2,long int* y2);
@@ -226,6 +228,7 @@ void	horaxishdwdd_(float *xmn,float *xmx,long int *offl,long int *offr,long int 
 	float *xadd,float *sca,long int *mode,float *dddx, long int *nnx,long int *ind,
 	long int *idiv,long int *isjday,char* msg,int mlen);
 void	updmenu_(char* items,char* itypes,long int* nitmsptr,long int* iw,int len_items);
+void	upd_box_choices_(char* items,char* itypes,long int* nitmsptr,long int* iw,int len_items);
 void	evwmenu_(char* titleptr,long int* impx,long int* impy,long int* iwth,long int* irpx,
 	long int* irpy,long int* ino,long int* ipflg,long int* uresp,int len_title);
 void	extentsvwmenu_(char* titleptr,long int* iwth,long int* ipixwthma,

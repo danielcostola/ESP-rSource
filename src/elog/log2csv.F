@@ -46,6 +46,9 @@ C logstats  - the main controlling routine.
 C partfa    - allows terminal, file and action arguments to be passed.
 
 C << TODO: 
+
+C **********************
+C Pending tasks
 C a) allow for other-than-five-minute output - partly working!
 C b) support working with data at 30s or 1m+ intervals..
 
@@ -2226,11 +2229,6 @@ C        write(6,'(a,I4)')string(I:I),ichar(string(I:I))
 
 
 C Dummy subroutines.
-      SUBROUTINE ADJVIEW(IER)
-      ier=0
-      return
-      end
-
       SUBROUTINE EMKVIEW(IUO,CFGOK,IER)
       logical cfgok
       ier=0

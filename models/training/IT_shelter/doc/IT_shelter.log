@@ -1,0 +1,66 @@
+
+Notes about IT_shelter models
+
+This is a ubituitious building type, found in their thousands
+in most regions of the world. They are often characterised by
+low cost but robust constructions as well as (mostly) simple
+environmental controls which aim to limit temperature extremes
+for the equipment they house. The engineer who commissioned
+the original study noted that the fans were often run on a
+continuous basis and they wanted to assess whether one might
+control the ventilation rate without increasing the risk of
+high equipment temperatures over the year in various locations.
+
+One might approach this via a highly abstract model - which
+might risk missing out on local conditions near the equipment 
+or, at the other extreme, go for a CFD assessment which would
+incur a computational burden and would be problematic in the
+context of a long term study. 
+
+The approach is to take the general form of such communication
+shelters and to sub-divide it into many thermal zones so as to
+track the conditions at different points within the shelter. 
+The equipment racks are somewhat abstractly represented but
+include mass and placement.  The initial assessments relied 
+on a network flow approach to explore roughly how much flow 
+was required and what patterns of temperature control resulted
+with fixed ventilation rates. Once this was characterised
+control was imposed on the left and right duct flows to
+constrain overcooling as well temperature extremes.
+
+The back face of the shelter has one zone representing a 
+HVAC unit, which does minor tempering of the incoming air, 
+and a zone representing ducting which feeds into the left 
+isle (behind the IT equipmet racks) and the right PSU zone 
+which houses power management and backup equipment.
+
+The main equipment rack has between 4 and 8KW of internal
+heat gains which are cooled by air movement from the left
+isle to the right isle. Near the entrance is a staff desk
+for occassional visitors (represented by additional gains
+on Saturdays).  There are minor stand-by lighting gains.
+For a different telecommunications site such internal gains
+could be easily ajusted. If available monitored power could
+be imposed on such a model.
+
+There are three models which as similar in form and composition
+but vary in terms of environmental controls. 
+
+IT_shelter_8ach.cfg has the flow network setup with fixed 
+volume flow rate components to force air through the HVAC
+and ductwork into the left and right. Early calibration showed
+that less flow was needed for the right PSU so the majority
+of the flow is via left duct.  The performance is a mix
+of over-chilling of the equipment and PSU zones (there is no
+need to keep equipment below 35C) and peaks in the order of
+75C on the warmest days.
+
+IT_shelter_8ach.cfg has the flows altered to provide an
+overall 10ach. This increases the occassions of over cooling
+but drops the peak equipemt temperatures to ~65C.
+
+IT_shelter_vach.cfg adds controls to the left and right duct
+flows - reducing the flows if the IT or PSU equipment dropped
+below 30C and boosting flows in stages if temperatures were
+more than 50C and 60C.  Over the year the ability to alter
+the flow rates were seen to constrain the range of temperatures.

@@ -1,0 +1,78 @@
+Results library: test.res; (Results ctl_std)
+Output period: 00:02 on 01/02/16 to 23:57 on 07/02/16  (STS=05m, OTS=05m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 room_bc           12.15     0.90    32.2      -1.57    -0.12     7.3       0.00     0.0       0.00     0.0
+  2 room_altVAV        7.74     0.57    25.8     -15.53    -1.15    47.7       0.00     0.0       0.00     0.0
+  3 room_ONOFF        10.27     0.76    11.5      -1.17    -0.09     1.5       0.00     0.0       0.00     0.0
+  4 room_altonof       9.40     0.70    14.8      -3.58    -0.27     4.8       0.00     0.0       0.00     0.0
+  5 room_varsup        8.09     0.60    30.0      -2.86    -0.21     6.7       0.00     0.0       0.00     0.0
+  6 room_altvars      11.55     0.86    42.4      -0.40    -0.03     1.3       0.00     0.0       0.00     0.0
+  7 corid_conv        81.68     3.03    85.8       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  8 void_low           3.66     0.03   102.1      -1.35    -0.01    65.9       0.00     0.0       0.00     0.0
+  9 room_master       22.06     1.63    64.5       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 10 room_slave1       15.76     1.17    64.5       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 11 room_slave2       12.61     0.93    64.5       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 12 floor_heat         0.23     0.02    11.9      -0.60    -0.04    30.9       0.00     0.0       0.00     0.0
+ 13 room_vave          7.12     0.53    26.8     -16.49    -1.22    46.7       0.00     0.0       0.00     0.0
+ 14 room_tprop        13.93     1.03    18.5      -1.52    -0.11     2.2       0.00     0.0       0.00     0.0
+ 15 corid_rad         70.41     2.61    81.2       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 16 mid_void           0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 17 thin_floor        35.25     2.61    12.3       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 18 upper_void        15.31     0.14   123.8      -2.64    -0.02    44.2       0.00     0.0       0.00     0.0
+ 
+    All              337.2      0.6    813.      -47.7     -0.1    259.        0.0     0.0        0.0     0.0
+ 
+   156.8 hours when heating required in at least one zone.
+   121.3 hours when cooling required in at least one zone.
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+room_bc                  24.0  05-Feb@12h57        15.0  01-Feb@00h07       19.22     2.363
+room_altVAV              22.2  06-Feb@14h47        14.7  01-Feb@00h22       18.44     1.690
+room_ONOFF               25.2  05-Feb@13h42        15.0  01-Feb@00h02       19.22     2.353
+room_altonof             24.1  05-Feb@14h47        15.0  01-Feb@04h22       19.14     2.232
+room_varsup              24.1  05-Feb@14h17        14.7  01-Feb@00h17       19.00     2.260
+room_altvars             23.5  05-Feb@13h12        15.3  01-Feb@00h22       18.68     1.879
+corid_conv               20.4  05-Feb@12h37        15.0  02-Feb@03h12       17.51     1.839
+void_low                 19.6  06-Feb@19h17        15.1  01-Feb@00h02       18.06     1.001
+room_master              23.2  05-Feb@14h12        15.0  07-Feb@18h32       18.00     2.279
+room_slave1              27.2  05-Feb@14h27        15.4  01-Feb@00h27       19.63     2.671
+room_slave2              30.5  05-Feb@14h37        15.2  01-Feb@00h27       20.32     3.607
+floor_heat               29.1  05-Feb@14h27        15.4  01-Feb@06h17       20.98     3.234
+room_vave                22.5  06-Feb@14h47        14.7  01-Feb@00h02       18.71     1.664
+room_tprop               23.3  05-Feb@14h17        15.5  01-Feb@05h37       19.02     1.867
+corid_rad                20.4  05-Feb@12h37        15.0  06-Feb@04h32       17.71     1.821
+mid_void                 19.6  06-Feb@19h12        15.2  01-Feb@00h02       18.09     0.976
+thin_floor               30.3  02-Feb@08h02        18.0  01-Feb@05h57       23.55     2.497
+upper_void               19.3  06-Feb@19h37        15.1  01-Feb@00h02       17.95     0.915
+ 
+All                      30.5     --               14.7     --              19.07     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+room_bc                 100.0  03-Feb@10h52        10.4  05-Feb@20h07       31.05    17.468
+room_altVAV              40.3  04-Feb@04h07         7.8  05-Feb@17h02       23.72     9.186
+room_ONOFF              100.0  03-Feb@10h37        10.4  05-Feb@20h07       31.18    17.878
+room_altonof            100.0  03-Feb@10h37        10.4  05-Feb@20h07       31.56    18.101
+room_varsup              40.1  04-Feb@09h37         7.2  05-Feb@17h02       23.21     9.167
+room_altvars             40.2  04-Feb@09h47         7.4  05-Feb@17h02       23.51     9.192
+corid_conv               44.4  04-Feb@05h57         8.1  05-Feb@16h57       26.19     8.995
+void_low                100.0  07-Feb@04h37         9.1  05-Feb@17h12       34.06    20.504
+room_master             100.0  03-Feb@11h02        10.9  06-Feb@07h37       32.89    17.724
+room_slave1             100.0  03-Feb@11h17        10.0  05-Feb@19h57       29.75    16.429
+room_slave2             100.0  03-Feb@11h02         9.7  05-Feb@19h47       29.95    16.727
+floor_heat               98.9  03-Feb@12h02         9.3  05-Feb@19h57       27.54    14.630
+room_vave                39.5  04-Feb@04h07         8.6  05-Feb@17h07       23.86     9.149
+room_tprop              100.0  01-Feb@00h22        64.0  02-Feb@07h52       95.73     8.068
+corid_rad                43.6  04-Feb@05h57         8.2  05-Feb@16h57       25.98     8.859
+mid_void                100.0  07-Feb@04h32         9.1  05-Feb@17h12       34.04    20.501
+thin_floor               43.2  07-Feb@23h57         6.4  06-Feb@08h52       21.63     9.040
+upper_void              100.0  07-Feb@04h52         9.1  05-Feb@17h12       33.97    20.372
+ 
+All                     100.0     --                6.4     --              32.21     --
+ 

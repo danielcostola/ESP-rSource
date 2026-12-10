@@ -1,0 +1,303 @@
+*Flow_network 1.0
+*Date,Mon Feb 26 11:56:39 2024
+*Doc,Hybrid facade natural ventilation scheme with HVAC zone mixing boxes
+*Domain,Flow,2  # domain for this network
+*windpressure,0.600  # wind speed reduction
+# tag name fluid type assoc zone & surface
+# position & data
+*node,manager,1,0,manager,-   # internal unknown pressure
+1.515,2.250,1.500,20.0000,1.0000,40.5008  # position temp data
+*node,general,1,0,general,-   # internal unknown pressure
+6.000,3.000,1.500,20.0000,1.0000,175.5035  # position temp data
+*node,conference,1,0,conference,-   # internal unknown pressure
+7.500,15.000,1.500,20.0000,1.0000,141.7528  # position temp data
+*node,reception,1,0,reception,-   # internal unknown pressure
+7.500,9.750,1.500,20.0000,1.0000,182.2536  # position temp data
+*node,ceil_void,1,0,ceil_void,-   # internal unknown pressure
+6.000,9.000,3.250,20.0000,1.0000,89.4618  # position temp data
+*node,mix_op_man,1,0,mix_op_man,-   # internal unknown pressure
+4.500,3.300,3.250,20.0000,1.0000,0.1800  # position temp data
+*node,floor_void,1,0,floor_void,-   # internal unknown pressure
+6.000,9.000,-0.100,20.0000,1.0000,36.0007  # position temp data
+*node,ceiling_belo,1,0,ceiling_belo,-   # internal unknown pressure
+6.000,9.000,-0.300,20.0000,1.0000,36.0007  # position temp data
+*node,mb_recep,1,0,mb_recep,-   # internal unknown pressure
+4.500,9.300,3.250,20.0000,1.0000,0.1800  # position temp data
+*node,mb_conf,1,0,mb_conf,-   # internal unknown pressure
+4.500,15.300,3.250,20.0000,1.0000,0.1800  # position temp data
+*node,BW-Op01:008,1,3,manager,vent   # boundary wind pressure
+1.500,-0.900,0.700,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Op02:010,1,3,general,vent   # boundary wind pressure
+4.500,-0.900,0.700,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr02:012,1,3,general,glazing   # boundary wind pressure
+4.500,-0.900,1.950,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Op02:016,1,3,general,vent_a   # boundary wind pressure
+7.500,-0.900,0.700,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr02:018,1,3,general,glazing_a   # boundary wind pressure
+7.500,-0.900,1.950,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Op02:020,1,3,general,vent_b   # boundary wind pressure
+10.500,-0.900,0.700,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Cr02:022,1,3,general,glazing_b   # boundary wind pressure
+10.500,-0.900,1.950,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Op02:024,1,3,general,vent_c   # boundary wind pressure
+12.900,1.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr02:026,1,3,general,glazing_c   # boundary wind pressure
+12.900,1.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Op02:028,1,3,general,vent_d   # boundary wind pressure
+12.900,4.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr02:030,1,3,general,glazing_d   # boundary wind pressure
+12.900,4.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Op03:008,1,3,conference,vent   # boundary wind pressure
+4.500,18.900,0.700,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Cr03:010,1,3,conference,glazing   # boundary wind pressure
+4.500,18.900,1.950,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Op03:012,1,3,conference,vent_a   # boundary wind pressure
+7.500,18.900,0.700,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Cr03:014,1,3,conference,glazing_a   # boundary wind pressure
+7.500,18.900,1.950,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Op03:016,1,3,conference,vent_b   # boundary wind pressure
+10.500,18.900,0.700,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Cr03:018,1,3,conference,glazing_b   # boundary wind pressure
+10.500,18.900,1.950,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Op03:020,1,3,conference,vent_c   # boundary wind pressure
+12.900,16.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr03:022,1,3,conference,glazing_c   # boundary wind pressure
+12.900,16.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Op03:024,1,3,conference,vent_d   # boundary wind pressure
+12.900,13.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr03:026,1,3,conference,glazing_d   # boundary wind pressure
+12.900,13.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Op04:008,1,3,reception,vent   # boundary wind pressure
+12.900,7.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr04:010,1,3,reception,glazing   # boundary wind pressure
+12.900,7.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Op04:012,1,3,reception,vent_a   # boundary wind pressure
+12.900,10.500,0.700,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Cr04:014,1,3,reception,glazing_a   # boundary wind pressure
+12.900,10.500,1.950,0.0000,1.0000,90.0000  # position temp data
+*node,BW-Ve07:007,1,3,floor_void,back   # boundary wind pressure
+7.500,18.900,0.000,0.0000,1.0000,0.0000  # position temp data
+*node,BW-Ve08:004,1,3,ceiling_belo,back   # boundary wind pressure
+7.500,18.900,-0.200,0.0000,1.0000,0.0000  # position temp data
+*node,BF-Cr05:002,1,3,ceil_void,south_edge   # boundary wind pressure
+5.625,-0.900,3.188,0.0000,1.0000,180.0000  # position temp data
+*node,BF-Cr07:005,1,3,floor_void,front   # boundary wind pressure
+5.625,-0.900,-0.075,0.0000,1.0000,180.0000  # position temp data
+*node,BF-Cr08:002,1,3,ceiling_belo,front   # boundary wind pressure
+5.000,-0.900,-0.300,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve01:009,1,3,manager,frame   # boundary wind pressure
+1.258,-0.900,3.000,0.0000,1.0000,180.0000  # position temp data
+*node,BW-Ve04:009,1,3,reception,frame   # boundary wind pressure
+12.900,7.258,3.000,0.0000,1.0000,90.0000  # position temp data
+# tag name assoc zone & surface type C+ L+
+# start&end positions  description
+# data
+*cmp,DABiz01:003,manager,door,130,5,0
+0,0.500,4.500,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.100000001,3.00000000,1.50000000,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,BiCrz01:003,manager,door,120,3,0
+0,0.500,4.500,0.000,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,8.00000000  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz01:008,manager,vent, 40,3,0
+0,1.500,0.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000057E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrMEI01:044,manager,office_inlet, 30,2,0
+0,1.700,1.200,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,6.66666701E-02  # Fluid flow rate (m^3/s)
+*cmp,GrOpz01:045,manager,office_ret, 40,3,0
+0,1.700,3.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159999862,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FABiz02:004,general,fict_rec,130,5,0
+0,6.000,6.000,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.100000001,3.00000000,1.50000000,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOpz02:010,general,vent, 40,3,0
+0,4.500,0.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:012,general,glazing,120,3,0
+0,4.500,0.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.40000057  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz02:016,general,vent_a, 40,3,0
+0,7.500,0.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:018,general,glazing_a,120,3,0
+0,7.500,0.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999962  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz02:020,general,vent_b, 40,3,0
+0,10.500,0.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,7.99999312E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:022,general,glazing_b,120,3,0
+0,10.500,0.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999866  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz02:024,general,vent_c, 40,3,0
+0,12.000,1.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000057E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:026,general,glazing_c,120,3,0
+0,12.000,1.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.40000057  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz02:028,general,vent_d, 40,3,0
+0,12.000,4.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz02:030,general,glazing_d,120,3,0
+0,12.000,4.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.40000057  # Fluid crack width(m) crack length(m)
+*cmp,GrMEI02:091,general,op_a_inlet, 30,2,0
+0,5.200,1.700,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,0.122500002  # Fluid flow rate (m^3/s)
+*cmp,GrMEI02:092,general,op_b_inlet, 30,2,0
+0,10.200,1.700,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,0.122500002  # Fluid flow rate (m^3/s)
+*cmp,GrOpz02:093,general,op_a_return, 40,3,0
+0,5.200,4.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159999862,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOpz02:094,general,op_b_return, 40,3,0
+0,10.200,4.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159999862,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FABiz03:003,conference,fict_open,130,5,0
+0,7.500,12.750,1.500,Specific air flow door              m = rho.f(W,H,dP)       
+1.00000000,0.100000001,3.00000000,1.50000000,0.500000000  # Fluid width height ref ht discharge factor
+*cmp,GrOpz03:008,conference,vent, 40,3,0
+0,4.500,18.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz03:010,conference,glazing,120,3,0
+0,4.500,18.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.40000057  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz03:012,conference,vent_a, 40,3,0
+0,7.500,18.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz03:014,conference,glazing_a,120,3,0
+0,7.500,18.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999962  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz03:016,conference,vent_b, 40,3,0
+0,10.500,18.000,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,7.99999312E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz03:018,conference,glazing_b,120,3,0
+0,10.500,18.000,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999866  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz03:020,conference,vent_c, 40,3,0
+0,12.000,16.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,7.99999312E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz03:022,conference,glazing_c,120,3,0
+0,12.000,16.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999866  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz03:024,conference,vent_d, 40,3,0
+0,12.000,13.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,7.99999312E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz03:026,conference,glazing_d,120,3,0
+0,12.000,13.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999866  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz03:069,conference,conf_return, 40,3,0
+0,5.200,14.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159996033,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrMEI03:070,conference,conf_inlet, 30,2,0
+0,10.200,14.700,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,0.197222218  # Fluid flow rate (m^3/s)
+*cmp,GrOpz04:008,reception,vent, 40,3,0
+0,12.000,7.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,8.00000206E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz04:010,reception,glazing,120,3,0
+0,12.000,7.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999962  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz04:012,reception,vent_a, 40,3,0
+0,12.000,10.500,0.700,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,7.99999312E-02,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,WiCrz04:014,reception,glazing_a,120,3,0
+0,12.000,10.500,1.950,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,9.39999866  # Fluid crack width(m) crack length(m)
+*cmp,GrOpz04:075,reception,recep_a_ret, 40,3,0
+0,5.200,7.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159999862,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOpz04:076,reception,recep_b_ret, 40,3,0
+0,5.200,10.700,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.159999862,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrMEI04:077,reception,recep_a_inle, 30,2,0
+0,10.200,7.700,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,0.253194451  # Fluid flow rate (m^3/s)
+*cmp,GrMEI04:078,reception,recep_b_inle, 30,2,0
+0,10.200,10.700,3.000,Constant vol. flow rate component   m = rho.a               
+1.00000000,0.126388893  # Fluid flow rate (m^3/s)
+*cmp,GrOpz05:027,ceil_void,mb_o_left, 40,3,0
+0,4.000,3.300,3.250,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.179999366,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOpz05:033,ceil_void,mb_r_left, 40,3,0
+0,4.000,9.300,3.250,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.180001259,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,GrOpz05:039,ceil_void,mb_c_left, 40,3,0
+0,4.000,15.300,3.250,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,0.180000305,0.649999976  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez07:007,floor_void,back, 40,3,0
+0,7.500,18.000,0.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez08:004,ceiling_belo,back, 40,3,0
+0,7.500,18.000,-0.200,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrCrz05:002,ceil_void,south_edge,120,3,0
+0,5.625,0.000,3.188,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,25.0000000  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz07:005,floor_void,front,120,3,0
+0,5.625,0.000,-0.075,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,24.4000015  # Fluid crack width(m) crack length(m)
+*cmp,FrCrz08:002,ceiling_belo,front,120,3,0
+0,5.000,0.000,-0.300,Specific air flow crack             m = rho.f(W,L,dP)       
+1.00000000,2.00000009E-03,24.4000015  # Fluid crack width(m) crack length(m)
+*cmp,FrVez01:009,manager,frame, 40,3,0
+0,1.258,0.000,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+*cmp,FrVez04:009,reception,frame, 40,3,0
+0,12.000,7.258,3.000,Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+1.00000000,1.04999999E-02,0.340000004  # Fluid opening area (m^2) discharge factor (-)
+# connection +node deltaZ  -node deltaZ via component
+*cnn,manager,  0.000,general,  0.000,DABiz01:003
+*cnn,BW-Op01:008,  0.000,manager, -0.800,GrOpz01:008
+*cnn,mix_op_man, -0.250,manager,  1.500,GrMEI01:044
+*cnn,manager, -0.250,ceil_void,  1.500,GrOpz01:045
+*cnn,general,  0.000,reception,  0.000,FABiz02:004
+*cnn,BW-Op02:010,  0.000,general, -0.800,GrOpz02:010
+*cnn,BW-Cr02:012,  0.000,general,  0.450,WiCrz02:012
+*cnn,BW-Op02:016,  0.000,general, -0.800,GrOpz02:016
+*cnn,BW-Cr02:018,  0.000,general,  0.450,WiCrz02:018
+*cnn,BW-Op02:020,  0.000,general, -0.800,GrOpz02:020
+*cnn,BW-Cr02:022,  0.000,general,  0.450,WiCrz02:022
+*cnn,BW-Op02:024,  0.000,general, -0.800,GrOpz02:024
+*cnn,BW-Cr02:026,  0.000,general,  0.450,WiCrz02:026
+*cnn,BW-Op02:028,  0.000,general, -0.800,GrOpz02:028
+*cnn,BW-Cr02:030,  0.000,general,  0.450,WiCrz02:030
+*cnn,mix_op_man, -0.250,general,  1.500,GrMEI02:091
+*cnn,mix_op_man, -0.250,general,  1.500,GrMEI02:092
+*cnn,general,  1.500,ceil_void, -0.250,GrOpz02:093
+*cnn,general,  1.500,ceil_void, -0.250,GrOpz02:094
+*cnn,conference,  0.000,reception,  0.000,FABiz03:003
+*cnn,BW-Op03:008,  0.000,conference, -0.800,GrOpz03:008
+*cnn,BW-Cr03:010,  0.000,conference,  0.450,WiCrz03:010
+*cnn,BW-Op03:012,  0.000,conference, -0.800,GrOpz03:012
+*cnn,BW-Cr03:014,  0.000,conference,  0.450,WiCrz03:014
+*cnn,BW-Op03:016,  0.000,conference, -0.800,GrOpz03:016
+*cnn,BW-Cr03:018,  0.000,conference,  0.450,WiCrz03:018
+*cnn,BW-Op03:020,  0.000,conference, -0.800,GrOpz03:020
+*cnn,BW-Cr03:022,  0.000,conference,  0.450,WiCrz03:022
+*cnn,BW-Op03:024,  0.000,conference, -0.800,GrOpz03:024
+*cnn,BW-Cr03:026,  0.000,conference,  0.450,WiCrz03:026
+*cnn,conference,  1.500,ceil_void, -0.250,GrOpz03:069
+*cnn,mb_conf, -0.250,conference,  1.500,GrMEI03:070
+*cnn,BW-Op04:008, -0.250,reception,  1.500,GrOpz04:008
+*cnn,BW-Cr04:010,  0.000,reception,  0.450,WiCrz04:010
+*cnn,BW-Op04:012,  0.000,reception, -0.800,GrOpz04:012
+*cnn,BW-Cr04:014,  0.000,reception,  0.450,WiCrz04:014
+*cnn,reception,  1.500,ceil_void, -0.250,GrOpz04:075
+*cnn,reception,  1.500,ceil_void, -0.250,GrOpz04:076
+*cnn,mb_recep, -0.250,reception,  1.500,GrMEI04:077
+*cnn,mb_recep, -0.250,reception,  1.500,GrMEI04:078
+*cnn,ceil_void,  0.000,mix_op_man,  0.000,GrOpz05:027
+*cnn,ceil_void,  0.000,mb_recep,  0.000,GrOpz05:033
+*cnn,ceil_void,  0.000,mb_conf,  0.000,GrOpz05:039
+*cnn,BW-Ve07:007,  0.000,floor_void,  0.100,FrVez07:007
+*cnn,BW-Ve08:004,  0.000,ceiling_belo,  0.100,FrVez08:004
+*cnn,BF-Cr05:002,  0.000,ceil_void, -0.062,FrCrz05:002
+*cnn,BF-Cr07:005,  0.000,floor_void,  0.025,FrCrz07:005
+*cnn,BF-Cr08:002,  0.000,ceiling_belo,  0.000,FrCrz08:002
+*cnn,BW-Ve01:009,  0.000,manager,  1.500,FrVez01:009
+*cnn,BW-Ve04:009,  0.000,reception,  1.500,FrVez04:009
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level
+*End_network

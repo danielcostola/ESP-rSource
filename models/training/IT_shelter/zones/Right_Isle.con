@@ -1,0 +1,86 @@
+*Constructions 2.1                              # thermophysical properties of Right_Isle
+*date Tue Sep 17 12:08:05 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     1     0   0.99   0.99   0.01   0.01   1    #   1  Entry_wall   fictitious
+     3     0   0.82   0.82   0.30   0.45   0    #   2  Rear_wall    BSC_Ext_Wall
+     1     0   0.99   0.99   0.01   0.01   1    #   3  Top-5        fictitious
+     9     1   0.90   0.90   0.60   0.85   0    #   4  Floor        BSC_open_floor
+     1     0   0.82   0.82   0.45   0.45   0    #   5  psu_fr_a     steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   6  psu_fr_b     steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   7  psu_fr_c     steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   8  psu_fr_d     steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   9  psu_fr_e     steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  10  psu_fr_f     steel_gr_3mm
+     1     0   0.52   0.52   0.96   0.96   2    #  11  psu_fr_agr   IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  12  psu_fr_bgr   IT_rack_mesh
+     1     0   0.83   0.83   0.05   0.05   3    #  13  psu_fr_cgr   single_glaz
+     1     0   0.52   0.52   0.96   0.96   2    #  14  psu_fr_dgr   IT_rack_mesh
+     1     0   0.83   0.83   0.05   0.05   3    #  15  psu_fr_fgr   single_glaz
+     1     0   0.82   0.82   0.45   0.45   0    #  16  eq_fr_f      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  17  eq_fr_a      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  18  eq_fr_b      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  19  eq_fr_c      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  20  eq_fr_d      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  21  eq_fr_e      steel_gr_3mm
+     1     0   0.83   0.83   0.05   0.05   3    #  22  eq_fr_agr    single_glaz
+     1     0   0.52   0.52   0.96   0.96   2    #  23  eq_fr_bgr    IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  24  eq_fr_cgr    IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  25  eq_fr_dgr    IT_rack_mesh
+     1     0   0.83   0.83   0.05   0.05   3    #  26  eq_fr_egr    single_glaz
+     1     0   0.99   0.99   0.01   0.01   1    #  27  opening      fictitious
+# air gap layer positions and restances
+  5  0.170                                      # for Floor
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   1   1 fict
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #   2   1 beige ptd steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       2 Polyurethane foam bd
+    40.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       3 white ptd steel
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   3   1 fict
+     0.0900     480.0     180.0  0.2000   0   0.00 0.00000 0.00000  #   4   1 earth infusorial
+     0.0900     480.0     180.0  0.2000   0   0.00 0.00000 0.00000  #       2 earth infusorial
+     0.5200    2050.0     184.0  0.2000   0   0.00 0.00000 0.00000  #       3 gravel based
+     1.4000    2100.0     653.0  0.1000   0   0.00 0.00000 0.00000  #       4 heavy mix concrete
+     0.0000       0.0       0.0  0.0500   0   0.00 0.00000 0.00000  #       5 AIR
+    50.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       6 steel
+     0.0300      30.0     837.0  0.0650   0   0.00 0.00000 0.00000  #       7 Polyurethane foam bd
+    50.0000    7800.0     502.0  0.0020   0   0.00 0.00000 0.00000  #       8 steel
+     0.1900    1200.0    1470.0  0.0050   0   0.00 0.00000 0.00000  #       9 linoleum_CSTC
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   5   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   6   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   7   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   8   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   9   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  10   1 beige ptd steel
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  11   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  12   1 black_steel_mesh
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  13   1 clear float
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  14   1 black_steel_mesh
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  15   1 clear float
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  16   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  17   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  18   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  19   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  20   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  21   1 beige ptd steel
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  22   1 clear float
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  23   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  24   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  25   1 black_steel_mesh
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  26   1 clear float
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #  27   1 fict
+*tmc YES                                        # optical properties:
+   1  SC_fictit                                 # layers in tmc type 1
+  0.998  0.987  0.986  0.985  0.984  0.990      # transmission @ 5 angles & visible tr.
+  0.001  0.001  0.001  0.001  0.001             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics
+   1  SAZ3348_10nb                              # layers in tmc type 2
+  0.282  0.247  0.213  0.156  0.084  0.330      # transmission @ 5 angles & visible tr.
+  0.671  0.701  0.710  0.664  0.518             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics
+   1  SCF8783_06nb                              # layers in tmc type 3
+  0.779  0.759  0.717  0.581  0.348  0.870      # transmission @ 5 angles & visible tr.
+  0.149  0.163  0.173  0.179  0.169             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

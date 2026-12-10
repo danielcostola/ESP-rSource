@@ -835,7 +835,7 @@ C-----------------------------------------------------------------------
 C.....Switch for surface name output here
       if (ReportBoolConfig ("use_surfacenames")) then
         write (cSurf_Chars,'(A)')
-     &          sname(iZone,iSurface)(1:lnsname(iZone,iSurface))
+     &    sname(iZone,iSurface)(1:lnblnk(sname(iZone,iSurface)))
       else
 C.......Pad surface index to 'XX'
         if ( iSurface .gt. 9 ) then
@@ -2127,7 +2127,7 @@ C.......below should also make use of.
 C.......Switch for surface name output here
         if (ReportBoolConfig ("use_surfacenames")) then
           write (cSurf_Chars,'(A)')
-     &            sname(iZone,iSurface)(1:lnsname(iZone,iSurface))
+     &      sname(iZone,iSurface)(1:lnblnk(sname(iZone,iSurface)))
         else
 C.........Pad surface index to 'XX'
           if ( iSurface .gt. 9 ) then

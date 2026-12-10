@@ -1,0 +1,187 @@
+# Radiance exterior composition file 
+# (first line of file must not be edited)
+  
+# standard sky and ground 
+# BEWARE: the RGB figures in the glow
+#   definitions must integrate to one.
+# define sky... 
+  
+skyfunc glow sky_glow
+0  
+0  
+4 .986 .986 1.202  0 
+  
+sky_glow source sky
+0  
+0  
+4 0 0 1 180  
+  
+# define ground... 
+skyfunc glow ground_glow
+0  
+0  
+4 1.276 .957 .319  0 
+  
+ground_glow source ground
+0  
+0  
+4 0 0 -1 180  
+  
+void brightfunc mud
+4 dirt dirt.cal -s 0.5
+0 
+1 0.3
+ 
+mud plastic ground_mat  
+0  
+0  
+5  0.26 0.19 0.06 0 0 
+  
+ground_mat ring groundplane 
+0  
+0  
+8     1.9    2.8  -0.10  0. 0. 1. 0.    30.0
+ 
+ 
+# diffuse light sources follow... 
+# derived from lampcolor WHITE 
+# diffuse 800 lum 50mm diam bulb
+void light 800lum-bulb 
+0 
+0 
+3 181.132831 181.132842 181.132842 
+# diffuse 1000 lum 50mm diam bulb 
+void light 1klum-bulb 
+0 
+0 
+3 226.416039 226.416053 226.416053
+# diffuse 1200 lum 50mm halogin bulb 
+void light 1.2klum-bulb 
+0 
+0 
+3 271.699247 271.699263 271.699263
+# diffuse 2000 lum 50mm bulb 
+void light 2klum-bulb 
+0 
+0 
+3 452.832079 452.832106 452.832106
+# diffuse 1000 lum 100mmx100mm surf
+void light 1klum100mmsq 
+0 
+0 
+3 177.826741 177.826752 177.826752 
+# diffuse 1000 lumin 200mmx200mm surf
+void light 1klum200mmsq 
+0 
+0 
+3 44.456685 44.456688 44.456688 
+# diffuse 2000 lumin 200mmx200mm surf
+void light 2klum200mmsq 
+0 
+0 
+3 88.913371 88.913376 88.913376 
+# diffuse 3240 lumin 1.2m x 0.3m surface 
+void light 3.2klumpanel 
+0 
+0 
+3 16.004407 16.004408 16.004408 
+ 
+# other definitions of outside follow... 
+# trombe_low Surface defs..
+  
+# Obstruction defs... 
+  
+!genbox rc_ex_extern_wall  overhang    4.000    1.000    0.100 | xform -rz     0.000 -t     0.000    0.000    3.000
+ 
+# Outside zone Surface defs... 
+  
+rc_ex_int_doors  polygon  trombe_low:out_vent
+0 
+0 
+ 12
+    2.00000    0.99700    0.00000
+    2.20000    0.99700    0.00000
+    2.20000    0.99700    0.20000
+    2.00000    0.99700    0.20000
+  
+# trombe_mid Surface defs..
+  
+# Obstruction defs... 
+  
+!genbox rc_ex_extern_wall  overhang    4.000    1.000    0.100 | xform -rz     0.000 -t     0.000    0.000    3.000
+ 
+# Outside zone Surface defs... 
+  
+# trombe_mid2 Surface defs..
+  
+# Obstruction defs... 
+  
+!genbox rc_ex_extern_wall  overhang    4.000    1.000    0.100 | xform -rz     0.000 -t     0.000    0.000    3.000
+ 
+# Outside zone Surface defs... 
+  
+# trombe_up Surface defs..
+  
+# Obstruction defs... 
+  
+!genbox rc_ex_extern_wall  overhang    4.000    1.000    0.100 | xform -rz     0.000 -t     0.000    0.000    3.000
+ 
+# Outside zone Surface defs... 
+  
+rc_ex_insul_mtl_p  polygon  trombe_up:top
+0 
+0 
+ 18
+    0.00000    1.00000    3.00300
+    2.00000    1.00000    3.00300
+    2.20000    1.00000    3.00300
+    4.00000    1.00000    3.00300
+    4.00000    1.20000    3.00300
+    0.00000    1.20000    3.00300
+  
+rc_ex_int_doors  polygon  trombe_up:up_out_grill
+0 
+0 
+ 12
+    2.00000    0.99700    2.80000
+    2.20000    0.99700    2.80000
+    2.20000    0.99700    3.00000
+    2.00000    0.99700    3.00000
+  
+# bypass Surface defs..
+  
+# Outside zone Surface defs... 
+  
+rc_ex_insul_mtl_p  polygon  bypass:front
+0 
+0 
+ 21
+   -0.20000    0.99700    0.00000
+    0.00000    0.99700    0.00000
+    0.00000    0.99700    0.75000
+    0.00000    0.99700    1.50000
+    0.00000    0.99700    2.25000
+    0.00000    0.99700    3.00000
+   -0.20000    0.99700    3.00000
+  
+# office Surface defs..
+  
+# visual object defs... 
+  
+!genbox rc_ex_trombe_mas_a  low-mass    4.000    0.500    0.750 | xform -rz     0.000 -t     0.000    1.200    0.000
+ 
+!genbox rc_ex_trombe_mas_a  mid-mass    4.000    0.500    0.750 | xform -rz     0.000 -t     0.000    1.200    0.750
+ 
+!genbox rc_ex_trombe_mas_a  high-mass    4.000    0.500    0.750 | xform -rz     0.000 -t     0.000    1.200    1.500
+ 
+# Outside zone Surface defs... 
+  
+rc_ex_int_doors  polygon  office:bk_door
+0 
+0 
+ 12
+    3.80000    5.70300    0.00000
+    3.00000    5.70300    0.00000
+    3.00000    5.70300    2.10000
+    3.80000    5.70300    2.10000
+  

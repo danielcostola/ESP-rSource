@@ -1,0 +1,5726 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2.7b -->
+<!-- CreationDate: 2023-10-20 18:42:45 -->
+<!-- Magnification: 1.57 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="1125pt" height="973pt"
+	viewBox="948 916 11896 10296">
+<g fill="none">
+<!-- Line -->
+<polyline points=" 3424,4624 3088,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8352 12560,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8320 11888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8704 11888,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8352 10288,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7056 10288,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7024 12560,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8320 12560,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7056 9616,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7424 9616,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7392 10288,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7024 10288,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7424 11888,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8736 11888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8704 9616,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7392 9616,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8704 12560,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8320 10288,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7024 9616,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7392 11888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8736 9616,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9616,7424 10288,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7056 12560,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12560,8352 11888,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9520 11920,9488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11920,9488 11936,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11936,8576 11872,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8608 11872,9520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11920,9488 11872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9440 11872,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8544 11936,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11936,8576 11920,9488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9440 11808,9472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11808,9472 11824,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11824,8576 11872,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8544 11872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11808,9472 11872,9520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9520 11872,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8608 11824,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11824,8576 11808,9472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8608 11936,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11936,8576 11872,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,8544 11824,8576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11824,8576 11872,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9520 11808,9472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11808,9472 11872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11872,9440 11920,9488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11920,9488 11872,9520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9264 12368,9232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12368,9232 12384,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12384,8320 12336,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8352 12320,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12368,9232 12320,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9184 12336,8288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8288 12384,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12384,8320 12368,9232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9184 12256,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12256,9216 12272,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12272,8320 12336,8288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8288 12320,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12256,9216 12320,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9264 12336,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8352 12272,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12272,8320 12256,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8352 12384,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12384,8320 12336,8288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12336,8288 12272,8320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12272,8320 12336,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9264 12256,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12256,9216 12320,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12320,9184 12368,9232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12368,9232 12320,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8336 9888,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8304 9904,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7408 9840,7440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7440 9840,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8304 9840,8272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8272 9840,7376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7376 9904,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7408 9888,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8272 9776,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8304 9792,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,7408 9840,7376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7376 9840,8272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8304 9840,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8336 9840,7440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7440 9792,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,7408 9776,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7440 9904,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7408 9840,7376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,7376 9792,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,7408 9840,7440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8336 9776,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8304 9840,8272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9840,8272 9888,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8304 9840,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8080 10336,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10336,8048 10352,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,7152 10288,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7184 10288,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10336,8048 10288,8016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8016 10288,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7120 10352,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,7152 10336,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8016 10224,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10224,8048 10240,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,7152 10288,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7120 10288,8016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10224,8048 10288,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8080 10288,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7184 10240,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,7152 10224,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7184 10352,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,7152 10288,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7120 10240,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,7152 10288,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8080 10224,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10224,8048 10288,8016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,8016 10336,8048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10336,8048 10288,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8704 10256,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8256 10256,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8192 10256,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8624 10256,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8256 9536,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8256 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 10256,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8192 10256,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8256 9520,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8704 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 9536,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8704 10256,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8704 10256,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8624 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 9520,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8624 10256,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8192 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 10256,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8704 9520,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8704 9536,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8256 10256,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10256,8256 10256,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8480 10176,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8400 10176,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8352 10176,8448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8448 10176,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8400 9808,8384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8384 9808,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8352 10176,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8352 10176,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8384 9808,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8480 9808,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8432 9808,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8352 9808,8384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8480 10176,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8480 10176,8448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8448 9808,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8432 9808,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8448 10176,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8352 9808,8352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8352 9808,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8432 10176,8448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8480 9808,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8480 9808,8384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,8384 10176,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,8400 10176,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7968 10176,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7888 10176,7856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7856 10176,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7936 10176,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7888 9808,7872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7872 9808,7840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7840 10176,7856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7856 10176,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7872 9808,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7968 9808,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7936 9808,7840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7840 9808,7872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7968 10176,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7968 10176,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7936 9808,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7936 9808,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7936 10176,7856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7856 9808,7840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7840 9808,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7936 10176,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7968 9808,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7968 9808,7872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9808,7872 10176,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10176,7888 10176,7968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 9456,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7520 9456,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7952 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 9472,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9472,8176 9392,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7520 9456,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7520 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9472,8176 9456,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,8624 9392,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7952 9392,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7520 9472,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,8624 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 9456,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7952 9392,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7952 9456,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7952 9456,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7520 9392,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7520 9392,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7952 9456,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8624 9456,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,8624 9472,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9472,8176 9536,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8176 9520,8624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9328 9872,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8736 9872,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8672 9872,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9264 9872,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8736 9824,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8736 9824,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8672 9872,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8672 9872,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8736 9824,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9328 9824,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9264 9824,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8672 9824,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9328 9872,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9328 9872,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9264 9824,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9264 9824,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9264 9872,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8672 9824,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8672 9824,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9264 9872,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9328 9824,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9328 9824,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8736 9872,8736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8736 9872,9328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9040 9360,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9024 9360,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8960 10400,8976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8976 10400,9040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9024 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 9360,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8992 9360,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8960 9360,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 10400,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8992 9360,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8992 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 10400,9040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9040 10400,8976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8976 10400,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8992 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8976 9360,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8960 9360,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,8992 10400,8992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,8992 10400,8976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9040 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 9360,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9024 10400,9040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,9024 9904,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,8944 9920,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8432 9920,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8496 9904,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,8944 9776,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8944 9792,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8432 9920,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8432 9904,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8944 9776,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,9024 9792,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8496 9792,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8432 9776,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,9024 9904,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,9024 9920,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8496 9792,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8496 9776,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8496 9920,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9920,8432 9792,8432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8432 9792,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9792,8496 9920,8496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,9024 9776,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,9024 9776,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9776,8944 9904,8944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,8944 9904,9024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8704 9968,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8672 9968,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8368 9968,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8400 9968,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8672 9888,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8672 9888,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8368 9968,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8368 9968,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8672 9888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8704 9888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8400 9888,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8368 9888,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8704 9968,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8704 9968,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8400 9888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8400 9888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8400 9968,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8368 9888,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8368 9888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8400 9968,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8704 9888,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8704 9888,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8672 9968,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8672 9968,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8256 9968,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8240 9968,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7936 9968,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7952 9968,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8240 9888,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8240 9888,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7936 9968,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7936 9968,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8240 9888,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8256 9888,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7952 9888,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7936 9888,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8256 9968,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8256 9968,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7952 9888,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7952 9888,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7952 9968,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7936 9888,7936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7936 9888,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,7952 9968,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8256 9888,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8256 9888,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9888,8240 9968,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,8240 9968,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9440 9872,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9376 9872,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9296 9872,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9360 9872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9376 9824,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9376 9824,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9296 9872,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9296 9872,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9376 9824,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9440 9824,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9360 9824,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9296 9824,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9440 9872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9440 9872,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9360 9824,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9360 9824,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9360 9872,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9296 9824,9296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9296 9824,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9360 9872,9360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9440 9824,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9440 9824,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,9376 9872,9376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,9376 9872,9440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8880 9872,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8832 9872,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8752 9872,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8800 9872,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8832 9824,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8832 9824,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8752 9872,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8752 9872,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8832 9824,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8880 9824,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8800 9824,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8752 9824,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8880 9872,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8880 9872,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8800 9824,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8800 9824,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8800 9872,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8752 9824,8752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8752 9824,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8800 9872,8800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8880 9824,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8880 9824,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9824,8832 9872,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9872,8832 9872,8880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9136 10352,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9136 10352,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9056 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 10400,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9136 10352,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9200 10352,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9120 10352,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9056 10352,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9200 10400,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9200 10400,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9120 10352,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9120 10352,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9200 10400,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9136 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 10400,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9120 10400,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9056 10352,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9056 10352,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9120 10400,9120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9120 10400,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9136 10400,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10400,9200 10352,9200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9200 10352,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10352,9136 10400,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9136 9312,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9136 9312,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9056 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 9360,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9136 9312,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9184 9312,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9104 9312,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9056 9312,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9184 9360,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9184 9360,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9104 9312,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9104 9312,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9184 9360,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9136 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 9360,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9104 9360,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9056 9312,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9056 9312,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9104 9360,9104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9104 9360,9056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9136 9360,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,9184 9312,9184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9184 9312,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9312,9136 9360,9136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,11200 10624,10480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10624,10480 10640,7824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10640,7824 11568,7312"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 11568,7312 11536,9968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11536,9968 12768,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12768,9264 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 11568,7312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11568,7312 10640,7824"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 10640,7824 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 9360,11200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12768,9264 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 12768,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 9360,11200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,11200 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 10640,7824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7184 9504,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9504,6912 9968,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,6656 10416,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10416,6928 9968,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10640,7824 11568,7312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11568,7312 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9360,11200 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 12768,9264"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12768,9264 11536,9968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11536,9968 10624,10480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10624,10480 9360,11200"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10624,10480 11536,9968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11536,9968 11568,7312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11568,7312 10640,7824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10640,7824 10624,10480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8720 12544,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12544,8336 10288,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7056 9632,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9632,7424 11888,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12544,8336 11888,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8720 9632,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9632,7424 10288,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10288,7056 12544,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,8688 10240,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,8256 9536,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8256 9536,8688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8688 10240,8688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,8256 10240,8688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10240,8688 9536,8688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8688 9536,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9536,8256 10240,8256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8608 9520,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8176 9456,7536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7536 9440,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9440,7952 9520,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8176 9520,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9520,8608 9440,7952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9440,7952 9456,7536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9456,7536 9520,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,6656 9504,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9504,6912 9968,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7184 10416,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10416,6928 9968,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 1360,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1360,6512 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1504,4576 1520,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1520,5104 1856,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4928 1856,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4400 1504,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1360,6512 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 1360,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3328,4400 2992,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4576 2656,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2656,4400 2992,4208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4208 3328,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,9600 1360,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1360,6512 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 6656,9600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4928 1520,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1520,5104 1504,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1504,4576 1856,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4400 1856,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4208 2656,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2656,4400 2992,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4576 3328,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3328,4400 2992,4208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8960 7888,8656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8656 7888,8592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8592 7344,8896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8896 7344,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8656 7392,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8368 7392,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8304 7888,8592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8592 7888,8656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8368 6832,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8672 6832,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8608 7392,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8304 7392,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8672 7344,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8960 7344,8896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8896 6832,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8608 6832,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8896 7888,8592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8592 7392,8304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8304 6832,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8608 7344,8896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8960 6832,8672"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8672 7392,8368"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8368 7888,8656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8656 7344,8960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8832 7888,8528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8528 7888,8464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8464 7344,8768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8768 7344,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8528 7392,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8240 7392,8160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8160 7888,8464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8464 7888,8528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8240 6832,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8544 6832,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8480 7392,8160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8160 7392,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8544 7344,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8832 7344,8768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8768 6832,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8480 6832,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8768 7888,8464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8464 7392,8160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8160 6832,8480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8480 7344,8768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8832 6832,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8544 7392,8240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8240 7888,8528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8528 7344,8832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8704 7888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8400 7888,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8336 7344,8640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8640 7344,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8400 7392,8096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8096 7392,8032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8032 7888,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8336 7888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8096 6832,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8400 6832,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8336 7392,8032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8032 7392,8096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8400 7344,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8704 7344,8640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8640 6832,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8336 6832,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8640 7888,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8336 7392,8032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8032 6832,8336"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8336 7344,8640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,8704 6832,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,8400 7392,8096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7392,8096 7888,8400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7888,8400 7344,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7792 6992,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7488 6992,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7408 6448,7712"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7712 6448,7792"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7488 6496,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7184 6496,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7120 6992,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7408 6992,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7184 5952,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7488 5952,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7424 6496,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7120 6496,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7488 6448,7792"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7792 6448,7712"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7712 5952,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7424 5952,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7712 6992,7408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7408 6496,7120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7120 5952,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7424 6448,7712"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7792 5952,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7488 6496,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7184 6992,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7488 6448,7792"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7648 6992,7344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7344 6992,7280"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7280 6448,7584"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7584 6448,7648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7344 6496,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7056 6496,6992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6992 6992,7280"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7280 6992,7344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7056 5952,7360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7360 5952,7296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7296 6496,6992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6992 6496,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7360 6448,7648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7648 6448,7584"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7584 5952,7296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7296 5952,7360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7584 6992,7280"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7280 6496,6992"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6992 5952,7296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7296 6448,7584"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7648 5952,7360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7360 6496,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,7056 6992,7344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7344 6448,7648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,7008 6112,6704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6704 6112,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6640 5552,6944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6944 5552,7008"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6704 5600,6416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6416 5600,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6352 6112,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6640 6112,6704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6416 5056,6720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6720 5056,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6656 5600,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6352 5600,6416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6720 5552,7008"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,7008 5552,6944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6944 5056,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6656 5056,6720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6944 6112,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6640 5600,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6352 5056,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6656 5552,6944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,7008 5056,6720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6720 5600,6416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6416 6112,6704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6704 5552,7008"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7520 6992,7216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7216 6992,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7152 6448,7456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7456 6448,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7216 6496,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6928 6496,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6864 6992,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7152 6992,7216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6928 5952,7232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7232 5952,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7168 6496,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6864 6496,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7232 6448,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7520 6448,7456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7456 5952,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7168 5952,7232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7456 6992,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7152 6496,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6864 5952,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7168 6448,7456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7520 5952,7232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7232 6496,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6928 6992,7216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7216 6448,7520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7392 6992,7088"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7088 6992,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7024 6448,7328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7328 6448,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7088 6496,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6800 6496,6736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6736 6992,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7024 6992,7088"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6800 5952,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7104 5952,7040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7040 6496,6736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6736 6496,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7104 6448,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7392 6448,7328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7328 5952,7040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7040 5952,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7328 6992,7024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7024 6496,6736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6736 5952,7040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7040 6448,7328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,7392 5952,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5952,7104 6496,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6800 6992,7088"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6992,7088 6448,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6880 6112,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6576 6112,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6512 5552,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6800 5552,6880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6576 5600,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6288 5600,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6224 6112,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6512 6112,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6288 5056,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6592 5056,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6512 5600,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6224 5600,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6592 5552,6880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6880 5552,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6800 5056,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6512 5056,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6800 6112,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6512 5600,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6224 5056,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6512 5552,6800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6880 5056,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6592 5600,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6288 6112,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6576 5552,6880"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6608 6112,6304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6304 6112,6240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6240 5552,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6544 5552,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6304 5600,6016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6016 5600,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5952 6112,6240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6240 6112,6304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6016 5056,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6320 5056,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6256 5600,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5952 5600,6016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6320 5552,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6608 5552,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6544 5056,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6256 5056,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6544 6112,6240"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6240 5600,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5952 5056,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6256 5552,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6608 5056,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6320 5600,6016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,6016 6112,6304"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6304 5552,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6352 6112,6048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6048 6112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,5984 5552,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6288 5552,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6048 5600,5760"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5760 5600,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5696 6112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,5984 6112,6048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5760 5056,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6064 5056,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,5984 5600,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5696 5600,5760"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6064 5552,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6352 5552,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6288 5056,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,5984 5056,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6288 6112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,5984 5600,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5696 5056,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,5984 5552,6288"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,6352 5056,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,6064 5600,5760"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5760 6112,6048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6112,6048 5552,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6752 5216,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6448 5216,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6384 4672,6688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6688 4672,6752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6448 4720,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6160 4720,6096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6096 5216,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6384 5216,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6160 4176,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6464 4176,6400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6400 4720,6096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6096 4720,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6464 4672,6752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6752 4672,6688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6688 4176,6400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6400 4176,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6688 5216,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6384 4720,6096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6096 4176,6400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6400 4672,6688"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6752 4176,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6464 4720,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,6160 5216,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6448 4672,6752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6496 5216,6192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6192 5216,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6128 4672,6432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6432 4672,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6192 4720,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5904 4720,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5840 5216,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6128 5216,6192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5904 4176,6208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6208 4176,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6144 4720,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5840 4720,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6208 4672,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6496 4672,6432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6432 4176,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6144 4176,6208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6432 5216,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6128 4720,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5840 4176,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6144 4672,6432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6496 4176,6208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,6208 4720,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5904 5216,6192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,6192 4672,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6224 5216,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5936 5216,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5856 4672,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6160 4672,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5936 4720,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5648 4720,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5568 5216,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5856 5216,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5648 4176,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5936 4176,5872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5872 4720,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5568 4720,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5936 4672,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6224 4672,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6160 4176,5872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5872 4176,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6160 5216,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5856 4720,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5568 4176,5872"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5872 4672,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,6224 4176,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5936 4720,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5648 5216,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5936 4672,6224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5968 5216,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5664 5216,5600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5600 4672,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5904 4672,5968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5664 4720,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5376 4720,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5312 5216,5600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5600 5216,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5376 4176,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5680 4176,5616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5616 4720,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5312 4720,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5680 4672,5968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5968 4672,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5904 4176,5616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5616 4176,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5904 5216,5600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5600 4720,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5312 4176,5616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5616 4672,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5968 4176,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5680 4720,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5376 5216,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5664 4672,5968"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5696 5216,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5408 5216,5328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5328 4672,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5632 4672,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5408 4720,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5120 4720,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5056 5216,5328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5328 5216,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5120 4176,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5408 4176,5344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5344 4720,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5056 4720,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5408 4672,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5696 4672,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5632 4176,5344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5344 4176,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5632 5216,5328"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5328 4720,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5056 4176,5344"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5344 4672,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,5696 4176,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4176,5408 4720,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5120 5216,5408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5216,5408 4672,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 2048,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2048,6128 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2912,6640 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 2896,4016"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2896,4016 2912,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3792,7152 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 3776,4528"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,4528 3792,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4672,7664 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 4656,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4656,5040 4672,7664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,8176 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 5552,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5552,5552 5552,8176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,8704 7344,9216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,9216 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6448,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6448,6064 6448,8704"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 3712,5952"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3696,3600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3696,3600 3040,3216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3040,3216 3072,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3072,5568 3712,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3824,6144"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 3824,6144 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 4592,6464"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4592,6464 4576,4096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4576,4096 3920,3728"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3920,3728 3936,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3936,6080 4592,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4592,6464 4704,6656"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4704,6656 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 5472,6976"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5472,6976 5472,4608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,4608 4800,4224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4800,4224 4816,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4816,6592 5472,6976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,6976 5584,7168"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5584,7168 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 6352,7488"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6352,7488 6352,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,5120 5696,4736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,4736 5696,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,7104 6352,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,7488 6464,7680"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6464,7680 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 7248,8000"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7248,8000 7248,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,5632 6576,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,5248 6576,7616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,7616 7248,8000"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,8000 7360,8192"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7360,8192 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3072,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3072,5568 3040,3216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3040,3216 3696,3600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3696,3600 3712,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4592,6464 3936,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3936,6080 3920,3728"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3920,3728 4576,4096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4576,4096 4592,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,6976 4816,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4816,6592 4800,4224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4800,4224 5472,4608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,4608 5472,6976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,7488 5696,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,7104 5696,4736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,4736 6352,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,5120 6352,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,8000 6576,7616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,7616 6576,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,5248 7248,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,5632 7248,8000"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,8608 7296,8160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7296,8160 7312,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7312,5664 6496,6096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6096 6496,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7296,8160 6496,8608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,8608 6496,6096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6096 7312,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7312,5664 7296,8160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5616,8080 6416,7648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6416,7648 6416,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6416,5136 5600,5584"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5584 5616,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6416,7648 5616,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5616,8080 5600,5584"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5600,5584 6416,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6416,5136 6416,7648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,7568 5520,7136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5520,7136 5520,4640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5520,4640 4720,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5072 4736,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5520,7136 4736,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,7568 4720,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4720,5072 5520,4640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5520,4640 5520,7136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3856,7056 4640,6624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4640,6624 4640,4128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4640,4128 3840,4560"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3840,4560 3856,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4640,6624 3856,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3856,7056 3840,4560"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3840,4560 4640,4128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4640,4128 4640,6624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2976,6544 3776,6112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,6112 3760,3616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3760,3616 2960,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,4048 2976,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3776,6112 2976,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2976,6544 2960,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,4048 3760,3616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3760,3616 3776,6112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7424 9904,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7152 9904,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6496 9392,6768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6768 9392,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7152 9344,6816"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6816 9344,6176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6176 9904,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6496 9904,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6816 8832,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,7104 8832,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6448 9344,6176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6176 9344,6816"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,7104 9392,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7424 9392,6768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6768 8832,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6448 8832,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6768 9904,6496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6496 9344,6176"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6176 8832,6448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6448 9392,6768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7424 8832,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,7104 9344,6816"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6816 9904,7152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,7152 9392,7424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6640 9904,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6352 9904,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,5696 9392,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,5984 9392,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6352 9344,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6032 9344,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,5376 9904,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,5696 9904,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6032 8832,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6320 8832,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,5664 9344,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,5376 9344,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6320 9392,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6640 9392,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,5984 8832,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,5664 8832,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,5984 9904,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,5696 9344,5376"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,5376 8832,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,5664 9392,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,6640 8832,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8832,6320 9344,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9344,6032 9904,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9904,6352 9392,6640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6912 9008,6624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,6624 9008,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5984 8496,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6256 8496,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,6624 8448,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,6320 8448,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5664 9008,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5984 9008,6624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,6320 7936,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,6592 7936,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5936 8448,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5664 8448,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,6592 8496,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6912 8496,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6256 7936,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5936 7936,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6256 9008,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5984 8448,5664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5664 7936,5936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5936 8496,6256"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6912 7936,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,6592 8448,6320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,6320 9008,6624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,6624 8496,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6128 9008,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5840 9008,5184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5184 8496,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,5472 8496,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5840 8448,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5520 8448,4864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,4864 9008,5184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5184 9008,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5520 7936,5808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5808 7936,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5152 8448,4864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,4864 8448,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5808 8496,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6128 8496,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,5472 7936,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5152 7936,5808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,5472 9008,5184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5184 8448,4864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,4864 7936,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5152 8496,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,6128 7936,5808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5808 8448,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8448,5520 9008,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9008,5840 8496,6128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6656 8112,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,6384 8112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5984 7600,6272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6272 7600,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,6384 7552,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,6064 7552,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5680 8112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5984 8112,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,6064 7056,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,6352 7056,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5952 7552,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5680 7552,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,6352 7600,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6656 7600,6272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6272 7056,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5952 7056,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6272 8112,5984"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5984 7552,5680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5680 7056,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5952 7600,6272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6656 7056,6352"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,6352 7552,6064"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,6064 8112,6384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,6384 7600,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5632 7232,5360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,5360 7232,4960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4960 6720,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5232 6720,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,5360 6672,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,5040 6672,4640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4640 7232,4960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4960 7232,5360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,5040 6176,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6176,5312 6160,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4928 6672,4640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4640 6672,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6176,5312 6720,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5632 6720,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5232 6160,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4928 6176,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5232 7232,4960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4960 6672,4640"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4640 6160,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4928 6720,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5632 6176,5312"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6176,5312 6672,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,5040 7232,5360"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,5360 6720,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6144 8112,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5856 8112,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5472 7600,5744"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,5744 7600,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5856 7552,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5536 7552,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5152 8112,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5472 8112,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5536 7056,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5824 7056,5424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5424 7552,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5152 7552,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5824 7600,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6144 7600,5744"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,5744 7056,5424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5424 7056,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,5744 8112,5472"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5472 7552,5152"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5152 7056,5424"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5424 7600,5744"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,6144 7056,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7056,5824 7552,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7552,5536 8112,5856"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8112,5856 7600,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5104 7232,4832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4832 7232,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4432 6720,4720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,4720 6720,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4832 6672,4512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4512 6672,4128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4128 7232,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4432 7232,4832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4512 6160,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4800 6160,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4400 6672,4128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4128 6672,4512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4800 6720,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5104 6720,4720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,4720 6160,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4400 6160,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,4720 7232,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4432 6672,4128"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4128 6160,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4400 6720,4720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,5104 6160,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6160,4800 6672,4512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6672,4512 7232,4832"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7232,4832 6720,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 4768,4656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4768,4656 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4768,4656 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3136 4192,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3664 4528,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,3488 4528,2960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,2960 4192,3136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 4768,4656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4304,4896"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4288,2800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4288,2800 4736,3056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,3056 4736,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,5136 4304,4896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4096,5024"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4768,4656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4768,4656 10064,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10064,7696 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 5072,5456"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5072,5456 5056,3104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,3104 5728,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,3488 5728,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,5840 5072,5456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5072,5456 4960,5536"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4960,5536 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 6064,5904"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6064,5904 6048,3808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6048,3808 6496,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,4048 6496,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6160 6064,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6064,5904 5840,6032"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5840,6032 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 6832,6480"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6832,6480 6832,4112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,4112 7488,4496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,4496 7488,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,6864 6832,6480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,6480 6720,6544"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6720,6544 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 8608,7504"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8608,7504 8608,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,5136 9296,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9296,5520 9280,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9280,7888 8608,7504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,7504 8496,7568"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8496,7568 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4736,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,5136 4736,3056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,3056 4288,2800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4288,2800 4304,4896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5072,5456 5728,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,5840 5728,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,3488 5056,3104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,3104 5072,5456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6064,5904 6496,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6160 6496,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,4048 6048,3808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6048,3808 6064,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,6480 7488,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,6864 7488,4496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,4496 6832,4112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,4112 6832,6480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,7504 9280,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9280,7888 9296,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9296,5520 8608,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,5136 8608,7504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,3488 4192,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3664 4192,3136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3136 4528,2960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,2960 4528,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 7936,5504"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7936,5504 8384,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8384,5248 8720,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8720,5440 8272,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,5696 7936,5504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5504 7360,5552"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7360,5552 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4096,5024"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 4096,5024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4096,5024 4304,4896"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4736,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,5136 4736,3056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,3056 4288,2800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4288,2800 4304,4896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5072,5456 4960,5536"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4960,5536 4944,2912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4944,2912 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 4960,5536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4960,5536 5072,5456"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5072,5456 5728,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,5840 5728,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,3488 5056,3104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,3104 5072,5456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6064,5904 5840,6032"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5840,6032 5824,3408"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5824,3408 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 5840,6032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5840,6032 6064,5904"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6064,5904 6496,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6160 6496,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,4048 6048,3808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6048,3808 6064,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,6480 6720,6544"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6720,6544 6720,3920"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,3920 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 6720,6544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6720,6544 6832,6480"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6832,6480 7488,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,6864 7488,4496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,4496 6832,4112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,4112 6832,6480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 7600,7056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,7056 7600,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7600,4432 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,7504 8496,7568"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8496,7568 8496,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,4928 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9392,8080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,8080 8496,7568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8496,7568 8608,7504"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8608,7504 9280,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9280,7888 9296,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9296,5520 8608,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,5136 8608,7504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,5136 4304,4896"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4304,4896 4288,2800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4288,2800 4736,3056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4736,3056 4736,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,5840 5072,5456"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5072,5456 5056,3104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5056,3104 5728,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5728,3488 5728,5840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,6160 6064,5904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6064,5904 6048,3808"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6048,3808 6496,4048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6496,4048 6496,6160"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,6864 6832,6480"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,6480 6832,4112"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6832,4112 7488,4496"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7488,4496 7488,6864"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9280,7888 8608,7504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,7504 8608,5136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8608,5136 9296,5520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9296,5520 9280,7888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 8256,8720"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,8720 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3824,6144"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 3824,6144 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2960,5648"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2960,5648 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 3712,5952"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3072,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3072,5568 3040,3216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3040,3216 3696,3600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3696,3600 3712,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4592,6464 4704,6656"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4704,6656 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 3808,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3808,3520 3824,6144"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3824,6144 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 4592,6464"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 4592,6464 3936,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3936,6080 3920,3728"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3920,3728 4576,4096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4576,4096 4592,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,6976 5584,7168"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5584,7168 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 4688,4032"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4688,4032 4704,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4704,6656 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 5472,6976"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 5472,6976 4816,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4816,6592 4800,4224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4800,4224 5472,4608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,4608 5472,6976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,7488 6464,7680"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6464,7680 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 5584,4544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,4544 5584,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5584,7168 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 6352,7488"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 6352,7488 5696,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,7104 5696,4736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,4736 6352,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,5120 6352,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,8000 7360,8192"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7360,8192 7360,5552"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,5552 6464,5040"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,5040 6464,7680"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6464,7680 7360,8192"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7360,8192 7248,8000"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 7248,8000 6576,7616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,7616 6576,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,5248 7248,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,5632 7248,8000"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3072,5568 3712,5952"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3712,5952 3696,3600"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3696,3600 3040,3216"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3040,3216 3072,5568"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3936,6080 4592,6464"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4592,6464 4576,4096"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4576,4096 3920,3728"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3920,3728 3936,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4816,6592 5472,6976"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,6976 5472,4608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5472,4608 4800,4224"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4800,4224 4816,6592"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,7104 6352,7488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,7488 6352,5120"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6352,5120 5696,4736"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 5696,4736 5696,7104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,7616 7248,8000"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,8000 7248,5632"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7248,5632 6576,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6576,5248 6576,7616"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,5696 8720,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8720,5440 8384,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8384,5248 7936,5504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5504 8272,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 10880,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,7168 10880,6768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,6768 11344,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11344,6512 11344,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11344,6912 10880,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,7696 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 12832,5488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12832,5488 9392,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7392 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 12832,5488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12832,5488 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 9392,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7392 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9392,7392 12832,5488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12832,5488 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 9392,7392"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9376,8544 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 12816,6608"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 12816,6608 10880,7696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7184 10416,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10416,6928 9968,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,6656 9504,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9504,6912 9968,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,7696 9376,8544"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,7168 11344,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11344,6912 11344,6512"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11344,6512 10880,6768"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10880,6768 10880,7168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9504,6912 9968,6656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,6656 10416,6928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10416,6928 9968,7184"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9968,7184 9504,6912"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 1312,2752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1312,2752 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 1312,2752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1312,2752 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,5824 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 1312,2752"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1312,2752 6656,5824"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 6656,6960 1328,3888"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1328,3888 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4208 2656,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2656,4400 2992,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4576 3328,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3328,4400 2992,4208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 6656,6960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2656,4400 2992,4208"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4208 3328,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3328,4400 2992,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2992,4576 2656,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,5440 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 2000,2384"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2000,2384 7344,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7344,6576 2016,3520"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2016,3520 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 7344,6576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,4944 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 2928,1904"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,1904 8272,4944"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8256,6080 8272,5696"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8272,5696 8720,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8720,5440 8384,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8384,5248 7936,5504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5504 8272,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,5696 8256,6080"
+	stroke="#000000" stroke-width="8px" stroke-dasharray="10 0"/>
+<!-- Line -->
+<polyline points=" 8256,6080 2928,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2928,3024 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 8256,6080"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8720,5440 8272,5696"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8272,5696 7936,5504"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 7936,5504 8384,5248"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 8384,5248 8720,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 4752,928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,928 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 4752,928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,928 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,4320 10096,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10096,3936 4752,928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,928 4064,1296"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4064,1296 9408,4320"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9408,5440 4080,2416"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4080,2416 4752,2048"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4752,2048 10080,5072"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 10080,5072 9408,5440"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1520,5104 1856,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4928 1856,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4400 1504,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1504,4576 1520,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3664 4528,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,3488 4528,2960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,2960 4192,3136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3136 4192,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1504,4576 1856,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4400 1632,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1632,4272 3968,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3968,3024 4192,3136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3136 4528,2960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,2960 3984,2656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,2656 960,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 960,4272 1504,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3536 4192,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3664 4192,3136"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3136 3968,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3968,3024 3984,3536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1648,4800 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 3984,3536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3536 3968,3024"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3968,3024 2272,3936"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,3936 1632,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1632,4272 1648,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4928 1648,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1648,4800 1632,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1632,4272 1856,4400"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4400 1856,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 976,4784 1520,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1520,5104 1504,4576"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1504,4576 960,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 960,4272 976,4784"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3168 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 976,4784"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 976,4784 960,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 960,4272 3984,2656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,2656 3984,3168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,3488 3984,3168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3168 3984,2656"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,2656 4528,2960"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,2960 4528,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1856,4928 1520,5104"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1520,5104 976,4784"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 976,4784 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 1648,4800"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1648,4800 1856,4928"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4528,3488 4192,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 4192,3664 3984,3536"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3536 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 3984,3168"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3984,3168 4528,3488"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3424,4624 2288,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2288,5232 1952,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,5056 3088,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,4432 3424,4624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2288,5232 3424,4624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3424,4624 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 2288,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,5056 2288,5232"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2288,5232 2272,4448"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 2272,4448 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 1952,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,4432 1952,5056"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,5056 1952,4272"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 1952,4272 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 3088,4432"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,4432 3088,3664"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3088,3664 3408,3840"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 3408,3840 3424,4624"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 11888,8736 12560,8352"
+	stroke="#000000" stroke-width="8px"/>
+</g>
+</svg>

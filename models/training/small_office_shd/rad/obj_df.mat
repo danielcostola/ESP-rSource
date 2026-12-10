@@ -1,0 +1,443 @@
+# Radiance glazing definitions
+# (first line of file must not be edited)
+# For wavefront entries
+  
+void  glass  unknown_glz
+0 
+0 
+3    0.87    0.87    0.87
+  
+# Radiance opaque material definitions.
+# (first line of file must not be edited)
+# Variant for use with obj2mesh Wavefront
+  
+# use this for fine surface finish 
+void brightfunc fin_in
+4 dirt dirt.cal -s 0.005
+0 
+1 0.05
+  
+void texfunc fin_ex
+6 cdx cdy cdz adobe.cal -s 0.02
+0 
+1 0.01
+  
+void texfunc fin
+6 cdx cdy cdz adobe.cal -s 0.02
+0 
+1 0.01
+  
+# use this for medium surface finish 
+void brightfunc min_in
+4 dirt dirt.cal -s 0.01
+0 
+1 0.05
+  
+void texfunc min_ex
+6 cdx cdy cdz adobe.cal -s 0.03
+0 
+1 0.015
+  
+# use this for rough surface finish 
+void brightfunc rin_in
+4 dirt dirt.cal -s 0.05
+0 
+1 0.05
+  
+void texfunc rin_ex
+6 cdx cdy cdz adobe.cal -s 0.05
+0 
+1 0.05
+  
+void plastic rc_in_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic ex_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic in_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+# Wavefront external Colours... 
+fin plastic insul_frc_facade
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_insul_frc_facade
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_insul_frc_facade
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront external Colours... 
+fin plastic gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic ex_gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront external Colours... 
+fin plastic gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic ex_gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront external Colours... 
+fin plastic door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+void glass dbl_glz
+0 
+0 
+3    0.83  0.83  0.83
+  
+void glass in_dbl_glz
+0 
+0 
+3    0.83  0.83  0.83
+  
+void glass ex_dbl_glz
+0 
+0 
+3    0.83  0.83  0.83
+  
+# Wavefront external Colours... 
+fin plastic PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+fin_ex plastic ex_PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+# Wavefront external Colours... 
+fin plastic sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic ceiling
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic ex_ceiling
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_ceiling
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic susp_flr_re
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic ex_susp_flr_re
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_susp_flr_re
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic ex_steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront external Colours... 
+fin plastic collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+fin_ex plastic ex_collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+# Wavefront external Colours... 
+fin plastic sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ex_sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+fin_ex plastic ex_circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+# Wavefront external Colours... 
+fin plastic upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+fin_ex plastic ex_corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+# Wavefront external Colours... 
+fin plastic shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic ex_shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront external Colours... 
+fin plastic IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+fin_ex plastic ex_IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+# Wavefront external Colours... 
+fin plastic furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic ex_steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront external Colours... 
+fin plastic file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ex_stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  

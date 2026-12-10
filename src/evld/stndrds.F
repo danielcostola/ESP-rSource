@@ -15,13 +15,14 @@ C details.
 
 
 C Subroutines:
-C  STNDRDS - read standards model description file
+C  STNDRDS - read BESTEST standards model description file
 C  RUNSTD - read model details and run simulations
 C  dotdatrecover - recover results and compare against known results
 
 C ********* STNDRDS
-C STNDRDS - Scan the validation models file, parse information and offer the user
-C selection of or information about one or more of these.
+C STNDRDS - Scan the validation models file [stds_list] in the distribution
+C [models/validation] folder, parse information and offer the 
+C user a selection of or information about one or more of these.
 C iexfil is the file unit number.
 C exfil is the validation models file name. 
       subroutine STNDRDS
@@ -56,6 +57,10 @@ C gh() is array of help entries.
       integer*8 impx,impy,iwe
 #endif
 
+      helpinsub='stndrds'  ! set for subroutine
+      helptopic='standards-overview'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+
 C vldfl is set in startup.F
       currentfile='  '
       XST=.false.
@@ -65,7 +70,6 @@ C vldfl is set in startup.F
 
 C Debug.
 C          write(6,*) vldfl
-
           call edisp(iuout,'No standards list available (file missing)')
           call edisp(iuout,'returning to main menu.')
           return
@@ -150,10 +154,6 @@ C use vwmenu or emenu depeding on graphic or text display.
       gitem(inl+5)=  '- exit menu'
       NCOG=inl+5
 
-C Help @ validation list file level.
-      h(1)='These BESTEST sets support ESP-r self-testing and'
-      h(2)='support an evaluation of the impact of the changes'
-      h(3)='inherent in any new release.'
       IW=0
       do 141 ij=1,NCOG
         IW=max(lnblnk(gitem(ij)),IW)
@@ -179,14 +179,15 @@ C Exit.  Close file and return to calling menu.
       ELSEIF(ICOG.EQ.(NCOG-1))THEN
 
 C Display help messages.
-        CALL PHELPD('validation list menu',3,'-',0,0,IER)
+        CALL PHELPD('validation list menu',nbhelp,'-',0,0,IER)
       ELSEIF(ICOG.EQ.(NCOG-3))THEN
 
 C Automatically run all of the available models.
-        h(1)=' Results can be displayed or saved to file.'
+        helptopic='standards-reporting'
+        call gethelptext(helpinsub,helptopic,nbhelp)
         irpt=1
-        CALL EASKATOG(' ','Reporting to:','file',
-     &     'screen','cancel',' ',' ',' ',' ',irpt,1)
+        CALL EASKMBOX(' ','Reporting to:','file',
+     &     'screen','cancel',' ',' ',' ',' ',' ',irpt,nbhelp)
         if(irpt.ne.3)then
           do 200 IGRP=1,NGR
             TGROUP=group(IGRP)
@@ -223,6 +224,8 @@ C        =0 allow user selection
 C IRPT - report to file (=1) or screen (=2) or unknown (=0, will ask)
       SUBROUTINE RUNSTD(LVFILE,LGROUP,IFLG,IRPT)
 #include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
 #include "help.h"
 
       common/OUTIN/IUOUT,IUIN,IEOUT
@@ -251,6 +254,8 @@ C irecdata - zone and surface number for results recovery (=0 if all)
       character actitem(MNVCASE,MNVOPT)*72
       character recitem(MNVCASE,MNVOPT)*72
       character pathitem(MNVCASE,MNVOPT)*72
+      character lcf*72      
+      character MODE*4
       
       dimension itemval(MNVCASE)
 
@@ -259,11 +264,18 @@ C irecdata - zone and surface number for results recovery (=0 if all)
       character outs*256,doit*300
       character xfile*144,tg*1,delim*1,t12*12
       character chkresult*8
+      character odir*84
       
       logical XST,ok,CLOSE,unixok
+      logical mlcok,bndryok,bndrysxc,confok,geofok,oprfok,prob
+      logical tmcok,shdok
       integer irpt  ! for radio button
 
-      call isunix(unixok)
+      helpinsub='stndrds'  ! set for subroutine
+
+      call isunix(unixok)  ! Detect if linux and find user folder.
+      odir=' '
+      call usrdir(odir)
 
 C Initialise variables.
       IVFILE=IFIL+1
@@ -402,11 +414,10 @@ C processed.
       INPIC=INM 
 
       if (IFLG.eq.0) then
-        H(1)='Select one or more tests from this group.  The selection'
-        H(2)='will be simulated and the results compared to the stored '
-        H(3)='results. '
+        helptopic='standards-which'
+        call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EPICKS(INPIC,itemval,' ',' Which tests?',
-     &            IW,INM,name,'test list',IER,3)
+     &            IW,INM,name,'test list',IER,nbhelp)
       endif
 
 C Check models have been selected.
@@ -429,12 +440,11 @@ C Process selected models.
  999  continue
 
       if (IRPT.eq.0) then
-        h(1)=' Results can be either displayed or saved in'
-        h(2)=' a text file.'
-        h(3)=' Cancel to quit analysis.'
+        helptopic='standards-reporting'
+        call gethelptext(helpinsub,helptopic,nbhelp)
         irpt=1
-        CALL EASKATOG(' Reporting to:',' ','file',
-     &     'screen','cancel',' ',' ',' ',' ',irpt,3)
+        CALL EASKMBOX(' Reporting to:',' ','file',
+     &     'screen','cancel',' ',' ',' ',' ',' ',irpt,nbhelp)
       endif
       if (irpt.eq.1) then
  9      itu=ixunit
@@ -472,7 +482,25 @@ C This will write out the titles for the results.
      &    ' - ',name(imod)
         call edisp(itu,outs)
         do 210 iopt=1,ncfgitem(imod)
-          call tstamp('>','PRJ: beginning simulation')
+C         Change to the directory of the model
+          call chdir(rootitem(imod,iopt)(1:lnblnk(rootitem(imod,iopt))))
+
+C Scan the cfg file and then loop through the zones to see if shading
+C files exist via checkmodel. Following code to be tested.                                                                                               
+C          itrcc=0
+C          MODE='ALL '
+C          IUF=IPRODB   ! assign second file unit to the events db unit
+C          LCF=cfgitem(imod,iopt)(1:lnblnk(cfgitem(imod,iopt)))
+C          CALL ERSYS(LCF,IFCFG,IUF,MODE,itrcc,IER)
+
+C Call checkmodel to ensure that shading files exist.
+C          if(INDCFG.eq.2)then
+C            continue
+C          else
+C            call checkmodel(mlcok,bndryok,bndrysxc,confok,geofok,
+C     &        oprfok,prob,tmcok,shdok)
+C          endif
+
           write (outs,'(a,1x,a)') 
      &      cfgitem(imod,iopt)(1:lnblnk(cfgitem(imod,iopt))),
      &      actitem(imod,iopt)(1:lnblnk(actitem(imod,iopt)))
@@ -480,7 +508,6 @@ C This will write out the titles for the results.
           call usrmsg(doit,' ','-')
           call runit(doit,'-')
           write (outs,'(2a)') doit(1:lnblnk(doit)),'...done.'
-          call tstamp('>','PRJ: beginning results analysis')
 
 C After the bps (simulation), the results recovery starts.
 C It reads the models recovery file name from the text file.  
@@ -499,6 +526,7 @@ C command (it's the first word in the string recitem).
           write(doit,'(4a)') 'rm -f ',t72(1:lnblnk(t72)),' ',
      &       pathitem(imod,iopt)(1:lnblnk(pathitem(imod,iopt)))
           call runit(doit,'-')
+          call chdir(odir)
  210    continue
  
 C Compare model variants (if any) and print results.
@@ -728,7 +756,7 @@ C read the data in the column identified above (ICOL).
           iv=0
           call EGETWI(outstr,K,iv,0,0,'-','iget number',IER)
           call EGETWI(outstr,K,izone,0,0,'-','zone number',IER)
-          call EGETWI(outstr,K,isurf,0,0,'-','zone number',IER)
+          call EGETWI(outstr,K,isurf,0,0,'-','surf number',IER)
           
 C Loop through all nmet possibilities.
           do 130 im=1,nmet
@@ -782,7 +810,7 @@ C read the data in the column identified above (ICOL).
           if (ND.gt.3) then
             call EGETWI(outstr,K,iv,0,0,'-','iget number',IER)
             call EGETWI(outstr,K,izone,0,0,'-','zone number',IER)
-            call EGETWI(outstr,K,isurf,0,0,'-','zone number',IER)
+            call EGETWI(outstr,K,isurf,0,0,'-','surf number',IER)
 
 C Loop through all nmet possibilities.
             do 230 ichk=1,nrecdata(imod)

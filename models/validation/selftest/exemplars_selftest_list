@@ -1,0 +1,218 @@
+*EXEMPLARTEST
+*help	The models contained in the following sections should track
+*help	the exemplars distributed with ESP-r.
+*help   
+*help   Assumes models have test folder with pif files and archival *.dat files.
+*help   
+*help   Edit bin_path to match your ESP-r distribution and model_path to
+*help	reflect where you have copied exemplar folders to.
+*bin_path /opt/esp-r/bin/
+*model_path  /opt/esp-r/training/
+*report_path /opt/esp-r/training/
+*tollerance 1.0
+*verbose YES
+*help   
+*output FILE /opt/esp-r/training/all_exemplars.txt
+*label  -- distributed exemplar models --
+*item	
+*group	small office models
+*help	A set of ESP-r exemplar models to test.
+*item
+*name	small office monthly shading calcs
+*cfg	small_office_shd.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_shd.pif
+*res    ../tmp/test.bres
+*rep    small_office_shd.dat
+*item
+*name	small office daily shading calcs
+*cfg	small_office_daily.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_daily.pif
+*res    ../tmp/test.bres
+*rep    small_office_daily.dat
+*item
+*name	small office therm bridge Acred Det
+*cfg	small_office_tbAD.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_tbAD.pif
+*res    ../tmp/test.bres
+*rep    small_office_tbAD.dat
+*item
+*name	small_office thermal bridge Part L
+*cfg	small_office_tbPL.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    ../test/small_office_tbPL.pif
+*res    ../tmp/test.bres
+*rep    small_office_tbPL.dat
+*item
+*name	phase change in ceiling of small_office
+*cfg	phase_change_mat.cfg
+*root	phase_change_mat/cfg/
+*SPS    test
+*PIF    ../test/phase_change_mat.pif
+*res    ../tmp/test.bres
+*rep    phase_change_mat.dat
+*item
+*name	complex fenistration temporal control
+*cfg	CFC_slat_temporal.cfg
+*root	complex_fenistration/cfg/
+*SPS    test
+*PIF    ../test/CFC_slat_temporal.pif
+*res    ../tmp/test.bres
+*rep    CFC_slat_temporal.dat
+*item
+*name	complex fenistration slat position
+*cfg	CFC_3slat_cutoff.cfg
+*root	complex_fenistration/cfg/
+*SPS    test
+*PIF    ../test/CFC_3slat_cutoff.pif
+*res    ../tmp/test.bres
+*rep    CFC_3slat_cutoff.dat
+*item	
+*group	Focused models
+*help	A set of ESP-r exemplar models to test.
+*item
+*name	Life cycle assessments
+*cfg	LCA_atrium.cfg
+*root	LCA_atrium/cfg/
+*SPS    test
+*PIF    ../test/LCA_atrium.pif
+*res    ../tmp/test.res
+*rep    LCA_atrium.dat
+*item
+*name	Acoustic assessments
+*cfg	acoustics_atrium.cfg
+*root	acoustics/cfg/
+*SPS    test
+*PIF    ../test/acoustics_atrium.pif
+*res    ../tmp/test.res
+*rep    acoustics_atrium.dat
+*item
+*name	Trombe-Michelle wall
+*cfg	trombe_wall.cfg
+*root	trombe_wall/cfg/
+*SPS    test
+*PIF    ../test/trombe_wall.pif
+*res    ../tmp/test.res
+*rep    trombe_wall.dat
+*item
+*name	Contaminates vs occup & nat vent
+*cfg	occupant_contam_ctl.cfg
+*root	occupant_contam/cfg/
+*SPS    test
+*PIF    ../test/occupant_contam_ctl.pif
+*res    ../tmp/test.res
+*rep    occupant_contam_ctl.dat
+*item
+*name	Ideal ON-OFF controls
+*cfg	ctl_onoff.cfg
+*root	ideal_controls/cfg/
+*SPS    test
+*PIF    ../test/ctl_onoff.pif
+*res    ../tmp/test.res
+*rep    ctl_onoff.dat
+*item
+*name	Ideal PID controls
+*cfg	ctl_pid.cfg
+*root	ideal_controls/cfg/
+*SPS    test
+*PIF    ../test/ctl_pid.pif
+*res    ../tmp/test.res
+*rep    ctl_pid.dat
+*item
+*name	Ideal mix of controls
+*cfg	ctl_std.cfg
+*root	ideal_controls/cfg/
+*SPS    test
+*PIF    ../test/ctl_std.pif
+*res    ../tmp/test.res
+*rep    ctl_std.dat
+*item
+*name	Heat transfer convec ctls
+*cfg	heat_transfer.cfg
+*root	heat_transfer/cfg/
+*SPS    test
+*PIF    ../test/heat_transfer.pif
+*res    ../tmp/test.res
+*rep    heat_transfer.dat
+*item
+*name	Heat transfer mixed ctls
+*cfg	heat_transfer_mixed.cfg
+*root	heat_transfer/cfg/
+*SPS    test
+*PIF    ../test/heat_transfer_mixed.pif
+*res    ../tmp/test.res
+*rep    heat_transfer_mixed.dat
+*item
+*name	Heat transfer no bndry ctls
+*cfg	heat_transfer_no_match.cfg
+*root	heat_transfer/cfg/
+*SPS    test
+*PIF    ../test/heat_transfer_no_match.pif
+*res    ../tmp/test.res
+*rep    heat_transfer_no_match.dat
+*item
+*name	Offices base case (no mixing boxes) 
+*cfg	offices_base_case.cfg
+*root	office_nat_vent/cfg/
+*SPS    test
+*PIF    ../test/offices_base_case.pif
+*res    ../tmp/test.res
+*rep    offices_base_case.dat
+*item
+*name	Offices net infil & mixing boxes 
+*cfg	offices_hvac_infil.cfg
+*root	office_nat_vent/cfg/
+*SPS    test
+*PIF    ../test/offices_hvac_infil.pif
+*res    ../tmp/test.res
+*rep    offices_hvac_infil.dat
+*item
+*name	Offices nat vent mixing boxes cnst
+*cfg	nv_facade_mixer_constant.cfg
+*root	office_nat_vent/cfg/
+*SPS    test
+*PIF    ../test/nv_facade_mixer_constant.pif
+*res    ../tmp/test.res
+*rep    nv_facade_mixer_constant.dat
+*item
+*name	Offices nat vent mixing boxes ctled
+*cfg	nv_facade_mixer_parttime.cfg
+*root	office_nat_vent/cfg/
+*SPS    test
+*PIF    ../test/nv_facade_mixer_parttime.pif
+*res    ../tmp/test.res
+*rep    nv_facade_mixer_parttime.dat
+*item
+*name	Horticultural with ground heating
+*cfg	7m_poly_altgr15k.cfg
+*root	horticultural/cfg/
+*SPS    test
+*PIF    ../test/7m_poly_altgr15k.pif
+*res    ../tmp/test.res
+*rep    7m_poly_altgr15k.dat
+*item	
+*group	Simple training models
+*help	A set of simple training models to test.
+*item
+*name	Doctors surgery
+*cfg	Surgery-3df.cfg.cfg
+*root	Surgery/cfg/
+*SPS    test
+*PIF    ../test/Surgery-3df.pif
+*res    ../tmp/test.res
+*rep    Surgery-3df.dat
+*item
+*name	3BR 1930s Bungalow
+*cfg	3BR_block_bung_p1m_avg.cfg
+*root	3BR_block_bungalow/cfg/
+*SPS    test
+*PIF    ../test/3BR_block_bung_p1m_avg.pif
+*res    ../tmp/test.res
+*rep    3BR_block_bung_p1m_avg.dat
+*end

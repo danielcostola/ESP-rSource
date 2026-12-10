@@ -1,0 +1,252 @@
+*Performance information file
+1 3BR_block_bung_p1m_avg.dat # Output file
+# Group name and description.
+name_here description_here
+ 10 # energy demands
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATONLY     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     60     1     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab lower_bath
+*data     60     2     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab entry
+*data     60     3     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab living
+*data     60     4     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab up_br2
+*data     60     5     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab upstair_pa
+*data     60     6     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab upper_wc
+*data     60     7     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab up_br_one
+*data     60     8     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab up_br_three
+*data     60     9     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab below_str
+*data     60    10     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab roof_space
+*data     60    11     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab crawl
+*data     60    12     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab kit_dining
+*data     60    13     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab garage
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  9 # zone energy balance
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATONLY     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     61     1     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab lower_bath
+*data     61     2     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab entry
+*data     61     3     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab living
+*data     61     4     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab up_br2
+*data     61     5     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab upstair_pa
+*data     61     6     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab upper_wc
+*data     61     7     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab up_br_one
+*data     61     8     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab up_br_three
+*data     61     9     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab below_str
+*data     61    10     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab roof_space
+*data     61    11     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab crawl
+*data     61    12     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab kit_dining
+*data     61    13     0     0     1    -3     6     4
+*slab Zone energy balance (kWh)
+*glab garage
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATONLY     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab lower_bath
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab entry
+*data      6     3     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab living
+*data      6     4     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab up_br2
+*data      6     5     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab upstair_pa
+*data      6     6     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab upper_wc
+*data      6     7     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab up_br_one
+*data      6     8     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab up_br_three
+*data      6     9     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab below_str
+*data      6    10     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab roof_space
+*data      6    11     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab crawl
+*data      6    12     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab kit_dining
+*data      6    13     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab garage
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATONLY     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     13     1     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab lower_bath
+*data     13     2     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab entry
+*data     13     3     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab living
+*data     13     4     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab up_br2
+*data     13     5     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab upstair_pa
+*data     13     6     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab upper_wc
+*data     13     7     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab up_br_one
+*data     13     8     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab up_br_three
+*data     13     9     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab below_str
+*data     13    10     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab roof_space
+*data     13    11     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab crawl
+*data     13    12     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab kit_dining
+*data     13    13     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab garage
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATONLY     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab lower_bath
+*data     15     2     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab entry
+*data     15     3     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab living
+*data     15     4     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab up_br2
+*data     15     5     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab upstair_pa
+*data     15     6     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab upper_wc
+*data     15     7     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab up_br_one
+*data     15     8     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab up_br_three
+*data     15     9     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab below_str
+*data     15    10     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab roof_space
+*data     15    11     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab crawl
+*data     15    12     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab kit_dining
+*data     15    13     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab garage
+*end 
+# --------------------------------- 

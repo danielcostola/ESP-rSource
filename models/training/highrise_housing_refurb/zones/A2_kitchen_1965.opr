@@ -1,0 +1,88 @@
+*Operations 2.1                               # zone operation definiions for A2_kitchen
+*date Wed Oct 11 07:51:00 2023                # latest file modification
+# infiltration and ventilation notes:
+Assumes 1.1 ach infiltration 1965 facade. Limited control imposed on air movement.
+# infiltration and ventilation controls:
+ -11     18.00     22.00     24.00            # control index (infil only: zone temp), low middle high setpoints
+     0.900     0.000    0      0.00           # lower  setpt  18.0 infil ( 0.0036m^3/s)
+     2.500     0.000    0      0.00           # middle setpt  23.0 infil ( 0.0101m^3/s)
+     4.000     0.000    0      0.00           # high  setpt  25.0 infil ( 0.0202m^3/s)
+    1                                         # number of flow periods during weekdays
+   0  24    0.900    0.000    0     0.00      # start, stop, infil ach ( 0.0044m^3/s)
+    1                                         # number of flow periods during saturday
+   0  24    0.900    0.000    0     0.00      # start, stop, infil ach ( 0.0044m^3/s)
+    1                                         # number of flow periods during sunday
+   0  24    0.900    0.000    0     0.00      # start, stop, infil ach ( 0.0044m^3/s)
+    1                                         # number of flow periods during holiday
+   0  24    0.900    0.000    0     0.00      # start, stop, infil ach ( 0.0044m^3/s)
+# casual gain type definitions:
+*casual
+# notes on casual gains:
+Residential kitchen with diversity breakfast or brunch boil a few kettles during day, weekday lunches. Dinner = cooking 2kg rice. Std Fridge separate dining room.
+# casual label     type-key-word   slot index & attributes
+*type Occupants    people             1   0   0
+*type Lights       lighting           2   0   0
+*type SmallPower   equipment          3   0   0
+*end_type 
+# casual gain schedules:
+    17   # number of casual gains in day type: weekdays    
+# slot period  sensible  latent rad_frac conv_frac
+   1   0   7       0.0       0.0   0.60   0.40
+   1   7   8      30.0      30.0   0.60   0.40
+   1   8  18       5.0       5.0   0.60   0.40
+   1  18  19      50.0      50.0   0.60   0.40
+   1  19  24       0.0       0.0   0.60   0.40
+  -2   0   7       0.0       0.0   0.30   0.70
+  -2   7   8       8.0       0.0   0.30   0.70
+  -2   8  18       2.0       0.0   0.30   0.70
+  -2  18  20       8.0       0.0   0.30   0.70
+  -2  20  24       1.0       0.0   0.30   0.70
+   3   0   7      32.0      20.0   0.40   0.60
+   3   7   8     325.0     300.0   0.40   0.60
+   3   8  12      60.0      60.0   0.40   0.60
+   3  12  13     332.0     300.0   0.40   0.60
+   3  13  18      32.0      20.0   0.40   0.60
+   3  18  19     832.0     800.0   0.40   0.60
+   3  19  24      32.0      20.0   0.40   0.60
+    17   # number of casual gains in day type: saturday    
+# slot period  sensible  latent rad_frac conv_frac
+   1   0   8       0.0       0.0   0.60   0.40
+   1   8   9      50.0      50.0   0.60   0.40
+   1   9  19       2.0       2.0   0.60   0.40
+   1  19  20      75.0      75.0   0.60   0.40
+   1  20  24       0.0       0.0   0.60   0.40
+  -2   0   8       0.0       0.0   0.30   0.70
+  -2   8  10       8.0       0.0   0.30   0.70
+  -2  10  18       2.0       0.0   0.30   0.70
+  -2  18  20       8.0       0.0   0.30   0.70
+  -2  20  24       1.0       0.0   0.30   0.70
+   3   0   8      32.0      20.0   0.40   0.60
+   3   8   9     325.0     300.0   0.40   0.60
+   3   9  12     160.0     160.0   0.40   0.60
+   3  12  13     325.0     300.0   0.40   0.60
+   3  13  18      32.0      20.0   0.40   0.60
+   3  18  19     832.0     800.0   0.40   0.60
+   3  19  24      32.0      20.0   0.40   0.60
+    16   # number of casual gains in day type: sunday      
+# slot period  sensible  latent rad_frac conv_frac
+   1   0   8       0.0       0.0   0.60   0.40
+   1   8  10      50.0      50.0   0.60   0.40
+   1  10  19       0.0       0.0   0.60   0.40
+   1  19  21     150.0     150.0   0.60   0.40
+   1  21  24       0.0       0.0   0.60   0.40
+  -2   0   8       2.0       0.0   0.30   0.70
+  -2   8  10       8.0       0.0   0.30   0.70
+  -2  10  19       2.0       0.0   0.30   0.70
+  -2  19  21       8.0       0.0   0.30   0.70
+  -2  21  24       1.0       0.0   0.30   0.70
+   3   0   9      32.0      20.0   0.40   0.60
+   3   9  10     160.0     160.0   0.40   0.60
+   3  10  11     320.0     300.0   0.40   0.60
+   3  11  18      32.0      20.0   0.40   0.60
+   3  18  19     832.0     800.0   0.40   0.60
+   3  19  24      32.0      20.0   0.40   0.60
+     3   # number of casual gains in day type: holiday     
+# slot period  sensible  latent rad_frac conv_frac
+   1   0  24       0.0       0.0   0.60   0.40
+  -2   0  24       1.0       0.0   0.30   0.70
+   3   0  24      32.0      20.0   0.40   0.60

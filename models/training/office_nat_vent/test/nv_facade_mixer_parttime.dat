@@ -1,0 +1,244 @@
+Results library: test.res; (Results nv_facade_mixer_parttime)
+Output period: 00:01 on 10/04/97 to 23:59 on 16/04/97  (STS=02m, OTS=02m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 manager            0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  2 general            0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  3 conference         0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  4 reception          0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  5 ceil_void          0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  6 mix_op_man         9.17    15.28     3.1     -51.21   -85.35    34.2       0.00     0.0       0.00     0.0
+  7 floor_void         0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  8 ceiling_belo      75.82     0.42   121.2     -11.01    -0.06    46.8       0.00     0.0       0.00     0.0
+  9 mb_recep           1.51     2.51     0.5      -0.48    -0.80    21.7       0.00     0.0       0.00     0.0
+ 10 mb_conf            1.72     2.86     1.1      -7.53   -12.55    29.5       0.00     0.0       0.00     0.0
+ 
+    All               88.2      0.1    126.      -70.2     -0.1    132.        0.0     0.0        0.0     0.0
+ 
+   121.4 hours when heating required in at least one zone.
+    96.3 hours when cooling required in at least one zone.
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager                  27.8  16-Apr@14h00        13.7  10-Apr@06h15       21.81     3.370
+general                  27.6  15-Apr@11h45        13.4  10-Apr@05h58       21.95     3.573
+conference               27.2  15-Apr@11h51        13.3  10-Apr@05h58       21.82     3.627
+reception                26.4  16-Apr@09h07        14.4  10-Apr@05h58       22.28     3.014
+ceil_void                22.7  16-Apr@16h48        14.9  10-Apr@06h07       19.79     1.663
+mix_op_man               33.9  10-Apr@07h31        14.6  10-Apr@06h11       19.15     2.035
+floor_void               24.6  16-Apr@16h29        16.3  10-Apr@06h37       21.15     1.832
+ceiling_belo             23.6  16-Apr@16h48        15.9  10-Apr@06h07       20.69     1.658
+mb_recep                 26.7  16-Apr@18h03         8.1  10-Apr@07h20       19.78     2.080
+mb_conf                  28.6  12-Apr@07h02         8.7  10-Apr@07h18       19.41     1.934
+ 
+All                      33.9     --                8.1     --              20.78     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager                  58.7  14-Apr@07h01        17.4  10-Apr@07h35       30.24     8.541
+general                  58.5  14-Apr@07h01        17.1  12-Apr@13h18       30.42     8.870
+conference               56.6  14-Apr@07h01        16.8  12-Apr@10h13       29.60     8.428
+reception                56.1  14-Apr@07h01        15.5  10-Apr@07h20       29.13     8.330
+ceil_void                58.6  10-Apr@16h52        21.3  12-Apr@13h43       32.50     9.173
+mix_op_man               70.7  10-Apr@17h15         4.1  10-Apr@07h31       35.10    11.730
+floor_void               54.6  14-Apr@08h16         8.9  16-Apr@18h07       22.85     9.953
+ceiling_belo             55.8  14-Apr@07h03         8.9  16-Apr@18h00       22.78    10.101
+mb_recep                 86.7  14-Apr@07h07         9.1  10-Apr@07h16       33.48    10.132
+mb_conf                 100.0  14-Apr@07h05         6.6  14-Apr@07h46       32.96    10.477
+ 
+All                     100.0     --                4.1     --              29.91     --
+ 
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 1: manager
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -20.724
+ Ventilation air load                 5.191     -19.512
+ Casual Occupt                        2.025       0.000
+ Casual Lights                        5.103       0.000
+ Casual Equipt                        2.025       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             6.856      -6.920
+ Convection @ opaque surf: ext        1.451      -0.244
+ Convection @ opaque surf: ptn       30.406      -2.655
+ Convection @ transp surf: ext        1.268      -5.990
+ Convection @ transp surf: ptn        1.895      -0.176
+ No plant input/extract
+ Totals                              56.221     -56.221
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 2: general
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -64.801
+ Ventilation air load                16.209     -89.239
+ Casual Occupt                       10.935       0.000
+ Casual Lights                       14.040       0.000
+ Casual Equipt                       16.088       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point            20.189     -20.465
+ Convection @ opaque surf: ext        8.103      -0.474
+ Convection @ opaque surf: ptn      101.498      -1.097
+ Convection @ transp surf: ext        5.197     -24.795
+ Convection @ transp surf: ptn        8.771      -0.159
+ No plant input/extract
+ Totals                             201.031    -201.031
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 3: conference
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -21.413
+ Ventilation air load                12.983     -46.140
+ Casual Occupt                        7.500       0.000
+ Casual Lights                        7.560       0.000
+ Casual Equipt                        6.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point            21.138     -21.388
+ Convection @ opaque surf: ext        5.599      -0.271
+ Convection @ opaque surf: ptn       55.002      -0.862
+ Convection @ transp surf: ext        1.160     -29.284
+ Convection @ transp surf: ptn        2.449      -0.034
+ No plant input/extract
+ Totals                             119.391    -119.392
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 4: reception
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000      -4.677
+ Ventilation air load                 2.773     -72.310
+ Casual Occupt                        4.500       0.000
+ Casual Lights                       12.150       0.000
+ Casual Equipt                        7.594       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point            32.509     -32.844
+ Convection @ opaque surf: ext        1.758      -0.176
+ Convection @ opaque surf: ptn       53.428      -0.666
+ Convection @ transp surf: ext        1.185     -10.714
+ Convection @ transp surf: ptn        5.786      -0.296
+ No plant input/extract
+ Totals                             121.683    -121.683
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 5: ceil_void
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -17.788
+ Ventilation air load                76.201     -12.318
+ Casual Occupt                        0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual Equipt                        0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             9.120      -9.274
+ Convection @ opaque surf: ext        1.430      -5.480
+ Convection @ opaque surf: ptn       18.163     -60.055
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ No plant input/extract
+ Totals                             104.914    -104.914
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 6: mix_op_man
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                51.036      -9.123
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.227      -0.228
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn        0.487      -0.356
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          9.166     -51.211
+ Totals                              60.918     -60.918
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 7: floor_void
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -14.553
+ Ventilation air load                 0.000       0.000
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.280      -0.339
+ Convection @ opaque surf: ext        0.196      -2.109
+ Convection @ opaque surf: ptn       16.525       0.000
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ No plant input/extract
+ Totals                              17.001     -17.001
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 8: ceiling_belo
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -14.793
+ Ventilation air load                 0.000       0.000
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             3.670      -3.732
+ Convection @ opaque surf: ext        0.493      -2.913
+ Convection @ opaque surf: ptn       14.682     -62.217
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant         75.821     -11.012
+ Totals                              94.667     -94.667
+ 
+ Causal energy breakdown (kWhrs) at air point for zone 9: mb_recep
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 0.591      -1.583
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.287      -0.287
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn        0.262      -0.297
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          1.507      -0.481
+ Totals                               2.648      -2.648
+ 
+ Causal energy breakdown (kWhrs) at air point for zone10: mb_conf
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000       0.000
+ Ventilation air load                 7.514      -1.786
+ Casual Occupants                     0.000       0.000
+ Casual Lights                        0.000       0.000
+ Casual SmallPower                    0.000       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000       0.000
+ Heat storage @ air point             0.323      -0.323
+ Convection @ opaque surf: ext        0.000       0.000
+ Convection @ opaque surf: ptn        0.406      -0.318
+ Convection @ transp surf: ext        0.000       0.000
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant          1.718      -7.533
+ Totals                               9.961      -9.961

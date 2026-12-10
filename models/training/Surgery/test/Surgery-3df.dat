@@ -1,0 +1,104 @@
+ 
+# Results library: test.res; (Results Surgery-3df)
+# Output period: 00:07 on 01/02/07 to 23:52 on 07/02/07  (STS=15m, OTS=15m)
+# Control pt temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+reception                21.0  01-Feb@12h52         8.3  04-Feb@23h52       14.03     3.956
+examination              21.0  01-Feb@09h07         9.1  04-Feb@07h52       15.37     4.334
+ 
+All                      21.0     --                8.3     --              14.70     --
+ 
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+reception             732.670  04-Feb@10h52       0.000  01-Feb@00h07      49.180   109.136
+examination           855.753  04-Feb@10h52       0.000  01-Feb@00h07      72.783   141.492
+ 
+All                   855.753     --              0.000     --             60.982     --
+ 
+ 
+# Infiltration (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+reception                -2.8  03-Feb@12h07      -271.9  06-Feb@09h52      -94.50    66.868
+examination              -0.0  03-Feb@12h07       -21.6  06-Feb@09h37       -6.42     5.128
+ 
+All                      -0.0     --             -271.9     --             -50.46     --
+ 
+ 
+# Sensible heating load (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+reception               2.000  01-Feb@08h22       0.000  01-Feb@00h07       0.701     0.792
+examination             2.000  05-Feb@08h22       0.000  01-Feb@00h07       0.471     0.586
+ 
+All                     4.000  05-Feb@08h22       0.000  06-Feb@09h52       --           --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+reception                84.6  02-Feb@17h22        41.9  06-Feb@08h22       64.73     8.893
+examination              89.7  02-Feb@21h37        28.6  06-Feb@08h37       62.35    13.239
+ 
+All                      89.7     --               28.6     --              63.54     --
+ 
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 reception        117.83     2.95    96.2       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  2 examination       79.06     3.05    85.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 
+    All              196.9      3.0    181.        0.0      0.0      0.        0.0     0.0        0.0     0.0
+ 
+    96.2 hours when heating required in at least one zone.
+     0.0 hours when cooling required in at least one zone.
+ 
+ Causal energy breakdown (kWh) at air point for zone 1: reception
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000     -15.876
+ Ventilation air load                 0.000       0.000
+ Casual Occupt                        8.400       0.000
+ Casual Lights                        4.125       0.000
+ Casual Equipt                        1.980       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000     -17.454
+ Heat storage @ air point             2.464      -2.361
+ Convection @ opaque surf: ext        0.432     -75.383
+ Convection @ opaque surf: ptn        8.136     -28.150
+ Convection @ transp surf: ext        0.183      -4.328
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant        117.831       0.000
+ Totals                             143.552    -143.552
+ 
+ Causal energy breakdown (kWh) at air point for zone 2: examination
+ 
+                                      Gain         Loss
+ Infiltration air load                0.000      -1.079
+ Ventilation air load                 0.008      -2.075
+ Casual Occupt                        1.000       0.000
+ Casual Lights                        2.900       0.000
+ Casual Equipt                        1.769       0.000
+ Casual --                            0.000       0.000
+ Controlled casual gain               0.000       0.000
+ Thermal bridge (linear)              0.000     -13.098
+ Heat storage @ air point             1.303      -1.261
+ Convection @ opaque surf: ext        0.968     -42.246
+ Convection @ opaque surf: ptn        5.167     -22.552
+ Convection @ transp surf: ext        0.166     -10.029
+ Convection @ transp surf: ptn        0.000       0.000
+ Convection portion of plant         79.057       0.000
+ Totals                              92.338     -92.339
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 reception        117.83     2.95    96.2       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  2 examination       79.06     3.05    85.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 
+    All              196.9      3.0    181.        0.0      0.0      0.        0.0     0.0        0.0     0.0
+ 
+    96.2 hours when heating required in at least one zone.
+     0.0 hours when cooling required in at least one zone.

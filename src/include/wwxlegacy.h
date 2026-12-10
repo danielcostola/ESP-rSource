@@ -78,7 +78,7 @@ typedef struct _box{
 void	winlod_(char* name,long int* itime,long int* lix,long int* liy,int len);
 void	winlodpart_(char* name,long int* lreqx,long int* lreqy,long int* lreqwidth,
 	long int* lreqheight,long int* lix,long int* liy,long int* boxulx,
-	long int* boxuly,long int* boxlrx,long int* boxlry,int len);
+	long int* boxuly,long int* boxlrx,long int* boxlry,long int* lc,int len);
 void	winfnt_(long int* n);
 void	charsusingfnt_(long int* n, long int* cw, long int* nlines);
 int	xboxinside(box b,int x,int y);
@@ -111,8 +111,7 @@ void	wwcsetend_();
 void	ckaccess_(long int* folder,long int* laccess,long int* lerr,char* fname,int len);
 void	getfilelist_(char* folder,char* act,char* flist,long int nwflist[],long int* nflist,int lenfolder,int lenact,int lenflist);
 void	getfileslist_(char* folder,char* act,long int* nflist,int lenfolder,int lenact);
-void	curproject_(char* fcfgroot,char* fpath,char* fupath,char* fimgpth,char* fdocpth,long int* ibrowse,
-        long int* iincomp,long int* iincon,int len_root,int len_fpath,int len_fupath,int len_fimgpth,int len_fdocpth);
+void	curproject_(char* fcfgroot,char* fpath,long int* iincomp,long int* iincon,int len_root,int len_fpath);
 void    curviews_(float* EVX,float* EVY,float* EVZ,float* VX,float* VY,float* VZ,float* EAN,long int* JITZNM,long int* JITSNM,
         long int* JITVNO,long int* JITOBS,long int* JITVIS,long int* JITVOBJ,long int* JITSNR,long int* JITGRD,
         long int* JITORG,float* DIS,long int* JITBND, long int* JITDSP,long int* JITHLS,long int* JITHLZ,

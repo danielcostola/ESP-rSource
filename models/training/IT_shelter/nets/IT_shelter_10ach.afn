@@ -1,0 +1,132 @@
+   16   41   26    0.600    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ Entry_Area      1    0   1.0000       20.000       1.0000       14.400    
+ Left_Isle       1    0   1.0000       20.000       1.0000       5.7601    
+ Equipment       1    0   1.0000       20.000       1.0000       7.6802    
+ PSU_Zone        1    0   1.0000       20.000       1.0000       5.7601    
+ Right_Isle      1    0   1.0000       20.000       1.0000       9.6002    
+ Above_Entry     1    0   2.4250       20.000       1.0000       6.1201    
+ Above_LI        1    0   2.4250       20.000       1.0000       2.4480    
+ Above_Equip     1    0   2.4250       20.000       1.0000       3.2641    
+ Above_RI        1    0   2.4250       20.000       1.0000       4.0801    
+ Above_PSU       1    0   2.4250       20.000       1.0000       2.4480    
+ HVAC_duct       1    0   1.2000       20.000       1.0000      0.36600    
+ hvac            1    0  0.70000       20.000       1.0000      0.18000    
+ ambient         1    3   1.0000       0.0000       1.0000       180.00    
+ BW-Uc01:010     1    3   0.0000       0.0000       1.0000       180.00    
+ BW-Op06:010     1    3   2.5500       0.0000       1.0000       180.00    
+ BW-Op12:002     1    3 -0.50000       0.0000       1.0000       0.0000    
+ Component    Type C+ L+ Description
+ WABiz01:004   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.00000000       1.00000000      0.500000000    
+ BiCrz01:004   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   6.00000000    
+ WABiz01:006   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.100000001       2.00000000       1.00000000      0.400000006    
+ BiCrz01:006   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   5.19999981    
+ DoUcz01:010    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.19999992E-02  0.699999988    
+ GrOpz01:017    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       8.00000038E-03  0.500000000    
+ WABiz02:007   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.500000000       2.00000000       1.00000000      0.500000000    
+ BiCrz02:007   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   5.60000038    
+ WABiz02:009   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.400000006       2.00000000       1.00000000      0.500000000    
+ BiCrz02:009   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   5.60000038    
+ GrMEI02:012    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000      0.120555557    
+ GrOpz02:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       5.00000024E-04  0.500000000    
+ WiCrz03:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.79999971    
+ WABiz03:018   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.500000000       1.79999995      0.899999976      0.500000000    
+ BiCrz03:018   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.80000019    
+ WiCrz03:019   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.79999971    
+ WABiz03:020   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.400000006       1.79999995      0.899999976      0.500000000    
+ BiCrz03:020   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.79999971    
+ WiCrz03:021   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.80000019    
+ WABiz04:013   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       1.79999995      0.899999976      0.500000000    
+ BiCrz04:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.80000067    
+ WABiz04:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       1.79999995      0.899999976      0.500000000    
+ BiCrz04:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.79999971    
+ WiCrz04:016   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   4.79999971    
+ GrMEI04:017    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       5.16666658E-02
+ GrOpz05:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       5.99997002E-04  0.500000000    
+ GrOpz06:003    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       3.55000002E-03  0.500000000    
+ WABiz06:004   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003      0.849999905      0.424999952      0.500000000    
+ BiCrz06:004   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   3.70000005    
+ GrOpz06:005    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       3.39999958E-03  0.500000000    
+ WABiz06:006   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003      0.849999905      0.424999952      0.500000000    
+ BiCrz06:006   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   2.89999986    
+ GrOpz06:010    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       6.00000005E-03  0.500000000    
+ WABiz07:002   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003      0.849999905      0.424999952      0.500000000    
+ BiCrz07:002   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   11.2999992    
+ WABiz08:002   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003      0.849999905      0.424999952      0.500000000    
+ BiCrz08:002   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   11.2999992    
+ WABiz09:002   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003      0.849999905      0.424999952      0.500000000    
+ BiCrz09:002   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   11.2999992    
+ GrOpz11:011    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.99999996E-02  0.500000000    
+ GrOpz12:002    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       5.00000007E-02  0.500000000    
+ +Node         dHght   -Node         dHght   via Component
+ Entry_Area    0.000   Right_Isle    0.000   WABiz01:004                             
+ Entry_Area    0.000   Left_Isle     0.000   WABiz01:006                             
+ BW-Uc01:010   0.000   Entry_Area    0.000   DoUcz01:010                             
+ Entry_Area    1.000   Above_Entry  -0.425   GrOpz01:017                             
+ Left_Isle     0.000   Equipment     0.000   WABiz02:007                             
+ HVAC_duct     0.000   Left_Isle     0.000   GrMEI02:012                             
+ Left_Isle     0.000   Above_LI      0.000   GrOpz02:013                             
+ Equipment     0.000   Right_Isle    0.000   WiCrz03:017                             
+ Equipment     0.000   Right_Isle    0.000   WABiz03:018                             
+ Equipment     0.000   Right_Isle    0.200   WiCrz03:019                             
+ Equipment     0.000   Right_Isle    0.200   WABiz03:020                             
+ Equipment     0.000   Right_Isle    0.000   WiCrz03:021                             
+ PSU_Zone      0.000   Right_Isle    0.000   WABiz04:013                             
+ PSU_Zone      0.000   Right_Isle    0.000   WiCrz04:016                             
+ HVAC_duct     0.000   PSU_Zone      0.000   GrMEI04:017                             
+ Right_Isle    1.000   Above_RI     -0.425   GrOpz05:027                             
+ Above_Entry   0.000   Above_PSU     0.000   GrOpz06:003                             
+ Above_Entry   0.000   Above_RI      0.000   WABiz06:004                             
+ Above_Entry   0.000   Above_Equip   0.000   GrOpz06:005                             
+ Above_Entry   0.000   Above_LI      0.000   WABiz06:006                             
+ BW-Op06:010   0.000   Above_Entry   0.125   GrOpz06:010                             
+ Above_LI      0.000   Above_Equip   0.000   WABiz07:002                             
+ Above_Equip   0.000   Above_RI      0.200   WABiz08:002                             
+ Above_RI      0.000   Above_PSU     0.000   WABiz09:002                             
+ HVAC_duct     0.000   hvac          0.000   GrOpz11:011                             
+ BW-Op12:002   0.000   hvac         -0.300   GrOpz12:002                             
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level

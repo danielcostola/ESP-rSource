@@ -1,0 +1,49 @@
+*EXEMPLARTEST
+*help	The models contained in the following sections should track
+*help	the exemplars distributed with ESP-r.
+*help   
+*help   Assumes models have test folder with pif files and archival *.dat files.
+*help	It is possible to run individual tests or multiple selections.
+*bin_path /home/jon/esp-r/bin/
+*model_path  /home/jon/Training/
+*report_path /home/jon/Training/std_reports/
+*verbose YES
+*help   
+*output FILE /home/jon/Training/all_exemplars.txt
+*label  -- distributed exemplar models --
+*item	
+*group	small office models
+*help	A set of ESP-r exemplar models to test.
+*item
+*name	small_office_shd
+*cfg	small_office_shd.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    small_office_shd.pif
+*res    test.bres
+*rep    small_office_shd.dat
+*item
+*name	small_office_daily
+*cfg	small_office_daily.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    small_office_daily.pif
+*res    test.bres
+*rep    small_office_daily.dat
+*item
+*name	small_office_tbAD
+*cfg	small_office_tbAD.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    small_office_tbAD.pif
+*res    test.bres
+*rep    small_office_tbAD.dat
+*item
+*name	small_office_tbPL
+*cfg	small_office_tbPL.cfg
+*root	small_office_shd/cfg/
+*SPS    test
+*PIF    small_office_tbPL.pif
+*res    test.bres
+*rep    small_office_tbPL.dat
+*ebd

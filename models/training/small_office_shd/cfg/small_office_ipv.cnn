@@ -1,0 +1,108 @@
+*connections for small_office_ipv
+*Date Tue Aug  6 12:10:59 2024
+    105  # number of connections
+   1   1   3   2   1  #    1 pt_general in manager_a to pt_general in manager_b
+   1   2   3   3   8  #    2 part_frame in manager_a to part_frame in corridor
+   1   3   3   3   6  #    3 door in manager_a to door in corridor
+   1   4   1   0   0  #    4 pt_other in manager_a to Identical environment
+   1   5   1   0   0  #    5 ceiling in manager_a to Identical environment
+   1   6   1   0   0  #    6 floor in manager_a to Identical environment
+   1   7   0   0   0  #    7 spandral in manager_a is External
+   1   8   0   0   0  #    8 frame in manager_a is External
+   1   9   0   0   0  #    9 glazing in manager_a is External
+   1  10   3   3   9  #   10 part_glaz in manager_a to part_glaz in corridor
+   1  11   3   3   7  #   11 ptn_corid in manager_a to ptn_corid in corridor
+   1  12   1   0   0  #   12 pt_other_a in manager_a to Identical environment
+   1  13   1   0   0  #   13 pt_other_b in manager_a to Identical environment
+   1  14   3   1  15  #   14 adesk_t in manager_a to adesk_t_ in manager_a
+   1  15   3   1  14  #   15 adesk_t_ in manager_a to adesk_t in manager_a
+   1  16   3   1  17  #   16 bdesk_t in manager_a to bdesk_t_ in manager_a
+   1  17   3   1  16  #   17 bdesk_t_ in manager_a to bdesk_t in manager_a
+   1  18   3   1  19  #   18 cseat in manager_a to cseat_ in manager_a
+   1  19   3   1  18  #   19 cseat_ in manager_a to cseat in manager_a
+   1  20   3   1  21  #   20 cstback in manager_a to cstback_ in manager_a
+   1  21   3   1  20  #   21 cstback_ in manager_a to cstback in manager_a
+   1  22   3   1  23  #   22 dseat in manager_a to dseat_ in manager_a
+   1  23   3   1  22  #   23 dseat_ in manager_a to dseat in manager_a
+   1  24   3   1  25  #   24 dstback in manager_a to dstback_ in manager_a
+   1  25   3   1  24  #   25 dstback_ in manager_a to dstback in manager_a
+   1  26   1   0   0  #   26 ecab_lf in manager_a to Identical environment
+   1  27   1   0   0  #   27 ecab_rt in manager_a to Identical environment
+   1  28   1   0   0  #   28 ecab_fr in manager_a to Identical environment
+   1  29   1   0   0  #   29 ecab_bk in manager_a to Identical environment
+   1  30   1   0   0  #   30 ecab_to in manager_a to Identical environment
+   1  31   1   0   0  #   31 ecab_bs in manager_a to Identical environment
+   1  32   3   1  33  #   32 fbil_lft in manager_a to fbil_lft_ in manager_a
+   1  33   3   1  32  #   33 fbil_lft_ in manager_a to fbil_lft in manager_a
+   1  34   3   1  35  #   34 fbil_rt in manager_a to fbil_rt_ in manager_a
+   1  35   3   1  34  #   35 fbil_rt_ in manager_a to fbil_rt in manager_a
+   1  36   3   1  37  #   36 fbooks in manager_a to fbooks_ in manager_a
+   1  37   3   1  36  #   37 fbooks_ in manager_a to fbooks in manager_a
+   1  38   3   1  39  #   38 gcase in manager_a to gcase_ in manager_a
+   1  39   3   1  38  #   39 gcase_ in manager_a to gcase in manager_a
+   1  40   3   1  41  #   40 gcircuit in manager_a to gcircuit_ in manager_a
+   1  41   3   1  40  #   41 gcircuit_ in manager_a to gcircuit in manager_a
+   1  42   1   0   0  #   42 rev_6frame in manager_a to Identical environment
+   1  43   1   0   0  #   43 rev_7frame in manager_a to Identical environment
+   1  44   3   2  43  #   44 rev_8frame in manager_a to rev_left in manager_b
+   1  45   0   0   0  #   45 rev_9frame in manager_a is External
+   2   1   3   1   1  #   46 pt_general in manager_b to pt_general in manager_a
+   2   2   3   3  10  #   47 part_frame in manager_b to part_frameb in corridor
+   2   3   3   3  11  #   48 door in manager_b to door_b in corridor
+   2   4   1   0   0  #   49 pt_other in manager_b to Identical environment
+   2   5   1   0   0  #   50 ceiling in manager_b to Identical environment
+   2   6   1   0   0  #   51 floor in manager_b to Identical environment
+   2   7   0   0   0  #   52 spandral in manager_b is External
+   2   8   0   0   0  #   53 frame in manager_b is External
+   2   9   0   0   0  #   54 glazing in manager_b is External
+   2  10   3   3  13  #   55 part_glaz in manager_b to part_glazb in corridor
+   2  11   3   3  12  #   56 ptn_corid in manager_b to ptn_coridb in corridor
+   2  12   1   0   0  #   57 pt_other_a in manager_b to Identical environment
+   2  13   1   0   0  #   58 pt_other_b in manager_b to Identical environment
+   2  14   3   2  15  #   59 awkdesk_t in manager_b to awkdesk_t_ in manager_b
+   2  15   3   2  14  #   60 awkdesk_t_ in manager_b to awkdesk_t in manager_b
+   2  16   3   2  17  #   61 bseat in manager_b to bseat_ in manager_b
+   2  17   3   2  16  #   62 bseat_ in manager_b to bseat in manager_b
+   2  18   3   2  19  #   63 bstback in manager_b to bstback_ in manager_b
+   2  19   3   2  18  #   64 bstback_ in manager_b to bstback in manager_b
+   2  20   3   2  21  #   65 cseat_mass in manager_b to cseat_mass_ in manager_b
+   2  21   3   2  20  #   66 cseat_mass_ in manager_b to cseat_mass in manager_b
+   2  22   3   2  23  #   67 carm_mass_l in manager_b to carm_mass_l_ in manager_b
+   2  23   3   2  22  #   68 carm_mass_l_ in manager_b to carm_mass_l in manager_b
+   2  24   3   2  25  #   69 carm_mass_r in manager_b to carm_mass_r_ in manager_b
+   2  25   3   2  24  #   70 carm_mass_r_ in manager_b to carm_mass_r in manager_b
+   2  26   3   2  27  #   71 dt_top in manager_b to dt_top_ in manager_b
+   2  27   3   2  26  #   72 dt_top_ in manager_b to dt_top in manager_b
+   2  28   3   2  29  #   73 dct_shelf in manager_b to dct_shelf_ in manager_b
+   2  29   3   2  28  #   74 dct_shelf_ in manager_b to dct_shelf in manager_b
+   2  30   3   2  31  #   75 ebil_lft in manager_b to ebil_lft_ in manager_b
+   2  31   3   2  30  #   76 ebil_lft_ in manager_b to ebil_lft in manager_b
+   2  32   3   2  33  #   77 ebil_rt in manager_b to ebil_rt_ in manager_b
+   2  33   3   2  32  #   78 ebil_rt_ in manager_b to ebil_rt in manager_b
+   2  34   3   2  35  #   79 ebooks in manager_b to ebooks_ in manager_b
+   2  35   3   2  34  #   80 ebooks_ in manager_b to ebooks in manager_b
+   2  36   1   0   0  #   81 fh4cab_lf in manager_b to Identical environment
+   2  37   1   0   0  #   82 fh4cab_rt in manager_b to Identical environment
+   2  38   1   0   0  #   83 fh4cab_fr in manager_b to Identical environment
+   2  39   1   0   0  #   84 fh4cab_bk in manager_b to Identical environment
+   2  40   1   0   0  #   85 fh4cab_to in manager_b to Identical environment
+   2  41   1   0   0  #   86 fh4cab_ba in manager_b to Identical environment
+   2  42   1   0   0  #   87 rev_top in manager_b to Identical environment
+   2  43   3   1  44  #   88 rev_left in manager_b to rev_8frame in manager_a
+   2  44   0   0   0  #   89 rev_base in manager_b is External
+   2  45   1   0   0  #   90 rev_right in manager_b to Identical environment
+   3   1   1   0   0  #   91 right in corridor to Identical environment
+   3   2   1   0   0  #   92 wall in corridor to Identical environment
+   3   3   1   0   0  #   93 left in corridor to Identical environment
+   3   4   1   0   0  #   94 ceiling in corridor to Identical environment
+   3   5   1   0   0  #   95 floor in corridor to Identical environment
+   3   6   3   1   3  #   96 door in corridor to door in manager_a
+   3   7   3   1  11  #   97 ptn_corid in corridor to ptn_corid in manager_a
+   3   8   3   1   2  #   98 part_frame in corridor to part_frame in manager_a
+   3   9   3   1  10  #   99 part_glaz in corridor to part_glaz in manager_a
+   3  10   3   2   2  #  100 part_frameb in corridor to part_frame in manager_b
+   3  11   3   2   3  #  101 door_b in corridor to door in manager_b
+   3  12   3   2  11  #  102 ptn_coridb in corridor to ptn_corid in manager_b
+   3  13   3   2  10  #  103 part_glazb in corridor to part_glaz in manager_b
+   3  14   5   0   0  #  104 filler in corridor is adiabatic
+   3  15   1   0   0  #  105 grill in corridor to Identical environment

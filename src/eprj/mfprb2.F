@@ -87,7 +87,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -117,8 +117,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -169,7 +169,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
       RETURN
@@ -219,7 +219,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -299,7 +299,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
       RETURN
@@ -353,7 +353,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -394,8 +394,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -454,7 +454,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -508,7 +508,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -549,8 +549,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -601,7 +601,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -655,7 +655,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -696,8 +696,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -749,7 +749,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -803,7 +803,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -844,8 +844,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -897,7 +897,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -950,7 +950,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -991,8 +991,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -1044,7 +1044,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1097,7 +1097,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1138,8 +1138,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -1184,7 +1184,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1220,12 +1220,13 @@ C Parameters passed:
      &  ' (m^3/s) is ',SUPCMP(ICMP,2),'. Derive via:'
       call edisp(iuout,prompt)
       if(ACT(1:1).eq.'4')then
-        CALL EASKABCD(prompt,' ','direct edit','l/s/person',
-     &    'm^3/hr','ach (use volume of node)',IW,nbhelp)
+        CALL EASKMBOX(prompt,' ','direct edit','l/s/person',
+     &    'm^3/hr','ach (use volume of node)',
+     &    ' ',' ',' ',' ',IW,nbhelp)
       elseif(ACT(1:1).eq.'5')then
-        CALL EASKATOG(prompt,' ','direct edit','l/s/person',
+        CALL EASKMBOX(prompt,' ','direct edit','l/s/person',
      &    'm^3/hr','ach (use volume of node)','accept current',
-     &    ' ',' ',IW,nbhelp)
+     &    ' ',' ',' ',IW,nbhelp)
       endif
       if(iw.eq.1)then
 
@@ -1354,7 +1355,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1395,8 +1396,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -1444,7 +1445,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1497,7 +1498,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1538,8 +1539,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -1590,7 +1591,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1644,7 +1645,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1685,8 +1686,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -1737,7 +1738,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1790,7 +1791,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1871,7 +1872,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -1918,7 +1919,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -1996,7 +1997,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
 
 C Ask if crack length should be updated.
@@ -2062,7 +2063,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -2147,7 +2148,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -2210,7 +2211,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -2251,8 +2252,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -2333,7 +2334,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 
@@ -2409,7 +2410,7 @@ C If in graphic mode and IAIRN=3 then highlight the component.
       if(IAIRN.eq.3)then
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('g')  ! draw in grey first
+          call MFWFDRAW('g','l')  ! draw in grey first
           call pausems(100)
           VALHX=HCMP(ICMP,1,1); VALHY=HCMP(ICMP,1,2)
           VALHZ=HCMP(ICMP,1,3)
@@ -2491,7 +2492,7 @@ C their Delta Z.
 C Refresh the network overly.
         if(MMOD.eq.8)then
           call startbuffer
-          call MFWFDRAW('r')
+          call MFWFDRAW('r','l')
         endif
       endif
 C Does user want to revise data?
@@ -2876,8 +2877,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -2900,7 +2901,8 @@ C Volume flow rate upper limit for dP(m) relation.
 
 C Coefficients or performance curve 
       WRITE(prompt,'(a)') 'Is input coefficients or performance curve?'
-      CALL EASKAB(' ',prompt,'coefficients','perf curve',IIW,nbhelp)
+      CALL EASKMBOX(' ',prompt,'coefficients','perf curve',
+     &  ' ',' ',' ',' ',' ',' ',IIW,nbhelp)
       IF(IIW.EQ.1) THEN
 
 C Flow coefficient a0.
@@ -3031,8 +3033,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -3055,8 +3057,9 @@ C Standard pressure difference dP0 (Pa).
       SUPCMP(ICMP,3)=VAL
 
 C Characteristic index (1 = linear, 2 = logartihmic)
-      CALL EASKAB(' ',' Characteristic index: ',
-     &            'linear','logartihmic',IW,nbhelp)
+      CALL EASKMBOX(' ',' Characteristic index: ',
+     &  'linear','logartihmic',' ',' ',' ',' ',' ',' ',
+     &  IW,nbhelp)
       SUPCMP(ICMP,4)=REAL(IW)
 
 C Volume flow when fully open k,vs (m^3/s)
@@ -3124,8 +3127,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -3195,8 +3198,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
@@ -3252,8 +3255,8 @@ C Input fluid type.
         if(iswater) write(MSG,'(a)') '(currently water):'
         if(.NOT.iswater) write(MSG,'(a)') '(currently air):'
         write(prompt,'(3a)') 'Fluid through ',CMNAM(ICMP),MSG
-        CALL EASKAB(prompt,'(help for synopsis)','air','water',
-     &    IW,nbhelp)
+        CALL EASKMBOX(prompt,'(help for synopsis)','air','water',
+     &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 

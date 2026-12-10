@@ -1,0 +1,207 @@
+*Performance information file
+1 LCA_atrium.dat # Output file
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -  -    0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab F4_hall
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab F3_hall
+*data      6     3     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab F2_hall
+*data      6     4     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab F1_hall
+*data      6     5     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab F0_hall
+*data      6     6     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab Elev_0
+*data      6     7     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab Elev_1
+*data      6     8     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab Elev_2
+*data      6     9     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab Elev_3
+*data      6    10     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab Elev_4
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -  -    0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     11     1     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab F4_hall
+*data     11     2     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab F3_hall
+*data     11     3     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab F2_hall
+*data     11     4     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab F1_hall
+*data     11     5     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab F0_hall
+*data     11     6     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab Elev_0
+*data     11     7     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab Elev_1
+*data     11     8     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab Elev_2
+*data     11     9     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab Elev_3
+*data     11    10     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab Elev_4
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -  -    0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab F4_hall
+*data     15     2     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab F3_hall
+*data     15     3     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab F2_hall
+*data     15     4     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab F1_hall
+*data     15     5     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab F0_hall
+*data     15     6     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab Elev_0
+*data     15     7     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab Elev_1
+*data     15     8     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab Elev_2
+*data     15     9     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab Elev_3
+*data     15    10     4     0     1    -3    13     2    12
+*slab Total occupant gain (W)
+*glab Elev_4
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -   -  0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     13     1     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab F4_hall
+*data     13     2     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab F3_hall
+*data     13     3     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab F2_hall
+*data     13     4     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab F1_hall
+*data     13     5     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab F0_hall
+*data     13     6     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab Elev_0
+*data     13     7     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab Elev_1
+*data     13     8     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab Elev_2
+*data     13     9     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab Elev_3
+*data     13    10     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab Elev_4
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - -     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     38     1     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab F4_hall
+*data     38     2     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab F3_hall
+*data     38     3     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab F2_hall
+*data     38     4     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab F1_hall
+*data     38     5     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab F0_hall
+*data     38     6     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab Elev_0
+*data     38     7     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab Elev_1
+*data     38     8     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab Elev_2
+*data     38     9     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab Elev_3
+*data     38    10     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab Elev_4
+*end 
+# --------------------------------- 

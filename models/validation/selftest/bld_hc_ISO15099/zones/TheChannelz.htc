@@ -1,0 +1,26 @@
+*HC_CTL                         # heat transfer control for TheChannel
+*Days  1                        # number of control day types
+  3                             # number control intervals for all day types
+  7                             # number of surfaces
+# (CurtGlass Wall-2 iCW Wall-4 Top-5 Base-6 panelCW)
+  0.00   8.00                   # start and end time of interval
+  1                             # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000
+  8.00  19.00                   # start and end time of interval
+  3                             # adaptive calculation control type
+*Doc,User supplied adaptive hc correlations
+   1.  17.  17.   0.   1.  17.  17.   0.  # CurtGlass adaptive control
+   1.  17.  17.   0.   1.  17.  17.   0.  # Wall-2 ISO 15099 corr buoyancy in chan
+   1.  17.  17.   0.   1.  17.  17.   0.  # iCW ISO 15099 corr buoyancy in chan
+   1.  17.  17.   0.   1.  17.  17.   0.  # Wall-4 ISO 15099 corr buoyancy in chan
+   1.  -1.  -1.   0.   1.  17.  17.   0.  # Top-5 default correlation
+   1.  -1.  -1.   0.   1.  -1.  -1.   0.  # Base-6 default correlation
+   1.  17.  17.   0.   1.  -1.  -1.   0.  # panelCW ISO 15099 corr buoyancy in chan
+  4 0.700 4.200                           # Air origin zone (+ chan. width & height if Bar-Cohen cor.)
+ 19.00  24.00                   # start and end time of interval
+  1                             # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000

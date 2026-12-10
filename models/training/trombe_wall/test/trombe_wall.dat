@@ -1,0 +1,62 @@
+ 
+# Results library: test.res; (Results trombe_wall_office_cr3d_ctl)
+# Output period: 00:03 on 01/02/07 to 23:57 on 07/02/07  (STS=06m, OTS=06m)
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+trombe_low               22.1  04-Feb@11h39         4.9  07-Feb@23h56        9.96     3.165
+trombe_mid               22.8  04-Feb@11h50         4.9  07-Feb@23h56       10.06     3.291
+trombe_mid2              23.2  04-Feb@11h50         4.7  07-Feb@23h56        9.98     3.350
+trombe_up                20.3  04-Feb@11h39         4.4  07-Feb@23h56        9.16     2.922
+bypass                   21.6  04-Feb@12h15         5.0  07-Feb@23h56        9.84     3.257
+office                   12.5  05-Feb@13h56         9.0  01-Feb@07h15       10.00     0.804
+ 
+All                      23.2     --                4.4     --               9.83     --
+ 
+ 
+# Solar entering from outside (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+trombe_low           1497.138  04-Feb@10h56       0.000  01-Feb@00h03      80.508   204.797
+trombe_mid           1498.696  04-Feb@10h56       0.000  01-Feb@00h03      78.766   203.162
+trombe_mid2          1459.866  04-Feb@10h56       0.000  01-Feb@00h03      72.881   194.091
+trombe_up             783.071  04-Feb@10h56       0.000  01-Feb@00h03      40.516   105.172
+bypass                  0.000  01-Feb@00h03       0.000  01-Feb@00h03       0.000     0.000
+office                  0.000  01-Feb@00h03       0.000  01-Feb@00h03       0.000     0.000
+ 
+All                  1498.696     --              0.000     --             45.445     --
+ 
+ 
+# Infiltration (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+trombe_low               -0.0  01-Feb@00h03        -4.7  07-Feb@18h03       -0.30     0.864
+trombe_mid               -0.0  01-Feb@00h03        -0.0  01-Feb@00h03        0.00     0.000
+trombe_mid2              -0.0  01-Feb@00h03        -0.0  01-Feb@00h03        0.00     0.000
+trombe_up                -0.0  01-Feb@00h03        -0.0  01-Feb@00h03        0.00     0.000
+bypass                    2.9  02-Feb@08h02       -30.8  04-Feb@11h39       -2.71     4.469
+office                    0.3  02-Feb@13h57       -16.1  04-Feb@15h09       -0.43     2.404
+ 
+All                       2.9     --              -30.8     --              -0.57     --
+ 
+ 
+# Ventilation (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+trombe_low                1.6  07-Feb@17h03      -233.8  04-Feb@11h26      -15.27    36.745
+trombe_mid                1.5  01-Feb@14h15      -152.6  04-Feb@11h20       -9.12    23.382
+trombe_mid2              10.7  05-Feb@15h26      -105.1  04-Feb@11h20       -4.07    14.964
+trombe_up                71.3  04-Feb@16h50       -21.2  04-Feb@11h03        9.84    11.578
+bypass                    8.4  06-Feb@06h56       -18.7  04-Feb@14h15       -0.24     3.076
+office                  433.6  04-Feb@12h03         0.0  01-Feb@00h03       20.30    72.019
+ 
+All                     433.6     --             -233.8     --               0.24     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+trombe_low               90.4  02-Feb@23h20        39.3  05-Feb@15h20       71.59    11.936
+trombe_mid               90.6  02-Feb@23h15        38.3  05-Feb@15h20       70.69    12.926
+trombe_mid2              91.0  02-Feb@23h15        35.4  04-Feb@11h56       70.63    13.487
+trombe_up                91.4  02-Feb@23h09        36.3  04-Feb@11h39       72.48    12.708
+bypass                   89.7  02-Feb@08h57        36.5  05-Feb@14h15       72.24    12.111
+office                   85.8  04-Feb@08h26        50.2  05-Feb@13h56       69.61    11.830
+ 
+All                      91.4     --               35.4     --              71.21     --
+ 

@@ -1,0 +1,70 @@
+*Performance information file
+1 acoustics_atrium.dat # Output file
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -  -    0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     38     1     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab elevator
+*data     38     2     0     0     1  -104     7     2    12
+*slab Solar entering from outside (W)
+*glab atria
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 -  -    0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      1     1     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab elevator
+*data      1     2     0     0     1     1     6     1    12
+*slab Zone db temperature (C)
+*glab atria
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - -     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab elevator
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab atria
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - -     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     11     1     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab elevator
+*data     11     2     0     0     1    -3     4     2    12
+*slab Infiltration (W)
+*glab atria
+*end 
+# --------------------------------- 

@@ -1,0 +1,34 @@
+*IPV  4 2 i5t                   # IPV V4 tabbed report format five seasons (typical weeks)
+*title,BSC test cabin with 9.5kW equipment load
+*synop,:The BSC9.5a
+*images,0
+*simulations   5                # assessments to run
+# tag start doy finish doy description
+*period       2      71    BSC9.5a 1st winter sea                  
+*period      72     134    BSC9.5a spring sea                      
+*period     135     246    BSC9.5a summer sea                      
+*period     247     302    BSC9.5a autumn sea                      
+*period     303     365    BSC9.5a 2nd winter sea                  
+*display_days,5,3,73,136,248,304
+# season multipliers
+# name |heating |cooling|lights |fans  |smallpwr|DWH
+*win1     1.000   1.000   1.000   1.000   1.000   1.000
+*spr      1.000   1.000   1.000   1.000   1.000   1.000
+*sum      1.000   1.000   1.000   1.000   1.000   1.000
+*aut      1.000   1.000   1.000   1.000   1.000   1.000
+*win2     1.000   1.000   1.000   1.000   1.000   1.000
+*metrics   2                    # metrics to report
+# metric results miscelaneous number floor scal- weigh- topic
+# name   index   data  data   zones  area  ing   ting
+*metric_1     1     0     0     8    36.5  1.000  1.000,ZndbT,dbt_zones,Zone db T (degC)
+ 1,2,5,6,7,8,9,10
+*metric_2     1     0     0     2     6.7  1.000  1.000,ZndbT,dbt_equip,Zone db T (degC)
+ 3,4
+*demand_sets   1                # energy demands to report
+# tag     number miscelaneous aggreg floor scal- description
+#         zones  data  data   toggle area  ing
+*energy_1     0     0     0     0     1.0  1.000,zones
+# non-specific demands
+# tag occup/light/sm pwr/fans/pumps/lifts/dhw
+*dmds     0     0     0     0     0     0     0
+*end

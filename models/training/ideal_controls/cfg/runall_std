@@ -1,0 +1,82 @@
+#!/bin/csh
+# run a sequence of simulations at different timesteps
+# and use extract with the ctl_std.cfg model.
+echo $1
+echo "winter week 15m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p win15m silent
+echo "starting extact..."
+date
+./extract ../tmp/ctl_15m_std_win1.res
+echo "finished winter week 15m timestep"
+echo "  "
+echo "winter week 5m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p win5m silent
+echo "starting extact..."
+date
+./extract ../tmp/ctl_5m_std_win1.res
+date
+echo "finished winter week 5m timestep"
+echo "  "
+echo "winter week 2m timestep"
+time bps -mode text -file ctl_std.cfg -p win2m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_2m_std_win1.res
+echo "finished winter week 2m timestep"
+echo "  "
+echo "spring week 15m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p spr15m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_15m_std_spr.res
+date
+echo "finished spring 15m timestep"
+echo "  "
+echo "spring week 5m timestep"
+time bps -mode text -file ctl_std.cfg -p spr5m silent
+echo "starting extact..."
+date
+./extract ../tmp/ctl_5m_std_spr.res
+date
+echo "finished spring week 5m timestep"
+echo "  "
+date
+echo "spring week 2m timestep"
+time bps -mode text -file ctl_std.cfg -p spr2m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_2m_std_spr.res
+date
+echo "finished spring week 2m timestep"
+echo "  "
+echo "summer week 15m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p sum15m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_15m_std_sum.res
+date
+echo "finished summer week 15m timestep"
+echo "  "
+echo "summer week 5m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p sum5m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_5m_std_sum.res
+date
+echo "finished summer week 15m timestep"
+echo "  "
+echo "summer week 2m timestep"
+date
+time bps -mode text -file ctl_std.cfg -p sum2m silent
+date
+echo "starting extact..."
+./extract ../tmp/ctl_2m_std_sum.res
+date
+echo "finished runs"
+
+

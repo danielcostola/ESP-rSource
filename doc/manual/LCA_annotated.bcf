@@ -1,0 +1,131 @@
+# File starts with a tag *Project_constructions
+*Project_constructions
+# The version tag *Version
+*Version, 1.19   # version
+# The *Date is documentation inserted by user following Linux date convention
+*Date,Thu Feb 28 18:02:27 2002
+# The tag *System is followed by the associated model cfg file name.
+*System,LCA_atrium.cfg # cfg
+# The tag *Scope signals it supports LCA assessments.
+*Scope
+# The tag *Lifetime is used in LCA assessments.
+*Lifetime,    80.00 # project lifetime [yr]
+# The tag *Nb_mat is followed by the number of materials expected in the file
+# and *Nb_comp is the number of MLC definitions expected in the file.
+*Nb_mat,  21
+*Nb_comp,  15
+# ----start of materials----
+# 
+# Tag *Material is followed by material category, tag, name, short documentation.
+# The category and name should match the materials db entries and the documentation
+# is a short phrase.
+*Material,Glass,CF4mm,4mm clear float
+# Tag *Thermal a name followed by properties cond, dens, spec ht, emis abs etc.
+# thermal details: tag, cond, dens, spec ht, emis abs etc.
+*Thermal,CF_Glass,1.05,2500.,720.,0.93,0.08,19200.,0.00,0.00,0.,0.,
+# Tag *Acou_Mat a name followed by type, unit, 17 coefs.
+*Acou_Mat,SglGlazg,C,unit,
+0.070,0.060,0.050,0.050,0.040,0.040,0.030,0.030,0.030,0.020,0.020,0.020,0.020,0.020,0.020,0.020,0.020,
+# Tag *Mat_effects a name followed by nb of transports, life, breakage, misc data, impacts
+*Mat_effects,ClrFloat,1,30.00,0.070,0.0000,0.0000,
+1.027E+00,2.310E-03,1.136E-03,1.440E+01,
+# Tag *Tran_assembly_site followed by a transport tag distance, breakage, impacts
+*Tran_assembly_site,Lorry28t,700.00,0.030,2.227E-01,1.913E-03,1.926E-03,3.731E+00,
+# Tag *Dec_Recyc followed by a tag, no transports, rate, impacts
+*Dec_Recyc,RClear_float,1,0.850,0.000E+00,0.000E+00,0.000E+00,0.000E+00,
+# Tag *Tran_recyc followed by a tag, distance, rate, impacts
+*Tran_recyc,Lorry16t,160.00,3.713E-01,3.205E-03,3.307E-03,5.829E+00,
+# Tag *Dec_Dump followed by tag, no transports, rate, impacts
+*Dec_Dump,InertDp,1,0.150,5.570E-04,5.290E-06,5.760E-06,8.230E-03,
+# Tag *Tran_Dump followed by tag distance and impacts.
+*Tran_Dump,Lorry16t,100.00,3.713E-01,3.205E-03,3.307E-03,5.829E+00,
+# 
+# material category, tag, name, attributes
+*Material,Gasses (for air gaps),Air,air (@ 25C)
+# thermal details: tag, cond, dens, spec ht, emis abs etc.
+*Thermal,air,0.03,1.,1008.,0.00,0.00,0.,0.00,0.00,0.,0.,
+# 
+# material category, tag, name, attributes
+*Material,Metal,Alu_spacer,Aluminium spacer
+# thermal details: tag, cond, dens, spec ht, emis abs etc.
+*Thermal,Alu_spacer,120.00,947.,1000.,0.22,0.08,19999.,0.00,0.00,0.,0.,
+# colour details: tag, red, green, blue, grey, type, pattern
+*Colour,Alu_galv,159,171,17,0.661,none,none,                                                                   
+# acoustic details: tag, type, unit, 17 coefs.
+*Acou_Mat,Metal,M,unit,
+0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.010,0.020,0.020,0.020,0.020,0.020,
+# env effects: tag, nb trn, life, breakage, misc data, impacts
+*Mat_effects,AluSpace,1,10.00,0.100,0.0000,0.0000,
+7.494E+00,5.187E-02,8.234E-03,1.354E+02,
+# assembly transport: tag distance, breakage, impacts
+*Tran_assembly_site,Lorry28t,640.00,0.010,2.227E-01,1.913E-03,1.926E-03,3.731E+00,
+# dump: tag, no transports, rate, impacts
+*Dec_Dump,StabWst,1,1.000,3.580E-02,2.760E-04,2.840E-04,7.180E-01,
+*Tran_Dump,Lorry16t,100.00,3.713E-01,3.205E-03,3.307E-03,5.829E+00,
+# 
+# Tag *End_Material signals the end of the materials list.
+*End_Material
+# 
+# ----start of constructions---
+# 
+# Tag *Gen_constr is followed by an index (increments with each construction)
+# followed by a name matching MLC database used in the model, a short descriptive
+# phrase, key OPAQ  or TRAN and the number of layers.
+*Gen_constr,  1,dbl_glz_int,dbl_glz_int,TRAN, 5
+# Tags  *Optics *Colour_other *Colour_inside *Colour are ignored by ecobalance.
+*Optics,eos_int_win 
+# other & inside face colour detail: tag, red, green, blue, grey, type, pattern
+*Colour_other,Clear_gravel,115,94,66,0.379,none,none,                                                                   
+*Colour_inside,Clear_gravel,115,94,66,0.379,none,none,                                                                   
+# other & inside face acoustic details: tag, type, unit, 17 coefs.
+# Tag *Acou_other is expected but currently ignored in reverb calculation. The tokens
+# are type, unit, 17 coefs.
+*Acou_other,Dgz4-12-4,C,unit,
+0.220,0.200,0.180,0.170,0.150,0.130,0.120,0.100,0.080,0.070,0.050,0.040,0.040,0.030,0.030,0.020,0.020,
+# Tag *Acou_inside* is expected. The tokens are type, unit, 17 coefs.
+*Acou_inside,Dgz4-12-4,C,unit,
+0.220,0.200,0.180,0.170,0.150,0.130,0.120,0.100,0.080,0.070,0.050,0.040,0.040,0.030,0.030,0.020,0.020,
+# Tag *Constr_assembly is followed by nb of assembly impacts
+# constructions assembly details: tag, nb of assembly impacts
+*Constr_assembly,1,
+# For each layer (from *Gen_constr line) LCA data follows.
+s,PVCFrame,0.000,0.000E+00,0.000E+00,0.000E+00,8.534E-01,
+# For each assembly impacts there will be a *Tran_constr
+*Tran_constr,Lorry16t,160.00,0.030,3.713E-01,3.205E-03,3.307E-03,5.829E+00,
+# Tag *Assembly_at_site followed by number of sets of impacts.
+*Assembly_at_site,0,
+# Tag *Constr_maint followed by number of sets of impacts.
+*Constr_maint,0,
+# Tag *Layer for each layer in *Gen_constr single character tag t thermal n non-thermal
+# second single character s = surface/solid g = gas p = perimeter , material category,
+# material tag, index, legacy index, thickness and short documentation phrase.
+# layer T|S, mat category, mat tag, index, legacy index, thick
+*Layer
+t,s,Glass,CF4mm,111,109,  0.00600,4mm clear float
+t,g,Gasses (for air gaps),Air,  1,  0,  0.06100,air (@ 25C)
+t,s,Glass,CF4mm,111,109,  0.00600,4mm clear float
+n,c,Metal,Alu_spacer, 26, 26,  0.06000,Aluminium spacer
+t,s,Plastic and polymer,PVC_Frame,120,118, 0.0500,PVC frame
+# 
+# construction: index, tag, name, OPQ/TRN, layers
+*Gen_constr,  2,roof,roof,OPAQ, 5
+*Optics,OPAQUE      
+# other & inside face colour detail: tag, red, green, blue, grey, type, pattern
+*Colour_other,Clear_gravel,115,94,66,0.379,none,none,                                                                   
+*Colour_inside,antiquewhite,250,235,215,0.923,none,none,                                                                  # 
+# other & inside face acoustic details: tag, type, unit, 17 coefs.
+*Acou_other,RoughCast,M,unit,
+0.020,0.020,0.020,0.020,0.020,0.020,0.030,0.030,0.030,0.040,0.040,0.040,0.050,0.050,0.050,0.050,0.050,
+*Acou_inside,RoughCast,M,unit,
+0.020,0.020,0.020,0.020,0.020,0.020,0.030,0.030,0.030,0.040,0.040,0.040,0.050,0.050,0.050,0.050,0.050,
+# constructions assembly details: tag, nb of assembly impacts
+# layer T|S, mat category, mat tag, index, legacy index, thick
+*Layer
+t,s,Earth,Veg_earth,117,114,  0.25000,Vegetal_earth
+t,s,Asphalt and bitumen,Bitume_felt, 73, 71,  0.01000,Bitumen felt
+t,s,Insulation materials (1),Cellul_glass,103,100,  0.16000,Cellular glass
+t,s,Concrete,RC_Slab, 22, 21,  0.22000,Rienf. concrete for slab
+t,s,Screeds and renders,Roughcast, 61, 59,  0.01000,Roughcast (Internal)
+# 
+# Tag *End_Construction ends the topics and file.
+*End_Construction

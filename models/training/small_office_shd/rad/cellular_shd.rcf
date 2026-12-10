@@ -1,0 +1,23 @@
+*ESP-r visualisation scene configuration file.
+Sat May 11 09:14:50 2024                        # latest file modification.
+  2                                             # Number of scenes.
+# Scene number  1
+*rnm cellular_shd_Extern.rif                          # Radiance input file.
+*srt cellular_shd_Extern                              # Scene root name.
+*rde Scene of cellular_shd for External analysis.     # Scene description.
+*rpu External                                         # Intended use.
+*gsrc UNKNOWN                                         # Source of geometry.
+*wave UNKNOWN                                         # Wavefront source file.
+*wglaze UNKNOWN                                       # Wavefront glazing entities.
+*sceneEND
+# Scene number  2
+*rnm small_office_ipv_Day_fa.rif                      # Radiance input file.
+*srt small_office_ipv_Day_fa                          # Scene root name.
+*rde Scene of small_office_ipv for Day_fact analysis.  # Scene description.
+*rpu Day_fact                                         # Intended use.
+*gsrc ESP-r                                           # Source of geometry.
+*wave UNKNOWN                                         # Wavefront source file.
+*wglaze omitted                                       # Wavefront glazing entities.
+*rgd small_office_ipv_Day_fa.grd                     # Daylight factor grid.
+*sceneEND
+*end

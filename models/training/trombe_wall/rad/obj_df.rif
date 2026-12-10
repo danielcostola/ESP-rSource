@@ -1,0 +1,21 @@
+# Radiance RIF file: obj_df.rif
+#e2r_gen_view   1  6
+#e2r_glaz_type   1
+# geometry source wavefront
+scene= trombe_wall_Day_fa.sky
+scene= trombe_wall_Day_fa-glz.rad
+scene= obj_df.mat
+scene= obj_df.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  2
+PENUMBRAS= True 
+REPORT=    1
+render= -ab  5  -ad 1536  -as  392  -av  0.0000  0.0000  0.0000
+ZONE= Interior     0.00    4.00    1.20    5.70    0.00    3.00
+OPTFILE= obj_df.opt
+OCTREE= obj_df.oct
+PICTURE= trombe_wall_Day_fa

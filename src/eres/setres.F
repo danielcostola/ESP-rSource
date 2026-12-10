@@ -18,6 +18,8 @@ C ********************* SETUP *********************
 C Provides the menus and control logic for the res preference menu.
 
       SUBROUTINE SETUP(ITRU,IER)
+#include "building.h"
+#include "model.h"
 #include "help.h"
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
@@ -107,16 +109,17 @@ C allow decimal day representation if day format is DOY.
       ELSEIF(ISETUP.EQ.5)THEN
         continue
       ELSEIF(ISETUP.EQ.6)THEN
-        CALL EASKABC(' Choices for recording menu selections:',' ',
-     &    'OFF (default)','ON','continue',IRT,nbhelp)
+        CALL EASKMBOX(' Choices for recording menu selections:',
+     &    ' ','OFF (default)','ON','continue',
+     &    ' ',' ',' ',' ',' ',IRT,nbhelp)
         if(IRT.eq.1)then
           pifltog='OFF '
           lpifl='UNKNOWN'
         elseif(IRT.eq.2)then
-          ltmp=' '
-          ltmp=lpifl
+          write(ltmp,'(2a)') cfgroot(1:lnblnk(cfgroot)),'.pif'
+C          ltmp=lpifl
            call easks(ltmp,'File to hold sequence of selections:',
-     &      ' ',96,'/tmp/res.rdf','file for selections',IER,nbhelp)
+     &      ' ',96,'/tmp/res.pif','file for selections',IER,nbhelp)
           lpifl=ltmp
           pifltog='ON  '
         endif

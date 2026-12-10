@@ -1,0 +1,22 @@
+# Radiance RIF file: small_office_ipv_Day_fa.rif
+#e2r_gen_view   1  1
+#e2r_glaz_type   1
+# geometry source esp-r
+scene= small_office_ipv_Day_fa.sky
+scene= small_office_ipv_Day_fa-glz.rad
+scene= small_office_ipv_Day_fa.mat
+scene= small_office_ipv_Day_fa-out.rad
+scene= small_office_ipv_Day_fa-in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   500
+INDIRECT=  2
+PENUMBRAS= True 
+REPORT=    1
+render=  -ab  5  -ad 6144  -as  392  -av  0.0000  0.0000  0.0000
+ZONE= Interior     0.00    3.00    0.00    4.50    0.00    3.00
+OPTFILE= small_office_ipv_Day_fa.opt
+OCTREE= small_office_ipv_Day_fa.oct
+PICTURE= small_office_ipv_Day_fa

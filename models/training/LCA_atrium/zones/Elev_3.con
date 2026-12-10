@@ -1,0 +1,50 @@
+*Constructions 2.1                              # thermophysical properties of Elev_3
+*date Tue Jan 16 14:00:56 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     5     0   0.12   0.12   0.20   0.20   0    #   1  l3_to_atria  Int_wall
+     5     1   0.91   0.90   0.50   0.46   0    #   2  l3_back      Facade_vent
+     5     1   0.91   0.90   0.50   0.46   0    #   3  l3_left      Facade_vent
+     5     1   0.91   0.90   0.50   0.46   0    #   4  l3_front     Facade_vent
+     1     0   0.99   0.99   0.01   0.01   1    #   5  l3-l4        fictious
+     1     0   0.99   0.99   0.01   0.01   1    #   6  l2-l3        fictious
+     5     0   0.12   0.12   0.20   0.20   0    #   7  fill_l3-l4   Int_wall
+# air gap layer positions and restances
+  2  0.170                                      # for l3_back
+  2  0.170                                      # and for l3_left
+  2  0.170                                      # and for l3_front
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+    50.0000    7800.0     502.0  0.0060   0   0.00 0.00000 0.00000  #   1   1 steel
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       2 gypsum plasterboard
+     0.0400     105.0    1800.0  0.0470   0   0.00 0.00000 0.00000  #       3 mineral fibre
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       4 gypsum plasterboard
+    50.0000    7800.0     502.0  0.0060   0   0.00 0.00000 0.00000  #       5 steel
+     2.0000    2500.0     880.0  0.0300   0   0.00 0.00000 0.00000  #   2   1 white marble
+     0.0000       0.0       0.0  0.0400   0   0.00 0.00000 0.00000  #       2 AIR
+     0.0400     105.0    1800.0  0.1200   0   0.00 0.00000 0.00000  #       3 mineral fibre
+     1.4000    2100.0     653.0  0.1500   0   0.00 0.00000 0.00000  #       4 heavy mix concrete
+     0.7900    1329.0    1000.0  0.0100   0   0.00 0.00000 0.00000  #       5 rendering not-dry
+     2.0000    2500.0     880.0  0.0300   0   0.00 0.00000 0.00000  #   3   1 white marble
+     0.0000       0.0       0.0  0.0400   0   0.00 0.00000 0.00000  #       2 AIR
+     0.0400     105.0    1800.0  0.1200   0   0.00 0.00000 0.00000  #       3 mineral fibre
+     1.4000    2100.0     653.0  0.1500   0   0.00 0.00000 0.00000  #       4 heavy mix concrete
+     0.7900    1329.0    1000.0  0.0100   0   0.00 0.00000 0.00000  #       5 rendering not-dry
+     2.0000    2500.0     880.0  0.0300   0   0.00 0.00000 0.00000  #   4   1 white marble
+     0.0000       0.0       0.0  0.0400   0   0.00 0.00000 0.00000  #       2 AIR
+     0.0400     105.0    1800.0  0.1200   0   0.00 0.00000 0.00000  #       3 mineral fibre
+     1.4000    2100.0     653.0  0.1500   0   0.00 0.00000 0.00000  #       4 heavy mix concrete
+     0.7900    1329.0    1000.0  0.0100   0   0.00 0.00000 0.00000  #       5 rendering not-dry
+    20.0000      10.0      10.0  0.0010   0   0.00 0.00000 0.00000  #   5   1 fict
+    20.0000      10.0      10.0  0.0010   0   0.00 0.00000 0.00000  #   6   1 fict
+    50.0000    7800.0     502.0  0.0060   0   0.00 0.00000 0.00000  #   7   1 steel
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       2 gypsum plasterboard
+     0.0400     105.0    1800.0  0.0470   0   0.00 0.00000 0.00000  #       3 mineral fibre
+     0.1900     950.0     840.0  0.0120   0   0.00 0.00000 0.00000  #       4 gypsum plasterboard
+    50.0000    7800.0     502.0  0.0060   0   0.00 0.00000 0.00000  #       5 steel
+*tmc YES                                        # optical properties:
+   1  SC_8985_04nb                              # layers in tmc type 1
+  0.819  0.802  0.761  0.621  0.376  0.890      # transmission @ 5 angles & visible tr.
+  0.106  0.116  0.124  0.129  0.125             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

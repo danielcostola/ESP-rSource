@@ -1,0 +1,903 @@
+Synopsis
+ 
+Synopsis of model LCA assessment exemplar via eia.bcf - see documentation.
+defined in LCA_atrium.cfg generated on Tue Jan 16 14:06:18 2024. Associated
+notes are in ../doc/LCA_atrium.txt
+ 
+Location latitude   46.00 longitude difference  -6.00 (from local time
+meridian (east +ve). Simulations year 1967 with Weekends occuring on Saturday
+and Sunday.
+Site exposure is typical city centre
+ 
+Exterior surface heat transfer method:
+default McAdams exterior hc method
+ 
+Interior surface heat transfer method:
+Alamdari and Hammond (default)
+ 
+The Site exposure is typical city centre and the ground reflectance is 0.20.
+Weather file: Fictitious UK location in clm67 with hour-centred solar data.
+Standard annual weather: clm67
+Primary energy conversions (demand kWhr to primary kWhr) are:
+ heating   : 1.250
+ cooling   : 3.600
+ lighting  : 3.600
+ fans&pumps: 3.600
+ small powr: 3.600
+ hot water : 1.250
+ 
+ Emissions (g/kWh) CO2  NOx  SOx
+ heating :  190.00   0.20   0.10
+ cooling :  612.00   2.06   7.50
+ lighting:  612.00   2.06   7.50
+ fan_pump:  612.00   2.06   7.50
+ small pr:  612.00   2.06   7.50
+ hot water: 190.00   0.20   0.10
+ 
+Databases associated with the model:
+ standard pressure distr: pressc.db1
+ standard materials     : material.db
+ constructions          :  ../dbs/EOSmlc.db1
+ standard plant comp    : plantc.db1
+ standard event profiles: profiles.db2.a
+ optical properties     : ../dbs/optics.db1
+ standard UK NCM data   : SBEM.db1
+ standard predefined obj: predefined.db1
+ standard mould isopleth: mould.db1
+ 
+ ____________________________________________________________
+ 
+The model includes ideal controls as follows:
+Control description:
+proj cntrl
+ 
+ Flow control includes  4 loops.
+flow control applied to F4 hall to roof, F0 hall door & window, F1 hall window
+ 
+ The sensor for function  1 senses node (1) F4_hall
+ The actuator for function  1 is flow connection:   6 F4_hall - roof via atri-roof
+ >  1 periods of validity during the year have been defined.
+ Control is valid Sun-01-Jan to Sun-31-Dec, 1967 with  3 periods.
+ 
+ Per|Start|Sensing  |Actuating  | weekday control laws
+   1  0.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+   2  6.00 dry bulb > flow       proportional + hysteresis: signal lower limit 24.00 valve lower
+limit (%) 0.0 signal upper limit 32.00 valve upper limit (%)100.0 dS 0.00.
+   3 22.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+ 
+ The sensor for function  2 senses node (5) F0_hall
+ The actuator for function  2 is flow connection:   5 ground - F0_hall via Door
+ >  1 periods of validity during the year have been defined.
+ Control is valid Sun-01-Jan to Sun-31-Dec, 1967 with  3 periods.
+ 
+ Per|Start|Sensing  |Actuating  | weekday control laws
+   1  0.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+   2  6.00 dry bulb > flow       proportional + hysteresis: signal lower limit 24.00 valve lower
+limit (%) 0.0 signal upper limit 32.00 valve upper limit (%)100.0 dS 0.00.
+   3 22.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+ 
+ The sensor for function  3 senses node (5) F0_hall
+ The actuator for function  3 is flow connection:  18 F0_hall - F0_win via Window
+ >  1 periods of validity during the year have been defined.
+ Control is valid Sun-01-Jan to Sun-31-Dec, 1967 with  3 periods.
+ 
+ Per|Start|Sensing  |Actuating  | weekday control laws
+   1  0.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+   2  8.00 dry bulb > flow       proportional + hysteresis: signal lower limit 28.00 valve lower
+limit (%) 0.0 signal upper limit 32.00 valve upper limit (%)100.0 dS 0.00.
+   3 19.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+ 
+ The sensor for function  4 senses node (4) F1_hall
+ The actuator for function  4 is flow connection:  19 F1_hall - F1_win via Window
+ >  1 periods of validity during the year have been defined.
+ Control is valid Sun-01-Jan to Sun-31-Dec, 1967 with  3 periods.
+ 
+ Per|Start|Sensing  |Actuating  | weekday control laws
+   1  0.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+   2  8.00 dry bulb > flow       proportional + hysteresis: signal lower limit 28.00 valve lower
+limit (%) 0.0 signal upper limit 32.00 valve upper limit (%)100.0 dS 0.00.
+   3 19.00 dry bulb > flow       on/off setpoint 100.00 direct action ON fraction 0.000.
+ ____________________________________________________________
+ 
+The model includes an air flow network.
+ 
+ Flow network description.
+ 
+  14 nodes,   7 components,  19 connections;     wind reduction =  1.000
+   # Node       Fluid   Node Type              X Y Z Position      Temperature    Data_1        Data_2
+   1 F4_hall      air   internal & unknown     0.000   0.000  13.525   20.000     (-)     0.000  vol  227.280
+   2 F3_hall      air   internal & unknown     0.000   0.000  10.675   20.000     (-)     0.000  vol  227.280
+   3 F2_hall      air   internal & unknown     0.000   0.000   7.825   20.000     (-)     0.000  vol  227.280
+   4 F1_hall      air   internal & unknown     0.000   0.000   4.975   20.000     (-)     0.000  vol  227.280
+   5 F0_hall      air   internal & unknown     0.000   0.000   2.125   20.000     (-)     0.000  vol  227.280
+   6 roof         air   boundary & wind ind    0.000   0.000  25.000   0.0000     coef   15.000  azim   0.000
+   7 ground       air   boundary & wind ind    0.000   0.000   1.000   0.0000     coef   18.000  azim  90.000
+   8 Elev0        air   internal & unknown     0.000   0.000   2.375   20.000     (-)     0.000  vol   15.191
+   9 Elev1        air   internal & unknown     0.000   0.000   5.225   20.000     (-)     0.000  vol   15.191
+  10 Elev2        air   internal & unknown     0.000   0.000   8.075   20.000     (-)     0.000  vol   15.191
+  11 Elev3        air   internal & unknown     0.550   9.250  10.925   20.000     (-)     0.000  vol   15.191
+  12 Elev4        air   internal & unknown     0.550   9.250  13.775   20.000     (-)     1.000  vol   15.191
+  13 F0_win       air   boundary & wind ind    0.000   0.000   3.320   0.0000     coef   18.000  azim   0.000
+  14 F1_win       air   boundary & wind ind    0.000   0.000   6.220   0.0000     coef   18.000  azim   0.000
+ 
+ Component    Type Fluid C+ L+ Description
+ 
+ Door          130 air    5  0 Specific air flow door
+ With width  1.000 height 2.000 ref ht  0.000 discharge factor 0.600
+ 
+ atri-roof     110 air    2  0 Specific air flow opening
+ With opening area(m)  4.000
+ 
+ stairs        110 air    2  0 Specific air flow opening
+ With opening area(m) 20.000
+ 
+ Crack         120 air    3  0 Specific air flow crack
+ With crack width(m)  0.1000 crack length(m)  1.000
+ 
+ Elev_door     110 air    2  0 Specific air flow opening
+ With opening area(m) 10.000
+ 
+ Elev_level    110 air    2  0 Specific air flow opening
+ With opening area(m)  3.000
+ 
+ Window        110 air    2  0 Specific air flow opening
+ With opening area(m)  2.000
+ 
+    # +Node         dHght   -Node         dHght   Component       Z @+    Z @-
+    1 F4_hall      -1.425   F3_hall       1.425   stairs         12.100  12.100
+    2 F3_hall      -1.425   F2_hall       1.425   stairs          9.250   9.250
+    3 F2_hall      -1.425   F1_hall       1.425   stairs          6.400   6.400
+    4 F1_hall      -1.425   F0_hall       1.425   stairs          3.550   3.550
+    5 ground        0.562   F0_hall      -0.562   Door            1.562   1.563
+    6 F4_hall       5.738   roof         -5.737   atri-roof      19.263  19.263
+    7 ground        0.562   F0_hall      -0.562   Crack           1.562   1.563
+    8 F4_hall       5.738   roof         -5.738   Crack          19.263  19.262
+    9 F0_hall       0.125   Elev0        -0.125   Elev_door       2.250   2.250
+   10 F1_hall       0.125   Elev1        -0.125   Elev_door       5.100   5.100
+   11 F2_hall       0.125   Elev2        -0.125   Elev_door       7.950   7.950
+   12 F3_hall       0.125   Elev3        -0.125   Elev_door      10.800  10.800
+   13 F4_hall       0.125   Elev4        -0.125   Elev_door      13.650  13.650
+   14 Elev0         1.425   Elev1        -1.425   Elev_level      3.800   3.800
+   15 Elev1         1.425   Elev2        -1.425   Elev_level      6.650   6.650
+   16 Elev2         1.425   Elev3        -1.425   Elev_level      9.500   9.500
+   17 Elev3         1.425   Elev4        -1.425   Elev_level     12.350  12.350
+   18 F0_hall       0.598   F0_win       -0.598   Window          2.723   2.722
+   19 F1_hall       0.598   F1_win       -0.598   Window          5.573   5.622
+ 
+thermal zone to air flow node mapping:
+thermal zone -> air flow node
+F4_hall      -> F4_hall
+F3_hall      -> F3_hall
+F2_hall      -> F2_hall
+F1_hall      -> F1_hall
+F0_hall      -> F0_hall
+Elev_0       -> Elev0
+Elev_1       -> Elev1
+Elev_2       -> Elev2
+Elev_3       -> Elev3
+Elev_4       -> Elev4
+ 
+ 
+ ____________________________________________________________
+ 
+ID Zone         Volume|          Surface
+   Name         m^3   | No. Opaque  Transp  ~Floor
+ 1 F4_hall       227.3  25   185.9    87.9    84.2  F4_hall describes a...
+ 2 F3_hall       227.3  24   172.9   101.0    84.2  F3_hall describes a...
+ 3 F2_hall       227.3  24   172.9   101.0    84.2  F2_hall describes a...
+ 4 F1_hall       227.3  24   172.9   101.0    84.2  F1_hall describes a...
+ 5 F0_hall       227.3  24   206.5    67.3    84.2  F0_hall describes a...
+ 6 Elev_0         15.2   6    36.1     5.3     5.3  Elev_0 describes elevator at first floor
+ 7 Elev_1         15.2   7    30.8    10.7     5.3  Elev_1 describes a...
+ 8 Elev_2         15.2   7    30.8    10.7     5.3  Elev_2 describes a...
+ 9 Elev_3         15.2   7    30.8    10.7     5.3  Elev_3 describes a...
+10 Elev_4         15.2   7    36.1     5.3     5.3  Elev_4 describes a...
+   all          1212.  155   1076.    501.    448.
+ 
+ 
+ Zone F4_hall ( 1) is composed of 25 surfaces and 66 vertices.
+ It encloses a volume of 227.m^3 of space, with a total surface
+ area of 274.m^2 & approx floor area of 84.2m^2
+ F4_hall describes a...
+ There is 91.105m2 of exposed surface area, 26.245m2 of which is vertical.
+Flat roof is 52.578 % of floor area & average U of 0.747 & UA of 33.065.
+ Facade glazing is 26.245m2 &  31.2 % of floor & 100.0 % facade with average U of 0.700 & UA of 18.384
+Skylights are 24.471 % of floor area & average U of 0.716 & UA of 14.739
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 33.620m2.
+ 
+ A summary of the surfaces in F4_hall( 1) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  6.46    180.  -0. F4_420       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  9.40    180.   0. F4_419       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  3  12.1    180.   0. F4_418       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  4  6.46      0.   0. F4_421       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  5  9.40      0.   0. F4_422       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  6  12.1      0.   0. F4_423       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  7  0.816   180.   0. F4_win_420   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  8  1.26    180.   0. F4_win_419   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  9  1.67    180.   0. F4_win_418   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 10  0.816     0.   0. F4_win_421   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 11  1.26      0.   0. F4_win_422   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 12  1.67      0.   0. F4_win_423   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 13  50.6      0. -90. F4_floor     OPAQUE   FLOR -:-               F-P_down                 ||< identical environment
+ 14  2.05    180.   0. F4_P4_s      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 15  1.03    270.   0. F4_P4_o      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 16  2.05      0.  -0. F4_P4_n      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 17  33.6      0. -90. F4_fict_3-4  SC_8985_ FLOR -:-               fictious                 ||< F3_fict_2-3:F3_hall
+ 18  3.64    270.   0. F4_west_1    Supergla VERT -:-               Superglass               ||< external
+ 19  3.64    270.   0. F4_west_2    Supergla VERT -:-               Superglass               ||< external
+ 20  10.7    270.   0. F4_west      OPAQUE   VERT -:-               Int_wall                 ||< l4_to_atria:Elev_4
+ 21  19.0     90.  -0. F4_East      Supergla VERT -:-               Superglass               ||< external
+ 22  20.6      0.  90. F4_rooflight Supergla CEIL -:-               Superglass               ||< external
+ 23  31.2      0.  90. F4_roof      OPAQUE   CEIL -:-               roof                     ||< external
+ 24  19.3      0.  90. F4_abs_ceil  OPAQUE   CEIL -:-               roof                     ||< identical environment
+ 25  13.0      0.  90. Opaque_roof  OPAQUE   CEIL -:-               roof                     ||< external
+ 
+  
+In F4_hall             m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+dbl_glz_int              7.5      0.0      0.0      0.0      0.0      7.5
+roof                    63.6     44.3      0.0      0.0      0.0     19.3
+Int_wall                66.6      0.0     10.7      0.0      0.0     56.0
+fictious                33.6      0.0     33.6      0.0      0.0      0.0
+Superglass              46.8     46.8      0.0      0.0      0.0      0.0
+F-P_down                50.6      0.0      0.0      0.0      0.0     50.6
+Base_up                  5.1      0.0      0.0      0.0      0.0      5.1
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: F4_hall
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone F3_hall ( 2) is composed of 24 surfaces and 62 vertices.
+ It encloses a volume of 227.m^3 of space, with a total surface
+ area of 274.m^2 & approx floor area of 84.2m^2
+ F3_hall describes a...
+ There is 26.245m2 of exposed surface area, 26.245m2 of which is vertical.
+ Facade glazing is 26.245m2 &  31.2 % of floor & 100.0 % facade with average U of 0.700 & UA of 18.384
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 67.240m2.
+ 
+ A summary of the surfaces in F3_hall( 2) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  6.46    180.  -0. F3_320       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  9.40    180.   0. F3_319       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  3  12.1    180.   0. F3_318       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  4  6.46      0.   0. F3_321       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  5  9.40      0.   0. F3_322       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  6  12.1      0.   0. F3_323       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  7  0.816   180.   0. F3_win_320   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  8  1.26    180.   0. F3_win_319   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  9  1.67    180.   0. F3_win_318   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 10  0.816     0.   0. F3_win_321   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 11  1.26      0.   0. F3_win_322   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 12  1.67      0.   0. F3_win_323   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 13  50.6      0. -90. F3_floor     OPAQUE   FLOR -:-               F-P_down                 ||< identical environment
+ 14  2.05    180.   0. F3_P3_s      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 15  1.02    270.   0. F3_P3_o      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 16  2.05      0.  -0. F3_P3_n      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 17  33.6      0. -90. F3_base1     SC_8985_ FLOR -:-               fictious                 ||< F2_fict_1-2:F2_hall
+ 18  3.64    270.   0. F3_west_1    Supergla VERT -:-               Superglass               ||< external
+ 19  3.64    270.   0. F3_west_2    Supergla VERT -:-               Superglass               ||< external
+ 20  10.7    270.   0. F3_west      OPAQUE   VERT -:-               Int_wall                 ||< l3_to_atria:Elev_3
+ 21  19.0     90.  -0. F3_East      Supergla VERT -:-               Superglass               ||< external
+ 22  33.6      0.  90. F3_fict_2-3  SC_8985_ CEIL -:-               fictious                 ||< F4_fict_3-4:F4_hall
+ 23  31.2      0.  90. F3_ceil_2-3  OPAQUE   CEIL -:-               cor_ceil                 ||< identical environment
+ 24  19.3      0.  90. F3_abs_ceil  OPAQUE   CEIL -:-               Base_up                  ||< identical environment
+ 
+  
+In F3_hall             m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+dbl_glz_int              7.5      0.0      0.0      0.0      0.0      7.5
+Int_wall                66.6      0.0     10.7      0.0      0.0     56.0
+fictious                67.2      0.0     67.2      0.0      0.0      0.0
+Superglass              26.2     26.2      0.0      0.0      0.0      0.0
+F-P_down                50.6      0.0      0.0      0.0      0.0     50.6
+Base_up                 24.4      0.0      0.0      0.0      0.0     24.4
+cor_ceil                31.2      0.0      0.0      0.0      0.0     31.2
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: F3_hall
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone F2_hall ( 3) is composed of 24 surfaces and 62 vertices.
+ It encloses a volume of 227.m^3 of space, with a total surface
+ area of 274.m^2 & approx floor area of 84.2m^2
+ F2_hall describes a...
+ There is 26.245m2 of exposed surface area, 26.245m2 of which is vertical.
+ Facade glazing is 26.245m2 &  31.2 % of floor & 100.0 % facade with average U of 0.700 & UA of 18.384
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 67.240m2.
+ 
+ A summary of the surfaces in F2_hall( 3) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  6.46    180.  -0. F2_320       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  9.40    180.   0. F2_319       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  3  12.1    180.   0. F2_318       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  4  6.46    360.   0. F2_321       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  5  9.40    360.   0. F2_322       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  6  12.1    360.   0. F2_323       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  7  0.816   180.   0. F2_win_320   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  8  1.26    180.   0. F2_win_319   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  9  1.67    180.   0. F2_win_318   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 10  0.816     0.   0. F2_win_321   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 11  1.26      0.   0. F2_win_322   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 12  1.67      0.   0. F2_win_323   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 13  50.6      0. -90. F2_floor     OPAQUE   FLOR -:-               F-P_down                 ||< identical environment
+ 14  2.05    180.   0. F2_P3_s      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 15  1.03    270.   0. F2_P3_o      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 16  2.05      0.  -0. F2_P3_n      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 17  33.6      0. -90. F2_base1     SC_8985_ FLOR -:-               fictious                 ||< F1_fict_1-2:F1_hall
+ 18  3.64    270.   0. F2_west_1    Supergla VERT -:-               Superglass               ||< external
+ 19  3.64    270.   0. F2_west_2    Supergla VERT -:-               Superglass               ||< external
+ 20  10.7    270.   0. F2_west      OPAQUE   VERT -:-               Int_wall                 ||< l2-to_atria:Elev_2
+ 21  19.0     90.  -0. F2_East      Supergla VERT -:-               Superglass               ||< external
+ 22  33.6      0.  90. F2_fict_1-2  SC_8985_ CEIL -:-               fictious                 ||< F3_base1:F3_hall
+ 23  31.2      0.  90. F2_ceil_2-3  OPAQUE   CEIL -:-               cor_ceil                 ||< identical environment
+ 24  19.3      0.  90. F2_abs_ceil  OPAQUE   CEIL -:-               Base_up                  ||< identical environment
+ 
+  
+In F2_hall             m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+dbl_glz_int              7.5      0.0      0.0      0.0      0.0      7.5
+Int_wall                66.6      0.0     10.7      0.0      0.0     56.0
+fictious                67.2      0.0     67.2      0.0      0.0      0.0
+Superglass              26.2     26.2      0.0      0.0      0.0      0.0
+F-P_down                50.6      0.0      0.0      0.0      0.0     50.6
+Base_up                 24.4      0.0      0.0      0.0      0.0     24.4
+cor_ceil                31.2      0.0      0.0      0.0      0.0     31.2
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: F2_hall
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone F1_hall ( 4) is composed of 24 surfaces and 62 vertices.
+ It encloses a volume of 227.m^3 of space, with a total surface
+ area of 274.m^2 & approx floor area of 84.2m^2
+ F1_hall describes a...
+ There is 26.245m2 of exposed surface area, 26.245m2 of which is vertical.
+ Facade glazing is 26.245m2 &  31.2 % of floor & 100.0 % facade with average U of 0.700 & UA of 18.384
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 67.240m2.
+ 
+ A summary of the surfaces in F1_hall( 4) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  6.46    180.  -0. F1_320       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  9.40    180.   0. F1_319       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  3  12.1    180.   0. F1_318       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  4  6.46      0.   0. F1_321       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  5  9.40      0.   0. F1_322       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  6  12.1      0.   0. F1_323       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  7  0.816   180.   0. F1_win_320   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  8  1.26    180.   0. F1_win_319   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  9  1.67    180.   0. F1_win_318   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 10  0.816     0.   0. F1_win_321   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 11  1.26      0.   0. F1_win_322   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 12  1.67      0.   0. F1_win_323   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 13  50.6      0. -90. F1_floor     OPAQUE   FLOR -:-               F-P_down                 ||< identical environment
+ 14  2.05    180.   0. F1_P3_s      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 15  1.02    270.   0. F1_P3_o      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 16  2.05      0.  -0. F1_P3_n      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 17  33.6      0. -90. F1_base1     SC_8985_ FLOR -:-               fictious                 ||< F0_fict_g-1:F0_hall
+ 18  3.64    270.   0. F1_west_1    Supergla VERT -:-               Superglass               ||< external
+ 19  3.64    270.   0. F1_west_2    Supergla VERT -:-               Superglass               ||< external
+ 20  10.7    270.   0. F1_west      OPAQUE   VERT -:-               Int_wall                 ||< l1_to_atria:Elev_1
+ 21  19.0     90.  -0. F1_East      Supergla VERT -:-               Superglass               ||< external
+ 22  33.6      0.  90. F1_fict_1-2  SC_8985_ CEIL -:-               fictious                 ||< F2_base1:F2_hall
+ 23  31.2      0.  90. F1_ceil_1-2  OPAQUE   CEIL -:-               cor_ceil                 ||< identical environment
+ 24  19.3      0.  90. F1_abs_ceil  OPAQUE   CEIL -:-               Base_up                  ||< identical environment
+ 
+  
+In F1_hall             m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+dbl_glz_int              7.5      0.0      0.0      0.0      0.0      7.5
+Int_wall                66.6      0.0     10.7      0.0      0.0     56.0
+fictious                67.2      0.0     67.2      0.0      0.0      0.0
+Superglass              26.2     26.2      0.0      0.0      0.0      0.0
+F-P_down                50.6      0.0      0.0      0.0      0.0     50.6
+Base_up                 24.4      0.0      0.0      0.0      0.0     24.4
+cor_ceil                31.2      0.0      0.0      0.0      0.0     31.2
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: F1_hall
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone F0_hall ( 5) is composed of 24 surfaces and 62 vertices.
+ It encloses a volume of 227.m^3 of space, with a total surface
+ area of 274.m^2 & approx floor area of 84.2m^2
+ F0_hall describes a...
+ There is 36.905m2 of exposed surface area, 36.905m2 of which is vertical.
+ Facade opaque is 10.660m2 &   12.7 % of floor area & average U of 0.302 & UA of 3.2156.
+ Facade glazing is 26.245m2 &  31.2 % of floor &  71.1 % facade with average U of 0.700 & UA of 18.384
+ Facade glazing is 26.245m2 &  31.2 % of floor &  71.1 % facade with average U of 0.700 & UA of 18.384
+ 
+ A summary of the surfaces in F0_hall( 5) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  6.46    180.  -0. F0_320       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  9.40    180.   0. F0_319       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  3  12.1    180.   0. F__318       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  4  6.46      0.   0. F0_321       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  5  9.40      0.   0. F0_322       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  6  12.1      0.   0. F0_323       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  7  0.816   180.   0. F0_win_320   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  8  1.26    180.   0. F0_win_319   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+  9  1.67    180.   0. F0_win_318   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 10  0.816     0.   0. F0_win_321   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 11  1.26      0.   0. F0_win_322   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 12  1.67      0.   0. F0_win_323   eos_int_ VERT -:-               dbl_glz_int              ||< identical environment
+ 13  50.6      0. -90. F0_foor      OPAQUE   FLOR -:-               concrete                 ||< identical environment
+ 14  2.05    180.   0. F0_P3_s      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 15  1.03    270.   0. F0_P3_o      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 16  2.05      0.  -0. F0_P3_n      OPAQUE   VERT -:-               Base_up                  ||< identical environment
+ 17  33.6      0. -90. F0_base1     OPAQUE   FLOR -:-               concrete                 ||< identical environment
+ 18  3.64    270.   0. F0_west_1    Supergla VERT -:-               Superglass               ||< external
+ 19  3.64    270.   0. F0_west_2    Supergla VERT -:-               Superglass               ||< external
+ 20  10.7    270.   0. F0_elev_gr   OPAQUE   VERT -:-               Facade                   ||< external
+ 21  19.0     90.  -0. F0_East      Supergla VERT -:-               Superglass               ||< external
+ 22  33.6      0.  90. F0_fict_g-1  SC_8985_ CEIL -:-               fictious                 ||< F1_base1:F1_hall
+ 23  31.2      0.  90. F0_ceil_g-1  OPAQUE   CEIL -:-               cor_ceil                 ||< identical environment
+ 24  19.3      0.  90. F0_abs_ceil  OPAQUE   CEIL -:-               Base_up                  ||< identical environment
+ 
+  
+In F0_hall             m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+dbl_glz_int              7.5      0.0      0.0      0.0      0.0      7.5
+Int_wall                56.0      0.0      0.0      0.0      0.0     56.0
+fictious                33.6      0.0     33.6      0.0      0.0      0.0
+Superglass              26.2     26.2      0.0      0.0      0.0      0.0
+Facade                  10.7     10.7      0.0      0.0      0.0      0.0
+Base_up                 24.4      0.0      0.0      0.0      0.0     24.4
+concrete                84.2      0.0      0.0      0.0      0.0     84.2
+cor_ceil                31.2      0.0      0.0      0.0      0.0     31.2
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: F0_hall
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone Elev_0 ( 6) is composed of 6 surfaces and 10 vertices.
+ It encloses a volume of 15.2m^3 of space, with a total surface
+ area of 41.4m^2 & approx floor area of 5.33m^2
+ Elev_0 describes elevator at first floor
+ There is 19.095m2 of exposed surface area, 19.095m2 of which is vertical.
+ Facade opaque is 19.095m2 &  358.3 % of floor area & average U of 0.288 & UA of 5.4953.
+ Facade opaque is 19.095m2 &  358.3 % of floor area & average U of 0.288 & UA of 5.4953.
+Ground contact is 100.00 % of floor area & average U of 2.869 & perimeter 0.00
+ 
+ A summary of the surfaces in Elev_0( 6) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  11.7     90.  -0. Surf-1       OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+  2  3.70      0.   0. Surf-2       OPAQUE   VERT -:-               Facade_vent              ||< external
+  3  11.7    270.   0. Surf-3       OPAQUE   VERT -:-               Facade_vent              ||< external
+  4  3.71    180.  -0. Surf-4       OPAQUE   VERT -:-               Facade_vent              ||< external
+  5  5.33      0.  90. Surf-5       SC_8985_ CEIL -:-               fictious                 ||< gr_l1:Elev_1
+  6  5.33      0. -90. Surf-6       OPAQUE   FLOR -:-               concrete                 ||< ground profile  1
+ 
+  
+In Elev_0              m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+Int_wall                11.7      0.0      0.0      0.0      0.0     11.7
+fictious                 5.3      0.0      5.3      0.0      0.0      0.0
+Facade_vent             19.1     19.1      0.0      0.0      0.0      0.0
+concrete                 5.3      0.0      0.0      0.0      5.3      0.0
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: Elev0
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone Elev_1 ( 7) is composed of 7 surfaces and 10 vertices.
+ It encloses a volume of 15.2m^3 of space, with a total surface
+ area of 41.4m^2 & approx floor area of 5.33m^2
+ Elev_1 describes a...
+ There is 19.095m2 of exposed surface area, 19.095m2 of which is vertical.
+ Facade opaque is 19.095m2 &  358.3 % of floor area & average U of 0.288 & UA of 5.4953.
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 10.660m2.
+ 
+ A summary of the surfaces in Elev_1( 7) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  10.7     90.  -0. l1_to_atria  OPAQUE   VERT -:-               Int_wall                 ||< F1_west:F1_hall
+  2  3.71    360.   0. l1_back      OPAQUE   VERT -:-               Facade_vent              ||< external
+  3  11.7    270.   0. l1_left      OPAQUE   VERT -:-               Facade_vent              ||< external
+  4  3.71    180.  -0. l1_front     OPAQUE   VERT -:-               Facade_vent              ||< external
+  5  5.33      0.  90. l1-l2        SC_8985_ CEIL -:-               fictious                 ||< l1-l2:Elev_2
+  6  5.33      0. -90. gr_l1        SC_8985_ FLOR -:-               fictious                 ||< Surf-5:Elev_0
+  7  1.03     90.  -0. fill_l1-l2   OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+ 
+  
+In Elev_1              m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+Int_wall                11.7      0.0     10.7      0.0      0.0      1.0
+fictious                10.7      0.0     10.7      0.0      0.0      0.0
+Facade_vent             19.1     19.1      0.0      0.0      0.0      0.0
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: Elev1
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone Elev_2 ( 8) is composed of 7 surfaces and 10 vertices.
+ It encloses a volume of 15.2m^3 of space, with a total surface
+ area of 41.4m^2 & approx floor area of 5.33m^2
+ Elev_2 describes a...
+ There is 19.095m2 of exposed surface area, 19.095m2 of which is vertical.
+ Facade opaque is 19.095m2 &  358.3 % of floor area & average U of 0.288 & UA of 5.4953.
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 10.660m2.
+ 
+ A summary of the surfaces in Elev_2( 8) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  10.7     90.  -0. l2-to_atria  OPAQUE   VERT -:-               Int_wall                 ||< F2_west:F2_hall
+  2  3.71      0.   0. l2_back      OPAQUE   VERT -:-               Facade_vent              ||< external
+  3  11.7    270.   0. l2_left      OPAQUE   VERT -:-               Facade_vent              ||< external
+  4  3.71    180.  -0. l2_front     OPAQUE   VERT -:-               Facade_vent              ||< external
+  5  5.33      0.  90. l2-l3        SC_8985_ CEIL -:-               fictious                 ||< l2-l3:Elev_3
+  6  5.33      0. -90. l1-l2        SC_8985_ FLOR -:-               fictious                 ||< l1-l2:Elev_1
+  7  1.02     90.  -0. fill_l2-l3   OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+ 
+  
+In Elev_2              m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+Int_wall                11.7      0.0     10.7      0.0      0.0      1.0
+fictious                10.7      0.0     10.7      0.0      0.0      0.0
+Facade_vent             19.1     19.1      0.0      0.0      0.0      0.0
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: Elev2
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone Elev_3 ( 9) is composed of 7 surfaces and 10 vertices.
+ It encloses a volume of 15.2m^3 of space, with a total surface
+ area of 41.4m^2 & approx floor area of 5.33m^2
+ Elev_3 describes a...
+ There is 19.095m2 of exposed surface area, 19.095m2 of which is vertical.
+ Facade opaque is 19.095m2 &  358.3 % of floor area & average U of 0.288 & UA of 5.4953.
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 10.660m2.
+ 
+ A summary of the surfaces in Elev_3( 9) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  10.7     90.  -0. l3_to_atria  OPAQUE   VERT -:-               Int_wall                 ||< F3_west:F3_hall
+  2  3.71      0.   0. l3_back      OPAQUE   VERT -:-               Facade_vent              ||< external
+  3  11.7    270.   0. l3_left      OPAQUE   VERT -:-               Facade_vent              ||< external
+  4  3.71    180.  -0. l3_front     OPAQUE   VERT -:-               Facade_vent              ||< external
+  5  5.33      0.  90. l3-l4        SC_8985_ CEIL -:-               fictious                 ||< l3-l4:Elev_4
+  6  5.33      0. -90. l2-l3        SC_8985_ FLOR -:-               fictious                 ||< l2-l3:Elev_2
+  7  1.03     90.  -0. fill_l3-l4   OPAQUE   VERT -:-               Int_wall                 ||< identical environment
+ 
+  
+In Elev_3              m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+Int_wall                11.7      0.0     10.7      0.0      0.0      1.0
+fictious                10.7      0.0     10.7      0.0      0.0      0.0
+Facade_vent             19.1     19.1      0.0      0.0      0.0      0.0
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: Elev3
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Zone Elev_4 (10) is composed of 7 surfaces and 10 vertices.
+ It encloses a volume of 15.2m^3 of space, with a total surface
+ area of 41.4m^2 & approx floor area of 5.33m^2
+ Elev_4 describes a...
+ There is 25.450m2 of exposed surface area, 20.120m2 of which is vertical.
+ Facade opaque is 20.120m2 &  377.5 % of floor area & average U of 0.288 & UA of 5.7903.
+Flat roof is 100.00 % of floor area & average U of 3.139 & UA of 16.731.
+ Opaque partitions:ceiling:floor 10.660m2 & trasparent partitions:ceiling:floor 5.3300m2.
+ 
+ A summary of the surfaces in Elev_4(10) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  10.7     90.  -0. l4_to_atria  OPAQUE   VERT -:-               Int_wall                 ||< F4_west:F4_hall
+  2  3.70      0.   0. l4_back      OPAQUE   VERT -:-               Facade_vent              ||< external
+  3  11.7    270.   0. l4_left      OPAQUE   VERT -:-               Facade_vent              ||< external
+  4  3.71    180.  -0. l4_front     OPAQUE   VERT -:-               Facade_vent              ||< external
+  5  5.33      0.  90. l4_roof      OPAQUE   CEIL -:-               concrete                 ||< external
+  6  5.33      0. -90. l3-l4        SC_8985_ FLOR -:-               fictious                 ||< l3-l4:Elev_3
+  7  1.03     90.  -0. right_ext    OPAQUE   VERT -:-               Facade_vent              ||< external
+ 
+  
+In Elev_4              m^2     m^2 to   m^2 to  m^2 back  m^2 to  m^2 to
+MLC name               total  ambient  other z  -to-back  ground  similar
+Int_wall                10.7      0.0     10.7      0.0      0.0      0.0
+fictious                 5.3      0.0      5.3      0.0      0.0      0.0
+Facade_vent             20.1     20.1      0.0      0.0      0.0      0.0
+concrete                 5.3      5.3      0.0      0.0      0.0      0.0
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ Ventilation & infiltration is assessed via network analysis
+ and the associated network node is: Elev4
+ 
+Notes:
+nil_operations
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent      Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)    Fraction   Fraction
+ 
+ ____________________________________________________________
+ 
+ Project floor area is 447.55m2, wall area is 107.16m2, window area is 131.22m2.
+ Sloped roof area is 0.00m2, flat roof area is 49.590m2, skylight area is 20.600m2.
+ In contact with ground 5.3300m2.
+ There is 308.57m2 of outside surface area, 238.38m2 of which is vertical.
+ 
+ Outside walls are 23.944 % of floor area & average U of 0.289 & UA of 30.987 & max MLC thickness 0.350
+ Flat roof is 11.080 % of floor area & average U of 1.004 & UA of 49.796
+ Glazing is 29.321 % of floor & 55.047 % facade with average U of 0.700 & UA of 91.919
+ Skylights are 4.6028 % of floor area & average U of 0.716 & UA of 14.739
+ Ground contact is 1.1909 % of floor area & average U of 2.869 & perimeter 0.00 & max MLC thickness 0.250
+ CIBSE ground beta! 5.330 dt 0.933 Ufleft 0.170 Ufright 2.942 Uf 0.499 R extra @ virtual layer 1.654
+ 
+ ____________________________________________________________
+ Multi-layer constructions used:
+ 
+ Details of transparent construction: dbl_glz_int with eos_int_win optics and thickness  0.073
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext     6.0     1.050  2500.   750. 0.83 0.05  19200.  0.01  15.0 clear float : clear float glass with optics from UK national method datase for 3 m
+    2   61.0     -         -      -  -    -         -   -      -   air gap resistance  0.17 0.17 0.17
+ Int     6.0     1.050  2500.   750. 0.83 0.05  19200.  0.01  15.0 clear float : clear float glass with optics from UK national method datase for 3 m
+ ISO 6946 U values (horiz/upward/downward heat flow)=  2.862  3.131  2.568 (partition)  2.276
+ Weight per m^2 of this construction   30.07
+Kappa (thermal mass value)    22.5
+ 
+ 6/61/6 clear float + air: with id of: eos_int_win
+ with 3 layers [including air gaps] and visible trn: 0.78
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.604 0.572 0.508 0.353 0.155
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.163 0.178 0.193 0.211 0.211
+    2  0.001 0.001 0.001 0.001 0.001
+    3  0.120 0.128 0.127 0.113 0.078
+ Total area of dbl_glz_int is     37.40
+ 
+ Details of opaque construction: roof and overall thickness  0.460
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext    60.0     0.360  1840.   840. 0.90 0.60      2.  0.17 110.4 gravel : Gravel (non-hygroscopic)
+    2   10.0     0.500  1700.  1000. 0.90 0.90   1000.  0.02  17.0 bitumen felt : Bitumen felt (organic hygroscopic)
+    3  160.0     0.190   960.   950. 0.90 0.55     15.  0.84 153.6 roof insulation bd : Roof insulation board
+    4  220.0     1.400  2100.   653. 0.90 0.65     19.  0.16 462.0 heavy mix concrete : Heavy mix concrete
+ Int    10.0     0.790  1329.  1000. 0.91 0.50     19.  0.01  13.3 rendering not-dry : Rendering (8% mc) (inorganic-porous)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.731  0.747  0.710 (partition)  0.686
+ Weight per m^2 of this construction  756.29
+Kappa (thermal mass value)   136.7
+ Total area of roof is     63.58
+ 
+ Details of opaque construction: Int_wall and overall thickness  0.083
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext     6.0    50.000  7800.   502. 0.12 0.20  19200.  0.00  46.8 steel : Steel
+    2   12.0     0.190   950.   840. 0.91 0.50     11.  0.06  11.4 gypsum plasterboard : Gypsum plasterboard (generic) (inorganic-porous)
+    3   47.0     0.040   105.  1800. 0.90 0.60      1.  1.17   4.9 mineral fibre : Mineral fibre (non-hygroscopic)
+    4   12.0     0.190   950.   840. 0.91 0.50     11.  0.06  11.4 gypsum plasterboard : Gypsum plasterboard (generic) (inorganic-porous)
+ Int     6.0    50.000  7800.   502. 0.12 0.20  19200.  0.00  46.8 steel : Steel
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.680  0.694  0.662 (partition)  0.640
+ Weight per m^2 of this construction  121.34
+Kappa (thermal mass value)    66.1
+ Total area of Int_wall is    337.20
+ 
+ Details of transparent construction: fictious with SC_8985_04nb optics and thickness  0.001
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1    1.0    20.000    10.    10. 0.99 0.01  19200.  0.00   0.0 fict : fictitious material (almost not there) with matching single layer optics
+ ISO 6946 U values (horiz/upward/downward heat flow)=  5.881  7.140  4.761 (partition)  3.845
+ Weight per m^2 of this construction    0.01
+Kappa (thermal mass value)     0.0
+ 
+ Clear glass 89/85,     4mm, no blind: with id of: SC_8985_04nb
+ with 1 layers [including air gaps] and visible trn: 0.89
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.819 0.802 0.761 0.621 0.376
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.106 0.116 0.124 0.129 0.125
+ Total area of fictious is    155.80
+ 
+ Details of transparent construction: Superglass with Superglass optics and thickness  0.031
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext     4.0     1.050  2500.   750. 0.83 0.05  19200.  0.00  10.0 clear float : clear float glass with optics from UK national method datase for 3 m
+    2   23.0     -         -      -  -    -         -   -      -   air gap resistance  1.25 1.25 1.25
+ Int     4.0     1.050  2500.   750. 0.83 0.05  19200.  0.00  10.0 clear float : clear float glass with optics from UK national method datase for 3 m
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.700  0.716  0.681 (partition)  0.659
+ Weight per m^2 of this construction   20.03
+Kappa (thermal mass value)    15.0
+ 
+ CF + 2 HM88 + CF with Kr: with id of: Superglass
+ with 3 layers [including air gaps] and visible trn: 0.62
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.337 0.316 0.270 0.157 0.055
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.117 0.128 0.139 0.152 0.152
+    2  0.001 0.001 0.001 0.001 0.001
+    3  0.035 0.037 0.036 0.027 0.015
+ Total area of Superglass is    151.82
+ 
+ Details of opaque construction: Facade and overall thickness  0.300
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext    20.0     0.790  1329.  1000. 0.91 0.50     19.  0.03  26.6 rendering not-dry : Rendering (8% mc) (inorganic-porous)
+    2  120.0     0.040   105.  1800. 0.90 0.60      1.  3.00  12.6 mineral fibre : Mineral fibre (non-hygroscopic)
+    3  150.0     1.400  2100.   653. 0.90 0.65     19.  0.11 315.0 heavy mix concrete : Heavy mix concrete
+ Int    10.0     0.790  1329.  1000. 0.91 0.50     19.  0.01  13.3 rendering not-dry : Rendering (8% mc) (inorganic-porous)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.302  0.304  0.298 (partition)  0.294
+ Weight per m^2 of this construction  367.47
+Kappa (thermal mass value)   136.7
+ Total area of Facade is     10.66
+ 
+ Details of opaque construction: F-P_down and overall thickness  0.040
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext    30.0     0.150   700.  1420. 0.90 0.65    576.  0.20  21.0 plywood 700d : Plywood (700 density)
+ Int    10.0     0.060   160.  2500. 0.90 0.65     10.  0.17   1.6 synthetic carpet : Synthetic carpet (non-hygroscopic)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  1.863  1.974  1.734 (partition)  1.596
+ Weight per m^2 of this construction   22.60
+Kappa (thermal mass value)    19.9
+ Total area of F-P_down is    202.24
+ 
+ Details of opaque construction: Base_up and overall thickness  0.400
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext   220.0     1.400  2100.   653. 0.90 0.65     19.  0.16 462.0 heavy mix concrete : Heavy mix concrete
+    2  150.0     -         -      -  -    -         -   -      -   air gap resistance  0.17 0.17 0.17
+    3   20.0     0.040   105.  1800. 0.90 0.60      1.  0.50   2.1 mineral fibre : Mineral fibre (non-hygroscopic)
+ Int    10.0     0.080   600.  2000. 0.91 0.70    110.  0.12   6.0 Hardboard medium : Hardboard (medium density)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.891  0.916  0.860 (partition)  0.825
+ Weight per m^2 of this construction  470.28
+Kappa (thermal mass value)   137.1
+ Total area of Base_up is    102.90
+ 
+ Details of opaque construction: Facade_vent and overall thickness  0.350
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext    30.0     2.000  2500.   880. 0.90 0.46     38.  0.01  75.0 white marble : White marble (inorganic-porous)
+    2   40.0     -         -      -  -    -         -   -      -   air gap resistance  0.17 0.17 0.17
+    3  120.0     0.040   105.  1800. 0.90 0.60      1.  3.00  12.6 mineral fibre : Mineral fibre (non-hygroscopic)
+    4  150.0     1.400  2100.   653. 0.90 0.65     19.  0.11 315.0 heavy mix concrete : Heavy mix concrete
+ Int    10.0     0.790  1329.  1000. 0.91 0.50     19.  0.01  13.3 rendering not-dry : Rendering (8% mc) (inorganic-porous)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.288  0.290  0.285 (partition)  0.281
+ Weight per m^2 of this construction  415.94
+Kappa (thermal mass value)   136.7
+ Total area of Facade_vent is     96.50
+ 
+ Details of opaque construction: concrete and overall thickness  0.250
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1  250.0     1.400  2100.   653. 0.90 0.65     19.  0.18 525.0 heavy mix concrete : Heavy mix concrete
+ ISO 6946 U values (horiz/upward/downward heat flow)=  2.869  3.139  2.574 (partition)  2.280
+ Weight per m^2 of this construction  525.00
+Kappa (thermal mass value)   137.1
+ Total area of concrete is     94.84
+ 
+ Details of opaque construction: cor_ceil and overall thickness  0.230
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext   220.0     1.400  2100.   653. 0.90 0.65     19.  0.16 462.0 heavy mix concrete : Heavy mix concrete
+ Int    10.0     0.790  1329.  1000. 0.91 0.50     19.  0.01  13.3 rendering not-dry : Rendering (8% mc) (inorganic-porous)
+ ISO 6946 U values (horiz/upward/downward heat flow)=  2.943  3.228  2.633 (partition)  2.327
+ Weight per m^2 of this construction  475.29
+Kappa (thermal mass value)   136.7
+ Total area of cor_ceil is    124.96

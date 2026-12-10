@@ -1,0 +1,682 @@
+*connections for occupant_contam_def_ctl
+*Date Wed Apr 24 12:02:36 2024
+    679  # number of connections
+   1   1   3   2   4  #    1 pt_general in office_bc >|< pt_other in office_e+
+   1   2   3   5   8  #    2 part_frame in office_bc >|< part_frame in corridor
+   1   3   3   5   6  #    3 door in office_bc >|< door in corridor
+   1   4   1   0   0  #    4 pt_other in office_bc >|< Identical environment
+   1   5   3  12   1  #    5 ceiling in office_bc >|< ceiling in cl_void_bc
+   1   6   1   0   0  #    6 floor in office_bc >|< Identical environment
+   1   7   0   0   0  #    7 spandral in office_bc is External
+   1   8   0   0   0  #    8 frame in office_bc is External
+   1   9   0   0   0  #    9 glazing in office_bc is External
+   1  10   3   5   9  #   10 part_glaz in office_bc >|< part_glaz in corridor
+   1  11   3   5   7  #   11 ptn_corid in office_bc >|< ptn_corid in corridor
+   1  12   3   1  13  #   12 adesk_t in office_bc >|< adesk_t_ in office_bc
+   1  13   3   1  12  #   13 adesk_t_ in office_bc >|< adesk_t in office_bc
+   1  14   3   1  15  #   14 bdesk_t in office_bc >|< bdesk_t_ in office_bc
+   1  15   3   1  14  #   15 bdesk_t_ in office_bc >|< bdesk_t in office_bc
+   1  16   3   1  17  #   16 cseat in office_bc >|< cseat_ in office_bc
+   1  17   3   1  16  #   17 cseat_ in office_bc >|< cseat in office_bc
+   1  18   3   1  19  #   18 cstback in office_bc >|< cstback_ in office_bc
+   1  19   3   1  18  #   19 cstback_ in office_bc >|< cstback in office_bc
+   1  20   3   1  21  #   20 dseat in office_bc >|< dseat_ in office_bc
+   1  21   3   1  20  #   21 dseat_ in office_bc >|< dseat in office_bc
+   1  22   3   1  23  #   22 dstback in office_bc >|< dstback_ in office_bc
+   1  23   3   1  22  #   23 dstback_ in office_bc >|< dstback in office_bc
+   1  24   1   0   0  #   24 ecab_lf in office_bc >|< Identical environment
+   1  25   1   0   0  #   25 ecab_rt in office_bc >|< Identical environment
+   1  26   1   0   0  #   26 ecab_fr in office_bc >|< Identical environment
+   1  27   1   0   0  #   27 ecab_bk in office_bc >|< Identical environment
+   1  28   1   0   0  #   28 ecab_to in office_bc >|< Identical environment
+   1  29   1   0   0  #   29 ecab_bs in office_bc >|< Identical environment
+   1  30   3   1  31  #   30 fbil_lft in office_bc >|< fbil_lft_ in office_bc
+   1  31   3   1  30  #   31 fbil_lft_ in office_bc >|< fbil_lft in office_bc
+   1  32   3   1  33  #   32 fbil_rt in office_bc >|< fbil_rt_ in office_bc
+   1  33   3   1  32  #   33 fbil_rt_ in office_bc >|< fbil_rt in office_bc
+   1  34   3   1  35  #   34 fbooks in office_bc >|< fbooks_ in office_bc
+   1  35   3   1  34  #   35 fbooks_ in office_bc >|< fbooks in office_bc
+   1  36   3   1  37  #   36 gcase in office_bc >|< gcase_ in office_bc
+   1  37   3   1  36  #   37 gcase_ in office_bc >|< gcase in office_bc
+   1  38   3   1  39  #   38 gcircuit in office_bc >|< gcircuit_ in office_bc
+   1  39   3   1  38  #   39 gcircuit_ in office_bc >|< gcircuit in office_bc
+   1  40   3  12   2  #   40 grill in office_bc >|< grill_bc in cl_void_bc
+   2   1   3   3   4  #   41 pt_general in office_e+ >|< pt_other in office_ash
+   2   2   3   5  11  #   42 part_frame in office_e+ >|< part_frm_e+ in corridor
+   2   3   3   5  12  #   43 door in office_e+ >|< door_e+ in corridor
+   2   4   3   1   1  #   44 pt_other in office_e+ >|< pt_general in office_bc
+   2   5   3  12   3  #   45 ceiling in office_e+ >|< ceiling_e+ in cl_void_bc
+   2   6   1   0   0  #   46 floor in office_e+ >|< Identical environment
+   2   7   0   0   0  #   47 spandral in office_e+ is External
+   2   8   0   0   0  #   48 frame in office_e+ is External
+   2   9   0   0   0  #   49 glazing in office_e+ is External
+   2  10   3   5  14  #   50 part_glaz in office_e+ >|< glass_e+ in corridor
+   2  11   3   5  13  #   51 ptn_corid in office_e+ >|< ptn_corid_e+ in corridor
+   2  12   3   2  13  #   52 adesk_t in office_e+ >|< adesk_t_ in office_e+
+   2  13   3   2  12  #   53 adesk_t_ in office_e+ >|< adesk_t in office_e+
+   2  14   3   2  15  #   54 bdesk_t in office_e+ >|< bdesk_t_ in office_e+
+   2  15   3   2  14  #   55 bdesk_t_ in office_e+ >|< bdesk_t in office_e+
+   2  16   3   2  17  #   56 cseat in office_e+ >|< cseat_ in office_e+
+   2  17   3   2  16  #   57 cseat_ in office_e+ >|< cseat in office_e+
+   2  18   3   2  19  #   58 cstback in office_e+ >|< cstback_ in office_e+
+   2  19   3   2  18  #   59 cstback_ in office_e+ >|< cstback in office_e+
+   2  20   3   2  21  #   60 dseat in office_e+ >|< dseat_ in office_e+
+   2  21   3   2  20  #   61 dseat_ in office_e+ >|< dseat in office_e+
+   2  22   3   2  23  #   62 dstback in office_e+ >|< dstback_ in office_e+
+   2  23   3   2  22  #   63 dstback_ in office_e+ >|< dstback in office_e+
+   2  24   1   0   0  #   64 ecab_lf in office_e+ >|< Identical environment
+   2  25   1   0   0  #   65 ecab_rt in office_e+ >|< Identical environment
+   2  26   1   0   0  #   66 ecab_fr in office_e+ >|< Identical environment
+   2  27   1   0   0  #   67 ecab_bk in office_e+ >|< Identical environment
+   2  28   1   0   0  #   68 ecab_to in office_e+ >|< Identical environment
+   2  29   1   0   0  #   69 ecab_bs in office_e+ >|< Identical environment
+   2  30   3   2  31  #   70 fbil_lft in office_e+ >|< fbil_lft_ in office_e+
+   2  31   3   2  30  #   71 fbil_lft_ in office_e+ >|< fbil_lft in office_e+
+   2  32   3   2  33  #   72 fbil_rt in office_e+ >|< fbil_rt_ in office_e+
+   2  33   3   2  32  #   73 fbil_rt_ in office_e+ >|< fbil_rt in office_e+
+   2  34   3   2  35  #   74 fbooks in office_e+ >|< fbooks_ in office_e+
+   2  35   3   2  34  #   75 fbooks_ in office_e+ >|< fbooks in office_e+
+   2  36   3   2  37  #   76 gcase in office_e+ >|< gcase_ in office_e+
+   2  37   3   2  36  #   77 gcase_ in office_e+ >|< gcase in office_e+
+   2  38   3   2  39  #   78 gcircuit in office_e+ >|< gcircuit_ in office_e+
+   2  39   3   2  38  #   79 gcircuit_ in office_e+ >|< gcircuit in office_e+
+   2  40   3  12   4  #   80 grill in office_e+ >|< grill_e+ in cl_void_bc
+   3   1   3   4   4  #   81 pt_general in office_ash >|< pt_other in office_2node
+   3   2   3   5  15  #   82 part_frame in office_ash >|< part_fr_ash in corridor
+   3   3   3   5  16  #   83 door in office_ash >|< door_ash in corridor
+   3   4   3   2   1  #   84 pt_other in office_ash >|< pt_general in office_e+
+   3   5   3  12   5  #   85 ceiling in office_ash >|< ceiling_ash in cl_void_bc
+   3   6   1   0   0  #   86 floor in office_ash >|< Identical environment
+   3   7   0   0   0  #   87 spandral in office_ash is External
+   3   8   0   0   0  #   88 frame in office_ash is External
+   3   9   0   0   0  #   89 glazing in office_ash is External
+   3  10   3   5  17  #   90 part_glaz in office_ash >|< glaz_ash in corridor
+   3  11   3   5  18  #   91 ptn_corid in office_ash >|< ptn_door_ash in corridor
+   3  12   3   3  13  #   92 adesk_t in office_ash >|< adesk_t_ in office_ash
+   3  13   3   3  12  #   93 adesk_t_ in office_ash >|< adesk_t in office_ash
+   3  14   3   3  15  #   94 bdesk_t in office_ash >|< bdesk_t_ in office_ash
+   3  15   3   3  14  #   95 bdesk_t_ in office_ash >|< bdesk_t in office_ash
+   3  16   3   3  17  #   96 cseat in office_ash >|< cseat_ in office_ash
+   3  17   3   3  16  #   97 cseat_ in office_ash >|< cseat in office_ash
+   3  18   3   3  19  #   98 cstback in office_ash >|< cstback_ in office_ash
+   3  19   3   3  18  #   99 cstback_ in office_ash >|< cstback in office_ash
+   3  20   3   3  21  #  100 dseat in office_ash >|< dseat_ in office_ash
+   3  21   3   3  20  #  101 dseat_ in office_ash >|< dseat in office_ash
+   3  22   3   3  23  #  102 dstback in office_ash >|< dstback_ in office_ash
+   3  23   3   3  22  #  103 dstback_ in office_ash >|< dstback in office_ash
+   3  24   1   0   0  #  104 ecab_lf in office_ash >|< Identical environment
+   3  25   1   0   0  #  105 ecab_rt in office_ash >|< Identical environment
+   3  26   1   0   0  #  106 ecab_fr in office_ash >|< Identical environment
+   3  27   1   0   0  #  107 ecab_bk in office_ash >|< Identical environment
+   3  28   1   0   0  #  108 ecab_to in office_ash >|< Identical environment
+   3  29   1   0   0  #  109 ecab_bs in office_ash >|< Identical environment
+   3  30   3   3  31  #  110 fbil_lft in office_ash >|< fbil_lft_ in office_ash
+   3  31   3   3  30  #  111 fbil_lft_ in office_ash >|< fbil_lft in office_ash
+   3  32   3   3  33  #  112 fbil_rt in office_ash >|< fbil_rt_ in office_ash
+   3  33   3   3  32  #  113 fbil_rt_ in office_ash >|< fbil_rt in office_ash
+   3  34   3   3  35  #  114 fbooks in office_ash >|< fbooks_ in office_ash
+   3  35   3   3  34  #  115 fbooks_ in office_ash >|< fbooks in office_ash
+   3  36   3   3  37  #  116 gcase in office_ash >|< gcase_ in office_ash
+   3  37   3   3  36  #  117 gcase_ in office_ash >|< gcase in office_ash
+   3  38   3   3  39  #  118 gcircuit in office_ash >|< gcircuit_ in office_ash
+   3  39   3   3  38  #  119 gcircuit_ in office_ash >|< gcircuit in office_ash
+   3  40   3  12   6  #  120 grill_ash in office_ash >|< grill_ash in cl_void_bc
+   4   1   1   0   0  #  121 pt_general in office_2node >|< Identical environment
+   4   2   3   5  19  #  122 part_frame in office_2node >|< part_fr_2n in corridor
+   4   3   3   5  21  #  123 door in office_2node >|< door_2n in corridor
+   4   4   3   3   1  #  124 pt_other in office_2node >|< pt_general in office_ash
+   4   5   3  12   7  #  125 ceiling in office_2node >|< ceiling_2n in cl_void_bc
+   4   6   1   0   0  #  126 floor in office_2node >|< Identical environment
+   4   7   0   0   0  #  127 spandral in office_2node is External
+   4   8   0   0   0  #  128 frame in office_2node is External
+   4   9   0   0   0  #  129 glazing in office_2node is External
+   4  10   3   5  20  #  130 part_glaz in office_2node >|< ash_glaze in corridor
+   4  11   3   5  22  #  131 ptn_corid in office_2node >|< door_fr_2n in corridor
+   4  12   3   4  13  #  132 adesk_t in office_2node >|< adesk_t_ in office_2node
+   4  13   3   4  12  #  133 adesk_t_ in office_2node >|< adesk_t in office_2node
+   4  14   3   4  15  #  134 bdesk_t in office_2node >|< bdesk_t_ in office_2node
+   4  15   3   4  14  #  135 bdesk_t_ in office_2node >|< bdesk_t in office_2node
+   4  16   3   4  17  #  136 cseat in office_2node >|< cseat_ in office_2node
+   4  17   3   4  16  #  137 cseat_ in office_2node >|< cseat in office_2node
+   4  18   3   4  19  #  138 cstback in office_2node >|< cstback_ in office_2node
+   4  19   3   4  18  #  139 cstback_ in office_2node >|< cstback in office_2node
+   4  20   3   4  21  #  140 dseat in office_2node >|< dseat_ in office_2node
+   4  21   3   4  20  #  141 dseat_ in office_2node >|< dseat in office_2node
+   4  22   3   4  23  #  142 dstback in office_2node >|< dstback_ in office_2node
+   4  23   3   4  22  #  143 dstback_ in office_2node >|< dstback in office_2node
+   4  24   1   0   0  #  144 ecab_lf in office_2node >|< Identical environment
+   4  25   1   0   0  #  145 ecab_rt in office_2node >|< Identical environment
+   4  26   1   0   0  #  146 ecab_fr in office_2node >|< Identical environment
+   4  27   1   0   0  #  147 ecab_bk in office_2node >|< Identical environment
+   4  28   1   0   0  #  148 ecab_to in office_2node >|< Identical environment
+   4  29   1   0   0  #  149 ecab_bs in office_2node >|< Identical environment
+   4  30   3   4  31  #  150 fbil_lft in office_2node >|< fbil_lft_ in office_2node
+   4  31   3   4  30  #  151 fbil_lft_ in office_2node >|< fbil_lft in office_2node
+   4  32   3   4  33  #  152 fbil_rt in office_2node >|< fbil_rt_ in office_2node
+   4  33   3   4  32  #  153 fbil_rt_ in office_2node >|< fbil_rt in office_2node
+   4  34   3   4  35  #  154 fbooks in office_2node >|< fbooks_ in office_2node
+   4  35   3   4  34  #  155 fbooks_ in office_2node >|< fbooks in office_2node
+   4  36   3   4  37  #  156 gcase in office_2node >|< gcase_ in office_2node
+   4  37   3   4  36  #  157 gcase_ in office_2node >|< gcase in office_2node
+   4  38   3   4  39  #  158 gcircuit in office_2node >|< gcircuit_ in office_2node
+   4  39   3   4  38  #  159 gcircuit_ in office_2node >|< gcircuit in office_2node
+   4  40   3  12   8  #  160 grill_2n in office_2node >|< grill_2n in cl_void_bc
+   5   1   1   0   0  #  161 right in corridor >|< Identical environment
+   5   2   1   0   0  #  162 wall in corridor >|< Identical environment
+   5   3   1   0   0  #  163 left in corridor >|< Identical environment
+   5   4   3  12   9  #  164 ceiling in corridor >|< ceiling_cor in cl_void_bc
+   5   5   1   0   0  #  165 floor in corridor >|< Identical environment
+   5   6   3   1   3  #  166 door in corridor >|< door in office_bc
+   5   7   3   1  11  #  167 ptn_corid in corridor >|< ptn_corid in office_bc
+   5   8   3   1   2  #  168 part_frame in corridor >|< part_frame in office_bc
+   5   9   3   1  10  #  169 part_glaz in corridor >|< part_glaz in office_bc
+   5  10   5   0   0  #  170 filler in corridor is adiabatic
+   5  11   3   2   2  #  171 part_frm_e+ in corridor >|< part_frame in office_e+
+   5  12   3   2   3  #  172 door_e+ in corridor >|< door in office_e+
+   5  13   3   2  11  #  173 ptn_corid_e+ in corridor >|< ptn_corid in office_e+
+   5  14   3   2  10  #  174 glass_e+ in corridor >|< part_glaz in office_e+
+   5  15   3   3   2  #  175 part_fr_ash in corridor >|< part_frame in office_ash
+   5  16   3   3   3  #  176 door_ash in corridor >|< door in office_ash
+   5  17   3   3  10  #  177 glaz_ash in corridor >|< part_glaz in office_ash
+   5  18   3   3  11  #  178 ptn_door_ash in corridor >|< ptn_corid in office_ash
+   5  19   3   4   2  #  179 part_fr_2n in corridor >|< part_frame in office_2node
+   5  20   3   4  10  #  180 ash_glaze in corridor >|< part_glaz in office_2node
+   5  21   3   4   3  #  181 door_2n in corridor >|< door in office_2node
+   5  22   3   4  11  #  182 door_fr_2n in corridor >|< ptn_corid in office_2node
+   5  23   5   0   0  #  183 filler_b in corridor is adiabatic
+   5  24   5   0   0  #  184 filler_c in corridor is adiabatic
+   5  25   3  12  10  #  185 cor_grill in corridor >|< cor_grill in cl_void_bc
+   6   1   3  12  11  #  186 mb_o_front in mix_op_man >|< mb_o_front in cl_void_bc
+   6   2   3  12  12  #  187 mb_o_right in mix_op_man >|< mb_o_right in cl_void_bc
+   6   3   3  12  13  #  188 mb_o_back in mix_op_man >|< mb_o_back in cl_void_bc
+   6   4   3  12  14  #  189 mb_o_left in mix_op_man >|< mb_o_left in cl_void_bc
+   6   5   3  12  15  #  190 mb_o_top in mix_op_man >|< mb_o_top in cl_void_bc
+   6   6   3  12  16  #  191 mb_o_base in mix_op_man >|< mb_o_base in cl_void_bc
+   7   1   3   8   4  #  192 pt_general in off_bc_ctm >|< pt_other in off_e+_ctm
+   7   2   3  11   8  #  193 part_frame in off_bc_ctm >|< part_frame in corrodpr_m
+   7   3   3  11   6  #  194 door in off_bc_ctm >|< door in corrodpr_m
+   7   4   1   0   0  #  195 pt_other in off_bc_ctm >|< Identical environment
+   7   5   3  14   1  #  196 ceiling in off_bc_ctm >|< ceiling in cl_void_ctm
+   7   6   3  12  17  #  197 floor in off_bc_ctm >|< floor_bc_ctm in cl_void_bc
+   7   7   0   0   0  #  198 spandral in off_bc_ctm is External
+   7   8   0   0   0  #  199 frame in off_bc_ctm is External
+   7   9   0   0   0  #  200 glazing in off_bc_ctm is External
+   7  10   3  11   9  #  201 part_glaz in off_bc_ctm >|< part_glaz in corrodpr_m
+   7  11   3  11   7  #  202 ptn_corid in off_bc_ctm >|< ptn_corid in corrodpr_m
+   7  12   3   7  13  #  203 adesk_t in off_bc_ctm >|< adesk_t_ in off_bc_ctm
+   7  13   3   7  12  #  204 adesk_t_ in off_bc_ctm >|< adesk_t in off_bc_ctm
+   7  14   3   7  15  #  205 bdesk_t in off_bc_ctm >|< bdesk_t_ in off_bc_ctm
+   7  15   3   7  14  #  206 bdesk_t_ in off_bc_ctm >|< bdesk_t in off_bc_ctm
+   7  16   3   7  17  #  207 cseat in off_bc_ctm >|< cseat_ in off_bc_ctm
+   7  17   3   7  16  #  208 cseat_ in off_bc_ctm >|< cseat in off_bc_ctm
+   7  18   3   7  19  #  209 cstback in off_bc_ctm >|< cstback_ in off_bc_ctm
+   7  19   3   7  18  #  210 cstback_ in off_bc_ctm >|< cstback in off_bc_ctm
+   7  20   3   7  21  #  211 dseat in off_bc_ctm >|< dseat_ in off_bc_ctm
+   7  21   3   7  20  #  212 dseat_ in off_bc_ctm >|< dseat in off_bc_ctm
+   7  22   3   7  23  #  213 dstback in off_bc_ctm >|< dstback_ in off_bc_ctm
+   7  23   3   7  22  #  214 dstback_ in off_bc_ctm >|< dstback in off_bc_ctm
+   7  24   1   0   0  #  215 ecab_lf in off_bc_ctm >|< Identical environment
+   7  25   1   0   0  #  216 ecab_rt in off_bc_ctm >|< Identical environment
+   7  26   1   0   0  #  217 ecab_fr in off_bc_ctm >|< Identical environment
+   7  27   1   0   0  #  218 ecab_bk in off_bc_ctm >|< Identical environment
+   7  28   1   0   0  #  219 ecab_to in off_bc_ctm >|< Identical environment
+   7  29   1   0   0  #  220 ecab_bs in off_bc_ctm >|< Identical environment
+   7  30   3   7  31  #  221 fbil_lft in off_bc_ctm >|< fbil_lft_ in off_bc_ctm
+   7  31   3   7  30  #  222 fbil_lft_ in off_bc_ctm >|< fbil_lft in off_bc_ctm
+   7  32   3   7  33  #  223 fbil_rt in off_bc_ctm >|< fbil_rt_ in off_bc_ctm
+   7  33   3   7  32  #  224 fbil_rt_ in off_bc_ctm >|< fbil_rt in off_bc_ctm
+   7  34   3   7  35  #  225 fbooks in off_bc_ctm >|< fbooks_ in off_bc_ctm
+   7  35   3   7  34  #  226 fbooks_ in off_bc_ctm >|< fbooks in off_bc_ctm
+   7  36   3   7  37  #  227 gcase in off_bc_ctm >|< gcase_ in off_bc_ctm
+   7  37   3   7  36  #  228 gcase_ in off_bc_ctm >|< gcase in off_bc_ctm
+   7  38   3   7  39  #  229 gcircuit in off_bc_ctm >|< gcircuit_ in off_bc_ctm
+   7  39   3   7  38  #  230 gcircuit_ in off_bc_ctm >|< gcircuit in off_bc_ctm
+   7  40   3  14   2  #  231 grill in off_bc_ctm >|< grill_bc in cl_void_ctm
+   8   1   3   9   4  #  232 pt_general in off_e+_ctm >|< pt_other in off_ash_ctm
+   8   2   3  11  11  #  233 part_frame in off_e+_ctm >|< part_frm_e+ in corrodpr_m
+   8   3   3  11  12  #  234 door in off_e+_ctm >|< door_e+ in corrodpr_m
+   8   4   3   7   1  #  235 pt_other in off_e+_ctm >|< pt_general in off_bc_ctm
+   8   5   3  14   3  #  236 ceiling in off_e+_ctm >|< ceiling_e+ in cl_void_ctm
+   8   6   3  12  18  #  237 floor in off_e+_ctm >|< floor_e+_ctm in cl_void_bc
+   8   7   0   0   0  #  238 spandral in off_e+_ctm is External
+   8   8   0   0   0  #  239 frame in off_e+_ctm is External
+   8   9   0   0   0  #  240 glazing in off_e+_ctm is External
+   8  10   3  11  14  #  241 part_glaz in off_e+_ctm >|< glass_e+ in corrodpr_m
+   8  11   3  11  13  #  242 ptn_corid in off_e+_ctm >|< ptn_corid_e+ in corrodpr_m
+   8  12   3   8  13  #  243 adesk_t in off_e+_ctm >|< adesk_t_ in off_e+_ctm
+   8  13   3   8  12  #  244 adesk_t_ in off_e+_ctm >|< adesk_t in off_e+_ctm
+   8  14   3   8  15  #  245 bdesk_t in off_e+_ctm >|< bdesk_t_ in off_e+_ctm
+   8  15   3   8  14  #  246 bdesk_t_ in off_e+_ctm >|< bdesk_t in off_e+_ctm
+   8  16   3   8  17  #  247 cseat in off_e+_ctm >|< cseat_ in off_e+_ctm
+   8  17   3   8  16  #  248 cseat_ in off_e+_ctm >|< cseat in off_e+_ctm
+   8  18   3   8  19  #  249 cstback in off_e+_ctm >|< cstback_ in off_e+_ctm
+   8  19   3   8  18  #  250 cstback_ in off_e+_ctm >|< cstback in off_e+_ctm
+   8  20   3   8  21  #  251 dseat in off_e+_ctm >|< dseat_ in off_e+_ctm
+   8  21   3   8  20  #  252 dseat_ in off_e+_ctm >|< dseat in off_e+_ctm
+   8  22   3   8  23  #  253 dstback in off_e+_ctm >|< dstback_ in off_e+_ctm
+   8  23   3   8  22  #  254 dstback_ in off_e+_ctm >|< dstback in off_e+_ctm
+   8  24   1   0   0  #  255 ecab_lf in off_e+_ctm >|< Identical environment
+   8  25   1   0   0  #  256 ecab_rt in off_e+_ctm >|< Identical environment
+   8  26   1   0   0  #  257 ecab_fr in off_e+_ctm >|< Identical environment
+   8  27   1   0   0  #  258 ecab_bk in off_e+_ctm >|< Identical environment
+   8  28   1   0   0  #  259 ecab_to in off_e+_ctm >|< Identical environment
+   8  29   1   0   0  #  260 ecab_bs in off_e+_ctm >|< Identical environment
+   8  30   3   8  31  #  261 fbil_lft in off_e+_ctm >|< fbil_lft_ in off_e+_ctm
+   8  31   3   8  30  #  262 fbil_lft_ in off_e+_ctm >|< fbil_lft in off_e+_ctm
+   8  32   3   8  33  #  263 fbil_rt in off_e+_ctm >|< fbil_rt_ in off_e+_ctm
+   8  33   3   8  32  #  264 fbil_rt_ in off_e+_ctm >|< fbil_rt in off_e+_ctm
+   8  34   3   8  35  #  265 fbooks in off_e+_ctm >|< fbooks_ in off_e+_ctm
+   8  35   3   8  34  #  266 fbooks_ in off_e+_ctm >|< fbooks in off_e+_ctm
+   8  36   3   8  37  #  267 gcase in off_e+_ctm >|< gcase_ in off_e+_ctm
+   8  37   3   8  36  #  268 gcase_ in off_e+_ctm >|< gcase in off_e+_ctm
+   8  38   3   8  39  #  269 gcircuit in off_e+_ctm >|< gcircuit_ in off_e+_ctm
+   8  39   3   8  38  #  270 gcircuit_ in off_e+_ctm >|< gcircuit in off_e+_ctm
+   8  40   3  14   4  #  271 grill in off_e+_ctm >|< grill_e+ in cl_void_ctm
+   9   1   3  10   4  #  272 pt_general in off_ash_ctm >|< pt_other in off_2n_ctm
+   9   2   3  11  15  #  273 part_frame in off_ash_ctm >|< part_fr_ash in corrodpr_m
+   9   3   3  11  16  #  274 door in off_ash_ctm >|< door_ash in corrodpr_m
+   9   4   3   8   1  #  275 pt_other in off_ash_ctm >|< pt_general in off_e+_ctm
+   9   5   3  14   5  #  276 ceiling in off_ash_ctm >|< ceiling_ash in cl_void_ctm
+   9   6   3  12  19  #  277 floor in off_ash_ctm >|< floor_ash in cl_void_bc
+   9   7   0   0   0  #  278 spandral in off_ash_ctm is External
+   9   8   0   0   0  #  279 frame in off_ash_ctm is External
+   9   9   0   0   0  #  280 glazing in off_ash_ctm is External
+   9  10   3  11  17  #  281 part_glaz in off_ash_ctm >|< glaz_ash in corrodpr_m
+   9  11   3  11  18  #  282 ptn_corid in off_ash_ctm >|< ptn_door_ash in corrodpr_m
+   9  12   3   9  13  #  283 adesk_t in off_ash_ctm >|< adesk_t_ in off_ash_ctm
+   9  13   3   9  12  #  284 adesk_t_ in off_ash_ctm >|< adesk_t in off_ash_ctm
+   9  14   3   9  15  #  285 bdesk_t in off_ash_ctm >|< bdesk_t_ in off_ash_ctm
+   9  15   3   9  14  #  286 bdesk_t_ in off_ash_ctm >|< bdesk_t in off_ash_ctm
+   9  16   3   9  17  #  287 cseat in off_ash_ctm >|< cseat_ in off_ash_ctm
+   9  17   3   9  16  #  288 cseat_ in off_ash_ctm >|< cseat in off_ash_ctm
+   9  18   3   9  19  #  289 cstback in off_ash_ctm >|< cstback_ in off_ash_ctm
+   9  19   3   9  18  #  290 cstback_ in off_ash_ctm >|< cstback in off_ash_ctm
+   9  20   3   9  21  #  291 dseat in off_ash_ctm >|< dseat_ in off_ash_ctm
+   9  21   3   9  20  #  292 dseat_ in off_ash_ctm >|< dseat in off_ash_ctm
+   9  22   3   9  23  #  293 dstback in off_ash_ctm >|< dstback_ in off_ash_ctm
+   9  23   3   9  22  #  294 dstback_ in off_ash_ctm >|< dstback in off_ash_ctm
+   9  24   1   0   0  #  295 ecab_lf in off_ash_ctm >|< Identical environment
+   9  25   1   0   0  #  296 ecab_rt in off_ash_ctm >|< Identical environment
+   9  26   1   0   0  #  297 ecab_fr in off_ash_ctm >|< Identical environment
+   9  27   1   0   0  #  298 ecab_bk in off_ash_ctm >|< Identical environment
+   9  28   1   0   0  #  299 ecab_to in off_ash_ctm >|< Identical environment
+   9  29   1   0   0  #  300 ecab_bs in off_ash_ctm >|< Identical environment
+   9  30   3   9  31  #  301 fbil_lft in off_ash_ctm >|< fbil_lft_ in off_ash_ctm
+   9  31   3   9  30  #  302 fbil_lft_ in off_ash_ctm >|< fbil_lft in off_ash_ctm
+   9  32   3   9  33  #  303 fbil_rt in off_ash_ctm >|< fbil_rt_ in off_ash_ctm
+   9  33   3   9  32  #  304 fbil_rt_ in off_ash_ctm >|< fbil_rt in off_ash_ctm
+   9  34   3   9  35  #  305 fbooks in off_ash_ctm >|< fbooks_ in off_ash_ctm
+   9  35   3   9  34  #  306 fbooks_ in off_ash_ctm >|< fbooks in off_ash_ctm
+   9  36   3   9  37  #  307 gcase in off_ash_ctm >|< gcase_ in off_ash_ctm
+   9  37   3   9  36  #  308 gcase_ in off_ash_ctm >|< gcase in off_ash_ctm
+   9  38   3   9  39  #  309 gcircuit in off_ash_ctm >|< gcircuit_ in off_ash_ctm
+   9  39   3   9  38  #  310 gcircuit_ in off_ash_ctm >|< gcircuit in off_ash_ctm
+   9  40   3  14   6  #  311 grill_ash in off_ash_ctm >|< grill_ash in cl_void_ctm
+  10   1   1   0   0  #  312 pt_general in off_2n_ctm >|< Identical environment
+  10   2   3  11  19  #  313 part_frame in off_2n_ctm >|< part_fr_2n in corrodpr_m
+  10   3   3  11  21  #  314 door in off_2n_ctm >|< door_2n in corrodpr_m
+  10   4   3   9   1  #  315 pt_other in off_2n_ctm >|< pt_general in off_ash_ctm
+  10   5   3  14   7  #  316 ceiling in off_2n_ctm >|< ceiling_2n in cl_void_ctm
+  10   6   3  12  20  #  317 floor in off_2n_ctm >|< floor_2n_ctm in cl_void_bc
+  10   7   0   0   0  #  318 spandral in off_2n_ctm is External
+  10   8   0   0   0  #  319 frame in off_2n_ctm is External
+  10   9   0   0   0  #  320 glazing in off_2n_ctm is External
+  10  10   3  11  20  #  321 part_glaz in off_2n_ctm >|< ash_glaze in corrodpr_m
+  10  11   3  11  22  #  322 ptn_corid in off_2n_ctm >|< door_fr_2n in corrodpr_m
+  10  12   3  10  13  #  323 adesk_t in off_2n_ctm >|< adesk_t_ in off_2n_ctm
+  10  13   3  10  12  #  324 adesk_t_ in off_2n_ctm >|< adesk_t in off_2n_ctm
+  10  14   3  10  15  #  325 bdesk_t in off_2n_ctm >|< bdesk_t_ in off_2n_ctm
+  10  15   3  10  14  #  326 bdesk_t_ in off_2n_ctm >|< bdesk_t in off_2n_ctm
+  10  16   3  10  17  #  327 cseat in off_2n_ctm >|< cseat_ in off_2n_ctm
+  10  17   3  10  16  #  328 cseat_ in off_2n_ctm >|< cseat in off_2n_ctm
+  10  18   3  10  19  #  329 cstback in off_2n_ctm >|< cstback_ in off_2n_ctm
+  10  19   3  10  18  #  330 cstback_ in off_2n_ctm >|< cstback in off_2n_ctm
+  10  20   3  10  21  #  331 dseat in off_2n_ctm >|< dseat_ in off_2n_ctm
+  10  21   3  10  20  #  332 dseat_ in off_2n_ctm >|< dseat in off_2n_ctm
+  10  22   3  10  23  #  333 dstback in off_2n_ctm >|< dstback_ in off_2n_ctm
+  10  23   3  10  22  #  334 dstback_ in off_2n_ctm >|< dstback in off_2n_ctm
+  10  24   1   0   0  #  335 ecab_lf in off_2n_ctm >|< Identical environment
+  10  25   1   0   0  #  336 ecab_rt in off_2n_ctm >|< Identical environment
+  10  26   1   0   0  #  337 ecab_fr in off_2n_ctm >|< Identical environment
+  10  27   1   0   0  #  338 ecab_bk in off_2n_ctm >|< Identical environment
+  10  28   1   0   0  #  339 ecab_to in off_2n_ctm >|< Identical environment
+  10  29   1   0   0  #  340 ecab_bs in off_2n_ctm >|< Identical environment
+  10  30   3  10  31  #  341 fbil_lft in off_2n_ctm >|< fbil_lft_ in off_2n_ctm
+  10  31   3  10  30  #  342 fbil_lft_ in off_2n_ctm >|< fbil_lft in off_2n_ctm
+  10  32   3  10  33  #  343 fbil_rt in off_2n_ctm >|< fbil_rt_ in off_2n_ctm
+  10  33   3  10  32  #  344 fbil_rt_ in off_2n_ctm >|< fbil_rt in off_2n_ctm
+  10  34   3  10  35  #  345 fbooks in off_2n_ctm >|< fbooks_ in off_2n_ctm
+  10  35   3  10  34  #  346 fbooks_ in off_2n_ctm >|< fbooks in off_2n_ctm
+  10  36   3  10  37  #  347 gcase in off_2n_ctm >|< gcase_ in off_2n_ctm
+  10  37   3  10  36  #  348 gcase_ in off_2n_ctm >|< gcase in off_2n_ctm
+  10  38   3  10  39  #  349 gcircuit in off_2n_ctm >|< gcircuit_ in off_2n_ctm
+  10  39   3  10  38  #  350 gcircuit_ in off_2n_ctm >|< gcircuit in off_2n_ctm
+  10  40   3  14   8  #  351 grill_2n in off_2n_ctm >|< grill_2n in cl_void_ctm
+  11   1   1   0   0  #  352 right in corrodpr_m >|< Identical environment
+  11   2   1   0   0  #  353 wall in corrodpr_m >|< Identical environment
+  11   3   1   0   0  #  354 left in corrodpr_m >|< Identical environment
+  11   4   3  14   9  #  355 ceiling in corrodpr_m >|< ceiling_cor in cl_void_ctm
+  11   5   3  12  21  #  356 floor in corrodpr_m >|< floor in cl_void_bc
+  11   6   3   7   3  #  357 door in corrodpr_m >|< door in off_bc_ctm
+  11   7   3   7  11  #  358 ptn_corid in corrodpr_m >|< ptn_corid in off_bc_ctm
+  11   8   3   7   2  #  359 part_frame in corrodpr_m >|< part_frame in off_bc_ctm
+  11   9   3   7  10  #  360 part_glaz in corrodpr_m >|< part_glaz in off_bc_ctm
+  11  10   5   0   0  #  361 filler in corrodpr_m is adiabatic
+  11  11   3   8   2  #  362 part_frm_e+ in corrodpr_m >|< part_frame in off_e+_ctm
+  11  12   3   8   3  #  363 door_e+ in corrodpr_m >|< door in off_e+_ctm
+  11  13   3   8  11  #  364 ptn_corid_e+ in corrodpr_m >|< ptn_corid in off_e+_ctm
+  11  14   3   8  10  #  365 glass_e+ in corrodpr_m >|< part_glaz in off_e+_ctm
+  11  15   3   9   2  #  366 part_fr_ash in corrodpr_m >|< part_frame in off_ash_ctm
+  11  16   3   9   3  #  367 door_ash in corrodpr_m >|< door in off_ash_ctm
+  11  17   3   9  10  #  368 glaz_ash in corrodpr_m >|< part_glaz in off_ash_ctm
+  11  18   3   9  11  #  369 ptn_door_ash in corrodpr_m >|< ptn_corid in off_ash_ctm
+  11  19   3  10   2  #  370 part_fr_2n in corrodpr_m >|< part_frame in off_2n_ctm
+  11  20   3  10  10  #  371 ash_glaze in corrodpr_m >|< part_glaz in off_2n_ctm
+  11  21   3  10   3  #  372 door_2n in corrodpr_m >|< door in off_2n_ctm
+  11  22   3  10  11  #  373 door_fr_2n in corrodpr_m >|< ptn_corid in off_2n_ctm
+  11  23   5   0   0  #  374 filler_b in corrodpr_m is adiabatic
+  11  24   5   0   0  #  375 filler_c in corrodpr_m is adiabatic
+  11  25   3  14  10  #  376 cor_grill in corrodpr_m >|< cor_grill in cl_void_ctm
+  12   1   3   1   5  #  377 ceiling in cl_void_bc >|< ceiling in office_bc
+  12   2   3   1  40  #  378 grill_bc in cl_void_bc >|< grill in office_bc
+  12   3   3   2   5  #  379 ceiling_e+ in cl_void_bc >|< ceiling in office_e+
+  12   4   3   2  40  #  380 grill_e+ in cl_void_bc >|< grill in office_e+
+  12   5   3   3   5  #  381 ceiling_ash in cl_void_bc >|< ceiling in office_ash
+  12   6   3   3  40  #  382 grill_ash in cl_void_bc >|< grill_ash in office_ash
+  12   7   3   4   5  #  383 ceiling_2n in cl_void_bc >|< ceiling in office_2node
+  12   8   3   4  40  #  384 grill_2n in cl_void_bc >|< grill_2n in office_2node
+  12   9   3   5   4  #  385 ceiling_cor in cl_void_bc >|< ceiling in corridor
+  12  10   3   5  25  #  386 cor_grill in cl_void_bc >|< cor_grill in corridor
+  12  11   3   6   1  #  387 mb_o_front in cl_void_bc >|< mb_o_front in mix_op_man
+  12  12   3   6   2  #  388 mb_o_right in cl_void_bc >|< mb_o_right in mix_op_man
+  12  13   3   6   3  #  389 mb_o_back in cl_void_bc >|< mb_o_back in mix_op_man
+  12  14   3   6   4  #  390 mb_o_left in cl_void_bc >|< mb_o_left in mix_op_man
+  12  15   3   6   5  #  391 mb_o_top in cl_void_bc >|< mb_o_top in mix_op_man
+  12  16   3   6   6  #  392 mb_o_base in cl_void_bc >|< mb_o_base in mix_op_man
+  12  17   3   7   6  #  393 floor_bc_ctm in cl_void_bc >|< floor in off_bc_ctm
+  12  18   3   8   6  #  394 floor_e+_ctm in cl_void_bc >|< floor in off_e+_ctm
+  12  19   3   9   6  #  395 floor_ash in cl_void_bc >|< floor in off_ash_ctm
+  12  20   3  10   6  #  396 floor_2n_ctm in cl_void_bc >|< floor in off_2n_ctm
+  12  21   3  11   5  #  397 floor in cl_void_bc >|< floor in corrodpr_m
+  12  22   0   0   0  #  398 facade in cl_void_bc is External
+  12  23   1   0   0  #  399 left in cl_void_bc >|< Identical environment
+  12  24   1   0   0  #  400 back_of in cl_void_bc >|< Identical environment
+  12  25   1   0   0  #  401 right in cl_void_bc >|< Identical environment
+  12  26   5   0   0  #  402 fill_bc_cl in cl_void_bc is adiabatic
+  12  27   5   0   0  #  403 fill_e+_cl in cl_void_bc is adiabatic
+  12  28   5   0   0  #  404 fill_ash_cl in cl_void_bc is adiabatic
+  12  29   5   0   0  #  405 fill_2n_cl in cl_void_bc is adiabatic
+  12  30   5   0   0  #  406 fill_bc_up in cl_void_bc is adiabatic
+  12  31   5   0   0  #  407 fill_e+_up in cl_void_bc is adiabatic
+  12  32   5   0   0  #  408 fill_ash_up in cl_void_bc is adiabatic
+  12  33   5   0   0  #  409 fill_2n_up in cl_void_bc is adiabatic
+  12  34   1   0   0  #  410 exh_grill in cl_void_bc >|< Identical environment
+  13   1   3  14  11  #  411 mb_o_front in mix_ctm >|< mb_o_front in cl_void_ctm
+  13   2   3  14  12  #  412 mb_o_right in mix_ctm >|< mb_o_right in cl_void_ctm
+  13   3   3  14  13  #  413 mb_o_back in mix_ctm >|< mb_o_back in cl_void_ctm
+  13   4   3  14  14  #  414 mb_o_left in mix_ctm >|< mb_o_left in cl_void_ctm
+  13   5   3  14  15  #  415 mb_o_top in mix_ctm >|< mb_o_top in cl_void_ctm
+  13   6   3  14  16  #  416 mb_o_base in mix_ctm >|< mb_o_base in cl_void_ctm
+  14   1   3   7   5  #  417 ceiling in cl_void_ctm >|< ceiling in off_bc_ctm
+  14   2   3   7  40  #  418 grill_bc in cl_void_ctm >|< grill in off_bc_ctm
+  14   3   3   8   5  #  419 ceiling_e+ in cl_void_ctm >|< ceiling in off_e+_ctm
+  14   4   3   8  40  #  420 grill_e+ in cl_void_ctm >|< grill in off_e+_ctm
+  14   5   3   9   5  #  421 ceiling_ash in cl_void_ctm >|< ceiling in off_ash_ctm
+  14   6   3   9  40  #  422 grill_ash in cl_void_ctm >|< grill_ash in off_ash_ctm
+  14   7   3  10   5  #  423 ceiling_2n in cl_void_ctm >|< ceiling in off_2n_ctm
+  14   8   3  10  40  #  424 grill_2n in cl_void_ctm >|< grill_2n in off_2n_ctm
+  14   9   3  11   4  #  425 ceiling_cor in cl_void_ctm >|< ceiling in corrodpr_m
+  14  10   3  11  25  #  426 cor_grill in cl_void_ctm >|< cor_grill in corrodpr_m
+  14  11   3  13   1  #  427 mb_o_front in cl_void_ctm >|< mb_o_front in mix_ctm
+  14  12   3  13   2  #  428 mb_o_right in cl_void_ctm >|< mb_o_right in mix_ctm
+  14  13   3  13   3  #  429 mb_o_back in cl_void_ctm >|< mb_o_back in mix_ctm
+  14  14   3  13   4  #  430 mb_o_left in cl_void_ctm >|< mb_o_left in mix_ctm
+  14  15   3  13   5  #  431 mb_o_top in cl_void_ctm >|< mb_o_top in mix_ctm
+  14  16   3  13   6  #  432 mb_o_base in cl_void_ctm >|< mb_o_base in mix_ctm
+  14  17   3  15   6  #  433 floor_bc_ctm in cl_void_ctm >|< floor in off_bc_ho
+  14  18   3  16   6  #  434 floor_e+_ctm in cl_void_ctm >|< floor in off_nat_vnt
+  14  19   3  17   6  #  435 floor_ash in cl_void_ctm >|< floor in off_2z_nv
+  14  20   3  18   6  #  436 floor_2n_ctm in cl_void_ctm >|< floor in off_2z_ho
+  14  21   3  19   5  #  437 floor in cl_void_ctm >|< floor in corridor_h
+  14  22   0   0   0  #  438 facade in cl_void_ctm is External
+  14  23   1   0   0  #  439 left in cl_void_ctm >|< Identical environment
+  14  24   1   0   0  #  440 back_of in cl_void_ctm >|< Identical environment
+  14  25   1   0   0  #  441 right in cl_void_ctm >|< Identical environment
+  14  26   5   0   0  #  442 fill_bc_cl in cl_void_ctm is adiabatic
+  14  27   5   0   0  #  443 fill_e+_cl in cl_void_ctm is adiabatic
+  14  28   5   0   0  #  444 fill_ash_cl in cl_void_ctm is adiabatic
+  14  29   5   0   0  #  445 fill_2n_cl in cl_void_ctm is adiabatic
+  14  30   5   0   0  #  446 fill_bc_up in cl_void_ctm is adiabatic
+  14  31   5   0   0  #  447 fill_e+_up in cl_void_ctm is adiabatic
+  14  32   5   0   0  #  448 fill_ash_up in cl_void_ctm is adiabatic
+  14  33   5   0   0  #  449 fill_2n_up in cl_void_ctm is adiabatic
+  14  34   1   0   0  #  450 extr_grill in cl_void_ctm >|< Identical environment
+  15   1   3  16   4  #  451 pt_general in off_bc_ho >|< pt_other in off_nat_vnt
+  15   2   3  19   8  #  452 part_frame in off_bc_ho >|< part_frame in corridor_h
+  15   3   3  19   6  #  453 door in off_bc_ho >|< door in corridor_h
+  15   4   1   0   0  #  454 pt_other in off_bc_ho >|< Identical environment
+  15   5   3  21   1  #  455 ceiling in off_bc_ho >|< ceiling in void_high
+  15   6   3  14  17  #  456 floor in off_bc_ho >|< floor_bc_ctm in cl_void_ctm
+  15   7   0   0   0  #  457 spandral in off_bc_ho is External
+  15   8   0   0   0  #  458 frame in off_bc_ho is External
+  15   9   0   0   0  #  459 glazing in off_bc_ho is External
+  15  10   3  19   9  #  460 part_glaz in off_bc_ho >|< part_glaz in corridor_h
+  15  11   3  19   7  #  461 ptn_corid in off_bc_ho >|< ptn_corid in corridor_h
+  15  12   3  15  13  #  462 adesk_t in off_bc_ho >|< adesk_t_ in off_bc_ho
+  15  13   3  15  12  #  463 adesk_t_ in off_bc_ho >|< adesk_t in off_bc_ho
+  15  14   3  15  15  #  464 bdesk_t in off_bc_ho >|< bdesk_t_ in off_bc_ho
+  15  15   3  15  14  #  465 bdesk_t_ in off_bc_ho >|< bdesk_t in off_bc_ho
+  15  16   3  15  17  #  466 cseat in off_bc_ho >|< cseat_ in off_bc_ho
+  15  17   3  15  16  #  467 cseat_ in off_bc_ho >|< cseat in off_bc_ho
+  15  18   3  15  19  #  468 cstback in off_bc_ho >|< cstback_ in off_bc_ho
+  15  19   3  15  18  #  469 cstback_ in off_bc_ho >|< cstback in off_bc_ho
+  15  20   3  15  21  #  470 dseat in off_bc_ho >|< dseat_ in off_bc_ho
+  15  21   3  15  20  #  471 dseat_ in off_bc_ho >|< dseat in off_bc_ho
+  15  22   3  15  23  #  472 dstback in off_bc_ho >|< dstback_ in off_bc_ho
+  15  23   3  15  22  #  473 dstback_ in off_bc_ho >|< dstback in off_bc_ho
+  15  24   1   0   0  #  474 ecab_lf in off_bc_ho >|< Identical environment
+  15  25   1   0   0  #  475 ecab_rt in off_bc_ho >|< Identical environment
+  15  26   1   0   0  #  476 ecab_fr in off_bc_ho >|< Identical environment
+  15  27   1   0   0  #  477 ecab_bk in off_bc_ho >|< Identical environment
+  15  28   1   0   0  #  478 ecab_to in off_bc_ho >|< Identical environment
+  15  29   1   0   0  #  479 ecab_bs in off_bc_ho >|< Identical environment
+  15  30   3  15  31  #  480 fbil_lft in off_bc_ho >|< fbil_lft_ in off_bc_ho
+  15  31   3  15  30  #  481 fbil_lft_ in off_bc_ho >|< fbil_lft in off_bc_ho
+  15  32   3  15  33  #  482 fbil_rt in off_bc_ho >|< fbil_rt_ in off_bc_ho
+  15  33   3  15  32  #  483 fbil_rt_ in off_bc_ho >|< fbil_rt in off_bc_ho
+  15  34   3  15  35  #  484 fbooks in off_bc_ho >|< fbooks_ in off_bc_ho
+  15  35   3  15  34  #  485 fbooks_ in off_bc_ho >|< fbooks in off_bc_ho
+  15  36   3  15  37  #  486 gcase in off_bc_ho >|< gcase_ in off_bc_ho
+  15  37   3  15  36  #  487 gcase_ in off_bc_ho >|< gcase in off_bc_ho
+  15  38   3  15  39  #  488 gcircuit in off_bc_ho >|< gcircuit_ in off_bc_ho
+  15  39   3  15  38  #  489 gcircuit_ in off_bc_ho >|< gcircuit in off_bc_ho
+  15  40   3  21   2  #  490 grill in off_bc_ho >|< grill_bc in void_high
+  16   1   3  17   4  #  491 pt_general in off_nat_vnt >|< pt_other in off_2z_nv
+  16   2   3  19  11  #  492 part_frame in off_nat_vnt >|< part_frm_e+ in corridor_h
+  16   3   3  19  12  #  493 door in off_nat_vnt >|< door_e+ in corridor_h
+  16   4   3  15   1  #  494 pt_other in off_nat_vnt >|< pt_general in off_bc_ho
+  16   5   3  21   3  #  495 ceiling in off_nat_vnt >|< ceiling_e+ in void_high
+  16   6   3  14  18  #  496 floor in off_nat_vnt >|< floor_e+_ctm in cl_void_ctm
+  16   7   0   0   0  #  497 spandral in off_nat_vnt is External
+  16   8   0   0   0  #  498 frame in off_nat_vnt is External
+  16   9   0   0   0  #  499 glazing in off_nat_vnt is External
+  16  10   3  19  14  #  500 part_glaz in off_nat_vnt >|< glass_e+ in corridor_h
+  16  11   3  19  13  #  501 ptn_corid in off_nat_vnt >|< ptn_corid_e+ in corridor_h
+  16  12   3  16  13  #  502 adesk_t in off_nat_vnt >|< adesk_t_ in off_nat_vnt
+  16  13   3  16  12  #  503 adesk_t_ in off_nat_vnt >|< adesk_t in off_nat_vnt
+  16  14   3  16  15  #  504 bdesk_t in off_nat_vnt >|< bdesk_t_ in off_nat_vnt
+  16  15   3  16  14  #  505 bdesk_t_ in off_nat_vnt >|< bdesk_t in off_nat_vnt
+  16  16   3  16  17  #  506 cseat in off_nat_vnt >|< cseat_ in off_nat_vnt
+  16  17   3  16  16  #  507 cseat_ in off_nat_vnt >|< cseat in off_nat_vnt
+  16  18   3  16  19  #  508 cstback in off_nat_vnt >|< cstback_ in off_nat_vnt
+  16  19   3  16  18  #  509 cstback_ in off_nat_vnt >|< cstback in off_nat_vnt
+  16  20   3  16  21  #  510 dseat in off_nat_vnt >|< dseat_ in off_nat_vnt
+  16  21   3  16  20  #  511 dseat_ in off_nat_vnt >|< dseat in off_nat_vnt
+  16  22   3  16  23  #  512 dstback in off_nat_vnt >|< dstback_ in off_nat_vnt
+  16  23   3  16  22  #  513 dstback_ in off_nat_vnt >|< dstback in off_nat_vnt
+  16  24   1   0   0  #  514 ecab_lf in off_nat_vnt >|< Identical environment
+  16  25   1   0   0  #  515 ecab_rt in off_nat_vnt >|< Identical environment
+  16  26   1   0   0  #  516 ecab_fr in off_nat_vnt >|< Identical environment
+  16  27   1   0   0  #  517 ecab_bk in off_nat_vnt >|< Identical environment
+  16  28   1   0   0  #  518 ecab_to in off_nat_vnt >|< Identical environment
+  16  29   1   0   0  #  519 ecab_bs in off_nat_vnt >|< Identical environment
+  16  30   3  16  31  #  520 fbil_lft in off_nat_vnt >|< fbil_lft_ in off_nat_vnt
+  16  31   3  16  30  #  521 fbil_lft_ in off_nat_vnt >|< fbil_lft in off_nat_vnt
+  16  32   3  16  33  #  522 fbil_rt in off_nat_vnt >|< fbil_rt_ in off_nat_vnt
+  16  33   3  16  32  #  523 fbil_rt_ in off_nat_vnt >|< fbil_rt in off_nat_vnt
+  16  34   3  16  35  #  524 fbooks in off_nat_vnt >|< fbooks_ in off_nat_vnt
+  16  35   3  16  34  #  525 fbooks_ in off_nat_vnt >|< fbooks in off_nat_vnt
+  16  36   3  16  37  #  526 gcase in off_nat_vnt >|< gcase_ in off_nat_vnt
+  16  37   3  16  36  #  527 gcase_ in off_nat_vnt >|< gcase in off_nat_vnt
+  16  38   3  16  39  #  528 gcircuit in off_nat_vnt >|< gcircuit_ in off_nat_vnt
+  16  39   3  16  38  #  529 gcircuit_ in off_nat_vnt >|< gcircuit in off_nat_vnt
+  16  40   3  21   4  #  530 grill in off_nat_vnt >|< grill_e+ in void_high
+  16  41   0   0   0  #  531 top_gl_open in off_nat_vnt is External
+  16  42   0   0   0  #  532 low_glaze_ve in off_nat_vnt is External
+  17   1   3  18   4  #  533 pt_general in off_2z_nv >|< pt_other in off_2z_ho
+  17   2   3  19  15  #  534 part_frame in off_2z_nv >|< part_fr_ash in corridor_h
+  17   3   3  19  16  #  535 door in off_2z_nv >|< door_ash in corridor_h
+  17   4   3  16   1  #  536 pt_other in off_2z_nv >|< pt_general in off_nat_vnt
+  17   5   3  21   5  #  537 ceiling in off_2z_nv >|< ceiling_ash in void_high
+  17   6   3  14  19  #  538 floor in off_2z_nv >|< floor_ash in cl_void_ctm
+  17   7   0   0   0  #  539 spandral in off_2z_nv is External
+  17   8   0   0   0  #  540 frame in off_2z_nv is External
+  17   9   0   0   0  #  541 glazing in off_2z_nv is External
+  17  10   3  19  17  #  542 part_glaz in off_2z_nv >|< glaz_ash in corridor_h
+  17  11   3  19  18  #  543 ptn_corid in off_2z_nv >|< ptn_door_ash in corridor_h
+  17  12   3  17  13  #  544 adesk_t in off_2z_nv >|< adesk_t_ in off_2z_nv
+  17  13   3  17  12  #  545 adesk_t_ in off_2z_nv >|< adesk_t in off_2z_nv
+  17  14   3  17  15  #  546 bdesk_t in off_2z_nv >|< bdesk_t_ in off_2z_nv
+  17  15   3  17  14  #  547 bdesk_t_ in off_2z_nv >|< bdesk_t in off_2z_nv
+  17  16   3  17  17  #  548 cseat in off_2z_nv >|< cseat_ in off_2z_nv
+  17  17   3  17  16  #  549 cseat_ in off_2z_nv >|< cseat in off_2z_nv
+  17  18   3  17  19  #  550 cstback in off_2z_nv >|< cstback_ in off_2z_nv
+  17  19   3  17  18  #  551 cstback_ in off_2z_nv >|< cstback in off_2z_nv
+  17  20   3  17  21  #  552 dseat in off_2z_nv >|< dseat_ in off_2z_nv
+  17  21   3  17  20  #  553 dseat_ in off_2z_nv >|< dseat in off_2z_nv
+  17  22   3  17  23  #  554 dstback in off_2z_nv >|< dstback_ in off_2z_nv
+  17  23   3  17  22  #  555 dstback_ in off_2z_nv >|< dstback in off_2z_nv
+  17  24   1   0   0  #  556 ecab_lf in off_2z_nv >|< Identical environment
+  17  25   1   0   0  #  557 ecab_rt in off_2z_nv >|< Identical environment
+  17  26   1   0   0  #  558 ecab_fr in off_2z_nv >|< Identical environment
+  17  27   1   0   0  #  559 ecab_bk in off_2z_nv >|< Identical environment
+  17  28   1   0   0  #  560 ecab_to in off_2z_nv >|< Identical environment
+  17  29   1   0   0  #  561 ecab_bs in off_2z_nv >|< Identical environment
+  17  30   3  17  31  #  562 fbil_lft in off_2z_nv >|< fbil_lft_ in off_2z_nv
+  17  31   3  17  30  #  563 fbil_lft_ in off_2z_nv >|< fbil_lft in off_2z_nv
+  17  32   3  17  33  #  564 fbil_rt in off_2z_nv >|< fbil_rt_ in off_2z_nv
+  17  33   3  17  32  #  565 fbil_rt_ in off_2z_nv >|< fbil_rt in off_2z_nv
+  17  34   3  17  35  #  566 fbooks in off_2z_nv >|< fbooks_ in off_2z_nv
+  17  35   3  17  34  #  567 fbooks_ in off_2z_nv >|< fbooks in off_2z_nv
+  17  36   3  17  37  #  568 gcase in off_2z_nv >|< gcase_ in off_2z_nv
+  17  37   3  17  36  #  569 gcase_ in off_2z_nv >|< gcase in off_2z_nv
+  17  38   3  17  39  #  570 gcircuit in off_2z_nv >|< gcircuit_ in off_2z_nv
+  17  39   3  17  38  #  571 gcircuit_ in off_2z_nv >|< gcircuit in off_2z_nv
+  17  40   3  21   6  #  572 grill_ash in off_2z_nv >|< grill_ash in void_high
+  17  41   0   0   0  #  573 glaze_vent_u in off_2z_nv is External
+  17  42   0   0   0  #  574 glaze_vent_l in off_2z_nv is External
+  18   1   1   0   0  #  575 pt_general in off_2z_ho >|< Identical environment
+  18   2   3  19  19  #  576 part_frame in off_2z_ho >|< part_fr_2n in corridor_h
+  18   3   3  19  21  #  577 door in off_2z_ho >|< door_2n in corridor_h
+  18   4   3  17   1  #  578 pt_other in off_2z_ho >|< pt_general in off_2z_nv
+  18   5   3  21   7  #  579 ceiling in off_2z_ho >|< ceiling_2n in void_high
+  18   6   3  14  20  #  580 floor in off_2z_ho >|< floor_2n_ctm in cl_void_ctm
+  18   7   0   0   0  #  581 spandral in off_2z_ho is External
+  18   8   0   0   0  #  582 frame in off_2z_ho is External
+  18   9   0   0   0  #  583 glazing in off_2z_ho is External
+  18  10   3  19  20  #  584 part_glaz in off_2z_ho >|< ash_glaze in corridor_h
+  18  11   3  19  22  #  585 ptn_corid in off_2z_ho >|< door_fr_2n in corridor_h
+  18  12   3  18  13  #  586 adesk_t in off_2z_ho >|< adesk_t_ in off_2z_ho
+  18  13   3  18  12  #  587 adesk_t_ in off_2z_ho >|< adesk_t in off_2z_ho
+  18  14   3  18  15  #  588 bdesk_t in off_2z_ho >|< bdesk_t_ in off_2z_ho
+  18  15   3  18  14  #  589 bdesk_t_ in off_2z_ho >|< bdesk_t in off_2z_ho
+  18  16   3  18  17  #  590 cseat in off_2z_ho >|< cseat_ in off_2z_ho
+  18  17   3  18  16  #  591 cseat_ in off_2z_ho >|< cseat in off_2z_ho
+  18  18   3  18  19  #  592 cstback in off_2z_ho >|< cstback_ in off_2z_ho
+  18  19   3  18  18  #  593 cstback_ in off_2z_ho >|< cstback in off_2z_ho
+  18  20   3  18  21  #  594 dseat in off_2z_ho >|< dseat_ in off_2z_ho
+  18  21   3  18  20  #  595 dseat_ in off_2z_ho >|< dseat in off_2z_ho
+  18  22   3  18  23  #  596 dstback in off_2z_ho >|< dstback_ in off_2z_ho
+  18  23   3  18  22  #  597 dstback_ in off_2z_ho >|< dstback in off_2z_ho
+  18  24   1   0   0  #  598 ecab_lf in off_2z_ho >|< Identical environment
+  18  25   1   0   0  #  599 ecab_rt in off_2z_ho >|< Identical environment
+  18  26   1   0   0  #  600 ecab_fr in off_2z_ho >|< Identical environment
+  18  27   1   0   0  #  601 ecab_bk in off_2z_ho >|< Identical environment
+  18  28   1   0   0  #  602 ecab_to in off_2z_ho >|< Identical environment
+  18  29   1   0   0  #  603 ecab_bs in off_2z_ho >|< Identical environment
+  18  30   3  18  31  #  604 fbil_lft in off_2z_ho >|< fbil_lft_ in off_2z_ho
+  18  31   3  18  30  #  605 fbil_lft_ in off_2z_ho >|< fbil_lft in off_2z_ho
+  18  32   3  18  33  #  606 fbil_rt in off_2z_ho >|< fbil_rt_ in off_2z_ho
+  18  33   3  18  32  #  607 fbil_rt_ in off_2z_ho >|< fbil_rt in off_2z_ho
+  18  34   3  18  35  #  608 fbooks in off_2z_ho >|< fbooks_ in off_2z_ho
+  18  35   3  18  34  #  609 fbooks_ in off_2z_ho >|< fbooks in off_2z_ho
+  18  36   3  18  37  #  610 gcase in off_2z_ho >|< gcase_ in off_2z_ho
+  18  37   3  18  36  #  611 gcase_ in off_2z_ho >|< gcase in off_2z_ho
+  18  38   3  18  39  #  612 gcircuit in off_2z_ho >|< gcircuit_ in off_2z_ho
+  18  39   3  18  38  #  613 gcircuit_ in off_2z_ho >|< gcircuit in off_2z_ho
+  18  40   3  21   8  #  614 grill_2n in off_2z_ho >|< grill_2n in void_high
+  19   1   1   0   0  #  615 right in corridor_h >|< Identical environment
+  19   2   1   0   0  #  616 wall in corridor_h >|< Identical environment
+  19   3   1   0   0  #  617 left in corridor_h >|< Identical environment
+  19   4   3  21   9  #  618 ceiling in corridor_h >|< ceiling_cor in void_high
+  19   5   3  14  21  #  619 floor in corridor_h >|< floor in cl_void_ctm
+  19   6   3  15   3  #  620 door in corridor_h >|< door in off_bc_ho
+  19   7   3  15  11  #  621 ptn_corid in corridor_h >|< ptn_corid in off_bc_ho
+  19   8   3  15   2  #  622 part_frame in corridor_h >|< part_frame in off_bc_ho
+  19   9   3  15  10  #  623 part_glaz in corridor_h >|< part_glaz in off_bc_ho
+  19  10   5   0   0  #  624 filler in corridor_h is adiabatic
+  19  11   3  16   2  #  625 part_frm_e+ in corridor_h >|< part_frame in off_nat_vnt
+  19  12   3  16   3  #  626 door_e+ in corridor_h >|< door in off_nat_vnt
+  19  13   3  16  11  #  627 ptn_corid_e+ in corridor_h >|< ptn_corid in off_nat_vnt
+  19  14   3  16  10  #  628 glass_e+ in corridor_h >|< part_glaz in off_nat_vnt
+  19  15   3  17   2  #  629 part_fr_ash in corridor_h >|< part_frame in off_2z_nv
+  19  16   3  17   3  #  630 door_ash in corridor_h >|< door in off_2z_nv
+  19  17   3  17  10  #  631 glaz_ash in corridor_h >|< part_glaz in off_2z_nv
+  19  18   3  17  11  #  632 ptn_door_ash in corridor_h >|< ptn_corid in off_2z_nv
+  19  19   3  18   2  #  633 part_fr_2n in corridor_h >|< part_frame in off_2z_ho
+  19  20   3  18  10  #  634 ash_glaze in corridor_h >|< part_glaz in off_2z_ho
+  19  21   3  18   3  #  635 door_2n in corridor_h >|< door in off_2z_ho
+  19  22   3  18  11  #  636 door_fr_2n in corridor_h >|< ptn_corid in off_2z_ho
+  19  23   5   0   0  #  637 filler_b in corridor_h is adiabatic
+  19  24   5   0   0  #  638 filler_c in corridor_h is adiabatic
+  19  25   3  21  10  #  639 cor_grill in corridor_h >|< cor_grill in void_high
+  20   1   3  21  11  #  640 mb_o_front in mix_high >|< mb_o_front in void_high
+  20   2   3  21  12  #  641 mb_o_right in mix_high >|< mb_o_right in void_high
+  20   3   3  21  13  #  642 mb_o_back in mix_high >|< mb_o_back in void_high
+  20   4   3  21  14  #  643 mb_o_left in mix_high >|< mb_o_left in void_high
+  20   5   3  21  15  #  644 mb_o_top in mix_high >|< mb_o_top in void_high
+  20   6   3  21  16  #  645 mb_o_base in mix_high >|< mb_o_base in void_high
+  21   1   3  15   5  #  646 ceiling in void_high >|< ceiling in off_bc_ho
+  21   2   3  15  40  #  647 grill_bc in void_high >|< grill in off_bc_ho
+  21   3   3  16   5  #  648 ceiling_e+ in void_high >|< ceiling in off_nat_vnt
+  21   4   3  16  40  #  649 grill_e+ in void_high >|< grill in off_nat_vnt
+  21   5   3  17   5  #  650 ceiling_ash in void_high >|< ceiling in off_2z_nv
+  21   6   3  17  40  #  651 grill_ash in void_high >|< grill_ash in off_2z_nv
+  21   7   3  18   5  #  652 ceiling_2n in void_high >|< ceiling in off_2z_ho
+  21   8   3  18  40  #  653 grill_2n in void_high >|< grill_2n in off_2z_ho
+  21   9   3  19   4  #  654 ceiling_cor in void_high >|< ceiling in corridor_h
+  21  10   3  19  25  #  655 cor_grill in void_high >|< cor_grill in corridor_h
+  21  11   3  20   1  #  656 mb_o_front in void_high >|< mb_o_front in mix_high
+  21  12   3  20   2  #  657 mb_o_right in void_high >|< mb_o_right in mix_high
+  21  13   3  20   3  #  658 mb_o_back in void_high >|< mb_o_back in mix_high
+  21  14   3  20   4  #  659 mb_o_left in void_high >|< mb_o_left in mix_high
+  21  15   3  20   5  #  660 mb_o_top in void_high >|< mb_o_top in mix_high
+  21  16   3  20   6  #  661 mb_o_base in void_high >|< mb_o_base in mix_high
+  21  17   1   0   0  #  662 floor_bc_ctm in void_high >|< Identical environment
+  21  18   1   0   0  #  663 floor_e+_ctm in void_high >|< Identical environment
+  21  19   1   0   0  #  664 floor_ash in void_high >|< Identical environment
+  21  20   1   0   0  #  665 floor_2n_ctm in void_high >|< Identical environment
+  21  21   1   0   0  #  666 floor in void_high >|< Identical environment
+  21  22   0   0   0  #  667 facade in void_high is External
+  21  23   1   0   0  #  668 left in void_high >|< Identical environment
+  21  24   1   0   0  #  669 back_of in void_high >|< Identical environment
+  21  25   1   0   0  #  670 right in void_high >|< Identical environment
+  21  26   5   0   0  #  671 fill_bc_cl in void_high is adiabatic
+  21  27   5   0   0  #  672 fill_e+_cl in void_high is adiabatic
+  21  28   5   0   0  #  673 fill_ash_cl in void_high is adiabatic
+  21  29   5   0   0  #  674 fill_2n_cl in void_high is adiabatic
+  21  30   5   0   0  #  675 fill_bc_up in void_high is adiabatic
+  21  31   5   0   0  #  676 fill_e+_up in void_high is adiabatic
+  21  32   5   0   0  #  677 fill_ash_up in void_high is adiabatic
+  21  33   5   0   0  #  678 fill_2n_up in void_high is adiabatic
+  21  34   1   0   0  #  679 exh_grill in void_high >|< Identical environment

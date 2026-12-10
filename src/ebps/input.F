@@ -188,13 +188,6 @@ C Path to model and command line file name.
       INTEGER :: irtype
       COMMON/FOPENED/CFGOK,MLDBOK,MATDBOK,CTLOK,OPTKOK,CFCDBOK
 
-C Temporal definition commons.
-C For each timestep (assuming 10tsph frequency over a year) iknowrec
-C will be zero if not yet set and a positive number representing the record
-C to read from the temporal file if already known.
-      integer iknowrec,itdflastrec,itdfprevrec
-      common/tdfhash/iknowrec(87600,4),itdflastrec,itdfprevrec
-
       INTEGER :: ispmxist
 
 C Defaults.
@@ -297,6 +290,7 @@ C Status of multi-year weather database.
       integer :: loop
       real :: rtmp
       integer ISTRW
+      logical MY   ! signal not-multi-year weather.
 
 C Atmospheric pressure and density.
       REAL PRESSURE_ALT,AIR_DENSITY
@@ -746,16 +740,6 @@ C simulation and filling the TDFFLG2 commons.
           return
         endif
 
-C Set iknowrec array to signal temporal has not been scanned.
-C Documentation of values found in subroutine RCTDFB.
-        do 2 I=1,87600
-          iknowrec(I,1)=0
-          iknowrec(I,2)=0
-          iknowrec(I,3)=0
-          iknowrec(I,4)=0
-          itdflastrec=0
-          itdfprevrec=0
- 2      continue
       ENDIF
   
  35   if ( bSY_climate_defined ) then
@@ -766,7 +750,8 @@ C is correct. If not, warn user .
 C Collect & process single-year weather file.
 C Note that this file uses a different error flag than
 C the global model definition as it can be specified separately.
-         CALL CLMOPB(0,IClmErr)
+         MY=.false.
+         CALL CLMOPB(MY,0,IClmErr)
          IF(iClmErr.eq.0)THEN
             CALL CLMRDBMD(IClmErr)           
          ELSE

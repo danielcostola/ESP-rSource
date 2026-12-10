@@ -1,0 +1,746 @@
+  138  200  200    0.652    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ stair_left      1    0   1.2580       20.000       1.0000       25.352    
+ A1_bed2         1    0   1.2580       20.000       1.0000       18.425    
+ A1_bed1         1    0   1.2580       20.000       1.0000       30.698    
+ A1_hall         1    0   1.2580       20.000       1.0000       19.104    
+ A1_bath         1    0   1.2580       20.000       1.0000       9.5069    
+ A1_store        1    0   1.2580       20.000       1.0000       12.877    
+ A1_kitchen      1    0   1.2580       20.000       1.0000       22.132    
+ A1_liv          1    0   1.2580       20.000       1.0000       46.691    
+ A2_hall         1    0   1.2580       20.000       1.0000       16.564    
+ A2_bath         1    0   1.2580       20.000       1.0000       8.8027    
+ A2_kitchen      1    0   1.2580       20.000       1.0000       14.537    
+ A2_bed          1    0   1.2580       20.000       1.0000       27.957    
+ A2_living       1    0   1.2580       20.000       1.0000       40.001    
+ A3_kitchen      1    0   1.2580       20.000       1.0000       14.763    
+ A3_bath         1    0   1.2580       20.000       1.0000       8.3500    
+ A3_hall         1    0   1.2580       20.000       1.0000       20.387    
+ A3_bedroom      1    0   1.2580       20.000       1.0000       27.278    
+ A3_living       1    0   1.2580       20.000       1.0000       42.315    
+ drying          1    0   1.2580       20.000       1.0000       24.145    
+ refuse          1    0   1.4000       20.000       1.0000       16.096    
+ lifts           1    0   1.2580       20.000       1.0000       23.340    
+ left_galery     1    0   1.2575       20.000       1.0000       73.113    
+ lobby           1    0   1.2580       20.000       1.0000       38.179    
+ A4_hall         1    0   1.2580       20.000       1.0000       16.287    
+ A4_bath         1    0   1.2580       20.000       1.0000       8.8278    
+ A4_kitchen      1    0   1.2580       20.000       1.0000       14.436    
+ A4_bedroom      1    0   1.2580       20.000       1.0000       27.454    
+ A4_lounge       1    0   1.2580       20.000       1.0000       40.052    
+ right_wlk       1    0   1.2580       20.000       1.0000       74.068    
+ stair_right     1    0   1.2580       20.000       1.0000       25.352    
+ A6_bed2         1    0   1.2580       20.000       1.0000       18.425    
+ A6_bed1         1    0   1.2580       20.000       1.0000       30.698    
+ A6_hall         1    0   1.2580       20.000       1.0000       19.104    
+ A6_bath         1    0   1.2580       20.000       1.0000       9.5069    
+ A6_store        1    0   1.2580       20.000       1.0000       12.877    
+ A6_kitchen      1    0   1.2580       20.000       1.0000       22.132    
+ A6_living       1    0   1.2580       20.000       1.0000       46.691    
+ A5_hall         1    0   1.2580       20.000       1.0000       16.564    
+ A5_bath         1    0   1.2580       20.000       1.0000       8.8027    
+ A5_kitchen      1    0   1.2580       20.000       1.0000       14.537    
+ A5_bed          1    0   1.2580       20.000       1.0000       27.957    
+ A5_living       1    0   1.2580       20.000       1.0000       40.001    
+ A1_balc         1    0   1.2580       20.000       1.0000       7.0421    
+ A2_balc         1    0   1.2580       20.000       1.0000       8.4883    
+ A3_balc         1    0   1.2580       20.000       1.0000       7.2936    
+ A5_balc         1    0   1.2580       20.000       1.0000       8.4883    
+ A4_balc         1    0   1.2580       20.000       1.0000       6.5643    
+ A6_balc         1    0   1.2580       20.000       1.0000       7.0421    
+ case_A1_lng     1    0  0.55000       20.000       1.0000      0.86000E-01
+ core_A1_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A1_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A1_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A1_br1     1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A1_br1     1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A1_bed2    1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A1_bed2    1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A2_lng     1    0  0.55000       20.000       1.0000      0.86000E-01
+ core_A2_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A2_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A2_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A2_bed     1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A2_bed     1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A3_lng     1    0  0.55000       20.000       1.0000      0.86000E-01
+ core_A3_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A3_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A3_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A3_bed     1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A3_bed     1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A4_lng     1    0  0.55000       20.000       1.0000      0.86000E-01
+ core_A4_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A4_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A4_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A4_bed     1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A4_bed     1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A5_lng     1    0  0.55000       20.000       1.0000      0.85900E-01
+ core_A5_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A5_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A5_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A5_bed     1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A5_bed     1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A6_lng     1    0  0.55000       20.000       1.0000      0.85900E-01
+ core_A6_lng     1    0  0.55000       20.000       1.0000      0.52900E-01
+ case_A6_ha      1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A6_ha      1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A6_bed1    1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A6_bed1    1    0  0.55000       20.000       1.0000      0.40900E-01
+ case_A6_bed2    1    0  0.55000       20.000       1.0000      0.70000E-01
+ core_A6_bed2    1    0  0.55000       20.000       1.0000      0.40900E-01
+ BW-Ve01:014     1    3   2.1360       0.0000       1.0000       270.00    
+ BW-SL01:021     1    3  0.42000       0.0000       1.0000       270.00    
+ BW-SU01:021     1    3   2.0160       0.0000       1.0000       270.00    
+ BW-Ve02:016     1    3   2.1360       0.0000       1.0000       270.00    
+ BW-Cr02:017     1    3   1.6020       0.0000       1.0000       270.00    
+ BW-Ve07:012     1    3   2.1360       0.0000       1.0000      0.10000E-03
+ BW-Cr07:013     1    3   1.6020       0.0000       1.0000       0.0000    
+ BW-EX07:014     1    3  0.80000       0.0000       1.0000       0.0000    
+ BW-Ve08:016     1    3   2.1360       0.0000       1.0000      0.10000E-03
+ BW-Cr08:017     1    3   1.6020       0.0000       1.0000       0.0000    
+ BW-Ve13:013     1    3   2.1360       0.0000       1.0000       360.00    
+ BW-Cr13:015     1    3   1.6020       0.0000       1.0000       360.00    
+ BW-Ve18:013     1    3   2.1360       0.0000       1.0000       360.00    
+ BW-Cr18:015     1    3   1.6020       0.0000       1.0000       360.00    
+ BW-SL19:011     1    3  0.30000       0.0000       1.0000       0.0000    
+ BW-SU19:011     1    3   2.1360       0.0000       1.0000       0.0000    
+ BW-SL22:024     1    3   1.0680       0.0000       1.0000       180.00    
+ BW-SU22:024     1    3   2.1360       0.0000       1.0000       180.00    
+ BW-Cr23:016     1    3   1.6020       0.0000       1.0000       180.00    
+ BW-Ve28:013     1    3   2.1360       0.0000       1.0000      0.10000E-03
+ BW-Cr28:015     1    3   1.6020       0.0000       1.0000       0.0000    
+ BW-SL29:029     1    3   1.0680       0.0000       1.0000       180.00    
+ BW-SU29:029     1    3   2.1360       0.0000       1.0000       180.00    
+ BW-SL29:031     1    3   1.0680       0.0000       1.0000       180.00    
+ BW-SU29:031     1    3   2.1360       0.0000       1.0000       180.00    
+ BW-Cr29:033     1    3   1.6020       0.0000       1.0000       180.00    
+ BW-Ve30:014     1    3   2.1360       0.0000       1.0000       90.000    
+ BW-SL30:021     1    3  0.46000       0.0000       1.0000       90.000    
+ BW-SU30:021     1    3   1.9760       0.0000       1.0000       90.000    
+ BW-Ve31:016     1    3   2.1360       0.0000       1.0000       90.000    
+ BW-Cr31:017     1    3   1.6020       0.0000       1.0000       90.000    
+ BW-Ve36:012     1    3   2.1360       0.0000       1.0000      0.10000E-03
+ BW-Cr36:013     1    3   1.6020       0.0000       1.0000       0.0000    
+ BW-EX36:014     1    3  0.60000       0.0000       1.0000       0.0000    
+ BW-Ve37:016     1    3   2.1360       0.0000       1.0000      0.10000E-03
+ BW-Cr37:017     1    3   1.6020       0.0000       1.0000       0.0000    
+ BW-Ve42:013     1    3   2.1360       0.0000       1.0000       360.00    
+ BW-Cr42:015     1    3   1.6020       0.0000       1.0000       360.00    
+ BW-SL43:013     1    3   1.2280       0.0000       1.0000       270.00    
+ BW-SU43:013     1    3   2.3550       0.0000       1.0000       270.00    
+ BW-SL44:012     1    3   1.2280       0.0000       1.0000       14.535    
+ BW-SU44:012     1    3   2.3550       0.0000       1.0000       14.535    
+ BW-SL45:013     1    3   1.2280       0.0000       1.0000       360.00    
+ BW-SU45:013     1    3   2.3550       0.0000       1.0000       360.00    
+ BW-SL46:012     1    3   1.2280       0.0000       1.0000       345.47    
+ BW-SU46:012     1    3   2.3550       0.0000       1.0000       345.47    
+ BW-SL47:013     1    3   1.2280       0.0000       1.0000       0.0000    
+ BW-SU47:013     1    3   2.3550       0.0000       1.0000       0.0000    
+ BW-SL48:013     1    3   1.2280       0.0000       1.0000       90.000    
+ BW-SU48:013     1    3   2.3550       0.0000       1.0000       90.000    
+ Component    Type C+ L+ Description
+ DoCrz01:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.800000012    
+ FrVez01:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       4.99999989E-03
+ WiSLz01:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.351120025      0.500000000    
+ WiSUz01:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.351120025      0.500000000    
+ DoCrz02:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ FrVez02:016   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.00000072E-03
+ WiCrz02:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25599957    
+ GrOPz02:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.699999988    
+ GrOPz02:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.649999976    
+ DoCrz03:012   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ FrVez03:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.00000072E-03
+ WiCrz03:014   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25599909    
+ GrOPz03:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.800000012    
+ GrOPz03:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58395767E-02  0.600000024    
+ DoCrz04:014    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.99999996E-02  0.600000024    
+ DoCrz04:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.00000000       1.50000000      0.400000006    
+ DoCrz04:016   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.800000191    
+ DoBIz04:017   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599999905       2.09999990       1.25750005      0.500000000    
+ DoCrz04:020   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.600000381    
+ GrOPz04:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399995E-02  0.500000000    
+ GrOPz04:028    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58401728E-02  0.649999976    
+ FrVez05:009   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.00000072E-03
+ WiCrz05:010   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   2.65599918    
+ GrEXz05:011    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       4.16666688E-03
+ DoBIz07:011   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.699999809       2.09999990       1.25750005      0.500000000    
+ FrVez07:012   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.50000011E-03
+ WiCrz07:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.65599966    
+ GrEXz07:014    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       9.16666631E-03
+ DoCrz08:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.499999970    
+ FrVez08:016   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.24999916E-03
+ WiCrz08:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.85599995    
+ GrOPz08:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98400617E-02  0.600000024    
+ GrOPz08:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98397636E-02  0.500000000    
+ DoCrz09:014    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.20000001E-02  0.400000006    
+ DoCrz09:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       3.00000000       1.50000000      0.400000006    
+ DoBIz09:017   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599999905       2.09999990       1.25750005      0.500000000    
+ DoBIz09:018   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.600000381       2.09999990       1.25750005      0.500000000    
+ DoCrz09:019   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ GrOPz09:026    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.649999976    
+ GrOPz09:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.649999976    
+ FrVez10:009   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       2.49999994E-03
+ WiCrz10:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   2.25599861    
+ GrEXz10:012    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       4.11111116E-03
+ FrVez11:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       3.50000127E-03
+ WiCrz11:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.65599966    
+ GrEXz11:016    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       6.11111103E-03
+ FrVez12:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       5.90000022E-03
+ WiCrz12:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25600004    
+ GrOPz12:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.649999976    
+ GrOPz12:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58405304E-02  0.600000024    
+ DoCrz13:012   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.599999428    
+ FrVez13:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       9.99999885E-03
+ WiCrz13:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.65600014    
+ GrOPz13:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98397655E-02  0.500000000    
+ GrOPz13:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98402423E-02  0.649999976    
+ DoBIz14:012   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599999905       2.09999990       1.25750005      0.500000000    
+ FrVez14:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       5.49999904E-03
+ WiCrz14:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.65599966    
+ GrEXz14:016    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       6.11111103E-03
+ DoCrz15:009   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.00000000       1.50000000      0.400000006    
+ FrVez15:010   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.25000289E-03
+ WiCrz15:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   2.85600281    
+ GrEXz15:012    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       3.88888898E-03
+ DoCrz16:017    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.20000001E-02  0.400000006    
+ DoBIz16:020   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.25750005      0.500000000    
+ DoBIz16:021   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.600000381       2.09999990       1.25750005      0.500000000    
+ GrOPz16:028    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.500000000    
+ GrOPz16:029    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.600000024    
+ FrVez17:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.24999776E-03
+ WiCrz17:014   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.45599890    
+ GrOPz17:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399343E-02  0.500000000    
+ GrOPz17:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58405304E-02  0.500000000    
+ FrVez18:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       1.00000016E-02
+ DoCrz18:014   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.700000763    
+ WiCrz18:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.65600204    
+ GrOPz18:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98398829E-02  0.500000000    
+ GrOPz18:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98407173E-02  0.500000000    
+ DoBIz19:010   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.700000763       2.09999990       1.25750005      0.500000000    
+ WiSLz19:011    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.826199651      0.500000000    
+ WiSUz19:011    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.826199651      0.500000000    
+ DoBIz20:010   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.600000381       2.09999990       1.25750005      0.500000000    
+ DoCrz21:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.899999857    
+ DoCrz21:014   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02   1.09999990    
+ WiSLz22:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347099960      0.500000000    
+ WiSUz22:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347099960      0.600000024    
+ DoBIz22:031   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000       1.39999998       2.09999990       1.25750005      0.500000000    
+ DoBIz23:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000       1.19999993       2.09999990       1.25750005      0.500000000    
+ WiCrz23:016   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   9.53599739    
+ DoCrz24:012    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.20000001E-02  0.400000006    
+ DoCrz24:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.600000381    
+ DoBIz24:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599999905       2.09999990       1.25750005      0.500000000    
+ DoBIz24:016   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.699998856       2.09999990       1.25750005      0.500000000    
+ DoCrz24:017   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ GrOPz24:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.500000000    
+ GrOPz24:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.649999976    
+ FrVez25:009   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.25000289E-03
+ WiCrz25:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.45600271    
+ GrEXz25:012    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       3.88888898E-03
+ FrVez26:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.25000289E-03
+ WiCrz26:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.45600271    
+ GrEXz26:016    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       6.11111103E-03
+ FrVez27:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.00000191E-03
+ WiCrz27:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25600195    
+ GrOPz27:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399343E-02  0.500000000    
+ GrOPz27:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58405304E-02  0.500000000    
+ DoCrz28:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.600000381    
+ FrVez28:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       1.00000035E-02
+ WiCrz28:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.65600395    
+ GrOPz28:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98398829E-02  0.500000000    
+ GrOPz28:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98411942E-02  0.649999976    
+ DoCrz29:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.800000012    
+ DoCrz29:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.20000001E-02  0.400000006    
+ DoCrz29:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.20000001E-02  0.400000006    
+ WiSLz29:029    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.747599781      0.500000000    
+ WiSUz29:029    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.747599781      0.500000000    
+ WiSLz29:031    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.707549870      0.500000000    
+ WiSUz29:031    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.707549870      0.600000024    
+ WiCrz29:033   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   7.13599968    
+ WiCrz29:044   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.65599966    
+ FrVez29:046   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.50000013E-03
+ WiCrz29:047   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   2.85600042    
+ FrVez29:050   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.00000191E-03
+ WiCrz29:051   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25600195    
+ FrVez30:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       8.99999961E-03
+ WiSLz30:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.318359941      0.600000024    
+ WiSUz30:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.318359941      0.500000000    
+ DoCrz31:015   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ FrVez31:016   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.00000052E-03
+ WiCrz31:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25599957    
+ GrOPz31:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.500000000    
+ GrOPz31:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58398151E-02  0.600000024    
+ DoBIz32:012   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.699999809       2.09999990       1.25750005      0.500000000    
+ FrVez32:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.00000052E-03
+ WiCrz32:014   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25599909    
+ GrOPz32:021    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.500000000    
+ GrOPz32:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.500000000    
+ DoCrz33:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.599999905    
+ DoBIz33:012   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.600002289       2.09999990       1.25750005      0.500000000    
+ DoCrz33:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.600000381    
+ GrOPz33:026    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.500000000    
+ GrOPz33:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58395767E-02  0.500000000    
+ GrEXz34:011    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       4.16666688E-03
+ DoBIz36:011   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.699999809       2.09999990       1.25750005      0.500000000    
+ FrVez36:012   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.50000386E-03
+ WiCrz36:013   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.65600348    
+ GrEXz36:014    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       9.38888825E-03
+ DoCrz37:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.500000000    
+ FrVez37:016   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       1.02499994E-02
+ WiCrz37:017   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.85600090    
+ GrOPz37:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98400021E-02  0.649999976    
+ GrOPz37:025    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98402405E-02  0.600000024    
+ DoCrz38:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.599998474    
+ DoBIz38:017   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599999905       2.09999990       1.25750005      0.500000000    
+ DoBIz38:018   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.599998474       2.09999990       1.25750005      0.500000000    
+ DoCrz38:019   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.200000003       2.09999990       1.29999995      0.500000000    
+ GrOPz38:026    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399940E-02  0.500000000    
+ GrOPz38:027    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58400536E-02  0.500000000    
+ GrEXz39:012    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       3.88888898E-03
+ GrEXz40:013    30  2  0 Constant vol. flow rate component   m = rho.a               
+   1.00000000       6.11111103E-03
+ FrVez41:014   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       6.00000191E-03
+ WiCrz41:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   3.25600195    
+ GrOPz41:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58399343E-02  0.500000000    
+ GrOPz41:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.58405304E-02  0.500000000    
+ DoCrz42:012   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       1.99999996E-02  0.599999428    
+ FrVez42:013   110  2  0 Specific air flow opening           m = rho.f(A,dP)         
+   1.00000000       1.09999990E-02
+ WiCrz42:015   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       4.99999989E-03   5.65600014    
+ GrOPz42:022    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98399425E-02  0.600000024    
+ GrOPz42:023    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000       1.98407173E-02  0.600000024    
+ WiSLz43:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.447982460      0.500000000    
+ WiSUz43:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.447982460      0.600000024    
+ WiSLz44:012    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347857833      0.600000024    
+ WiSUz44:012    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347857833      0.600000024    
+ WiSLz45:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.363457471      0.600000024    
+ WiSUz45:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.363457471      0.600000024    
+ WiSLz46:012    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347857147      0.649999976    
+ WiSUz46:012    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.347857147      0.600000024    
+ WiSLz47:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.363457471      0.649999976    
+ WiSUz47:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.363457471      0.600000024    
+ WiSLz48:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.447982460      0.600000024    
+ WiSUz48:013    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.447982460      0.600000024    
+ GrCRz49:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.981999874    
+ GrCRz51:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz53:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000065    
+ GrCRz55:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000303    
+ GrCRz57:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.982000351    
+ GrCRz59:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.781999588    
+ GrCRz61:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz63:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.982000351    
+ GrCRz65:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz67:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz69:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.982000351    
+ GrCRz71:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz73:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782000542    
+ GrCRz75:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.982002258    
+ GrCRz77:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.781998634    
+ GrCRz79:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.781998634    
+ GrCRz81:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.981998444    
+ GrCRz83:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.781998634    
+ GrCRz85:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.781998634    
+ GrCRz87:011   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03  0.782002449    
+ +Node         dHght   -Node         dHght   via Component
+ stair_left   -1.258   left_galery  -1.258   DoCrz01:013                             
+ BW-Ve01:014   0.000   stair_left    0.878   FrVez01:014                             
+ BW-SL01:021   0.000   stair_left   -0.838   WiSLz01:021                             
+ BW-SU01:021   0.000   stair_left    0.758   WiSUz01:021                             
+ A1_bed2      -1.258   A1_hall      -1.258   DoCrz02:015                             
+ BW-Ve02:016   0.000   A1_bed2       0.878   FrVez02:016                             
+ BW-Cr02:017   0.000   A1_bed2       0.344   WiCrz02:017                             
+ A1_bed2      -1.048   case_A1_bed2 -0.340   GrOPz02:024                             
+ A1_bed2      -0.368   case_A1_bed2  0.340   GrOPz02:025                             
+ A1_bed1      -1.258   A1_hall      -1.258   DoCrz03:012                             
+ A1_bed1       0.878   A1_balc       0.878   FrVez03:013                             
+ A1_bed1       0.344   A1_balc       0.344   WiCrz03:014                             
+ A1_bed1      -1.048   case_A1_br1  -0.340   GrOPz03:021                             
+ A1_bed1      -0.368   case_A1_br1   0.340   GrOPz03:022                             
+ A1_hall      -1.258   left_galery  -1.258   DoCrz04:014                             
+ A1_hall       0.242   A1_bath       0.242   DoCrz04:015                             
+ A1_hall      -1.258   A1_store     -1.258   DoCrz04:016                             
+ A1_hall      -0.208   A1_liv       -0.208   DoBIz04:017                             
+ A1_hall      -1.258   A1_store     -1.258   DoCrz04:020                             
+ A1_hall      -1.048   case_A1_ha   -0.340   GrOPz04:027                             
+ A1_hall      -0.368   case_A1_ha    0.340   GrOPz04:028                             
+ A1_bath       0.878   left_galery   0.878   FrVez05:009                             
+ A1_bath       0.494   left_galery   0.494   WiCrz05:010                             
+ A1_bath      -1.158   left_galery  -1.158   GrEXz05:011                             
+ A1_kitchen   -0.208   A1_liv       -0.208   DoBIz07:011                             
+ BW-Ve07:012   0.000   A1_kitchen    0.878   FrVez07:012                             
+ BW-Cr07:013   0.000   A1_kitchen    0.344   WiCrz07:013                             
+ A1_kitchen   -0.458   BW-EX07:014   0.000   GrEXz07:014                             
+ A1_liv       -1.258   A1_balc      -1.258   DoCrz08:015                             
+ BW-Ve08:016   0.000   A1_liv        0.878   FrVez08:016                             
+ BW-Cr08:017   0.000   A1_liv        0.344   WiCrz08:017                             
+ A1_liv       -1.048   case_A1_lng  -0.340   GrOPz08:024                             
+ A1_liv       -0.368   case_A1_lng   0.340   GrOPz08:025                             
+ A2_hall      -1.258   left_galery  -1.258   DoCrz09:014                             
+ A2_hall       0.242   A2_bath       0.242   DoCrz09:015                             
+ A2_hall      -0.208   A2_kitchen   -0.208   DoBIz09:017                             
+ A2_hall      -0.208   A2_living    -0.208   DoBIz09:018                             
+ A2_hall      -1.258   A2_bed       -1.258   DoCrz09:019                             
+ A2_hall      -1.048   case_A2_ha   -0.340   GrOPz09:026                             
+ A2_hall      -0.368   case_A2_ha    0.340   GrOPz09:027                             
+ A2_bath       0.878   left_galery   0.878   FrVez10:009                             
+ A2_bath       0.494   left_galery   0.494   WiCrz10:011                             
+ A2_bath      -1.158   left_galery  -1.158   GrEXz10:012                             
+ A2_kitchen    0.878   left_galery   0.878   FrVez11:013                             
+ A2_kitchen    0.344   left_galery   0.344   WiCrz11:015                             
+ A2_kitchen   -1.158   left_galery  -1.158   GrEXz11:016                             
+ A2_bed        0.878   A2_balc       0.878   FrVez12:014                             
+ A2_bed        0.344   A2_balc       0.344   WiCrz12:015                             
+ A2_bed       -1.048   case_A2_bed  -0.340   GrOPz12:022                             
+ A2_bed       -0.368   case_A2_bed   0.340   GrOPz12:023                             
+ A2_living    -1.258   A2_balc      -1.258   DoCrz13:012                             
+ BW-Ve13:013   0.000   A2_living     0.878   FrVez13:013                             
+ BW-Cr13:015   0.000   A2_living     0.344   WiCrz13:015                             
+ A2_living    -1.048   case_A2_lng  -0.340   GrOPz13:022                             
+ A2_living    -0.368   case_A2_lng   0.340   GrOPz13:023                             
+ A3_kitchen   -0.208   A3_hall      -0.208   DoBIz14:012                             
+ A3_kitchen    0.878   left_galery   0.878   FrVez14:014                             
+ A3_kitchen    0.344   left_galery   0.344   WiCrz14:015                             
+ A3_kitchen   -1.158   left_galery  -1.158   GrEXz14:016                             
+ A3_bath       0.242   A3_hall       0.242   DoCrz15:009                             
+ A3_bath       0.878   left_galery   0.878   FrVez15:010                             
+ A3_bath       0.494   left_galery   0.494   WiCrz15:011                             
+ A3_bath      -1.158   left_galery  -1.158   GrEXz15:012                             
+ A3_hall      -1.258   left_galery  -1.258   DoCrz16:017                             
+ A3_hall      -0.208   A3_bedroom   -0.208   DoBIz16:020                             
+ A3_hall      -0.208   A3_living    -0.208   DoBIz16:021                             
+ A3_hall      -1.048   case_A3_ha   -0.340   GrOPz16:028                             
+ A3_hall      -0.368   case_A3_ha    0.340   GrOPz16:029                             
+ A3_bedroom    0.878   A3_balc       0.878   FrVez17:013                             
+ A3_bedroom    0.344   A3_balc       0.344   WiCrz17:014                             
+ A3_bedroom   -1.048   case_A3_bed  -0.340   GrOPz17:021                             
+ A3_bedroom   -0.368   case_A3_bed   0.340   GrOPz17:022                             
+ BW-Ve18:013   0.000   A3_living     0.878   FrVez18:013                             
+ A3_living    -1.258   A3_balc      -1.258   DoCrz18:014                             
+ BW-Cr18:015   0.000   A3_living     0.344   WiCrz18:015                             
+ A3_living    -1.048   case_A3_lng  -0.340   GrOPz18:022                             
+ A3_living    -0.368   case_A3_lng   0.340   GrOPz18:023                             
+ drying       -0.208   refuse       -0.208   DoBIz19:010                             
+ BW-SL19:011   0.000   drying       -0.958   WiSLz19:011                             
+ BW-SU19:011   0.000   drying        0.878   WiSUz19:011                             
+ refuse       -0.208   lobby        -0.208   DoBIz20:010                             
+ lifts        -1.258   lobby        -1.258   DoCrz21:013                             
+ lifts        -1.258   lobby        -1.258   DoCrz21:014                             
+ BW-SL22:024   0.000   left_galery  -0.190   WiSLz22:024                             
+ BW-SU22:024   0.000   left_galery   0.878   WiSUz22:024                             
+ left_galery  -0.208   lobby        -0.208   DoBIz22:031                             
+ lobby        -0.208   right_wlk    -0.208   DoBIz23:015                             
+ BW-Cr23:016   0.000   lobby         0.344   WiCrz23:016                             
+ A4_hall      -1.258   right_wlk    -1.258   DoCrz24:012                             
+ A4_hall      -1.258   A4_bath      -1.258   DoCrz24:013                             
+ A4_hall      -0.208   A4_kitchen   -0.208   DoBIz24:015                             
+ A4_hall      -0.208   A4_lounge    -0.208   DoBIz24:016                             
+ A4_hall      -1.258   A4_bedroom   -1.258   DoCrz24:017                             
+ A4_hall      -1.048   case_A4_ha   -0.340   GrOPz24:024                             
+ A4_hall      -0.368   case_A4_ha    0.340   GrOPz24:025                             
+ A4_bath       0.878   right_wlk     0.878   FrVez25:009                             
+ A4_bath       0.344   right_wlk     0.344   WiCrz25:011                             
+ A4_bath      -1.158   right_wlk    -1.158   GrEXz25:012                             
+ A4_kitchen    0.878   right_wlk     0.878   FrVez26:013                             
+ A4_kitchen    0.344   right_wlk     0.344   WiCrz26:015                             
+ A4_kitchen   -1.158   right_wlk    -1.158   GrEXz26:016                             
+ A4_bedroom    0.878   A4_balc       0.878   FrVez27:014                             
+ A4_bedroom    0.344   A4_balc       0.344   WiCrz27:015                             
+ A4_bedroom   -1.048   case_A4_bed  -0.340   GrOPz27:022                             
+ A4_bedroom   -0.368   case_A4_bed   0.340   GrOPz27:023                             
+ A4_lounge    -1.258   A4_balc      -1.258   DoCrz28:011                             
+ BW-Ve28:013   0.000   A4_lounge     0.878   FrVez28:013                             
+ BW-Cr28:015   0.000   A4_lounge     0.344   WiCrz28:015                             
+ A4_lounge    -1.048   case_A4_lng  -0.340   GrOPz28:022                             
+ A4_lounge    -0.368   case_A4_lng   0.340   GrOPz28:023                             
+ right_wlk    -1.258   stair_right  -1.258   DoCrz29:011                             
+ right_wlk    -1.258   A6_hall      -1.258   DoCrz29:022                             
+ right_wlk    -1.258   A5_hall      -1.258   DoCrz29:027                             
+ BW-SL29:029   0.000   right_wlk    -0.190   WiSLz29:029                             
+ BW-SU29:029   0.000   right_wlk     0.878   WiSUz29:029                             
+ BW-SL29:031   0.000   right_wlk    -0.190   WiSLz29:031                             
+ BW-SU29:031   0.000   right_wlk     0.878   WiSUz29:031                             
+ BW-Cr29:033   0.000   right_wlk     0.344   WiCrz29:033                             
+ right_wlk     0.344   A5_kitchen    0.344   WiCrz29:044                             
+ right_wlk     0.878   A5_bath       0.878   FrVez29:046                             
+ right_wlk     0.344   A5_bath       0.344   WiCrz29:047                             
+ right_wlk     0.878   A6_bath       0.878   FrVez29:050                             
+ right_wlk     0.344   A6_bath       0.344   WiCrz29:051                             
+ BW-Ve30:014   0.000   stair_right   0.878   FrVez30:014                             
+ BW-SL30:021   0.000   stair_right  -0.798   WiSLz30:021                             
+ BW-SU30:021   0.000   stair_right   0.718   WiSUz30:021                             
+ A6_bed2      -1.258   A6_hall      -1.258   DoCrz31:015                             
+ BW-Ve31:016   0.000   A6_bed2       0.878   FrVez31:016                             
+ BW-Cr31:017   0.000   A6_bed2       0.344   WiCrz31:017                             
+ A6_bed2      -1.048   case_A6_bed2 -0.340   GrOPz31:024                             
+ A6_bed2      -0.368   case_A6_bed2  0.340   GrOPz31:025                             
+ A6_bed1      -0.208   A6_hall      -0.208   DoBIz32:012                             
+ A6_bed1       0.878   A6_balc       0.878   FrVez32:013                             
+ A6_bed1       0.344   A6_balc       0.344   WiCrz32:014                             
+ A6_bed1      -1.048   case_A6_bed1 -0.340   GrOPz32:021                             
+ A6_bed1      -0.368   case_A6_bed1  0.340   GrOPz32:022                             
+ A6_hall      -1.258   A6_bath      -1.258   DoCrz33:011                             
+ A6_hall      -0.208   A6_living    -0.208   DoBIz33:012                             
+ A6_hall      -1.258   A6_store     -1.258   DoCrz33:017                             
+ A6_hall      -1.048   case_A6_ha   -0.340   GrOPz33:026                             
+ A6_hall      -0.368   case_A6_ha    0.340   GrOPz33:027                             
+ A6_bath      -1.158   right_wlk    -1.158   GrEXz34:011                             
+ A6_kitchen   -0.208   A6_living    -0.208   DoBIz36:011                             
+ BW-Ve36:012   0.000   A6_kitchen    0.878   FrVez36:012                             
+ BW-Cr36:013   0.000   A6_kitchen    0.344   WiCrz36:013                             
+ A6_kitchen    0.000   BW-EX36:014   0.000   GrEXz36:014                             
+ A6_living    -1.258   A6_balc      -1.258   DoCrz37:015                             
+ BW-Ve37:016   0.000   A6_living     0.878   FrVez37:016                             
+ BW-Cr37:017   0.000   A6_living     0.344   WiCrz37:017                             
+ A6_living    -1.048   case_A6_lng  -0.340   GrOPz37:024                             
+ A6_living    -0.368   case_A6_lng   0.340   GrOPz37:025                             
+ A5_hall      -1.258   A5_bath      -1.258   DoCrz38:015                             
+ A5_hall      -0.208   A5_kitchen   -0.208   DoBIz38:017                             
+ A5_hall      -0.208   A5_living    -0.208   DoBIz38:018                             
+ A5_hall      -1.258   A5_bed       -1.258   DoCrz38:019                             
+ A5_hall      -1.048   case_A5_ha   -0.340   GrOPz38:026                             
+ A5_hall      -0.368   case_A5_ha    0.340   GrOPz38:027                             
+ A5_bath      -1.158   right_wlk    -1.158   GrEXz39:012                             
+ A5_kitchen    0.254   right_wlk     0.254   GrEXz40:013                             
+ A5_bed        0.878   A5_balc       0.878   FrVez41:014                             
+ A5_bed        0.344   A5_balc       0.344   WiCrz41:015                             
+ A5_bed       -1.048   case_A5_bed  -0.340   GrOPz41:022                             
+ A5_bed       -0.368   case_A5_bed   0.340   GrOPz41:023                             
+ A5_living    -1.258   A5_balc      -1.258   DoCrz42:012                             
+ BW-Ve42:013   0.000   A5_living     0.878   FrVez42:013                             
+ BW-Cr42:015   0.000   A5_living     0.344   WiCrz42:015                             
+ A5_living    -1.048   case_A5_lng  -0.340   GrOPz42:022                             
+ A5_living    -0.368   case_A5_lng   0.340   GrOPz42:023                             
+ BW-SL43:013   0.000   A1_balc      -0.030   WiSLz43:013                             
+ BW-SU43:013   0.000   A1_balc       1.097   WiSUz43:013                             
+ BW-SL44:012   0.000   A2_balc      -0.030   WiSLz44:012                             
+ BW-SU44:012   0.000   A2_balc       1.097   WiSUz44:012                             
+ BW-SL45:013   0.000   A3_balc      -0.030   WiSLz45:013                             
+ BW-SU45:013   0.000   A3_balc       1.097   WiSUz45:013                             
+ BW-SL46:012   0.000   A5_balc      -0.030   WiSLz46:012                             
+ BW-SU46:012   0.000   A5_balc       1.097   WiSUz46:012                             
+ BW-SL47:013   0.000   A4_balc      -0.030   WiSLz47:013                             
+ BW-SU47:013   0.000   A4_balc       1.097   WiSUz47:013                             
+ BW-SL48:013   0.000   A6_balc      -0.030   WiSLz48:013                             
+ BW-SU48:013   0.000   A6_balc       1.097   WiSUz48:013                             
+ case_A1_lng  -0.300   core_A1_lng  -0.300   GrCRz49:011                             
+ case_A1_ha   -0.300   core_A1_ha   -0.300   GrCRz51:011                             
+ case_A1_br1  -0.300   core_A1_br1  -0.300   GrCRz53:011                             
+ case_A1_bed2 -0.300   core_A1_bed2 -0.300   GrCRz55:011                             
+ case_A2_lng  -0.300   core_A2_lng  -0.300   GrCRz57:011                             
+ case_A2_ha   -0.300   core_A2_ha   -0.300   GrCRz59:011                             
+ case_A2_bed  -0.300   core_A2_bed  -0.300   GrCRz61:011                             
+ case_A3_lng  -0.300   core_A3_lng  -0.300   GrCRz63:011                             
+ case_A3_ha   -0.300   core_A3_ha   -0.300   GrCRz65:011                             
+ case_A3_bed  -0.300   core_A3_bed  -0.300   GrCRz67:011                             
+ case_A4_lng  -0.300   core_A4_lng  -0.300   GrCRz69:011                             
+ case_A4_ha   -0.300   core_A4_ha   -0.300   GrCRz71:011                             
+ case_A4_bed  -0.300   core_A4_bed  -0.300   GrCRz73:011                             
+ case_A5_lng  -0.300   core_A5_lng  -0.300   GrCRz75:011                             
+ case_A5_ha   -0.300   core_A5_ha   -0.300   GrCRz77:011                             
+ case_A5_bed  -0.300   core_A5_bed  -0.300   GrCRz79:011                             
+ case_A6_lng  -0.300   core_A6_lng  -0.300   GrCRz81:011                             
+ case_A6_ha   -0.300   core_A6_ha   -0.300   GrCRz83:011                             
+ case_A6_bed1 -0.300   core_A6_bed1 -0.300   GrCRz85:011                             
+ case_A6_bed2 -0.300   core_A6_bed2 -0.300   GrCRz87:011                             
+*IPSMOD 1  # stack calc
+*MFBSNC 0  # timing
+*MSLVTP 2  # flow solution
+*MFTRAC 0  # trace level

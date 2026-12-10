@@ -1,0 +1,16 @@
+*HC_CTL for zone case_A5_bed
+*Date,Sat Oct 12 09:27:12 2019
+  2 # number control intervals
+ 14 # number of surfaces
+# (front right to_wall left top base inner_fr inner_left inner_bk inner_right inner_base inner_top low_grill  )
+# (upper_grill)
+  0.00     7.00 # start and end time of interval
+  1 # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,99.000,99.000,99.000,99.000,99.000,99.000,-1.0000,-1.0000
+  7.00    24.00 # start and end time of interval
+  1 # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,4.0000,4.0000,4.0000,4.0000,4.0000,3.0000,-1.0000,-1.0000
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000,99.000,99.000,99.000,99.000,99.000,99.000,-1.0000,-1.0000

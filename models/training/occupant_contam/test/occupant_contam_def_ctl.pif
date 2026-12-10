@@ -1,0 +1,312 @@
+*Performance information file
+1 occupant_contam_def_ctl.dat # Output file
+# Group name and description.
+name_here description_here
+ 10 # energy demands
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     60     1     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab office_bc
+*data     60     2     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab office_e+
+*data     60     3     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab office_ash
+*data     60     4     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab office_2node
+*data     60     5     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab corridor
+*data     60     6     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mix_op_man
+*data     60     7     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_bc_ctm
+*data     60     8     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_e+_ctm
+*data     60     9     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_ash_ctm
+*data     60    10     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_2n_ctm
+*data     60    11     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab corrodpr_m
+*data     60    12     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab cl_void_bc
+*data     60    13     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mix_ctm
+*data     60    14     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab cl_void_ctm
+*data     60    15     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_bc_ho
+*data     60    16     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_nat_vnt
+*data     60    17     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_2z_nv
+*data     60    18     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab off_2z_ho
+*data     60    19     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab corridor_h
+*data     60    20     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mix_high
+*data     60    21     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab void_high
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab office_bc
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab office_e+
+*data      6     3     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab office_ash
+*data      6     4     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab office_2node
+*data      6     5     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab corridor
+*data      6     6     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mix_op_man
+*data      6     7     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_bc_ctm
+*data      6     8     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_e+_ctm
+*data      6     9     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_ash_ctm
+*data      6    10     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_2n_ctm
+*data      6    11     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab corrodpr_m
+*data      6    12     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab cl_void_bc
+*data      6    13     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mix_ctm
+*data      6    14     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab cl_void_ctm
+*data      6    15     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_bc_ho
+*data      6    16     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_nat_vnt
+*data      6    17     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_2z_nv
+*data      6    18     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab off_2z_ho
+*data      6    19     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab corridor_h
+*data      6    20     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mix_high
+*data      6    21     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab void_high
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     13     1     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab office_bc
+*data     13     2     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab office_e+
+*data     13     3     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab office_ash
+*data     13     4     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab office_2node
+*data     13     5     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab corridor
+*data     13     6     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab mix_op_man
+*data     13     7     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_bc_ctm
+*data     13     8     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_e+_ctm
+*data     13     9     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_ash_ctm
+*data     13    10     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_2n_ctm
+*data     13    11     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab corrodpr_m
+*data     13    12     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab cl_void_bc
+*data     13    13     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab mix_ctm
+*data     13    14     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab cl_void_ctm
+*data     13    15     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_bc_ho
+*data     13    16     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_nat_vnt
+*data     13    17     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_2z_nv
+*data     13    18     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab off_2z_ho
+*data     13    19     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab corridor_h
+*data     13    20     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab mix_high
+*data     13    21     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab void_high
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     15     1     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab office_bc
+*data     15     2     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab office_e+
+*data     15     3     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab office_ash
+*data     15     4     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab office_2node
+*data     15     5     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab corridor
+*data     15     6     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab mix_op_man
+*data     15     7     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_bc_ctm
+*data     15     8     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_e+_ctm
+*data     15     9     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_ash_ctm
+*data     15    10     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_2n_ctm
+*data     15    11     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab corrodpr_m
+*data     15    12     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab cl_void_bc
+*data     15    13     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab mix_ctm
+*data     15    14     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab cl_void_ctm
+*data     15    15     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_bc_ho
+*data     15    16     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_nat_vnt
+*data     15    17     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_2z_nv
+*data     15    18     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab off_2z_ho
+*data     15    19     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab corridor_h
+*data     15    20     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab mix_high
+*data     15    21     1     0     1    -3    12     2    12
+*slab Total casual gain (W)
+*glab void_high
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      8     0     0     2     1  -302     6     2    12
+*slab Agr Sensible heating (kW)
+*glab All AgrHeat
+*end 
+# --------------------------------- 

@@ -1578,9 +1578,9 @@ Glass walls are on south and east faces with 0 rotation.
 *vobject,shower,walk-in shower, 3,shwr_tray,shwr_wal1_shwr_wal2
 *end_item
 #
-*item,blw_str_cv_r,under stairs angled to right # tag name menu entry
-*incat,stairs
-*includes,boundary
+*item,below_stair,space under a 13 step stair # tag name menu entry
+*incat,stairs    
+*includes,visual,boundary
 *sourced,Derived from an ESP-r geometry file.
 *origin,0.0,0.0,0.0  # local origin
 *bounding_box,  1.000  3.300  2.600  # extents of object
@@ -1588,7 +1588,7 @@ Glass walls are on south and east faces with 0 rotation.
 Describes ZONE under a typical post-war residential stair with a
 straight run of 10 steps (going north) and a right diagonal landing 
 for a total of 13 steps and rise of 2.6m and 1m wide. Can be used
-with the abv_str_cv_r object in a two level residence. Remember to 
+with the above_stair object in a two level residence. Remember to 
 re-run surface topology check.
 *End_text
 # 
@@ -1676,10 +1676,25 @@ re-run surface topology check.
 *surf,left_under,gyp_gyp_ptn,OPAQUE,25, 55  1  4 51 52 47 48 43 44 39 40 35 36 31 32 27 28 23 24 19 20 16 17 13  5  #  26
 *surf,right_under,gyp_gyp_ptn,OPAQUE,27,  2 54  6  7 11 10 12 15 21 18 25 22 29 26 33 30 37 34 41 38 45 42 49 46 53 50  3  #  27
 *surf,floor_under,grnd_floor,OPAQUE, 6,  6 54  2  1 55  5  #  28
+# 
+*vis3,1.0000,0.0000,0.2000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_a,door  # visual block   1
+*vis3,1.0000,0.2500,0.4000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_b,door  # visual block   2
+*vis3,1.0000,0.5000,0.6000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_c,door  # visual block   3
+*vis3,1.0000,0.7500,0.8000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_d,door  # visual block   4
+*vis3,1.0000,1.0000,1.0000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_e,door  # visual block   5
+*vis3,1.0000,1.2500,1.2000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_f,door  # visual block   6
+*vis3,1.0000,1.5000,1.4000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_g,door  # visual block   7
+*vis3,1.0000,1.7500,1.6000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_h,door  # visual block   8
+*vis3,1.0000,2.0000,1.8000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_i,door  # visual block   9
+*vis3,1.0000,2.2500,2.0000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_j,door  # visual block  10
+*vis3,1.0000,2.5000,2.2000,0.0600,0.0600,1.0000,90.0000,0.0000,0.0000,1.00,post_k,door  # visual block  11
+*visp,8,6,0.00,rail_a,door  # visual  12 coords follow:
+0.9400,0.0000,1.1800,1.0000,0.0000,1.1800,1.0000,2.5000,3.1800,0.9400,2.5000,3.1800  # 1-4 
+0.9400,0.0000,1.2400,1.0000,0.0000,1.2400,1.0000,2.5000,3.2400,0.9400,2.5000,3.2400  # 5-8 
 *end_item
 # 
-*item,abv_str_cv_r,above stairs angled to right # tag name menu entry
-*incat,stairs
+*item,above_stair,above_stair works with below_stair # tag name menu entry
+*incat,stairs     
 *includes,visual,boundary
 *sourced,Derived from an ESP-r geometry file.
 *origin,0.0,0.0,0.0  # local origin
@@ -1688,7 +1703,7 @@ re-run surface topology check.
 Described ZONE with a run of 13 stairs with a diagonal landing leading
 to a simple hall at 2.6m (assumes a 200mm floor structure) and a
 ceiling at 4.9m. The stair and hall are both 1m wide. It matches 
-the blw_str_cv_r object. No Z transform from the blw_str_cv_r is
+the below_stair object. No Z transform from the below_stair is
 needed if used together.  Remember to re-run a topology check.                        
 *End_text
 # 

@@ -1,0 +1,53 @@
+   14   12   11    1.000    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ end_z           1    0   1.4750       20.000       1.0000       65.221    
+ heater          1    0 -0.40000       20.000       1.0000       19.992    
+ mid_z           1    0   1.4750       20.000       1.0000       102.40    
+ other_end_z     1    0   1.4750       20.000       1.0000       36.437    
+ ambient         1    3   1.0000       0.0000       1.0000       180.00    
+ BF-Cr01:019     1    3  0.25000       0.0000       1.0000       90.000    
+ BF-Cr01:022     1    3  0.25000       0.0000       1.0000       270.00    
+ BF-Cr01:023     1    3  0.70000       0.0000       1.0000       180.00    
+ BDABi01:025     1    3   1.0500       0.0000       1.0000       180.00    
+ BF-Cr03:019     1    3  0.25000       0.0000       1.0000       90.000    
+ BF-Cr03:022     1    3  0.25000       0.0000       1.0000       270.00    
+ BF-Cr04:019     1    3  0.25000       0.0000       1.0000       90.000    
+ BF-Cr04:022     1    3  0.25000       0.0000       1.0000       270.00    
+ BW-Op04:024     1    3   2.3000       0.0000       1.0000       0.0000    
+ Component    Type C+ L+ Description
+ FrCrz01:019   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.00000000    
+ FrCrz01:022   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.00000000    
+ FrCrz01:023   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   24.2828407    
+ DABiz01:025   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000      0.100000001       1.89999998       1.37500000      0.500000000    
+ DoBiz01:026   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000       2.00000000       2.09999990       1.47500002      0.500000000    
+ FrCrz02:001   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   14.3999996    
+ FrCrz03:019   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   13.5599995    
+ FrCrz03:022   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   13.5599995    
+ DoBiz03:024   130  5  0 Specific air flow door              m = rho.f(W,H,dP)       
+   1.00000000       2.00000000       2.09999990       1.47500002      0.500000000    
+ FrCrz04:019   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.00000000    
+ FrCrz04:022   120  3  0 Specific air flow crack             m = rho.f(W,L,dP)       
+   1.00000000       2.00000009E-03   9.00000000    
+ GrOpz04:024    40  3  0 Common orifice flow component m = rho.f(Cd,A,rho,dP)        
+   1.00000000      0.200000286       0.00000000    
+ +Node         dHght   -Node         dHght   via Component
+ BF-Cr01:019   0.000   end_z        -1.225   FrCrz01:019                             
+ BF-Cr01:022   0.000   end_z        -1.225   FrCrz01:022                             
+ BF-Cr01:023   0.000   end_z        -0.775   FrCrz01:023                             
+ BDABi01:025   0.000   end_z        -0.425   DABiz01:025                             
+ end_z        -0.635   mid_z        -0.635   DoBiz01:026                             
+ BF-Cr03:019   0.000   mid_z        -1.225   FrCrz03:019                             
+ BF-Cr03:022   0.000   mid_z        -1.225   FrCrz03:022                             
+ mid_z        -0.635   other_end_z  -0.635   DoBiz03:024                             
+ BF-Cr04:019   0.000   other_end_z  -1.225   FrCrz04:019                             
+ BF-Cr04:022   0.000   other_end_z  -1.225   FrCrz04:022                             
+ BW-Op04:024   0.000   other_end_z   0.825   GrOpz04:024                             

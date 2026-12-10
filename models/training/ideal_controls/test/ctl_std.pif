@@ -1,0 +1,197 @@
+*Performance information file
+1 ctl_std.dat # Output file
+# Group name and description.
+name_here description_here
+ 10 # energy demands
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis
+*data     60     1     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_bc
+*data     60     2     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_altVAV
+*data     60     3     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_ONOFF
+*data     60     4     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_altonof
+*data     60     5     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_varsup
+*data     60     6     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_altvars
+*data     60     7     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab corid_conv
+*data     60     8     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab void_low
+*data     60     9     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_master
+*data     60    10     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_slave1
+*data     60    11     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_slave2
+*data     60    12     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab floor_heat
+*data     60    13     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_vave
+*data     60    14     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab room_tprop
+*data     60    15     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab corid_rad
+*data     60    16     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab mid_void
+*data     60    17     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab thin_floor
+*data     60    18     0     0     1    -3     6     4
+*slab Zone energy demand (kWh)
+*glab upper_void
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data      6     1     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_bc
+*data      6     2     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_altVAV
+*data      6     3     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_ONOFF
+*data      6     4     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_altonof
+*data      6     5     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_varsup
+*data      6     6     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_altvars
+*data      6     7     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab corid_conv
+*data      6     8     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab void_low
+*data      6     9     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_master
+*data      6    10     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_slave1
+*data      6    11     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_slave2
+*data      6    12     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab floor_heat
+*data      6    13     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_vave
+*data      6    14     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab room_tprop
+*data      6    15     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab corid_rad
+*data      6    16     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab mid_void
+*data      6    17     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab thin_floor
+*data      6    18     0     0     1     1     5     1    12
+*slab Resultant temperature (C)
+*glab upper_void
+*end 
+# --------------------------------- 
+# Group name and description.
+name_here description_here
+  5 # statistics
+# Start  day month  hour finish day month hour output-ts averaging
+*period     1     2     1     7     2    24     1     0
+# directives: occupancy rate-of-change anchors delimeter ctl-patterns units hours day-demarcation tabular-labels
+*filters     0     0     0 - HEATCOOL     0     0     0     0
+*metlist
+# metric zone surf/type node/layer res-set line-type symbol axis label-width
+*data     13     1     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_bc
+*data     13     2     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_altVAV
+*data     13     3     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_ONOFF
+*data     13     4     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_altonof
+*data     13     5     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_varsup
+*data     13     6     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_altvars
+*data     13     7     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab corid_conv
+*data     13     8     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab void_low
+*data     13     9     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_master
+*data     13    10     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_slave1
+*data     13    11     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_slave2
+*data     13    12     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab floor_heat
+*data     13    13     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_vave
+*data     13    14     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab room_tprop
+*data     13    15     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab corid_rad
+*data     13    16     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab mid_void
+*data     13    17     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab thin_floor
+*data     13    18     0     0     1  -202     4     4    12
+*slab Zone relative humidity (%)
+*glab upper_void
+*end 
+# --------------------------------- 

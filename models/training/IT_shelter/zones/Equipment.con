@@ -1,0 +1,85 @@
+*Constructions 2.1                              # thermophysical properties of Equipment
+*date Tue Sep 17 12:08:05 2024                  # latest file modification
+# layers|air | emissivity |absorptivity| tmc | surface|surface     |construction 
+#       |gaps|inside other|inside other|index| index  |name        |name 
+     1     0   0.82   0.82   0.45   0.45   0    #   1  equip_end    steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   2  eq_fr_f      steel_gr_3mm
+     3     0   0.91   0.90   0.22   0.65   0    #   3  Rear_wall    insul_frc_facade
+     1     0   0.82   0.82   0.45   0.45   0    #   4  eq_bk_a      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #   5  rack_top     steel_gr_3mm
+     1     0   0.99   0.99   0.01   0.01   1    #   6  rack_base    fictitious
+     1     0   0.52   0.52   0.96   0.96   2    #   7  eq_bk_b      IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #   8  eq_bk_c      IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #   9  eq_bk_d      IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  10  eq_bk_e      IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  11  eq_bk_f      IT_rack_mesh
+     1     0   0.82   0.82   0.45   0.45   0    #  12  eq_fr_a      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  13  eq_fr_b      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  14  eq_fr_c      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  15  eq_fr_d      steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  16  eq_fr_e      steel_gr_3mm
+     1     0   0.83   0.83   0.05   0.05   3    #  17  eq_fr_agr    single_glaz
+     1     0   0.52   0.52   0.96   0.96   2    #  18  eq_fr_bgr    IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  19  eq_fr_cgr    IT_rack_mesh
+     1     0   0.52   0.52   0.96   0.96   2    #  20  eq_fr_dgr    IT_rack_mesh
+     1     0   0.83   0.83   0.05   0.05   3    #  21  eq_fr_egr    single_glaz
+     1     0   0.82   0.82   0.45   0.45   0    #  22  eq_bulkh_f   steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  23  eq_bulkh_f_  steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  24  eq_bulkh_e   steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  25  eq_bulkh_e_  steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  26  eq_bulkh_d   steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  27  eq_bulkh_d_  steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  28  eq_bulkh_c   steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  29  eq_bulkh_c_  steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  30  eq_bulkh_b   steel_gr_3mm
+     1     0   0.82   0.82   0.45   0.45   0    #  31  eq_bulkh_b_  steel_gr_3mm
+# air gap layer positions and restances
+# layer thermophysical properties
+# conduc-  | density |specific | thick- |dpnd|ref.| temp. |moisture|surface|layer
+# tivity   |         |heat     |ness(m) |type|temp|factor | factor |       |  
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   1   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   2   1 beige ptd steel
+     0.9000    1950.0     840.0  0.0200   0   0.00 0.00000 0.00000  #   3   1 Glass reinf conc
+     0.0400      12.0     840.0  0.0800   0   0.00 0.00000 0.00000  #       2 glass fibre quilt
+     0.3600    1150.0    1000.0  0.0120   0   0.00 0.00000 0.00000  #       3 gypsum_fibreboard
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   4   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #   5   1 beige ptd steel
+    20.0000      10.0      10.0  0.0040   0   0.00 0.00000 0.00000  #   6   1 fict
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #   7   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #   8   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #   9   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  10   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  11   1 black_steel_mesh
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  12   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  13   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  14   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  15   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  16   1 beige ptd steel
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  17   1 clear float
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  18   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  19   1 black_steel_mesh
+    50.0000    2500.0     502.0  0.0010   0   0.00 0.00000 0.00000  #  20   1 black_steel_mesh
+     1.0500    2500.0     750.0  0.0060   0   0.00 0.00000 0.00000  #  21   1 clear float
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  22   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  23   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  24   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  25   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  26   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  27   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  28   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  29   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  30   1 beige ptd steel
+    40.0000    7800.0     502.0  0.0030   0   0.00 0.00000 0.00000  #  31   1 beige ptd steel
+*tmc YES                                        # optical properties:
+   1  SC_fictit                                 # layers in tmc type 1
+  0.998  0.987  0.986  0.985  0.984  0.990      # transmission @ 5 angles & visible tr.
+  0.001  0.001  0.001  0.001  0.001             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics
+   1  SAZ3348_10nb                              # layers in tmc type 2
+  0.282  0.247  0.213  0.156  0.084  0.330      # transmission @ 5 angles & visible tr.
+  0.671  0.701  0.710  0.664  0.518             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics
+   1  SCF8783_06nb                              # layers in tmc type 3
+  0.779  0.759  0.717  0.581  0.348  0.870      # transmission @ 5 angles & visible tr.
+  0.149  0.163  0.173  0.179  0.169             # for each layer absorption @ 5 angles
+   0                                            # no alternative optics

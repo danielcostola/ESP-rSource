@@ -1,0 +1,13 @@
+*ESP-r visualisation scene configuration file.
+*date Wed May 15 21:03:49 2024
+*scene
+*rnm living_Glare.rif                      # Radiance input file.
+*srt living_Glare                          # Scene root name.
+*rde Scene of living for Glare analysis.  # Scene description.
+*rpu Glare                                 # Intended use.
+*gsrc UNKNOWN                              # Source of geometry.
+*wave UNKNOWN                              # Wavefront source file.
+*wglaze omitted                            # Wavefront glazing entities.
+*mottle medium                             # Surface texture.
+*focus UNKNOWN                             # Focus zone.
+*end

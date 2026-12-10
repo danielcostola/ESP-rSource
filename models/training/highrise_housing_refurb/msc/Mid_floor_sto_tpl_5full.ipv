@@ -1,0 +1,39 @@
+*IPV  4 2 i5s                   # IPV V4 csv report format five full seasons
+*title,Mid floor of housing high rise temporal 
+*synop,:The Mid_floor_sto_tpl_5full
+*images,0
+*simulations   5                # assessments to run
+# tag start doy finish doy description
+*period       1      59    1st winter season                       
+*period      60     120    spring season                           
+*period     121     243    summer season                           
+*period     244     304    autumn season                           
+*period     305     365    2nd winter season                       
+*display_days,5,23,82,193,245,325
+# season multipliers
+# name |heating |cooling|lights |fans  |smallpwr|DWH
+*win1     1.000   1.000   1.000   1.000   1.000   1.000
+*spr      1.000   1.000   1.000   1.000   1.000   1.000
+*sum      1.000   1.000   1.000   1.000   1.000   1.000
+*aut      1.000   1.000   1.000   1.000   1.000   1.000
+*win2     1.000   1.000   1.000   1.000   1.000   1.000
+*metrics   4                    # metrics to report
+# metric results miscelaneous number floor scal- weigh- topic
+# name   index   data  data   zones  area  ing   ting
+*metric_1     6     0     1     6   103.2  1.000  1.000,comfort,living_A1-A6,Resultant T (degC)
+ 8,13,18,28,37,42
+*metric_2    13     0     0    12   107.8  1.000  1.000,ZnRH,rh_A1-A2,Zone rel humid (%)
+ 2,3,4,5,6,7,8,9,10,12,11,13
+*metric_3    15     0     0     7    64.3  1.000  1.000,TotCasG,casual_A1,Total casual gn (W)
+ 2,3,4,5,6,7,8
+*metric_4    38     0     0     6   103.2  1.000  1.000,SolinEx,sol_living,Solar via outside(W)
+ 8,13,18,28,37,42
+*demand_sets   1                # energy demands to report
+# tag     number miscelaneous aggreg floor scal- description
+#         zones  data  data   toggle area  ing
+*energy_1    20     0     0     1   440.0  1.000,sto_htrs
+ 50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88
+# non-specific demands
+# tag occup/light/sm pwr/fans/pumps/lifts/dhw
+*dmds     0     0     0     0     0     0     0
+*end

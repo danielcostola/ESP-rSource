@@ -1,0 +1,721 @@
+# Radiance opaque material definitions.
+# (first line of file must not be edited)
+# Variant for use with obj2mesh Wavefront
+  
+# use this for fine surface finish 
+void brightfunc fin_in
+4 dirt dirt.cal -s 0.005
+0 
+1 0.05
+  
+void texfunc fin_ex
+6 cdx cdy cdz adobe.cal -s 0.02
+0 
+1 0.01
+  
+void texfunc fin
+6 cdx cdy cdz adobe.cal -s 0.02
+0 
+1 0.01
+  
+# use this for medium surface finish 
+void brightfunc min_in
+4 dirt dirt.cal -s 0.01
+0 
+1 0.05
+  
+void texfunc min_ex
+6 cdx cdy cdz adobe.cal -s 0.03
+0 
+1 0.015
+  
+# use this for rough surface finish 
+void brightfunc rin_in
+4 dirt dirt.cal -s 0.05
+0 
+1 0.05
+  
+void texfunc rin_ex
+6 cdx cdy cdz adobe.cal -s 0.05
+0 
+1 0.05
+  
+void plastic rc_in_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic ex_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+void plastic in_unknown
+0 
+0 
+5  0.50 0.50 0.50 0 0 
+  
+# Wavefront external Colours... 
+fin plastic gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic ex_gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_gyp_blk_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront external Colours... 
+fin plastic gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic ex_gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_gyp_gyp_ptn
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront external Colours... 
+fin plastic door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_door
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+fin_ex plastic ex_PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_PH_alu_frame
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+# Wavefront external Colours... 
+fin plastic sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_sash_fr92mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic ceiling
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic ex_ceiling
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_ceiling
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic susp_flr_re
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic ex_susp_flr_re
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_susp_flr_re
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic ex_steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_steel_pl_3mm
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+# Wavefront external Colours... 
+fin plastic collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+fin_ex plastic ex_collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_collector_pl
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+# Wavefront external Colours... 
+fin plastic sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ex_sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_sensor_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+fin_ex plastic ex_circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_circuit_bd
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+# Wavefront external Colours... 
+fin plastic upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_upholstery
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+fin_ex plastic ex_corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_corian_count
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+# Wavefront external Colours... 
+fin plastic shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic ex_shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_shelves_20mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront external Colours... 
+fin plastic IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+fin_ex plastic ex_IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_IT_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+# Wavefront external Colours... 
+fin plastic furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_furn_wd10mm
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic ex_steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_steel_gr_3mm
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+# Wavefront external Colours... 
+fin plastic file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_file_papers
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_booksonshlf
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront external Colours... 
+fin plastic stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ex_stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_stuffonshelf
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+# Wavefront external Colours... 
+fin plastic frc_facade
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic ex_frc_facade
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+# Wavefront internal Colours... 
+fin_in plastic in_frc_facade
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+# Wavefront material Colours... 
+fin_ex plastic rc_ex_block_inner
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic block_inner
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_Glass_reinf_conc
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic Glass_reinf_conc
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_heavy_mix_concrete
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic heavy_mix_concrete
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_aluminium
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic aluminium
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic rc_ex_beige_ptd_steel
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic beige_ptd_steel
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic rc_ex_black_coated_copper
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+fin_ex plastic black_coated_copper
+0 
+0 
+5  0.04 0.04 0.04 0 0 
+  
+fin_ex plastic rc_ex_grey_cotd_alum
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+fin_ex plastic grey_cotd_alum
+0 
+0 
+5  0.28 0.28 0.28 0 0 
+  
+fin_ex plastic rc_ex_steel
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic steel
+0 
+0 
+5  0.80 0.80 0.80 0 0 
+  
+fin_ex plastic rc_ex_white_ptd_steel
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic white_ptd_steel
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic rc_ex_chipboard
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic chipboard
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_oak
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic oak
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_oak_light_stained
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic oak_light_stained
+0 
+0 
+5  0.55 0.55 0.55 0 0 
+  
+fin_ex plastic rc_ex_softwood
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic softwood
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_gypsum_fibreboard
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic gypsum_fibreboard
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic rc_ex_white_gypboard
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic white_gypboard
+0 
+0 
+5  0.78 0.78 0.78 0 0 
+  
+fin_ex plastic rc_ex_ceiling_mineral
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ceiling_mineral
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic rc_ex_ABS_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic ABS_case
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic rc_ex_dark_abs_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+fin_ex plastic dark_abs_case
+0 
+0 
+5  0.10 0.10 0.10 0 0 
+  
+fin_ex plastic rc_ex_EPS_k_0.05
+0 
+0 
+5  0.30 0.30 0.30 0 0 
+  
+fin_ex plastic EPS_k_0.05
+0 
+0 
+5  0.30 0.30 0.30 0 0 
+  
+fin_ex plastic rc_ex_glass_fibre_quilt
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic glass_fibre_quilt
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_glasswool
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic glasswool
+0 
+0 
+5  0.70 0.70 0.70 0 0 
+  
+fin_ex plastic rc_ex_sheeps_wool
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic sheeps_wool
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic rc_ex_Wilton
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic Wilton
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic rc_ex_wool_felt_underlay
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic wool_felt_underlay
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_plate_glass
+0 
+0 
+5  0.95 0.95 0.95 0 0 
+  
+fin_ex plastic plate_glass
+0 
+0 
+5  0.95 0.95 0.95 0 0 
+  
+fin_ex plastic rc_ex_book_paper
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic book_paper
+0 
+0 
+5  0.35 0.35 0.35 0 0 
+  
+fin_ex plastic rc_ex_corian
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+fin_ex plastic corian
+0 
+0 
+5  0.60 0.60 0.60 0 0 
+  
+fin_ex plastic rc_ex_news_paper
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic news_paper
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic rc_ex_pcb-board
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+fin_ex plastic pcb-board
+0 
+0 
+5  0.25 0.25 0.25 0 0 
+  
+fin_ex plastic rc_ex_shelf_clutter
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+fin_ex plastic shelf_clutter
+0 
+0 
+5  0.40 0.40 0.40 0 0 
+  
+  

@@ -1,0 +1,5 @@
+Synopsis: This model represents a multi-story car park with a roof-top
+PV array. Model variants exist to represent the PV arrays when deployed
+at typical inclination angle, with ducted wind turbines (DWT) added at
+roof corners, and with DWTs and horizontal PV arras. The PV/DWT outputs
+are associated with an electrical network.

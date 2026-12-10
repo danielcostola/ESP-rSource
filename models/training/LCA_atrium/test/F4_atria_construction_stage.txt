@@ -1,0 +1,609 @@
+Environmental impact assessment report.
+Date: Tue Jan 16 14:19:53 2024
+ 
+ Results include break & loss
+Phase: Build. CONSTRUCTION = Fabrication + transport + assembly
+ ------------------
+ 
+|    Zone    |   Surface  |    Layer   |   Cycle    |    GWP    |    AP     |   POCP    |   NRE    |
+|            |            |            |            |    [kg]   |    [kg]   |   [kg]    |   [MJ]   |
+ F4_hall F4_420 Steel Fabrication  0.179E+03  0.110E+02  0.312E+00  0.300E+04
+ F4_hall F4_420 Steel Fab->Assmbly  0.466E+01  0.402E-01  0.415E-01  0.731E+02
+ F4_hall F4_420 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_420 Total layers ------------  0.184E+03  0.110E+02  0.353E+00  0.307E+04
+  F4_420 Plaster_brd Fabrication  0.256E+02  0.165E+00  0.426E-01  0.387E+03
+  F4_420 Plaster_brd Fab->Assmbly  0.299E+01  0.258E-01  0.267E-01  0.470E+02
+  F4_420 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_420 Total layers ------------  0.286E+02  0.191E+00  0.693E-01  0.434E+03
+  F4_420 Glasswool Fabrication  0.199E+02  0.128E+00  0.340E-01  0.251E+03
+  F4_420 Glasswool Fab->Assmbly  0.430E+01  0.361E-01  0.348E-01  0.700E+02
+  F4_420 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_420 Total layers ------------  0.242E+02  0.164E+00  0.688E-01  0.321E+03
+  F4_420 Plaster_brd Fabrication  0.256E+02  0.165E+00  0.426E-01  0.387E+03
+  F4_420 Plaster_brd Fab->Assmbly  0.299E+01  0.258E-01  0.267E-01  0.470E+02
+  F4_420 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_420 Total layers ------------  0.286E+02  0.191E+00  0.693E-01  0.434E+03
+  F4_420 Steel Fabrication  0.179E+03  0.110E+02  0.312E+00  0.300E+04
+  F4_420 Steel Fab->Assmbly  0.466E+01  0.402E-01  0.415E-01  0.731E+02
+  F4_420 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_420 Total layers ------------  0.184E+03  0.110E+02  0.353E+00  0.307E+04
+  F4_420 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_420                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.449E+03   0.226E+02   0.914E+00   0.733E+04
+ 
+ F4_hall F4_419 Steel Fabrication  0.260E+03  0.160E+02  0.454E+00  0.436E+04
+ F4_hall F4_419 Steel Fab->Assmbly  0.677E+01  0.585E-01  0.603E-01  0.106E+03
+ F4_hall F4_419 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_419 Total layers ------------  0.267E+03  0.160E+02  0.514E+00  0.447E+04
+  F4_419 Plaster_brd Fabrication  0.373E+02  0.240E+00  0.619E-01  0.563E+03
+  F4_419 Plaster_brd Fab->Assmbly  0.436E+01  0.376E-01  0.388E-01  0.684E+02
+  F4_419 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_419 Total layers ------------  0.417E+02  0.278E+00  0.101E+00  0.631E+03
+  F4_419 Glasswool Fabrication  0.289E+02  0.186E+00  0.494E-01  0.366E+03
+  F4_419 Glasswool Fab->Assmbly  0.626E+01  0.525E-01  0.506E-01  0.102E+03
+  F4_419 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_419 Total layers ------------  0.352E+02  0.238E+00  0.100E+00  0.467E+03
+  F4_419 Plaster_brd Fabrication  0.373E+02  0.240E+00  0.619E-01  0.563E+03
+  F4_419 Plaster_brd Fab->Assmbly  0.436E+01  0.376E-01  0.388E-01  0.684E+02
+  F4_419 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_419 Total layers ------------  0.417E+02  0.278E+00  0.101E+00  0.631E+03
+  F4_419 Steel Fabrication  0.260E+03  0.160E+02  0.454E+00  0.436E+04
+  F4_419 Steel Fab->Assmbly  0.677E+01  0.585E-01  0.603E-01  0.106E+03
+  F4_419 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_419 Total layers ------------  0.267E+03  0.160E+02  0.514E+00  0.447E+04
+  F4_419 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_419                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.653E+03   0.329E+02   0.133E+01   0.107E+05
+ 
+ F4_hall F4_418 Steel Fabrication  0.336E+03  0.206E+02  0.585E+00  0.562E+04
+ F4_hall F4_418 Steel Fab->Assmbly  0.873E+01  0.753E-01  0.777E-01  0.137E+03
+ F4_hall F4_418 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_418 Total layers ------------  0.344E+03  0.207E+02  0.662E+00  0.576E+04
+  F4_418 Plaster_brd Fabrication  0.481E+02  0.310E+00  0.798E-01  0.725E+03
+  F4_418 Plaster_brd Fab->Assmbly  0.561E+01  0.484E-01  0.500E-01  0.881E+02
+  F4_418 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_418 Total layers ------------  0.537E+02  0.358E+00  0.130E+00  0.814E+03
+  F4_418 Glasswool Fabrication  0.373E+02  0.239E+00  0.636E-01  0.471E+03
+  F4_418 Glasswool Fab->Assmbly  0.807E+01  0.677E-01  0.652E-01  0.131E+03
+  F4_418 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_418 Total layers ------------  0.453E+02  0.307E+00  0.129E+00  0.602E+03
+  F4_418 Plaster_brd Fabrication  0.481E+02  0.310E+00  0.798E-01  0.725E+03
+  F4_418 Plaster_brd Fab->Assmbly  0.561E+01  0.484E-01  0.500E-01  0.881E+02
+  F4_418 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_418 Total layers ------------  0.537E+02  0.358E+00  0.130E+00  0.814E+03
+  F4_418 Steel Fabrication  0.336E+03  0.206E+02  0.585E+00  0.562E+04
+  F4_418 Steel Fab->Assmbly  0.873E+01  0.753E-01  0.777E-01  0.137E+03
+  F4_418 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_418 Total layers ------------  0.344E+03  0.207E+02  0.662E+00  0.576E+04
+  F4_418 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_418                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.841E+03   0.423E+02   0.171E+01   0.137E+05
+ 
+ F4_hall F4_421 Steel Fabrication  0.179E+03  0.110E+02  0.312E+00  0.300E+04
+ F4_hall F4_421 Steel Fab->Assmbly  0.466E+01  0.402E-01  0.415E-01  0.731E+02
+ F4_hall F4_421 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_421 Total layers ------------  0.184E+03  0.110E+02  0.353E+00  0.307E+04
+  F4_421 Plaster_brd Fabrication  0.256E+02  0.165E+00  0.426E-01  0.387E+03
+  F4_421 Plaster_brd Fab->Assmbly  0.299E+01  0.258E-01  0.267E-01  0.470E+02
+  F4_421 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_421 Total layers ------------  0.286E+02  0.191E+00  0.693E-01  0.434E+03
+  F4_421 Glasswool Fabrication  0.199E+02  0.128E+00  0.340E-01  0.251E+03
+  F4_421 Glasswool Fab->Assmbly  0.430E+01  0.361E-01  0.348E-01  0.700E+02
+  F4_421 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_421 Total layers ------------  0.242E+02  0.164E+00  0.688E-01  0.321E+03
+  F4_421 Plaster_brd Fabrication  0.256E+02  0.165E+00  0.426E-01  0.387E+03
+  F4_421 Plaster_brd Fab->Assmbly  0.299E+01  0.258E-01  0.267E-01  0.470E+02
+  F4_421 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_421 Total layers ------------  0.286E+02  0.191E+00  0.693E-01  0.434E+03
+  F4_421 Steel Fabrication  0.179E+03  0.110E+02  0.312E+00  0.300E+04
+  F4_421 Steel Fab->Assmbly  0.466E+01  0.402E-01  0.415E-01  0.731E+02
+  F4_421 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_421 Total layers ------------  0.184E+03  0.110E+02  0.353E+00  0.307E+04
+  F4_421 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_421                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.449E+03   0.226E+02   0.914E+00   0.733E+04
+ 
+ F4_hall F4_422 Steel Fabrication  0.260E+03  0.160E+02  0.454E+00  0.436E+04
+ F4_hall F4_422 Steel Fab->Assmbly  0.677E+01  0.585E-01  0.603E-01  0.106E+03
+ F4_hall F4_422 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_422 Total layers ------------  0.267E+03  0.160E+02  0.514E+00  0.447E+04
+  F4_422 Plaster_brd Fabrication  0.373E+02  0.240E+00  0.619E-01  0.563E+03
+  F4_422 Plaster_brd Fab->Assmbly  0.436E+01  0.376E-01  0.388E-01  0.684E+02
+  F4_422 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_422 Total layers ------------  0.417E+02  0.278E+00  0.101E+00  0.631E+03
+  F4_422 Glasswool Fabrication  0.289E+02  0.186E+00  0.494E-01  0.366E+03
+  F4_422 Glasswool Fab->Assmbly  0.626E+01  0.525E-01  0.506E-01  0.102E+03
+  F4_422 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_422 Total layers ------------  0.352E+02  0.238E+00  0.100E+00  0.467E+03
+  F4_422 Plaster_brd Fabrication  0.373E+02  0.240E+00  0.619E-01  0.563E+03
+  F4_422 Plaster_brd Fab->Assmbly  0.436E+01  0.376E-01  0.388E-01  0.684E+02
+  F4_422 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_422 Total layers ------------  0.417E+02  0.278E+00  0.101E+00  0.631E+03
+  F4_422 Steel Fabrication  0.260E+03  0.160E+02  0.454E+00  0.436E+04
+  F4_422 Steel Fab->Assmbly  0.677E+01  0.585E-01  0.603E-01  0.106E+03
+  F4_422 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_422 Total layers ------------  0.267E+03  0.160E+02  0.514E+00  0.447E+04
+  F4_422 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_422                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.653E+03   0.329E+02   0.133E+01   0.107E+05
+ 
+ F4_hall F4_423 Steel Fabrication  0.336E+03  0.206E+02  0.585E+00  0.562E+04
+ F4_hall F4_423 Steel Fab->Assmbly  0.873E+01  0.753E-01  0.777E-01  0.137E+03
+ F4_hall F4_423 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_423 Total layers ------------  0.344E+03  0.207E+02  0.662E+00  0.576E+04
+  F4_423 Plaster_brd Fabrication  0.481E+02  0.310E+00  0.798E-01  0.725E+03
+  F4_423 Plaster_brd Fab->Assmbly  0.561E+01  0.484E-01  0.500E-01  0.881E+02
+  F4_423 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_423 Total layers ------------  0.537E+02  0.358E+00  0.130E+00  0.814E+03
+  F4_423 Glasswool Fabrication  0.373E+02  0.239E+00  0.636E-01  0.471E+03
+  F4_423 Glasswool Fab->Assmbly  0.807E+01  0.677E-01  0.652E-01  0.131E+03
+  F4_423 Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_423 Total layers ------------  0.453E+02  0.307E+00  0.129E+00  0.602E+03
+  F4_423 Plaster_brd Fabrication  0.481E+02  0.310E+00  0.798E-01  0.725E+03
+  F4_423 Plaster_brd Fab->Assmbly  0.561E+01  0.484E-01  0.500E-01  0.881E+02
+  F4_423 Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_423 Total layers ------------  0.537E+02  0.358E+00  0.130E+00  0.814E+03
+  F4_423 Steel Fabrication  0.336E+03  0.206E+02  0.585E+00  0.562E+04
+  F4_423 Steel Fab->Assmbly  0.873E+01  0.753E-01  0.777E-01  0.137E+03
+  F4_423 Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_423 Total layers ------------  0.344E+03  0.207E+02  0.662E+00  0.576E+04
+  F4_423 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_423                           Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.841E+03   0.423E+02   0.171E+01   0.137E+05
+ 
+ F4_hall F4_win_420 CF4mm Fabrication  0.142E+02  0.320E-01  0.157E-01  0.200E+03
+ F4_hall F4_win_420 CF4mm Fab->Assmbly  0.210E+01  0.181E-01  0.182E-01  0.352E+02
+ F4_hall F4_win_420 CF4mm Assmbly->Bui  0.749E+00  0.646E-02  0.667E-02  0.118E+02
+  F4_win_420 Total layers ------------  0.171E+02  0.565E-01  0.406E-01  0.247E+03
+  F4_win_420 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 Air Assmbly->Bui  0.305E-02  0.263E-04  0.271E-04  0.478E-01
+  F4_win_420 Total layers ------------  0.305E-02  0.263E-04  0.271E-04  0.478E-01
+  F4_win_420 CF4mm Fabrication  0.142E+02  0.320E-01  0.157E-01  0.200E+03
+  F4_win_420 CF4mm Fab->Assmbly  0.210E+01  0.181E-01  0.182E-01  0.352E+02
+  F4_win_420 CF4mm Assmbly->Bui  0.749E+00  0.646E-02  0.667E-02  0.118E+02
+  F4_win_420 Total layers ------------  0.171E+02  0.565E-01  0.406E-01  0.247E+03
+  F4_win_420 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_420 PVC_Frame Fabrication  0.387E+03  0.211E+01  0.288E+00  0.348E+04
+  F4_win_420 PVC_Frame Fab->Assmbly  0.102E+02  0.874E-01  0.880E-01  0.170E+03
+  F4_win_420 PVC_Frame Assmbly->Bui  0.645E+01  0.557E-01  0.575E-01  0.101E+03
+  F4_win_420 Total layers ------------  0.403E+03  0.225E+01  0.433E+00  0.375E+04
+  F4_win_420 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.111E+03
+                                  F4_win_420                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.437E+03   0.237E+01   0.514E+00   0.436E+04
+ 
+ F4_hall F4_win_419 CF4mm Fabrication  0.219E+02  0.493E-01  0.243E-01  0.308E+03
+ F4_hall F4_win_419 CF4mm Fab->Assmbly  0.324E+01  0.278E-01  0.280E-01  0.543E+02
+ F4_hall F4_win_419 CF4mm Assmbly->Bui  0.115E+01  0.997E-02  0.103E-01  0.181E+02
+  F4_win_419 Total layers ------------  0.263E+02  0.872E-01  0.626E-01  0.380E+03
+  F4_win_419 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 Air Assmbly->Bui  0.470E-02  0.405E-04  0.418E-04  0.737E-01
+  F4_win_419 Total layers ------------  0.470E-02  0.405E-04  0.418E-04  0.737E-01
+  F4_win_419 CF4mm Fabrication  0.219E+02  0.493E-01  0.243E-01  0.308E+03
+  F4_win_419 CF4mm Fab->Assmbly  0.324E+01  0.278E-01  0.280E-01  0.543E+02
+  F4_win_419 CF4mm Assmbly->Bui  0.115E+01  0.997E-02  0.103E-01  0.181E+02
+  F4_win_419 Total layers ------------  0.263E+02  0.872E-01  0.626E-01  0.380E+03
+  F4_win_419 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_419 PVC_Frame Fabrication  0.596E+03  0.325E+01  0.443E+00  0.537E+04
+  F4_win_419 PVC_Frame Fab->Assmbly  0.157E+02  0.135E+00  0.136E+00  0.263E+03
+  F4_win_419 PVC_Frame Assmbly->Bui  0.995E+01  0.859E-01  0.886E-01  0.156E+03
+  F4_win_419 Total layers ------------  0.622E+03  0.347E+01  0.668E+00  0.578E+04
+  F4_win_419 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.171E+03
+                                  F4_win_419                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.674E+03   0.365E+01   0.793E+00   0.672E+04
+ 
+ F4_hall F4_win_418 CF4mm Fabrication  0.291E+02  0.654E-01  0.321E-01  0.407E+03
+ F4_hall F4_win_418 CF4mm Fab->Assmbly  0.429E+01  0.369E-01  0.371E-01  0.719E+02
+ F4_hall F4_win_418 CF4mm Assmbly->Bui  0.153E+01  0.132E-01  0.136E-01  0.240E+02
+  F4_win_418 Total layers ------------  0.349E+02  0.115E+00  0.829E-01  0.503E+03
+  F4_win_418 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 Air Assmbly->Bui  0.622E-02  0.537E-04  0.554E-04  0.976E-01
+  F4_win_418 Total layers ------------  0.622E-02  0.537E-04  0.554E-04  0.976E-01
+  F4_win_418 CF4mm Fabrication  0.291E+02  0.654E-01  0.321E-01  0.407E+03
+  F4_win_418 CF4mm Fab->Assmbly  0.429E+01  0.369E-01  0.371E-01  0.719E+02
+  F4_win_418 CF4mm Assmbly->Bui  0.153E+01  0.132E-01  0.136E-01  0.240E+02
+  F4_win_418 Total layers ------------  0.349E+02  0.115E+00  0.829E-01  0.503E+03
+  F4_win_418 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_418 PVC_Frame Fabrication  0.789E+03  0.431E+01  0.587E+00  0.711E+04
+  F4_win_418 PVC_Frame Fab->Assmbly  0.208E+02  0.178E+00  0.180E+00  0.348E+03
+  F4_win_418 PVC_Frame Assmbly->Bui  0.132E+02  0.114E+00  0.117E+00  0.207E+03
+  F4_win_418 Total layers ------------  0.823E+03  0.460E+01  0.884E+00  0.766E+04
+  F4_win_418 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.227E+03
+                                  F4_win_418                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.893E+03   0.483E+01   0.105E+01   0.889E+04
+ 
+ F4_hall F4_win_421 CF4mm Fabrication  0.142E+02  0.320E-01  0.157E-01  0.200E+03
+ F4_hall F4_win_421 CF4mm Fab->Assmbly  0.210E+01  0.181E-01  0.182E-01  0.352E+02
+ F4_hall F4_win_421 CF4mm Assmbly->Bui  0.749E+00  0.646E-02  0.667E-02  0.118E+02
+  F4_win_421 Total layers ------------  0.171E+02  0.565E-01  0.406E-01  0.247E+03
+  F4_win_421 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 Air Assmbly->Bui  0.305E-02  0.263E-04  0.271E-04  0.478E-01
+  F4_win_421 Total layers ------------  0.305E-02  0.263E-04  0.271E-04  0.478E-01
+  F4_win_421 CF4mm Fabrication  0.142E+02  0.320E-01  0.157E-01  0.200E+03
+  F4_win_421 CF4mm Fab->Assmbly  0.210E+01  0.181E-01  0.182E-01  0.352E+02
+  F4_win_421 CF4mm Assmbly->Bui  0.749E+00  0.646E-02  0.667E-02  0.118E+02
+  F4_win_421 Total layers ------------  0.171E+02  0.565E-01  0.406E-01  0.247E+03
+  F4_win_421 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_421 PVC_Frame Fabrication  0.387E+03  0.211E+01  0.288E+00  0.348E+04
+  F4_win_421 PVC_Frame Fab->Assmbly  0.102E+02  0.874E-01  0.880E-01  0.171E+03
+  F4_win_421 PVC_Frame Assmbly->Bui  0.645E+01  0.557E-01  0.575E-01  0.101E+03
+  F4_win_421 Total layers ------------  0.403E+03  0.225E+01  0.433E+00  0.375E+04
+  F4_win_421 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.111E+03
+                                  F4_win_421                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.437E+03   0.237E+01   0.514E+00   0.436E+04
+ 
+ F4_hall F4_win_422 CF4mm Fabrication  0.219E+02  0.493E-01  0.243E-01  0.308E+03
+ F4_hall F4_win_422 CF4mm Fab->Assmbly  0.324E+01  0.278E-01  0.280E-01  0.543E+02
+ F4_hall F4_win_422 CF4mm Assmbly->Bui  0.115E+01  0.997E-02  0.103E-01  0.181E+02
+  F4_win_422 Total layers ------------  0.263E+02  0.872E-01  0.626E-01  0.380E+03
+  F4_win_422 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 Air Assmbly->Bui  0.470E-02  0.405E-04  0.418E-04  0.737E-01
+  F4_win_422 Total layers ------------  0.470E-02  0.405E-04  0.418E-04  0.737E-01
+  F4_win_422 CF4mm Fabrication  0.219E+02  0.493E-01  0.243E-01  0.308E+03
+  F4_win_422 CF4mm Fab->Assmbly  0.324E+01  0.278E-01  0.280E-01  0.543E+02
+  F4_win_422 CF4mm Assmbly->Bui  0.115E+01  0.997E-02  0.103E-01  0.181E+02
+  F4_win_422 Total layers ------------  0.263E+02  0.872E-01  0.626E-01  0.380E+03
+  F4_win_422 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_422 PVC_Frame Fabrication  0.596E+03  0.325E+01  0.443E+00  0.537E+04
+  F4_win_422 PVC_Frame Fab->Assmbly  0.157E+02  0.135E+00  0.136E+00  0.263E+03
+  F4_win_422 PVC_Frame Assmbly->Bui  0.995E+01  0.859E-01  0.886E-01  0.156E+03
+  F4_win_422 Total layers ------------  0.622E+03  0.347E+01  0.668E+00  0.578E+04
+  F4_win_422 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.171E+03
+                                  F4_win_422                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.674E+03   0.365E+01   0.793E+00   0.672E+04
+ 
+ F4_hall F4_win_423 CF4mm Fabrication  0.291E+02  0.654E-01  0.321E-01  0.407E+03
+ F4_hall F4_win_423 CF4mm Fab->Assmbly  0.429E+01  0.369E-01  0.371E-01  0.719E+02
+ F4_hall F4_win_423 CF4mm Assmbly->Bui  0.153E+01  0.132E-01  0.136E-01  0.240E+02
+  F4_win_423 Total layers ------------  0.349E+02  0.115E+00  0.829E-01  0.503E+03
+  F4_win_423 Air Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 Air Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 Air Assmbly->Bui  0.622E-02  0.537E-04  0.554E-04  0.976E-01
+  F4_win_423 Total layers ------------  0.622E-02  0.537E-04  0.554E-04  0.976E-01
+  F4_win_423 CF4mm Fabrication  0.291E+02  0.654E-01  0.321E-01  0.407E+03
+  F4_win_423 CF4mm Fab->Assmbly  0.429E+01  0.369E-01  0.371E-01  0.719E+02
+  F4_win_423 CF4mm Assmbly->Bui  0.153E+01  0.132E-01  0.136E-01  0.240E+02
+  F4_win_423 Total layers ------------  0.349E+02  0.115E+00  0.829E-01  0.503E+03
+  F4_win_423 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_win_423 PVC_Frame Fabrication  0.789E+03  0.431E+01  0.587E+00  0.711E+04
+  F4_win_423 PVC_Frame Fab->Assmbly  0.208E+02  0.178E+00  0.180E+00  0.348E+03
+  F4_win_423 PVC_Frame Assmbly->Bui  0.132E+02  0.114E+00  0.117E+00  0.207E+03
+  F4_win_423 Total layers ------------  0.823E+03  0.460E+01  0.884E+00  0.766E+04
+  F4_win_423 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.227E+03
+                                  F4_win_423                       Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.893E+03   0.483E+01   0.105E+01   0.889E+04
+ 
+ F4_hall F4_floor Chipboard Fabrication  0.555E+03  0.354E+01  0.184E+01  0.723E+04
+ F4_hall F4_floor Chipboard Fab->Assmbly  0.330E+02  0.285E+00  0.294E+00  0.519E+03
+ F4_hall F4_floor Chipboard Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_floor Total layers ------------  0.588E+03  0.382E+01  0.213E+01  0.775E+04
+  F4_floor Fitt_carpet Fabrication  0.396E+03  0.257E+01  0.615E+01  0.129E+05
+  F4_floor Fitt_carpet Fab->Assmbly  0.589E+02  0.340E+00  0.382E+00  0.954E+03
+  F4_floor Fitt_carpet Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_floor Total layers ------------  0.455E+03  0.290E+01  0.653E+01  0.138E+05
+  F4_floor Steel Fabrication  0.700E+03  0.430E+02  0.122E+01  0.117E+05
+  F4_floor Steel Fab->Assmbly  0.182E+02  0.157E+00  0.162E+00  0.286E+03
+  F4_floor Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_floor Total layers ------------  0.718E+03  0.431E+02  0.138E+01  0.120E+05
+  F4_floor Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_floor                         Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.176E+04   0.498E+02   0.100E+02   0.336E+05
+ 
+ F4_hall F4_P4_s RC_Slab Fabrication  0.166E+03  0.612E+00  0.398E+00  0.147E+04
+ F4_hall F4_P4_s RC_Slab Fab->Assmbly  0.118E+02  0.102E+00  0.105E+00  0.185E+03
+ F4_hall F4_P4_s RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_s Total layers ------------  0.178E+03  0.713E+00  0.503E+00  0.166E+04
+  F4_P4_s Roughcast Fabrication  0.612E+01  0.218E-01  0.163E-01  0.474E+02
+  F4_P4_s Roughcast Fab->Assmbly  0.522E+01  0.301E-01  0.338E-01  0.846E+02
+  F4_P4_s Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_s Total layers ------------  0.113E+02  0.519E-01  0.502E-01  0.132E+03
+  F4_P4_s Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_P4_s                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.189E+03   0.765E+00   0.554E+00   0.179E+04
+ 
+ F4_hall F4_P4_o RC_Slab Fabrication  0.831E+02  0.306E+00  0.199E+00  0.736E+03
+ F4_hall F4_P4_o RC_Slab Fab->Assmbly  0.589E+01  0.509E-01  0.525E-01  0.925E+02
+ F4_hall F4_P4_o RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_o Total layers ------------  0.890E+02  0.357E+00  0.252E+00  0.828E+03
+  F4_P4_o Roughcast Fabrication  0.306E+01  0.109E-01  0.817E-02  0.237E+02
+  F4_P4_o Roughcast Fab->Assmbly  0.261E+01  0.151E-01  0.169E-01  0.423E+02
+  F4_P4_o Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_o Total layers ------------  0.567E+01  0.260E-01  0.251E-01  0.660E+02
+  F4_P4_o Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_P4_o                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.946E+02   0.383E+00   0.277E+00   0.894E+03
+ 
+ F4_hall F4_P4_n RC_Slab Fabrication  0.166E+03  0.612E+00  0.398E+00  0.147E+04
+ F4_hall F4_P4_n RC_Slab Fab->Assmbly  0.118E+02  0.102E+00  0.105E+00  0.185E+03
+ F4_hall F4_P4_n RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_n Total layers ------------  0.178E+03  0.713E+00  0.503E+00  0.166E+04
+  F4_P4_n Roughcast Fabrication  0.612E+01  0.218E-01  0.163E-01  0.474E+02
+  F4_P4_n Roughcast Fab->Assmbly  0.522E+01  0.301E-01  0.338E-01  0.846E+02
+  F4_P4_n Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_P4_n Total layers ------------  0.113E+02  0.519E-01  0.502E-01  0.132E+03
+  F4_P4_n Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_P4_n                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.189E+03   0.765E+00   0.554E+00   0.179E+04
+ 
+ F4_hall F4_fict_3-4 Fictious Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+ F4_hall F4_fict_3-4 Fictious Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+ F4_hall F4_fict_3-4 Fictious Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_fict_3-4 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_fict_3-4 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_fict_3-4                      Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ 
+ F4_hall F4_west_1 CF4mm Fabrication  0.423E+02  0.952E-01  0.468E-01  0.593E+03
+ F4_hall F4_west_1 CF4mm Fab->Assmbly  0.625E+01  0.537E-01  0.541E-01  0.105E+03
+ F4_hall F4_west_1 CF4mm Assmbly->Bui  0.223E+01  0.192E-01  0.198E-01  0.350E+02
+  F4_west_1 Total layers ------------  0.508E+02  0.168E+00  0.121E+00  0.733E+03
+  F4_west_1 Krypton Fabrication  0.662E-01  0.467E-03  0.953E-04  0.140E+01
+  F4_west_1 Krypton Fab->Assmbly  0.761E-01  0.653E-03  0.658E-03  0.127E+01
+  F4_west_1 Krypton Assmbly->Bui  0.205E-01  0.177E-03  0.183E-03  0.322E+00
+  F4_west_1 Total layers ------------  0.163E+00  0.130E-02  0.936E-03  0.300E+01
+  F4_west_1 CF4mm Fabrication  0.423E+02  0.952E-01  0.468E-01  0.593E+03
+  F4_west_1 CF4mm Fab->Assmbly  0.625E+01  0.537E-01  0.541E-01  0.105E+03
+  F4_west_1 CF4mm Assmbly->Bui  0.223E+01  0.192E-01  0.198E-01  0.350E+02
+  F4_west_1 Total layers ------------  0.508E+02  0.168E+00  0.121E+00  0.733E+03
+  F4_west_1 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 PVC_Frame Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 PVC_Frame Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 PVC_Frame Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_1 Cloth_blind Fabrication  0.223E+03  0.154E+01  0.102E+00  0.367E+04
+  F4_west_1 Cloth_blind Fab->Assmbly  0.221E+01  0.189E-01  0.191E-01  0.370E+02
+  F4_west_1 Cloth_blind Assmbly->Bui  0.969E+00  0.836E-02  0.863E-02  0.152E+02
+  F4_west_1 Total layers ------------  0.226E+03  0.157E+01  0.130E+00  0.372E+04
+  F4_west_1 Aluminium Fabrication  0.464E+03  0.323E+01  0.860E+00  0.762E+04
+  F4_west_1 Aluminium Fab->Assmbly  0.315E+01  0.272E-01  0.281E-01  0.494E+02
+  F4_west_1 Aluminium Assmbly->Bui  0.249E+01  0.215E-01  0.222E-01  0.392E+02
+  F4_west_1 Total layers ------------  0.470E+03  0.327E+01  0.911E+00  0.771E+04
+  F4_west_1 Low_e_film Fabrication  0.216E+03  0.145E+01  0.201E+01  0.702E+04
+  F4_west_1 Low_e_film Fab->Assmbly  0.585E+03  0.616E+00  0.303E+01  0.814E+04
+  F4_west_1 Low_e_film Assmbly->Bui  0.323E+01  0.279E-01  0.288E-01  0.507E+02
+  F4_west_1 Total layers ------------  0.804E+03  0.209E+01  0.507E+01  0.152E+05
+  F4_west_1 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.156E+03
+                                  F4_west_1                        Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.160E+04   0.727E+01   0.635E+01   0.283E+05
+ 
+ F4_hall F4_west_2 CF4mm Fabrication  0.423E+02  0.952E-01  0.468E-01  0.593E+03
+ F4_hall F4_west_2 CF4mm Fab->Assmbly  0.625E+01  0.537E-01  0.541E-01  0.105E+03
+ F4_hall F4_west_2 CF4mm Assmbly->Bui  0.223E+01  0.192E-01  0.198E-01  0.350E+02
+  F4_west_2 Total layers ------------  0.508E+02  0.168E+00  0.121E+00  0.733E+03
+  F4_west_2 Krypton Fabrication  0.662E-01  0.467E-03  0.953E-04  0.140E+01
+  F4_west_2 Krypton Fab->Assmbly  0.761E-01  0.653E-03  0.658E-03  0.127E+01
+  F4_west_2 Krypton Assmbly->Bui  0.205E-01  0.177E-03  0.183E-03  0.322E+00
+  F4_west_2 Total layers ------------  0.163E+00  0.130E-02  0.936E-03  0.300E+01
+  F4_west_2 CF4mm Fabrication  0.423E+02  0.952E-01  0.468E-01  0.593E+03
+  F4_west_2 CF4mm Fab->Assmbly  0.625E+01  0.537E-01  0.541E-01  0.105E+03
+  F4_west_2 CF4mm Assmbly->Bui  0.223E+01  0.192E-01  0.198E-01  0.350E+02
+  F4_west_2 Total layers ------------  0.508E+02  0.168E+00  0.121E+00  0.733E+03
+  F4_west_2 Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 PVC_Frame Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 PVC_Frame Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 PVC_Frame Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west_2 Cloth_blind Fabrication  0.223E+03  0.154E+01  0.102E+00  0.367E+04
+  F4_west_2 Cloth_blind Fab->Assmbly  0.221E+01  0.189E-01  0.191E-01  0.370E+02
+  F4_west_2 Cloth_blind Assmbly->Bui  0.969E+00  0.836E-02  0.863E-02  0.152E+02
+  F4_west_2 Total layers ------------  0.226E+03  0.157E+01  0.130E+00  0.372E+04
+  F4_west_2 Aluminium Fabrication  0.464E+03  0.323E+01  0.860E+00  0.762E+04
+  F4_west_2 Aluminium Fab->Assmbly  0.315E+01  0.272E-01  0.281E-01  0.494E+02
+  F4_west_2 Aluminium Assmbly->Bui  0.249E+01  0.215E-01  0.222E-01  0.392E+02
+  F4_west_2 Total layers ------------  0.470E+03  0.327E+01  0.911E+00  0.771E+04
+  F4_west_2 Low_e_film Fabrication  0.216E+03  0.145E+01  0.201E+01  0.702E+04
+  F4_west_2 Low_e_film Fab->Assmbly  0.585E+03  0.616E+00  0.303E+01  0.814E+04
+  F4_west_2 Low_e_film Assmbly->Bui  0.323E+01  0.279E-01  0.288E-01  0.507E+02
+  F4_west_2 Total layers ------------  0.804E+03  0.209E+01  0.507E+01  0.152E+05
+  F4_west_2 Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.156E+03
+                                  F4_west_2                        Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.160E+04   0.727E+01   0.635E+01   0.283E+05
+ 
+ F4_hall F4_west Steel Fabrication  0.295E+03  0.181E+02  0.515E+00  0.495E+04
+ F4_hall F4_west Steel Fab->Assmbly  0.768E+01  0.663E-01  0.684E-01  0.121E+03
+ F4_hall F4_west Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west Total layers ------------  0.303E+03  0.182E+02  0.583E+00  0.507E+04
+  F4_west Plaster_brd Fabrication  0.423E+02  0.273E+00  0.702E-01  0.638E+03
+  F4_west Plaster_brd Fab->Assmbly  0.494E+01  0.426E-01  0.440E-01  0.775E+02
+  F4_west Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west Total layers ------------  0.472E+02  0.315E+00  0.114E+00  0.716E+03
+  F4_west Glasswool Fabrication  0.328E+02  0.211E+00  0.560E-01  0.415E+03
+  F4_west Glasswool Fab->Assmbly  0.710E+01  0.596E-01  0.574E-01  0.115E+03
+  F4_west Glasswool Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west Total layers ------------  0.399E+02  0.270E+00  0.113E+00  0.530E+03
+  F4_west Plaster_brd Fabrication  0.423E+02  0.273E+00  0.702E-01  0.638E+03
+  F4_west Plaster_brd Fab->Assmbly  0.494E+01  0.426E-01  0.440E-01  0.775E+02
+  F4_west Plaster_brd Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west Total layers ------------  0.472E+02  0.315E+00  0.114E+00  0.716E+03
+  F4_west Steel Fabrication  0.295E+03  0.181E+02  0.515E+00  0.495E+04
+  F4_west Steel Fab->Assmbly  0.768E+01  0.663E-01  0.684E-01  0.121E+03
+  F4_west Steel Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_west Total layers ------------  0.303E+03  0.182E+02  0.583E+00  0.507E+04
+  F4_west Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_west                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.740E+03   0.373E+02   0.151E+01   0.121E+05
+ 
+ F4_hall F4_East CF4mm Fabrication  0.220E+03  0.496E+00  0.244E+00  0.309E+04
+ F4_hall F4_East CF4mm Fab->Assmbly  0.326E+02  0.280E+00  0.282E+00  0.546E+03
+ F4_hall F4_East CF4mm Assmbly->Bui  0.116E+02  0.100E+00  0.103E+00  0.182E+03
+  F4_East Total layers ------------  0.265E+03  0.876E+00  0.629E+00  0.382E+04
+  F4_East Krypton Fabrication  0.345E+00  0.243E-02  0.497E-03  0.731E+01
+  F4_East Krypton Fab->Assmbly  0.396E+00  0.340E-02  0.343E-02  0.664E+01
+  F4_East Krypton Assmbly->Bui  0.107E+00  0.922E-03  0.951E-03  0.168E+01
+  F4_East Total layers ------------  0.848E+00  0.676E-02  0.488E-02  0.156E+02
+  F4_East CF4mm Fabrication  0.220E+03  0.496E+00  0.244E+00  0.309E+04
+  F4_East CF4mm Fab->Assmbly  0.326E+02  0.280E+00  0.282E+00  0.546E+03
+  F4_East CF4mm Assmbly->Bui  0.116E+02  0.100E+00  0.103E+00  0.182E+03
+  F4_East Total layers ------------  0.265E+03  0.876E+00  0.629E+00  0.382E+04
+  F4_East Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East PVC_Frame Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East PVC_Frame Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East PVC_Frame Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_East Cloth_blind Fabrication  0.116E+04  0.803E+01  0.532E+00  0.191E+05
+  F4_East Cloth_blind Fab->Assmbly  0.115E+02  0.987E-01  0.994E-01  0.193E+03
+  F4_East Cloth_blind Assmbly->Bui  0.505E+01  0.436E-01  0.450E-01  0.792E+02
+  F4_East Total layers ------------  0.118E+04  0.817E+01  0.676E+00  0.194E+05
+  F4_East Aluminium Fabrication  0.242E+04  0.168E+02  0.448E+01  0.397E+05
+  F4_East Aluminium Fab->Assmbly  0.164E+02  0.142E+00  0.146E+00  0.258E+03
+  F4_East Aluminium Assmbly->Bui  0.130E+02  0.112E+00  0.116E+00  0.204E+03
+  F4_East Total layers ------------  0.245E+04  0.171E+02  0.475E+01  0.402E+05
+  F4_East Low_e_film Fabrication  0.113E+04  0.755E+01  0.105E+02  0.366E+05
+  F4_East Low_e_film Fab->Assmbly  0.305E+04  0.321E+01  0.158E+02  0.424E+05
+  F4_East Low_e_film Assmbly->Bui  0.168E+02  0.145E+00  0.150E+00  0.264E+03
+  F4_East Total layers ------------  0.419E+04  0.109E+02  0.264E+02  0.792E+05
+  F4_East Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.812E+03
+                                  F4_East                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.835E+04   0.379E+02   0.331E+02   0.147E+06
+ 
+ F4_hall F4_rooflight CF4mm Fabrication  0.240E+03  0.539E+00  0.265E+00  0.336E+04
+ F4_hall F4_rooflight CF4mm Fab->Assmbly  0.354E+02  0.304E+00  0.306E+00  0.593E+03
+ F4_hall F4_rooflight CF4mm Assmbly->Bui  0.126E+02  0.109E+00  0.112E+00  0.198E+03
+  F4_rooflight Total layers ------------  0.288E+03  0.952E+00  0.683E+00  0.415E+04
+  F4_rooflight Krypton Fabrication  0.375E+00  0.264E-02  0.539E-03  0.794E+01
+  F4_rooflight Krypton Fab->Assmbly  0.431E+00  0.370E-02  0.372E-02  0.721E+01
+  F4_rooflight Krypton Assmbly->Bui  0.116E+00  0.100E-02  0.103E-02  0.182E+01
+  F4_rooflight Total layers ------------  0.921E+00  0.734E-02  0.530E-02  0.170E+02
+  F4_rooflight CF4mm Fabrication  0.240E+03  0.539E+00  0.265E+00  0.336E+04
+  F4_rooflight CF4mm Fab->Assmbly  0.354E+02  0.304E+00  0.306E+00  0.593E+03
+  F4_rooflight CF4mm Assmbly->Bui  0.126E+02  0.109E+00  0.112E+00  0.198E+03
+  F4_rooflight Total layers ------------  0.288E+03  0.952E+00  0.683E+00  0.415E+04
+  F4_rooflight Alu_spacer Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight Alu_spacer Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight Alu_spacer Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight PVC_Frame Fabrication  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight PVC_Frame Fab->Assmbly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight PVC_Frame Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight Total layers ------------  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_rooflight Cloth_blind Fabrication  0.126E+04  0.872E+01  0.578E+00  0.207E+05
+  F4_rooflight Cloth_blind Fab->Assmbly  0.125E+02  0.107E+00  0.108E+00  0.209E+03
+  F4_rooflight Cloth_blind Assmbly->Bui  0.548E+01  0.473E-01  0.488E-01  0.861E+02
+  F4_rooflight Total layers ------------  0.128E+04  0.887E+01  0.735E+00  0.210E+05
+  F4_rooflight Aluminium Fabrication  0.263E+04  0.183E+02  0.487E+01  0.431E+05
+  F4_rooflight Aluminium Fab->Assmbly  0.178E+02  0.154E+00  0.159E+00  0.280E+03
+  F4_rooflight Aluminium Assmbly->Bui  0.141E+02  0.122E+00  0.126E+00  0.222E+03
+  F4_rooflight Total layers ------------  0.266E+04  0.185E+02  0.515E+01  0.436E+05
+  F4_rooflight Low_e_film Fabrication  0.122E+04  0.820E+01  0.114E+02  0.397E+05
+  F4_rooflight Low_e_film Fab->Assmbly  0.331E+04  0.348E+01  0.172E+02  0.461E+05
+  F4_rooflight Low_e_film Assmbly->Bui  0.183E+02  0.158E+00  0.163E+00  0.287E+03
+  F4_rooflight Total layers ------------  0.455E+04  0.118E+02  0.287E+02  0.861E+05
+  F4_rooflight Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.881E+03
+                                  F4_rooflight                     Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.907E+04   0.412E+02   0.359E+02   0.160E+06
+ 
+ F4_hall F4_roof Veg_earth Fabrication  0.144E+03  0.733E+00  0.639E+00  0.224E+04
+ F4_hall F4_roof Veg_earth Fab->Assmbly  0.766E+03  0.853E+01  0.691E+01  0.105E+05
+ F4_hall F4_roof Veg_earth Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_roof Total layers ------------  0.910E+03  0.926E+01  0.755E+01  0.127E+05
+  F4_roof Bitume_felt Fabrication  0.405E+03  0.250E+01  0.812E+01  0.193E+05
+  F4_roof Bitume_felt Fab->Assmbly  0.430E+02  0.371E+00  0.383E+00  0.675E+03
+  F4_roof Bitume_felt Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_roof Total layers ------------  0.448E+03  0.287E+01  0.850E+01  0.200E+05
+  F4_roof Cellul_glass Fabrication  0.162E+04  0.128E+02  0.728E+01  0.384E+05
+  F4_roof Cellul_glass Fab->Assmbly  0.848E+02  0.711E+00  0.685E+00  0.138E+04
+  F4_roof Cellul_glass Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_roof Total layers ------------  0.170E+04  0.135E+02  0.797E+01  0.398E+05
+  F4_roof RC_Slab Fabrication  0.253E+04  0.932E+01  0.607E+01  0.224E+05
+  F4_roof RC_Slab Fab->Assmbly  0.180E+03  0.155E+01  0.160E+01  0.282E+04
+  F4_roof RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_roof Total layers ------------  0.271E+04  0.109E+02  0.767E+01  0.252E+05
+  F4_roof Roughcast Fabrication  0.933E+02  0.332E+00  0.249E+00  0.722E+03
+  F4_roof Roughcast Fab->Assmbly  0.796E+02  0.459E+00  0.516E+00  0.129E+04
+  F4_roof Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_roof Total layers ------------  0.173E+03  0.791E+00  0.765E+00  0.201E+04
+  F4_roof Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_roof                          Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.595E+04   0.373E+02   0.325E+02   0.997E+05
+ 
+ F4_hall F4_abs_ceil Veg_earth Fabrication  0.889E+02  0.454E+00  0.395E+00  0.139E+04
+ F4_hall F4_abs_ceil Veg_earth Fab->Assmbly  0.474E+03  0.527E+01  0.427E+01  0.647E+04
+ F4_hall F4_abs_ceil Veg_earth Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_abs_ceil Total layers ------------  0.563E+03  0.573E+01  0.467E+01  0.786E+04
+  F4_abs_ceil Bitume_felt Fabrication  0.250E+03  0.155E+01  0.502E+01  0.120E+05
+  F4_abs_ceil Bitume_felt Fab->Assmbly  0.266E+02  0.230E+00  0.237E+00  0.418E+03
+  F4_abs_ceil Bitume_felt Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_abs_ceil Total layers ------------  0.277E+03  0.178E+01  0.526E+01  0.124E+05
+  F4_abs_ceil Cellul_glass Fabrication  0.100E+04  0.794E+01  0.450E+01  0.237E+05
+  F4_abs_ceil Cellul_glass Fab->Assmbly  0.524E+02  0.440E+00  0.424E+00  0.852E+03
+  F4_abs_ceil Cellul_glass Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_abs_ceil Total layers ------------  0.105E+04  0.838E+01  0.493E+01  0.246E+05
+  F4_abs_ceil RC_Slab Fabrication  0.157E+04  0.576E+01  0.375E+01  0.139E+05
+  F4_abs_ceil RC_Slab Fab->Assmbly  0.111E+03  0.959E+00  0.989E+00  0.174E+04
+  F4_abs_ceil RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_abs_ceil Total layers ------------  0.168E+04  0.672E+01  0.474E+01  0.156E+05
+  F4_abs_ceil Roughcast Fabrication  0.577E+02  0.205E+00  0.154E+00  0.446E+03
+  F4_abs_ceil Roughcast Fab->Assmbly  0.492E+02  0.284E+00  0.319E+00  0.797E+03
+  F4_abs_ceil Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  F4_abs_ceil Total layers ------------  0.107E+03  0.489E+00  0.473E+00  0.124E+04
+  F4_abs_ceil Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  F4_abs_ceil                      Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.368E+04   0.231E+02   0.201E+02   0.617E+05
+ 
+ F4_hall Opaque_roof Veg_earth Fabrication  0.599E+02  0.306E+00  0.266E+00  0.934E+03
+ F4_hall Opaque_roof Veg_earth Fab->Assmbly  0.319E+03  0.355E+01  0.288E+01  0.436E+04
+ F4_hall Opaque_roof Veg_earth Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  Opaque_roof Total layers ------------  0.379E+03  0.386E+01  0.315E+01  0.529E+04
+  Opaque_roof Bitume_felt Fabrication  0.169E+03  0.104E+01  0.338E+01  0.806E+04
+  Opaque_roof Bitume_felt Fab->Assmbly  0.179E+02  0.155E+00  0.160E+00  0.281E+03
+  Opaque_roof Bitume_felt Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  Opaque_roof Total layers ------------  0.187E+03  0.120E+01  0.354E+01  0.834E+04
+  Opaque_roof Cellul_glass Fabrication  0.675E+03  0.535E+01  0.304E+01  0.160E+05
+  Opaque_roof Cellul_glass Fab->Assmbly  0.353E+02  0.296E+00  0.286E+00  0.574E+03
+  Opaque_roof Cellul_glass Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  Opaque_roof Total layers ------------  0.710E+03  0.565E+01  0.332E+01  0.166E+05
+  Opaque_roof RC_Slab Fabrication  0.106E+04  0.388E+01  0.253E+01  0.935E+04
+  Opaque_roof RC_Slab Fab->Assmbly  0.749E+02  0.646E+00  0.667E+00  0.118E+04
+  Opaque_roof RC_Slab Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  Opaque_roof Total layers ------------  0.113E+04  0.453E+01  0.320E+01  0.105E+05
+  Opaque_roof Roughcast Fabrication  0.389E+02  0.138E+00  0.104E+00  0.301E+03
+  Opaque_roof Roughcast Fab->Assmbly  0.332E+02  0.191E+00  0.215E+00  0.537E+03
+  Opaque_roof Roughcast Assmbly->Bui  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+  Opaque_roof Total layers ------------  0.721E+02  0.330E+00  0.319E+00  0.838E+03
+  Opaque_roof Whole compo. MLC assembly  0.000E+00  0.000E+00  0.000E+00  0.000E+00
+                                  Opaque_roof                      Whole compo.                     Assmbly buil                      0.000E+00   0.000E+00   0.000E+00   0.000E+00
+ F4_hall Tot.surface= ----------- -----------  0.248E+04   0.156E+02   0.135E+02   0.416E+05
+ 
+ F4_hall     Total Zone = -------------------------   0.436E+05   0.476E+03   0.173E+03   0.720E+06
+ 
+                                                         GWP    |    AP     |   POCP    |   NRE    |
+                                                         [kg]   |    [kg]   |   [kg]    |   [MJ]   |
+ Total project (absolute value) = -----------------   0.436E+05   0.476E+03   0.173E+03   0.720E+06
+ 
+                                                         GWP    |    AP     |   POCP    |   NRE    |
+                                                       [kg/m2]* |  [kg/m2]* |  [kg/m2]* | [MJ/m2]* |
+ Total project (relative value) = -----------------   0.518E+03   0.565E+01   0.206E+01   0.856E+04
+ 
+ * per square meter of floor area of selected zone(s) =      84.2
+ 

@@ -1,0 +1,1948 @@
+Synopsis
+ 
+Synopsis of model Multi-story Car Park with Emtec PV roof defined in
+carpark_elec.cfg generated on Tue Feb 22 16:19:05 2022. Associated notes are
+in ../doc/carpark.log
+ 
+Location latitude   55.90 longitude difference  -4.10 (from local time
+meridian (east +ve). Simulations year 2007 with Weekends occuring on Saturday
+and Sunday.
+The Site exposure is typical city centre and the ground reflectance is 0.20.
+ 
+Weather file: Glasgow-Abbotsinch Scotland GB in
+../dbs/GBR_Glasgow-Abbotsinch-TRY with hour-centred solar data.
+ annual weather         : ../dbs/GBR_Glasgow-Abbotsinch-TRY
+Calculated ground temperature at depth                                                                                      
+  0.5 m: 5.7139 3.9296 3.4440 3.8652 6.2742 8.9723 11.511 13.349 13.885 13.022 10.942 8.3199
+  1.0 m: 6.3469 4.5672 3.9323 4.1657 6.1338 8.5241 10.883 12.707 13.408 12.831 11.099 8.7722
+  1.5 m: 6.8784 5.1399 4.4046 4.4899 6.0804 8.1855 10.357 12.133 12.945 12.598 11.167 9.1148
+  2.0 m: 7.3180 5.6463 4.8502 4.8214 6.0930 7.9388 9.9242 11.626 12.506 12.341 11.168 9.3652
+  2.5 m: 7.6761 6.0882 5.2621 5.1480 6.1541 7.7677 9.5731 11.186 12.098 12.074 11.118 9.5399
+  3.0 m: 7.9631 6.4689 5.6366 5.4610 6.2489 7.6573 9.2929 10.807 11.727 11.808 11.033 9.6535
+  3.5 m: 8.1896 6.7935 5.9724 5.7546 6.3655 7.5948 9.0731 10.485 11.392 11.550 10.925 9.7189
+  4.0 m: 8.3651 7.0673 6.2700 6.0252 6.4946 7.5691 8.9039 10.215 11.095 11.306 10.803 9.7472
+  4.5 m: 8.4984 7.2964 6.5312 6.2713 6.6289 7.5708 8.7764 9.9888 10.834 11.080 10.674 9.7477
+  5.0 m: 8.5975 7.4865 6.7585 6.4925 6.7631 7.5922 8.6826 9.8021 10.606 10.873 10.545 9.7283
+  5.5 m: 8.6692 7.6432 6.9549 6.6895 6.8933 7.6271 8.6158 9.6487 10.409 10.685 10.418 9.6951
+  6.0 m: 8.7194 7.7716 7.1237 6.8636 7.0170 7.6706 8.5700 9.5234 10.239 10.517 10.298 9.6530
+  6.5 m: 8.7529 7.8764 7.2683 7.0165 7.1324 7.7190 8.5403 9.4215 10.093 10.367 10.185 9.6059
+  7.0 m: 8.7738 7.9617 7.3917 7.1504 7.2389 7.7693 8.5228 9.3389 9.9685 10.235 10.081 9.5566
+  7.5 m: 8.7854 8.0311 7.4970 7.2671 7.3361 7.8196 8.5142 9.2720 9.8619 10.118 9.9853 9.5072
+  8.0 m: 8.7903 8.0876 7.5869 7.3689 7.4241 7.8684 8.5119 9.2177 9.7708 10.015 9.8987 9.4592
+  8.5 m: 8.7906 8.1337 7.6638 7.4575 7.5034 7.9147 8.5140 9.1736 9.6927 9.9249 9.8206 9.4136
+  9.0 m: 8.7879 8.1717 7.7298 7.5349 7.5746 7.9580 8.5188 9.1374 9.6256 9.8455 9.7503 9.3708
+  9.5 m: 8.7832 8.2033 7.7867 7.6025 7.6383 7.9981 8.5252 9.1074 9.5676 9.7757 9.6874 9.3313
+ 10.0 m: 8.7776 8.2298 7.8362 7.6620 7.6953 8.0348 8.5325 9.0824 9.5172 9.7141 9.6311 9.2950
+ 
+An Integrated Performance View is incomplete or missing.
+ 
+Temporal data is available for this model.
+ 
+ Temporal entities currently used...
+  ________________________________________
+  |temporal    |generic     |associated
+  |entity name |type        |with   zone &     surface
+ 1 meas_elec    ELECPWR       warden          ALL
+ 
+ 
+Databases associated with the model:
+ standard pressure distr: pressc.db1
+ standard materials     : material.db4.a
+ constructions          :  ../dbs/carpark.constrdb
+ standard plant comp    : plantc.db1
+ standard event profiles: profiles.db2.a
+ standard optical prop  : optics.db2
+ standard UK NCM data   : SBEM.db1
+ standard predefined obj: predefined.db1
+ standard mould isopleth: mould.db1
+ ____________________________________________________________
+ 
+ Special materials file : ../nets/carpark_PV.spm
+  Details of special materials in the model:
+  Type  | Number of entries
+     1  |        13
+ 
+ No. Label            Zone         Surface      Construction         Node  Type  Num Data   Misc.
+   1 tallmax_72cell   PV_array     pv_e1_pnl    PV_constr              3   Opq    13        n.a.
+   2 tallmax_e2       PV_array     pv_e2_pnl    PV_constr              3   Opq    13        n.a.
+   3 tallmax_e3       PV_array     pv_e3_pnl    PV_constr              3   Opq    13        n.a.
+   4 tallmax_w1       PV_array     pv_w1_pnl    PV_constr              3   Opq    13        n.a.
+   5 tallmax_w2       PV_array     pv_w2_pnl    PV_constr              3   Opq    13        n.a.
+   6 tallmax_m1       PV_array     pv_m1_cov    PV_constr              3   Opq    13        n.a.
+   7 tallmax_m2       PV_array     pv_m2_pnl    PV_constr              3   Opq    13        n.a.
+   8 tallmax_m3       PV_array     pv_m3_pnl    PV_constr              3   Opq    13        n.a.
+   9 tallmax_m4       PV_array     pv_m4_pnl    PV_constr              3   Opq    13        n.a.
+  10 tallmax_m5       PV_array     pv_m5_pnl    PV_constr              3   Opq    13        n.a.
+  11 tallmax_m6       PV_array     pv_m6_pnl    PV_constr              3   Opq    13        n.a.
+  12 tallmax_m7       PV_array     pv_m7_pnl    PV_constr              3   Opq    13        n.a.
+  13 tallmax_m8       PV_array     pv_m8_pnl    PV_constr              3   Opq    13        n.a.
+ 
+ 
+ ____________________________________________________________
+ 
+ Electrical network file: ../nets/carpark_PVa_with_demands
+ 
+ ____________________________________________________________
+ 
+ID Zone         Volume|          Surface
+   Name         m^3   | No. Opaque  Transp  ~Floor
+ 1 NE_stair     1041.0  39   844.1    14.0    30.0  NW_stair is the access stair adj Duke Street NE
+ 2 SE_stair     1041.0  39   844.1    14.0    30.0  SE_stair is the access stair south east corner
+ 3 SW_lift_st   2602.6  46  1169.8   194.7    75.0  SE_stair is the access stair south east corner
+ 4 ramps        8816.2  50   290.0  2661.2   290.0  ramps are the up and down vehicle ramps
+ 5 warden        342.0   7   339.2    15.6    90.0  warden is the staff office and toilets
+ 6 b2_north     8208.2  20  4586.0   760.0  2160.0  b2_north adjacent to Duke street basement 2
+ 7 b2_south     5384.7  17  3031.2   502.0  1417.0  b2_south is car park entry and south area with charing sta
+ 8 b1_north     8208.2  20  4586.0   760.0  2160.0  b1_north north portion of level b1
+ 9 g_north      8208.2  20  4378.9   967.1  2160.0  g_north street level north portion
+10 1_north      8208.2  20  4378.9   967.1  2160.0  1_north is level 1 north section
+11 2_north      8208.2  20  4378.9   967.1  2160.0  2_north is level 2 north portion
+12 3_north      8208.2  20  4378.9   967.1  2160.0  3_north is level 3 north area
+13 4_north      8208.2  20  4378.9   967.1  2160.0  4_north is level 4 north area
+14 5_north      8208.2  20  4378.9   967.1  2160.0  5_north is level 5 north area
+15 b1_south     5726.7  15  3207.8   505.4  1507.0  b1_south is basement level 1 south portion
+16 g_south      5726.7  15  3139.4   573.8  1507.0  g_south is ground level south area
+17 1_south      5726.7  15  3139.4   573.8  1507.0  1_south level 1 south area
+18 2_south      5726.7  15  3139.4   573.8  1507.0  2_south is level 2 south portion
+19 3_south      5726.7  15  3139.4   573.8  1507.0  3_south is level 3 south portion
+20 4_south      5726.7  15  3139.4   573.8  1507.0  4_south is level 4 south portion
+21 5_south      5726.7  15  3139.4   573.8  1507.0  5_south is level 5 south portion
+22 ground      39737.3  46 23795.7     0.0  9639.0  ground is the form of retaining walls and street
+23 PV_array      280.2  32  1019.3   933.8     0.0  5_south is level 5 south portion
+   all        164997.  541  88823.  15606.  39400.
+ 
+ 
+ Zone NE_stair ( 1) is composed of 39 surfaces and 44 vertices.
+ It encloses a volume of 1040.m^3 of space, with a total surface
+ area of 858.m^2 & approx floor area of 30.0m^2
+ NW_stair is the access stair adj Duke Street NE
+ There is 299.90m2 of exposed surface area, 269.90m2 of which is vertical.
+ Facade opaque is 255.86m2 &  852.9 % of floor area & average U of 3.210 & UA of 821.35.
+Flat roof is 100.00 % of floor area & average U of 3.535 & UA of 106.06.
+ Facade glazing is 14.040m2 &  46.8 % of floor &   5.2 % facade with average U of 5.691 & UA of 79.903
+ Opaque partitions:ceiling:floor 558.20m2.
+ 
+ A summary of the surfaces in NE_stair( 1) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  28.5      0.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:ground
+  2  15.2    270.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:b2_north
+  3  28.5    180.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:b2_north
+  4  15.2     90.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:b2_north
+  5  30.0      0.  90. Roof         OPAQUE   CEIL -        -        concrete_slab            ||< external
+  6  30.0      0. -90. Floor        OPAQUE   FLOR -        -        concrete_slab            ||< Floor:ground
+  7  15.2     90.   0. East_b1      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:b1_north
+  8  15.2     90.   0. East_0       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:g_north
+  9  15.2     90.   0. East_1       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:1_north
+ 10  15.2     90.   0. East_2       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:2_north
+ 11  15.2     90.   0. East_3       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:3_north
+ 12  15.2     90.   0. East_4       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:4_north
+ 13  15.2     90.   0. East_5       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:5_north
+ 14  17.2     90.   0. East_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 15  28.5      0.   0. Nor_b1       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b1:ground
+ 16  28.5      0.   0. Nor_0        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 17  28.5    360.   0. Nor_1        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 18  28.5      0.   0. Nor_2        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 19  28.5      0.   0. Nor_3        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 20  28.5      0.   0. Nor_4        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 21  28.5      0.   0. Nor_5        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 22  32.3      0.   0. Nor_6        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 23  15.2    270.   0. West_b1      OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:b1_north
+ 24  15.2    270.   0. West_0       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:g_north
+ 25  15.2    270.   0. West_1       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:1_north
+ 26  15.2    270.   0. West_2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:2_north
+ 27  15.2    270.   0. West_3       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:3_north
+ 28  15.2    270.   0. West_4       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:4_north
+ 29  15.2    270.   0. West_5       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:5_north
+ 30  3.16    270.   0. West_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 31  28.5    180.   0. South_b1     OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:b1_north
+ 32  28.5    180.   0. South_0      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:g_north
+ 33  28.5    180.   0. South_1      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:1_north
+ 34  28.5    180.   0. South_2      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:2_north
+ 35  28.5    180.   0. South_3      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:3_north
+ 36  28.5    180.   0. South_4      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:4_north
+ 37  28.5    180.   0. South_5      OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:5_north
+ 38  32.3    180.   0. South_6      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 39  14.0    270.   0. stair_glz    SCF8783_ VERT C-WINDOW CLOSED   single_glaz              ||< external
+ 
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ 
+ Air schedule notes:
+The zone assume 1 ach in stair control imposed on air movement.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Lights at 5Wm2 and no occupants or small power power. Initial period
+of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone SE_stair ( 2) is composed of 39 surfaces and 44 vertices.
+ It encloses a volume of 1040.m^3 of space, with a total surface
+ area of 858.m^2 & approx floor area of 30.0m^2
+ SE_stair is the access stair south east corner
+ There is 328.40m2 of exposed surface area, 298.40m2 of which is vertical.
+ Facade opaque is 284.36m2 &  947.9 % of floor area & average U of 3.210 & UA of 912.85.
+Flat roof is 100.00 % of floor area & average U of 3.535 & UA of 106.06.
+ Facade glazing is 14.040m2 &  46.8 % of floor &   4.7 % facade with average U of 5.691 & UA of 79.902
+ Opaque partitions:ceiling:floor 501.20m2.
+Ground contact is 95.000 % of floor area & average U of 3.210 & perimeter 0.00
+ 
+ A summary of the surfaces in SE_stair( 2) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  28.5      0.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:b2_south
+  2  15.2    270.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:b2_south
+  3  28.5    180.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< ground profile  1
+  4  15.2     90.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:b2_south
+  5  30.0      0.  90. Roof         OPAQUE   CEIL -        -        concrete_slab            ||< external
+  6  30.0      0. -90. Floor        OPAQUE   FLOR -        -        concrete_slab            ||< Floor:ground
+  7  15.2     90.   0. East_b1      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:b1_south
+  8  15.2     90.   0. East_0       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:g_south
+  9  15.2     90.   0. East_1       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:1_south
+ 10  15.2     90.   0. East_2       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:2_south
+ 11  15.2     90.   0. East_3       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:3_south
+ 12  15.2     90.   0. East_4       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:4_south
+ 13  15.2     90.   0. East_5       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:5_south
+ 14  17.2     90.   0. East_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 15  28.5    360.   0. Nor_b1       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:b1_south
+ 16  28.5      0.   0. Nor_0        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:g_south
+ 17  28.5      0.   0. Nor_1        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:1_south
+ 18  28.5      0.   0. Nor_2        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:2_south
+ 19  28.5      0.   0. Nor_3        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:3_south
+ 20  28.5      0.   0. Nor_4        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:4_south
+ 21  28.5    360.   0. Nor_5        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:5_south
+ 22  32.3    360.   0. Nor_6        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 23  15.2    270.   0. West_b1      OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:b1_south
+ 24  15.2    270.   0. West_0       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:g_south
+ 25  15.2    270.   0. West_1       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:1_south
+ 26  15.2    270.   0. West_2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:2_south
+ 27  15.2    270.   0. West_3       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:3_south
+ 28  15.2    270.   0. West_4       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:4_south
+ 29  15.2    270.   0. West_5       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:5_south
+ 30  3.16    270.   0. West_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 31  28.5    180.   0. South_b1     OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 32  28.5    180.   0. South_0      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 33  28.5    180.   0. South_1      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 34  28.5    180.   0. South_2      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 35  28.5    180.   0. South_3      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 36  28.5    180.   0. South_4      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 37  28.5    180.   0. South_5      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 38  32.3    180.   0. South_6      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 39  14.0    270.   0. glaze        SCF8783_ VERT C-WINDOW CLOSED   single_glaz              ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+5 14 22 30 31 32 33 34 35 36 37 38 39
+ Insolation sources (all applicable):
+glaze
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    47.0     0.0    34.8     7.0     4.0     0.3     0.0     0.0 1.00 se_st_rf concrete_slab
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone NE_stair
+ 
+ ____________________________________________________________
+ 
+ Zone SW_lift_st ( 3) is composed of 46 surfaces and 72 vertices.
+ It encloses a volume of 2600.m^3 of space, with a total surface
+ area of 1360.m^2 & approx floor area of 75.0m^2
+ SE_stair is the access stair south east corner
+ There is 624.50m2 of exposed surface area, 549.50m2 of which is vertical.
+ Facade opaque is 354.78m2 &  473.0 % of floor area & average U of 3.210 & UA of 1138.9.
+Flat roof is 100.00 % of floor area & average U of 3.535 & UA of 265.15.
+ Facade glazing is 194.72m2 & 259.6 % of floor &  35.4 % facade with average U of 5.691 & UA of 1108.2
+ Opaque partitions:ceiling:floor 740.00m2.
+ 
+ A summary of the surfaces in SW_lift_st( 3) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  28.5      0.   0. Nor_b2       OPAQUE   VERT WALL     -        stair_block_wl           ||< Nor_b2_lft:b2_south
+  2  38.0    270.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:ground
+  3  28.5    180.  -0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:ground
+  4  38.0     90.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:b2_south
+  5  75.0      0.  90. Roof         OPAQUE   CEIL -        -        concrete_slab            ||< external
+  6  75.0      0. -90. Floor        OPAQUE   FLOR -        -        concrete_slab            ||< Floor_lift:ground
+  7  38.0     90.   0. East_b1      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:b1_south
+  8  38.0     90.   0. East_0       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:g_south
+  9  38.0     90.   0. East_1       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:1_south
+ 10  38.0     90.   0. East_2       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:2_south
+ 11  38.0     90.   0. East_3       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:3_south
+ 12  38.0     90.   0. East_4       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:4_south
+ 13  38.0     90.   0. East_5       OPAQUE   VERT -        -        stair_block_wl           ||< East_b2_lft:5_south
+ 14  5.56     90.   0. East_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 15  28.5      0.   0. Nor_b1       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:b1_south
+ 16  28.5      0.   0. Nor_0        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:g_south
+ 17  28.5      0.   0. Nor_1        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:1_south
+ 18  28.5      0.   0. Nor_2        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:2_south
+ 19  28.5      0.   0. Nor_3        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:3_south
+ 20  28.5      0.   0. Nor_4        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:4_south
+ 21  28.5      0.   0. Nor_5        OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2_lft:5_south
+ 22  32.3      0.   0. Nor_6        OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 23  38.0    270.   0. West_b1      OPAQUE   VERT -        -        stair_block_wl           ||< West_b1:ground
+ 24  5.36    270.   0. West_0       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 25  38.0    270.   0. West_1       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 26  38.0    270.   0. West_2       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 27  38.0    270.   0. West_3       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 28  38.0    270.   0. West_4       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 29  38.0    270.   0. West_5       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 30  43.0    270.   0. West_6       OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 31  28.5    180.  -0. South_b1     OPAQUE   VERT -        -        stair_block_wl           ||< South_b1:ground
+ 32  4.36    180.  -0. South_0      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 33  8.40    180.  -0. South_1      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 34  8.40    180.  -0. South_2      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 35  8.40    180.  -0. South_3      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 36  8.40    180.  -0. South_4      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 37  8.40    180.  -0. South_5      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 38  32.3    180.  -0. South_6      OPAQUE   VERT -        -        stair_block_wl           ||< external
+ 39  32.6    270.   0. glazing      SCF8783_ VERT C-WINDOW CLOSED   single_glaz              ||< external
+ 40  24.1    180.  -0. s_glazing    SCF8783_ VERT C-WINDOW SED      single_glaz              ||< external
+ 41  37.4     90.   0. roof_acc_gl  SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 42  20.1    180.   0. sou_5_glz    SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 43  20.1    180.   0. sou_4_glz    SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 44  20.1    180.   0. sou_3_glz    SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 45  20.1    180.   0. sou_2_glz    SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 46  20.1    180.   0. sou_1_glz    SCF8783_ VERT C-WINDOW ED       single_glaz              ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+5 14 22 24 25 26 27 28 29 30 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+ Insolation sources (all applicable):
+39 40 41 42 43 44 45 46
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3     0.0    10.2    30.4     7.5     0.2     4.0     0.0     0.0 1.00 north_face concrete_screen
+  4     0.0    -0.0    34.8     7.5    10.0     0.3     0.0     0.0 1.00 stair_rf concrete_slab
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone NE_stair
+ 
+ ____________________________________________________________
+ 
+ Zone ramps ( 4) is composed of 50 surfaces and 54 vertices.
+ It encloses a volume of 8820.m^3 of space, with a total surface
+ area of 2950.m^2 & approx floor area of 290.m^2
+ ramps are the up and down vehicle ramps
+ There is 290.00m2 of exposed surface area.
+Skylights are 100.00 % of floor area & average U of 7.133 & UA of 2068.5
+ Opaque partitions:ceiling:floor 290.00m2 & trasparent partitions:ceiling:floor 2371.2m2.
+ 
+ A summary of the surfaces in ramps( 4) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  290.      0.  90. Top-7        SC_ficti CEIL -        -        fictitious               ||< external
+  2  290.      0. -90. Base-8       OPAQUE   FLOR -        -        concrete_slab            ||< Base-8:ground
+  3  55.1    270.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< b2_slice_und:b2_north
+  4  55.1    270.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< b2_slice_w:b2_north
+  5  55.1    270.   0. b1_slice_und SC_ficti VERT -        -        fictitious               ||< b2_slice_und:b1_north
+  6  55.1    270.   0. b1_slice_w   SC_ficti VERT -        -        fictitious               ||< b2_slice_w:b1_north
+  7  55.1    270.   0. g_slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:g_north
+  8  55.1    270.   0. g_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:g_north
+  9  55.1    270.   0. 1_slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:1_north
+ 10  55.1    270.   0. 1_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:1_north
+ 11  55.1    270.   0. 2+slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:2_north
+ 12  55.1    270.   0. 2_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:2_north
+ 13  55.1    270.   0. 3_slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:3_north
+ 14  55.1    270.   0. 3_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:3_north
+ 15  55.1    270.   0. 4_slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:4_north
+ 16  55.1    270.   0. 4_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:4_north
+ 17  55.1    270.   0. 5_slice_und  SC_ficti VERT -        -        fictitious               ||< b2_slice_und:5_north
+ 18  55.1    270.   0. 5_slice_w    SC_ficti VERT -        -        fictitious               ||< b2_slice_w:5_north
+ 19  38.0      0.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< b2_north:b2_north
+ 20  38.0      0.   0. b1_north     SC_ficti VERT -        -        fictitious               ||< b2_north:b1_north
+ 21  38.0      0.   0. g_north      SC_ficti VERT -        -        fictitious               ||< b2_north:g_north
+ 22  38.0      0.   0. 1_north      SC_ficti VERT -        -        fictitious               ||< b2_north:1_north
+ 23  38.0      0.   0. 2_north      SC_ficti VERT -        -        fictitious               ||< b2_north:2_north
+ 24  38.0      0.   0. 3_north      SC_ficti VERT -        -        fictitious               ||< b2_north:3_north
+ 25  38.0      0.   0. 4_north      SC_ficti VERT -        -        fictitious               ||< b2_north:4_north
+ 26  38.0      0.   0. 5_north      SC_ficti VERT -        -        fictitious               ||< b2_north:5_north
+ 27  38.0    180.   0. b2_south     SC_ficti VERT -        -        fictitious               ||< to_ramp:b2_south
+ 28  38.0    180.   0. b1_south     SC_ficti VERT -        -        fictitious               ||< to_ramp:b1_south
+ 29  38.0    180.   0. g_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:g_south
+ 30  38.0    180.   0. 1_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:1_south
+ 31  38.0    180.   0. 2_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:2_south
+ 32  38.0    180.   0. 3_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:3_south
+ 33  38.0    180.   0. 4_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:4_south
+ 34  38.0    180.   0. 5_south      SC_ficti VERT -        -        fictitious               ||< to_ramp:5_south
+ 35  55.1     90.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< b2_slice_u:b2_north
+ 36  55.1     90.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< b2_down:b2_north
+ 37  55.1     90.   0. b1_slice_u   SC_ficti VERT -        -        fictitious               ||< b2_slice_u:b1_north
+ 38  55.1     90.   0. b1_down      SC_ficti VERT -        -        fictitious               ||< b2_down:b1_north
+ 39  55.1     90.   0. g_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:g_north
+ 40  55.1     90.   0. g_down       SC_ficti VERT -        -        fictitious               ||< b2_down:g_north
+ 41  55.1     90.   0. 1_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:1_north
+ 42  55.1     90.   0. 1_down       SC_ficti VERT -        -        fictitious               ||< b2_down:1_north
+ 43  55.1     90.   0. 2_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:2_north
+ 44  55.1     90.   0. 2_down       SC_ficti VERT -        -        fictitious               ||< b2_down:2_north
+ 45  55.1     90.   0. 3_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:3_north
+ 46  55.1     90.   0. 3_down       SC_ficti VERT -        -        fictitious               ||< b2_down:3_north
+ 47  55.1     90.   0. 4_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:4_north
+ 48  55.1     90.   0. 4_down       SC_ficti VERT -        -        fictitious               ||< b2_down:4_north
+ 49  55.1     90.   0. 5_slice_u    SC_ficti VERT -        -        fictitious               ||< b2_slice_u:5_north
+ 50  55.1     90.   0. 5_down       SC_ficti VERT -        -        fictitious               ||< b2_down:5_north
+ 
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ 
+visual type name    composition        visual type name    composition
+ vis poly  b2_ramp_up concrete_slab    vis poly  b2_ramp_dn concrete_slab
+ vis poly  b1_ramp_up concrete_slab    vis poly  b1_ramp_dn concrete_slab
+ vis poly  g_ramp_up  concrete_slab    vis poly  g_ramp_dn concrete_slab
+ vis poly  1_ramp_up  concrete_slab    vis poly  1_ramp_dn concrete_slab
+ vis poly  2_ramp_up  concrete_slab    vis poly  2_ramp_dn concrete_slab
+ vis poly  3_ramp_up  concrete_slab    vis poly  3_ramp_dn concrete_slab
+ vis poly  4_ramp_up  concrete_slab    vis poly  4_ramp_dn concrete_slab
+ vis poly  5_ramp_up  concrete_slab    vis poly  5_ramp_dn concrete_slab
+ 
+ 
+ 
+ Air schedule notes:
+The zone assume 2 ach infiltration in parking deck.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Lights at 5Wm2 and no occupants or small power power. Initial period
+of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone warden ( 5) is composed of 7 surfaces and 12 vertices.
+ It encloses a volume of 342.m^3 of space, with a total surface
+ area of 355.m^2 & approx floor area of 90.0m^2
+ warden is the staff office and toilets
+ There is 87.400m2 of exposed surface area, 87.400m2 of which is vertical.
+ Facade opaque is 87.400m2 &   97.1 % of floor area & average U of 3.210 & UA of 280.57.
+ Opaque partitions:ceiling:floor 161.76m2 & trasparent partitions:ceiling:floor 15.640m2.
+ 
+ A summary of the surfaces in warden( 5) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  3.36    360.   0. frame        OPAQUE   VERT -        -        insul_frame              ||< frame:b2_south
+  2  68.4    270.   0. Wall-2       OPAQUE   VERT -        -        stair_block_wl           ||< Wall-2:b2_south
+  3  19.0    180.   0. Wall-3       OPAQUE   VERT -        -        stair_block_wl           ||< external
+  4  68.4     90.   0. Wall-4       OPAQUE   VERT -        -        stair_block_wl           ||< external
+  5  90.0      0.  90. Top-5        OPAQUE   CEIL -        -        concrete_slab            ||< identical environment
+  6  90.0      0. -90. Base-6       OPAQUE   FLOR -        -        concrete_slab            ||< Base-6:ground
+  7  15.6      0.   0. glazing      DCF7671_ VERT C-WINDOW CLOSED   dbl_glz                  ||< glazing:b2_south
+ 
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ 
+ Air schedule notes:
+The zone has no infiltration or ventilation from other zones in the model and no
+control imposed on air movement.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Nothing happens in this zone in terms of occupants lights and small
+power. Initial period of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone b2_north ( 6) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ b2_north adjacent to Duke street basement 2
+ There is 304.00m2 of exposed surface area, 304.00m2 of which is vertical.
+ Facade glazing is 304.00m2 &  14.1 % of floor & 100.0 % facade with average U of 5.875 & UA of 1786.1
+ Opaque partitions:ceiling:floor 4586.0m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in b2_north( 6) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< foundation:ground
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< b2_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< b2_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< b2_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< b2_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< b2_down:ramps
+ 10  28.5      0.   0. fac_north_a  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_a:ground
+ 11  179.    360.   0. fac_north_b  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_b:ground
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:b2_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:b2_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:b1_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_west exit fac_east_b fac_east_c fac_fic_d fac_east_e
+ Insolation sources (all applicable):
+fac_west exit fac_east_b fac_east_c fac_fic_d fac_east_e
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_1a     steel_struc      vis 1rot  col_5b steel_struc
+ vis 1rot  col_1b     steel_struc      vis 1rot  col_3c steel_struc
+ vis 1rot  col_1c     steel_struc      vis 1rot  col_4c steel_struc
+ vis 1rot  col_1d     steel_struc      vis 1rot  col_5c steel_struc
+ vis 1rot  col_1e     steel_struc      vis 1rot  col_2g steel_struc
+ vis 1rot  col_1f     steel_struc      vis 1rot  col_3g steel_struc
+ vis 1rot  col_1g     steel_struc      vis 1rot  col_4g steel_struc
+ vis 1rot  col_2a     steel_struc      vis 1rot  col_5g steel_struc
+ vis 1rot  col_3a     steel_struc      vis 1rot  col_2d steel_struc
+ vis 1rot  col_4a     steel_struc      vis 1rot  col_2e steel_struc
+ vis 1rot  col_5a     steel_struc      vis 1rot  col_3f steel_struc
+ vis 1rot  col_3b     steel_struc      vis 1rot  col_4f steel_struc
+ vis 1rot  col_4b     steel_struc      vis 1rot  col_5f steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ 
+ Air schedule notes:
+The zone assume 2 ach infiltration in parking deck.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Lights at 5Wm2 and no occupants or small power power. Initial period
+of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone b2_south ( 7) is composed of 17 surfaces and 38 vertices.
+ It encloses a volume of 5380.m^3 of space, with a total surface
+ area of 3530.m^2 & approx floor area of 1420.m^2
+ b2_south is car park entry and south area with charing sta
+ There is 250.80m2 of exposed surface area, 250.80m2 of which is vertical.
+ Facade glazing is 250.80m2 &  17.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 1473.6
+ Opaque partitions:ceiling:floor 1614.2m2 & trasparent partitions:ceiling:floor 251.24m2.
+ 
+ A summary of the surfaces in b2_south( 7) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1420.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< foundation:ground
+  2  68.4     90.   0. Wall-2       OPAQUE   VERT -        -        stair_block_wl           ||< Wall-2:warden
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_b2:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:b2_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:b2_north
+ 10  1420.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< identical environment
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< b2_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  9.50    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. entrance     SC_ficti VERT -        -        fictitious               ||< external
+ 16  3.36    180.   0. frame        OPAQUE   VERT -        -        insul_frame              ||< frame:warden
+ 17  15.6    180.   0. glazing      DCF7671_ VERT C-WINDOW CLOSED   dbl_glz                  ||< glazing:warden
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_west fac_south_a fac_south_b entrance
+ Insolation sources (all applicable):
+fac_west fac_south_a fac_south_b entrance
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  col_9c steel_struc
+ vis 1rot  col_6b     steel_struc      vis 1rot  col_7d steel_struc
+ vis 1rot  col_6c     steel_struc      vis 1rot  col_8d steel_struc
+ vis 1rot  col_6d     steel_struc      vis 1rot  col_9d steel_struc
+ vis 1rot  col_6e     steel_struc      vis 1rot  col_7e steel_struc
+ vis 1rot  col_6f     steel_struc      vis 1rot  col_8e steel_struc
+ vis 1rot  col_7a     steel_struc      vis 1rot  col_9e steel_struc
+ vis 1rot  col_8a     steel_struc      vis 1rot  col_7f steel_struc
+ vis 1rot  col_9a     steel_struc      vis 1rot  col_8f steel_struc
+ vis 1rot  col_7b     steel_struc      vis 1rot  col_9f steel_struc
+ vis 1rot  col_8b     steel_struc      vis 1rot  col_6g steel_struc
+ vis 1rot  col_9b     steel_struc      vis 1rot  col_7g steel_struc
+ vis 1rot  col_7c     steel_struc      vis 1rot  col_8g steel_struc
+ vis 1rot  col_8c     steel_struc      vis 1rot  col_9g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ 
+ Air schedule notes:
+The zone assume 2 ach infiltration in parking deck.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Lights at 5Wm2 and no occupants or small power power. Initial period
+of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  Wm2  0-24      5.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone b1_north ( 8) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ b1_north north portion of level b1
+ There is 304.00m2 of exposed surface area, 304.00m2 of which is vertical.
+ Facade glazing is 304.00m2 &  14.1 % of floor & 100.0 % facade with average U of 5.875 & UA of 1786.1
+ Opaque partitions:ceiling:floor 4586.0m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in b1_north( 8) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:b2_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_b1:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_b1:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b1:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< b1_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< b1_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< b1_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< b1_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< b1_down:ramps
+ 10  28.5      0.   0. fac_north_a  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_aa:ground
+ 11  179.    360.   0. fac_north_b  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_bb:ground
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:b1_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:b1_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:g_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_west exit fac_east_b fac_east_c fac_fic_d fac_east_e
+ Insolation sources (all applicable):
+fac_west exit fac_east_b fac_east_c fac_fic_d fac_east_e
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_c steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_e steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone g_north ( 9) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ g_north street level north portion
+ There is 511.10m2 of exposed surface area, 511.10m2 of which is vertical.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 4378.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in g_north( 9) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:b1_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_0:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_0:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_0:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< g_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< g_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< g_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< g_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< g_down:ramps
+ 10  28.5      0.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.      0.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:g_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:g_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:1_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  wide_e     vertical_screen_brk   vis 1rot  slim_w2 concrete_screen
+ vis 1rot  wide_we    vertical_screen_brk   vis 1rot  slim_w2a concrete_screen
+ vis 1rot  wide_f     vertical_screen_brk   vis 1rot  slim_w3 concrete_screen
+ vis 1rot  wide_g     vertical_screen_brk   vis 1rot  slim_w3a concrete_screen
+ vis 1rot  wide_h     vertical_screen_brk   vis 1rot  slim_w4 concrete_screen
+ vis 1rot  wide_i     vertical_screen_brk   vis 1rot  slim_w4a concrete_screen
+ vis 1rot  wide_wf    vertical_screen_brk   vis 1rot  slim_w5 concrete_screen
+ vis 1rot  wide_wg    vertical_screen_brk   vis 1rot  slim_w5a concrete_screen
+ vis 1rot  wide_wh    vertical_screen_brk   vis 1rot  slim_nor_a concrete_screen
+ vis 1rot  wide_wi    vertical_screen_brk   vis 1rot  slim_nor_aa concrete_screen
+ vis 1rot  wide_sou_a vertical_screen_brk   vis 1rot  slim_nor_b concrete_screen
+ vis 1rot  wide_sou_b vertical_screen_brk   vis 1rot  slim_nor_bb concrete_screen
+ vis 1rot  wide_sou_c vertical_screen_brk   vis 1rot  slim_nor_c concrete_screen
+ vis 1rot  wide_sou_d vertical_screen_brk   vis 1rot  slim_nor_cc concrete_screen
+ vis 1rot  wide_sou_e vertical_screen_brk   vis 1rot  slim_nor_d concrete_screen
+ vis 1rot  wide_sou_f vertical_screen_brk   vis 1rot  slim_nor_dd concrete_screen
+ vis 1rot  wide_sou_g vertical_screen_brk   vis 1rot  slim_nor_e concrete_screen
+ vis 1rot  slim_1     concrete_screen   vis 1rot  slim_nor_ee concrete_screen
+ vis 1rot  slim_1a    concrete_screen   vis 1rot  slim_nor_f concrete_screen
+ vis 1rot  slim_2     concrete_screen   vis 1rot  slim_nor_ff concrete_screen
+ vis 1rot  slim_2a    concrete_screen   vis 1rot  slab_w concrete_slab
+ vis 1rot  slim_3     concrete_screen   vis 1rot  slab_e concrete_slab
+ vis 1rot  slim_3a    concrete_screen   vis 1rot  beam_a steel_struc
+ vis 1rot  slim_4     concrete_screen   vis 1rot  beam_b steel_struc
+ vis 1rot  slim_4a    concrete_screen   vis 1rot  beam_c steel_struc
+ vis 1rot  slim_5     concrete_screen   vis 1rot  beam_d steel_struc
+ vis 1rot  slim_5a    concrete_screen   vis 1rot  beam_e steel_struc
+ vis 1rot  slim_w1    concrete_screen   vis 1rot  beam_f steel_struc
+ vis 1rot  slim_w1a   concrete_screen   vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone 1_north (10) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ 1_north is level 1 north section
+ There is 511.10m2 of exposed surface area, 511.10m2 of which is vertical.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 4378.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in 1_north(10) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:g_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_1:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_1:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_1:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< 1_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< 1_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< 1_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< 1_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< 1_down:ramps
+ 10  28.5    360.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.    360.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:1_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:1_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:2_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_c steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_e steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone 2_north (11) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ 2_north is level 2 north portion
+ There is 511.10m2 of exposed surface area, 511.10m2 of which is vertical.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 4378.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in 2_north(11) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:1_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_2:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_2:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_2:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< 2+slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< 2_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< 2_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< 2_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< 2_down:ramps
+ 10  28.5      0.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.      0.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:2_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:2_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:3_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_c steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_e steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone 3_north (12) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ 3_north is level 3 north area
+ There is 511.10m2 of exposed surface area, 511.10m2 of which is vertical.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 4378.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in 3_north(12) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:2_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_3:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_3:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_3:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< 3_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< 3_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< 3_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< 3_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< 3_down:ramps
+ 10  28.5      0.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.      0.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:3_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:3_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:4_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_c steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_e steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone 4_north (13) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ 4_north is level 4 north area
+ There is 511.10m2 of exposed surface area, 511.10m2 of which is vertical.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 4378.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in 4_north(13) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:3_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_4:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_4:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_4:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< 4_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< 4_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< 4_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< 4_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< 4_down:ramps
+ 10  28.5      0.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.      0.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:4_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:4_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.    45.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< foundation:5_north
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_c steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_e steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone 5_north (14) is composed of 20 surfaces and 48 vertices.
+ It encloses a volume of 8210.m^3 of space, with a total surface
+ area of 5350.m^2 & approx floor area of 2160.m^2
+ 5_north is level 5 north area
+ There is 2671.1m2 of exposed surface area, 511.10m2 of which is vertical.
+Flat roof is 100.00 % of floor area & average U of 3.535 & UA of 7636.4.
+ Facade glazing is 511.10m2 &  23.7 % of floor & 100.0 % facade with average U of 5.875 & UA of 3002.9
+ Opaque partitions:ceiling:floor 2218.9m2 & trasparent partitions:ceiling:floor 456.00m2.
+ 
+ A summary of the surfaces in 5_north(14) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  2160.     0. -90. foundation   OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:4_north
+  2  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_5:NE_stair
+  3  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_5:NE_stair
+  4  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_5:NE_stair
+  5  55.1     90.   0. b2_slice_und SC_ficti VERT -        -        fictitious               ||< 5_slice_und:ramps
+  6  55.1     90.   0. b2_slice_w   SC_ficti VERT -        -        fictitious               ||< 5_slice_w:ramps
+  7  38.0    180.   0. b2_north     SC_ficti VERT -        -        fictitious               ||< 5_north:ramps
+  8  55.1    270.   0. b2_slice_u   SC_ficti VERT -        -        fictitious               ||< 5_slice_u:ramps
+  9  55.1    270.   0. b2_down      SC_ficti VERT -        -        fictitious               ||< 5_down:ramps
+ 10  28.5      0.   0. fac_north_a  SC_ficti VERT -        -        fictitious               ||< external
+ 11  179.    360.   0. fac_north_b  SC_ficti VERT -        -        fictitious               ||< external
+ 12  152.    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  83.6    180.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:5_south
+ 14  114.    180.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:5_south
+ 15  30.4     90.   0. exit         SC_ficti VERT -        -        fictitious               ||< external
+ 16  30.4     90.   0. fac_east_b   SC_ficti VERT -        -        fictitious               ||< external
+ 17  30.4     90.   0. fac_east_c   SC_ficti VERT -        -        fictitious               ||< external
+ 18  30.4     90.   0. fac_fic_d    SC_ficti VERT -        -        fictitious               ||< external
+ 19  30.4     90.   0. fac_east_e   SC_ficti VERT -        -        fictitious               ||< external
+ 20  2160.   225.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+10 11 12 15 16 17 18 19 20
+ Insolation sources (all applicable):
+10 11 12 15 16 17 18 19
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  slab_w     concrete_slab    vis 1rot  slab_w6 concrete_slab
+ vis 1rot  slab_e     concrete_slab    vis 1rot  slab_e6 concrete_slab
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_a6 steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_b6 steel_struc
+ vis 1rot  beam_c     steel_struc      vis 1rot  beam_c6 steel_struc
+ vis 1rot  beam_d     steel_struc      vis 1rot  beam_d6 steel_struc
+ vis 1rot  beam_e     steel_struc      vis 1rot  beam_e6 steel_struc
+ vis 1rot  beam_f     steel_struc      vis 1rot  beam_f6 steel_struc
+ vis 1rot  beam_g     steel_struc      vis 1rot  beam_g6 steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_north
+ 
+ ____________________________________________________________
+ 
+ Zone b1_south (15) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ b1_south is basement level 1 south portion
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade opaque is 68.400m2 &    4.5 % of floor area & average U of 3.210 & UA of 219.58.
+ Facade glazing is 269.80m2 &  17.9 % of floor &  79.8 % facade with average U of 5.875 & UA of 1585.2
+ Opaque partitions:ceiling:floor 1632.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in b1_south(15) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< identical environment
+  2  68.4     90.   0. fac_east_a   OPAQUE   VERT -        -        stair_block_wl           ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_b1:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b1:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_b1:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b1:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_b1:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:b1_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:b1_north
+ 10  1510.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:g_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< b1_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_c steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_e steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_f steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone g_south (16) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ g_south is ground level south area
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 3139.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in g_south(16) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:b1_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_0:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_0:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_0:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_0:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_0:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:g_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:g_north
+ 10  1510.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:1_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< g_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  slim_w1a concrete_screen
+ vis 1rot  wide_a     vertical_screen_brk   vis 1rot  slim_w2 concrete_screen
+ vis 1rot  wide_b     vertical_screen_brk   vis 1rot  slim_w3 concrete_screen
+ vis 1rot  wide_c     vertical_screen_brk   vis 1rot  slim_w3a concrete_screen
+ vis 1rot  wide_d     vertical_screen_brk   vis 1rot  slim_w2a concrete_screen
+ vis 1rot  wide_sou_a vertical_screen_brk   vis 1rot  slim_sou_a concrete_screen
+ vis 1rot  wide_sou_b vertical_screen_brk   vis 1rot  slim_sou_aa concrete_screen
+ vis 1rot  wide_sou_c vertical_screen_brk   vis 1rot  slim_sou_b concrete_screen
+ vis 1rot  wide_sou_d vertical_screen_brk   vis 1rot  slim_sou_bb concrete_screen
+ vis 1rot  wide_sou_e vertical_screen_brk   vis 1rot  slim_sou_c concrete_screen
+ vis 1rot  wide_sou_f vertical_screen_brk   vis 1rot  slim_sou_cc concrete_screen
+ vis 1rot  wide_sou_g vertical_screen_brk   vis 1rot  slim_sou_d concrete_screen
+ vis 1rot  wide_wa    vertical_screen_brk   vis 1rot  slim_sou_dd concrete_screen
+ vis 1rot  wide_wb    vertical_screen_brk   vis 1rot  slim_sou_e concrete_screen
+ vis 1rot  wide_wc    vertical_screen_brk   vis 1rot  slim_sou_ee concrete_screen
+ vis 1rot  wide_wd    vertical_screen_brk   vis 1rot  slab_w concrete_slab
+ vis 1rot  slim_1     concrete_screen   vis 1rot  slab_e concrete_slab
+ vis 1rot  slim_1a    concrete_screen   vis 1rot  beam_a steel_struc
+ vis 1rot  slim_2     concrete_screen   vis 1rot  beam_b steel_struc
+ vis 1rot  slim_2a    concrete_screen   vis 1rot  beam_c steel_struc
+ vis 1rot  slim_3     concrete_screen   vis 1rot  beam_d steel_struc
+ vis 1rot  slim_3a    concrete_screen   vis 1rot  beam_e steel_struc
+ vis 1rot  slim_w1    concrete_screen   vis 1rot  beam_f steel_struc
+                                       vis 1rot  beam_g     steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone 1_south (17) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ 1_south level 1 south area
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 3139.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in 1_south(17) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:g_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_1:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_1:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_1:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_1:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_1:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:1_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:1_north
+ 10  1510.   180.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:2_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< 1_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_c steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_e steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_f steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone 2_south (18) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ 2_south is level 2 south portion
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 3139.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in 2_south(18) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:1_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_2:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_2:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_2:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_2:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_2:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:2_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:2_north
+ 10  1510.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:3_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< 2_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_c steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_e steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_f steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone 3_south (19) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ 3_south is level 3 south portion
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 3139.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in 3_south(19) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:2_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_3:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_3:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_3:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_3:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_3:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:3_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:3_north
+ 10  1510.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:4_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< 3_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_c steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_e steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_f steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone 4_south (20) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ 4_south is level 4 south portion
+ There is 338.20m2 of exposed surface area, 338.20m2 of which is vertical.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 3139.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in 4_south(20) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:3_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_4:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_4:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_4:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_4:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_4:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:4_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:4_north
+ 10  1510.     0.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< floor:5_south
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< 4_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ Insolation sources (all applicable):
+fac_east_a fac_west fac_south_a fac_south_b fac_east2
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_c steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  beam_d steel_struc
+ vis 1rot  slab_e     concrete_slab    vis 1rot  beam_e steel_struc
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_f steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_g steel_struc
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone 5_south (21) is composed of 15 surfaces and 32 vertices.
+ It encloses a volume of 5730.m^3 of space, with a total surface
+ area of 3710.m^2 & approx floor area of 1510.m^2
+ 5_south is level 5 south portion
+ There is 1845.2m2 of exposed surface area, 338.20m2 of which is vertical.
+Flat roof is 100.00 % of floor area & average U of 3.535 & UA of 5327.8.
+ Facade glazing is 338.20m2 &  22.4 % of floor & 100.0 % facade with average U of 5.875 & UA of 1987.1
+ Opaque partitions:ceiling:floor 1632.4m2 & trasparent partitions:ceiling:floor 235.60m2.
+ 
+ A summary of the surfaces in 5_south(21) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  1510.     0. -90. floor        OPAQUE   FLOR -        -        concrete_slab            ||< ceil_b2:4_south
+  2  68.4     90.   0. fac_east_a   SC_ficti VERT -        -        fictitious               ||< external
+  3  15.2    270.   0. East_b2      OPAQUE   VERT -        -        stair_block_wl           ||< East_5:SE_stair
+  4  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_5:SE_stair
+  5  15.2     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< West_5:SE_stair
+  6  28.5    180.   0. Nor_b2_lft   OPAQUE   VERT -        -        stair_block_wl           ||< Nor_5:SW_lift_st
+  7  38.0    270.   0. East_b2_lft  OPAQUE   VERT -        -        stair_block_wl           ||< East_5:SW_lift_st
+  8  83.6      0.   0. fict_a       SC_ficti VERT -        -        fictitious               ||< fict_a:5_north
+  9  114.      0.   0. fict_b       SC_ficti VERT -        -        fictitious               ||< fict_b:5_north
+ 10  1510.   180.  90. ceil_b2      OPAQUE   CEIL -        -        concrete_slab            ||< external
+ 11  38.0      0.   0. to_ramp      SC_ficti VERT -        -        fictitious               ||< 5_south:ramps
+ 12  60.8    270.   0. fac_west     SC_ficti VERT -        -        fictitious               ||< external
+ 13  150.    180.   0. fac_south_a  SC_ficti VERT -        -        fictitious               ||< external
+ 14  28.5    180.   0. fac_south_b  SC_ficti VERT -        -        fictitious               ||< external
+ 15  30.4     90.   0. fac_east2    SC_ficti VERT -        -        fictitious               ||< external
+ 
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ No shading analysis requested.
+ No insolation analysis requested.
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1    46.0     0.1    33.4     3.8    37.5     0.1    90.0     0.0 1.00 PV_m1 tarmac
+  2    48.0    11.0    33.4     3.8    34.0     0.1    90.0     0.0 1.00 PV_m2 tarmac
+  3     8.0    10.5    33.4     3.8     7.0     0.1    90.0    20.0 1.00 PV_w1 tarmac
+  4    62.0    10.5    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_d tarmac
+  5    62.0     0.0    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e1 tarmac
+  6    62.0    16.2    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e4 tarmac
+  7     8.0    15.8    33.4     3.8     7.0     0.1    90.0    20.0 1.00 PV_w2 tarmac
+  8     8.0    26.2    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_w4 tarmac
+  9     8.0    31.5    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_w5 tarmac
+ 10    62.0    26.2    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e6 tarmac
+ 11    62.0    31.5    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e7 tarmac
+ 12    62.0    47.2    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e10 tarmac
+ 13    62.0    52.5    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e11 tarmac
+ 14    62.0    63.0    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_e13 tarmac
+ 15    48.0    16.2    33.4     3.8    34.0     0.1    90.0    20.0 1.00 PV_m3 tarmac
+ 16    48.0    26.0    33.4     3.8    34.0     0.1    90.0    20.0 1.00 PV_m4 tarmac
+ 17    48.0    31.2    33.4     3.8    34.0     0.1    90.0    20.0 1.00 PV_m5 tarmac
+ 18    48.0    47.2    33.4     3.8    34.0     0.1    90.0    20.0 1.00 PV_m6 tarmac
+ 19    48.0    52.5    33.4     3.8    34.0     0.1    90.0    20.0 1.00 PV_m7 tarmac
+ 20     8.0    47.2    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_w8 tarmac
+ 21     8.0    52.5    33.4     3.8     8.0     0.1    90.0    20.0 1.00 PV_w9 tarmac
+ 22    46.5    63.0    33.4     3.8    45.0     0.1    90.0    20.0 1.00 PV_m8 tarmac
+ 23   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+ 24    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+ 
+visual type name    composition        visual type name    composition
+ vis 1rot  col_6a     steel_struc      vis 1rot  beam_g steel_struc
+ vis 1rot  slab_w     concrete_slab    vis 1rot  slab_w6 concrete_slab
+ vis 1rot  slab_e     concrete_slab    vis 1rot  slab_e6 concrete_slab
+ vis 1rot  beam_a     steel_struc      vis 1rot  beam_a6 steel_struc
+ vis 1rot  beam_b     steel_struc      vis 1rot  beam_b6 steel_struc
+ vis 1rot  beam_c     steel_struc      vis 1rot  beam_c6 steel_struc
+ vis 1rot  beam_d     steel_struc      vis 1rot  beam_d6 steel_struc
+ vis 1rot  beam_e     steel_struc      vis 1rot  beam_e6 steel_struc
+ vis 1rot  beam_f     steel_struc      vis 1rot  beam_f6 steel_struc
+                                       vis 1rot  beam_g6    steel_struc
+ 
+ 
+ Uses same operations as zone b2_south
+ 
+ ____________________________________________________________
+ 
+ Zone ground (22) is composed of 46 surfaces and 99 vertices.
+ It encloses a volume of 39700.m^3 of space, with a total surface
+ area of 23800.m^2 & approx floor area of 9640.m^2
+ ground is the form of retaining walls and street
+Surface Floor has a duplicate name. Names must be unique!
+Surface Floor has a duplicate name. Names must be unique!
+Surface foundation has a duplicate name. Names must be unique!
+Surface foundation has a duplicate name. Names must be unique!
+ There is 6687.7m2 of exposed surface area, 1138.0m2 of which is vertical.
+ Facade opaque is 1138.0m2 &   11.8 % of floor area & average U of 0.652 & UA of 741.76.
+ Sloped roof is 5.6302 % of floor area & average U of 4.059 & UA of 2202.7
+Flat roof is 51.945 % of floor area & average U of 3.055 & UA of 15298..
+ Opaque partitions:ceiling:floor 4696.2m2.
+Ground contact is 128.77 % of floor area & average U of 0.666 & perimeter 0.00
+ 
+ A summary of the surfaces in ground(22) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  30.0      0.  90. Floor        OPAQUE   CEIL -        -        concrete_slab            ||< Floor:NE_stair
+  2  30.0      0.  90. Floor        OPAQUE   CEIL -        -        concrete_slab            ||< Floor:SE_stair
+  3  75.0      0.  90. Floor_lift   OPAQUE   CEIL -        -        concrete_slab            ||< Floor:SW_lift_st
+  4  290.      0.  90. Base-8       OPAQUE   CEIL -        -        concrete_slab            ||< Base-8:ramps
+  5  90.0      0.  90. Base-6       OPAQUE   CEIL -        -        concrete_slab            ||< Base-6:warden
+  6  2160.     0.  90. foundation   OPAQUE   CEIL -        -        concrete_slab            ||< foundation:b2_north
+  7  1420.     0.  90. foundation   OPAQUE   CEIL -        -        concrete_slab            ||< foundation:b2_south
+  8  28.5    180.   0. Nor_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b2:NE_stair
+  9  28.5    180.   0. Nor_b1       OPAQUE   VERT -        -        stair_block_wl           ||< Nor_b1:NE_stair
+ 10  38.0     90.   0. Wes_b2       OPAQUE   VERT -        -        stair_block_wl           ||< Wes_b2:SW_lift_st
+ 11  28.5      0.   0. South_b2     OPAQUE   VERT -        -        stair_block_wl           ||< South_b2:SW_lift_st
+ 12  38.0     90.   0. West_b1      OPAQUE   VERT -        -        stair_block_wl           ||< West_b1:SW_lift_st
+ 13  28.5      0.   0. South_b1     OPAQUE   VERT -        -        stair_block_wl           ||< South_b1:SW_lift_st
+ 14  11.4     90.   0. retain_a     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 15  414.      0.   0. retain_b     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 16  11.4      0.   0. retain_c     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 17  426.     90.   0. retain_d     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 18  11.4    180.   0. retain_e     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 19  28.5    180.   0. fac_north_a  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_a:b2_north
+ 20  179.    180.   0. fac_north_b  OPAQUE   VERT -        -        concrete_slab            ||< fac_north_b:b2_north
+ 21  28.5    180.   0. fac_north_aa OPAQUE   VERT -        -        concrete_slab            ||< fac_north_a:b1_north
+ 22  179.    180.   0. fac_north_bb OPAQUE   VERT -        -        concrete_slab            ||< fac_north_b:b1_north
+ 23  132.    180.   0. retain_f     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 24  132.      0.   0. retain_g     OPAQUE   VERT -        -        ground_1.6m              ||< external
+ 25  84.0      0.  90. fill_west    OPAQUE   CEIL -        -        ground_1.6m              ||< external
+ 26  81.7      0.  90. fill_south   OPAQUE   CEIL -        -        ground_1.6m              ||< external
+ 27  390.      0.  90. grass_a      OPAQUE   CEIL -        -        ground_1.6m              ||< external
+ 28  160.      0.  90. entry_drive  OPAQUE   CEIL -        -        concrete_slab            ||< external
+ 29  800.      0.  90. grass_b      OPAQUE   CEIL -        -        ground_1.6m              ||< external
+ 30  67.5     90.   0. edge_east    OPAQUE   VERT -        -        concrete_slab            ||< ground profile  1
+ 31  80.4     90.  84. duke_pvm_a   OPAQUE   SLOP -        -        concrete_screen          ||< external
+ 32  704.      0.  90. close_pvmnt  OPAQUE   CEIL -        -        concrete_screen          ||< external
+ 33  40.2     90.  84. havan_pvmnt  OPAQUE   SLOP -        -        concrete_screen          ||< external
+ 34  111.     90.  84. havan_str_a  OPAQUE   SLOP -        -        tarmac                   ||< external
+ 35  800.      0.  90. havan_str_b  OPAQUE   CEIL -        -        tarmac                   ||< external
+ 36  40.2     90.  84. havan_pvm_s  OPAQUE   SLOP -        -        concrete_screen          ||< external
+ 37  191.     90.  84. duke_st_slop OPAQUE   SLOP -        -        tarmac                   ||< external
+ 38  80.4     90.  84. duke_n_sl_pv OPAQUE   SLOP -        -        concrete_screen          ||< external
+ 39  779.      0.  90. duke_st      OPAQUE   CEIL -        -        tarmac                   ||< external
+ 40  881.      0.  90. havan_op_pvm OPAQUE   CEIL -        -        concrete_screen          ||< external
+ 41  328.      0.  90. duke_n_pvmt  OPAQUE   CEIL -        -        concrete_screen          ||< external
+ 42  178.     90.  -0. east         OPAQUE   VERT -        -        ground_1.6m              ||< ground profile  1
+ 43  857.    180.  -0. south        OPAQUE   VERT -        -        ground_1.6m              ||< ground profile  1
+ 44  813.    270.   0. west         OPAQUE   VERT -        -        ground_1.6m              ||< ground profile  1
+ 45  857.    360.   0. north        OPAQUE   VERT -        -        ground_1.6m              ||< ground profile  1
+ 46  9640.     0. -90. base         OPAQUE   FLOR -        -        ground_1.6m              ||< ground profile  1
+ 
+ 
+ All surfaces will receive diffuse insolation (if shading not calculated).
+ Surfaces (all applicable) for shading analysis:
+14 15 16 17 18 23 24 25 26 27 28 29 31 32 33 34 35 36 37 38 39 40 41
+ No insolation analysis requested.
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+ 
+ 
+ 
+ Air schedule notes:
+The zone has no infiltration or ventilation from other zones in the model and no
+control imposed on air movement.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.00  0.0000    0.00  0.0000   0     0.00
+ 
+Notes:
+Nothing happens in this zone in terms of occupants lights and small
+power. Initial period of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Zone PV_array (23) is composed of 32 surfaces and 44 vertices.
+ It encloses a volume of 280.m^3 of space, with a total surface
+ area of 1950.m^2 & approx floor area of 0.000m^2
+ 5_south is level 5 south portion
+ There is 1953.1m2 of exposed surface area, 34.020m2 of which is vertical.
+ Facade opaque is 34.020m2 &    1.0 % of floor area & average U of 5.880 & UA of 200.03.
+ Sloped roof is 1.0000 % of floor area & average U of 7.139 & UA of 7033.6
+Skylights are 1.0000 % of floor area & average U of 0.430 & UA of 401.88
+ 
+ A summary of the surfaces in PV_array(23) follows:
+ 
+ Sur| Area  |Azim|Elev|          Surface                           | construction             |environment
+    | m^2   |deg |deg | name       |optical|locat| use             | name                     |other side
+  1  359.      0. -80. array_1_base OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+  2  359.    180.  80. array_1_PV   PVmod_op SLOP -        -        PV_constr                ||< external
+  3  9.51      0.  10. edg_2array_a OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+  4  3.40    270.   0. edg_3array_a OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+  5  9.51    180. -10. edg_4array_a OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+  6  3.40     90.   0. edg_5array_a OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+  7  144.      0. -80. Arr_2_lft    OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+  8  144.      0. -80. Arr_2_right  OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+  9  144.      0. -80. Arr_3_lft    OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 10  144.      0. -80. Arr_3_right  OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 11  144.    180.  80. Arr_2_lft_PV PVmod_op SLOP -        -        PV_constr                ||< external
+ 12  3.80      0.  10. edg_2Arr_2_l OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 13  3.40    270.   0. edg_3Arr_2_l OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 14  3.80    180. -10. edg_4Arr_2_l OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 15  3.40     90.   0. edg_5Arr_2_l OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 16  144.    180.  80. Arr_2_righ_P PVmod_op SLOP -        -        PV_constr                ||< external
+ 17  3.80      0.  10. edg_2Arr_2_r OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 18  3.40    270.   0. edg_3Arr_2_r OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 19  3.80    180. -10. edg_4Arr_2_r OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 20  3.40     90.   0. edg_5Arr_2_r OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 21  144.    180.  80. Arr_3_lft_PV PVmod_op SLOP -        -        PV_constr                ||< external
+ 22  3.80      0.  10. edg_2Arr_3_l OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 23  3.40    270.   0. edg_3Arr_3_l OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 24  3.80    180. -10. edg_4Arr_3_l OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 25  3.40     90.  -0. edg_5Arr_3_l OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 26  144.    180.  80. Arr_3_righ_P PVmod_op SLOP -        -        PV_constr                ||< external
+ 27  3.80      0.  10. edg_2Arr_3_r OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 28  3.40    270.   0. edg_3Arr_3_r OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 29  3.80    180. -10. edg_4Arr_3_r OPAQUE   SLOP -        -        steel_pl_3mm             ||< external
+ 30  3.40     90.  -0. edg_5Arr_3_r OPAQUE   VERT -        -        steel_pl_3mm             ||< external
+ 31  1.00    180.  80. benchmark_t  OPAQUE   SLOP -        -        collector_pl             ||< external
+ 32  1.00      0. -80. benchmark_b  OPAQUE   SLOP -        -        collector_pl             ||< external
+ 
+ 
+ An hourly solar radiation distribution is used for this zone.
+ Surfaces (all applicable) for shading analysis:
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+ 
+ 
+Block  X-     Y-    Z-coords   DX-    DY-    DZ-values  Orientation   Opacity  Name  Construction
+  1   -24.0    10.0     7.6     4.0    56.0    28.0     0.0     0.0 1.00 resid_w vertical_screen_brk
+  2    -5.5   -15.0     7.6    66.0     4.0    30.0     0.0     0.0 1.00 resid_sou vertical_screen_brk
+  3    82.0    30.0     0.0     4.0    32.0    24.0     0.0     0.0 1.00 historic concrete_screen
+  4     0.0    10.2    30.4     7.5     0.2     4.0     0.0     0.0 1.00 north_face concrete_screen
+  5     0.0    -0.0    34.8     7.5    10.0     0.3     0.0     0.0 1.00 stair_rf concrete_slab
+  6    47.0     0.0    34.8     7.0     4.0     0.3     0.0     0.0 1.00 se_st_rf concrete_slab
+  7    40.2     9.1    33.5    11.3    31.6     0.1    90.0    10.0 1.00 PV_m1 tarmac
+  8    42.2    25.0    33.5    11.3    12.7     0.1    90.0    10.0 1.00 PV_m2 tarmac
+  9    21.2    25.0    33.5    11.3    12.7     0.1    90.0    10.0 1.00 PV_m3 tarmac
+ 10    42.2    42.2    33.5    11.3    12.7     0.1    90.0    10.0 1.00 PV_m4 tarmac
+ 11    21.2    42.2    33.5    11.3    12.7     0.1    90.0    10.0 1.00 PV_m5 tarmac
+ 
+ Shading patterns have been calculated for this zone.
+ 
+ 
+ Air schedule notes:
+Assume cavity of PV array slightly vented 0.5 ach model and no control imposed
+on air movement.
+ Flow control: no control of air flow
+ 
+Scheduled air infiltration and ventilation:
+Daytype    Period     Infiltration     Ventilation     From Source
+           id Hours   Rate ac/h m3/s   Rate ac/h m3/s  Zone DegC
+weekdays   1  0 - 24    0.50  0.0389    0.00  0.0000   0     0.00
+saturday   1  0 - 24    0.50  0.0389    0.00  0.0000   0     0.00
+sunday     1  0 - 24    0.50  0.0389    0.00  0.0000   0     0.00
+holiday    1  0 - 24    0.50  0.0389    0.00  0.0000   0     0.00
+ 
+Notes:
+Nothing happens in this zone in terms of occupants lights and small
+power. Initial period of 0-24 hour for each.
+ 
+Daytype   Gain Label     Type    Unit Period Sensible  Latent     Radiant    Convec
+          No.                          Hours Magn.(W)  Magn.(W)   Fraction   Fraction
+weekdays    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+weekdays    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+weekdays    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+saturday    1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+saturday    2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+saturday    3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+sunday      1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+sunday      2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+sunday      3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+holiday     1 Occupants  people    W    0-24      0.0      0.0       0.60       0.40
+holiday     2 Lights     lighting  W    0-24      0.0      0.0       0.30       0.70
+holiday     3 SmallPower equipment W    0-24      0.0      0.0       0.40       0.60
+ 
+ 
+ ____________________________________________________________
+ 
+ Project floor area is 39400.m2, wall area is 2222.8m2, window area is 6447.2m2.
+ Sloped roof area is 1527.9m2, flat roof area is 8809.0m2, skylight area is 1223.8m2.
+ In contact with ground 12440.m2.
+ There is 20231.m2 of outside surface area, 8670.0m2 of which is vertical.
+ 
+ Outside walls are 5.6417 % of floor area & average U of 1.941 & UA of 4315.0 & max MLC thickness 1.600
+ Sloped roof is 3.8780 % of floor area & average U of 6.045 & UA of 9236.3
+ Flat roof is 22.358 % of floor area & average U of 3.262 & UA of 28739.
+ Glazing is 16.363 % of floor & 74.362 % facade with average U of 5.869 & UA of 37839.
+ Skylights are 3.1062 % of floor area & average U of 2.019 & UA of 2470.4
+ Ground contact is 31.574 % of floor area & average U of 0.671 & perimeter 0.00 & max MLC thickness 1.600
+ CIBSE ground beta!****** dt 3.894 Ufleft 0.000 Ufright 9.214 Uf 0.001 R extra @ virtual layer******
+ 
+ ____________________________________________________________
+ Multi-layer constructions used:
+ 
+ Details of transparent construction: dbl_glz with DCF7671_06nb optics and thickness  0.024
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext     6.0     0.760  2710.   837. 0.83 0.05  19200.  0.01  16.3 plate glass : Plate glass with placeholder single layer optics
+    2   12.0     0.000     0.     0. 0.99 0.99      1.  0.17   0.0 air  0.17 0.17 0.17
+ Int     6.0     0.760  2710.   837. 0.83 0.05  19200.  0.01  16.3 plate glass : Plate glass with placeholder single layer optics
+ ISO 6946 U values (horiz/upward/downward heat flow)=  2.811  3.069  2.527 (partition)  2.243
+ Weight per m^2 of this construction  32.53
+ 
+ Clear float 76/71,     6mm, no blind: with id of: DCF7671_06nb
+ with 3 layers [including air gaps] and visible trn: 0.76
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.611 0.583 0.534 0.384 0.170
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.157 0.172 0.185 0.201 0.202
+    2  0.001 0.002 0.003 0.004 0.005
+    3  0.117 0.124 0.127 0.112 0.077
+ Total area of dbl_glz is     31.28
+ 
+ Details of transparent construction: fictitious with SC_fictit optics and thickness  0.004
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1    4.0    20.000    10.    10. 0.99 0.01  19200.  0.00   0.0 fict : fictitious material (almost not there) with matching single layer optics
+ ISO 6946 U values (horiz/upward/downward heat flow)=  5.875  7.133  4.757 (partition)  3.843
+ Weight per m^2 of this construction   0.04
+ 
+ Fictitious 99/99,      4mm, no blind: with id of: SC_fictit
+ with 1 layers [including air gaps] and visible trn: 0.99
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.998 0.987 0.986 0.985 0.984
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.001 0.001 0.001 0.001 0.001
+ Total area of fictitious is  14418.40
+ 
+ Details of transparent construction: single_glaz with SCF8783_06nb optics and thickness  0.006
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1    6.0     1.050  2500.   750. 0.83 0.05  19200.  0.01  15.0 clear float : clear float glass with optics from UK national method datase for 3 m
+ ISO 6946 U values (horiz/upward/downward heat flow)=  5.691  6.863  4.636 (partition)  3.763
+ Weight per m^2 of this construction  15.00
+ 
+ Clear float 87/83,     6mm, no blind: with id of: SCF8783_06nb
+ with 1 layers [including air gaps] and visible trn: 0.87
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.779 0.759 0.717 0.581 0.348
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.149 0.163 0.173 0.179 0.169
+ Total area of single_glaz is    222.80
+ 
+ Details of transparent construction: PV_constr with PVmod_opt optics and thickness  0.117
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+ Ext     3.0     1.050  2500.   750. 0.83 0.05  19200.  0.00   7.5 low-iron-glass : low iron glass for use in PV modules and solar collectors
+    2    3.0     0.380   920.  2100. 0.90 0.50  19200.  0.01   2.8 EVA layer : EVA layer for embedded PV cells (resin cell resin)
+    3    3.0     1.050  2500.   750. 0.83 0.05  19200.  0.00   7.5 low-iron-glass : low iron glass for use in PV modules and solar collectors
+    4   20.0     0.000     0.     0. 0.99 0.99      1.  0.17   0.0 air  0.17 0.17 0.17
+    5    4.0   210.000  2700.   880. 0.82 0.72  19200.  0.00  10.8 grey cotd alum : Grey coated aluminium
+    6   80.0     0.040    12.   840. 0.90 0.65     30.  2.00   1.0 glass fibre quilt : Glass Fibre Quilt (non-hygroscopic)
+ Int     4.0   210.000  2700.   880. 0.82 0.72  19200.  0.00  10.8 grey cotd alum : Grey coated aluminium
+ ISO 6946 U values (horiz/upward/downward heat flow)=  0.425  0.430  0.418 (partition)  0.409
+ Weight per m^2 of this construction  40.34
+ 
+ PV_optical assuming opaque backplate: with id of: PVmod_opt
+ with 7 layers [including air gaps] and visible trn: 0.00
+ Direct transmission @ 0, 40, 55, 70, 80 deg
+   0.000 0.000 0.000 0.000 0.000
+ Layer| absorption @ 0, 40, 55, 70, 80 deg
+    1  0.027 0.030 0.032 0.034 0.034
+    2  0.823 0.813 0.775 0.643 0.401
+    3  0.000 0.000 0.000 0.000 0.000
+    4  0.000 0.000 0.000 0.000 0.000
+    5  0.000 0.000 0.000 0.000 0.000
+    6  0.000 0.000 0.000 0.000 0.000
+    7  0.000 0.000 0.000 0.000 0.000
+ Total area of PV_constr is    933.83
+ 
+ Details of opaque construction: steel_pl_3mm and overall thickness  0.003
+ In category fittings also shown in menus as: white steel panel 3mm
+Used for furniture or in the cases of fittings or equipment.
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1    3.0    40.000  7800.   502. 0.82 0.30  19200.  0.00  23.4 white ptd steel : White painted steel
+ ISO 6946 U values (horiz/upward/downward heat flow)=  5.880  7.139  4.760 (partition)  3.845
+ Weight per m^2 of this construction  23.40
+ Total area of steel_pl_3mm is   1017.25
+ 
+ Details of opaque construction: collector_pl and overall thickness  0.003
+ In category fittings also shown in menus as: black copper panel 3mm
+black coated copper plate for solar collectors or other equipment such as boiler combustion
+chambers.
+ 
+ Layer|Thick |Conduc-|Density|Specif|IR  |Solar|Diffu| R    | Kg |Description
+      |(mm)  |tivity |       |heat  |emis|abs  |resis|m^2K/W| m^2|
+    1    3.0   200.000  8900.   418. 0.52 0.96  19200.  0.00  26.7 black_coated_copper : black_coated_copper coated for solar absorption equiv Dampne
+ ISO 6946 U values (horiz/upward/downward heat flow)=  5.882  7.142  4.762 (partition)  3.846
+ Weight per m^2 of this construction  26.70
+ Total area of collector_pl is      2.00

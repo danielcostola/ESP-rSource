@@ -1,0 +1,17 @@
+*HC_CTL                         # heat transfer control for corid_rad
+*Days  1                        # number of control day types
+  1                             # number control intervals for all day types
+ 44                             # number of surfaces
+# (bc_corid_fra bc_door bc_part_glaz bc_ptn_corid fc_corid_fra fc_door fc_part_glaz fc_ptn_corid cav_corid_fr cav_door  )
+# (cav_part_gla cav_ptn_cori vavc_corid_f vavc_door vavc_part_gl vavc_ptn_cor vavv_corid_f vavv_door vavv_part_gl  )
+# (vavv_ptn_cor cen_corid_fr cen_door cen_part_gla cen_ptn_cori cor_floor_a cor_floor_b cor_floor_c corid_floor_  )
+# (corid_flr_e corid_flr_f cor_ceil_a cor_ceil_b cor_ceil_c cor_ceil_d cor_ceil_e cor_ceil_f left right corid_a  )
+# (corid_b corid_c corid_d corid_e corid_f)
+  0.00  24.00                   # start and end time of interval
+  4                             # CEN calculation control type
+*Doc,CEN default hc coefficients
+*basetop    25.0   31.0         # surface indices of a typcial base & top
+*floor     5.000  0.700  8.000  # CEN floor upwd_inside, downwd_inside, external
+*ceiling   5.000  0.700  8.000  # CEN ceiling upwd_inside, downwd_inside, external
+*slope     5.000  0.700  8.000  # CEN sloped upwd_inside, downwd_inside, external
+*wall      2.500  2.500  8.000  # CEN wall inside, partition, external

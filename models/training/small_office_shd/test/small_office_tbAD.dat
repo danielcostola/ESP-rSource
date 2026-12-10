@@ -1,0 +1,42 @@
+Results library: test.res; (Results small_office_tbAD)
+Output period: 00:07 on 01/02/00 to 23:52 on 07/02/00  (STS=15m, OTS=15m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 manager_a          4.66     0.35    26.2      -3.45    -0.26    15.0       0.00     0.0       0.00     0.0
+  2 manager_b          4.76     0.35    26.2      -2.81    -0.21    12.2       0.00     0.0       0.00     0.0
+  3 corridor           0.07     0.01     2.0      -1.59    -0.19    24.5       0.00     0.0       0.00     0.0
+ 
+    All                9.5      0.3     54.       -7.9     -0.2     52.        0.0     0.0        0.0     0.0
+ 
+    27.2 hours when heating required in at least one zone.
+    26.2 hours when cooling required in at least one zone.
+ 
+# Sensible heating load (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a               0.634  07-Feb@06h37       0.000  01-Feb@00h07       0.028     0.088
+manager_b               0.666  07-Feb@06h37       0.000  01-Feb@00h07       0.028     0.090
+corridor                0.046  07-Feb@06h37       0.000  01-Feb@00h07       0.000     0.004
+ 
+All                     1.345  07-Feb@06h37       0.000  01-Feb@00h00       --           --
+ 
+ 
+# Sensible cooling load (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a               0.000  01-Feb@00h07      -0.604  04-Feb@11h37      -0.021     0.089
+manager_b               0.000  01-Feb@00h07      -0.600  04-Feb@11h52      -0.017     0.083
+corridor                0.000  01-Feb@00h07      -0.157  04-Feb@14h52      -0.009     0.030
+ 
+All                     0.000  07-Feb@06h37      -1.306  04-Feb@11h52       --           --
+ 
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+manager_a                25.7  04-Feb@11h37        14.7  06-Feb@23h52       18.89     2.786
+manager_b                25.6  04-Feb@11h52        14.7  06-Feb@23h52       18.84     2.666
+corridor                 25.4  04-Feb@19h22        18.2  07-Feb@05h52       21.72     1.697
+ 
+All                      25.7     --               14.7     --              19.82     --
+ 

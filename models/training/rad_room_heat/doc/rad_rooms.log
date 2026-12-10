@@ -1,0 +1,72 @@
+
+Simulation of ceiling panels in a hospital ward
+
+Simulation need not be an office-bound task. It can be deployed on to answer
+questions that arise during construction site-visits.  This model is an example.
+Engineers working on a hospital upgrade were debating which of two competing
+ceiling heating schemes might be preferable for a ward of single occupant rooms.
+
+The design team believed that ceiling heating frees up floor space, provided
+a quicker response time than a floor heating regime as well as ensuring that
+hot surfaces were remote from the patient.
+
+Supply piping was available in the adjacent passage and was assumed to deliver
+70C water. It was only the size and location of the ceiling panels that remained
+to be decided. One scheme involved a L-shaped panel with one leg extending
+over the bed to the corridor (one_bed_400 & rad_400). A second scheme used a
+single panel the width of the room adjacent to the facade (rad_600 & one_bed_600).
+A third shifted the single panel back from the facade (alt_rm_600 & alt_rad_600).
+
+Doctors were concerned about patient comfort and so were willing to consider
+the larger and more complex L-shaped panel.  There were also questions about
+staff comfort during their ‘rounds’, in particular discomfort from the hot panels.
+
+Plans and sections for the ward, panels as well as likely locations of the
+patient and staff were provided. The approach taken was to create three
+rooms reflecting each of the proposed panel regimes. Furniture and fittings
+were also included in case they altered the response characteristics of the
+room. To support position-specific thermal comfort assessments the likely
+patient and staff locations were defined as ‘MRT sensors’ with calculated
+radiant view-factors for each.
+
+In terms of the heating panels the critical attributes were response time
+and surface temperature.  An ideal control which injected heat into
+a ‘thin panel heater zone’ based on the temperature in the room below was used to
+approximate the surface temperatures and response characteristics. These could
+subsequently be converted into detailed component models (not included in this
+model). Data gathering took approximately one hour, model creation another three hours.
+
+A one minute time step was used to capture control actions to the panels and
+a week in February was chosen for initial testing. After iterating assessments
+and tweaking the model and controls over roughly a half hour interactive
+sessions with the engineers began.
+
+In terms of the  KWhrs for each design to deliver to a 21C heating set point there
+was little difference between the schemes.
+
+The interplay within the L-shaped panel room is find in the images folder. The red
+line just above 20C is the dry bulb temperature which is quite stable. The facade
+glass and frame are cooler while most of the room surfaces are 2-3C warmer than
+the air temperature as would be expected. The panel temperature briefly gets to 65C
+but often is able to maintain temperatures in the range of 40-50C.
+
+The single panel adjacent to the facade (see images folder) is somewhat smaller in
+area and thus runs at a somewhat higher temperature although the general pattern
+follows that of the L-shaped panel. There is thus a slightly greater elevation of
+the room surface temperatures above the dry bulb temperature. Again, the panel
+temperature is able to adjust to keep the room temperature near the setpoint.
+
+The single panel set back from the facade results (see image folder) in an almost
+identical pattern of surface temperatures in the room.  The shift in position
+has a minimal impact on its operation.
+
+What does change is the MRT calculated at the various occupant head positions.
+The black lines in the image indicate an initial 1-2C increment for occupants in
+the L-shaped room. On the second day the bright purple line is about 1C warmer
+due to the set-back panel being closer to the staff and patient positions.
+
+[Figure MRT temperatures in each of the rooms.]
+
+
+
+

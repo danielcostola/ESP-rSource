@@ -1,0 +1,121 @@
+Results library: test.res; (Results occupant_contam_ctl)
+Output period: 00:02 on 01/02/22 to 23:57 on 07/02/22  (STS=05m, OTS=05m)
+ 
+ Zone energy requirements summary
+    Zone                 Sensible heating            Sensible cooling         Humidification    Dehumidification
+ id name                 Energy       Hours          Energy       Hours       Energy   Hours    Energy  Hours
+                     kWhrs  kWhrs/m2 required    kWhrs  kWhrs/m2 required     kWhrs  required   kWhrs  required
+  1 office_bc         13.72     1.02    79.4       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  2 office_e+         14.17     1.05    76.9       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  3 office_ash        14.19     1.05    77.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  4 office_2node      14.51     1.07    79.1       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  5 corridor           6.88     0.47    20.3       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  6 mix_op_man        30.69    51.14   100.3       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  7 off_bc_ctm        28.48     2.11    96.5       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  8 off_e+_ctm        28.86     2.14    99.1       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+  9 off_ash_ctm       29.28     2.17    97.4       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 10 off_2n_ctm        30.94     2.29    97.8       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 11 corrodpr_m        47.21     3.23    50.6       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 12 cl_void_bc         0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 13 mix_ctm           26.01    43.35    94.6       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 14 cl_void_ctm        0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 15 off_bc_ho         25.57     1.89    90.6       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 16 off_nat_vnt       40.63     3.01    95.9       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 17 off_2z_nv         41.82     3.10    95.9       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 18 off_2z_ho         28.83     2.14    93.2       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 19 corridor_h        50.51     3.45    53.3       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 20 mix_high           8.47    14.11   157.9       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 21 void_high          0.00     0.00     0.0       0.00     0.00     0.0       0.00     0.0       0.00     0.0
+ 
+    All              480.8      1.2   1556.        0.0      0.0      0.        0.0     0.0        0.0     0.0
+ 
+   163.5 hours when heating required in at least one zone.
+     0.0 hours when cooling required in at least one zone.
+ 
+# Resultant temperature (C)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+office_bc                19.7  03-Feb@12h42        11.9  07-Feb@23h57       13.22     1.699
+office_e+                20.0  03-Feb@12h42        11.9  07-Feb@23h57       13.29     1.748
+office_ash               20.0  03-Feb@12h42        11.9  07-Feb@23h57       13.30     1.760
+office_2node             19.6  03-Feb@12h42        11.9  07-Feb@23h57       13.20     1.649
+corridor                 18.6  03-Feb@13h02        12.0  07-Feb@05h47       13.52     1.477
+mix_op_man               15.1  03-Feb@18h57        11.5  07-Feb@23h57       13.61     1.094
+off_bc_ctm               22.8  03-Feb@12h32        11.9  07-Feb@05h42       15.61     3.540
+off_e+_ctm               23.0  03-Feb@12h37        11.9  07-Feb@05h42       15.61     3.545
+off_ash_ctm              22.9  03-Feb@12h37        11.9  07-Feb@05h42       15.61     3.543
+off_2n_ctm               22.5  03-Feb@12h32        11.9  07-Feb@05h42       15.60     3.531
+corrodpr_m               21.6  03-Feb@12h47        12.0  07-Feb@05h52       16.51     2.908
+cl_void_bc               16.3  03-Feb@17h12         8.2  07-Feb@22h02       12.99     1.905
+mix_ctm                  16.0  04-Feb@02h32        11.6  07-Feb@23h57       14.16     1.275
+cl_void_ctm              18.1  03-Feb@19h07         8.7  07-Feb@23h57       14.18     2.359
+off_bc_ho                23.2  03-Feb@12h32        11.9  07-Feb@06h27       15.68     3.538
+off_nat_vnt              22.8  03-Feb@12h27        11.9  07-Feb@05h57       15.69     3.542
+off_2z_nv                22.7  03-Feb@12h27        11.9  07-Feb@05h57       15.69     3.534
+off_2z_ho                22.8  03-Feb@12h37        11.9  07-Feb@05h42       15.67     3.519
+corridor_h               21.8  03-Feb@12h47        12.0  07-Feb@05h52       16.55     2.914
+mix_high                 15.3  03-Feb@18h57        11.5  07-Feb@23h57       13.15     1.191
+void_high                17.6  03-Feb@19h07         7.3  07-Feb@23h57       13.53     2.558
+ 
+All                      23.2     --                7.3     --              14.59     --
+ 
+ 
+# Zone relative humidity (%)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+office_bc                64.6  05-Feb@10h02        32.9  03-Feb@12h57       47.57     5.428
+office_e+                64.3  05-Feb@13h27        33.6  03-Feb@12h42       47.04     5.129
+office_ash               64.9  05-Feb@13h27        33.9  03-Feb@12h42       47.30     5.165
+office_2node             75.4  01-Feb@16h57        38.3  06-Feb@05h32       51.28     7.925
+corridor                 70.4  05-Feb@13h12        37.4  03-Feb@13h12       48.30     6.272
+mix_op_man               64.6  05-Feb@13h07        31.6  07-Feb@15h02       43.55     6.221
+off_bc_ctm               60.5  05-Feb@07h57        20.5  02-Feb@08h12       40.99     7.921
+off_e+_ctm               62.3  05-Feb@07h47        21.7  01-Feb@08h12       41.62     7.384
+off_ash_ctm              62.5  05-Feb@07h57        22.6  01-Feb@08h12       41.47     7.476
+off_2n_ctm               82.4  02-Feb@16h57        25.7  07-Feb@18h27       46.66     8.748
+corrodpr_m               57.4  05-Feb@07h57        23.8  07-Feb@16h17       40.13     7.084
+cl_void_bc               71.3  05-Feb@13h07        37.0  02-Feb@01h22       51.16     8.988
+mix_ctm                  64.6  05-Feb@13h07        31.6  07-Feb@15h02       42.53     6.138
+cl_void_ctm              65.3  07-Feb@19h02        33.0  03-Feb@18h52       47.41     8.782
+off_bc_ho                60.4  05-Feb@07h57        20.3  01-Feb@08h12       41.75     7.148
+off_nat_vnt              63.2  05-Feb@07h57        21.7  01-Feb@08h07       41.92     7.258
+off_2z_nv                63.8  05-Feb@07h57        22.1  01-Feb@08h07       41.53     7.620
+off_2z_ho                74.5  01-Feb@15h07        25.9  07-Feb@18h47       47.37     8.006
+corridor_h               62.3  05-Feb@13h12        23.0  07-Feb@08h17       40.57     7.439
+mix_high                 64.6  05-Feb@13h07        31.6  07-Feb@15h02       44.52     6.256
+void_high                73.1  05-Feb@13h02        33.9  02-Feb@00h52       49.65     9.958
+ 
+All                      82.4     --               20.3     --              44.97     --
+ 
+ 
+# Total casual gain (W)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+office_bc               393.0  01-Feb@14h07         0.0  01-Feb@00h02      112.01   143.859
+office_e+               429.7  07-Feb@08h07         0.0  01-Feb@00h02      115.25   157.604
+office_ash              445.1  07-Feb@08h07         0.0  01-Feb@00h02      117.57   160.513
+office_2node            389.2  07-Feb@08h07         0.0  01-Feb@00h02      105.06   142.369
+corridor                200.0  01-Feb@08h07         0.0  05-Feb@00h07      105.00    76.489
+mix_op_man                0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+off_bc_ctm              393.0  01-Feb@14h07         0.0  01-Feb@00h02      112.01   143.859
+off_e+_ctm              428.1  07-Feb@08h07         0.0  01-Feb@00h02      107.42   146.336
+off_ash_ctm             442.9  07-Feb@08h07         0.0  01-Feb@00h02      108.18   147.035
+off_2n_ctm              386.7  07-Feb@08h07         0.0  01-Feb@00h02       94.46   127.536
+corrodpr_m              200.0  01-Feb@08h07         0.0  05-Feb@00h07      105.00    76.489
+cl_void_bc                0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+mix_ctm                   0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+cl_void_ctm               0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+off_bc_ho               423.0  01-Feb@14h07         0.0  01-Feb@00h02      123.68   164.225
+off_nat_vnt             428.1  07-Feb@08h07         0.0  01-Feb@00h02      116.16   158.028
+off_2z_nv               442.8  07-Feb@08h07         0.0  01-Feb@00h02      108.05   146.922
+off_2z_ho               386.6  07-Feb@08h07         0.0  01-Feb@00h02      100.57   135.828
+corridor_h              200.0  01-Feb@08h07         0.0  05-Feb@00h07      105.00    76.489
+mix_high                  0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+void_high                 0.0  01-Feb@00h02         0.0  01-Feb@00h02        0.00     0.000
+ 
+All                     445.1     --                0.0     --              77.88     --
+ 
+ 
+# Agr Sensible heating (kW)
+Description Max_value Max_occur Min_value Min_occur Ave_value Std_dev
+All AgrHeat             0.669  06-Feb@09h02       0.000  01-Feb@00h12       0.082     0.127
+ 
+All                     0.669  06-Feb@09h02       0.000  01-Feb@00h00       --           --
+ 

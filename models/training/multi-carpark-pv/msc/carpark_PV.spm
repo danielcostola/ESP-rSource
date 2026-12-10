@@ -1,0 +1,83 @@
+# ESP-r special materials file used in 
+# configuration file multi-carpark.cfg
+  5  # Number of special material nodes.
+# Node No:  1
+JA_490_150c   # label
+# Zone Surf Node Type Opq/Trn
+  23   2   3   1   0
+# Number of data items.
+  13
+# Data:
+# Open circuit voltage (V), 
+# Short circuit current (I) Voltage at maximum pwr pt (V)
+# Current at maximum pwr pt (A), Reference insolation (W/m^2)
+# Reference temperature (K), Number series connected cells (-)
+# Number of parallel connected branches (-), Number of panels in surface. (-)
+# Empirical value used in calculation of Io, Load type (0-maximum power,1-fixed R,2-fixed V)
+# Load value - resistance or voltage (-), Shading treatment (0-def,1-prop.,2-total,3-diff.)
+   45.3300    13.7900   37.9900    12.900 1000.0000  298.0000      22.000000    6.0000    150.0000   10.0000
+    0.0000    0.0000    0.0000
+# Node No:  2
+JA_490_60_2l       # label
+# Zone Surf Node Type Opq/Trn
+  23  11   3   1   0
+# Number of data items.
+  13
+# Data:
+# Open circuit voltage (V), 
+# Short circuit current (I) Voltage at maximum pwr pt (V)
+# Current at maximum pwr pt (A), Reference insolation (W/m^2)
+# Reference temperature (K), Number series connected cells (-)
+# Number of parallel connected branches (-), Number of panels in surface. (-)
+# Empirical value used in calculation of Io, Load type (0-maximum power,1-fixed R,2-fixed V)
+# Load value - resistance or voltage (-), Shading treatment (0-def,1-prop.,2-total,3-diff.)
+   45.3300    13.7900   37.9900    12.900 1000.0000  298.0000      22.000000    6.0000    60.0000   10.0000
+    0.0000    0.0000    0.0000
+# Node No:  3
+JA_490_60_2r       # label
+# Zone Surf Node Type Opq/Trn
+  23  16   3   1   0
+# Number of data items.
+  13
+# Data:
+# Open circuit voltage (V), 
+# Short circuit current (I) Voltage at maximum pwr pt (V)
+# Current at maximum pwr pt (A), Reference insolation (W/m^2)
+# Reference temperature (K), Number series connected cells (-)
+# Number of parallel connected branches (-), Number of panels in surface. (-)
+# Empirical value used in calculation of Io, Load type (0-maximum power,1-fixed R,2-fixed V)
+# Load value - resistance or voltage (-), Shading treatment (0-def,1-prop.,2-total,3-diff.)
+   45.3300    13.7900   37.9900    12.900 1000.0000  298.0000      22.000000    6.0000    60.0000   10.0000
+    0.0000    0.0000    0.0000
+# Node No:  4
+JA_490_60_3l       # label
+# Zone Surf Node Type Opq/Trn
+  23  21   3   1   0
+# Number of data items.
+  13
+# Data:
+# Open circuit voltage (V), 
+# Short circuit current (I) Voltage at maximum pwr pt (V)
+# Current at maximum pwr pt (A), Reference insolation (W/m^2)
+# Reference temperature (K), Number series connected cells (-)
+# Number of parallel connected branches (-), Number of panels in surface. (-)
+# Empirical value used in calculation of Io, Load type (0-maximum power,1-fixed R,2-fixed V)
+# Load value - resistance or voltage (-), Shading treatment (0-def,1-prop.,2-total,3-diff.)
+   45.3300    13.7900   37.9900    12.900 1000.0000  298.0000      22.000000    6.0000    60.0000   10.0000
+    0.0000    0.0000    0.0000
+# Node No:  5
+JA_490_60_3r       # label
+# Zone Surf Node Type Opq/Trn
+  23  26   3   1   0
+# Number of data items.
+  13
+# Data:
+# Open circuit voltage (V), Short circuit current. (I)
+# Short circuit current (I) Voltage at maximum pwr pt (V)
+# Current at maximum pwr pt (A), Reference insolation (W/m^2)
+# Reference temperature (K), Number series connected cells (-)
+# Number of parallel connected branches (-), Number of panels in surface. (-)
+# Empirical value used in calculation of Io, Load type (0-maximum power,1-fixed R,2-fixed V)
+# Load value - resistance or voltage (-), Shading treatment (0-def,1-prop.,2-total,3-diff.)
+   45.3300    13.7900   37.9900    12.900 1000.0000  298.0000      22.000000    6.0000    60.0000   10.0000
+    0.0000    0.0000    0.0000

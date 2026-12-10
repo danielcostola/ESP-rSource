@@ -1,0 +1,23 @@
+# Radiance RIF file: trombe_wall_Extern.rif
+#e2r_gen_view   0 -1
+#e2r_glaz_type   1
+# geometry source esp-r
+view= sw -vtv -vp -117.6 -117.7   44.5 -vd  0.682  0.689 -0.246 -vu  0.00 0.00 1.00 -vh   2.8 -vv   2.8 -vs 0 -vl 0 -vo 0 -va 0
+scene= trombe_wall_Extern.sky
+scene= trombe_wall_Extern-glz.rad
+scene= trombe_wall_Extern.mat
+scene= trombe_wall_Extern-out.rad
+scene= trombe_wall_Extern-in.rad
+UP= Z
+QUALITY= Medium
+DETAIL= Medium
+VARIABILITY= High  
+RESOLUTION=   600
+INDIRECT=  2
+PENUMBRAS= True 
+REPORT=    1
+render= -av 10.8000 10.8000 10.8000
+ZONE= Exterior    -8.72   12.52   -7.77   13.47    0.00   10.62
+OPTFILE= trombe_wall_Extern.opt
+OCTREE= trombe_wall_Extern.oct
+PICTURE= trombe_wall_Extern

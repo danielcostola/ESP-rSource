@@ -1,0 +1,9 @@
+# gensky 6 20 12.0 -c -g 0.20 -a 55.9 -o 4.1 -m 0.0
+# Local solar time: 11.71
+# Solar altitude and azimuth: 57.4 -7.5
+# Ground ambient level: 28.2
+
+void brightfunc skyfunc
+2 skybr skybright.cal
+0
+3 2 3.63e+01 5.65e+00
