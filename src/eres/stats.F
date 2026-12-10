@@ -1634,12 +1634,12 @@ C Create string description for time of minimum occurrance.
               if (IROC.eq.-1) then  ! Integrate data
                 if(nbdecimal.eq.1)then
                   write(outs,'(a,f10.1,3a,f10.1,3a,f10.1,a,f10.2,
-     &            a,f10.3)') TABLABEL(I)(1:isp),YMAX(I),
+     &            a,f12.3)') TABLABEL(I)(1:isp),YMAX(I),
      &            '  ',XT,' ',YMIN(I),'  ',NT,' ',YAVE(I),' ',YSTD(I),
      &            ' ',YTOT(I)
                 else
                   write(outs,'(a,f10.3,3a,f10.3,3a,f10.3,a,f10.3,
-     &            a,f10.3)') TABLABEL(I)(1:isp),YMAX(I),
+     &            a,f12.3)') TABLABEL(I)(1:isp),YMAX(I),
      &            '  ',XT,' ',YMIN(I),'  ',NT,' ',YAVE(I),' ',YSTD(I),
      &            ' ',YTOT(I)
                 endif
@@ -1658,12 +1658,12 @@ C Create string description for time of minimum occurrance.
               if (IROC.eq.-1) then  ! Integrate data.
                 if(nbdecimal.eq.1)then
                   write(outs,'(a,f9.1,3a,f9.1,3a,f9.1,a,f9.2,
-     &            a,f10.3)') TABLABEL(I)(1:isp),YMAX(I),
+     &            a,f12.3)') TABLABEL(I)(1:isp),YMAX(I),
      &            '  ',XT,' ',YMIN(I),'  ',NT,' ',YAVE(I),' ',YSTD(I),
      &            ' ',YTOT(I)
                 else
                   write(outs,'(a,f9.3,3a,f9.3,3a,f9.3,a,f9.3,
-     &            a,f10.3)') TABLABEL(I)(1:isp),YMAX(I),
+     &            a,f12.3)') TABLABEL(I)(1:isp),YMAX(I),
      &            '  ',XT,' ',YMIN(I),'  ',NT,' ',YAVE(I),' ',YSTD(I),
      &            ' ',YTOT(I)
                 endif
