@@ -115,6 +115,7 @@ C and computes the overall direct and diffuse shading factors.
       common/grid3/ogrida(ms)
       common/shad1/isunup
       common/shad3/ioshd(mox,moz),foshd(mox,moz),gssa,ipexcl
+      common/shadw/wsum
       common/shad4/oshd(mox,moz),ihit(mox,moz)
       common/find/irecl
       common/ihtime/ihour
@@ -235,7 +236,7 @@ C Adjust diffuse shading to relate only to the sky portion that is
 C visible to the target surface. This is required because the calculation
 C of the diffuse irradiance in bps does not include the obscured
 C sky portion.
-         adj=145.0/(145.0-float(ipexcl))
+         adj=1.0/max(wsum,1.0e-6)
          if(iexcludediff_flag.eq.0)then
             psof(is,ihour)=gssa*adj/gsa
          elseif(iexcludediff_flag.eq.1)then
