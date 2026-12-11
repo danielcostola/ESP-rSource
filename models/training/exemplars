@@ -74,7 +74,7 @@
 *root	/opt/esp-r/training/small_office_shd
 *item
 *name	two offices and a passageway - embedded shading
-*cfg	/opt/esp-r/training/small_office_shd/cfg/small_office_shd_daily.cfg
+*cfg	/opt/esp-r/training/small_office_shd/cfg/small_office_daily.cfg
 *root	/opt/esp-r/training/small_office_shd
 *item
 *name	... with natural ventilation
@@ -127,16 +127,16 @@
 *root	/opt/esp-r/training/cellular_various
 *item
 *name	... with complex fenestration slat control 
-*cfg	/opt/esp-r/training/complex_fenistration/cfg/CFC_3slat_cutoff.cfg
-*root	/opt/esp-r/training/complex_fenistration
+*cfg	/opt/esp-r/training/comple_fenestration/cfg/CFC_3slat_cutoff.cfg
+*root	/opt/esp-r/training/comple_fenestration
 *item
 *name	... with complex fenestration temporal control 
-*cfg	/opt/esp-r/training/complex_fenistration/cfg/CFC_slat_temporal.cfg
-*root	/opt/esp-r/training/complex_fenistration
+*cfg	/opt/esp-r/training/comple_fenestration/cfg/CFC_slat_temporal.cfg
+*root	/opt/esp-r/training/comple_fenestration
 *item
 *name	... with phase change material in ceiling 
 *cfg	/opt/esp-r/training/phase_change_mat/cfg/phase_change_mat.cfg
-*root	/opt/esp-r/training/cphase_change_mat
+*root	/opt/esp-r/training/phase_change_mat
 *item
 *name	... with stochastic occupant behaviour using obFMU
 *cfg	/opt/esp-r/training/cellular_obFMU/cfg/cellular_obFMU.cfg
@@ -252,8 +252,8 @@
 *root	/opt/esp-r/training/heat_transfer
 *item
 *name	acoustic assessment of office atrium
-*cfg	/opt/esp-r/training/acoustic/cfg/acoustics_atrium.cfg
-*root	/opt/esp-r/training/acoustic
+*cfg	/opt/esp-r/training/acoustics/cfg/acoustics_atrium.cfg
+*root	/opt/esp-r/training/acoustics
 *item
 *name	life cycle assessment of office atrium
 *cfg	/opt/esp-r/training/LCA_atrium/cfg/LCA_atrium.cfg
@@ -267,16 +267,12 @@
 *root	/opt/esp-r/training/basic
 *item
 *name	Trombe-Michell wall with controlled dampers
-*cfg    /opt/esp-r/training/trombe_wall/cfg/trombe_wall_office_cr3d_ctl.cfg
+*cfg    /opt/esp-r/training/trombe_wall/cfg/trombe_wall.cfg
 *root	/opt/esp-r/training/trombe_wall
 *item
 *name	forced ventilation network with zonal air handler
 *cfg    /opt/esp-r/training/cellular_hybrid/cfg/cellular_mctl.cfg
 *root	/opt/esp-r/training/cellular_hybrid
-*item
-*name	flow network equivalent of blower-door test
-*cfg    /opt/esp-r/training/blower_test/cfg/blower_test.cfg
-*root	/opt/esp-r/training/blower_test
 *item
 *group	systems & control
 *help	Models demonstrating plant modelling.
@@ -306,7 +302,7 @@
 *root	/opt/esp-r/training/plant/ahu
 *item
 *name   constant volume air conditioning system
-*cfg    /opt/esp-r/training/plant/conv_ac_sys/heat.cfg
+*cfg    /opt/esp-r/training/plant/conv_ac_sys/cfg/heat.cfg
 *root	/opt/esp-r/training/plant/conv_ac_sys
 *item
 *name   fan duct with zone reheat ('Primitive Parts' approach)
@@ -318,7 +314,7 @@
 *root	/opt/esp-r/training/plant/coil_pp
 *item
 *name   ... air conditioning system
-*cfg    /opt/esp-r/training/plant/mixed_ac_sys/ahuPP.cfg
+*cfg    /opt/esp-r/training/plant/mixed_ac_sys/cfg/ahuPP.cfg
 *root	/opt/esp-r/training/plant/mixed_ac_sys
 *item
 *group  plant systems with network fluid flow
@@ -375,19 +371,19 @@
 *root	/opt/esp-r/training/casual_gain_ctl
 *item
 *name	... with luminaire control via daylight coefficients
-*cfg	/opt/esp-r/training/cg_ctl/daylit_coef/cfg/facade_60.cfg
-*root	/opt/esp-r/training/cg_ctl/daylit_coef
+*cfg	/opt/esp-r/training/daylit_coef/cfg/facade_60.cfg
+*root	/opt/esp-r/training/daylit_coef
 *item
 *name	... with light levels via Radiance coupling
-*cfg	/opt/esp-r/training/cg_ctl/daylit_coef/cfg/facade_coupling.cfg
-*root	/opt/esp-r/training/cg_ctl/daylit_coef
+*cfg	/opt/esp-r/training/daylit_coef/cfg/facade_coupling.cfg
+*root	/opt/esp-r/training/daylit_coef
 *item
 *name	... with luminaire control and electrochromic glazing
 *cfg	/opt/esp-r/training/el_chr_ctl/cfg/office.cfg
 *root	/opt/esp-r/training/el_chr_ctl
 *item
 *name	model using temporal weather data
-*cfg	/opt/esp-r/training/Temporal_Clm/Temporal_Clm_Test.cfg
+*cfg	/opt/esp-r/training/Temporal_Clm/cfg/Temporal_Clm_Test.cfg
 *root	/opt/esp-r/training/Temporal_Clm
 *item
 *group	fluid movement
