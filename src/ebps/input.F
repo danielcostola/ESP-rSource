@@ -517,7 +517,7 @@ C Specify ground simulation start-up period.
         CALL ERPFREE(ICNC,ISTAT)
         helptopic='model_startup_period'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        if (IREP.eq.1) then
+        if (IREP.eq.1.or.issilient) then
           write(OUTS,'(a,I4,a)')
      &      ' Ground simulation start-up period is',ITCNSTG,' days.'
           call EDISP(IUOUT,OUTS)
