@@ -1055,6 +1055,20 @@ C Simulation toggles.
         endif 
       endif UserSolar
 
+      if ( bUserSky ) then
+        WRITE(IFCFG,'(A,A,i3)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-sky-diffuse-model ',iUserSky
+      endif
+      if ( bUserDifShd ) then
+        if ( iUserDifShd == 1 ) then
+          WRITE(IFCFG,'(A,A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-diffuse-shading disabled'
+        else
+          WRITE(IFCFG,'(A,A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-diffuse-shading enabled'
+        endif
+      endif
+
 C Primary energy conversions.
       if(icfgv.lt.5.and.ipconv.eq.1)then
         write(comment,'(a)') 

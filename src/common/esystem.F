@@ -580,6 +580,8 @@ C Clear the model common blocks.
 C Initialise simulation toggle flags .
       bUserGAM = .false.       
       bUserSolar = .false. 
+      bUserSky = .false.
+      bUserDifShd = .false.
       bUserPltSolvConfig = .false. 
       
       LUALF='UNKNOWN'
@@ -1512,6 +1514,22 @@ C Flag for solar processing.
              else 
                bError = .true.
              endif ParseSolarTag      
+          elseif (
+     &       bStringsMatch(cLnWords(2),'bld-sky-diffuse-model')) then
+             bUserSky = .true.
+             iUserSky = iCtoI_err( cLnWords(3),
+     &                           'Sky diffuse model', bError )
+             if ( iUserSky < -1 .or. iUserSky > 3 ) bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'bld-diffuse-shading')) then
+             bUserDifShd = .true.
+             if ( bStringsMatch(cLnWords(3),'enabled' )) then
+               iUserDifShd = 0
+             elseif ( bStringsMatch(cLnWords(3),'disabled')) then
+               iUserDifShd = 1
+             else
+               bError = .true.
+             endif
           elseif ( 
      &       bStringsMatch(cLnWords(2),'plt-max-iterations')) then 
              bUserPltSolvConfig = .true. 
