@@ -6,7 +6,7 @@ Peak_heating description_here
 *period
     1    1    1 # Start day, month, hour
    31   12   24 # Finish day, month, hour
-    1    0    # Output timesteps, averaging
+    4    1    # Output timesteps, averaging
 *filters
    0   0   0 X # Occupancy, ROC, anchors
 *metlist
@@ -21,7 +21,7 @@ Peak_cooling description_here
 *period
     1    1    1 # Start day, month, hour
    31   12   24 # Finish day, month, hour
-    1    0    # Output timesteps, averaging
+    4    1    # Output timesteps, averaging
 *filters
    0   0   0 X # Occupancy, ROC, anchors
 *metlist
