@@ -199,7 +199,7 @@ C If remote path then use EFOPRAN, otherwise FPRAND.
             CALL ERPFREE(ieout,ISTAT)
             call pauses(3)
             call epagend
-            stop
+            CALL EXIT(1)
           else
             goto 4
           endif
@@ -373,7 +373,7 @@ C If remote path then use EFOPRAN otherwise FPRAND.
             CALL ERPFREE(ieout,ISTAT)
             call pauses(3)
             call epagend
-            stop
+            CALL EXIT(1)
           else
             goto 103
           endif
@@ -597,6 +597,10 @@ C file path name use FPOPEN.
 C Error handling.
  1000 WRITE(outs,'(A,I5,A)')'MZLIBF: error at record',IREC,'.'
       call edisp(iuout,outs)
+      if(autook)then
+        call epagend
+        CALL EXIT(1)
+      endif
       goto 17
 
 C Error on read of building results file, reset and initialise.
