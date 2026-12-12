@@ -287,6 +287,12 @@ C        write(outs248,*) 'MORFIL: path reset to ',path
 C        call edisp248(iuout,outs248,100)
       ELSE
         call usrmsg(' Could not find: ',LTMP,'W')
+        if(autook)then  ! no user to ask for another name, so stop.
+          close(ieout)
+          CALL ERPFREE(ieout,ISTAT)
+          CALL EPAGEND
+          STOP
+        endif
         goto  6
       ENDIF
 
