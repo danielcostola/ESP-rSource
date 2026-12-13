@@ -3163,8 +3163,8 @@ C Add an extra test for solar altitude. For example, if there is a small error i
 C measurements (less than 1 W/m2 between GH and DH) and the solar altitude
 C is <1 deg, the value of SRADDO is calculated to be >50W/m2. Therefore revert to cof2
 C if SRADDO is less than 5 W/m2 or if solar altitude <3deg.
-         if(sraddo.lt.5.0.or.(irtype.ne.0.and.salt.lt.3.0))goto 998
-         ff=sraddo/e
+         if(sraddo.lt.5.0.or.salt.lt.3.0)goto 998
+         ff=QD*sin(salt*r)/e
          cof1=0.224
          xx=cos(s9/2.)**2-cof1*(sin(s9)-s9*
      &      cos(s9)-PI*sin(s9/2.)**2)
