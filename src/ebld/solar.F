@@ -670,7 +670,8 @@ C set in the tmc file is used.
                 if(TFA(ICOMP).GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                   IBOFOT(ICOMP,I)=1
                   NBPONT(ICOMP,I)=1
-              write(6,*) 'octl zone dbt exceeded',TFA(ICOMP),icomp,loopo,vo
+              call octlwarn('octl zone dbt exceeded',
+     &          TFA(ICOMP),icomp,loopo,vo)
                 endif
               elseif(iosn(loopo,3).gt.0)then  ! surface T
                 if(TFS(ICOMP,iosn(loopo,3)).GT.
@@ -685,29 +686,31 @@ C set in the tmc file is used.
                 if(TF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                   IBOFOT(ICOMP,I)=1
                   NBPONT(ICOMP,I)=1
-                  write(6,*) 'octl amb dbt exceeded',
-     &              TF,icomp,loopo,vo
+                  call octlwarn('octl amb dbt exceeded',
+     &              TF,icomp,loopo,vo)
                 endif
               elseif(iosn(loopo,2).eq.1)then ! sol-air temperature
               elseif(iosn(loopo,2).eq.2)then ! wind speed VF
                 if(VF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                   IBOFOT(ICOMP,I)=1
                   NBPONT(ICOMP,I)=1
-              write(6,*) 'octl wind spd exceeded',VF,icomp,loopo,vo
+              call octlwarn('octl wind spd exceeded',
+     &          VF,icomp,loopo,vo)
                 endif
               elseif(iosn(loopo,2).eq.3)then ! wind direction DF
                 if(VF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                   IBOFOT(ICOMP,I)=1
                   NBPONT(ICOMP,I)=1
-              write(6,*) 'octl wind dir exceeded',VF,icomp,loopo,vo
+              call octlwarn('octl wind dir exceeded',
+     &          VF,icomp,loopo,vo)
                 endif
               elseif(iosn(loopo,2).eq.4)then ! dif hor rad QFF
                 if(OMISCD(loopo,IDTYPO,IPERO,2).gt.1.0)then  ! ignore zero setpoint
                   if(QFF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                     IBOFOT(ICOMP,I)=1
                     NBPONT(ICOMP,I)=1
-                    write(6,*) 'octl dif hor exceeded',
-     &                VF,icomp,loopo,vo
+                    call octlwarn('octl dif hor exceeded',
+     &                VF,icomp,loopo,vo)
                   endif
                 endif
               elseif(iosn(loopo,2).eq.5)then ! dir nor rad QDF
@@ -715,8 +718,8 @@ C set in the tmc file is used.
                   if(QDF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                     IBOFOT(ICOMP,I)=1
                     NBPONT(ICOMP,I)=1
-                    write(6,*) 'octl dir norm exceeded',
-     &                QDF,icomp,loopo,vo
+                    call octlwarn('octl dir norm exceeded',
+     &                QDF,icomp,loopo,vo)
                   endif
                 endif
               elseif(iosn(loopo,2).eq.6)then ! ext rel hum. HF
@@ -724,7 +727,8 @@ C set in the tmc file is used.
                   if(HF.GT.OMISCD(loopo,IDTYPO,IPERO,2))then
                     IBOFOT(ICOMP,I)=1
                     NBPONT(ICOMP,I)=1
-                    write(6,*) 'octl RH exceeded',VF,icomp,loopo,vo
+                    call octlwarn('octl RH exceeded',
+     &                VF,icomp,loopo,vo)
                   endif
                 endif
               endif
@@ -750,7 +754,8 @@ C POO/POO2 contains shading factor on corresponding opaque surface.
               IF(RAD.GT.OMISCD(loopo,IDTYPO,IPERO,2))THEN
                 IBOFOT(ICOMP,I)=1
                 NBPONT(ICOMP,I)=1
-                write(6,*) 'octl surf rad exceeded',RAD,icomp,loopo,vo
+                call octlwarn('octl surf rad exceeded',
+     &            RAD,icomp,loopo,vo)
               endif
             elseif(iosn(loopo,1).eq.-8)then  ! daylight coef
 
@@ -837,7 +842,8 @@ C If inconsistency (i.e. error) in irradiance data - plum < 0 set it to 0.
               ENDIF
               ECRAT(ICOMP,I) = (TVT - TVTR2(ICOMP,ITMC))/
      &                      (TVTR(ICOMP,ITMC)-TVTR2(ICOMP,ITMC))
-              write(6,*) 'octl daylight coef used',TVT,icomp,loopo
+              call octlwarn('octl daylight coef used',
+     &          TVT,icomp,loopo,vo)
             endif
 
 C Functional mock-up interface (FMI) as @ line ~1087.
@@ -4847,5 +4853,22 @@ C              write(6,*) 'ocl02 enable',icomp,itmc,ipero,' @',btimef
         endif
  1    continue
 
+      return
+      end
+
+C ******************** octlwarn ********************
+C Report that an optical control set point was exceeded. Printed once
+C per run so the log is not flooded every timestep.
+      subroutine octlwarn(msg,val,icomp,loopo,vo)
+      character*(*) msg
+      integer icomp,loopo
+      real val,vo
+      logical shown
+      data shown/.false./
+      if(.not.shown)then
+        write(6,*) msg,val,icomp,loopo,vo
+        write(6,*) 'octl: further optical control messages suppressed'
+        shown=.true.
+      endif
       return
       end
