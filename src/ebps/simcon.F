@@ -38,6 +38,8 @@ C simulation.
       USE AIM2, ONLY: AIM2_SETVARS
       
       IMPLICIT NONE
+      integer ISKYFL
+      COMMON/SKYFLG/ISKYFL
 
 C      USE H3KSTORE_FC_DATA,ONLY: iCurrent_FCT_OUTPUT_FILE
 #include "building.h"
@@ -211,6 +213,7 @@ C then user has selected just to run the base case.
 C Reimpose any user-specified simulation toggles as needed.
       if ( bUserGAM ) GAM = fUserGAM        ! equation implicitness
       if ( bUserSolar ) ISOLAR = iUserSolar ! solar processing   
+      if ( bUserSky ) ISKYFL = iUserSky     ! sky diffuse model
       if ( bUserPltSolvConfig ) then   
         MAXITP = iUserMAXITP    
         itrclp = iUserITRCLP    
@@ -1043,6 +1046,8 @@ C Set required sky model: Klucher (0) or Muneer (1) etc.
      &' -1)Isotropic, 0)Klucher, 1)Muneer, 2)Perez 1987, 3)Perez 1990',
      &    -1,'F',3,'F',3,'Sky model',IER,nbhelp)
         IF(IER.NE.0)goto 301
+        iUserSky = ISKYFL
+        bUserSky = .true.
       elseif(INO.eq.6)then
 
 C Building initial temperature.

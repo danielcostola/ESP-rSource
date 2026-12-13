@@ -3647,6 +3647,7 @@ c         receiving internal surfaces.
 #include "model.h"
 #include "CFC_common.h"
 #include "help.h"
+#include "UserSimulationToggles.h"
 
       COMMON/FILEP/IFIL
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
@@ -3754,6 +3755,13 @@ C Shading data.
           IREC=IREC+1
           READ(IUNIT,REC=IREC,IOSTAT=ISTAT,ERR=1001)(POF(I,J,K),K=1,24) ! diffuse
           IREC=IREC+1
+
+C Classic BESTEST assumption: obstructions do not shade sky diffuse.
+          if(bUserDifShd.and.iUserDifShd.eq.1)then
+            DO 21 K=1,24
+              POF(I,J,K)=0.0
+   21       CONTINUE
+          endif
    20   CONTINUE
 
         IF(ISHD(I).EQ.1)goto 1
