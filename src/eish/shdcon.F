@@ -326,6 +326,7 @@ C Calculates the direct and diffuse solar shading. Called from shdcon.
       common/prec8/slat,slon
       common/shad1/isunup
       common/shad3/ioshd(mox,moz),foshd(mox,moz),gssa,ipexcl
+      common/shadw/wsum
       common/shad4/oshd(mox,moz),ihit(mox,moz)
       common/grid11/xop(mox,moz),zop(mox,moz)
       integer mon,isc,iyd
@@ -459,6 +460,7 @@ C Trace output.
 C Initialise ipexcl, the number of sky patched 'behind' the
 C target surface.
             ipexcl=0
+            wsum=0.0
 
 C Compute direct (ip=1) then diffuse (ip=2,146, i.e. 145 sky
 C patches) shading. Where the latter is not time dependent
@@ -585,10 +587,12 @@ C each target surface grid point (foshd) and determine overall
 C diffuse surface shading if last sky patch has just been
 C considered (psof).
                elseif(mode.eq.'dif')then
+                  wcos=-cos(salt2*0.0174533)*cos(sazi2*0.0174533)
+                  wsum=wsum+wcos
                   do 70 i=1,nox(icomp)
                      do 80 j=1,noz(icomp)
                         if(ioshd(i,j).eq.-1)goto 80
-                        foshd(i,j)=foshd(i,j)+oshd(i,j)/145.0
+                        foshd(i,j)=foshd(i,j)+oshd(i,j)*wcos
    80                continue
    70             continue
                   if(iptch.eq.145)call tfile3(icomp,itsur,mode)
