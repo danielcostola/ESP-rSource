@@ -18,10 +18,11 @@ $VERSION/prj -mode script -file test_box_m.cfg<<XXX
 j # variant
 edsur
 editing of geometry
-j # zone constructions
+e # zone form and composition
 a
 -
-n
+n # no more changes
+
 -
 XXX
 cd ../..
