@@ -74,7 +74,7 @@
 *root	C:\esp-r\training\small_office_shd
 *item
 *name	two offices and a passageway - embedded shading
-*cfg	C:\esp-r\training\small_office_shd\cfg\small_office_shd_daily.cfg
+*cfg	C:\esp-r\training\small_office_shd\cfg\small_office_daily.cfg
 *root	C:\esp-r\training\small_office_shd
 *item
 *name	... with natural ventilation
@@ -130,12 +130,12 @@
 *root	C:\esp-r\training\cellular_various
 *item
 *name	... with complex fenestration slat control 
-*cfg	C:\esp-r\training\complex_fenistration\cfg\CFC_3slat_cutoff.cfg
-*root	C:\esp-r\training\complex_fenistration
+*cfg	C:\esp-r\training\comple_fenestration\cfg\CFC_3slat_cutoff.cfg
+*root	C:\esp-r\training\comple_fenestration
 *item
 *name	... with complex fenestration temporal control 
-*cfg	C:\esp-r\training\complex_fenistration\cfg\CFC_slat_temporal.cfg
-*root	C:\esp-r\training\complex_fenistration
+*cfg	C:\esp-r\training\comple_fenestration\cfg\CFC_slat_temporal.cfg
+*root	C:\esp-r\training\comple_fenestration
 *item
 *name	... using CFC complex facade fenestrations
 *cfg	C:\esp-r\training\cellular_CFC\cfg\cellular_CFC.cfg
@@ -219,7 +219,7 @@
 *root	C:\esp-r\training\plant\mech_vent_2izn
 *item
 *name	dozen offices with various controls & heat transfer methods
-*cfg	C:\esp-r\training\heat_transfercfg\heat_transfer.cfg
+*cfg	C:\esp-r\training\heat_transfer\cfg\heat_transfer.cfg
 *root	C:\esp-r\training\heat_transfer
 *item
 *group	network ventilation
@@ -230,7 +230,7 @@
 *root	C:\esp-r\training\basic
 *item
 *name	Trombe-Michell wall with controlled dampers
-*cfg    C:\esp-r\training\trombe_wall\cfg\trombe_wall_office_cr3d_ctl.cfg
+*cfg    C:\esp-r\training\trombe_wall\cfg\trombe_wall.cfg
 *root	C:\esp-r\training\trombe_wall
 *item
 *name	forced ventilation network with zonal air handler
@@ -273,7 +273,7 @@
 *root	C:\esp-r\training\plant\ahu
 *item
 *name   Constant volume air conditioning system
-*cfg    C:\esp-r\training\plant\conv_ac_sys\heat.cfg
+*cfg    C:\esp-r\training\plant\conv_ac_sys\cfg\heat.cfg
 *root	C:\esp-r\training\plant\conv_ac_sys
 *item
 *name   Fan duct with zone reheat (Primitive Parts approach)
@@ -285,7 +285,7 @@
 *root	C:\esp-r\training\plant\coil_pp
 *item
 *name   ... air conditioning system
-*cfg    C:\esp-r\training\plant\mixed_ac_sys\ahuPP.cfg
+*cfg    C:\esp-r\training\plant\mixed_ac_sys\cfg\ahuPP.cfg
 *root	C:\esp-r\training\plant\mixed_ac_sys
 *item
 *group  plant systems with network fluid flow
@@ -346,19 +346,19 @@
 *root	C:\esp-r\training\casual_gain_ctl
 *item
 *name	... with luminaire control via daylight coefficients
-*cfg	C:\esp-r\training\cg_ctl\daylit_coef\cfg\facade_60.cfg
-*root	C:\esp-r\training\cg_ctl\daylit_coef
+*cfg	C:\esp-r\training\daylit_coef\cfg\facade_60.cfg
+*root	C:\esp-r\training\daylit_coef
 *item
 *name	... with light levels via Radiance coupling
-*cfg	C:\esp-r\training\cg_ctl\daylit_coef\cfg\facade_coupling.cfg
-*root	C:\esp-r\training\cg_ctl\daylit_coef\daylit_coef
+*cfg	C:\esp-r\training\daylit_coef\cfg\facade_coupling.cfg
+*root	C:\esp-r\training\daylit_coef
 *item
 *name	... with luminaire control and electrochromic glazing
 *cfg	C:\esp-r\training\el_chr_ctl\cfg\office.cfg
 *root	C:\esp-r\training\el_chr_ctl
 *item
 *name	model using temporal weather data
-*cfg	C:\esp-r\training\Temporal_Clm\Temporal_Clm_Test.cfg
+*cfg	C:\esp-r\training\Temporal_Clm\cfg\Temporal_Clm_Test.cfg
 *root	C:\esp-r\training\Temporal_Clm
 *item
 *group	fluid movement
