@@ -118,6 +118,10 @@ C PI controller.
 C Plant network slave.
         ELSE IF(IFCLAW(ICFP,IDTYPP,IPERP).EQ.6)THEN
           CALL FCL06
+
+C Window control for NBR 15575.
+        ELSE IF(IFCLAW(ICFP,IDTYPP,IPERP).EQ.51)THEN
+          CALL FCL51
  
 C New controllers inserted here!
         ELSE
@@ -1354,3 +1358,120 @@ C Controlling a component.
 
       RETURN
       END
+C ******************** FCL51 ********************
+C Window control according to NBR15575-1 (2021). 
+C Window opens if Tindoor>Toutdoor, and Tindoor>19C.
+C Suitable for buildings with no HVAC, where ventilation
+C is used only for cooling purposes.
+
+C Example of control file (ctl) with control 51 implemented from hours 14 to 22
+C Living room schedule on NBR15575-1
+C *loop   1 flow loop
+C    -4    1    4    0        # sensors are nodes numbers (1) & (4), where the 2nd field is the external node, and the 4th field is the internal one
+C    -3    1    2             # actuates flow connection number:   1 (2nd field)
+C     1                       # all day types have same control
+C     1  365    3             # valid Sat-01-Jan - Sun-31-Dec, with 3 control periods (3rd field)
+C    24    0   0.0   3.       # connection remains closed from hour 0.
+C    24   51  14.0   3.       # Control FCL51 (NBR15575), start@ hour 14, 3rd field
+C 0.0     1.0  1.0            #
+C    24    0  22.0     3.     # connection remains closed from hour 22,  3rd field
+C 100.0   1.0  1.0            # on/off setpoint 100.00 to keep connection closed
+
+C copy on/off controller, but adapted to NBR15575
+ 
+      subroutine FCL51
+   
+      
+#include "building.h"
+#include "net_flow.h"
+#include "net_flow_data.h"
+#include "control.h"
+#include "FMI.h"
+
+      COMMON/mfctl/ctlpos(MCNN)
+      COMMON/FCLSOL/ICFP,IDTYPP,IPERP
+      logical close
+
+C Establish sensor location.
+      IFS1=IFSN(ICFP,1)
+      IFS2=IFSN(ICFP,2)
+      IFS3=IFSN(ICFP,3)
+      
+      
+      SETPNT=fmiscd(ICFP,IDTYPP,IPERP,2)
+      INVPOS=INT(fmiscd(ICFP,IDTYPP,IPERP,3))
+
+C If there are two miscellaneous data items then ON is 100%, if there
+C are more data items then get ONFRAC and use it.
+      call eclose(fmiscd(ICFP,IDTYPP,IPERP,1),2.0,0.001,close)
+      if(close)then
+        ONFRAC=1.0
+C       WRITE(*,*) 'on frac fix'
+      else
+        ONFRAC=fmiscd(ICFP,IDTYPP,IPERP,4)
+C        WRITE(*,*) 'on frac from file'
+      endif
+           
+C          WRITE(*,*) 'ifan(ICFP,1)',ifan(ICFP,1)
+C          WRITE(*,*) 'ifan(ICFP,1)',INVPOS
+          
+      if(ifan(ICFP,1).eq.-3)then
+
+C Controlling a connection. (ICNN not relevant, therefore 0).
+        CALL CFFVAR(SIGNAL,0)
+C Inclui criterio de temperatura da zona >20C        
+        limittemp=20.
+      IF(SIGNAL.GE.SETPNT.AND.TNOD(ifs2).GT.limittemp)THEN
+          CTLPOS(ifan(icfp,2))=ONFRAC
+C        WRITE(*,*) 'on frac'
+        ELSE
+C        WRITE(*,*) 'not on frac'        
+          CTLPOS(ifan(icfp,2))=0.0
+        ENDIF
+        IF(INVPOS.EQ.-1)CTLPOS(ifan(icfp,2))=1.0-CTLPOS(ifan(icfp,2))
+      else
+
+C Controlling a component. (i.e. ifan(ICFP,1).eq.-4)
+        do 1 icnn=1,ncnn
+C         if((ifan(icfp,2).eq.ITPCON(ICNN)).and.(NDSCNN(ICNN,1).gt.0))
+          if((ifan(icfp,2).eq.ITPCON(ICNN)))
+     &      then
+
+C Establish sensed variable magnitude and actuated node location.
+            CALL CFFVAR(SIGNAL,icnn)
+            IF(SIGNAL.GE.SETPNT)THEN
+              CTLPOS(icnn)=ONFRAC
+            ELSE
+              CTLPOS(icnn)=0.0
+            ENDIF
+            IF(INVPOS.EQ.-1)CTLPOS(icnn)=1.0-CTLPOS(icnn)
+          endif
+  1     continue
+      endif
+
+      
+      
+C  for debugging purposes only
+C      WRITE(*,*) 'dT zone-out :',SIGNAL  
+C      WRITE(*,*) 'setpoint :',SETPNT  
+C      WRITE(*,*) 'Tzone sensor1 :',TNOD(ifs2)  
+C      WRITE(*,*) 'ifs2 :',ifs2
+C      WRITE(*,*) 'ifs3 :',ifs3
+C      WRITE(*,*) 'ifs4 :',ifs4
+C      WRITE(*,*) 'signal :',CTLPOS(ifan(icfp,2))  
+C      WRITE(*,*) 'onfrac :',ONFRAC
+      
+      
+C FMI: If window control is active, set control position to fraction from
+C FMU assuming that the flow control sensor is a zone rather than a flow node.
+      if (is_FMU) then
+        if(ifsn(icfp,1).gt.0)then
+          if (FMUDOCTL(ifsn(icfp,1),3)) then
+            CTLPOS(ifan(icfp,2))=FMUCTL(ifsn(icfp,1),3)
+          endif
+        endif
+      endif
+
+      RETURN
+      END      
+      
