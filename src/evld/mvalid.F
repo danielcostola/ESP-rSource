@@ -430,6 +430,7 @@ C Reset number of models and minimum menu width.
           inm=0
           IW=12
   39      call STRIPC(IVFILE,outstr,0,ND,0,'item id',IER)
+          if(ier.ne.0)goto 100
           K=0
           call EGETW(outstr,K,word,'W','member tags',IER)
           if (word(1:5).eq.'*name') then
@@ -2015,6 +2016,7 @@ C Reset number of models and minimum menu width.
           inm=0
           IW=12
   39      call STRIPC(IVFILE,outstr,0,ND,0,'item id',IER)
+          if(ier.ne.0)goto 100
           K=0
           call EGETW(outstr,K,word,'W','member tags',IER)
           if (word(1:5).eq.'*name') then
