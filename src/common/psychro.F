@@ -468,6 +468,11 @@ C refined value.
      &-4.05519,2.21854E3,-4.63971E4,4.03557E5,
      &1.5746E1,6.568E2,-3.80307E3,9.18275E3/
 
+C Guard against an undefined (NaN) moisture content.
+      IF(G1.NE.G1)THEN
+        T1=-99.9
+        goto 660
+      ENDIF
       IF(G1.LT.0.0)goto 500
       CALL ECLOSE(G1,0.0,0.001,CLOSE)
       IF(CLOSE)goto  650
@@ -490,8 +495,12 @@ C For the iteration, set size of step (TINC) according to PATMOS.
       IF(TINC.LT.0.02)TINC=0.02
       IF(TINC.GT.5.0)TINC=5.0
 
-C Now use T1 as first guess in iteration.
-  600 GUESS=HUMRAT(T1,T1,PATMOS,1)
+C Now use T1 as first guess in iteration (bounded, as an unphysical
+C moisture content may never be matched).
+      ITER=0
+  600 ITER=ITER+1
+      IF(ITER.GT.1000)goto 650
+      GUESS=HUMRAT(T1,T1,PATMOS,1)
       IF(GUESS.GE.G1.AND.TINC.GT.0.0)TINC=-0.5*TINC
       IF(GUESS.LE.G1.AND.TINC.LT.0.0)TINC=-0.5*TINC
       T1=T1+TINC
@@ -504,7 +513,7 @@ C Now use T1 as first guess in iteration.
   650 CALL ECLOSE(G1,0.0,0.001,CLOSE)
       IF(CLOSE)T1=-99.9
 
-      DEWPT=T1
+  660 DEWPT=T1
       RETURN
       END
 
