@@ -165,7 +165,7 @@ C Set version number and number of metrics.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'weather head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'weather head 2',IER)
@@ -228,7 +228,7 @@ C no version number it's version 1.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'clm head 2',IER)
@@ -280,7 +280,7 @@ C Header line 4: period
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 3',IER)
         elseif(ICDESC.eq.1)then
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
           CALL STRIPC(IUNIT,OUTSTR,99,ND,1,'clm head 2',IER)
           K=0
@@ -2501,7 +2501,7 @@ C actual longitude to get esp-r CLONG
 C Concatenate city state country to CFLOC.
         write(outs,'(5a)') city(1:lnblnk(city)),' ',
      &    provence(1:lnblnk(provence)),' ',country(1:lnblnk(country))
-        write(CFLOC,'(a)') OUTS(1:lnblnk(OUTS))
+        CFLOC=OUTS(1:lnblnk(OUTS))  ! truncates long names
 
 C Set radiation flag to direct normal.
         IDNGH=0

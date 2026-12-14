@@ -1734,7 +1734,8 @@ C blank or UNKNOWN then return XST=.FALSE.
       SUBROUTINE FINDFIL(SFILE,XST)
 
       LOGICAL xst,concat
-      CHARACTER SFILE*72,longtfile*144
+      CHARACTER*(*) SFILE
+      character longtfile*144
       integer ltf   ! position of last character in the string.
 
       xst=.false.
@@ -8128,6 +8129,7 @@ C                   maximum 8 characters
       common/OUTIN/IUOUT,IUIN,IEOUT
       character*(*) cmd,tg
       character tmp*1200,ltmp*1200,tmode*8,message*248
+      character disp*48
       character dq*1
       integer system
       logical unixok
@@ -8143,13 +8145,17 @@ C Find if Unix or NT.
         write (tmode,'(a)') tg(1:LN)
         if(tmode(1:4).eq.'text'.or.tmode(1:6).eq.'script')then  ! need a terminal to run in
           LN=max(1,lnblnk(cmd))
-          if(found_xterm)then         ! if there is an xterm on computer
+          call getenv('DISPLAY',disp)
+          if(found_xterm.and.disp(1:1).ne.' ')then  ! xterm needs X
             write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
+            call execute_command_line (tmp, exitstat=i)
           else                        ! use fallback
-            call execute_command_line (cmd, exitstat=i)
+            if(cmd(LN:LN).eq.'&')then   ! share the terminal: run it now
+              call execute_command_line (cmd(1:LN-1), exitstat=i)
+            else
+              call execute_command_line (cmd, exitstat=i)
+            endif
           endif
-C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
         elseif(tmode(1:6).eq.'silent')then  ! diverts chatter to /dev/null
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,a)') cmd(1:LN),' > /dev/null'
@@ -8320,11 +8326,12 @@ C Returns status=.TRUE. if application 'name' found.
 C Test if application [name] is in the user's path by
 C issuing a 'which' command and piping the result to a
 C temporary file, which is then read. If there are
-C characters in the file /tmp/foundit then we assume
+C characters in the file /tmp/foundit.<pid> then we assume
 C the application exists. Only works for Linux & OSX.
 
       subroutine isinstalled(name,status)
       integer lnblnk  ! function definition
+      integer getpid  ! function definition (GNU extension)
       common/FILEP/IFIL
       common/OUTIN/IUOUT,IUIN,IEOUT
 
@@ -8336,6 +8343,7 @@ C Local variables.
       logical unixok,XST
       character doit*124,hold32*32,hold32a*32,outs*124
       character tmode*8
+      character pidstr*12
       integer iunit,ltf,length
       integer is   ! status
 
@@ -8347,9 +8355,13 @@ C Check if Unix-based or DOS based.
         IUNIT=IFIL+1
         IF(IUNIT.NE.0)CALL ERPFREE(IUNIT,ISTAT)
         tmode='-'
-        hold32='/tmp/foundit'; ltf=lnblnk(hold32); length=0
-        write(doit,'(3a)')'which ',name(1:lnblnk(name)),
-     &    ' >/tmp/foundit'
+C One temporary file per process (/tmp/foundit.<pid>), so that several
+C simulations can run at the same time without deleting each other's file.
+        write(pidstr,'(i12)') getpid()
+        hold32='/tmp/foundit.'//adjustl(pidstr); ltf=lnblnk(hold32)
+        length=0
+        write(doit,'(4a)')'which ',name(1:lnblnk(name)),' >',
+     &    hold32(1:ltf)
 
 C Use version of 'runit' that returns an error status and acts
 C on it. If 'which' did not find anything the return will be non-zero.
@@ -8361,9 +8373,11 @@ C on it. If 'which' did not find anything the return will be non-zero.
           call edisp(iuout,outs)
           status=.false.
           CALL ERPFREE(IUNIT,ISTAT)
+          write(doit,'(2a)')'rm -f ',hold32(1:ltf)
+          call runit(doit,tmode)   ! the failed 'which' left an empty file
           return
         endif
-        doit='ls -l /tmp/foundit >/dev/null'          
+        write(doit,'(3a)')'ls -l ',hold32(1:ltf),' >/dev/null'
         call runit(doit,tmode)
         INQUIRE (FILE=hold32(1:ltf),EXIST=XST)
         IF (XST) THEN
@@ -8373,7 +8387,7 @@ C on it. If 'which' did not find anything the return will be non-zero.
           OPEN (IUNIT,FILE=hold32(1:ltf),ACCESS='SEQUENTIAL',
      &          STATUS='OLD',IOSTAT=ISTAT)
           READ(IUNIT,'(a)',IOSTAT=IOS)hold32a
-          CALL ERPFREE(IUNIT,ISTAT)
+          CALL EFDELET(IUNIT,ISTAT)  ! close and delete the temp file
           length=lnblnk(hold32a)
           if(length.gt.1)then
             status=.true.
@@ -8384,7 +8398,6 @@ C on it. If 'which' did not find anything the return will be non-zero.
             call edisp(iuout,outs)
             status=.false.
           endif
-          CALL EFDELET(IUNIT,ISTAT) ! clean up the temporary file
           return
         else
           call usrmsg('Problem trying to open ',hold32,'W')

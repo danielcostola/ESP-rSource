@@ -5132,8 +5132,8 @@ C Check if weather site and model site differ greatly.
         call edisp(iuout,'to different locations!')
       ENDIF
 
-C Update year.
-      if(icyear.eq.iyear)then
+C Update year (ignore an unset or invalid weather file year).
+      if(icyear.eq.iyear.or.icyear.lt.1000)then
         continue
       else
         WRITE(OUTS,'(A,I4,a,I4,a)') 'The model year is ',IYEAR,     

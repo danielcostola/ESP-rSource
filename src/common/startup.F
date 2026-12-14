@@ -1030,7 +1030,7 @@ C If islash = 0 then no root.
 
 C If islash > 0 then root and file name
         is=islash+1
-        write(appn,'(a)') string(is:lnblnk(string))
+        appn=string(is:lnblnk(string))   ! truncates long names
       endif
 
       RETURN

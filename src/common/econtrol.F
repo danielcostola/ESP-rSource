@@ -3485,7 +3485,7 @@ C          call edisp248(6,message,80)
           cm(8)=bmiscd(II,JJ,KK,8)
           if(nint(cm(2)).eq.0) msg1=' heat pipe: no iteration'
           if(nint(cm(2)).eq.1) msg1=' heat pipe: iterating'
-          write(lmsg,'(a,i2,a,i2,a,i2,a,f7.2,a,i3,a,f5.2,a)') 
+          write(lmsg,'(2a,i2,a,i2,a,i2,a,f7.2,a,i3,a,f5.2,a)') 
      &    msg1,' surface index',nint(cm(3)),' outer node index',
      &    nint(cm(4)),' inner node index ',nint(cm(5)),
      &    ' critical temperature ',cm(6),'C max iterations',nint(cm(7)),
@@ -3783,7 +3783,7 @@ C          call edisp248(6,message,80)
           cm(5)=bmiscd(II,JJ,KK,5); cm(6)=bmiscd(II,JJ,KK,6)
           cm(7)=bmiscd(II,JJ,KK,7); cm(8)=bmiscd(II,JJ,KK,8)
           cm(9)=bmiscd(II,JJ,KK,9)
-          write(lmsg,
+          write(vlmsg,
      &     '(2a,f9.1,a,f9.1,a,f9.1,a,f9.1,a,f7.2,a,f7.2,a,F7.2,a,F7.2)') 
      &    msg1,' max heating capacity ',cm(2),
      &    'W min heating capacity ',cm(3),'W max cooling capacity ',
@@ -3791,7 +3791,7 @@ C          call edisp248(6,message,80)
      &    'W. Heating setpoint ',cm(6),'C cooling setpoint ',
      &    cm(7),' Running mean response parameter ',CM(8),
      &    ' Comfort band (default is 2) ',CM(9)
-          call SDELIM(lmsg,message,'S',IW)
+          call SDELIM(vlmsg,message,'S',IW)
         ELSEIF(IBCLAW(II,JJ,KK).eq.33)THEN
           SSTR='occupant activated'
           msg1=' '

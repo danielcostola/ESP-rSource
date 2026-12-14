@@ -21,27 +21,27 @@ pwd
 echo "  "
 $VERSION/prj -mode text -file test_box_a.cfg<<XXX
 m # browse edit
-j # zone controls
+i # zone controls
 ../ctl/test_box_a.ctl
 b # new file
 a # follow calendar
-c # mixed heating and cooling
+c # mixed heating and cooling (this function)
 3 # periods in weekdays
 0 9.0 17.0 # start time of periods
 1 # sat
 1 # sun
 1 # hol
-e # edit weekdays
-a # sensor details
+f # edit weekdays
+b # sensor details
 b # senses mix of zone db temp and MRT
 a # box
 80 # convective
 N # no nested
-b # actuator
+c # actuator
 b # mix of convection and radiation
 a # box
 70 # convective
-c # period data
+d # period data
 b # 9-17 period
 2 # change law
 a # basic controller

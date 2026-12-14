@@ -17,7 +17,8 @@ b # database management
 s # save as
 test_box_a.cfg
 test_box_a
-b
+b # save with separate cnn file
+b # database management
 c # materials
 d # copy default
 ../dbs/test_box_a.materialdb

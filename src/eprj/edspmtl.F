@@ -416,13 +416,14 @@ C The renewables are in the initial 5 categories.
       J=1
       DO 19 I=IMS,IME
         SPSTR(J)=SSTR(I)
-        WRITE(SPITEM(J),'(I2,1X,A)') J,SPSTR(J)(1:28)
+        CALL EMKEY(J,KEY,IERK)
+        WRITE(SPITEM(J),'(A1,1X,A)') KEY,SPSTR(J)(1:28)
         J=J+1
   19  CONTINUE
-      spitem(NIT+1)=' * user-defined          '
-      spitem(NIT+2)='-------------------------'
-      spitem(NIT+3)=' ? help'
-      spitem(NIT+4)=' - exit menu'
+      spitem(NIT+1)='* user-defined           '
+      spitem(NIT+2)=' ------------------------'
+      spitem(NIT+3)='? help'
+      spitem(NIT+4)='- exit menu'
       nspitm=NIT+4
       imout=-1
 
@@ -457,11 +458,12 @@ C Scan the database and display a menu of the types which fall into the category
 C Variable NIT is overloaded and returns the number of menu items. 
  11   CALL MCDBSCAN(1,2,SSTR,SPVAR,SPMISC,NIT,IER)
       DO 12 J=1,NIT
-        WRITE(SPITEM2(J),'(I2,1X,A)')J,SSTR(J)(1:28)
+        CALL EMKEY(J,KEY,IERK)
+        WRITE(SPITEM2(J),'(A1,1X,A)')KEY,SSTR(J)(1:28)
  12   CONTINUE
       IF(IER.GT.0) GOTO 8
  14   IF(NIT.GT.0) THEN
-        SPITEM2(NIT+1)='------------------------'
+        SPITEM2(NIT+1)=' -----------------------'
         IF(SPREPT) THEN
           SPITEM2(NIT+2)='>> component info ON  '
         ELSE

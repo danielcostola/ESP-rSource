@@ -33,6 +33,7 @@ C geometry.h provides commons G0/G1/G2/G5/c20/precz.
       integer lnblnk  ! function definition
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
       common/FILEP/IFIL
       common/caleni/nbdaytype,nbcaldays(MDTY),icalender(365)
       INTEGER NBDAYTYPE,NBCALDAYS,ICALENDER,IDTY
@@ -312,12 +313,12 @@ C For each sensor for methods 1,2,4.
           tip(3)=CGH(ICOMP,N,J)+UH(ICOMP,N,J)
           CALL VECTRN(tip,TSMAT,COG2,IER)
           call CLIPPT(COG2(1),COG2(2),COG2(3),iclp2)
-          if (iclp1.eq.0 .and. iclp2.eq.0) then
+          if (iclp1.eq.0 .and. iclp2.eq.0 .and. MMOD.eq.8) then
             CALL ecirc(iix,iiy,2,1)
             call arrow(COG1,tip,0.3,0.1,ipoints,'a',1)
           endif
   42    continue
-        call forceflush()
+        if(MMOD.eq.8)call forceflush()
       elseif(IDFST(ICOMP,N).EQ.3)then
 
 C Method 3 (external sensor).
@@ -351,12 +352,12 @@ C Daylight coef method (5).
           tip(3)=CGH(ICOMP,N,J)+UH(ICOMP,N,J)
           CALL VECTRN(tip,TSMAT,COG2,IER)
           call CLIPPT(COG2(1),COG2(2),COG2(3),iclp2)
-          if (iclp1.eq.0 .and. iclp2.eq.0) then
+          if (iclp1.eq.0 .and. iclp2.eq.0 .and. MMOD.eq.8) then
             CALL ecirc(iix,iiy,2,1)
             call arrow(COG1,tip,0.3,0.1,ipoints,'a',1)
           endif
   43    continue
-        call forceflush()
+        if(MMOD.eq.8)call forceflush()
       endif
 
 C In case of user defined daylight factor. At this point still

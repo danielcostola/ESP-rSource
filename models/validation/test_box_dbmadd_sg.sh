@@ -90,7 +90,8 @@ y
 -
 -
 -
-y
+y # update file name
+b # save with separate cnn file
 -
 XXX
 pwd

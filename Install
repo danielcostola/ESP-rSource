@@ -1935,7 +1935,7 @@ if [ "$install_training" = "yes" ]; then
 # Special case.
   rm -rf ${ESPdir}/training ${ESPdir}/validation
   cd ${MODdir}/training/Temporal_Clm
-  $CLM -mode text -file 15265.climate -act asci2bin 15265.climate.a >/dev/null
+  $CLM -mode text -file 15265.climate -act asci2bin silent 15265.climate.a >/dev/null
 # Update weather files in validation models.
   cd ${MODdir}/validation/CEN/13791/databases
   $CLM -mode text -file Cond.clm -act asci2bin silent Cond.clm.a >/dev/null

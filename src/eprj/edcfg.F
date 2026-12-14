@@ -2650,6 +2650,13 @@ C to include the path and create a string to drive ish.
               call edisp(iuout,' ')
               call edisp(iuout,
      &          'Possible error in shading/insolation calculations.')
+C If no file was created do not keep it in the model (bps stops).
+              call FINDFIL(LSHAD(IC),XST)
+              if(.NOT.XST)then
+                LSHAD(IC)='UNKNOWN'
+                ISI(IC)=0
+                CALL EMKCFG('s',IER)
+              endif
             endif
           endif
 
@@ -2933,6 +2940,7 @@ C Confirm file names.
         CALL EASKS(SFIL,'3D control volumes file?',
      &    ' ',72,DSFIL,'control volumes file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DCVS(IC)=SFIL
+        if(L3DCVS(IC)(1:7).eq.'UNKNOWN') L3DCVS(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.cnc'
@@ -2945,6 +2953,7 @@ C Confirm file names.
      &    ' ',72,DSFIL,'control volumes connections file',
      &    IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DCNC(IC)=SFIL
+        if(L3DCNC(IC)(1:7).eq.'UNKNOWN') L3DCNC(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.ndc'
@@ -2956,6 +2965,7 @@ C Confirm file names.
         CALL EASKS(SFIL,' 3D nodes coordinates file',
      &    ' ',72,DSFIL,'3D nodes coordinates file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DNDC(IC)=SFIL
+        if(L3DNDC(IC)(1:7).eq.'UNKNOWN') L3DNDC(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.3dt'
@@ -2967,6 +2977,7 @@ C Confirm file names.
         CALL EASKS(SFIL,' 3D nodes temperatures file',
      &    ' ',72,DSFIL,'3D nodes temperatures file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DTAQ(IC)=SFIL
+        if(L3DTAQ(IC)(1:7).eq.'UNKNOWN') L3DTAQ(IC)=DSFIL
         ZONE3D(IC)=.true.
         call usrmsg('Including addaptive gridding...',' ','-')
         CALL EMKCFG('s',IER)
@@ -2974,6 +2985,12 @@ C Confirm file names.
 
         CALL EASKOK(' ','Proceed with adaptive gridding?',
      &    OK,nbhelp)
+        IF(.NOT.OK)then
+          call FINDFIL(L3DCVS(IC),XST)
+          if(.NOT.XST)call usrmsg(
+     &      'Gridding files are created by grd: run it before',
+     &      'simulating this model.','W')
+        ENDIF
         IF(OK)then
           doit=' '
           call terminalmode(childterminal,tmode)
