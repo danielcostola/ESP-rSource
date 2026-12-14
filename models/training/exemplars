@@ -142,6 +142,10 @@
 *cfg	/opt/esp-r/training/cellular_obFMU/cfg/cellular_obFMU.cfg
 *root	/opt/esp-r/training/cellular_obFMU
 *item
+*name	... with CO2 tracking (open windows)
+*cfg	/opt/esp-r/training/cellular_various/cfg/cellular_contam_bc.cfg
+*root	/opt/esp-r/training/cellular_various
+*item
 *label	___ Comprehensive models:
 *item
 *group	realistic scale
