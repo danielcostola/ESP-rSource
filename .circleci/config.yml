@@ -1,0 +1,55 @@
+# ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
+# Runs only for pushes to the branch "homologation".
+version: 2.1
+
+jobs:
+  homologation:
+    docker:
+      - image: ubuntu:24.04
+    resource_class: large
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - run:
+          name: Install packages
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
+              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm > /dev/null
+      - checkout
+      - run:
+          name: Build ESP-r
+          no_output_timeout: 60m
+          command: |
+            ./Install --silent -d /opt/esp-r > build.log 2>&1
+            echo "Build OK: $(ls /opt/esp-r/bin | wc -l) executables"
+      - run:
+          name: Build failed
+          when: on_fail
+          command: |
+            [ -f ci_logs/summary.txt ] && exit 0
+            echo "Build FAILED. Last lines of build.log:"; tail -25 build.log
+            echo "First compiler errors:"; grep -n -i -m10 'error' build.log || true
+      - run:
+          name: Tests (validation standards, exemplars 1 day)
+          no_output_timeout: 60m
+          command: tester/ci_tests.sh /opt/esp-r ci_logs
+      - run:
+          name: Summary
+          when: always
+          command: |
+            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
+            else echo "Tests did not run (see the build step)."; fi
+      - store_artifacts:
+          path: ci_logs
+      - store_artifacts:
+          path: build.log
+
+workflows:
+  homologation:
+    jobs:
+      - homologation:
+          filters:
+            branches:
+              only: homologation
