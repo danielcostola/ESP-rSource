@@ -464,7 +464,7 @@ C Setup Contaminant Model network
         IF(OK)THEN
           if(NTSTEPC.LE.0)then
             call usrmsg('The contaminant time set is zero.',
-     &      'Please reset before existing.','W')
+     &      'Please reset before exiting.','W')
             goto 2000
           endif
    81     CALL EASKS(CTMF,'Contaminant model file?',

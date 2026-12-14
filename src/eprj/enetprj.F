@@ -1958,9 +1958,9 @@ C For the case of a zone load present a list of zones
           IZ=-1
           WRITE(OUTS,'(A)') 
      &      'In which zone is the load located?. '
- 10       CALL ASKZONE(IZ,0,'Select zone','-','load locate',
+ 10       CALL ASKZONE(IZ,0,'Select zone','c','load locate',
      &      32,IER)
-          IF(IZ.EQ.0) RETURN
+          IF(IZ.LE.0) RETURN   ! cancelled
 
 C Read in the selected zone's operations data ...
           IUF=IFIL+1
@@ -2333,6 +2333,7 @@ C Characters
       CHARACTER*12 SHSTR
       CHARACTER*16 PODEFNAM,POWDESC
       CHARACTER*32 POWITEM,POWITEM2
+      CHARACTER KEY*1
       CHARACTER*72 SSTR,DADESC,POSTR,DATSTR,TMPDESC,LNGSTR
       CHARACTER*124 OUTS
 
@@ -2377,12 +2378,13 @@ C Display a list of power only classes to add, and select the class
            RETURN
         ENDIF
         DO 7 I=1,NIT
-          WRITE(POWITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
+          CALL EMKEY(I,KEY,IERK)
+          WRITE(POWITEM(I),'(A1,1X,A)') KEY,SSTR(I)(1:28)
   7     CONTINUE
-        POWITEM(NIT+1)=' * User defined          '
-        POWITEM(NIT+2)='-------------------------'
-        POWITEM(NIT+3)=' ? help'
-        POWITEM(NIT+4)=' - exit menu'
+        POWITEM(NIT+1)='* User defined           '
+        POWITEM(NIT+2)=' ------------------------'
+        POWITEM(NIT+3)='? help'
+        POWITEM(NIT+4)='- exit menu'
         NPOWITEM=NIT+4
         IMOUT=-1
 
@@ -2416,11 +2418,12 @@ C Variable NIT is overloaded and returns the number of menu items.
  11     CALL MCDBSCAN(2,2,SSTR,VAR,SPMISC,NIT,IER)
         DO 13 J=1,NIT
           POSTR(J)=SSTR(J)
-          WRITE(POWITEM2(J),'(I2,1X,A)')J,POSTR(J)(1:28)
+          CALL EMKEY(J,KEY,IERK)
+          WRITE(POWITEM2(J),'(A1,1X,A)')KEY,POSTR(J)(1:28)
  13     CONTINUE
         IF(IER.GT.0) GOTO 5
  15     IF(NIT.GT.0) THEN
-          POWITEM2(NIT+1)='------------------------'
+          POWITEM2(NIT+1)=' -----------------------'
           IF(POREPT) THEN
             POWITEM2(NIT+2)='>> additional info ON   '
           ELSE
@@ -2801,6 +2804,7 @@ C Characters
       CHARACTER*12 SHSTR
       CHARACTER*16 CCDEFNAM
       CHARACTER*32 CCITEM,CCITEM2
+      CHARACTER KEY*1
       CHARACTER*72 SSTR,CNCDESC,DADESC,CCSTR,LNGSTR
       CHARACTER*124 OUTS
       integer NCCITEM,IMOUT,NCCITEM2,IMOUT2 ! max items and current menu item
@@ -2840,12 +2844,13 @@ C Display a list of connecting component classes to add, and select the class
            RETURN
         ENDIF
         DO 7 I=1,NIT
-          WRITE(CCITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
+          CALL EMKEY(I,KEY,IERK)
+          WRITE(CCITEM(I),'(A1,1X,A)') KEY,SSTR(I)(1:28)
   7     CONTINUE
-        CCITEM(NIT+1)=' * User defined          '
-        CCITEM(NIT+2)='-------------------------'
-        CCITEM(NIT+3)=' ? help'
-        CCITEM(NIT+4)=' - exit menu'
+        CCITEM(NIT+1)='* User defined           '
+        CCITEM(NIT+2)=' ------------------------'
+        CCITEM(NIT+3)='? help'
+        CCITEM(NIT+4)='- exit menu'
         NCCITEM=NIT+4
         IMOUT=-1
 
@@ -2879,11 +2884,12 @@ C Variable NIT is overloaded and returns the number of menu items.
  11     CALL MCDBSCAN(3,2,SSTR,VAR,SPMISC,NIT,IER)
         DO 13 J=1,NIT
           CCSTR(J)=SSTR(J)
-          WRITE(CCITEM2(J),'(I2,1X,A)')J,CCSTR(J)(1:28)
+          CALL EMKEY(J,KEY,IERK)
+          WRITE(CCITEM2(J),'(A1,1X,A)')KEY,CCSTR(J)(1:28)
  13     CONTINUE
         IF(IER.GT.0) GOTO 5
  15     IF(NIT.GT.0) THEN
-          CCITEM2(NIT+1)='------------------------'
+          CCITEM2(NIT+1)=' -----------------------'
           IF(CCREPT) THEN
             CCITEM2(NIT+2)='>> additional info ON   '
           ELSE
@@ -3430,7 +3436,7 @@ C Present the user with a list of nodes.
   3   CALL ELNODLST('-',IENODPK)
 
       IF(IENODPK.LT.1.OR.IENODPK.GT.NENOD) THEN 
-        GOTO 3
+        RETURN   ! no node chosen: nothing changed
       ELSE
         CONTINUE
       ENDIF

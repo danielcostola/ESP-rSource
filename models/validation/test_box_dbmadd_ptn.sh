@@ -104,18 +104,15 @@ y
 y
 1 # add
 e # copy invert
-0 # page
-0 # page
-f # last page
-d # apt_conc_cl
+0 # page 2
+h # apt_conc_cl
 -
 apt_conc_fl
-apartment concrete floor
-for medium weight structure
--
+y # overwrite file
+- # exit construction editing
 > # save
-y
-y
+y # no changes detected: save anyway
+y # overwrite file
 -
 -
 -

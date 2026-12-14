@@ -854,7 +854,7 @@ C leading blanks.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55,iostat=ios,err=1)LASTS(1:last)
             if(last.lt.144)then
               write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:last)
@@ -1011,6 +1011,8 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       integer ifs,itfs,imfs
       COMMON/GFONT/IFS,ITFS,IMFS
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      common/curfile/currentfile   ! file being read (see espriou.h)
+      character currentfile*144
 
 C Attributes of session keystroke file.
       logical ikopened     ! Has keystoke file been started/requested.
@@ -1024,6 +1026,8 @@ C Attributes of session keystroke file.
       CHARACTER WORD*96,A*1,LASTS*96,OUTSTR*124,dh*72,outs*124
       LOGICAL OK
 
+C A reply is being asked for: parse errors are not from a file.
+      currentfile=' '
    20 WORD=' '
       last=max(1,lnblnk(STRVAL))
       LASTS=STRVAL(1:last)
@@ -1607,7 +1611,7 @@ C leading blanks from string returned.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               CMDACT=.TRUE.
@@ -1632,7 +1636,7 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CMDACT=.FALSE.
@@ -1698,7 +1702,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
    55       FORMAT(' The existing string (',a,') will be used.')
             STRVAL=LASTS(1:last)
@@ -1847,7 +1851,7 @@ C leading blanks from string returned.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CNCLACT=.FALSE.
@@ -1913,7 +1917,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
    55       FORMAT(' The existing string (',a,') will be used.')
             STRVAL=LASTS(1:last)
@@ -2051,7 +2055,7 @@ C leading blanks from string returned.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=1
@@ -2077,7 +2081,7 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=2
@@ -2102,7 +2106,7 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             ICACT=0
@@ -2168,7 +2172,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             WRITE(IUOUT,55)LASTS(1:last)
    55       FORMAT(' The existing string (',a,') will be used.')
             STRVAL=LASTS(1:last)
@@ -2368,7 +2372,11 @@ C If a long list include page facility text.
         LISTA(M+3)='< index select'
       endif
       LISTA(M+4)  ='? help'
-      LISTA(M+5)  ='- exit menu'
+      if(INPICK.GT.0)then
+        LISTA(M+5)='- proceed'    ! something is selected
+      else
+        LISTA(M+5)='- exit menu'
+      endif
 
 C Now display the menu (depending on the width of the strings).
       IF(MMOD.EQ.8)THEN
@@ -3434,7 +3442,7 @@ C to define std upper right position, IRPX,IRPY not used.
         CALL EWMENU(NAME,ITEMS,NITMS,impx,impy,irpx,irpy,INO)
         return
       else
-        IF(INO.GE.-1)GO TO 20
+  10    CONTINUE   ! text mode: always list the options
 
 C Print out the menu. If text is > 36 char or there are few items
 C then restrict to a single column. If less than 36 characters
@@ -3495,6 +3503,13 @@ C TEST REPLY IS IN MENU
           INO=JNO
           IF(ICUR-32.EQ.IFIRST(ITEMS(JNO)))RETURN
         ENDDO
+
+C Key not in the menu: a blank returns the last item as before, any
+C other key is reported and the menu is shown again.
+        IF(JJ.EQ.' ')RETURN
+        call edisp(IUOUT,'Key '//JJ//' is not in this menu.')
+        INO=-3
+        GOTO 10
       ENDIF
    1  if(IOS.eq.2)then
         call edisp(IUOUT,'emenu: permission error composing prompt.')
@@ -5603,7 +5618,11 @@ C If groups defined.
         endif
         VERT(M+4)  ='! via group-of-zones  '
         VERT(M+5)  ='? help                '
-        VERT(M+6)  ='- exit menu'
+        if(INPIC.GT.0)then
+          VERT(M+6)='- proceed'    ! something is selected
+        else
+          VERT(M+6)='- exit menu'
+        endif
       else
         if(maxinpic.eq.NCOMP)then
           VERT(M+2)='* All                 '
@@ -5616,7 +5635,11 @@ C If groups defined.
           VERT(M+3)='< index select        '
         endif
         VERT(M+4)  ='? help                '
-        VERT(M+5)  ='- exit menu'
+        if(INPIC.GT.0)then
+          VERT(M+5)='- proceed'    ! something is selected
+        else
+          VERT(M+5)='- exit menu'
+        endif
       endif
       write(prompt2,'(a)') ' select one or more...'
 

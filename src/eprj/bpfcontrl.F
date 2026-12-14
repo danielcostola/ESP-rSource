@@ -256,20 +256,9 @@ C de-referencing the file.
      &    ' ',' ',' ',' ',' ',' ',IW,0)
         if(IW.eq.1)goto 44
 
-C Set scope and defaults and ask user which control to focus on first.
+C Set default scope (ADDCNTL asks the extent for building controls)
+C and ask user which control to focus on first.
         hcffpattern(1)='HEATCOOL'; hcffpattern(2)='-'
-        CALL EASKMBOX('Extent of ideal environmental controls: ',
-     &    ' ','heating only','cooling only','heating & cooling',
-     &    'unknown',' ',' ',' ',' ',IW,nbhelp)
-        if(iw.eq.1)then
-          hcffpattern(1)='HEATONLY'; hcffpattern(2)='-'
-        elseif(iw.eq.2)then
-          hcffpattern(1)='COOLONLY'; hcffpattern(2)='-'
-        elseif(iw.eq.3)then
-          hcffpattern(1)='HEATCOOL'; hcffpattern(2)='-'
-        elseif(iw.eq.4)then
-          hcffpattern(1)='UNKNOWN'; hcffpattern(2)='-'
-        endif
         LINKED=.FALSE.
         call ADDCNTL(icfoc,'A')
       endif
@@ -5519,7 +5508,16 @@ C Display the menu.
       IF(IVERT.EQ.MVERT)THEN
 
 C If no selection has been made before exit then display error message.
-        IF(.NOT.SELECT)then
+        IF(.NOT.SELECT.and.(icfoc.eq.0.or.icfoc.eq.2))then
+C Exit without a selection keeps the current one (accept current).
+          if(icfoc.eq.0)then
+            isn1=IBSN(II,1); isn2=IBSN(II,2); isn3=IBSN(II,3)
+            isn4=IBSN(II,4)
+          else
+            isn1=IFSN(II,1); isn2=IFSN(II,2); isn3=IFSN(II,3)
+            isn4=IFSN(II,4)
+          endif
+        ELSEIF(.NOT.SELECT)then
           call usrmsg(errmsg,'Please select a menu option!','W')
           IVERT=-2
           goto 92
@@ -5566,9 +5564,11 @@ C Produce help text related to the specific control domain.
       ELSEIF(IVERT.EQ.(MVERT-4).and.icfoc.eq.0)THEN ! Ask for specific zone.
         CALL EPMENSV
         idef=0
-        call askzone(isn1,idef,'Select associated zone','-',
+        isn1=0
+        call askzone(isn1,idef,'Select associated zone','c',
      &    'Specific zone',34,ier)
         CALL EPMENRC
+        if(isn1.eq.0)goto 92   ! cancelled, back to the sensor menu
         SELECT=.TRUE.
         if(icfoc.ne.5)then
           CALL EASKMBOX(' ','Location: ','air point',
@@ -6300,7 +6300,14 @@ C Display the menu.
       IF(IVERT.EQ.MVERT)THEN
 
 C If no selection has been made before exit then display error message.
-        IF(.NOT.SELECT)then
+        IF(.NOT.SELECT.and.(icfoc.eq.0.or.icfoc.eq.2))then
+C Exit without a selection keeps the current one (accept current).
+          if(icfoc.eq.0)then
+            ian1=IBAN(II,1); ian2=IBAN(II,2); ian3=IBAN(II,3)
+          else
+            ian1=IFAN(II,1); ian2=IFAN(II,2); ian3=IFAN(II,3)
+          endif
+        ELSEIF(.NOT.SELECT)then
           call usrmsg(errmsg,' Please select a menu option!','W')
           IVERT=-2
           goto 92

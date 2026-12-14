@@ -140,7 +140,7 @@ C For each day type, read the number of control intervals.
       do L=1,NCHDT(ICOMP)
         CALL STRIPC(iunit,OUTSTR,1,num1,1,'htc periods',IER)
         K=0
-        CALL EGETWI(OUTSTR,K,N,1,MBP,'F','htc periods',IER)
+        CALL EGETWI(OUTSTR,K,N,0,MBP,'F','htc periods',IER)  ! 0: default hc
         if(ier.ne.0) goto 390
         NHCFP(ICOMP,L)=N
 

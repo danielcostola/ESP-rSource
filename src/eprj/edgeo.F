@@ -1483,7 +1483,6 @@ C Finally update the system configuration file.
 C Attribute a single surface, set flag to redraw.
           ianother=0
   443     CALL EDSURA(ICOMP,IS,ITRC,MODGEO,ianother,IER)
-          write(6,*) 'after edsura ',MODGEO
           MODIFYVIEW=.TRUE.
 
 C If user asked for next or prior surface reset IS and call again.
@@ -1602,6 +1601,7 @@ C Help for rotation/transform/mirror options
 
 C Menu for zone rotations and transforms.
         NITMS=21
+        INOR=-3   ! below -1 so the text menu is displayed
         CALL EMENU(HEAD,trnalt,NITMS,INOR)
         if(INOR.EQ.21)then
           goto 3
@@ -1679,7 +1679,7 @@ C used for a partition (if db does not have a linked MLC, inform the user).
             CALL INLNST(1)
             nzg=1; nznog(1)=ICOMP; izgfoc=ICOMP
             focussname=.false.
-            CALL CADJVIEW(focussname,IER)
+            if(MMOD.eq.8)CALL CADJVIEW(focussname,IER)
             goto 77
           endif
         elseif(INOR.EQ.2.or.INOR.eq.3.or.INOR.eq.4.or.INOR.eq.5)then
@@ -3360,6 +3360,15 @@ C a new file name, ask the user to confirm that name and update the model
 C cfg file and then if the user says do it now call comission ish.
         CALL EASKMBOX(' ','Shading & insolation analysis options:',
      &   'do now','cancel','do later',' ',' ',' ',' ',' ',IW,nbhelp)
+
+C Without directives there is nothing to calculate: do not register a
+C shading file that would never be created (bps cannot open it).
+        if((IW.eq.1.or.IW.eq.3).and.nsurfcalc(ICOMP).eq.0.and.
+     &     nsurfinso(ICOMP).eq.0)then
+          call usrmsg('No shading or insolation directives set.',
+     &      'Set them first, nothing registered.','W')
+          IW=2
+        endif
 
 C If ISIcalc has not yet been set assign = 2 for monthly file.
         if(IW.eq.1.or.IW.eq.3)then
@@ -5365,7 +5374,7 @@ C Set at adiabatic.
         zboundarytype(icomp,is,2)=IC2(ic)
         zboundarytype(icomp,is,3)=IE2(ic)
         call decode_zsbound(icomp,is,sbound_ty,sbound_c2,sbound_e2)
-        call edisp(iuout,'Link set to 3D ground conduction model.')
+        call edisp(iuout,'Surface set to adiabatic.')
         showother=.false.
         updoth=.false.
       ELSEIF(IVAL(1).EQ.10)THEN

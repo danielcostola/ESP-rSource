@@ -1034,7 +1034,7 @@ C (Re)Set all surfaces to standard line width.
             IC=-1; IZ=-1
             WRITE(OUTS,'(A)') 
      &        'Select zone to associated with this node. '
-            CALL ASKZONE(IC,0,'Select zone:','-','mfn locate',
+            CALL ASKZONE(IC,0,'Select zone:','c','mfn locate',
      &        32,IER)
             call usrmsg(' ',' ','-')
             if(IC.EQ.0.OR.IC.EQ.-1)then
@@ -1581,7 +1581,7 @@ C (Re)Set all surfaces to standard line width.
             write(outs,'(a,a)')'Zone associated with ',
      &        NDNAM(IFNOD)
             IC=-1; IZ=-1
-            CALL ASKZONE(IC,0,OUTS,'-','mfn locate',32,IER)
+            CALL ASKZONE(IC,0,OUTS,'c','mfn locate',32,IER)
             call usrmsg(' ',' ','-')
             if(IC.EQ.0.OR.IC.EQ.-1)then
               ZVOL=SUPNOD(IFNOD,2)

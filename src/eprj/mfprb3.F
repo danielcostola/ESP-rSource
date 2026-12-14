@@ -2362,7 +2362,7 @@ C Write 3D attributes and legacy version of flow networks.
       call MF3DWRIT(IUM)
       CALL ERPFREE(IUM,ISTAT)
       lnnwknam=lnblnk(NWKNAM)
-      write(LEGNWKNAM,'(2a)') NWKNAM(1:lnnwknam-5),'.afn'
+      write(LEGNWKNAM,'(2a)') NWKNAM(1:lnnwknam-6),'.afn'
       CALL EFOPSEQ(IUM,LEGNWKNAM,4,IER)
       IAIRN=1  ! set so legacy format is written
       CALL MFWRIT(IUM)
@@ -5927,16 +5927,16 @@ C Instantiate initial values.
       if(INO.EQ.nitems)then
 
 C Debug.
-        write(6,'(5a)') 'igusercrack,usecrackinmm,usecrackexmm',
-     &  'iguserdooruc,userdoorucinmm,userdoorucexmm,igusersash',
-     &  'usersashmm,iguseropenpc,useropenwinpc,igusertrickle',
-     &  'usertricklemm,iguserdischfact,userdfdooruc,userdfdoor',
-     &  'userdfwin,userdftrickle,userdfbi'    
-        write(6,*) igusercrack,usecrackinmm,usecrackexmm,
-     &  iguserdooruc,userdoorucinmm,userdoorucexmm,igusersash,
-     &  usersashmm,iguseropenpc,useropenwinpc,igusertrickle,
-     &  usertricklemm,iguserdischfact,userdfdooruc,userdfdoor,
-     &  userdfwin,userdftrickle,userdfbi   
+C        write(6,'(5a)') 'igusercrack,usecrackinmm,usecrackexmm',
+C    &  'iguserdooruc,userdoorucinmm,userdoorucexmm,igusersash',
+C    &  'usersashmm,iguseropenpc,useropenwinpc,igusertrickle',
+C    &  'usertricklemm,iguserdischfact,userdfdooruc,userdfdoor',
+C    &  'userdfwin,userdftrickle,userdfbi'    
+C        write(6,*) igusercrack,usecrackinmm,usecrackexmm,
+C    &  iguserdooruc,userdoorucinmm,userdoorucexmm,igusersash,
+C    &  usersashmm,iguseropenpc,useropenwinpc,igusertrickle,
+C    &  usertricklemm,iguserdischfact,userdfdooruc,userdfdoor,
+C    &  userdfwin,userdftrickle,userdfbi   
         proceed=.true.
         return
       elseif(INO.EQ.nitems-1)then

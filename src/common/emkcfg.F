@@ -391,7 +391,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
             call edisp(iuout,
      &        'and connections list. Choose separate cnn file.')
             CALL EASKMBOX('Configuration file uses current format.',
-     &        'Save in:','N/A','curent (separate cnn)',
+     &        'Save in:','N/A','current (separate cnn)',
      &        'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
             if(IW.EQ.4)then
               call edisp(iuout,'System configuration file not updated.')
@@ -407,7 +407,8 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &          'Currently uses separate connections file.')
             endif
             CALL EASKMBOX('Configuration file uses current format.',
-     &      'Save in:','current (embedded cnn)','curent (separate cnn)',
+     &      'Save in:','current (embedded cnn)',
+     &      'current (separate cnn)',
      &      'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
             if(IW.EQ.4)then
               call edisp(iuout,'System configuration file not updated.')
@@ -423,7 +424,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
               call edisp(iuout,
      &        'and connections list. Choose separate cnn file.')
               CALL EASKMBOX('Configuration file uses current format.',
-     &          'Save in:','N/A','curent (separate cnn)',
+     &          'Save in:','N/A','current (separate cnn)',
      &          'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
               if(IW.EQ.4)then
                 call edisp(iuout,'System configuration not updated.')
@@ -439,7 +440,8 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &            'Currently uses separate connections file.')
               endif
               CALL EASKMBOX('Configuration file uses current format.',
-     &      'Save in:','current (embedded cnn)','curent (separate cnn)',
+     &      'Save in:','current (embedded cnn)',
+     &      'current (separate cnn)',
      &      'NA','cancel',' ',' ',' ',' ',IW,nbhelp)
               if(IW.EQ.4)then
                 call edisp(iuout,'System configuration not updated.')
@@ -1762,6 +1764,7 @@ C Packed string of items associated with each anchor.
             iav(l)=lstanchr(ia,l)
   45      continue
           itrunc=1
+          if(IALOC(ia).eq.0) itrunc=0   ! no list line (the reader reads none)
           ipos=1
           do while (itrunc.ne.0)
             call ailist(ipos,IALOC(ia),iav,99,'S',outs,loutlen,itrunc)
@@ -1783,6 +1786,7 @@ C Zone groups.
             iav(l)=izglist(ia,l)
           enddo
           itrunc=1
+          if(izgnumber(ia).eq.0) itrunc=0   ! no list line (the reader reads none)
           ipos=1
           do while (itrunc.ne.0)
             call ailist(ipos,izgnumber(ia),iav,40,'S',outs,loutlen,
@@ -2674,6 +2678,7 @@ C CFD.
 
       character tokens*156,comment*76,aligned_str*156
       logical bMY_set_open   ! Multi-weather simulations preset
+      integer lr
 
       write(tokens,'(A,6i4)') '*sps ',nsset,isstup,isbnstep,
      &  ispnstep,issave,isavgh
@@ -2746,8 +2751,19 @@ C Extended simulation parameter sets.
         endif
         if(MSTROK)WRITE(IFC,'(2A)',IOSTAT=IOS,ERR=2)'*smstr ',
      &    smstres(iss)(1:lnblnk(smstres(iss)))
-        if(ientxist.gt.0)WRITE(IFC,'(2A)',IOSTAT=IOS,ERR=2)
+        if(ientxist.gt.0)then
+          if(selres(iss)(1:2).eq.'  ')then  ! no name: use the default
+            lr=lnblnk(sblres(iss))
+            if(lr.gt.4)then
+              write(selres(iss),'(2a)') sblres(iss)(1:lr-4),'.elr'
+            else
+              write(selres(iss),'(2a)') cfgroot(1:lnblnk(cfgroot)),
+     &          '.elr'
+            endif
+          endif
+          WRITE(IFC,'(2A)',IOSTAT=IOS,ERR=2)
      &    '*selr ',selres(iss)(1:lnblnk(selres(iss)))
+        endif
 
 C CFD. Loop through zones to see if there is a cfd domain description.
         do loop=1,NCOMP

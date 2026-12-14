@@ -2284,7 +2284,7 @@ C Passed parameters.
       character outs*124,rootp*84,separ*42
       character doit*248
       character exdescr*81,doc*72,head*50
-      character cfg*144,cfg_path*84,cfg_root*72,doc_file*96
+      character cfg*144,cfg_path*84,cfg_root*72,doc_file*144
       character ilog*144
       character tmode*12
 

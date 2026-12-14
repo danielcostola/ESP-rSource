@@ -569,7 +569,8 @@ C offer the user a chance to re-edit if not close to one.
             call edisp(iuout,outs)
   33      continue
         else
-          goto 31  ! ask again
+          CALL EPMENRC
+          goto 92   ! nothing selected, back to the menu
         endif
         IF(ABS(A).LT.0.9.OR.ABS(A).GT.1.002)then
           write(outs,'(A,F8.5,A)')'The total is ',A,

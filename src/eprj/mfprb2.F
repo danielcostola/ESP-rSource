@@ -2933,7 +2933,11 @@ C Check if not all coefficients equal to zero.
         CALL ECLOSE(SUPCMP(ICMP,5),0.0,0.001,closea)
         CALL ECLOSE(SUPCMP(ICMP,6),0.0,0.001,closeb)
         CALL ECLOSE(SUPCMP(ICMP,7),0.0,0.001,closec)
-        IF(closea.and.closeb.and.closec) GOTO 43
+        IF(closea.and.closeb.and.closec)then
+          call usrmsg('Coefficients a1, a2 and a3 cannot all be zero.',
+     &      ' ','W')
+          GOTO 43
+        endif
 
 C Points to be read off performance curve.
 
