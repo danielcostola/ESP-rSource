@@ -538,6 +538,7 @@ C Manual inclusion of a parameter from building.h
 
 C Parameters passed.
       character act*1,parent*1,actreturn*1,clmdb*144
+      logical XST
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
 
@@ -776,6 +777,14 @@ C for the line used in EASKOK.
           do 1546 iasth=1,lasth
             call edisp(iuout,clmlhelp(iasth))
  1546     continue
+          call FINDFIL(clmdb,XST)   ! the listed file may be missing
+          if(.NOT.XST)then
+            call usrmsg('The weather file of this entry is missing:',
+     &        clmdb,'W')
+            clmdb='UNKNOWN'
+            actreturn='m'
+            return
+          endif
           if(clmlavail(1:7).eq.'OFFLINE')then
             if(parent(1:1).eq.'c')then
               call usrmsg('Weather file is offline!',' ','W')
@@ -820,15 +829,10 @@ C for the line used in EASKOK.
                 return
               endif
             elseif(parent(1:1).eq.'p')then
-              if(IW.eq.2)then
-                clmdb='UNKNOWN'
-                actreturn='m'
-                return
-              elseif(IW.eq.1)then
-                CALL ERPFREE(idblfil,ISTAT)
-                actreturn='s'   ! 
-                return
-              endif
+C No question is asked in prj, so use it (IW was not set here).
+              CALL ERPFREE(idblfil,ISTAT)
+              actreturn='s'
+              return
             endif
           endif
         elseif(act.eq.'s')then

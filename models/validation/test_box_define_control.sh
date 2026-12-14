@@ -24,7 +24,6 @@ m # browse edit
 i # zone controls
 ../ctl/test_box_a.ctl
 b # new file
-c # mixed heating and cooling (control file)
 a # follow calendar
 c # mixed heating and cooling (this function)
 3 # periods in weekdays

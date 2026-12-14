@@ -698,7 +698,7 @@ C update document.
           if(XST)then
             nbupdatecomments=0
             CALL EFOPSEQ(iuj,theupdatefile,1,IER)
-  942       CALL STRIPC(iuj,OUTSTR,99,ND,1,'upgrade notes',IER)
+  942       CALL STRIPC(iuj,OUTSTR,99,ND,0,'upgrade notes',IER)  ! EOF ends
             IF(IER.NE.0) goto 943
             if (OUTSTR(1:3).eq.'V13')then
               if(lnblnk(outstr).le.38)then
@@ -2759,7 +2759,7 @@ C There is temporal data so must save at each timestep.
           t72=selres(isset)
           CALL EASKS(t72,' ','Electrical results library?',72,
      &    'elect.res','electrical results library',IER,nbhelp)
-          selres(isset)=t72
+          if(t72(1:2).ne.'  ')selres(isset)=t72  ! a name is required
           modparms=.true.
         endif
       elseif(MITEM.eq.26.and.INO.EQ.14)then

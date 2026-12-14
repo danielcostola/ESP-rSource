@@ -868,7 +868,7 @@ C If there were no errors in reading header line then read another.
 
 C Checks to run after we have all the nodes and components.
 C Check the nodal temperature.
-  42  CLOSE(IFPRB)
+  42  CONTINUE  ! keep the file open, preferences are read at 43
       ITND(NNOD)=0
       DO 18 I=1,NNOD
         DO J=1,NNOD
@@ -992,9 +992,13 @@ C to read tag:data lines until the end of the file.
 C      write(6,*) 'prefs ',OUTSTR(1:lnblnk(OUTSTR))
       if(ier.ne.0)then
         ier=0   ! reset error state
+        CLOSE(IFPRB)
         return
       endif
-      if(ND.eq.0) return
+      if(ND.eq.0)then
+        CLOSE(IFPRB)
+        return
+      endif
       k=0
       CALL EGETW(OUTSTR,K,WORD,'W','preference tag',IER)
       if(WORD(1:7).eq.'*IPSMOD')then
@@ -1046,6 +1050,7 @@ C Error trap on read error
  9992 FORMAT(' from: ',A20)
       CALL EDISP(iuout,OUTS)
       CALL EDISP(iuout,OUTSTR)
+      CLOSE(IFPRB)
       GOTO 100
 
 C File read errors.

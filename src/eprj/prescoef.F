@@ -527,7 +527,7 @@ C Transform all points in surface and find lower left corner.
           COG1(3)=ZZDP
           CALL VECTRN(COG1,TSMAT,COG2,IER) 
           call u2pixel(COG2(1),COG2(2),iix,iiy)
-          CALL ecirc(iix,iiy,3,1)
+          if(MMOD.eq.8)CALL ecirc(iix,iiy,3,1)
           call forceflush()
           write(t28,'(3(a,F6.2))')'x=',XXDP,', y=',YYDP,', z=',ZZDP
           CALL EASKOK(t28,'Use this coordinate?',OK,nbhelp)

@@ -3360,7 +3360,7 @@ C Loop for each day type. Begin with time intervals.
         do L=1,IHCDT
           CALL STRIPC(IUF,OUTSTR,1,num1,1,'htc periods',IER)
           K=0
-          CALL EGETWI(OUTSTR,K,IHCFP(L),1,MP,'W','htc periods',IER)
+          CALL EGETWI(OUTSTR,K,IHCFP(L),0,MP,'W','htc periods',IER) ! 0 ok
           if(ier.ne.0) goto 390
 
 C Number of surfaces.

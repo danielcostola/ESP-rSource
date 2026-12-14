@@ -1734,7 +1734,8 @@ C blank or UNKNOWN then return XST=.FALSE.
       SUBROUTINE FINDFIL(SFILE,XST)
 
       LOGICAL xst,concat
-      CHARACTER SFILE*72,longtfile*144
+      CHARACTER*(*) SFILE
+      character longtfile*144
       integer ltf   ! position of last character in the string.
 
       xst=.false.
@@ -8128,6 +8129,7 @@ C                   maximum 8 characters
       common/OUTIN/IUOUT,IUIN,IEOUT
       character*(*) cmd,tg
       character tmp*1200,ltmp*1200,tmode*8,message*248
+      character disp*48
       character dq*1
       integer system
       logical unixok
@@ -8143,13 +8145,17 @@ C Find if Unix or NT.
         write (tmode,'(a)') tg(1:LN)
         if(tmode(1:4).eq.'text'.or.tmode(1:6).eq.'script')then  ! need a terminal to run in
           LN=max(1,lnblnk(cmd))
-          if(found_xterm)then         ! if there is an xterm on computer
+          call getenv('DISPLAY',disp)
+          if(found_xterm.and.disp(1:1).ne.' ')then  ! xterm needs X
             write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
+            call execute_command_line (tmp, exitstat=i)
           else                        ! use fallback
-            call execute_command_line (cmd, exitstat=i)
+            if(cmd(LN:LN).eq.'&')then   ! share the terminal: run it now
+              call execute_command_line (cmd(1:LN-1), exitstat=i)
+            else
+              call execute_command_line (cmd, exitstat=i)
+            endif
           endif
-C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
         elseif(tmode(1:6).eq.'silent')then  ! diverts chatter to /dev/null
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,a)') cmd(1:LN),' > /dev/null'

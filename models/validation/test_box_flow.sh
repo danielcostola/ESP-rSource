@@ -43,15 +43,13 @@ y
 f # air flow network
 c
 c # scan attributes
-- # keep global flow component preferences
+! # proceed with global flow component preferences
 * # all zones
 -
 
 
 minimal network with door crack frame vent crack
-0.34  # discharge coef FrVez01:007
-0.015 # door undercut m
-0.5   # door undercut coef
+y # overwrite ../nets/test_box_m.afn
 a # accept
 ../nets/test_box_m.3dafn
 n # summary

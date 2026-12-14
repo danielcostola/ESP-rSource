@@ -956,7 +956,7 @@ C Fill array with existing containment types.
       cnttyp(5)='ground temperature'
 
  9    if(emod.eq.'E') then
-        ipcomp=icont
+        ipcomp=ipcc(icont)   ! component of this containment
       else
 
 C Let user select a component.
@@ -967,7 +967,7 @@ C Let user select a component.
         call usrmsg(' ',' ','-')
       endif
 
-      if (ipcomp.eq.0)  return
+ 10   if (ipcomp.eq.0)  return
       if(ipcomp.gt.0) then
          ipcct=ipcomp
 
@@ -984,7 +984,7 @@ C containment specified.
                 head='Component?'
                 CALL ASKPCMP(head,'-',IPCOMP,IER)
                 call usrmsg(' ',' ','-')
-                goto 9
+                goto 10
               endif
             endif
  11      continue
@@ -1853,13 +1853,13 @@ C Set up loadstring.
       write(item(1),'(a,i3)')' no. of electrical components: ',npel
       write(item(2),'(a,a)')' component name : ', pcname(ipcomp)
       if(ipcelf(ipcomp).gt.0)  then 
-        write(item(3),'(a,a)')' a electrical flag >> ON'
+        write(item(3),'(a,a)')'a electrical flag >> ON'
       else
-        write(item(3),'(a,a)')' a electrical flag >> OFF'
+        write(item(3),'(a,a)')'a electrical flag >> OFF'
       endif
       item(4)='________________________________________'
-      item(5)=' ? help'
-      item(6)=' - exit menu '
+      item(5)='? help'
+      item(6)='- exit menu '
       if(ipcelf(ipcomp).eq.0) then
         nitms=6
         call emenu('Electrical details',item,nitms,ino)
@@ -1870,10 +1870,10 @@ C Set up loadstring.
         write(item(8),'(a,F10.2)')'d voltage: ',bvoltp(ipcomp)
         write(item(9),'(a,i3)')'e phase: ',iphp(ipcomp)
         item(10)='______________________________________'
-        item(11)=' * couple to electrical model<N/A> '
+        item(11)='* couple to electrical model<N/A> '
         item(12)=' '
-        item(13)=' ? help'
-        item(14)=' - exit menu'
+        item(13)='? help'
+        item(14)='- exit menu'
         nitms=14
         call emenu('Electrical details',item,nitms,ino)
       endif
