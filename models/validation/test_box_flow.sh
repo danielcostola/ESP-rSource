@@ -18,6 +18,9 @@ $VERSION/prj -mode text -file test_box_a.cfg<<XXX
 s # save as
 test_box_m.cfg
 test_box_m
+test_box_m.cnn
+b # save with separate cnn file
+
 m # browse edit
 c # zone composition
 a # attribution
@@ -37,10 +40,11 @@ y
 -
 -
 -
-e # air flow
+f # air flow network
 c
 c # scan attributes
-*
+- # keep global flow component preferences
+* # all zones
 -
 
 
