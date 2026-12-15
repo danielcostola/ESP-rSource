@@ -47,9 +47,9 @@ ele_open_exemplar|exploring-an-electrical-model|training/simple|bld_simple.cfg|d
 ele_explore|exploring-an-electrical-model|training/cellular_various|cellular_pv.cfg|m\ng\ny\nn\n\nd\n-\ne\n-\ng\n-\nh\n-|g electrical (defined);;Proceed with electrical network definition?;;Electrical network synopsis?;;d  Nodes;;e  Connect HVAC/PV/Lights/etc.;;g  Connecting components;;h  Network connections
 ele_explore_spm|exploring-an-electrical-model|training/cellular_various|cellular_pv.cfg|m\nc\nm\ny\n\na\ny|m integrated renewables;;Does a special components file exist?;;a  1 BP380_poly_36cel;;Edit component?
 # Book "Introduction to ESP-r", page "Create electrical network with a PV panel"
-ele_new_cable|create-electrical-network-with-a-pv-panel|training/cellular_various|cellular_pv.cfg|m\ng\ny\nn\n\ng\n+\na\na|g  Connecting components;;+ add/delete/copy item;;a) add;;a Electrical conductors;;b one_phase_cable
+ele_new_cable|create-electrical-network-with-a-pv-panel|training/cellular_various|cellular_pv.cfg|m\ng\ny\nn\n\ng\n+\na\n1|g  Connecting components;;+ add/delete/copy item;;a) add;;1 Electrical conductors;;2 one_phase_cable
 ele_new_node|create-electrical-network-with-a-pv-panel|training/cellular_various|cellular_pv.cfg|m\ng\ny\nn\n\nd\n+\na|d  Nodes;;+ add/delete/copy item;;a) add node;;b) 1-phase (1)
-ele_new_pv|create-electrical-network-with-a-pv-panel|training/cellular_various|cellular_pv.cfg|m\nc\nm\ny\n\n+\nb\na|m integrated renewables;;+ add/delete item;;b) new component;;a crystalline PV;;b BP_saturn_36cell
+ele_new_pv|create-electrical-network-with-a-pv-panel|training/cellular_various|cellular_pv.cfg|m\nc\nm\ny\n\n+\nb\n1|m integrated renewables;;+ add/delete item;;b) new component;;1 crystalline PV;;2 BP_saturn_36cell
 # Book "Introduction to ESP-r", page "Opening, inspecting and running a HVAC model"
 hvac_open_exemplar|opening-inspecting-and-running-a-hvac-model|training/simple|bld_simple.cfg|d\na\nb\nl\n-|b technical features;;l ... with detailed HVAC representation;;- proceed
 hvac_explore|opening-inspecting-and-running-a-hvac-model|training/cellular_various|cellular_hvac.cfg|m\ne\nb\n\ny\ny\n\nd\nl|e plant & systems;;b explicit (defined);;Plant network definition file?;;Use or modify it?;;Plant network summary?;;Plant component database?;;d components;;e connections;;l fan1;;j re-heat_coil
