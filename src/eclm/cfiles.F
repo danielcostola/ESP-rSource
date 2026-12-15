@@ -358,6 +358,20 @@ C Define the year if not already done.
         enddo
       endif
 
+C In silent mode do not assume day demarcation lines: look at the
+C first data line (demarcation lines start with '*').
+      if(silent)then
+   15   READ(IUNIT,'(a)',IOSTAT=ISTAT)OUTSTR
+        if(ISTAT.eq.0.and.(OUTSTR(1:1).eq.'#'.or.
+     &    lnblnk(OUTSTR).eq.0))goto 15
+        if(ISTAT.eq.0)then
+          outs=ADJUSTL(OUTSTR)
+          IREAD=0
+          if(outs(1:1).eq.'*')IREAD=1
+          BACKSPACE(IUNIT)
+        endif
+      endif
+
 C Loop through days.
       DO 10 I=IDS,IDF
         IDD=I
