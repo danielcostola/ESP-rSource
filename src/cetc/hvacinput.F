@@ -482,6 +482,7 @@ c Variable passed in call
 #include "hvac_common.h"
 
 #include "ashp_common.h"
+#include "ac_curves.h"
 
 
       COMMON/FILEP/IFIL
@@ -567,7 +568,7 @@ C GCEP: begin
 C GCEP systems will also use a value of isys_type(i)=4
 C GCEP: end
 
-        CALL EGETWI(OUTSTR,K,ival,1,4,'F',
+        CALL EGETWI(OUTSTR,K,ival,1,5,'F',
      &  'hvac input: isys_type',IER)
         isys_type(i) = ival
 
@@ -615,6 +616,36 @@ c served by the system
             sys_zone_cap_frac_ret_air(i,j) = val
           endif
   30    continue
+
+c isys_type 5 (cooling only): user-defined unit. Three extra lines:
+c the part-load curve (EIR-fPLR = a+b*PLR+c*PLR**2+d*PLR**3), then the
+c capacity and the EIR biquadratic curves (6 coefficients each, in coil
+c entering wet-bulb twb and outdoor dry-bulb tout, degC:
+c c1+c2*twb+c3*twb**2+c4*tout+c5*tout**2+c6*twb*tout).
+        if(isys_type(i).eq.5)then
+          if(iunit_function(i).ne.2)then
+            call edisp(iuout,
+     &        'hvac input: unit type 5 is for cooling only.')
+            ier = 1
+            return
+          endif
+          CALL STRIPC(IUNIT,OUTSTR,4,ND,1,'hvac input: plf curve',IER)
+          k = 0
+          CALL EGETWR(OUTSTR,K,ahp(i),-100.,100.,'W','plf a',IER)
+          CALL EGETWR(OUTSTR,K,bhp(i),-100.,100.,'W','plf b',IER)
+          CALL EGETWR(OUTSTR,K,chp(i),-100.,100.,'W','plf c',IER)
+          CALL EGETWR(OUTSTR,K,dhp(i),-100.,100.,'W','plf d',IER)
+          CALL STRIPC(IUNIT,OUTSTR,6,ND,1,'hvac input: cap curve',IER)
+          k = 0
+          do 32 j = 1,6
+            CALL EGETWR(OUTSTR,K,ucap(j,i),-100.,100.,'W','cap',IER)
+  32      continue
+          CALL STRIPC(IUNIT,OUTSTR,6,ND,1,'hvac input: eir curve',IER)
+          k = 0
+          do 33 j = 1,6
+            CALL EGETWR(OUTSTR,K,ueir(j,i),-100.,100.,'W','eir',IER)
+  33      continue
+        endif
 
         CALL STRIPC(IUNIT,OUTSTR,99,ND,1,'hvac input',IER)
         k = 0
