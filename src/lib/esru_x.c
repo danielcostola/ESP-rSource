@@ -397,6 +397,35 @@ extern FILE *wwc;
 char *t0;
 static char font_0[80],font_1[80],font_2[80],font_3[80],font_4[80],font_5[80],font_6[80],font_7[80];
 
+/* GUI scale for high-resolution screens: ESP_GUI_SCALE (0.5-4) if set, else the
+ * dpi Xft uses for fonts (Xft.dpi resource, else physical dpi) / 96, in steps
+ * of 0.25 and never below 1. Applied to the start window size; with
+ * ESP_GUI_SCALE also to the fonts (Xft already follows Xft.dpi). */
+static double gui_scale = 1.0;
+static int gui_scale_env = 0;
+static void set_gui_scale(Display *d)
+{
+  char *e = getenv("ESP_GUI_SCALE"), *r;
+  double v = 0.0;
+  int scr = DefaultScreen(d);
+  if (e != NULL && *e != '\0') {
+    v = atof(e);
+    if (v >= 0.5 && v <= 4.0) { gui_scale = v; gui_scale_env = 1; return; }
+  }
+  if ((r = XGetDefault(d,"Xft","dpi")) != NULL) v = atof(r);
+  if (v <= 0.0 && DisplayHeightMM(d,scr) > 0)
+    v = DisplayHeight(d,scr)*25.4/DisplayHeightMM(d,scr);
+  v = (int)(v/96.0*4.0+0.5)/4.0;
+  if (v > 1.0) gui_scale = (v > 4.0) ? 4.0 : v;
+}
+static XftFont *esp_font_open(Display *d, char *f)
+{
+  int l = strlen(f);
+  if (gui_scale_env == 1 && strstr(f,":dpi=") == NULL && l < 68)
+    sprintf(f+l,":dpi=%d",(int)(96.0*gui_scale+0.5));
+  return XftFontOpenName(d,0,f);
+}
+
 /* info about root Xwindow */
 static int xrt_width, xrt_height;  /* same as xsh.width and xsh.height */
 static char *bgstr,  *whitestr, *blackstr; /* init default colors */
@@ -521,6 +550,7 @@ char *msg;                /* window heading      */
 
 /* get structure of the current visual */
 theScreen = DefaultScreen(theDisp);
+set_gui_scale(theDisp);
 
 // stuff like theVisual, defaultVis, dispDEEP might need to happen
 // after call to XCreateSimpleWindow
@@ -557,7 +587,7 @@ if ((t0 == NULL) || (t0  == "") || (strncmp(t0,"    ",4) == 0)) {
 } else {
   strcpy(font_0,getenv("EFONT_0"));
 }
-if((fst_0 =  XftFontOpenName(theDisp,0,font_0)) == NULL) {
+if((fst_0 =  esp_font_open(theDisp,font_0)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s\n",DisplayString(theDisp),font_0);
   exit(1);
 }
@@ -569,7 +599,7 @@ if (((t0=(char *) getenv("EFONT_1"))== NULL) || ((t0=(char *) getenv("EFONT_1"))
 } else {
   strcpy(font_1,getenv("EFONT_1"));
 }
-if((fst_1 = XftFontOpenName(theDisp,0,font_1)) == NULL) {
+if((fst_1 = esp_font_open(theDisp,font_1)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s\n",DisplayString(theDisp),font_1);
   exit(1);
 }
@@ -581,7 +611,7 @@ if (((t0=(char *) getenv("EFONT_2"))== NULL) || ((t0=(char *) getenv("EFONT_2"))
 } else {
   strcpy(font_2,getenv("EFONT_2"));
 }
-if((fst_2 = XftFontOpenName(theDisp,0,font_2)) == NULL) {
+if((fst_2 = esp_font_open(theDisp,font_2)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s\n",DisplayString(theDisp),font_2);
   exit(1);
 }
@@ -593,7 +623,7 @@ if (((t0=(char *) getenv("EFONT_3"))== NULL) || ((t0=(char *) getenv("EFONT_3"))
 } else {
   strcpy(font_3,getenv("EFONT_3"));
 }
-if((fst_3 = XftFontOpenName(theDisp,0,font_3)) == NULL) {
+if((fst_3 = esp_font_open(theDisp,font_3)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s\n",DisplayString(theDisp),font_3);
   exit(1);
 }
@@ -603,10 +633,10 @@ if (((t0=(char *) getenv("EFONT_4"))== NULL) || ((t0=(char *) getenv("EFONT_4"))
 } else {
   strcpy(font_4,getenv("EFONT_4"));
 }
-if((fst_4 = XftFontOpenName(theDisp,0,font_4)) == NULL) {
+if((fst_4 = esp_font_open(theDisp,font_4)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s ...\n",DisplayString(theDisp),font_4);
   strncpy(font_4,"DejaVu Sans-8:style=Book",24);
-  if((fst_4 =  XftFontOpenName(theDisp,0,font_4)) == NULL) {
+  if((fst_4 =  esp_font_open(theDisp,font_4)) == NULL) {
     fprintf(stderr,"2nd choice font %s has not been found so quitting.\n",font_4);
     exit(1);
   }
@@ -616,10 +646,10 @@ if (((t0=(char *) getenv("EFONT_5"))== NULL) || ((t0=(char *) getenv("EFONT_5"))
 } else {
   strcpy(font_5,getenv("EFONT_5"));
 }
-if((fst_5 = XftFontOpenName(theDisp,0,font_5)) == NULL) {
+if((fst_5 = esp_font_open(theDisp,font_5)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s ...\n",DisplayString(theDisp),font_5);
   strncpy(font_5,"DejaVu Sans-9:style=Book",24);
-  if((fst_5 = XftFontOpenName(theDisp,0,font_5)) == NULL) {
+  if((fst_5 = esp_font_open(theDisp,font_5)) == NULL) {
     fprintf(stderr,"2nd choice font %s has not been found so quitting.\n",font_5);
     exit(1);
   }
@@ -629,10 +659,10 @@ if (((t0=(char *) getenv("EFONT_6"))== NULL) || ((t0=(char *) getenv("EFONT_6"))
 } else {
   strcpy(font_6,getenv("EFONT_6"));
 }
-if((fst_6 = XftFontOpenName(theDisp,0,font_6)) == NULL) {
+if((fst_6 = esp_font_open(theDisp,font_6)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s ...\n",DisplayString(theDisp),font_6);
   strncpy(font_6,"DejaVu Sans-10:style=Book",25);
-  if((fst_6 = XftFontOpenName(theDisp,0,font_6)) == NULL) {
+  if((fst_6 = esp_font_open(theDisp,font_6)) == NULL) {
     fprintf(stderr,"2nd choice font %s has not been found so quitting.\n",font_6);
     exit(1);
   }
@@ -640,12 +670,12 @@ if((fst_6 = XftFontOpenName(theDisp,0,font_6)) == NULL) {
 if (((t0=(char *) getenv("EFONT_7"))== NULL) || ((t0=(char *) getenv("EFONT_7"))== "")) {
   strncpy(font_7,  "Ubuntu,Liberation Sans-11:medium",32);
 } else {
-  strcpy(font_7,getenv("EFONT_"));
+  strcpy(font_7,getenv("EFONT_7"));
 }
-if((fst_7 = XftFontOpenName(theDisp,0,font_7)) == NULL) {
+if((fst_7 = esp_font_open(theDisp,font_7)) == NULL) {
   fprintf(stderr,"display %s doesn't know font %s ...\n",DisplayString(theDisp),font_7);
   strncpy(font_7,"DejaVu Sans-11:style=Book",25);
-  if((fst_7 = XftFontOpenName(theDisp,0,font_7)) == NULL) {
+  if((fst_7 = esp_font_open(theDisp,font_7)) == NULL) {
     fprintf(stderr,"2nd choice font %s has not been found so quitting.\n",font_7);
     exit(1);
   }
@@ -828,10 +858,12 @@ if (vinfo) XFree((char *) vinfo);
 /* set border width and gap between text and edge */
 bw = 2;
 
-/* position and size */
+/* position and size, scaled for high-resolution screens and kept on screen */
 xsh.flags = (PPosition | PSize);
-xsh.height = START_HEIGHT;
-xsh.width = START_WIDTH;
+xsh.height = (int)(START_HEIGHT*gui_scale);
+xsh.width = (int)(START_WIDTH*gui_scale);
+if (xsh.height > DisplayHeight(theDisp,theScreen)-60) xsh.height = DisplayHeight(theDisp,theScreen)-60;
+if (xsh.width > DisplayWidth(theDisp,theScreen)-20) xsh.width = DisplayWidth(theDisp,theScreen)-20;
 xrt_width = xsh.width; xrt_height = xsh.height;  /* remember */
 xsh.x = START_ULX;
 xsh.y = START_ULY;
