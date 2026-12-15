@@ -928,7 +928,7 @@ c Indoor temperature set point associated with operation of economizer
               CALL EGETWR(OUTSTR,K,val,0.,100.,'F',
      &        'hvac input: economizer_ind_temp_setpoint',IER)
               economizer_ind_temp_setpoint(i) = val
-c Outdoor air enthalpy for limit control
+c Outdoor air enthalpy (kJ/kg) for limit control
               CALL EGETWR(OUTSTR,K,val,0.,100.,'F',
      &        'hvac input: economizer_out_enth_limitcont',IER)
               economizer_out_enth_limitcon(i) = val

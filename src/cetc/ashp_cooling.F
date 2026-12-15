@@ -2175,7 +2175,7 @@ c       ieconomizer_control
 c                       economizer control (integrated or non-integrated)
 c       economizer_out_enth_limitcon
 c                       maximum outdoor enthalpy for economizer control
-c                       operation
+c                       operation (kJ/kg; hout is in J/kg)
 
 c OUTPUTS:
 c       outdoor_air_flow
@@ -2222,7 +2222,7 @@ c Maximum amount of possible economizer cooling.
 c If sensible cooling load > 0 and economizer outdoor enthalpy limit
 c >= than outdoor enthalpy and economizer maximum cooling load >= 0.
       if((sensible_cooling_load.gt.0.).and.
-     &   (economizer_out_enth_limitcon.ge.hout).and.
+     &   (1000.*economizer_out_enth_limitcon.ge.hout).and.
      &   (economizer_cooling_max.gt.0.)) then
 c If outdoor enthalpy <= return air enthalpy and return air temperature
 c >= economizer indoor temperature set point and maximum possible
@@ -2357,7 +2357,7 @@ c Set outdoor air flow to minimum economizer air flow.
 c If sensible cooling load = 0 or economizer outdoor enthalpy limit <
 c outdoor enthalpy or maximum economizer cooling = 0.
       elseif((sensible_cooling_load.eq.0.).or.
-     &       (economizer_out_enth_limitcon.lt.hout).or.
+     &       (1000.*economizer_out_enth_limitcon.lt.hout).or.
      &       (economizer_cooling_max.eq.0.)) then
 
 c Set outdoor air flow in this case to minimum economizer outdoor airflow.
