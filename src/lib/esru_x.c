@@ -137,6 +137,7 @@ intialisation and graphics, using ww. The routines are :-
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
+#include <strings.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include "wwcut.h"
@@ -151,6 +152,10 @@ intialisation and graphics, using ww. The routines are :-
 #include <X11/Xatom.h>
 #include <X11/cursorfont.h>
 #include <X11/keysym.h>
+#ifndef MINGW
+#include <unistd.h>
+#include <sys/wait.h>
+#endif
 /* #include "editpop.xbm" */
 
 /* shift this inside only the required functions 
@@ -3957,6 +3962,100 @@ void update_edit_str(ebox,edstr,xbar,lstrlen)
   XFlush(theDisp);
 }
 
+/* ************** Clipboard for dialog entry boxes (copy/cut/paste) ************* */
+/* edit_esc is set when ESC is typed in an entry box: the dialog closes as cancel. */
+static int edit_esc = 0;
+
+/* True if a dialog button label (from fortran, not null terminated) reads cancel. */
+static int is_cancel(const char *lab, int n)
+{
+  int i = 0;
+  while (i < n && lab[i] == ' ') i++;
+  return (n - i >= 6 && strncasecmp(lab + i, "cancel", 6) == 0);
+}
+
+/* Make text available as CLIPBOARD and PRIMARY. A detached child process with
+   its own display connection owns the selection and serves requests until
+   another client takes it over, so the text stays available after the dialog
+   (and ESP-r) closes. */
+static void edit_copy(const char *txt, int n)
+{
+  if (n <= 0) return;
+  XStoreBytes(theDisp, txt, n);   /* cut buffer 0, also for old clients */
+#ifndef MINGW
+  {
+  pid_t pid;
+  pid = fork();
+  if (pid < 0) return;
+  if (pid > 0) { waitpid(pid, NULL, 0); return; }  /* parent: reap 1st child */
+  if (fork() != 0) _exit(0);                         /* 2nd child is reparented */
+  {
+    Display *d = XOpenDisplay(DisplayString(theDisp));
+    Window w; XEvent ev; Atom clip, targets, utf8, sel; int owned = 2;
+    if (d == NULL) _exit(0);
+    w = XCreateSimpleWindow(d, DefaultRootWindow(d), 0, 0, 1, 1, 0, 0, 0);
+    clip = XInternAtom(d, "CLIPBOARD", False);
+    targets = XInternAtom(d, "TARGETS", False);
+    utf8 = XInternAtom(d, "UTF8_STRING", False);
+    XSetSelectionOwner(d, clip, w, CurrentTime);
+    XSetSelectionOwner(d, XA_PRIMARY, w, CurrentTime);
+    while (owned > 0) {
+      XNextEvent(d, &ev);
+      if (ev.type == SelectionClear) { owned--; continue; }
+      if (ev.type == SelectionRequest) {
+        XSelectionRequestEvent *rq = &ev.xselectionrequest;
+        XSelectionEvent re;
+        sel = rq->target;
+        re.type = SelectionNotify; re.display = rq->display; re.requestor = rq->requestor;
+        re.selection = rq->selection; re.target = rq->target; re.time = rq->time;
+        re.property = (rq->property == None) ? rq->target : rq->property;
+        if (sel == targets) {
+          Atom av[3]; av[0] = targets; av[1] = utf8; av[2] = XA_STRING;
+          XChangeProperty(d, rq->requestor, re.property, XA_ATOM, 32, PropModeReplace, (unsigned char *) av, 3);
+        } else if (sel == utf8 || sel == XA_STRING) {
+          XChangeProperty(d, rq->requestor, re.property, sel, 8, PropModeReplace, (const unsigned char *) txt, n);
+        } else {
+          re.property = None;
+        }
+        XSendEvent(d, rq->requestor, False, 0, (XEvent *) &re);
+        XFlush(d);
+      }
+    }
+    XCloseDisplay(d);
+    _exit(0);
+  }
+  }
+#endif
+}
+
+/* Fetch CLIPBOARD text (UTF8_STRING or STRING) into out, at most max chars.
+   Returns the number of chars, 0 if none within about a second. */
+static int edit_paste(char *out, int max)
+{
+  Atom clip = XInternAtom(theDisp, "CLIPBOARD", False);
+  Atom prop = XInternAtom(theDisp, "ESRU_PASTE", False);
+  Atom utf8 = XInternAtom(theDisp, "UTF8_STRING", False);
+  Atom type; int fmt, k, n = 0; unsigned long nitems, after; unsigned char *data = NULL;
+  XEvent ev;
+  if (XGetSelectionOwner(theDisp, clip) == None) return 0;
+  XConvertSelection(theDisp, clip, utf8, prop, win, CurrentTime);
+  XFlush(theDisp);
+  for (k = 0; k < 100; k++) {             /* up to ~1 s */
+    if (XCheckTypedWindowEvent(theDisp, win, SelectionNotify, &ev)) break;
+#ifndef MINGW
+    usleep(10000);
+#endif
+  }
+  if (k == 100 || ev.xselection.property == None) return 0;
+  if (XGetWindowProperty(theDisp, win, prop, 0, max, True, AnyPropertyType,
+        &type, &fmt, &nitems, &after, &data) == Success && data != NULL) {
+    for (k = 0; k < (int) nitems && n < max; k++)
+      if (data[k] >= ' ' && data[k] < '\177') out[n++] = data[k];  /* printable ASCII only */
+    XFree(data);
+  }
+  return n;
+}
+
 /* **************  track editing of text and cursor ***** */
 void track_edit_str(sbuf,event,tx1,tf_len,tlen,tfitchars,toffsc,tno_valid_event)
   XEvent *event;
@@ -3977,7 +4076,39 @@ void track_edit_str(sbuf,event,tx1,tf_len,tlen,tfitchars,toffsc,tno_valid_event)
 
 /* Because event is passed as a pointer */
   blen = XLookupString((XKeyEvent *)event,buf,80,&ks,(XComposeStatus *) NULL);
-  if (ks==XK_Left || ks==XK_KP_Left) {  /* left arrow pressed */
+  if (ks==XK_Home || ks==XK_KP_Home || ks==XK_End || ks==XK_KP_End) {  /* start or end of text */
+    offsc = (ks==XK_Home || ks==XK_KP_Home) ? 0 : len;
+    if (offsc > fitchars - 2) offsc = fitchars - 2;
+    if (offsc < 0) offsc = 0;
+    x1 = (askbx.b_left+f_width) + (offsc * f_width);
+    if ((len+2) > fitchars ) { lstrlen = fitchars; } else { lstrlen = len; }
+    update_edit_str(askbx,sbuf,&x1,&lstrlen);
+    blen = 0;
+  } else if ((((XKeyEvent *)event)->state & ControlMask) &&
+      (ks==XK_c || ks==XK_C || ks==XK_x || ks==XK_X || ks==XK_v || ks==XK_V)) {
+    if (ks==XK_c || ks==XK_C || ks==XK_x || ks==XK_X) {   /* copy (cut) the whole field */
+      edit_copy(sbuf, len);
+      if (ks==XK_x || ks==XK_X) {
+        for (i=0; i<f_len; i++) sbuf[i] = ' ';
+        len = 0; offsc = 0; x1 = askbx.b_left+f_width;
+        lstrlen = 0;
+        update_edit_str(askbx,sbuf,&x1,&lstrlen);
+      }
+    } else {                                              /* paste at the cursor */
+      char pb[124]; int np = edit_paste(pb, 120), k;
+      if (np > f_len - len) { np = f_len - len; XBell(theDisp, 50); }
+      if (np > 0) {
+        for (i=f_len-1; i>=offsc+np; i--) sbuf[i] = sbuf[i-np];  /* shift characters >> */
+        for (k=0; k<np; k++) sbuf[offsc+k] = pb[k];
+        len = len + np; offsc = offsc + np;
+        if (offsc > fitchars - 2) offsc = fitchars - 2;
+        x1 = (askbx.b_left+f_width) + (offsc * f_width);
+        if ((len+2) > fitchars ) { lstrlen = fitchars; } else { lstrlen = len; }
+        update_edit_str(askbx,sbuf,&x1,&lstrlen);
+      }
+    }
+    blen = 0;
+  } else if (ks==XK_Left || ks==XK_KP_Left) {  /* left arrow pressed */
     if((x1-f_width) > askbx.b_left) {
       x1 = x1 - f_width; offsc = offsc - 1;
       if ((len+2) > fitchars ) { lstrlen = fitchars; } else { lstrlen = len; }
@@ -4016,9 +4147,9 @@ void track_edit_str(sbuf,event,tx1,tf_len,tlen,tfitchars,toffsc,tno_valid_event)
     } else if (buf[0] == '\011') {
       XBell(theDisp, 50);
 /* debug fprintf(stderr,"editing: TAB character ignored\n"); */
-    } else if (buf[0] == '\033') {
-      XBell(theDisp, 50);
-/* debug fprintf(stderr,"editing: ESC character ignored. \n"); */
+    } else if (buf[0] == '\033') {   /* ESC: close the dialog as cancel */
+      edit_esc = 1;
+      no_valid_event = FALSE;
     } else if (buf[0] >= ' ' && buf[0] < '\177') {
 /* debug fprintf(stderr,"track_edit_str buf[0] is insert %c \n",buf[0]);   */
       if ((len+1) <= f_len) {
@@ -4563,6 +4694,7 @@ void askdialog_(sstr,id,iq,f_len)
   update_edit_str(askbx,sbuf,&x1,&lstrlen);   /* clear and re-draw askbx box and text */
   initial_button_in = TRUE; 
 
+  edit_esc = 0;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
     switch (event.type) {
@@ -4688,7 +4820,7 @@ void askdialog_(sstr,id,iq,f_len)
       XNextEvent (theDisp,&event);	/* flush events */
     }
   }
-  strncpy(sstr,sbuf,(unsigned int)f_len);
+  if (!edit_esc) strncpy(sstr,sbuf,(unsigned int)f_len);   /* ESC: keep the original string */
   XUndefineCursor(theDisp,win);  XDefineCursor(theDisp,win,arrow_cursor);
   XftDrawDestroy(draw);
   if (saved_font != butn_fnt) winfnt_(&saved_font);
@@ -4782,6 +4914,7 @@ void askaltdialog_(sstr,alt,id,iq,f_len,a_len)
   update_edit_str(askbx,sbuf,&x1,&lstrlen);   /* clear and re-draw askbx box and text */
   initial_button_in = TRUE; 
 
+  edit_esc = 0;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
     switch (event.type) {
@@ -4911,7 +5044,8 @@ void askaltdialog_(sstr,alt,id,iq,f_len,a_len)
     }
   }
 
-  strncpy(sstr,sbuf,(unsigned int)f_len);
+  if (edit_esc && is_cancel(alt,a_len)) *id = 2;   /* ESC = the cancel button */
+  if (!edit_esc) strncpy(sstr,sbuf,(unsigned int)f_len);   /* ESC: keep the original string */
   XUndefineCursor(theDisp,win);  XDefineCursor(theDisp,win,arrow_cursor);
   XftDrawDestroy(draw);
   if (saved_font != butn_fnt) winfnt_(&saved_font);
@@ -5005,6 +5139,7 @@ void askcncldialog_(sstr,cncl,id,iq,f_len,a_len)
   update_edit_str(askbx,sbuf,&x1,&lstrlen);   /* clear and re-draw askbx box and text */
   initial_button_in = TRUE; 
 
+  edit_esc = 0;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
     switch (event.type) {
@@ -5136,7 +5271,8 @@ void askcncldialog_(sstr,cncl,id,iq,f_len,a_len)
     }
   }
 
-  strncpy(sstr,sbuf,(unsigned int)f_len);
+  if (edit_esc) { *id = 2; }   /* ESC: cancel, keep the original string */
+  else strncpy(sstr,sbuf,(unsigned int)f_len);
   XUndefineCursor(theDisp,win);  XDefineCursor(theDisp,win,arrow_cursor);
   XftDrawDestroy(draw);
   if (saved_font != butn_fnt) winfnt_(&saved_font);
@@ -5229,6 +5365,7 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   update_edit_str(askbx,sbuf,&x1,&lstrlen);   /* clear and re-draw askbx box and text */
   initial_button_in = TRUE; 
 
+  edit_esc = 0;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
     switch (event.type) {
@@ -5342,7 +5479,9 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
     }
   }
 
-  strncpy(sstr,sbuf,(unsigned int)f_len);
+  if (edit_esc && is_cancel(alt,a_len)) *id = 2;   /* ESC = a cancel button */
+  else if (edit_esc && is_cancel(alt2,b_len)) *id = 3;
+  if (!edit_esc) strncpy(sstr,sbuf,(unsigned int)f_len);   /* ESC: keep the original string */
   XUndefineCursor(theDisp,win);  XDefineCursor(theDisp,win,arrow_cursor);
   XftDrawDestroy(draw);
   if (saved_font != butn_fnt) winfnt_(&saved_font);
