@@ -1106,7 +1106,8 @@ C Where validation tests are kept.
       character replbl*20,repexe*20
       character gprlbl*20,gprcmd*48
       character gxwdlbl*20,gxwdcmd*60
-      character tprlbl*20,tprcmd*48
+      character tprlbl*20,tprcmd*144
+      character tprtmp*96  ! for reading *tprn (line is 124 char)
       character tedlbl*20,teditor*20
       character tprevlbl*20,tpreview*48
       character figlbl*20,figexe*48
@@ -1251,9 +1252,11 @@ C Screen capture commands - dump whole screem via capexall in wwlib.c
 
 C Caputre text buffer to a file, capextf is in wwlib.c
         CALL EGETP(OUTSTR,K,tprlbl,'W','text print lbl',IER)
-        CALL EGETP(OUTSTR,K,tprcmd,'W','text print file',IER)
-        write(outs,'(a,a,2x,a)')'Local text print: ',tprlbl,tprcmd
-        if(itrc.gt.1)call edisp(iuout,outs)
+        CALL EGETP(OUTSTR,K,tprtmp,'W','text print file',IER)
+        tprcmd=tprtmp
+        write(outs248,'(4a)')'Local text print: ',tprlbl,'  ',
+     &    tprcmd(1:lnblnk(tprcmd))
+        if(itrc.gt.1)call edisp248(iuout,outs248,100)
         call capextf(tprcmd)
       elseif(WORD(1:4).eq.'*cad')then
         CALL EGETP(OUTSTR,K,cadlbl,'W','cad lbl',IER)
