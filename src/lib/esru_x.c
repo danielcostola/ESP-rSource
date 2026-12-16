@@ -359,7 +359,17 @@ static char *fontmenu[] = {
                     "dialogs   : smaller     ",
                     "              : larger  ",
                     "reset to defaults       ",
+                    "GUI scale (next start)  ",
                     "dismiss                 ", 0 };
+static char *scalemenu[] = {"1.00         ",
+                    "1.25         ",
+                    "1.50         ",
+                    "1.75         ",
+                    "2.00         ",
+                    "2.50         ",
+                    "3.00         ",
+                    "auto-detect  ",
+                    "dismiss      ", 0 };
 
 /* general menu to appear in network graphics mode second mouse button */
 static char *netgm2menucd[] = { "functions: zoom IN  ",
@@ -445,7 +455,7 @@ static void settings_put_scale(double v, const char *how)
       if (!(sscanf(line, "%63s", key) == 1 && strcmp(key, "gui_scale") == 0)) fputs(line, o);
     fclose(f);
   }
-  fprintf(o, "gui_scale %.2f   # %s\n", v, how);
+  if (v > 0.0) fprintf(o, "gui_scale %.2f   # %s\n", v, how);  /* v<=0: detect again */
   fclose(o);
   rename(tmp, p);
 }
@@ -3354,7 +3364,18 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
            if(butn_fnt != new) butn_fnt = new;
            refreshenv_();
            break;
-         case 7:
+         case 7:  /* GUI scale for all ESP-r tools, saved in the settings file */
+           { static double sv[] = {1.0,1.25,1.5,1.75,2.0,2.5,3.0,0.0};
+             char m1[80], m2[80]; int c2 = -1;
+             epopup_("GUI scale",scalemenu,&iupx,&iupy,&c2);
+             if (c2 >= 0 && c2 <= 7) {
+               settings_put_scale(sv[c2], "set by user");
+               if (c2 == 7) snprintf(m1,sizeof(m1),"GUI scale will be detected at next start.");
+               else snprintf(m1,sizeof(m1),"GUI scale %.2f saved (now %.2f).",sv[c2],gui_scale);
+               snprintf(m2,sizeof(m2),"It applies to all ESP-r tools from their next start.");
+               msgbox_(m1,m2,(int)strlen(m1),(int)strlen(m2));
+             }
+           }
            break;
          default: break;
        }
