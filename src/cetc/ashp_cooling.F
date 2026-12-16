@@ -157,6 +157,7 @@ c **********************************************************************
      &cooling_vent_yes,sys_energy,plr_heat_pump,plf_heat_pump)
 
       IMPLICIT NONE
+      REAL oa_prev
 
 c Variables passed in call
       REAL sensible_cooling_load,sys_energy,plr_heat_pump,plf_heat_pump
@@ -292,6 +293,21 @@ c and the economizer control is temperature based
 c economizer_control(isys)=1 is for integrated temperature based control
 c and
 c ieconomizer_control(isys)=2 is for non-integrated temperature based control
+c With economizer control the zone sensible load already includes the
+c cooling by the outdoor air of the previous time step (outdoor air
+c conductance in the zone balance). The economizer routines work with the
+c load without outdoor air: add that cooling back here. When the
+c economizer then leaves the minimum outdoor air, only the minimum outdoor
+c air cooling is taken off again (below).
+        oa_prev = 0.
+        if(icooling_type(isys).eq.2.and.sensible_cooling_load.gt.0.)then
+          do 15 i = 1,num_sys_zones(isys)
+            oa_prev = oa_prev +
+     &        outdoor_air_inf_cond(isys_zone_num(isys,i))
+  15      continue
+          sensible_cooling_load = sensible_cooling_load +
+     &      oa_prev * (tdb1 - tout) * 0.5 * (cpout + cp1) / cpout
+        endif
         if((icooling_type(isys).eq.2).and.
      &     ((ieconomizer_control(isys).eq.1).or.
      &      (ieconomizer_control(isys).eq.2))) then
@@ -319,6 +335,13 @@ c ieconomizer_control(isys)=4 is for non-integrated enthalpy based control
      &         economizer_out_enth_limitcon(isys),
      &         outdoor_air_flow(isys,ihour_year),
      &         economizer_cooling_max)
+        endif
+        if(icooling_type(isys).eq.2.and.sensible_cooling_load.gt.0..and.
+     &     outdoor_air_flow(isys,ihour_year).le.
+     &     economizer_min_out_air_flow(isys)+1.e-6)then
+          sensible_cooling_load = max(0.,sensible_cooling_load -
+     &      den_out * economizer_min_out_air_flow(isys) *
+     &      0.5 * (cpout + cp1) * (tdb1 - tout))
         endif
 
 c The return air and outdoor air are mixed. Next call determines
