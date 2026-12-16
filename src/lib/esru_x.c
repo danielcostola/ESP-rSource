@@ -983,6 +983,10 @@ if (xsh.width > DisplayWidth(theDisp,theScreen)-20) xsh.width = DisplayWidth(the
 xrt_width = xsh.width; xrt_height = xsh.height;  /* remember */
 xsh.x = START_ULX;
 xsh.y = START_ULY;
+if (xsh.x + xsh.width > DisplayWidth(theDisp,theScreen)-10) xsh.x = DisplayWidth(theDisp,theScreen)-10-xsh.width;
+if (xsh.y + xsh.height > DisplayHeight(theDisp,theScreen)-40) xsh.y = DisplayHeight(theDisp,theScreen)-40-xsh.height;
+if (xsh.x < 0) xsh.x = 0;
+if (xsh.y < 0) xsh.y = 0;
 
 /* create window */
   win = XCreateSimpleWindow(theDisp,DefaultRootWindow(theDisp),xsh.x,xsh.y,(unsigned int)xsh.width,(unsigned int)xsh.height,(unsigned int)bw,bd,gmodbg);
@@ -10335,7 +10339,7 @@ void opensetup_()
  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
  setup_avail = 1;             /* tell the world that setup is available */
  l_setup = xrt_width - ((f_width * 10) + 3);
- if (dialogue_lines != 0) { b_setup = msgbx.b_top -24; } else { b_setup = xrt_height -34; }
+ if (dialogue_lines != 0) { b_setup = msgbx.b_top -(f_height+12); } else { b_setup = xrt_height -(f_height+22); }  /* just above licence box */
 
  bottom = b_setup; left = l_setup;
  doitbox(setup,"fonts  ",7,9,&saved_font,&box_fnt,&bottom,&left,"setup",'-');
