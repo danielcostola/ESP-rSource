@@ -1,0 +1,15 @@
+*connections
+*Date Wed Dec 16 12:00:00 2026
+     12   # number of connections
+   1   1   5   0   0  #  adiabatic
+   1   2   5   0   0  #  adiabatic
+   1   3   5   0   0  #  adiabatic
+   1   4   5   0   0  #  adiabatic
+   1   5   5   0   0  #  adiabatic
+   1   6   5   0   0  #  adiabatic
+   2   1   5   0   0  #  adiabatic
+   2   2   5   0   0  #  adiabatic
+   2   3   5   0   0  #  adiabatic
+   2   4   5   0   0  #  adiabatic
+   2   5   5   0   0  #  adiabatic
+   2   6   5   0   0  #  adiabatic
