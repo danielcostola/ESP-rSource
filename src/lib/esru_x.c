@@ -152,6 +152,8 @@ intialisation and graphics, using ww. The routines are :-
 #include <X11/Xatom.h>
 #include <X11/cursorfont.h>
 #include <X11/keysym.h>
+#include <dlfcn.h>
+#include <unistd.h>
 #ifndef MINGW
 #include <unistd.h>
 #include <sys/wait.h>
@@ -407,21 +409,130 @@ static char font_0[80],font_1[80],font_2[80],font_3[80],font_4[80],font_5[80],fo
  * of 0.25 and never below 1. Applied to the start window size; with
  * ESP_GUI_SCALE also to the fonts (Xft already follows Xft.dpi). */
 static double gui_scale = 1.0;
-static int gui_scale_env = 0;
+static int gui_scale_env = 0;   /* 1: fonts get an explicit dpi (scale not from Xft.dpi) */
+
+/* ESP-r local settings file: $XDG_CONFIG_HOME/esp-r/settings, else
+   $HOME/.config/esp-r/settings. Lines "key value"; used for gui_scale. */
+static void settings_path(char *p, int n)
+{
+  char *x = getenv("XDG_CONFIG_HOME"), *h = getenv("HOME");
+  if (x != NULL && *x != '\0') snprintf(p, n, "%s/esp-r/settings", x);
+  else snprintf(p, n, "%s/.config/esp-r/settings", h ? h : ".");
+}
+static double settings_get_scale(void)
+{
+  char p[512], line[256], key[64]; double v = 0.0, t; FILE *f;
+  settings_path(p, sizeof(p));
+  if ((f = fopen(p, "r")) == NULL) return 0.0;
+  while (fgets(line, sizeof(line), f) != NULL)
+    if (sscanf(line, "%63s %lf", key, &t) == 2 && strcmp(key, "gui_scale") == 0) v = t;
+  fclose(f);
+  return (v >= 0.5 && v <= 4.0) ? v : 0.0;
+}
+/* Save gui_scale, keeping the other lines of the file. */
+static void settings_put_scale(double v, const char *how)
+{
+  char p[512], d[512], tmp[520], line[256], key[64]; FILE *f, *o; char *s;
+  settings_path(p, sizeof(p));
+  strncpy(d, p, sizeof(d)); d[sizeof(d)-1] = '\0';
+  if ((s = strrchr(d, '/')) != NULL) { *s = '\0';
+    if ((s = strrchr(d, '/')) != NULL) { *s = '\0'; mkdir(d, 0755); *s = '/'; }
+    mkdir(d, 0755); }
+  snprintf(tmp, sizeof(tmp), "%s.tmp", p);
+  if ((o = fopen(tmp, "w")) == NULL) return;
+  if ((f = fopen(p, "r")) != NULL) {
+    while (fgets(line, sizeof(line), f) != NULL)
+      if (!(sscanf(line, "%63s", key) == 1 && strcmp(key, "gui_scale") == 0)) fputs(line, o);
+    fclose(f);
+  }
+  fprintf(o, "gui_scale %.2f   # %s\n", v, how);
+  fclose(o);
+  rename(tmp, p);
+}
+
+/* Monitor dpi from RandR (EDID physical size of the first connected output
+   with a mode). libXrandr is loaded at run time so it is not a build
+   dependency; the structures are the public RandR 1.2 ones. */
+typedef struct { unsigned long timestamp, configTimestamp; int ncrtc; unsigned long *crtcs;
+  int noutput; unsigned long *outputs; int nmode; void *modes; } esrr_res;
+typedef struct { unsigned long timestamp, crtc; char *name; int nameLen;
+  unsigned long mm_width, mm_height; unsigned short connection, subpixel_order; } esrr_out;
+typedef struct { unsigned long timestamp; int x, y; unsigned int width, height; } esrr_crtc;
+static double randr_dpi(Display *d)
+{
+  void *h = dlopen("libXrandr.so.2", RTLD_LAZY);
+  esrr_res *(*getres)(Display *, Window); esrr_out *(*getout)(Display *, esrr_res *, unsigned long);
+  esrr_crtc *(*getcrtc)(Display *, esrr_res *, unsigned long); void (*fr)(void *), (*fo)(void *), (*fc)(void *);
+  esrr_res *r; int i; double dpi = 0.0;
+  if (h == NULL) return 0.0;
+  getres = (esrr_res *(*)(Display *, Window)) dlsym(h, "XRRGetScreenResourcesCurrent");
+  getout = (esrr_out *(*)(Display *, esrr_res *, unsigned long)) dlsym(h, "XRRGetOutputInfo");
+  getcrtc = (esrr_crtc *(*)(Display *, esrr_res *, unsigned long)) dlsym(h, "XRRGetCrtcInfo");
+  fr = (void (*)(void *)) dlsym(h, "XRRFreeScreenResources");
+  fo = (void (*)(void *)) dlsym(h, "XRRFreeOutputInfo");
+  fc = (void (*)(void *)) dlsym(h, "XRRFreeCrtcInfo");
+  if (!getres || !getout || !getcrtc || !fr || !fo || !fc) { dlclose(h); return 0.0; }
+  r = getres(d, DefaultRootWindow(d));
+  for (i = 0; r != NULL && i < r->noutput && dpi == 0.0; i++) {
+    esrr_out *o = getout(d, r, r->outputs[i]);
+    if (o != NULL && o->connection == 0 && o->crtc != 0 && o->mm_height > 0) {
+      esrr_crtc *c = getcrtc(d, r, o->crtc);
+      if (c != NULL && c->height > 0) {
+        double v = c->height * 25.4 / o->mm_height;
+        if (v >= 50.0 && v <= 500.0) dpi = v;   /* reject missing or bogus EDID sizes */
+      }
+      if (c != NULL) fc(c);
+    }
+    if (o != NULL) fo(o);
+  }
+  if (r != NULL) fr(r);
+  dlclose(h);
+  return dpi;
+}
+
+/* Under WSL the X server (WSLg) reports 96 dpi: use the Windows display
+   scaling (AppliedDPI, 96 = 100%) through WSL interop. */
+static double wsl_dpi(void)
+{
+  FILE *f; char b[256]; double v = 0.0;
+  if ((f = fopen("/proc/version", "r")) == NULL) return 0.0;
+  b[0] = '\0'; if (fgets(b, sizeof(b), f) == NULL) b[0] = '\0'; fclose(f);
+  if (strstr(b, "icrosoft") == NULL) return 0.0;
+  f = popen("timeout 10 powershell.exe -NoProfile -Command \"(Get-ItemProperty "
+            "'HKCU:\\Control Panel\\Desktop\\WindowMetrics').AppliedDPI\" 2>/dev/null", "r");
+  if (f == NULL) return 0.0;
+  if (fgets(b, sizeof(b), f) != NULL) v = atof(b);
+  pclose(f);
+  return (v >= 72.0 && v <= 480.0) ? v : 0.0;
+}
+
+/* GUI scale: ESP_GUI_SCALE (session override) -> saved in the settings file
+   -> Xft.dpi (desktop) -> WSL Windows scaling -> monitor size (RandR/EDID)
+   -> X screen size -> 1. A detected value is saved, so detection runs once. Steps of 0.25. */
 static void set_gui_scale(Display *d)
 {
   char *e = getenv("ESP_GUI_SCALE"), *r;
   double v = 0.0;
-  int scr = DefaultScreen(d);
+  const char *how = "";
   if (e != NULL && *e != '\0') {
     v = atof(e);
     if (v >= 0.5 && v <= 4.0) { gui_scale = v; gui_scale_env = 1; return; }
   }
-  if ((r = XGetDefault(d,"Xft","dpi")) != NULL) v = atof(r);
-  if (v <= 0.0 && DisplayHeightMM(d,scr) > 0)
-    v = DisplayHeight(d,scr)*25.4/DisplayHeightMM(d,scr);
+  if ((v = settings_get_scale()) > 0.0) { gui_scale = v; gui_scale_env = 1; return; }
+  v = 0.0;
+  if ((r = XGetDefault(d,"Xft","dpi")) != NULL && atof(r) > 0.0) { v = atof(r); how = "detected: Xft.dpi"; }
+  else if ((v = wsl_dpi()) > 0.0) { how = "detected: Windows scaling (WSL)"; gui_scale_env = 1; }
+  else if ((v = randr_dpi(d)) > 0.0) { how = "detected: monitor size (RandR)"; gui_scale_env = 1; }
+  else if (DisplayHeightMM(d,DefaultScreen(d)) > 0) {    /* X server screen size */
+    v = DisplayHeight(d,DefaultScreen(d))*25.4/DisplayHeightMM(d,DefaultScreen(d));
+    how = "detected: X screen size";
+  }
+  if (v <= 0.0) return;                    /* nothing found: 1.0, not saved */
   v = (int)(v/96.0*4.0+0.5)/4.0;
-  if (v > 1.0) gui_scale = (v > 4.0) ? 4.0 : v;
+  if (v < 1.0) v = 1.0;
+  if (v > 4.0) v = 4.0;
+  gui_scale = v;
+  settings_put_scale(v, how);
 }
 static XftFont *esp_font_open(Display *d, char *f)
 {
