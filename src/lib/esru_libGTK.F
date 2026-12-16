@@ -1807,7 +1807,14 @@ C Must have input a character string.
 
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
+        IF(CMD.NE.' ')CALL EDISP(IUOUT,   ! button as a typed word
+     &    ' (or type `'//CMD(1:LNBLNK(CMD))//'`)')
         READ(IUIN,'(A72)',END=666)WORD
+        IF(CMD.NE.' '.AND.WORD.EQ.CMD)THEN
+          STRVAL=LASTS(1:last)
+          CMDACT=.TRUE.
+          RETURN
+        ENDIF
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -2209,7 +2216,19 @@ C Must have input a character string.
 
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
+        IF(CMD.NE.' ')CALL EDISP(IUOUT,   ! buttons as typed words
+     &    ' (or type `'//CMD(1:LNBLNK(CMD))//'` or `'//
+     &    CMD2(1:LNBLNK(CMD2))//'`)')
         READ(IUIN,'(A72)',END=666)WORD
+        IF(CMD.NE.' '.AND.WORD.EQ.CMD)THEN
+          STRVAL=LASTS(1:last)
+          ICACT=1
+          RETURN
+        ELSEIF(CMD2.NE.' '.AND.WORD.EQ.CMD2)THEN
+          STRVAL=LASTS(1:last)
+          ICACT=2
+          RETURN
+        ENDIF
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN

@@ -2333,7 +2333,6 @@ C Characters
       CHARACTER*12 SHSTR
       CHARACTER*16 PODEFNAM,POWDESC
       CHARACTER*32 POWITEM,POWITEM2
-      CHARACTER KEY*1
       CHARACTER*72 SSTR,DADESC,POSTR,DATSTR,TMPDESC,LNGSTR
       CHARACTER*124 OUTS
 
@@ -2378,8 +2377,11 @@ C Display a list of power only classes to add, and select the class
            RETURN
         ENDIF
         DO 7 I=1,NIT
-          CALL EMKEY(I,KEY,IERK)
-          WRITE(POWITEM(I),'(A1,1X,A)') KEY,SSTR(I)(1:28)
+          IF(I.LT.10)THEN   ! number keys, as before
+            WRITE(POWITEM(I),'(I1,1X,A)') I,SSTR(I)(1:28)
+          ELSE
+            WRITE(POWITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
+          ENDIF
   7     CONTINUE
         POWITEM(NIT+1)='* User defined           '
         POWITEM(NIT+2)=' ------------------------'
@@ -2418,8 +2420,11 @@ C Variable NIT is overloaded and returns the number of menu items.
  11     CALL MCDBSCAN(2,2,SSTR,VAR,SPMISC,NIT,IER)
         DO 13 J=1,NIT
           POSTR(J)=SSTR(J)
-          CALL EMKEY(J,KEY,IERK)
-          WRITE(POWITEM2(J),'(A1,1X,A)')KEY,POSTR(J)(1:28)
+          IF(J.LT.10)THEN   ! number keys, as before
+            WRITE(POWITEM2(J),'(I1,1X,A)') J,POSTR(J)(1:28)
+          ELSE
+            WRITE(POWITEM2(J),'(I2,1X,A)') J,POSTR(J)(1:28)
+          ENDIF
  13     CONTINUE
         IF(IER.GT.0) GOTO 5
  15     IF(NIT.GT.0) THEN
@@ -2804,7 +2809,6 @@ C Characters
       CHARACTER*12 SHSTR
       CHARACTER*16 CCDEFNAM
       CHARACTER*32 CCITEM,CCITEM2
-      CHARACTER KEY*1
       CHARACTER*72 SSTR,CNCDESC,DADESC,CCSTR,LNGSTR
       CHARACTER*124 OUTS
       integer NCCITEM,IMOUT,NCCITEM2,IMOUT2 ! max items and current menu item
@@ -2844,8 +2848,11 @@ C Display a list of connecting component classes to add, and select the class
            RETURN
         ENDIF
         DO 7 I=1,NIT
-          CALL EMKEY(I,KEY,IERK)
-          WRITE(CCITEM(I),'(A1,1X,A)') KEY,SSTR(I)(1:28)
+          IF(I.LT.10)THEN   ! number keys, as before
+            WRITE(CCITEM(I),'(I1,1X,A)') I,SSTR(I)(1:28)
+          ELSE
+            WRITE(CCITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
+          ENDIF
   7     CONTINUE
         CCITEM(NIT+1)='* User defined           '
         CCITEM(NIT+2)=' ------------------------'
@@ -2884,8 +2891,11 @@ C Variable NIT is overloaded and returns the number of menu items.
  11     CALL MCDBSCAN(3,2,SSTR,VAR,SPMISC,NIT,IER)
         DO 13 J=1,NIT
           CCSTR(J)=SSTR(J)
-          CALL EMKEY(J,KEY,IERK)
-          WRITE(CCITEM2(J),'(A1,1X,A)')KEY,CCSTR(J)(1:28)
+          IF(J.LT.10)THEN   ! number keys, as before
+            WRITE(CCITEM2(J),'(I1,1X,A)') J,CCSTR(J)(1:28)
+          ELSE
+            WRITE(CCITEM2(J),'(I2,1X,A)') J,CCSTR(J)(1:28)
+          ENDIF
  13     CONTINUE
         IF(IER.GT.0) GOTO 5
  15     IF(NIT.GT.0) THEN

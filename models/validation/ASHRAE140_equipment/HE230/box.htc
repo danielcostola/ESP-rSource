@@ -1,0 +1,10 @@
+*HC_CTL                         # heat transfer control for box
+*Date,Tue Dec 15 12:00:00 2026  # latest file modification
+*Days  1                        # number of control day types
+  1                             # number control intervals for all day types
+  6                             # number of surfaces
+  0.00  24.00                   # start and end time of interval
+  1                             # fixed coefficients calculation control type
+*Doc,spec: hc 20 roof both faces, ~0 elsewhere (0.1 as ESP-r/HOT3000 report)
+ 0.100,0.100,0.100,0.100,20.000,0.100
+ 0.100,0.100,0.100,0.100,20.000,0.100

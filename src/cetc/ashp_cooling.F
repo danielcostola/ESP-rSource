@@ -157,6 +157,7 @@ c **********************************************************************
      &cooling_vent_yes,sys_energy,plr_heat_pump,plf_heat_pump)
 
       IMPLICIT NONE
+      REAL oa_prev
 
 c Variables passed in call
       REAL sensible_cooling_load,sys_energy,plr_heat_pump,plf_heat_pump
@@ -176,6 +177,8 @@ c Variables passed in call
 #include "gshp_common.h"
 
 #include "gcep_common.h"
+
+#include "ac_curves.h"
 
 c Common for the number of time steps per hour
       COMMON/PERS/ISD1,ISM1,ISD2,ISM2,ISDS,ISDF,NTSTEP
@@ -292,6 +295,21 @@ c and the economizer control is temperature based
 c economizer_control(isys)=1 is for integrated temperature based control
 c and
 c ieconomizer_control(isys)=2 is for non-integrated temperature based control
+c With economizer control the zone sensible load already includes the
+c cooling by the outdoor air of the previous time step (outdoor air
+c conductance in the zone balance). The economizer routines work with the
+c load without outdoor air: add that cooling back here. When the
+c economizer then leaves the minimum outdoor air, only the minimum outdoor
+c air cooling is taken off again (below).
+        oa_prev = 0.
+        if(icooling_type(isys).eq.2.and.sensible_cooling_load.gt.0.)then
+          do 15 i = 1,num_sys_zones(isys)
+            oa_prev = oa_prev +
+     &        outdoor_air_inf_cond(isys_zone_num(isys,i))
+  15      continue
+          sensible_cooling_load = sensible_cooling_load +
+     &      oa_prev * (tdb1 - tout) * 0.5 * (cpout + cp1) / cpout
+        endif
         if((icooling_type(isys).eq.2).and.
      &     ((ieconomizer_control(isys).eq.1).or.
      &      (ieconomizer_control(isys).eq.2))) then
@@ -319,6 +337,13 @@ c ieconomizer_control(isys)=4 is for non-integrated enthalpy based control
      &         economizer_out_enth_limitcon(isys),
      &         outdoor_air_flow(isys,ihour_year),
      &         economizer_cooling_max)
+        endif
+        if(icooling_type(isys).eq.2.and.sensible_cooling_load.gt.0..and.
+     &     outdoor_air_flow(isys,ihour_year).le.
+     &     economizer_min_out_air_flow(isys)+1.e-6)then
+          sensible_cooling_load = max(0.,sensible_cooling_load -
+     &      den_out * economizer_min_out_air_flow(isys) *
+     &      0.5 * (cpout + cp1) * (tdb1 - tout))
         endif
 
 c The return air and outdoor air are mixed. Next call determines
@@ -360,6 +385,8 @@ c Determine highest inlet wet-bulb temperature to the coil that
 c leads to dry coil conditions given the inlet dry bulb
 c temperature to the coil. This temperature will be used to
 c determine whether the coil is dry or wet.
+        iac_cur = 0
+        if(isys_type(isys).eq.5) iac_cur = isys
         wet_bulb_unity_shr = WET_BULB_DRY_COIL(ss_capacity(isys),
      &                     cap_correction_factor,
      &                     tout,tdb2,flow_rate(isys),
@@ -403,7 +430,7 @@ c air-source heat pump system
      &    plr_heat_pump,plf_heat_pump)
 
 c For ground-source heat pump systems, no correction is applied
-        elseif(isys_type(isys).eq.4) then
+        elseif(isys_type(isys).ge.4) then
           plf_heat_pump_corr = plf_heat_pump
         endif
 
@@ -1147,6 +1174,8 @@ c **********************************************************************
      &                        ifan_operation)
 
       IMPLICIT NONE
+#include "hvac_parameters.h"
+#include "ac_curves.h"
 
 c Variables passed in call.
       REAL ss_cap,twb,tout,flow_rate,flow_rate_r
@@ -1168,11 +1197,17 @@ c the RESYS system SDL-C1.
 
 c Set total cooling capacity of heat pump. DOE2.1E correlation based on
 c using Deg F.
+      if(iac_cur.gt.0)then
+        cooling_cap = ss_cap * (ucap(1,iac_cur) + ucap(2,iac_cur)*twb +
+     &    ucap(3,iac_cur)*twb**2 + ucap(4,iac_cur)*tout +
+     &    ucap(5,iac_cur)*tout**2 + ucap(6,iac_cur)*twb*tout)
+      else
       cooling_cap = ss_cap * (a_cap + b_cap * (9. * twb / 5. + 32.) +
      &c_cap * (9. * twb / 5. + 32.)**2 +
      &d_cap * (9. * tout / 5. + 32.) +
      &e_cap * (9. * tout / 5. + 32.)**2 +
      &f_cap * (9. * twb / 5. + 32.) * (9. * tout / 5. + 32.))
+      endif
 
 c Correct capacity for the effect of the flow rate in case there is
 c a circulation fan.
@@ -1365,6 +1400,8 @@ c **********************************************************************
      &                        ifan_operation)
 
       IMPLICIT NONE
+#include "hvac_parameters.h"
+#include "ac_curves.h"
 
 c Variables passed in call.
       REAL ss_cop,twb,tout,flow_rate,flow_rate_r
@@ -1383,12 +1420,18 @@ c DOE-2.1E SDL-C11.
       e_cop = 0.0001488
       f_cop = -0.0002952
 
+      if(iac_cur.gt.0)then
+        cop = ss_cop / (ueir(1,iac_cur) + ueir(2,iac_cur)*twb +
+     &    ueir(3,iac_cur)*twb**2 + ueir(4,iac_cur)*tout +
+     &    ueir(5,iac_cur)*tout**2 + ueir(6,iac_cur)*twb*tout)
+      else
       cop = ss_cop / (a_cop + b_cop * (9. * twb / 5. + 32.0) +
      &            c_cop * (9. * twb / 5. + 32.0)**2 +
      &            d_cop * (9. * tout / 5. + 32.0) +
      &            e_cop * (9. * tout / 5. +32.0)**2 +
      &            f_cop * (9. * twb / 5. +32.0) *
      &            (9. * tout / 5. +32.0))
+      endif
 
 c Correct COP for the effect of flow rate if there is a circulation
 c fan.
@@ -2175,7 +2218,7 @@ c       ieconomizer_control
 c                       economizer control (integrated or non-integrated)
 c       economizer_out_enth_limitcon
 c                       maximum outdoor enthalpy for economizer control
-c                       operation
+c                       operation (kJ/kg; hout is in J/kg)
 
 c OUTPUTS:
 c       outdoor_air_flow
@@ -2222,7 +2265,7 @@ c Maximum amount of possible economizer cooling.
 c If sensible cooling load > 0 and economizer outdoor enthalpy limit
 c >= than outdoor enthalpy and economizer maximum cooling load >= 0.
       if((sensible_cooling_load.gt.0.).and.
-     &   (economizer_out_enth_limitcon.ge.hout).and.
+     &   (1000.*economizer_out_enth_limitcon.ge.hout).and.
      &   (economizer_cooling_max.gt.0.)) then
 c If outdoor enthalpy <= return air enthalpy and return air temperature
 c >= economizer indoor temperature set point and maximum possible
@@ -2357,7 +2400,7 @@ c Set outdoor air flow to minimum economizer air flow.
 c If sensible cooling load = 0 or economizer outdoor enthalpy limit <
 c outdoor enthalpy or maximum economizer cooling = 0.
       elseif((sensible_cooling_load.eq.0.).or.
-     &       (economizer_out_enth_limitcon.lt.hout).or.
+     &       (1000.*economizer_out_enth_limitcon.lt.hout).or.
      &       (economizer_cooling_max.eq.0.)) then
 
 c Set outdoor air flow in this case to minimum economizer outdoor airflow.
