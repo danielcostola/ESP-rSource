@@ -1044,7 +1044,9 @@
 *item tgraph res_line_style
 'Right-click on a time-series graph to change one line:'
 'its colour (automatic = by zone or surface), its line style'
-'(solid, dashed, dotted, chain, thick) or its markers.'
+'(solid, dashed, dotted, chain, thick), its markers, or its'
+'label text and position (blank text = automatic label).'
+'Click on a line label and then on a new position to move it.'
 'The graph is redrawn after each change.'
 *enditem
 

@@ -201,6 +201,10 @@ C Set default values for IGETNO array and associated plotting/ labeling arrays.
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       integer ILNCOL            ! user line colours (MOLSTY)
       COMMON/GETCOL/ILNCOL(MZS)
+      character LNLTXT*36       ! user line labels (MOLSTY, MOLLBL)
+      integer LNLPX,LNLPY,LNLDX,LNLDY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
@@ -227,6 +231,11 @@ C Set add profile label ADDLIN=0 i.e. no add
 C Reset to no choices and current result set.
       NGET=0
       ILNCOL=0
+      LNLTXT=' '
+      LNLPX=0
+      LNLPY=0
+      LNLDX=0
+      LNLDY=0
       do 10 I=1,MZS
         IGETNO(I,1)=0
         IGETNO(I,2)=0
@@ -3919,6 +3928,16 @@ C Right-click on the graph: change line colour/style, then redraw.
         call MOLSTY(ichg)
         if(ichg.eq.1) return
         goto 1
+
+      elseif(INO.lt.-10000.and.INO.gt.-200000000.and.
+     &       MENUTYPE.eq.3.and.NGET.gt.0)then
+
+C Click (left button: code without or with button 1) on a line label
+C in the graph: move it, then redraw.
+        il=MOLHIT(mod(-INO,100000000)/10000,mod(-INO,10000))
+        if(il.eq.0) goto 1
+        call MOLLBL(il,ichg)
+        return
 
       else
         goto 1
