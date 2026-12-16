@@ -5353,6 +5353,16 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   if( info.xOff > vfwm2 ) vfwm2= info.xOff + 2*f_width;  /* allow for a bit of space on right */
 //  fprintf(stderr,"ask2altdialog askmsg2 %s asklm2 %d vwfm2 %d f_width %d timesfw %d\n",askmsg2,asklm2,vfwm2,f_width,(asklm2 * f_width));
 
+
+// Define local drawable for Xft font.
+  draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
+/*
+ Find actual string length and truncate when printing to fit within box.
+*/
+  strncpy(sbuf,"                                                                                              ",96);
+  saved_font = current_font;
+  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+/* box positions with the button font (f_width) */
 /* alt box is between ok and askbx  */
   altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
 /* 2nd alt box is between ok and 1st alt  */
@@ -5363,15 +5373,6 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   qbox_left = msgbx.b_right - ((2 * 5) + (f_width * 4));
 /* defaults box is 1 box over and 2 char total to the right */
   dbox_left = msgbx.b_right - ((1 * 5) + (f_width * 2));
-
-// Define local drawable for Xft font.
-  draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
-/*
- Find actual string length and truncate when printing to fit within box.
-*/
-  strncpy(sbuf,"                                                                                              ",96);
-  saved_font = current_font;
-  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
   f_to_c_l(sstr,&f_len,&len); strncpy(sbuf,sstr,(unsigned int)len);
   f_to_c_l(alt,&a_len,&lm3);
   f_to_c_l(alt2,&b_len,&lm4);
@@ -5405,11 +5406,11 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
 /* debug fprintf(stderr,"askaltdialog: vis event %d\n",event.xvisibility.state); */
         if(event.xvisibility.state == 0 ) {
           refreshenv_();
-          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           xbox(msgbx,fg,white,BMCLEAR |BMEDGES);   /* draw dialogue box with edges  */
           XftDrawString8(draw, &xft_color,fst,asktprompt,msgbx.b_bottom - (f_height+8),(XftChar8 *) askmsg1,asklm1);
           XftDrawString8(draw, &xft_color,fst,asklprompt,msgbx.b_bottom - 3,(XftChar8 *) askmsg2,asklm2);
+          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');   /* after clearing msgbx */
+          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
           okbox("ok",2,3,&msgbx.b_bottom,&okbox_left,'-');
@@ -5426,7 +5427,7 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
         if(start_height != (unsigned int)wa.height || start_width != (unsigned int)wa.width) {	/* window resized so force update */
 /* debug  fprintf(stderr,"askaltdialog detected configure event\n"); */
           refreshenv_();
-          altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3)));
+          altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
           altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
           alt2box_left = msgbx.b_right - ((4 * 5) + (f_width * (8 + asklm4)));
           alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
@@ -5483,11 +5484,11 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
           /* redraw the dialog */ 
 /* debug  fprintf(stderr,"Inside askdialog display x %d y %d\n",x,y);  */
           if (saved_font != current_font) winfnt_(&saved_font);
-          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           xbox(msgbx,fg,white,BMCLEAR |BMEDGES);   /* draw dialogue box with edges  */
           XftDrawString8(draw, &xft_color,fst,asktprompt,msgbx.b_bottom - (f_height+8),(XftChar8 *) askmsg1,asklm1);
           XftDrawString8(draw, &xft_color,fst,asklprompt,msgbx.b_bottom - 3,(XftChar8 *) askmsg2,asklm2);
+          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');   /* after clearing msgbx */
+          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
           okbox("ok",2,3,&msgbx.b_bottom,&okbox_left,'-');
