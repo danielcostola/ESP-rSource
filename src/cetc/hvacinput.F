@@ -965,9 +965,11 @@ c Outdoor air enthalpy (kJ/kg) for limit control
               economizer_out_enth_limitcon(i) = val
             endif
 
-c Initialize outdoor air flow array to zero
+c Initialize outdoor air flow array to the economizer minimum, so that
+c the minimum outdoor air is also supplied in hours without cooling load.
             do 400 icounter = 1,8760
-              outdoor_air_flow(i,icounter) = 0.
+              outdoor_air_flow(i,icounter) =
+     &          economizer_min_out_air_flow(i)
   400       continue
 
           endif
