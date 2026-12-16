@@ -244,6 +244,7 @@ static long int current_font;   /* standard font */
 static long int disp_fnt;       /* font for text display box */
 static long int box_fnt = 4;    /* font for embedded boxes     */
 static long int butn_fnt = 4;   /* button font size     */
+static long int axis_fnt = -1;  /* graph axis font, -1: as butn_fnt (setaxisfnt) */
 static long int menu_fnt = 5;   /* preferred command menu font */
 static long int small_fnt = 0;  /* smallest button or box font size.    */
 extern long int d_disp_fnt = 1; /* default font for text display box */
@@ -1039,6 +1040,14 @@ void setgscale_() {
       }
     }
   }
+  return;
+}
+
+/* Font for graph axes (0-7 as winfnt), -1 to follow the dialog font. */
+void setaxisfnt_(long int *n)
+{
+  axis_fnt = *n;
+  if (axis_fnt < -1 || axis_fnt > 7) axis_fnt = -1;
   return;
 }
 
@@ -8191,13 +8200,14 @@ void vrtaxisdd_(float* ymn,float* ymx,long int* offl,long int* offb,long int* of
  int l, n, ix, vertadj, iy, ilen, nintvl;
  int iy1, ix1;
  int last_label_pixel, label_width, mid, mde;
- long int ny,wticc,saved_font;
+ long int ny,wticc,saved_font,af;
  float yticv,ddy,rintvl,resid;
  char msg2[80];
 
  f_to_c_l(msg,&mlen,&ilen); strncpy(msg2,msg,(unsigned int)ilen); msg2[ilen] = '\0';
  saved_font = current_font;
- if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+ af = (axis_fnt >= 0) ? axis_fnt : butn_fnt;
+ if (saved_font != af) winfnt_(&af);
 
 /* If echo send parameters to wwc file */
  if ( wwc_ok == 1) {
@@ -8318,7 +8328,7 @@ void vrtaxisdd_(float* ymn,float* ymx,long int* offl,long int* offb,long int* of
       iy = iy + f_height;
     }
   }
-  if (saved_font != butn_fnt) winfnt_(&saved_font);
+  if (saved_font != af) winfnt_(&saved_font);
   XftDrawDestroy(draw);
   return;
 } /* vrtaxsdd_ */
@@ -8371,13 +8381,14 @@ void horaxisdd_(float *xmn,float *xmx,long int *offl,long int *offr,long int *of
  int l, n, ix, iy, ix1, iy1, nintvl, ilen;
  int last_label_right_pixel, label_width, mid;
  int mde;
- long int nx,wticc,saved_font;
+ long int nx,wticc,saved_font,af;
  float ddx,xticv,rintvl,resid,xxticv;
  char msg2[80];
 
  f_to_c_l(msg,&mlen,&ilen); strncpy(msg2,msg,(unsigned int)ilen); msg2[ilen] = '\0';
  saved_font = current_font;
- if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+ af = (axis_fnt >= 0) ? axis_fnt : butn_fnt;
+ if (saved_font != af) winfnt_(&af);
 
  if ( wwc_ok == 1) {
    fprintf(wwc,"*horaxis\n");
@@ -8477,7 +8488,7 @@ void horaxisdd_(float *xmn,float *xmx,long int *offl,long int *offr,long int *of
  if (ix > 5){
    XftDrawString8(draw, &xft_color,fst,ix,iy,(XftChar8 *) msg2,ilen);
  }
- if (saved_font != butn_fnt) winfnt_(&saved_font);
+ if (saved_font != af) winfnt_(&saved_font);
  XFlush(theDisp);
  XftDrawDestroy(draw);
  return;
@@ -8517,14 +8528,15 @@ void horaxishdwdd_(float *xmn,float *xmx,long int *offl,long int *offr,long int 
  char sstr[10];
  int l, n, ix, iy, ix1, iy1, nintvl, ilen,iind,iidiv,iisjday;
  int last_label_right_pixel, label_width, mid, mde;
- long int nx,wticc,saved_font;
+ long int nx,wticc,saved_font,af;
 /* xticv is actual timestep value, xxticv is for converted tic */
  float xticv,xxticv,ddx,rintvl,resid;
  char msg2[80];
 
  f_to_c_l(msg,&mlen,&ilen); strncpy(msg2,msg,(unsigned int)ilen); msg2[ilen] = '\0';
  saved_font = current_font;
- if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+ af = (axis_fnt >= 0) ? axis_fnt : butn_fnt;
+ if (saved_font != af) winfnt_(&af);
 
  if ( wwc_ok == 1) {
    fprintf(wwc,"*horaxishdw\n");
@@ -8646,7 +8658,7 @@ void horaxishdwdd_(float *xmn,float *xmx,long int *offl,long int *offr,long int 
  if (ix > 5){
    XftDrawString8(draw, &xft_color,fst,ix,iy,(XftChar8 *) msg2,ilen);
  }
- if (saved_font != butn_fnt) winfnt_(&saved_font);
+ if (saved_font != af) winfnt_(&saved_font);
  XFlush(theDisp);
  XftDrawDestroy(draw);
  return;

@@ -56,6 +56,12 @@ static long int igrid=1;
  * Displays the vetrices in the smallest font avaialble until more fonts are added
  * Surface normals will be displayed in the font selected by user 
  */
+/* graph axis font (X11 only), ignored here */
+void setaxisfnt_(long int *n)
+{
+  return;
+}
+
 void winfnt_(font_index)
  long int *font_index;
 

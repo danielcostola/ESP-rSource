@@ -876,6 +876,10 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         write(FILEN,'(a)',iostat=ios,err=3) WORD144(1:ISTRW)
         call usrmsg('  ','  ','-')
+        IMFS=lastmenufont    ! reset to proportional font
+        ITFS=lasttextfont
+        IFS=lastbuttonfont
+        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
