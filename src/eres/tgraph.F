@@ -257,6 +257,10 @@ C output. if act='p' then iget parameters are already set.
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       integer ILNCOL            ! user line colour (0 auto, see MOLSTY)
       COMMON/GETCOL/ILNCOL(MZS)
+      character LNLTXT*36       ! user line label text and position
+      integer LNLPX,LNLPY,LNLDX,LNLDY  ! (0 = automatic), drawn position
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
       common/getmenu/menutype,igetind(65),igetflux(65)
       COMMON/ZONPIK/NZ,NZNO(MCOM)
 
@@ -907,6 +911,13 @@ C variant positions to see if an un-obstructed Y can be found.
           endif
         endif
         ibsize=0
+
+C User label text and position (MOLSTY, MOLLBL); remember where drawn.
+        if(LNLTXT(I)(1:1).gt.' ') t36=LNLTXT(I)
+        if(LNLPX(I).gt.0)then
+          iid1=LNLPX(I); iid2=LNLPY(I)
+        endif
+        LNLDX(I)=int(iid1); LNLDY(I)=int(iid2)
         if(ILNCOL(I).gt.0.and.LNCOLIX(ILNCOL(I)).lt.0)then
           call textsizeatxy(iid1,iid2,t36,ibsize,'-',iicol)
         else
@@ -1613,10 +1624,15 @@ C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       integer ILNCOL
       COMMON/GETCOL/ILNCOL(MZS)
+      character LNLTXT*36       ! user line label text and position
+      integer LNLPX,LNLPY,LNLDX,LNLDY  ! (0 = automatic), drawn position
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
 
       integer ichg,IVALS(MZS),ipen(6)
+      character t36*36
       character ITEML(MZS)*24,ITEMC(12)*14,ITEMS(6)*14
       data ITEMC/'automatic','red','blue','green','orange','magenta',
      &  'navy','brown','firebrick','dark cyan','grey','black'/
@@ -1645,7 +1661,8 @@ C Which line.
       if(il.lt.1.or.il.gt.NGET) return
 
       CALL EASKMBOX(GLABEL(il),'Change:','colour','line style',
-     &  'markers','cancel',' ',' ',' ',' ',iopt,nbhelp)
+     &  'markers','label text','label position','cancel',' ',' ',
+     &  iopt,nbhelp)
       if(iopt.eq.1)then
         ip=1
         CALL EPICKS(ip,IVALS,' ','Line colour:',14,12,ITEMC,
@@ -1668,7 +1685,70 @@ C Which line.
         if(iopt2.eq.3) IGETNO(il,7)=3
         if(iopt2.eq.4) IGETNO(il,7)=6
         if(iopt2.ge.1.and.iopt2.le.4) ichg=1
+      elseif(iopt.eq.4)then
+        t36=TABLABEL(il)
+        if(LNLTXT(il)(1:1).gt.' ') t36=LNLTXT(il)
+        CALL EASKS(t36,'Blank for the automatic label.',
+     &    'Line label?',36,' ','line label',IER,nbhelp)
+        if(IER.eq.0)then
+          LNLTXT(il)=t36
+          ichg=1
+        endif
+      elseif(iopt.eq.5)then
+        call MOLLBL(il,ichg)
       endif
+      return
+      end
+
+C ******************** MOLLBL ********************
+C Move the label of line il: the next click on the graph sets its
+C position (the click on a label in the graph, or right-click >
+C label position, starts this). ichg returns 1.
+      SUBROUTINE MOLLBL(il,ichg)
+#include "building.h"
+      character LNLTXT*36
+      integer LNLPX,LNLPY,LNLDX,LNLDY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
+      integer il,ichg
+#ifdef OSI
+      integer iik,iixx,iiyy
+#else
+      integer*8 iik,iixx,iiyy
+#endif
+      call usrmsg('Click the new position of the label.',' ','-')
+      CALL trackview(iik,iixx,iiyy)
+      LNLPX(il)=int(iixx)
+      LNLPY(il)=int(iiyy)
+      ichg=1
+      call usrmsg(' ',' ','-')
+      return
+      end
+
+C ******************** MOLHIT ********************
+C Index of the line whose drawn label contains pixel ix,iy (0 if none).
+      integer function MOLHIT(ix,iy)
+#include "building.h"
+      COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      character LNLTXT*36
+      integer LNLPX,LNLPY,LNLDX,LNLDY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
+      character SLABEL*32,GLABEL*24,TABLABEL*36
+      COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
+      COMMON/GFONT/IFS,ITFS,IMFS
+      integer ix,iy,lnblnk
+      MOLHIT=0
+      do i=1,NGET
+        if(LNLTXT(i)(1:1).gt.' ')then
+          lt=lnblnk(LNLTXT(i))
+        else
+          lt=lnblnk(TABLABEL(i))
+        endif
+        iw=lt*9+6
+        if(ix.ge.LNLDX(i)-3.and.ix.le.LNLDX(i)+iw.and.
+     &     iy.ge.LNLDY(i)-20.and.iy.le.LNLDY(i)+6) MOLHIT=i
+      enddo
       return
       end
 
