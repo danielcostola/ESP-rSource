@@ -1041,6 +1041,13 @@
 'your graphs (especially if you have many model variants).'
 *enditem
 
+*item tgraph res_line_style
+'Right-click on a time-series graph to change one line:'
+'its colour (automatic = by zone or surface), its line style'
+'(solid, dashed, dotted, chain, thick) or its markers.'
+'The graph is redrawn after each change.'
+*enditem
+
 *item moget res_graph_label_manage
 'First type the label text. When you exit you can then select'
 'a point on the graph to place the label.'

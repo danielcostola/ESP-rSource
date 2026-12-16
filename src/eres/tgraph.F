@@ -255,6 +255,8 @@ C output. if act='p' then iget parameters are already set.
       COMMON/PERO/IOD1,IOM1,IOH1,IOD2,IOM2,IOH2,IODS,IODF,NOUT,IAV
 
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      integer ILNCOL            ! user line colour (0 auto, see MOLSTY)
+      COMMON/GETCOL/ILNCOL(MZS)
       common/getmenu/menutype,igetind(65),igetflux(65)
       COMMON/ZONPIK/NZ,NZNO(MCOM)
 
@@ -307,6 +309,7 @@ C output. if act='p' then iget parameters are already set.
 #endif
 
       logical kwatts,colok
+      integer LNCOLIX           ! function: zone colour index of a line colour
 
 C Define prompt
       prompt='  '
@@ -764,13 +767,14 @@ C zone we are dealing with. If zone not set then use black.
                 call winscl('-',iicol)
               endif
             endif
+            if(ILNCOL(IX).gt.0) call LNCOLSET(ILNCOL(IX))
 
 C Plot the current value - this has already been copied to Yold and
 C then reset to foreground colour.
             iupdown=IPEN
             isym=MARK
             call etplot(TIME,Yold(IX),iupdown,isym)
-            if(colok)then
+            if(colok.or.ILNCOL(IX).gt.0)then
               iicol=0
               call winscl('-',iicol)
             endif
@@ -798,6 +802,10 @@ C Label lines, matching zone line colour if used.
               call winscl('z',iicol)
             endif
           endif
+        endif
+        if(ILNCOL(I).gt.0)then
+          call LNCOLSET(ILNCOL(I))
+          iicol=LNCOLIX(ILNCOL(I))
         endif
         call u2pixel(TIMEold(I),Yold(I),iid1,iid2)
 
@@ -899,8 +907,12 @@ C variant positions to see if an un-obstructed Y can be found.
           endif
         endif
         ibsize=0
-        call textsizeatxy(iid1,iid2,t36,ibsize,'z',iicol)
-        if(colok)then
+        if(ILNCOL(I).gt.0.and.LNCOLIX(ILNCOL(I)).lt.0)then
+          call textsizeatxy(iid1,iid2,t36,ibsize,'-',iicol)
+        else
+          call textsizeatxy(iid1,iid2,t36,ibsize,'z',iicol)
+        endif
+        if(colok.or.ILNCOL(I).gt.0)then
           iicol=0
           call winscl('-',iicol)
         endif
@@ -1587,3 +1599,105 @@ C no horizontal plot.
       
        RETURN
        END
+
+
+C ******************** MOLSTY ********************
+C Change colour, line style or markers of one line of the time-series
+C graph (right-click on the graph). The colour is kept in ILNCOL
+C (0 = automatic zone/surface colour), the style and markers in
+C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
+      SUBROUTINE MOLSTY(ichg)
+#include "building.h"
+#include "help.h"
+
+      COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      integer ILNCOL
+      COMMON/GETCOL/ILNCOL(MZS)
+      character SLABEL*32,GLABEL*24,TABLABEL*36
+      COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
+
+      integer ichg,IVALS(MZS),ipen(6)
+      character ITEML(MZS)*24,ITEMC(12)*14,ITEMS(6)*14
+      data ITEMC/'automatic','red','blue','green','orange','magenta',
+     &  'navy','brown','firebrick','dark cyan','grey','black'/
+      data ITEMS/'solid','dashed','long dashed','dotted','chain',
+     &  'thick'/
+      data ipen/1,-3,-8,-203,-103,-302/
+
+      helpinsub='tgraph'
+      helptopic='res_line_style'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      ichg=0
+      if(NGET.lt.1) return
+
+C Which line.
+      il=1
+      if(NGET.gt.1)then
+        do i=1,NGET
+          ITEML(i)=GLABEL(i)
+        enddo
+        il=1
+        CALL EPICKS(il,IVALS,' ','Line to change:',24,NGET,ITEML,
+     &    'line style',IER,nbhelp)
+        if(il.eq.0) return
+        il=IVALS(1)
+      endif
+      if(il.lt.1.or.il.gt.NGET) return
+
+      CALL EASKMBOX(GLABEL(il),'Change:','colour','line style',
+     &  'markers','cancel',' ',' ',' ',' ',iopt,nbhelp)
+      if(iopt.eq.1)then
+        ip=1
+        CALL EPICKS(ip,IVALS,' ','Line colour:',14,12,ITEMC,
+     &    'line colour',IER,nbhelp)
+        if(ip.eq.0) return
+        ILNCOL(il)=IVALS(1)-1
+        ichg=1
+      elseif(iopt.eq.2)then
+        ip=1
+        CALL EPICKS(ip,IVALS,' ','Line style:',14,6,ITEMS,
+     &    'line style',IER,nbhelp)
+        if(ip.eq.0) return
+        IGETNO(il,6)=ipen(IVALS(1))
+        ichg=1
+      elseif(iopt.eq.3)then
+        CALL EASKMBOX(GLABEL(il),'Markers:','none','triangle',
+     &    'diamond','default','cancel',' ',' ',' ',iopt2,nbhelp)
+        if(iopt2.eq.1) IGETNO(il,7)=0
+        if(iopt2.eq.2) IGETNO(il,7)=1
+        if(iopt2.eq.3) IGETNO(il,7)=3
+        if(iopt2.eq.4) IGETNO(il,7)=6
+        if(iopt2.ge.1.and.iopt2.le.4) ichg=1
+      endif
+      return
+      end
+
+C ******************** LNCOLIX ********************
+C Zone colour index (winscl 'z') of user line colour ic (1-11),
+C -1 for black (foreground).
+      integer function LNCOLIX(ic)
+      integer ic,izc(11)
+      data izc/0,13,3,18,7,1,2,9,10,32,-1/
+      LNCOLIX=-1
+      if(ic.ge.1.and.ic.le.11) LNCOLIX=izc(ic)
+      return
+      end
+
+C ******************** LNCOLSET ********************
+C Set the drawing colour for user line colour ic.
+      SUBROUTINE LNCOLSET(ic)
+      integer ic,LNCOLIX
+#ifdef OSI
+      integer iicol
+#else
+      integer*8 iicol
+#endif
+      iicol=LNCOLIX(ic)
+      if(iicol.lt.0)then
+        iicol=0
+        call winscl('-',iicol)
+      else
+        call winscl('z',iicol)
+      endif
+      return
+      end
