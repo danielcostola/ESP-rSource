@@ -4067,19 +4067,16 @@ void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
 // Define local drawable for Xft font.
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
 
-/* alt box is between 2nd alt and askbx  */
-  altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + lm3 +lm4)));
-/* 2nd alt box is between ok and 1st alt  */
-  alt2box_left = msgbx.b_right - ((4 * 5) + (f_width * (8 + lm4)));
-/* ok box is 3rd box over and 7 char total to the right */
-  okbox_left = msgbx.b_right - ((3 * 5) + (f_width * 7));
-/* query box is 2rd box over and 4 char total to the right */
-  qbox_left = msgbx.b_right - ((2 * 5) + (f_width * 4));
-/* defaults box is 1 box over and 2 char total to the right */
-  dbox_left = msgbx.b_right - ((1 * 5) + (f_width * 2));
+  altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + lm3 + lm4)));
+/* buttons: ok ? d alt alt2 (as ok ? d cancel), alt2 on the far right */
+  alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + lm4)));
+/* ok, query and defaults boxes left of the two alternative boxes */
+  okbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + lm3 + lm4)));
+  qbox_left = msgbx.b_right - ((4 * 5) + (f_width * (6 + lm3 + lm4)));
+  dbox_left = msgbx.b_right - ((3 * 5) + (f_width * (4 + lm3 + lm4)));
 
 /* Set askbx against ok box and truncate editing box if necessary. */
-  askbx.b_right = altbox_left - 5;
+  askbx.b_right = okbox_left - 5;
   askbx.b_left = askbx.b_right -((*asklen+2) * f_width);
   if (askbx.b_left < (msgbx.b_left + 5)) {
        askbx.b_left = msgbx.b_left + 5;
@@ -5509,15 +5506,13 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   if (saved_font != butn_fnt) winfnt_(&butn_fnt);
 /* box positions with the button font (f_width) */
 /* alt box is between ok and askbx  */
-  altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
-/* 2nd alt box is between ok and 1st alt  */
-  alt2box_left = msgbx.b_right - ((4 * 5) + (f_width * (8 + asklm4)));
-/* ok box is 3rd box over and 7 char total to the right */
-  okbox_left = msgbx.b_right - ((3 * 5) + (f_width * 7));
-/* query box is 2rd box over and 4 char total to the right */
-  qbox_left = msgbx.b_right - ((2 * 5) + (f_width * 4));
-/* defaults box is 1 box over and 2 char total to the right */
-  dbox_left = msgbx.b_right - ((1 * 5) + (f_width * 2));
+  altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + asklm3 + asklm4)));
+/* buttons: ok ? d alt alt2 (as ok ? d cancel), alt2 on the far right */
+  alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + asklm4)));
+/* ok, query and defaults boxes left of the two alternative boxes */
+  okbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
+  qbox_left = msgbx.b_right - ((4 * 5) + (f_width * (6 + asklm3 + asklm4)));
+  dbox_left = msgbx.b_right - ((3 * 5) + (f_width * (4 + asklm3 + asklm4)));
   f_to_c_l(sstr,&f_len,&len); strncpy(sbuf,sstr,(unsigned int)len);
   f_to_c_l(alt,&a_len,&lm3);
   f_to_c_l(alt2,&b_len,&lm4);
@@ -5572,9 +5567,9 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
         if(start_height != (unsigned int)wa.height || start_width != (unsigned int)wa.width) {	/* window resized so force update */
 /* debug  fprintf(stderr,"askaltdialog detected configure event\n"); */
           refreshenv_();
-          altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
+          altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + asklm3 + asklm4)));
           altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box_left = msgbx.b_right - ((4 * 5) + (f_width * (8 + asklm4)));
+          alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + asklm4)));
           alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
