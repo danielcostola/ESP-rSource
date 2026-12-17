@@ -545,6 +545,15 @@ static void set_gui_scale(Display *d)
   gui_scale = v;
   settings_put_scale(v, how);
 }
+/* The window manager closes the X connection when the user closes the
+   window (no WM_DELETE_WINDOW handling): end quietly instead of Xlib's
+   "X connection to :0 broken" message. */
+static int esp_x_closed(Display *d)
+{
+  (void) d;
+  exit(0);
+  return 0;
+}
 static XftFont *esp_font_open(Display *d, char *f)
 {
   int l = strlen(f);
@@ -669,6 +678,7 @@ char *msg;                /* window heading      */
   curstype = XC_top_left_arrow;
 
   theDisp = XOpenDisplay (0);
+  XSetIOErrorHandler(esp_x_closed);  /* window closed: quiet exit */
 /* Open the display using the $DISPLAY env variable */
 //if((theDisp = XOpenDisplay(NULL))==NULL) {
 //  fprintf(stderr,"Can not open %s\n",XDisplayName(NULL));
