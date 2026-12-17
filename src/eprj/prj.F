@@ -4798,8 +4798,10 @@ C Ask for changes to be made
       CALL EASKSCMD(APP,' ',
      &  'Specify up to 6 characters to append to project name?',
      &  'cancel',clkok,ISTRW,'_xyz','root name modifier',IER,nbhelp)
-C      call usrmsg(' ',' ','-')
-      if(clkok) return         ! User selected cancel.
+      if(clkok)then            ! User selected cancel.
+        call usrmsg(' ',' ','-')
+        return
+      endif
 
       K=0
       CALL EGETRM(APP,K,NBSTR,'W','cfg modifier ',IER)
