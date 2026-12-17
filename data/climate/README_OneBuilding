@@ -14,9 +14,25 @@ reanalysis solar data for the recent periods):
   GBR_SCT_Inverness.AP_TMYx.2011-2025         GBR_SCT_Inverness.AP.030590_TMYx.2011-2025.epw
   GBR_SCT_Lerwick-Shetland_TMYx.2011-2025     GBR_SCT_Lerwick-Shetland.Islands.030050_TMYx.2011-2025.epw
   GBR_WAL_Cardiff.AP_TMYx.2011-2025           GBR_WAL_Cardiff.AP.037150_TMYx.2011-2025.epw
+  DEU_Berlin.Tempelhof_TMYx.2011-2025         DEU_BE_Berlin-Tempelhof.AP.103840_TMYx.2011-2025.epw
+  GBR_Aberdeen.Dyce_TMYx.2009-2023            GBR_SCT_Aberdeen.AP-Dyce.030910_TMYx.2009-2023.epw
+  GBR_Birmingham_TMYx.2009-2023               GBR_ENG_Birmingham.AP.035340_TMYx.2009-2023.epw
+  GBR_Doncaster_TMYx.2009-2023                GBR_ENG_Doncaster.Sheffield-Hood.AP.034054_TMYx.2009-2023.epw
+  GBR_Dundee_TMYx.2009-2023                   GBR_SCT_Dundee.AP.031634_TMYx.2009-2023.epw
+  GBR_Glasgow_TMYx.2009-2023                  GBR_SCT_Glasgow.AP.031400_TMYx.2009-2023.epw
+  GBR_London.Gatwick_TMYx.2009-2023           GBR_ENG_London-Gatwick.AP.037760_TMYx.2009-2023.epw
+  ITA_Milano.Malpensa_TMYx.2009-2023          ITA_LM_Milano-Malpensa.AP.160660_TMYx.2009-2023.epw
+  ITA_Palermo_TMYx.2009-2023                  ITA_SC_Palermo-Falcone.Borsellino.AP.164050_TMYx.2009-2023.epw
+  SWE_Stockholm.Arlanda_TMYx.2009-2023        SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.2009-2023.epw
+  USA_Baltimore.BWI_TMYx.2009-2023            USA_MD_Baltimore-Washington.Intl-Marshall.AP.724060_TMYx.2009-2023.epw
 
 Please cite:
   Lawrie, Linda K, Drury B Crawley. 2026. Development of Global Typical
   Meteorological Years (TMYx). https://climate.onebuilding.org
+
+The 11 files from DEU_Berlin.Tempelhof to USA_Baltimore.BWI replace
+ASHRAE IWEC, CIBSE (Glasgow) and Oscar Faber (Dundee 1980) files
+that could not be distributed freely; they were converted with
+clm -act epw2bin (typical weeks from clm, climatelist).
 
 Add any further file taken from the site to this list.

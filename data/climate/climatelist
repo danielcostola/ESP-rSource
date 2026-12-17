@@ -34,45 +34,6 @@
  Typical winter week begins Monday 20 November.
 *help_end
 *item
-*name	UK, Dyce, Aberdeen, 1994
-*aide	IWEC 030910 sourced from US DoE.
-*dbfl	/opt/esp-r/climate/GBR_Aberdeen.Dyce
-*avail	ONLINE
-*winter_s  1  1  6  3  7 11 31 12 # seasons Sat-01-Jan--Sun-06-Mar & Mon-07-Nov--Sat-31-Dec
-*spring_s  7  3  8  5 29  8  6 11 # seasons Mon-07-Mar--Sun-08-May & Mon-29-Aug--Sun-06-Nov
-*summer_s  9  5 28  8 # summer season Mon-09-May--Sun-28-Aug
-*winter_t 22  1 28  1 21 11 27 11 # typical Sat-22-Jan--Fri-28-Jan & Mon-21-Nov--Sun-27-Nov
-*spring_t  4  4 10  4 19  9 25  9 # typical Mon-04-Apr--Sun-10-Apr & Mon-19-Sep--Sun-25-Sep
-*summer_t  8  8 14  8 # typical summer Mon-08-Aug--Sun-14-Aug
-*help_start
- Station location: 57.20 N, 2.22 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -6.3 @ 5h00 Sat-01       11.3 @22h00 Thu-20     3.6
- Feb     -5.1 @ 5h00 Tue-15       11.1 @14h00 Mon-28     4.3
- Mar     -6.0 @ 7h00 Fri-04       17.3 @12h00 Thu-17     5.6
- Apr     -3.8 @ 6h00 Wed-13       16.8 @13h00 Wed-06     6.5
- May     -0.5 @ 5h00 Sun-08       19.3 @13h00 Sat-21     9.6
- Jun      1.5 @ 4h00 Sat-04       26.0 @13h00 Mon-20    11.9
- Jul      6.1 @ 1h00 Fri-15       22.0 @16h00 Thu-28    13.9
- Aug      3.5 @ 5h00 Mon-15       25.0 @15h00 Fri-05    13.9
- Sep     -0.4 @ 6h00 Fri-30       22.9 @13h00 Wed-14    11.8
- Oct     -2.9 @ 6h00 Sat-22       17.8 @12h00 Mon-03     9.0
- Nov     -2.2 @ 3h00 Sat-05       11.8 @ 6h00 Mon-14     6.1
- Dec    -13.7 @ 7h00 Fri-30       13.1 @10h00 Fri-16     4.2
- Annual -13.7 @ 7h00 Fri-30-Dec   26.0 @13h00 Mon-20-Jun     8.4
- ---Seasons & typical periods---
-Winter season is Sat-01-Jan - Sun-06-Mar
-Typical winter week begins Sat-22-Jan
-Spring season is Mon-07-Mar - Sun-08-May
-Typical spring week begins Mon-04-Apr
-Summer season is Mon-09-May - Sun-28-Aug
-Typical summer week begins Mon-08-Aug
-Autumn season is Mon-29-Aug - Sun-06-Nov
-Typical autumn week begins Mon-19-Sep
-Winter season is Mon-07-Nov - Sat-31-Dec
-Typical winter week begins Mon-21-Nov
-*help_end
-*item
 *name	UAE, Abu Dhabi, ARE, 1997
 *aide	IWEC 412170 sourced from US DoE.
 *dbfl	/opt/esp-r/climate/ARE_Abu_Dhabi
@@ -230,45 +191,6 @@ Winter season is Sun-21-Dec - Wed-31-Dec
 Typical winter week begins Sun-21-Dec
 *help_end
 *item
-*name	USA, Baltimore MD, 2001
-*aide	IWEC 724060 sourced from DoE.
-*dbfl	/opt/esp-r/climate/USA_MD_Baltimore_iwec
-*avail	ONLINE
-*winter_s  1  1 25  3 19 11 31 12
-*spring_s 26  3 27  5 17  9 18 11
-*summer_s 28  5 16  9
-*winter_t 19  3 25  3  3 12  9 12
-*spring_t  2  4  8  4 15 10 21 10
-*summer_t  4  6 10  6
-*help_start
- Station location: 39.18 N, 1.67 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan    -16.7 @20h00 Wed 17       16.7 @12h00 Tue  9    -0.7
- Feb    -11.1 @ 7h00 Thu  8       16.7 @16h00 Thu 15     0.9
- Mar     -6.1 @ 5h00 Sat 31       25.6 @16h00 Fri  9     6.8
- Apr      0.6 @ 5h00 Tue 17       25.0 @16h00 Wed  4    11.2
- May      3.3 @ 4h00 Fri  4       28.9 @15h00 Mon 21    17.0
- Jun     10.6 @ 5h00 Thu 21       34.4 @13h00 Tue 26    22.5
- Jul     12.8 @ 5h00 Mon  2       35.6 @13h00 Wed 25    24.5
- Aug     11.7 @ 5h00 Fri 24       35.6 @15h00 Sat  4    24.4
- Sep      7.2 @ 4h00 Sun 23       33.3 @15h00 Sat  8    19.7
- Oct     -3.9 @ 7h00 Wed 24       29.4 @16h00 Sat 20    14.1
- Nov     -4.4 @ 3h00 Sun 11       28.3 @14h00 Mon  5     8.6
- Dec    -12.2 @ 6h00 Fri 21       17.8 @12h00 Sun 23     1.7
- Annual -16.7 @20h00 Wed 17 Jan   35.6 @13h00 Wed 25 Jul    12.6
- ---Seasons & typical periods---
-Winter season is Mon  1 Jan - Sun 25 Mar
-Typical winter week begins Mon 19 Mar
-Spring season is Mon 26 Mar - Sun 27 May
-Typical spring week begins Mon  2 Apr
-Summer season is Mon 28 May - Sun 16 Sep
-Typical summer week begins Mon  4 Jun
-Autumn season is Mon 17 Sep - Sun 18 Nov
-Typical autumn week begins Mon 15 Oct
-Winter season is Mon 19 Nov - Mon 31 Dec
-Typical winter week begins Mon  3 Dec
-*help_end
-*item
 *name	UK, Belfast City AP, TMYx 2011-2025
 *aide	GBR_NIR_Belfast.City.AP.039240_TMYx.2011-2025.epw
 *dbfl	/opt/esp-r/climate/GBR_NIR_Belfast.City.AP_TMYx.2011-2025
@@ -346,84 +268,6 @@ Autumn season is Mon-09-Sep - Sun-27-Oct
 Typical autumn week begins Mon-14-Oct
 Winter season is Mon-28-Oct - Tue-31-Dec
 Typical winter week begins Mon-18-Nov
-*help_end
-*item
-*name	Germany, Berlin DEU, 2001
-*aide	IWEC 103840 sourced from US DoE.
-*dbfl	/opt/esp-r/climate/DEU_Berlin
-*avail	ONLINE
-*winter_s  1  1 25  2  5 11 31 12 # seasons Mon-01-Jan--Sun-25-Feb & Mon-05-Nov--Mon-31-Dec
-*spring_s 26  2 13  5  3  9  4 11 # seasons Mon-26-Feb--Sun-13-May & Mon-03-Sep--Sun-04-Nov
-*summer_s 14  5  2  9 # summer season Mon-14-May--Sun-02-Sep
-*winter_t 15  1 21  1  3 12  9 12 # typical Mon-15-Jan--Sun-21-Jan & Mon-03-Dec--Sun-09-Dec
-*spring_t 30  4  6  5  1 10  7 10 # typical Mon-30-Apr--Sun-06-May & Mon-01-Oct--Sun-07-Oct
-*summer_t  9  7 15  7 # typical summer Mon-09-Jul--Sun-15-Jul
-*help_start
- Station location: 52.47 N, 1.60 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -5.4 @ 4h00 Tue-23        8.9 @15h00 Mon-01     1.9
- Feb     -9.1 @ 7h00 Sun-18        9.3 @13h00 Mon-05     0.3
- Mar     -2.2 @ 4h00 Fri-30       15.2 @16h00 Thu-01     5.4
- Apr     -1.6 @ 5h00 Sat-21       19.3 @15h00 Sun-15     8.3
- May      2.3 @ 5h00 Wed-02       27.5 @17h00 Sun-27    14.0
- Jun      7.8 @ 4h00 Mon-18       32.8 @17h00 Tue-05    17.6
- Jul      9.4 @ 5h00 Thu-19       32.6 @16h00 Sat-07    19.1
- Aug      9.3 @ 5h00 Sat-04       29.3 @15h00 Wed-15    18.5
- Sep      6.9 @ 5h00 Sat-29       29.7 @15h00 Sat-01    15.0
- Oct     -1.6 @ 6h00 Fri-26       19.5 @14h00 Fri-05    10.2
- Nov     -3.2 @10h00 Fri-16       13.3 @ 4h00 Sat-24     4.4
- Dec     -5.1 @21h00 Fri-21       11.8 @17h00 Tue-04     2.4
- Annual  -9.1 @ 7h00 Sun-18-Feb   32.8 @17h00 Tue-05-Jun     9.8
- ---Seasons & typical periods---
-Winter season is Mon-01-Jan - Sun-25-Feb
-Typical winter week begins Mon-15-Jan
-Spring season is Mon-26-Feb - Sun-13-May
-Typical spring week begins Mon-30-Apr
-Summer season is Mon-14-May - Sun-02-Sep
-Typical summer week begins Mon-09-Jul
-Autumn season is Mon-03-Sep - Sun-04-Nov
-Typical autumn week begins Mon-01-Oct
-Winter season is Mon-05-Nov - Mon-31-Dec
-Typical winter week begins Mon-03-Dec
-*help_end
-*item
-*name	UK, Birmingham, 1995
-*aide	Birmingham IWEC 03540 sourced from US DoE.
-*dbfl	/opt/esp-r/climate/GBR_Birmingham
-*avail	ONLINE
-*winter_s  1  1  5  3 30 10 31 12 # seasons Sun-01-Jan--Sun-05-Mar & Mon-30-Oct--Sun-31-Dec
-*spring_s  6  3 14  5 28  8 29 10 # seasons Mon-06-Mar--Sun-14-May & Mon-28-Aug--Sun-29-Oct
-*summer_s 15  5 27  8 # summer season Mon-15-May--Sun-27-Aug
-*winter_t 29  1  4  2  4 12 10 12 # typical Sun-29-Jan--Sat-04-Feb & Mon-04-Dec--Sun-10-Dec
-*spring_t  3  4  9  4 11  9 17  9 # typical Mon-03-Apr--Sun-09-Apr & Mon-11-Sep--Sun-17-Sep
-*summer_t 19  6 25  6 # typical summer Mon-19-Jun--Sun-25-Jun
-*help_start
- Station location: 52.45 N, 1.73 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -6.6 @ 5h00 Tue-03       11.9 @19h00 Tue-31     4.6
- Feb     -7.4 @ 6h00 Wed-01       12.7 @12h00 Tue-28     3.7
- Mar     -4.3 @ 6h00 Sun-26       17.7 @14h00 Wed-15     6.4
- Apr     -2.1 @ 3h00 Sun-23       17.4 @15h00 Wed-12     7.4
- May     -1.6 @ 5h00 Thu-04       23.1 @15h00 Wed-24    11.0
- Jun      5.5 @ 4h00 Mon-19       24.7 @16h00 Thu-22    14.2
- Jul      9.0 @ 5h00 Sat-22       28.0 @13h00 Sat-29    17.2
- Aug      5.4 @ 3h00 Fri-04       30.4 @14h00 Sat-19    16.3
- Sep      2.3 @ 4h00 Sat-30       20.3 @14h00 Mon-18    13.1
- Oct     -4.6 @ 7h00 Tue-31       17.6 @14h00 Thu-19     9.9
- Nov     -3.3 @ 4h00 Wed-22       15.1 @12h00 Mon-13     6.9
- Dec     -2.8 @ 8h00 Thu-28       12.9 @13h00 Tue-05     5.0
- Annual  -7.4 @ 6h00 Wed-01-Feb   30.4 @14h00 Sat-19-Aug     9.7
- ---Seasons & typical periods---
-Winter season is Sun-01-Jan - Sun-05-Mar
-Typical winter week begins Sun-29-Jan
-Spring season is Mon-06-Mar - Sun-14-May
-Typical spring week begins Mon-03-Apr
-Summer season is Mon-15-May - Sun-27-Aug
-Typical summer week begins Mon-19-Jun
-Autumn season is Mon-28-Aug - Sun-29-Oct
-Typical autumn week begins Mon-11-Sep
-Winter season is Mon-30-Oct - Sun-31-Dec
-Typical winter week begins Mon-04-Dec
 *help_end
 *item
 *name	UK, Cardinham-Bodmin AF, TMYx 2011-2025
@@ -916,45 +760,6 @@ Winter season is Mon-02-Nov - Thu-31-Dec
 Typical winter week begins Mon-30-Nov
 *help_end
 *item
-*name	UK, Dundee, 1980
-*aide	Dundee 1980 Sourced from Oscar Faber, UK.
-*dbfl	/opt/esp-r/climate/dundee80
-*avail	ONLINE
-*winter_s  1  1 17  3  4 11 31 12
-*spring_s 18  3 19  5  9  9  3 11
-*summer_s 20  5  8  9
-*winter_t  5  2 11  2 23 12 29 12
-*spring_t  8  4 14  4 30  9  6 10
-*summer_t  2  9  8  9
-*help_start
- Station location: 56.50 N, 3.00 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -6.1 @ 9h00 Wed-16       11.3 @14h00 Wed-02     3.7
- Feb     -4.9 @ 7h00 Mon-25       13.1 @13h00 Wed-06     3.3
- Mar     -2.3 @ 8h00 Wed-05       14.6 @14h00 Fri-07     5.6
- Apr     -3.7 @ 3h00 Wed-23       17.4 @16h00 Tue-29     6.5
- May     -2.6 @ 5h00 Fri-02       18.5 @16h00 Fri-30     9.7
- Jun      3.4 @ 4h00 Sun-29       20.2 @17h00 Sun-29    12.1
- Jul      6.7 @ 3h00 Thu-03       24.0 @14h00 Sun-27    14.1
- Aug      4.6 @ 5h00 Sun-17       23.7 @15h00 Sun-24    14.7
- Sep      3.9 @ 3h00 Fri-26       22.7 @16h00 Thu-04    13.1
- Oct     -1.8 @ 2h00 Mon-20       15.0 @14h00 Wed-01     7.7
- Nov     -3.5 @ 6h00 Mon-03       13.6 @13h00 Thu-20     6.0
- Dec     -2.2 @ 7h00 Fri-19       11.9 @15h00 Wed-10     5.1
- Annual  -6.1 @ 9h00 Wed-16-Jan   24.0 @14h00 Sun-27-Jul     8.5
- ---Seasons & typical periods---
-Winter season is Tue-01-Jan - Mon-17-Mar
-Typical winter week begins Tue-05-Feb
-Spring season is Tue-18-Mar - Mon-19-May
-Typical spring week begins Tue-08-Apr
-Summer season is Tue-20-May - Mon-08-Sep
-Typical summer week begins Tue-02-Sep
-Autumn season is Tue-09-Sep - Mon-03-Nov
-Typical autumn week begins Tue-30-Sep
-Winter season is Tue-04-Nov - Wed-31-Dec
-Typical winter week begins Tue-23-Dec
-*help_end
-*item
 *name	USA, Duluth MN, 2001
 *aide	IWEC 727450  sourced from US DoE.
 *dbfl	/opt/esp-r/climate/USA_MN_Duluth_iwec
@@ -1150,40 +955,6 @@ Winter season is Mon  8 Oct - Mon 31 Dec
 Typical winter week begins Mon  5 Nov
 *help_end
 *item
-*name	UK, Finningley, 1995
-*aide	IWEC 033600 sourced from DoE.
-*dbfl	/opt/esp-r/climate/uk_finningley_iwec
-*avail	ONLINE
-*winter_s 1  1  19  3  30  10  31 12
-*spring_s 20 3  14  5  18  9  29 10
-*summer_s 15 5  17  9
-*winter_t 20  2  26  2  6 11  12 11
-*spring_t 10  4  16  4  2 10  8  10
-*summer_t 19  6  25  6
-*help_start
-Finningley is located at 53.5N and 1.0W (near Doncaster/Sheffield).  
-The solar radiation is Direct Normal. Dry bulb temperatures:
- Month       Minimum  Time           Maximum  Time         Mean
- Jan          -3.8 @ 7h00 Tue  3    12.9 @19h00 Tue 31     4.2
- Feb          -7.8 @ 7h00 Wed  1    14.3 @14h00 Mon 27     3.6
- Mar          -4.3 @ 6h00 Sun 26    17.6 @14h00 Wed 15     6.2
- Apr          -0.6 @ 2h00 Fri 21    19.7 @15h00 Wed 12     7.7
- May           2.0 @ 5h00 Sun 21    20.0 @12h00 Tue 16    11.1
- Jun           5.1 @ 4h00 Sat  3    30.8 @13h00 Fri 30    13.8
- Jul           6.2 @ 4h00 Tue  4    28.4 @15h00 Sat  8    16.5
- Aug           7.3 @24h00 Tue 29    26.1 @16h00 Thu  3    15.9
- Sep           4.6 @ 5h00 Wed 27    24.1 @16h00 Sat  2    13.3
- Oct           1.5 @ 7h00 Sat 21    18.8 @12h00 Wed 11    10.3
- Nov          -4.1 @ 7h00 Tue 28    12.1 @14h00 Wed  1     6.5
- Dec          -4.7 @ 3h00 Thu 28    13.9 @13h00 Sat 23     4.7
- All   -7.8 @ 7h00 Wed  1 Feb    30.8 @13h00 Fri 30 Jun     9.5
- Typical winter week begins Monday 20 Feb,
- Typical spring week begins Monday 10 April,
- Typical summer week begins Monday 19 June.
- Typical autumn week begins Monday 2 October.
- Typical winter week begins Monday 6 November,
-*help_end
-*item
 *name	Italy, Firenze-Peretola, 2001
 *aide	Sourced from US DoE.
 *dbfl	/opt/esp-r/climate/ITA_Firenze-Peretola_IGDG
@@ -1328,45 +1099,6 @@ Winter season is Mon-24-Nov - Wed-31-Dec
 Typical winter week begins Mon-15-Dec
 *help_end
 *item
-*name	UK, London Gatwick, 1991
-*aide	IWEC 037760 sourced from US DoE.
-*dbfl	/opt/esp-r/climate/GBR_London_Gatwick
-*avail	ONLINE
-*winter_s  1  1  3  3 28 10 31 12 # seasons Tue-01-Jan--Sun-03-Mar & Mon-28-Oct--Tue-31-Dec
-*spring_s  4  3 12  5 26  8 27 10 # seasons Mon-04-Mar--Sun-12-May & Mon-26-Aug--Sun-27-Oct
-*summer_s 13  5 25  8 # summer season Mon-13-May--Sun-25-Aug
-*winter_t  8  1 14  1 18 11 24 11 # typical Tue-08-Jan--Mon-14-Jan & Mon-18-Nov--Sun-24-Nov
-*spring_t  1  4  7  4 16  9 22  9 # typical Mon-01-Apr--Sun-07-Apr & Mon-16-Sep--Sun-22-Sep
-*summer_t  1  7  7  7 # typical summer Mon-01-Jul--Sun-07-Jul
-*help_start
- Station location: 51.15 N, 0.18 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -3.4 @ 7h00 Mon-14       12.0 @13h00 Wed-02     4.4
- Feb     -4.7 @ 9h00 Thu-14       11.0 @16h00 Wed-27     3.9
- Mar     -5.1 @ 6h00 Tue-05       13.1 @14h00 Sun-24     6.8
- Apr     -3.4 @ 5h00 Wed-10       17.8 @13h00 Thu-18     8.3
- May     -0.9 @ 3h00 Tue-07       24.8 @13h00 Fri-17    12.5
- Jun      6.1 @ 5h00 Sat-08       31.3 @15h00 Sun-30    15.0
- Jul      9.5 @ 4h00 Sat-20       26.5 @15h00 Tue-23    17.3
- Aug      7.0 @ 5h00 Wed-28       28.8 @14h00 Mon-19    16.7
- Sep      3.4 @ 5h00 Tue-24       21.4 @14h00 Sun-15    13.8
- Oct     -1.0 @ 5h00 Fri-25       19.5 @14h00 Wed-02    10.6
- Nov     -5.0 @ 7h00 Wed-06       14.8 @14h00 Mon-11     7.8
- Dec     -5.9 @ 8h00 Sat-07       12.4 @13h00 Tue-24     5.1
- Annual  -5.9 @ 8h00 Sat-07-Dec   31.3 @15h00 Sun-30-Jun    10.2
- ---Seasons & typical periods---
-Winter season is Tue-01-Jan - Sun-03-Mar
-Typical winter week begins Tue-08-Jan
-Spring season is Mon-04-Mar - Sun-12-May
-Typical spring week begins Mon-01-Apr
-Summer season is Mon-13-May - Sun-25-Aug
-Typical summer week begins Mon-01-Jul
-Autumn season is Mon-26-Aug - Sun-27-Oct
-Typical autumn week begins Mon-16-Sep
-Winter season is Mon-28-Oct - Tue-31-Dec
-Typical winter week begins Mon-18-Nov
-*help_end
-*item
 *name	UK, London Heathrow, TMYx 2011-2025
 *aide	GBR_ENG_London-Heathrow.Intl.AP.037720_TMYx.2011-2025.epw
 *dbfl	/opt/esp-r/climate/GBR_ENG_London-Heathrow_TMYx.2011-2025
@@ -1444,45 +1176,6 @@ Autumn season is Mon 27 Aug - Sun 18 Nov
 Typical autumn week begins Mon  1 Oct
 Winter season is Mon 19 Nov - Mon 31 Dec
 Typical winter week begins Mon 17 Dec
-*help_end
-*item
-*name	UK, Glasgow, Abbotsinch, 1986
-*aide	TRY  sourced from CIBSE UK.
-*dbfl	/opt/esp-r/climate/GBR_Glasgow_Abbotsinch
-*avail	ONLINE
-*winter_s  1  1 23  3 27 10 31 12 # seasons Wed-01-Jan--Sun-23-Mar & Mon-27-Oct--Wed-31-Dec
-*spring_s 24  3 18  5 18  8 26 10 # seasons Mon-24-Mar--Sun-18-May & Mon-18-Aug--Sun-26-Oct
-*summer_s 19  5 17  8 # summer season Mon-19-May--Sun-17-Aug
-*winter_t  5  2 11  2 17 11 23 11 # typical Wed-05-Feb--Tue-11-Feb & Mon-17-Nov--Sun-23-Nov
-*spring_t 21  4 27  4 22  9 28  9 # typical Mon-21-Apr--Sun-27-Apr & Mon-22-Sep--Sun-28-Sep
-*summer_t  4  8 10  8 # typical summer Mon-04-Aug--Sun-10-Aug
-*help_start
- Station location: 55.87 N, 4.43 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan     -7.7 @11h00 Mon-06       10.5 @ 7h00 Fri-10     3.0
- Feb    -10.8 @ 8h00 Sun-16       11.2 @14h00 Mon-24     2.9
- Mar     -3.2 @ 6h00 Wed-05       11.5 @17h00 Mon-10     5.9
- Apr     -3.2 @ 7h00 Thu-10       15.5 @16h00 Tue-22     6.8
- May     -2.5 @ 5h00 Tue-06       23.6 @16h00 Fri-30    10.4
- Jun      4.5 @ 6h00 Mon-02       23.8 @17h00 Thu-19    13.1
- Jul      4.6 @ 5h00 Tue-08       24.8 @16h00 Sat-19    14.5
- Aug      3.6 @ 6h00 Wed-27       22.3 @16h00 Fri-08    14.2
- Sep      0.9 @ 8h00 Thu-18       20.1 @16h00 Thu-25    12.3
- Oct     -4.6 @ 8h00 Fri-31       15.7 @15h00 Wed-22     9.1
- Nov     -4.4 @ 7h00 Sun-16       15.0 @ 5h00 Sun-09     6.0
- Dec     -9.1 @ 7h00 Sat-27       13.0 @14h00 Tue-23     5.4
- Annual -10.8 @ 8h00 Sun-16-Feb   24.8 @16h00 Sat-19-Jul     8.7
- ---Seasons & typical periods---
-Winter season is Wed-01-Jan - Sun-23-Mar
-Typical winter week begins Wed-05-Feb
-Spring season is Mon-24-Mar - Sun-18-May
-Typical spring week begins Mon-21-Apr
-Summer season is Mon-19-May - Sun-17-Aug
-Typical summer week begins Mon-04-Aug
-Autumn season is Mon-18-Aug - Sun-26-Oct
-Typical autumn week begins Mon-22-Sep
-Winter season is Mon-27-Oct - Wed-31-Dec
-Typical winter week begins Mon-17-Nov
 *help_end
 *item
 *name	China, GuangZhou, 1991
@@ -2149,45 +1842,6 @@ Winter season is Mon 19 Nov - Mon 31 Dec
 Typical winter week begins Mon  3 Dec
 *help_end
 *item
-*name	Italy, Milan, 1991
-*aide	IWEC 160660 sourced from US DoE.
-*dbfl	/opt/esp-r/climate/ITA_Milan
-*avail	ONLINE
-*winter_s  1  1  3  3 11 11 31 12 # seasons Tue-01-Jan--Sun-03-Mar & Mon-11-Nov--Tue-31-Dec
-*spring_s  4  3 19  5  9  9 10 11 # seasons Mon-04-Mar--Sun-19-May & Mon-09-Sep--Sun-10-Nov
-*summer_s 20  5  8  9 # summer season Mon-20-May--Sun-08-Sep
-*winter_t  5  2 11  2  2 12  8 12 # typical Tue-05-Feb--Mon-11-Feb & Mon-02-Dec--Sun-08-Dec
-*spring_t  6  5 12  5  7 10 13 10 # typical Mon-06-May--Sun-12-May & Mon-07-Oct--Sun-13-Oct
-*summer_t 17  6 23  6 # typical summer Mon-17-Jun--Sun-23-Jun
-*help_start
- Station location: 45.62 N, 6.27 W.
- Month    Minimum  Time          Maximum  Time         Mean
- Jan    -11.0 @ 4h00 Wed-30       10.0 @13h00 Sun-20     0.3
- Feb     -7.0 @ 7h00 Fri-08       16.6 @16h00 Sun-17     2.2
- Mar     -3.4 @ 6h00 Fri-01       21.9 @16h00 Fri-15     7.5
- Apr     -1.5 @ 7h00 Mon-01       21.8 @16h00 Tue-23    10.9
- May      6.2 @ 4h00 Wed-22       27.1 @13h00 Sun-26    16.3
- Jun      4.8 @ 4h00 Tue-11       31.0 @17h00 Wed-26    19.7
- Jul     13.6 @ 4h00 Wed-10       32.6 @16h00 Wed-24    23.1
- Aug     13.3 @ 7h00 Tue-13       30.9 @16h00 Tue-06    22.2
- Sep      7.0 @ 7h00 Sun-08       28.8 @16h00 Thu-05    17.6
- Oct      1.0 @ 7h00 Thu-31       23.0 @16h00 Tue-15    12.5
- Nov     -3.0 @ 6h00 Mon-18       18.8 @16h00 Sun-03     6.5
- Dec     -8.7 @ 7h00 Sat-28       12.6 @16h00 Tue-17     2.2
- Annual -11.0 @ 4h00 Wed-30-Jan   32.6 @16h00 Wed-24-Jul    11.8
- ---Seasons & typical periods---
-Winter season is Tue-01-Jan - Sun-03-Mar
-Typical winter week begins Tue-05-Feb
-Spring season is Mon-04-Mar - Sun-19-May
-Typical spring week begins Mon-06-May
-Summer season is Mon-20-May - Sun-08-Sep
-Typical summer week begins Mon-17-Jun
-Autumn season is Mon-09-Sep - Sun-10-Nov
-Typical autumn week begins Mon-07-Oct
-Winter season is Mon-11-Nov - Tue-31-Dec
-Typical winter week begins Mon-02-Dec
-*help_end
-*item
 *name	USA, Minneapolis MN, 2004
 *aide	IWEC 726580 sourced from US DoE.
 *dbfl	/opt/esp-r/climate/USA_MN_Minneapolis
@@ -2410,40 +2064,6 @@ The solar radiation is Direct Normal. Dry bulb temperatures:
  Typical summer week begins Monday 15 August.
  Typical autumn week begins Monday 11 September.
  Typical winter week begins Monday 28 November,
-*help_end
-*item
-*name	Italy, Palermo, 2001
-*aide	IWMO 164050 sourced from US ASHRAE/DoE.
-*dbfl	/opt/esp-r/climate/ita_palermo_iwec
-*avail	ONLINE
-*winter_s 1  1  25  2  26 11  31 12
-*spring_s 26 2  13  5   8 10  25 11
-*summer_s 14 5   7 10
-*winter_t 29  1   4  2  10 12 16 12
-*spring_t 26  2   4  3  15 10 21 10
-*summer_t  2  7   8  7
-*help_start
-Palermo is located at 38.18N and 1.9W.  
-The solar radiation is Direct Normal. Dry bulb temperatures:
- Month     Minimum  Time           Maximum  Time        Mean
- Jan          6.8 @10h00 Mon  1    16.6 @16h00 Fri 19    12.7
- Feb          4.8 @ 4h00 Sat  3    17.2 @16h00 Tue 13    11.8
- Mar          8.4 @ 7h00 Fri 23    22.0 @13h00 Thu  1    13.8
- Apr          7.8 @ 6h00 Sun  1    28.0 @16h00 Fri 27    15.7
- May         13.8 @ 4h00 Mon  7    29.9 @15h00 Mon 28    19.1
- Jun         15.0 @ 6h00 Sat  2    31.0 @13h00 Sun 10    22.8
- Jul         19.0 @ 5h00 Mon  9    34.0 @23h00 Tue 17    25.5
- Aug         20.5 @ 1h00 Fri 31    30.2 @16h00 Wed 15    27.0
- Sep         16.2 @ 1h00 Thu 27    30.0 @13h00 Mon 17    24.1
- Oct         15.2 @ 4h00 Wed 17    28.7 @13h00 Sun 28    21.6
- Nov         12.4 @ 7h00 Sun 18    24.4 @16h00 Fri  9    17.2
- Dec          7.7 @ 1h00 Sun  9    21.7 @22h00 Wed 19    13.9
- All      4.8 @ 4h00 Sat  3 Feb    34.0 @23h00 Tue 17 Jul    18.8
- Typical winter week begins Monday 29 January,
- Typical spring week begins Monday 26 February,
- Typical summer week begins Monday 2 July.
- Typical autumn week begins Monday 15 October.
- Typical winter week begins Monday 10 December.
 *help_end
 *item
 *name	France, LYON, 1983
@@ -3189,31 +2809,6 @@ Winter season is Mon 12 Nov - Mon 31 Dec
 Typical winter week begins Mon  3 Dec
 *help_end
 *item
-*name	Sweden, Stockholm 1984
-*aide	IWEC 024600 was sourced from US DoE August 2019
-*dbfl	/opt/esp-r/climate/SWE_Stockholm
-*avail	ONLINE
-*winter_s  1  1 18  3 19 11 31 12 # seasons Sun-01-Jan--Sun-18-Mar & Mon-19-Nov--Mon-31-Dec
-*spring_s 19  3  6  5 13  8 18 11 # seasons Mon-19-Mar--Sun-06-May & Mon-13-Aug--Sun-18-Nov
-*summer_s  7  5 12  8 # summer season Mon-07-May--Sun-12-Aug
-*winter_t 12  2 18  2  3 12  9 12 # typical Sun-12-Feb--Sat-18-Feb & Mon-03-Dec--Sun-09-Dec
-*spring_t 16  4 22  4  1 10  7 10 # typical Mon-16-Apr--Sun-22-Apr & Mon-01-Oct--Sun-07-Oct
-*summer_t  9  7 15  7 # typical summer Mon-09-Jul--Sun-15-Jul
-*help_start
-Station STOCKHOLM_ARLANDA, 59.65N  2.95E, 1984
- ---Seasons & typical periods---
-Winter season is Sun-01-Jan - Sun-18-Mar
-Typical winter week begins Sun-12-Feb
-Spring season is Mon-19-Mar - Sun-06-May
-Typical spring week begins Mon-16-Apr
-Summer season is Mon-07-May - Sun-12-Aug
-Typical summer week begins Mon-09-Jul
-Autumn season is Mon-13-Aug - Sun-18-Nov
-Typical autumn week begins Mon-01-Oct
-Winter season is Mon-19-Nov - Mon-31-Dec
-Typical winter week begins Mon-03-Dec
-*help_end
-*item
 *name	Australia, Sydney, 2001
 *aide	IWEC 947670 sourced from US DoE.
 *dbfl	/opt/esp-r/climate/aus_sydney_iwec
@@ -3591,4 +3186,169 @@ Winter season is Mon  5 Nov - Mon 31 Dec
 Typical winter week begins Mon 26 Nov
 *help_end
 *item
+*item
+*name	Sweden, Stockholm Arlanda, TMYx 2009-2023
+*aide	SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/SWE_Stockholm.Arlanda_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Thu-01-Jan--Sat-28-Feb & Sun-01-Nov--Thu-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Sun-01-Mar--Thu-30-Apr & Tue-01-Sep--Sat-31-Oct
+*summer_s  1  5 31  8 # summer season Fri-01-May--Mon-31-Aug
+*winter_t 29  1  4  2 29 11  5 12 # typical Thu-29-Jan--Wed-04-Feb & Sun-29-Nov--Sat-05-Dec
+*spring_t 29  3  4  4 29  9  5 10 # typical Sun-29-Mar--Sat-04-Apr & Tue-29-Sep--Mon-05-Oct
+*summer_t 22  5 28  5 # typical summer Fri-22-May--Thu-28-May
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces SWE_Stockholm (non-free data).
+*help_end
+*item
+*name	Germany, Berlin Tempelhof, TMYx 2011-2025
+*aide	DEU_BE_Berlin-Tempelhof.AP.103840_TMYx.2011-2025.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/DEU_Berlin.Tempelhof_TMYx.2011-2025
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Tue-01-Jan--Thu-28-Feb & Fri-01-Nov--Tue-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Fri-01-Mar--Tue-30-Apr & Sun-01-Sep--Thu-31-Oct
+*summer_s  1  5 31  8 # summer season Wed-01-May--Sat-31-Aug
+*winter_t 29  1  4  2  8 11 14 11 # typical Tue-29-Jan--Mon-04-Feb & Fri-08-Nov--Thu-14-Nov
+*spring_t  5  4 11  4  6 10 12 10 # typical Fri-05-Apr--Thu-11-Apr & Sun-06-Oct--Sat-12-Oct
+*summer_t 15  5 21  5 # typical summer Wed-15-May--Tue-21-May
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces DEU_Berlin (non-free data).
+*help_end
+*item
+*name	UK, London Gatwick, TMYx 2009-2023
+*aide	GBR_ENG_London-Gatwick.AP.037760_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_London.Gatwick_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Thu-01-Jan--Sat-28-Feb & Sun-01-Nov--Thu-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Sun-01-Mar--Thu-30-Apr & Tue-01-Sep--Sat-31-Oct
+*summer_s  1  5 31  8 # summer season Fri-01-May--Mon-31-Aug
+*winter_t 12  2 18  2 15 11 21 11 # typical Thu-12-Feb--Wed-18-Feb & Sun-15-Nov--Sat-21-Nov
+*spring_t  5  4 11  4  8  9 14  9 # typical Sun-05-Apr--Sat-11-Apr & Tue-08-Sep--Mon-14-Sep
+*summer_t 29  5  4  6 # typical summer Fri-29-May--Thu-04-Jun
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces GBR_London_Gatwick (non-free data).
+*help_end
+*item
+*name	UK, Aberdeen Dyce, TMYx 2009-2023
+*aide	GBR_SCT_Aberdeen.AP-Dyce.030910_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_Aberdeen.Dyce_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Mon-01-Jan--Wed-28-Feb & Thu-01-Nov--Mon-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Thu-01-Mar--Mon-30-Apr & Sat-01-Sep--Wed-31-Oct
+*summer_s  1  5 31  8 # summer season Tue-01-May--Fri-31-Aug
+*winter_t 29  1  4  2 22 11 28 11 # typical Mon-29-Jan--Sun-04-Feb & Thu-22-Nov--Wed-28-Nov
+*spring_t 22  3 28  3 15  9 21  9 # typical Thu-22-Mar--Wed-28-Mar & Sat-15-Sep--Fri-21-Sep
+*summer_t  7  8 13  8 # typical summer Tue-07-Aug--Mon-13-Aug
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces GBR_Aberdeen.Dyce (non-free data).
+*help_end
+*item
+*name	USA, Baltimore BWI MD, TMYx 2009-2023
+*aide	USA_MD_Baltimore-Washington.Intl-Marshall.AP.724060_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/USA_Baltimore.BWI_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Fri-01-Jan--Sun-28-Feb & Mon-01-Nov--Fri-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Mon-01-Mar--Fri-30-Apr & Wed-01-Sep--Sun-31-Oct
+*summer_s  1  5 31  8 # summer season Sat-01-May--Tue-31-Aug
+*winter_t  8  1 14  1 20 12 26 12 # typical Fri-08-Jan--Thu-14-Jan & Mon-20-Dec--Sun-26-Dec
+*spring_t  5  4 11  4 13 10 19 10 # typical Mon-05-Apr--Sun-11-Apr & Wed-13-Oct--Tue-19-Oct
+*summer_t 22  5 28  5 # typical summer Sat-22-May--Fri-28-May
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces USA_MD_Baltimore_iwec (non-free data).
+*help_end
+*item
+*name	UK, Doncaster Sheffield (ex Finningley), TMYx 2009-2023
+*aide	GBR_ENG_Doncaster.Sheffield-Hood.AP.034054_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_Doncaster_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Tue-01-Jan--Thu-28-Feb & Fri-01-Nov--Tue-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Fri-01-Mar--Tue-30-Apr & Sun-01-Sep--Thu-31-Oct
+*summer_s  1  5 31  8 # summer season Wed-01-May--Sat-31-Aug
+*winter_t 22  1 28  1  6 12 12 12 # typical Tue-22-Jan--Mon-28-Jan & Fri-06-Dec--Thu-12-Dec
+*spring_t 12  4 18  4  6 10 12 10 # typical Fri-12-Apr--Thu-18-Apr & Sun-06-Oct--Sat-12-Oct
+*summer_t  7  8 13  8 # typical summer Wed-07-Aug--Tue-13-Aug
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces uk_finningley_iwec (non-free data).
+*help_end
+*item
+*name	Italy, Palermo Punta Raisi, TMYx 2009-2023
+*aide	ITA_SC_Palermo-Falcone.Borsellino.AP.164050_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/ITA_Palermo_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Thu-01-Jan--Sat-28-Feb & Sun-01-Nov--Thu-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Sun-01-Mar--Thu-30-Apr & Tue-01-Sep--Sat-31-Oct
+*summer_s  1  5 31  8 # summer season Fri-01-May--Mon-31-Aug
+*winter_t 29  1  4  2 22 11 28 11 # typical Thu-29-Jan--Wed-04-Feb & Sun-22-Nov--Sat-28-Nov
+*spring_t 22  3 28  3  6 10 12 10 # typical Sun-22-Mar--Sat-28-Mar & Tue-06-Oct--Mon-12-Oct
+*summer_t 22  5 28  5 # typical summer Fri-22-May--Thu-28-May
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces ita_palermo_iwec (non-free data).
+*help_end
+*item
+*name	Italy, Milan Malpensa, TMYx 2009-2023
+*aide	ITA_LM_Milano-Malpensa.AP.160660_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/ITA_Milano.Malpensa_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Fri-01-Jan--Sun-28-Feb & Mon-01-Nov--Fri-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Mon-01-Mar--Fri-30-Apr & Wed-01-Sep--Sun-31-Oct
+*summer_s  1  5 31  8 # summer season Sat-01-May--Tue-31-Aug
+*winter_t 22  1 28  1 22 11 28 11 # typical Fri-22-Jan--Thu-28-Jan & Mon-22-Nov--Sun-28-Nov
+*spring_t 22  3 28  3 22  9 28  9 # typical Mon-22-Mar--Sun-28-Mar & Wed-22-Sep--Tue-28-Sep
+*summer_t 29  5  4  6 # typical summer Sat-29-May--Fri-04-Jun
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces ITA_Milan (non-free data).
+*help_end
+*item
+*name	UK, Birmingham AP, TMYx 2009-2023
+*aide	GBR_ENG_Birmingham.AP.035340_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_Birmingham_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Tue-01-Jan--Thu-28-Feb & Fri-01-Nov--Tue-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Fri-01-Mar--Tue-30-Apr & Sun-01-Sep--Thu-31-Oct
+*summer_s  1  5 31  8 # summer season Wed-01-May--Sat-31-Aug
+*winter_t 12  2 18  2 22 11 28 11 # typical Tue-12-Feb--Mon-18-Feb & Fri-22-Nov--Thu-28-Nov
+*spring_t  5  4 11  4  8  9 14  9 # typical Fri-05-Apr--Thu-11-Apr & Sun-08-Sep--Sat-14-Sep
+*summer_t 19  6 25  6 # typical summer Wed-19-Jun--Tue-25-Jun
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces GBR_Birmingham (non-free data).
+*help_end
+*item
+*name	UK, Glasgow AP (Abbotsinch), TMYx 2009-2023
+*aide	GBR_SCT_Glasgow.AP.031400_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_Glasgow_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Sun-01-Jan--Tue-28-Feb & Wed-01-Nov--Sun-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Wed-01-Mar--Sun-30-Apr & Fri-01-Sep--Tue-31-Oct
+*summer_s  1  5 31  8 # summer season Mon-01-May--Thu-31-Aug
+*winter_t 29  1  4  2 29 11  5 12 # typical Sun-29-Jan--Sat-04-Feb & Wed-29-Nov--Tue-05-Dec
+*spring_t 22  3 28  3 15  9 21  9 # typical Wed-22-Mar--Tue-28-Mar & Fri-15-Sep--Thu-21-Sep
+*summer_t 10  7 16  7 # typical summer Mon-10-Jul--Sun-16-Jul
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces GBR_Glasgow_Abbotsinch (non-free data).
+*help_end
+*item
+*name	UK, Dundee AP, TMYx 2009-2023
+*aide	GBR_SCT_Dundee.AP.031634_TMYx.2009-2023.epw climate.onebuilding.org
+*dbfl	/opt/esp-r/climate/GBR_Dundee_TMYx.2009-2023
+*avail	ONLINE
+*winter_s  1  1 28  2  1 11 31 12 # seasons Sun-01-Jan--Tue-28-Feb & Wed-01-Nov--Sun-31-Dec
+*spring_s  1  3 30  4  1  9 31 10 # seasons Wed-01-Mar--Sun-30-Apr & Fri-01-Sep--Tue-31-Oct
+*summer_s  1  5 31  8 # summer season Mon-01-May--Thu-31-Aug
+*winter_t 29  1  4  2 22 11 28 11 # typical Sun-29-Jan--Sat-04-Feb & Wed-22-Nov--Tue-28-Nov
+*spring_t 29  3  4  4  1  9  7  9 # typical Wed-29-Mar--Tue-04-Apr & Fri-01-Sep--Thu-07-Sep
+*summer_t 19  6 25  6 # typical summer Mon-19-Jun--Sun-25-Jun
+*help_start
+Typical year from Climate.OneBuilding.org (TMYx), see README_OneBuilding.
+Replaces dundee80 (non-free data).
+*help_end
 *end
