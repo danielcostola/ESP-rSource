@@ -942,6 +942,8 @@ C Maintain model folders.
 #include "espriou.h"
 #include "help.h"
       
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
       integer lnblnk  ! function definition
 
       common/FILEP/IFIL
@@ -1020,10 +1022,11 @@ C      call edisp(iuout,outs)
 
 #ifdef OSX
 C In OSX slightly different logic. If path ls ./ then standard logic
-C works. If path begins with /opt/esp-r then no need to prepend odir.
+C works. If path begins with the install folder then no need to prepend odir.
       if(path(1:2).eq.'./')then
         continue
-      elseif(path(1:10).eq.'/opt/esp-r')then
+      elseif(path(1:lnblnk(dinstpath)).eq.
+     &       dinstpath(1:lnblnk(dinstpath)))then
 
         subpath=' '
         write(subpath,'(a)') path(1:lnblnk(path))

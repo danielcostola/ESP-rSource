@@ -199,6 +199,12 @@ C Set default values for IGETNO array and associated plotting/ labeling arrays.
       COMMON/SIMPIK/ISIM,ISTADD,ID1,IM1,ID2,IM2,ISDS,ISDF,NTS,ISAVE
 
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      integer ILNCOL            ! user line colours (MOLSTY)
+      COMMON/GETCOL/ILNCOL(MZS)
+      character LNLTXT*36       ! user line labels (MOLSTY, MOLLBL)
+      integer LNLPX,LNLPY,LNLDX,LNLDY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
+     &  LNLDY(MZS)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
@@ -224,6 +230,12 @@ C Set add profile label ADDLIN=0 i.e. no add
 
 C Reset to no choices and current result set.
       NGET=0
+      ILNCOL=0
+      LNLTXT=' '
+      LNLPX=0
+      LNLPY=0
+      LNLDX=0
+      LNLDY=0
       do 10 I=1,MZS
         IGETNO(I,1)=0
         IGETNO(I,2)=0
@@ -512,6 +524,14 @@ C Note: 60 is the maximum number of items associated with an anchor point.
       integer IAC        ! for user selection
       integer IOT,IWM    ! for radio buttons
       integer NITMS,INO  ! max items and current menu item
+      integer iaxfnt     ! graph axis font (-1 = as dialogs), see setaxisfnt
+      save iaxfnt
+      data iaxfnt/-1/
+#ifdef OSI
+      integer iaxf
+#else
+      integer*8 iaxf
+#endif
       integer IZLEN      ! length of ZSDESS
       integer ISLEN      ! length of SUFFIX
       integer ITLEN      ! length of ZSDES
@@ -772,7 +792,15 @@ C Setup menu items.
 
 C Set ILFLAG to define tabular labels
       if (MENUTYPE.eq.3) then
-        ITEM(27)='  - N/A -'
+        if(iaxfnt.lt.0)then
+          ITEM(27)='& axis font >> dialog  '
+        elseif(iaxfnt.le.3)then
+          write(ITEM(27),'(a,i0,a)') '& axis font >> mono ',
+     &      iaxfnt+8,'pt'
+        else
+          write(ITEM(27),'(a,i0,a)') '& axis font >> sans ',
+     &      iaxfnt+4,'pt'
+        endif
       else
         if(ILFLAG.eq.0)then
           ITEM(27)='& labels >> multiline  '
@@ -3718,9 +3746,19 @@ C Toggle time format and day separators.
 
       elseif(INO.EQ.27)then
 
-C Toggle headers.
+C Toggle headers (lists) or choose the graph axis font (graphs).
         if(MENUTYPE.eq.3) then
-          continue  ! nothing
+          helptopic='res_graph_axis_font'
+          call gethelptext(helpinsub,helptopic,nbhelp)
+          CALL EASKMBOX(' ','Graph axis font:','as dialogs','sans 8',
+     &      'sans 9','sans 10','sans 11','mono 9','mono 10','cancel',
+     &      iaf,nbhelp)
+          if(iaf.eq.1) iaxfnt=-1
+          if(iaf.ge.2.and.iaf.le.5) iaxfnt=iaf+2
+          if(iaf.eq.6) iaxfnt=1
+          if(iaf.eq.7) iaxfnt=2
+          iaxf=iaxfnt
+          call setaxisfnt(iaxf)
         else
           ILFLAG=ILFLAG+1
           if(ILFLAG.GT.2)ILFLAG=0
@@ -3907,6 +3945,24 @@ C Show help message for the current menu type.
       elseif(INO.EQ.NITMS)then
         call usrmsg('  ','  ','-')
         MENUTYPE=-1
+        return
+
+      elseif(INO.lt.-300000000.and.INO.gt.-400000000.and.
+     &       MENUTYPE.eq.3.and.NGET.gt.0)then
+
+C Right-click on the graph: change line colour/style, then redraw.
+        call MOLSTY(ichg)
+        if(ichg.eq.1) return
+        goto 1
+
+      elseif(INO.lt.-10000.and.INO.gt.-200000000.and.
+     &       MENUTYPE.eq.3.and.NGET.gt.0)then
+
+C Click (left button: code without or with button 1) on a line label
+C in the graph: move it, then redraw.
+        il=MOLHIT(mod(-INO,100000000)/10000,mod(-INO,10000))
+        if(il.eq.0) goto 1
+        call MOLLBL(il,ichg)
         return
 
       else

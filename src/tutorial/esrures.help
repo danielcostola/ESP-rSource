@@ -1041,6 +1041,22 @@
 'your graphs (especially if you have many model variants).'
 *enditem
 
+*item moget res_graph_axis_font
+'Font for the numbers and titles of the graph axes:'
+'as dialogs (the dialogs font, see the fonts button), or a'
+'proportional (sans) or fixed width (mono) font of a given size.'
+'Redraw the graph to see the change.'
+*enditem
+
+*item tgraph res_line_style
+'Right-click on a time-series graph to change one line:'
+'its colour (automatic = by zone or surface), its line style'
+'(solid, dashed, dotted, chain, thick), its markers, or its'
+'label text and position (blank text = automatic label).'
+'Click on a line label and then on a new position to move it.'
+'The graph is redrawn after each change.'
+*enditem
+
 *item moget res_graph_label_manage
 'First type the label text. When you exit you can then select'
 'a point on the graph to place the label.'

@@ -22,6 +22,7 @@ LOG=${2:-$PWD/ci_logs}
 export PATH="$ESP/bin:$PATH"
 unset DISPLAY
 mkdir -p "$LOG"
+LOG=$(cd "$LOG" && pwd)   # absolute: tests below write logs from other folders
 fail=0
 say() { echo "$1" | tee -a "$LOG/summary.txt"; }
 : > "$LOG/summary.txt"

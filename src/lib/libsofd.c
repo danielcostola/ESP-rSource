@@ -2391,6 +2391,51 @@ static int fib_filter_filetype(const char *name) {
     return 0; // Reject all other files
 }
 
+/* Extension filter for xbrowsefile_ (empty = all files). */
+static char browse_ext[16] = "";
+static int fib_filter_ext(const char *name) {
+    const int len = strlen(name), le = strlen(browse_ext);
+    if (le == 0) return 1;
+    return (len > le && !strcasecmp(&name[len - le], browse_ext));
+}
+
+/* xbrowsefile_: open the file browser from Fortran.
+   fret  returned file name (absolute path), blank padded to lfret
+   ext   extension to show, e.g. ".cfg" (blank = all files)
+   ier   0 file selected, -3 cancelled or no display */
+void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
+  Display *dpy;
+  int i, n = 0, st = 0;
+  for (i = 0; i < lext && n < 15; i++) if (ext[i] != ' ') browse_ext[n++] = ext[i];
+  browse_ext[n] = '\0';
+  *ier = -3;
+  dpy = XOpenDisplay(0);
+  if (!dpy) return;
+  x_fib_cfg_filter_callback(fib_filter_ext);
+  x_fib_configure(1, n ? "Select file" : "Select file (all)");
+  x_fib_show(dpy, 0, 300, 300);
+  while (st == 0) {
+    XEvent event;
+    while (XPending(dpy) > 0) {
+      XNextEvent(dpy, &event);
+      x_fib_handle_events(dpy, &event);
+    }
+    st = x_fib_status();
+    if (st == 0) usleep(50000);
+  }
+  x_fib_close(dpy);                 /* the file name is available once closed */
+  if (st > 0) {
+    char *fn = x_fib_filename();
+    if (fn != NULL && (int) strlen(fn) <= lfret) {
+      for (i = 0; i < lfret; i++) fret[i] = ' ';
+      memcpy(fret, fn, strlen(fn));
+      *ier = 0;
+    }
+    if (fn != NULL) free(fn);
+  }
+  XCloseDisplay(dpy);
+}
+
 /* void xdialogfilebox_(int argc, char **argv) {  */
 /* Thuis is the main interaction/polling loop which detects */
 /* that a file name has been selected. */

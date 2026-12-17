@@ -1022,31 +1022,10 @@ C X11 and text will work with 96 or 124 char string.
 
 C If in text or GTK mode echo FILEN.
       llt=lnblnk(llitem)
-      if(iglib.ne.1.or.MMOD.ne.8)then
-        CALL EASKXORGTKF(FILEN,PROMP1,PROMP2,DFILE,RETFILE,ERMSG,
+C The typed-path dialog is always used; in X11 graphic mode it has a
+C browse button that opens the file browser in a separate window.
+      CALL EASKXORGTKF(FILEN,PROMP1,PROMP2,DFILE,RETFILE,ERMSG,
      &  IER,NHELP)
-        RETURN
-      else !if in graphic mode and x11: open dialog in separate window
-
-C Call popup file browser to select model cfg file. Note: prompts are
-C filed in xdialogfilebox.
-        call xdialogfilebox(file_return,argc,argv,ier)
-        LTMP124=file_return
-        write(llitem,'(a)') file_return(1:lnblnk(file_return))
-      endif
-
-C If user request cancel set RFILE ot FILEN.
-      if(ier.eq.-3)then
-        write(RETFILE,'(a)') FILEN(1:lnblnk(FILEN))
-        return
-      endif
-
-C If ier is zero then set RFILE to llitem.
-      if(ier.eq.0)then
-        write(RETFILE,'(a)') llitem(1:lnblnk(llitem))
-        return
-      endif
-      
       RETURN
       END
 

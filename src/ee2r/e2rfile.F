@@ -504,6 +504,9 @@ C IGL>0 blind control. act='-' standard ='w' wavefront variant.
 #include "e2r_common.h"
 #include "help.h"
 
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
+      character perlcmd*124
       integer lnblnk  ! function definition
       character file*72,tfile*72
       character act*1
@@ -692,8 +695,10 @@ C Materials files for ESP-r and possibly Wavefront variants.
         endif
       endif
 
-C Shell command for modish.pl.
-      call system("perl /opt/esp-r/bin/modish/perlfix.pl")
+C Shell command for modish.pl (in the install folder).
+      write(perlcmd,'(3a)') 'perl ',dinstpath(1:lnblnk(dinstpath)),
+     &  '/bin/modish/perlfix.pl'
+      call system(perlcmd)
 
 C If creating wavefront variant the scene is obj??.rad
       if(act(1:1).eq.'w'.or.act(1:1).eq.'W')then

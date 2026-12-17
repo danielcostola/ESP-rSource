@@ -170,6 +170,10 @@ C      end
       return
       end
 
+      subroutine setaxisfnt(n)
+      return
+      end
+
       subroutine feedbox(menu_char,id_lines,igw,igh)
       return
       end
@@ -791,6 +795,13 @@ C      endif
 C      end
 
 C File selection dialog box.
+
+      subroutine xbrowsefile(fret,ext,ier)
+      character*(*) fret,ext
+      integer ier
+      ier=-3
+      return
+      end
 
       subroutine xdialogfilebox(file_return,argc,argv)
       character*(*) file_return
