@@ -187,6 +187,8 @@ C Grid commons
       character ICONDBFL*72
       COMMON/DEFLT3/DFCFD,DECMPDBFL,DICONDBFL
       character DFCFD*72,DECMPDBFL*72,DICONDBFL*72
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
 
 C Icon rotation angle and grid common blocks.
       COMMON/IROT/ROTA
@@ -791,9 +793,10 @@ C Set the network type
 
       ELSEIF(INO.EQ.5)THEN
 
-C Option to read another icon file name. << hardcoded >>
+C Option to read another icon file name (flow icons in the install folder).
         if(INWKTYP.eq.2.and.NWKTYPSTR(INWKTYP)(1:4).eq.'Flow')then
-          DFILE='/opt/esp-r/databases/icons.db1'
+          write(DFILE,'(2a)') dinstpath(1:lnblnk(dinstpath)),
+     &      '/databases/icons.db1'
         else
           DFILE=DICONDBFL
         endif

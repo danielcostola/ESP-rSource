@@ -44,6 +44,9 @@ C connections and containment temperatures.
 #include "control.h"      
 #include "help.h"
 
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
+      character dicdir*72
       integer lnblnk  ! function definition
  
       COMMON/C8/LPNAM
@@ -442,8 +445,10 @@ C Exit.
         IF(MODE.EQ.'G') THEN
           helptopic='plant_icon_folder'
           call gethelptext(helpinsub,helptopic,nbhelp)
+          write(dicdir,'(2a)') dinstpath(1:lnblnk(dinstpath)),
+     &      '/icons/plant'
           CALL EASKS(icdir,' ','Icons folder?',72,
-     &      '/opt/esp-r/icons/plant','icon folder',IER,nbhelp)
+     &      dicdir,'icon folder',IER,nbhelp)
           write(doit,'(a)') 'net'
           call runit(doit,'graph')
           call net2pnf
