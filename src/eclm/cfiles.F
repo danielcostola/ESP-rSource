@@ -109,7 +109,7 @@ C Attributes of the session log file.
       dimension ICLM(24,MCM)
 
       CHARACTER CLMLOC*42
-      CHARACTER LASCI*96,outs*124,OUTSTR*124,a*2
+      CHARACTER LASCI*(*),outs*124,OUTSTR*124,a*2
       integer IREAD  ! set to 1 if day demarcation lines
 
       integer CFIND(MCM) ! Metric indices of each column in the file
@@ -534,7 +534,7 @@ C elsewhere.
 
       CHARACTER CLMLOC*42
       CHARACTER DFILE*96
-      CHARACTER LASCI*96,outs*124,OUTSTR*124,msgl2*48
+      CHARACTER LASCI*(*),outs*124,OUTSTR*124,msgl2*48
       CHARACTER IMPT*50,KEY*1,units*20
       DIMENSION IMPT(35),IMSTC(MCM),ITUNITS(MCM),MITUNITS(MCM)
       character word*32  ! for skipped column data
@@ -1274,7 +1274,7 @@ C See comments for subroutine MKBCLM above for a detailed explaination.
       COMMON/CLMDT1/CLMLOC
       DIMENSION ICLM(24,MCM),RCLM(MCM),iclmcolarr(MCM),iclmarr(24,MCM)
       logical hasarr
-      CHARACTER LASCI*96,outs*124,CLMLOC*42,outsd*124
+      CHARACTER LASCI*(*),outs*124,CLMLOC*42,outsd*124
       character act*1,tab*1,msg*19
 
       tab = CHAR(9)
@@ -2420,12 +2420,12 @@ C Comment lines.
       integer cfind(MCM)
 
       CHARACTER CLMLOC*42,WORD*24,uncert*50
-      CHARACTER LASCI*96,outs*124,OUTSTR*248
+      CHARACTER LASCI*(*),outs*124,OUTSTR*248
       character dcline*248
       logical close
 
 C Initial guess on string sizes.
-      character city*32,provence*24,country*24,source*24
+      character city*48,provence*24,country*24,source*24
       character dayname*8,clmcomment*72,dpdescr*24
 
       helpinsub='cfiles'

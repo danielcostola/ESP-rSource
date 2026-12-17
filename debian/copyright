@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ESP-r
+Source: https://github.com/ESP-rCommunity/ESP-rSource
+Comment: To be completed: DFSG audit of bundled files (climate data,
+ databases, third-party libraries in src/) before upload.
+
+Files: *
+Copyright: Energy Systems Research Unit, University of Strathclyde, and ESP-r contributors
+License: GPL-2+
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or (at
+ your option) any later version.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 2 can be found in the file /usr/share/common-licenses/GPL-2.
