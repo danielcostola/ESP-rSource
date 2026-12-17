@@ -3,6 +3,10 @@
 # files while ESP-r refers to /usr/share/esp-r (data). Executables go to
 # /usr/lib/esp-r/bin, run through /usr/bin/esp-r.
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# ESP-r is built without optimisation (as upstream); keep Debian's other flags.
+export DEB_CFLAGS_MAINT_STRIP = -O2
+export DEB_CXXFLAGS_MAINT_STRIP = -O2
+export DEB_FFLAGS_MAINT_STRIP = -O2
 DATA = /usr/share/esp-r
 PKG = $(CURDIR)/debian/esp-r
 
@@ -12,7 +16,8 @@ PKG = $(CURDIR)/debian/esp-r
 override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
 
 override_dh_auto_install:
-	./Install --silent --force --destdir $(PKG) -d $(DATA)
+	ESP_EXTRA_FFLAGS="$(FFLAGS)" ESP_EXTRA_CFLAGS="$(CFLAGS) $(CPPFLAGS)" \
+	  ESP_EXTRA_LDFLAGS="$(LDFLAGS)" ./Install --silent --force --destdir $(PKG) -d $(DATA)
 	mkdir -p $(PKG)/usr/lib/esp-r
 	mv $(PKG)$(DATA)/bin $(PKG)/usr/lib/esp-r/bin
 	rm -f $(PKG)/usr/lib/esp-r/bin/esp-r   # replaced by /usr/bin/esp-r

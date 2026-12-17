@@ -1228,6 +1228,12 @@ esac
        LD_FLAGS="-DMINGW -shared";
     fi
 
+# Extra flags from the environment, appended (e.g. Debian hardening flags
+# passed by debian/rules): ESP_EXTRA_FFLAGS, ESP_EXTRA_CFLAGS, ESP_EXTRA_LDFLAGS.
+[ -n "$ESP_EXTRA_FFLAGS" ] && FFLAGS="$FFLAGS $ESP_EXTRA_FFLAGS"
+[ -n "$ESP_EXTRA_CFLAGS" ] && CFLAGS="$CFLAGS $ESP_EXTRA_CFLAGS"
+[ -n "$ESP_EXTRA_LDFLAGS" ] && LD_FLAGS="$LD_FLAGS $ESP_EXTRA_LDFLAGS"
+
 # EXE: Set exe file extention.
 case $platform in
    sun)      EXE="";;
