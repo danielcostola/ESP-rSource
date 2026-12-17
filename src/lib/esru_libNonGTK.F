@@ -769,7 +769,13 @@ C Attributes of session keystroke file.
       dimension dh(60)
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,FILEN,DSTR
       CHARACTER WORD144*144,A*1,LASTS*144,OUTSTR*124,dh*72,outs*124,
-     &          cncl*6
+     &          cncl*6,BEXT*6
+      integer IDOT
+#ifdef OSI
+      integer IERB
+#else
+      integer*8 IERB
+#endif
       LOGICAL OK
 
 #ifdef OSI
@@ -811,13 +817,13 @@ C The file name is limited to ISTRW characters.
         iquery=0
         cncl='cancel'
         iistrw=int(istrw)
-        CALL openaskcnclbox(PROMP1,PROMP2,cncl,IISTRW)
+        CALL openask2altbox(PROMP1,PROMP2,cncl,'browse',IISTRW)
         WORD144=' '
         CALL PHELPW(newnbhelp,IHW,IER)
         call dupphelp(dh)
         call updhelp(dh,newnbhelp,IHW)
         lmmod=mmod
-        CALL askcncldialog(FILEN,cncl,idef,iquery)
+        CALL ask2altdialog(FILEN,cncl,'browse',idef,iquery)
 
         if(lmmod.ne.mmod)mmod=lmmod  ! Restore mmod in case value lost.
 
@@ -841,6 +847,38 @@ C leading blanks.
           ELSE
             GOTO 20
           ENDIF
+        ELSEIF(idef.EQ.3)THEN
+
+C Browse: file browser showing files with the extension of the current
+C (or default) name, all files if there is none. Cancel returns here.
+          BEXT=' '
+          LN=max(1,lnblnk(LASTS))
+          if(LASTS(1:2).eq.'  ')LN=max(1,lnblnk(DSTR))
+          if(LASTS(1:2).eq.'  ')then
+            WORD144=DSTR(1:LN)
+          else
+            WORD144=LASTS(1:LN)
+          endif
+          IDOT=index(WORD144(1:LN),'.',.true.)
+          if(IDOT.gt.0.and.LN-IDOT.ge.1.and.LN-IDOT.le.5.and.
+     &       index(WORD144(IDOT:LN),'/').eq.0)BEXT=WORD144(IDOT:LN)
+          WORD144=' '
+          call xbrowsefile(WORD144,BEXT,IERB)
+          IF(IERB.EQ.0)THEN
+            if(lnblnk(WORD144).gt.int(ISTRW))then
+              call usrmsg('Selected path is too long for this entry:',
+     &          WORD144,'W')
+              GOTO 20
+            endif
+            FILEN=WORD144(1:lnblnk(WORD144))
+            call usrmsg(' ',' ','-')  ! clear lower display
+            IMFS=lastmenufont         ! reset to proportional font
+            ITFS=lasttextfont
+            IFS=lastbuttonfont
+            call userfonts(IFS,ITFS,IMFS)
+            RETURN
+          ENDIF
+          GOTO 20
         ELSEIF(idef.EQ.2)THEN
           IER=-3
           call usrmsg(' ',' ','-')  ! clear lower display
@@ -2030,7 +2068,8 @@ C If in terminal type 8, use dialogue box.
         call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
-        CALL openask2altbox(PROMP1,PROMP2,CMD,CMD2,ISTRW)
+        iistrw=int(istrw)
+        CALL openask2altbox(PROMP1,PROMP2,CMD,CMD2,IISTRW)
         WORD=' '
         CALL PHELPW(newnbhelp,IHW,IER)
         call dupphelp(dh)

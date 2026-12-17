@@ -796,6 +796,13 @@ C      end
 
 C File selection dialog box.
 
+      subroutine xbrowsefile(fret,ext,ier)
+      character*(*) fret,ext
+      integer ier
+      ier=-3
+      return
+      end
+
       subroutine xdialogfilebox(file_return,argc,argv)
       character*(*) file_return
 	    write(*,*) 'file_return-fc=', file_return

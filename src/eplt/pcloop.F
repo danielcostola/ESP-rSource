@@ -1776,6 +1776,9 @@ C    or type 10: senses relative humidity
       COMMON/CTLACTN/RINTGRL(MCF,2),DERIV(MCF)
       COMMON/DIGPID/PID(MCF,7)
       COMMON/PCLOP8/LASTOUT(MCF)
+C Implicit output: last applied and previous outputs, sensed value,
+C dSV/dQ estimate and time step of the last update, per loop.
+      COMMON/PCL01I/QRA(MCF),QRB(MCF),SVRA(MCF),SRL(MCF),NSRL(MCF)
 
 C Reversible heat pump common
       common/rev_HP_logic/rev_heat_pump(MPCOM)
@@ -2218,6 +2221,29 @@ C Cooling flux
 C Assign CDATA
        CDATA(IPCMP,IPCVR)=-QC
       ENDIF
+
+C Implicit output across plant iterations. When the sensor sees the
+C actuator within the time step (sensor on or downstream of the actuated
+C node) the plant iteration is a fixed-point loop with gain
+C G = (|QX-QM|/TRC) * dSV/dQ; for G > 1 it does not converge and the
+C output flips between its limits. Newton step from the output QRB that
+C produced the current sensed value: Q = QRB + (Qcalc - QRB)/(1+G), with
+C dSV/dQ estimated from successive iterations (about 0 when the sensor
+C does not see the actuator, leaving the output unchanged).
+      IF(NSRL(ICFP).NE.NSINCP.OR.ABS(SVCTL-SVRA(ICFP)).GT.1.E-6)THEN
+        IF(NSRL(ICFP).EQ.NSINCP)THEN
+          DQ=QRA(ICFP)-QRB(ICFP)
+          IF(ABS(DQ).GT.1.E-3*MAX(ABS(QX-QM),1.))
+     &      SRL(ICFP)=MAX(0.,(SVCTL-SVRA(ICFP))/DQ)
+        ENDIF
+        QRB(ICFP)=QRA(ICFP)
+        SVRA(ICFP)=SVCTL
+        NSRL(ICFP)=NSINCP
+      ENDIF
+      G=ABS(QX-QM)/MAX(TRC,1.E-3)*SRL(ICFP)
+      CDATA(IPCMP,IPCVR)=QRB(ICFP)+
+     &  (CDATA(IPCMP,IPCVR)-QRB(ICFP))/(1.+G)
+      QRA(ICFP)=CDATA(IPCMP,IPCVR)
 
 C Non-ideal actuator characteristics
       ipa4=ipan(icfp,4)

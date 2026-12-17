@@ -152,6 +152,8 @@ intialisation and graphics, using ww. The routines are :-
 #include <X11/Xatom.h>
 #include <X11/cursorfont.h>
 #include <X11/keysym.h>
+#include <dlfcn.h>
+#include <unistd.h>
 #ifndef MINGW
 #include <unistd.h>
 #include <sys/wait.h>
@@ -358,7 +360,17 @@ static char *fontmenu[] = {
                     "dialogs   : smaller     ",
                     "              : larger  ",
                     "reset to defaults       ",
+                    "GUI scale (next start)  ",
                     "dismiss                 ", 0 };
+static char *scalemenu[] = {"1.00         ",
+                    "1.25         ",
+                    "1.50         ",
+                    "1.75         ",
+                    "2.00         ",
+                    "2.50         ",
+                    "3.00         ",
+                    "auto-detect  ",
+                    "dismiss      ", 0 };
 
 /* general menu to appear in network graphics mode second mouse button */
 static char *netgm2menucd[] = { "functions: zoom IN  ",
@@ -408,21 +420,130 @@ static char font_0[80],font_1[80],font_2[80],font_3[80],font_4[80],font_5[80],fo
  * of 0.25 and never below 1. Applied to the start window size; with
  * ESP_GUI_SCALE also to the fonts (Xft already follows Xft.dpi). */
 static double gui_scale = 1.0;
-static int gui_scale_env = 0;
+static int gui_scale_env = 0;   /* 1: fonts get an explicit dpi (scale not from Xft.dpi) */
+
+/* ESP-r local settings file: $XDG_CONFIG_HOME/esp-r/settings, else
+   $HOME/.config/esp-r/settings. Lines "key value"; used for gui_scale. */
+static void settings_path(char *p, int n)
+{
+  char *x = getenv("XDG_CONFIG_HOME"), *h = getenv("HOME");
+  if (x != NULL && *x != '\0') snprintf(p, n, "%s/esp-r/settings", x);
+  else snprintf(p, n, "%s/.config/esp-r/settings", h ? h : ".");
+}
+static double settings_get_scale(void)
+{
+  char p[512], line[256], key[64]; double v = 0.0, t; FILE *f;
+  settings_path(p, sizeof(p));
+  if ((f = fopen(p, "r")) == NULL) return 0.0;
+  while (fgets(line, sizeof(line), f) != NULL)
+    if (sscanf(line, "%63s %lf", key, &t) == 2 && strcmp(key, "gui_scale") == 0) v = t;
+  fclose(f);
+  return (v >= 0.5 && v <= 4.0) ? v : 0.0;
+}
+/* Save gui_scale, keeping the other lines of the file. */
+static void settings_put_scale(double v, const char *how)
+{
+  char p[512], d[512], tmp[520], line[256], key[64]; FILE *f, *o; char *s;
+  settings_path(p, sizeof(p));
+  strncpy(d, p, sizeof(d)); d[sizeof(d)-1] = '\0';
+  if ((s = strrchr(d, '/')) != NULL) { *s = '\0';
+    if ((s = strrchr(d, '/')) != NULL) { *s = '\0'; mkdir(d, 0755); *s = '/'; }
+    mkdir(d, 0755); }
+  snprintf(tmp, sizeof(tmp), "%s.tmp", p);
+  if ((o = fopen(tmp, "w")) == NULL) return;
+  if ((f = fopen(p, "r")) != NULL) {
+    while (fgets(line, sizeof(line), f) != NULL)
+      if (!(sscanf(line, "%63s", key) == 1 && strcmp(key, "gui_scale") == 0)) fputs(line, o);
+    fclose(f);
+  }
+  if (v > 0.0) fprintf(o, "gui_scale %.2f   # %s\n", v, how);  /* v<=0: detect again */
+  fclose(o);
+  rename(tmp, p);
+}
+
+/* Monitor dpi from RandR (EDID physical size of the first connected output
+   with a mode). libXrandr is loaded at run time so it is not a build
+   dependency; the structures are the public RandR 1.2 ones. */
+typedef struct { unsigned long timestamp, configTimestamp; int ncrtc; unsigned long *crtcs;
+  int noutput; unsigned long *outputs; int nmode; void *modes; } esrr_res;
+typedef struct { unsigned long timestamp, crtc; char *name; int nameLen;
+  unsigned long mm_width, mm_height; unsigned short connection, subpixel_order; } esrr_out;
+typedef struct { unsigned long timestamp; int x, y; unsigned int width, height; } esrr_crtc;
+static double randr_dpi(Display *d)
+{
+  void *h = dlopen("libXrandr.so.2", RTLD_LAZY);
+  esrr_res *(*getres)(Display *, Window); esrr_out *(*getout)(Display *, esrr_res *, unsigned long);
+  esrr_crtc *(*getcrtc)(Display *, esrr_res *, unsigned long); void (*fr)(void *), (*fo)(void *), (*fc)(void *);
+  esrr_res *r; int i; double dpi = 0.0;
+  if (h == NULL) return 0.0;
+  getres = (esrr_res *(*)(Display *, Window)) dlsym(h, "XRRGetScreenResourcesCurrent");
+  getout = (esrr_out *(*)(Display *, esrr_res *, unsigned long)) dlsym(h, "XRRGetOutputInfo");
+  getcrtc = (esrr_crtc *(*)(Display *, esrr_res *, unsigned long)) dlsym(h, "XRRGetCrtcInfo");
+  fr = (void (*)(void *)) dlsym(h, "XRRFreeScreenResources");
+  fo = (void (*)(void *)) dlsym(h, "XRRFreeOutputInfo");
+  fc = (void (*)(void *)) dlsym(h, "XRRFreeCrtcInfo");
+  if (!getres || !getout || !getcrtc || !fr || !fo || !fc) { dlclose(h); return 0.0; }
+  r = getres(d, DefaultRootWindow(d));
+  for (i = 0; r != NULL && i < r->noutput && dpi == 0.0; i++) {
+    esrr_out *o = getout(d, r, r->outputs[i]);
+    if (o != NULL && o->connection == 0 && o->crtc != 0 && o->mm_height > 0) {
+      esrr_crtc *c = getcrtc(d, r, o->crtc);
+      if (c != NULL && c->height > 0) {
+        double v = c->height * 25.4 / o->mm_height;
+        if (v >= 50.0 && v <= 500.0) dpi = v;   /* reject missing or bogus EDID sizes */
+      }
+      if (c != NULL) fc(c);
+    }
+    if (o != NULL) fo(o);
+  }
+  if (r != NULL) fr(r);
+  dlclose(h);
+  return dpi;
+}
+
+/* Under WSL the X server (WSLg) reports 96 dpi: use the Windows display
+   scaling (AppliedDPI, 96 = 100%) through WSL interop. */
+static double wsl_dpi(void)
+{
+  FILE *f; char b[256]; double v = 0.0;
+  if ((f = fopen("/proc/version", "r")) == NULL) return 0.0;
+  b[0] = '\0'; if (fgets(b, sizeof(b), f) == NULL) b[0] = '\0'; fclose(f);
+  if (strstr(b, "icrosoft") == NULL) return 0.0;
+  f = popen("timeout 10 powershell.exe -NoProfile -Command \"(Get-ItemProperty "
+            "'HKCU:\\Control Panel\\Desktop\\WindowMetrics').AppliedDPI\" 2>/dev/null", "r");
+  if (f == NULL) return 0.0;
+  if (fgets(b, sizeof(b), f) != NULL) v = atof(b);
+  pclose(f);
+  return (v >= 72.0 && v <= 480.0) ? v : 0.0;
+}
+
+/* GUI scale: ESP_GUI_SCALE (session override) -> saved in the settings file
+   -> Xft.dpi (desktop) -> WSL Windows scaling -> monitor size (RandR/EDID)
+   -> X screen size -> 1. A detected value is saved, so detection runs once. Steps of 0.25. */
 static void set_gui_scale(Display *d)
 {
   char *e = getenv("ESP_GUI_SCALE"), *r;
   double v = 0.0;
-  int scr = DefaultScreen(d);
+  const char *how = "";
   if (e != NULL && *e != '\0') {
     v = atof(e);
     if (v >= 0.5 && v <= 4.0) { gui_scale = v; gui_scale_env = 1; return; }
   }
-  if ((r = XGetDefault(d,"Xft","dpi")) != NULL) v = atof(r);
-  if (v <= 0.0 && DisplayHeightMM(d,scr) > 0)
-    v = DisplayHeight(d,scr)*25.4/DisplayHeightMM(d,scr);
+  if ((v = settings_get_scale()) > 0.0) { gui_scale = v; gui_scale_env = 1; return; }
+  v = 0.0;
+  if ((r = XGetDefault(d,"Xft","dpi")) != NULL && atof(r) > 0.0) { v = atof(r); how = "detected: Xft.dpi"; }
+  else if ((v = wsl_dpi()) > 0.0) { how = "detected: Windows scaling (WSL)"; gui_scale_env = 1; }
+  else if ((v = randr_dpi(d)) > 0.0) { how = "detected: monitor size (RandR)"; gui_scale_env = 1; }
+  else if (DisplayHeightMM(d,DefaultScreen(d)) > 0) {    /* X server screen size */
+    v = DisplayHeight(d,DefaultScreen(d))*25.4/DisplayHeightMM(d,DefaultScreen(d));
+    how = "detected: X screen size";
+  }
+  if (v <= 0.0) return;                    /* nothing found: 1.0, not saved */
   v = (int)(v/96.0*4.0+0.5)/4.0;
-  if (v > 1.0) gui_scale = (v > 4.0) ? 4.0 : v;
+  if (v < 1.0) v = 1.0;
+  if (v > 4.0) v = 4.0;
+  gui_scale = v;
+  settings_put_scale(v, how);
 }
 static XftFont *esp_font_open(Display *d, char *f)
 {
@@ -873,6 +994,10 @@ if (xsh.width > DisplayWidth(theDisp,theScreen)-20) xsh.width = DisplayWidth(the
 xrt_width = xsh.width; xrt_height = xsh.height;  /* remember */
 xsh.x = START_ULX;
 xsh.y = START_ULY;
+if (xsh.x + xsh.width > DisplayWidth(theDisp,theScreen)-10) xsh.x = DisplayWidth(theDisp,theScreen)-10-xsh.width;
+if (xsh.y + xsh.height > DisplayHeight(theDisp,theScreen)-40) xsh.y = DisplayHeight(theDisp,theScreen)-40-xsh.height;
+if (xsh.x < 0) xsh.x = 0;
+if (xsh.y < 0) xsh.y = 0;
 
 /* create window */
   win = XCreateSimpleWindow(theDisp,DefaultRootWindow(theDisp),xsh.x,xsh.y,(unsigned int)xsh.width,(unsigned int)xsh.height,(unsigned int)bw,bd,gmodbg);
@@ -3248,7 +3373,18 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
            if(butn_fnt != new) butn_fnt = new;
            refreshenv_();
            break;
-         case 7:
+         case 7:  /* GUI scale for all ESP-r tools, saved in the settings file */
+           { static double sv[] = {1.0,1.25,1.5,1.75,2.0,2.5,3.0,0.0};
+             char m1[80], m2[80]; int c2 = -1;
+             epopup_("GUI scale",scalemenu,&iupx,&iupy,&c2);
+             if (c2 >= 0 && c2 <= 7) {
+               settings_put_scale(sv[c2], "set by user");
+               if (c2 == 7) snprintf(m1,sizeof(m1),"GUI scale will be detected at next start.");
+               else snprintf(m1,sizeof(m1),"GUI scale %.2f saved (now %.2f).",sv[c2],gui_scale);
+               snprintf(m2,sizeof(m2),"It applies to all ESP-r tools from their next start.");
+               msgbox_(m1,m2,(int)strlen(m1),(int)strlen(m2));
+             }
+           }
            break;
          default: break;
        }
@@ -5362,6 +5498,16 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   if( info.xOff > vfwm2 ) vfwm2= info.xOff + 2*f_width;  /* allow for a bit of space on right */
 //  fprintf(stderr,"ask2altdialog askmsg2 %s asklm2 %d vwfm2 %d f_width %d timesfw %d\n",askmsg2,asklm2,vfwm2,f_width,(asklm2 * f_width));
 
+
+// Define local drawable for Xft font.
+  draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
+/*
+ Find actual string length and truncate when printing to fit within box.
+*/
+  strncpy(sbuf,"                                                                                              ",96);
+  saved_font = current_font;
+  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+/* box positions with the button font (f_width) */
 /* alt box is between ok and askbx  */
   altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
 /* 2nd alt box is between ok and 1st alt  */
@@ -5372,15 +5518,6 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   qbox_left = msgbx.b_right - ((2 * 5) + (f_width * 4));
 /* defaults box is 1 box over and 2 char total to the right */
   dbox_left = msgbx.b_right - ((1 * 5) + (f_width * 2));
-
-// Define local drawable for Xft font.
-  draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
-/*
- Find actual string length and truncate when printing to fit within box.
-*/
-  strncpy(sbuf,"                                                                                              ",96);
-  saved_font = current_font;
-  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
   f_to_c_l(sstr,&f_len,&len); strncpy(sbuf,sstr,(unsigned int)len);
   f_to_c_l(alt,&a_len,&lm3);
   f_to_c_l(alt2,&b_len,&lm4);
@@ -5414,11 +5551,11 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
 /* debug fprintf(stderr,"askaltdialog: vis event %d\n",event.xvisibility.state); */
         if(event.xvisibility.state == 0 ) {
           refreshenv_();
-          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           xbox(msgbx,fg,white,BMCLEAR |BMEDGES);   /* draw dialogue box with edges  */
           XftDrawString8(draw, &xft_color,fst,asktprompt,msgbx.b_bottom - (f_height+8),(XftChar8 *) askmsg1,asklm1);
           XftDrawString8(draw, &xft_color,fst,asklprompt,msgbx.b_bottom - 3,(XftChar8 *) askmsg2,asklm2);
+          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');   /* after clearing msgbx */
+          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
           okbox("ok",2,3,&msgbx.b_bottom,&okbox_left,'-');
@@ -5435,7 +5572,7 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
         if(start_height != (unsigned int)wa.height || start_width != (unsigned int)wa.width) {	/* window resized so force update */
 /* debug  fprintf(stderr,"askaltdialog detected configure event\n"); */
           refreshenv_();
-          altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3)));
+          altbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
           altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
           alt2box_left = msgbx.b_right - ((4 * 5) + (f_width * (8 + asklm4)));
           alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
@@ -5492,11 +5629,11 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
           /* redraw the dialog */ 
 /* debug  fprintf(stderr,"Inside askdialog display x %d y %d\n",x,y);  */
           if (saved_font != current_font) winfnt_(&saved_font);
-          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           xbox(msgbx,fg,white,BMCLEAR |BMEDGES);   /* draw dialogue box with edges  */
           XftDrawString8(draw, &xft_color,fst,asktprompt,msgbx.b_bottom - (f_height+8),(XftChar8 *) askmsg1,asklm1);
           XftDrawString8(draw, &xft_color,fst,asklprompt,msgbx.b_bottom - 3,(XftChar8 *) askmsg2,asklm2);
+          altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');   /* after clearing msgbx */
+          alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
           okbox("ok",2,3,&msgbx.b_bottom,&okbox_left,'-');
@@ -10236,7 +10373,7 @@ void opensetup_()
  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
  setup_avail = 1;             /* tell the world that setup is available */
  l_setup = xrt_width - ((f_width * 10) + 3);
- if (dialogue_lines != 0) { b_setup = msgbx.b_top -24; } else { b_setup = xrt_height -34; }
+ if (dialogue_lines != 0) { b_setup = msgbx.b_top -(f_height+12); } else { b_setup = xrt_height -(f_height+22); }  /* just above licence box */
 
  bottom = b_setup; left = l_setup;
  doitbox(setup,"fonts  ",7,9,&saved_font,&box_fnt,&bottom,&left,"setup",'-');
