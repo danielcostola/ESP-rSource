@@ -9371,6 +9371,121 @@ int        len_title;
 /* ****************** auxulliary menu
   Used to test for mouse click in other portions of the screen.
 */
+/* ************** Select and copy text in the text feedback area ************* */
+/* First buffer line shown in the feedback box, as in disptext(). */
+static int fb_first_line(void)
+{
+  int jstart = scroll_index - tfb_line;
+  if (jstart < 1) jstart = 1;
+  return jstart;
+}
+
+/* Trimmed copy of feedback buffer line i into out (max 144 chars); returns length. */
+static int fb_line_text(int i, char *out)
+{
+  int len = 144, lm1 = 0;
+  strncpy(out, edisp_list[i], 144); out[144] = '\0';
+  f_to_c_l(out, &len, &lm1);
+  if (lm1 < 0) lm1 = 0;
+  out[lm1] = '\0';
+  return lm1;
+}
+
+/* Buffer line and character column at window position x,y (disp font active). */
+static void fb_pos(int x, int y, int *line, int *col)
+{
+  XGlyphInfo info;
+  char s[145];
+  int j, n, c;
+  j = (y - disp.b_top - 4) / (f_height + 1);
+  if (j < 0) j = 0;
+  *line = fb_first_line() + j;
+  if (*line > scroll_index) *line = scroll_index;
+  n = fb_line_text(*line, s);
+  for (c = 0; c < n; c++) {
+    XftTextExtents8(theDisp, fst, (XftChar8 *) s, c + 1, &info);
+    if (disp.b_left + 5 + info.xOff > x) break;
+  }
+  *col = c;
+}
+
+/* Redraw the feedback text with l0/c0 .. l1/c1 highlighted. */
+static void fb_draw_sel(int l0, int c0, int l1, int c1)
+{
+  XftDraw *draw;
+  XGlyphInfo info;
+  char s[145];
+  int i, n, a, b, xa, xb, iy, first = fb_first_line();
+  disptext();
+  if (l0 > l1 || (l0 == l1 && c0 >= c1)) return;
+  draw = XftDrawCreate(theDisp, win, theVisual, theCmap);
+  for (i = l0; i <= l1; i++) {
+    if (i < first || i > scroll_index) continue;
+    n = fb_line_text(i, s);
+    a = (i == l0) ? c0 : 0;  b = (i == l1) ? c1 : n;
+    if (b > n) b = n;
+    if (a >= b) continue;
+    XftTextExtents8(theDisp, fst, (XftChar8 *) s, a, &info); xa = disp.b_left + 5 + info.xOff;
+    XftTextExtents8(theDisp, fst, (XftChar8 *) s, b, &info); xb = disp.b_left + 5 + info.xOff;
+    if (xb > disp.b_right - 15) xb = disp.b_right - 15;
+    iy = disp.b_top + 1 + ((f_height + 1) * (i - first + 1));
+    XSetForeground(theDisp, theGC, gmenuhl);
+    XFillRectangle(theDisp, win, theGC, xa, iy - f_height + 2, (unsigned int) (xb - xa), (unsigned int) (f_height + 1));
+    XSetForeground(theDisp, theGC, fg);
+    XftDrawString8(draw, &xft_color, fst, xa, iy, (XftChar8 *) s + a, b - a);
+  }
+  XFlush(theDisp);
+  XftDrawDestroy(draw);
+}
+
+/* Press-drag-release in the feedback box highlights text and copies it to
+   CLIPBOARD and PRIMARY, one line per feedback line. Returns 1 if copied. */
+static int fb_select_copy(int x, int y)
+{
+  XEvent ev;
+  long int saved_font = current_font;
+  int l0, c0, l1, c1, sl, sc, el, ec, i, n, a, b, k = 0, dragging = 1;
+  char s[145], *buf;
+  if (disp_fnt != saved_font) winfnt_(&disp_fnt);
+  fb_pos(x, y, &l0, &c0); l1 = l0; c1 = c0;
+  while (dragging) {
+    XNextEvent(theDisp, &ev);
+    if (ev.type == MotionNotify || ev.type == ButtonRelease) {
+      int ex = (ev.type == MotionNotify) ? ev.xmotion.x : ev.xbutton.x;
+      int ey = (ev.type == MotionNotify) ? ev.xmotion.y : ev.xbutton.y;
+      if (ey < disp.b_top) ey = disp.b_top;
+      if (ey > disp.b_bottom - 2) ey = disp.b_bottom - 2;
+      fb_pos(ex, ey, &l1, &c1);
+      if (l1 < l0 || (l1 == l0 && c1 < c0)) fb_draw_sel(l1, c1, l0, c0);
+      else fb_draw_sel(l0, c0, l1, c1);
+      if (ev.type == ButtonRelease) dragging = 0;
+    }
+  }
+  if (l1 < l0 || (l1 == l0 && c1 < c0)) { sl = l1; sc = c1; el = l0; ec = c0; }
+  else { sl = l0; sc = c0; el = l1; ec = c1; }
+  if (sl == el && sc >= ec) {            /* plain click: nothing selected */
+    disptext();
+    if (disp_fnt != saved_font) winfnt_(&saved_font);
+    return 0;
+  }
+  buf = (char *) malloc((size_t) (el - sl + 1) * 146 + 1);
+  if (buf == NULL) k = -1;
+  else {
+    for (i = sl; i <= el; i++) {
+      n = fb_line_text(i, s);
+      a = (i == sl) ? sc : 0;  b = (i == el) ? ec : n;
+      if (b > n) b = n;
+      if (a < b) { memcpy(buf + k, s + a, (size_t) (b - a)); k += b - a; }
+      if (i < el) buf[k++] = '\n';
+    }
+    buf[k] = '\0';
+    edit_copy(buf, k);
+    free(buf);
+  }
+  if (disp_fnt != saved_font) winfnt_(&saved_font);
+  return (k >= 0);
+}
+
 int aux_menu(event)  XEvent *event; {
 
   XftDraw *draw;
@@ -9756,6 +9871,12 @@ point*/
             disptext();
         }
         but_rlse = 2;    /* signal change in image as well as mouse  */
+        return (but_rlse);
+      } else if (disp_opened && xboxinside(disp,x,y)) {
+
+/* drag in the text feedback area: select text and copy it */
+        fb_select_copy(x,y);
+        but_rlse = 2;
         return (but_rlse);
       } else if (xboxinside(scrollv,x,y)) {
         if (xboxinside(scrollbarv,x,y)) {
