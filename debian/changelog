@@ -1,0 +1,6 @@
+esp-r (13.3.18+git20261217-1) UNRELEASED; urgency=medium
+
+  * Initial packaging (data in /usr/share/esp-r, executables in
+    /usr/lib/esp-r/bin, /usr/bin/esp-r wrapper).
+
+ -- ESP-r packaging (to be set) <TODO@example.org>  Thu, 17 Dec 2026 12:00:00 +0000

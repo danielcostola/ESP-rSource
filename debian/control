@@ -1,0 +1,27 @@
+Source: esp-r
+Section: science
+Priority: optional
+Maintainer: ESP-r packaging (to be set) <TODO@example.org>
+Build-Depends: debhelper-compat (= 13),
+               gfortran,
+               g++,
+               libx11-dev,
+               libxft-dev,
+               libxml2-dev,
+               libxslt1-dev,
+               libsqlite3-dev
+Standards-Version: 4.7.0
+Homepage: https://www.strath.ac.uk/research/energysystemsresearchunit/applications/esp-r/
+Rules-Requires-Root: no
+
+Package: esp-r
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm
+Description: integrated building performance simulation (ESP-r)
+ ESP-r models the thermal, visual, acoustic and energy performance of
+ buildings, with air flow networks, plant and control systems, CFD,
+ electrical networks and renewable energy components.
+ .
+ This package installs the ESP-r tools (prj, bps, res, clm and the
+ other modules) with their databases, climate files and training
+ models. Start it with "esp-r" (project manager) or "esp-r <module>".
