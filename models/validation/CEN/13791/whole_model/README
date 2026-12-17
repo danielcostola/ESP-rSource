@@ -27,3 +27,14 @@ Tables 15 a and b all columns titled 'direct' - surely a mistake.
 
 Changed infiltration rates to account for lower air capacity in standard 
 (compared to ESP-r default value).
+
+---------------------------------------
+2026 NOTES
+
+The prebuilt 'glazing' binary (no source) was replaced by glazing_optics.py,
+which derives the solar optics in ../databases/WM.opt from ISO 13791:2012
+Table 15 (pane t 0.84 r 0.08; external shade t 0.2 r 0.5) with multiple
+reflections between layers. It reproduces transmittance, reflectance and
+layer absorptances of SG_CEN_shd and DG_CEN_shd (DG inner pane 0.0145,
+0.014 in WM.opt). The total 'sol absor' values in WM.opt (0.341, 0.321)
+look swapped between the two windows (computed 0.322, 0.342).
