@@ -26,3 +26,11 @@ Clean-chroot build (needs root):
 
   sudo pbuilder create
   sudo pbuilder build ../esp-r_*.dsc     # after a source build (debuild -S)
+
+Install / upgrade / remove test (needs root):
+
+  sudo piuparts ../esp-r_*.deb
+
+No maintainer scripts (preinst/postinst/prerm/postrm) are needed: the
+package installs files only (no services, users or configuration to
+migrate).
