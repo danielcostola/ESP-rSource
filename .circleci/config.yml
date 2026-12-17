@@ -1,5 +1,7 @@
 # ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
-# Runs only for pushes to the branch "homologation".
+# Runs for every pushed branch, so pull requests show the result before
+# merging (with "Only build pull requests" on in the CircleCI project
+# settings, branches without a PR and the default branch only).
 version: 2.1
 
 jobs:
@@ -49,7 +51,4 @@ jobs:
 workflows:
   homologation:
     jobs:
-      - homologation:
-          filters:
-            branches:
-              only: homologation
+      - homologation
