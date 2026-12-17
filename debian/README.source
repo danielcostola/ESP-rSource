@@ -1,0 +1,28 @@
+Building the ESP-r Debian package
+=================================
+
+Tools (once):
+
+  sudo apt install -y debhelper pbuilder lintian devscripts
+
+Build dependencies are listed in debian/control (gfortran, g++, X11/Xft,
+libxml2, libxslt, sqlite3 development packages).
+
+Build from a clean tree (no objects from an earlier build):
+
+  debuild -us -uc -b
+
+The package installs data in /usr/share/esp-r, executables in
+/usr/lib/esp-r/bin and the wrapper /usr/bin/esp-r (see esp-r(1)).
+Install passes Debian's hardening flags through ESP_EXTRA_FFLAGS,
+ESP_EXTRA_CFLAGS and ESP_EXTRA_LDFLAGS (debian/rules).
+
+Check:
+
+  lintian ../esp-r_*.deb
+  sudo apt install ./../esp-r_*.deb     # needs root
+
+Clean-chroot build (needs root):
+
+  sudo pbuilder create
+  sudo pbuilder build ../esp-r_*.dsc     # after a source build (debuild -S)
