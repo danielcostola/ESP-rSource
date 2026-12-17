@@ -3740,6 +3740,15 @@ void abcdboxs(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act
  truncate the input box. If there is only a " " in the second
  prompt then position askbx against the left side.
 */
+/* Keep the edit box right of the prompt text (widths vfwm1, vfwm2) */
+/* when the window is narrow; keep at least 10 characters of box. */
+static void fit_askbx(int vfwm1,int vfwm2){
+  int lab = (vfwm1 > vfwm2) ? vfwm1 : vfwm2;
+  if (askbx.b_left < (msgbx.b_left + 5 + lab)) askbx.b_left = msgbx.b_left + 5 + lab;
+  if (askbx.b_left > askbx.b_right - (10 * f_width)) askbx.b_left = askbx.b_right - (10 * f_width);
+  if (askbx.b_left < (msgbx.b_left + 5)) askbx.b_left = msgbx.b_left + 5;
+}
+
 void openaskbox_(msg1,msg2,asklen,len1,len2)
   char      *msg1,*msg2; /* character strings for each line */
   int  len1,len2; /* lengths as supplied by fortran */
@@ -3790,9 +3799,7 @@ void openaskbox_(msg1,msg2,asklen,len1,len2)
 /* Set askbx against ok box and truncate editing box if necessary. */
   askbx.b_right = okbox_left - 5;
   askbx.b_left = askbx.b_right -((*asklen+2) * f_width);
-  if (askbx.b_left < (msgbx.b_left + 5)) {
-       askbx.b_left = msgbx.b_left + 5;
-  }
+  fit_askbx(vfwm1,vfwm2);
 
 /* determine left edge of prompt texts */
   lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -3886,9 +3893,7 @@ void openaskaltbox_(msg1,msg2,alt,asklen,len1,len2,len3)
 /* Set askbx against ok box and truncate editing box if necessary. */
   askbx.b_right = altbox_left - 5;
   askbx.b_left = askbx.b_right -((*asklen+2) * f_width);
-  if (askbx.b_left < (msgbx.b_left + 5)) {
-       askbx.b_left = msgbx.b_left + 5;
-  }
+  fit_askbx(vfwm1,vfwm2);
 
 /* determine left edge of prompt text */
   lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -3985,9 +3990,7 @@ void openaskcnclbox_(msg1,msg2,cncl,asklen,len1,len2,len3)
 /* Set askbx against ok box and truncate editing box if necessary. */
   askbx.b_right = okbox_left - 5;
   askbx.b_left = askbx.b_right -((*asklen+2) * f_width);
-  if (askbx.b_left < (msgbx.b_left + 5)) {
-       askbx.b_left = msgbx.b_left + 5;
-  }
+  fit_askbx(vfwm1,vfwm2);
 
 /* determine left edge of prompt text */
   lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -4026,6 +4029,25 @@ void openaskcnclbox_(msg1,msg2,cncl,asklen,len1,len2,len3)
  truncate the input box. If there is only a " " in the second
  prompt then position askbx against the left side.
 */
+/* Width in pixels of an alt/ok/?/d button, same rule as altbox(). */
+static int btn_w(char *msg,int lm,int asklen){
+  XGlyphInfo info; int v;
+  XftTextExtents8(theDisp,fst,(XftChar8 *) msg,lm,&info);
+  v = info.xOff + ((asklen - lm) * f_width);
+  if ((asklen * f_width) > v) v = asklen * f_width;
+  return v;
+}
+
+/* Place buttons ok ? d alt alt2 right to left from their drawn widths. */
+static void place_2alt(char *alt,int lm3,char *alt2,int lm4,
+  int *okl,int *ql,int *dl,int *al,int *a2l){
+  *a2l = msgbx.b_right - 5 - btn_w(alt2,lm4,lm4+1);
+  *al  = *a2l - 5 - btn_w(alt,lm3,lm3+1);
+  *dl  = *al - 5 - btn_w("d",1,2);
+  *ql  = *dl - 5 - btn_w("?",1,2);
+  *okl = *ql - 5 - btn_w("ok",2,3);
+}
+
 void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
   char      *msg1,*msg2,*alt,*alt2; /* character strings for each line and action messages*/
   int  len1,len2,len3,len4; /* lengths as supplied by fortran */
@@ -4077,20 +4099,14 @@ void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
 // Define local drawable for Xft font.
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
 
-  altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + lm3 + lm4)));
 /* buttons: ok ? d alt alt2 (as ok ? d cancel), alt2 on the far right */
-  alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + lm4)));
-/* ok, query and defaults boxes left of the two alternative boxes */
-  okbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + lm3 + lm4)));
-  qbox_left = msgbx.b_right - ((4 * 5) + (f_width * (6 + lm3 + lm4)));
-  dbox_left = msgbx.b_right - ((3 * 5) + (f_width * (4 + lm3 + lm4)));
+  place_2alt(alt,lm3,alt2,lm4,&okbox_left,&qbox_left,&dbox_left,&altbox_left,&alt2box_left);
 
-/* Set askbx against ok box and truncate editing box if necessary. */
+/* Set askbx against ok box and truncate editing box if necessary, */
+/* keeping the prompt text left of it. */
   askbx.b_right = okbox_left - 5;
   askbx.b_left = askbx.b_right -((*asklen+2) * f_width);
-  if (askbx.b_left < (msgbx.b_left + 5)) {
-       askbx.b_left = msgbx.b_left + 5;
-  }
+  fit_askbx(vfwm1,vfwm2);
 
 /* determine left edge of prompt text */
   lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -4916,9 +4932,7 @@ void askdialog_(sstr,id,iq,f_len)
           askbx.b_left = askbx.b_right -((ask_len+2) * f_width);
           askbx.b_top = msgbx.b_bottom - (initial_f_height + 6);  /* use initial font height */
           askbx.b_bottom = msgbx.b_bottom -2;
-          if (askbx.b_left < (msgbx.b_left + 5)) {
-            askbx.b_left = msgbx.b_left + 5;
-          }
+          fit_askbx(vfwm1,vfwm2);
 
           /* Determine new left edge of prompt text. */
           lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -5138,9 +5152,7 @@ void askaltdialog_(sstr,alt,id,iq,f_len,a_len)
           askbx.b_left = askbx.b_right -((ask_len+2) * f_width);
           askbx.b_top = msgbx.b_bottom - (initial_f_height + 6);  /* use initial font height */
           askbx.b_bottom = msgbx.b_bottom -2;
-          if (askbx.b_left < (msgbx.b_left + 5)) {
-            askbx.b_left = msgbx.b_left + 5;
-          }
+          fit_askbx(vfwm1,vfwm2);
 
           /* Determine new left edge of prompt text. */
           lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -5365,9 +5377,7 @@ void askcncldialog_(sstr,cncl,id,iq,f_len,a_len)
           askbx.b_left = askbx.b_right -((ask_len+2) * f_width);
           askbx.b_top = msgbx.b_bottom - (initial_f_height + 6);  /* use initial font height */
           askbx.b_bottom = msgbx.b_bottom -2;
-          if (askbx.b_left < (msgbx.b_left + 5)) {
-            askbx.b_left = msgbx.b_left + 5;
-          }
+          fit_askbx(vfwm1,vfwm2);
 
           /* Determine new left edge of prompt text. */
           lprompt = askbx.b_left - vfwm2;    /* lower prompt left */
@@ -5516,16 +5526,11 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   if (saved_font != butn_fnt) winfnt_(&butn_fnt);
 /* box positions with the button font (f_width) */
 /* alt box is between ok and askbx  */
-  altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + asklm3 + asklm4)));
-/* buttons: ok ? d alt alt2 (as ok ? d cancel), alt2 on the far right */
-  alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + asklm4)));
-/* ok, query and defaults boxes left of the two alternative boxes */
-  okbox_left = msgbx.b_right - ((5 * 5) + (f_width * (9 + asklm3 + asklm4)));
-  qbox_left = msgbx.b_right - ((4 * 5) + (f_width * (6 + asklm3 + asklm4)));
-  dbox_left = msgbx.b_right - ((3 * 5) + (f_width * (4 + asklm3 + asklm4)));
   f_to_c_l(sstr,&f_len,&len); strncpy(sbuf,sstr,(unsigned int)len);
   f_to_c_l(alt,&a_len,&lm3);
   f_to_c_l(alt2,&b_len,&lm4);
+/* buttons: ok ? d alt alt2 (as ok ? d cancel), alt2 on the far right */
+  place_2alt(alt,asklm3,alt2,asklm4,&okbox_left,&qbox_left,&dbox_left,&altbox_left,&alt2box_left);
 
   b_width = WIDTH(askbx);
   fitchars = ((b_width - f_width) / f_width);
@@ -5577,9 +5582,8 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
         if(start_height != (unsigned int)wa.height || start_width != (unsigned int)wa.width) {	/* window resized so force update */
 /* debug  fprintf(stderr,"askaltdialog detected configure event\n"); */
           refreshenv_();
-          altbox_left = msgbx.b_right - ((2 * 5) + (f_width * (2 + asklm3 + asklm4)));
+          place_2alt(alt,asklm3,alt2,asklm4,&okbox_left,&qbox_left,&dbox_left,&altbox_left,&alt2box_left);
           altbox(alt,asklm3,asklm3+1,&msgbx.b_bottom,&altbox_left,'-');
-          alt2box_left = msgbx.b_right - ((1 * 5) + (f_width * (1 + asklm4)));
           alt2box(alt2,asklm4,asklm4+1,&msgbx.b_bottom,&alt2box_left,'-');
           qbox_("?",1,2,&msgbx.b_bottom,&qbox_left,'-');
           dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
