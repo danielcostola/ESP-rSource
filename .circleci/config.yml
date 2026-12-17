@@ -1,7 +1,7 @@
 # ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
-# Runs for pushes to "dev" and "homologation". "dev" is the head of the
-# dev -> homologation pull request, so the result shows on that PR before
-# it is merged; the run on "homologation" checks the merged result.
+# Runs only for a pull request from "dev" into "homologation", before it is
+# merged (result shown on the PR). Needs the CircleCI GitHub App integration
+# and a GitHub trigger "PR opened or pushed to" in Project Settings.
 version: 2.1
 
 jobs:
@@ -50,10 +50,6 @@ jobs:
 
 workflows:
   homologation:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
-      - homologation:
-          filters:
-            branches:
-              only:
-                - dev
-                - homologation
+      - homologation
