@@ -680,10 +680,10 @@ char *msg;                /* window heading      */
   theDisp = XOpenDisplay (0);
   XSetIOErrorHandler(esp_x_closed);  /* window closed: quiet exit */
 /* Open the display using the $DISPLAY env variable */
-//if((theDisp = XOpenDisplay(NULL))==NULL) {
-//  fprintf(stderr,"Can not open %s\n",XDisplayName(NULL));
-//  exit(1);
-//}
+  if (theDisp == NULL) {
+    fprintf(stderr,"ESP-r: cannot open display %s (graphic mode needs X11; use -mode text).\n",XDisplayName(NULL));
+    exit(1);
+  }
 
 /* get structure of the current visual */
 theScreen = DefaultScreen(theDisp);
