@@ -83,6 +83,7 @@ if [ $# -ne 0 ]; then
         --debug)        debugging=yes; clean=no;   shift;;
         -d) shift;      DESTdir=$1; input="yes";
                         ESPdir=$DESTdir;           shift;;
+        --destdir) shift; STAGEdir=$1; input="yes"; shift;;
         --force)        preserve_espr_dir="no";    shift;;
         --no_training | --no-training)
                         install_training="no";     shift;;
@@ -207,6 +208,11 @@ if [ $help -eq 1 ]; then
   echo "    -d <PATH>, --destination <PATH>"
   echo "           Install ESP-r components in directory PATH"
   echo "           (default is ${DESTdir})."
+  echo " "
+  echo "    --destdir <DIR>"
+  echo "           Staged install for packaging: files are written to"
+  echo "           DIR/PATH but ESP-r refers to PATH (e.g. --destdir"
+  echo "           debian/esp-r -d /usr/share/esp-r)."
   echo " "
   echo "    --debug"
   echo "           Include debugging symbols in ESP-r binaries"
@@ -1235,6 +1241,15 @@ if [ "$enable_cosim" == "yes" ] && [ "$platform" == "mingw" ]; then
    EXE=".dll"
 fi
 
+# Staged install (--destdir): write to STAGEdir/PATH; compiled-in and
+# written paths refer to PATH (RUNdir).
+RUNdir=`echo "$DESTdir" | sed "s/\/$//"`
+if [ -n "${STAGEdir}" ]; then
+  STAGEdir=`echo "$STAGEdir" | sed "s/\/$//"`
+  DESTdir="${STAGEdir}${RUNdir}"; ESPdir=$DESTdir
+  mkdir -p `dirname "${DESTdir}"`
+fi
+
 # Create ESP-r installation directory tree.
 create_espr_dir="no"
 # Does top-level installation directory exist?
@@ -1434,7 +1449,7 @@ fi
   echo "c this is where esp-r is installed" 	> ${SRCdir}/include/espinstalldir.h
   echo "       character instpath*60" 		>> ${SRCdir}/include/espinstalldir.h
   echo "       instpath = " 			>> ${SRCdir}/include/espinstalldir.h
-  echo "     & '${ESPdir}'" 			>> ${SRCdir}/include/espinstalldir.h
+  echo "     & '${RUNdir}'" 			>> ${SRCdir}/include/espinstalldir.h
 
 # Initiate make.
 if [ "${make_msg_file}" = "" ]; then
@@ -2118,8 +2133,15 @@ if [ "$install_exes" = "yes" ]; then
   fi
 
 # Temporary.
-  ln -sf ${ESPdir}/bin/mrt ${ESPdir}/bin/vwf
+  ln -sf mrt ${ESPdir}/bin/vwf
   cp -r ${HOMEdir}/modish ${DESTdir}/bin
+fi
+
+# Staged install: text files written with the staging path refer to RUNdir.
+if [ -n "${STAGEdir}" ] && [ -d "${ESPdir}" ]; then
+  grep -rlI -F "${ESPdir}" "${ESPdir}" | while read -r f; do
+    sed -i "s|${ESPdir}|${RUNdir}|g" "$f"
+  done
 fi
 
 if [ "$third_party" = "yes" ]; then
