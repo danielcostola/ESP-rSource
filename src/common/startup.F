@@ -86,7 +86,8 @@ C Declare  calling parameter types
       real, intent(out)     ::  data1,data2,data3
       character(144), intent(out)  :: inf, inf2
       character(16), intent(out)   :: zone,act
-      character(96), intent(out)   :: actf,ascif
+      character(96), intent(out)   :: actf
+      character(144), intent(out)  :: ascif
       character(12), intent(out)   :: aut,aim
       character(4), intent(out)    :: browse
       character(30), intent(out)    :: sps
@@ -677,7 +678,8 @@ C Declare  calling parameter types
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -703,7 +705,8 @@ C Declare  calling parameter types
       integer :: module, iverb, ikey
       real ::  data1,data2,data3
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -735,7 +738,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aim
       character(4) :: browse
       character(30) :: sps
@@ -758,7 +761,7 @@ C Declare  calling parameter types
       character(144), intent(inout)  :: inf
       character(16), intent(inout) :: act
       character(12), intent(inout) :: aut
-      character(96), intent(inout) :: ascif
+      character(144), intent(inout) :: ascif
 
 C Local variables for GetCommandLineArguments.
       integer :: module, iverb, ikey
@@ -796,7 +799,8 @@ C Declare  calling parameter types.
 C Local variables for GetCommandLineArguments.
       integer :: module
       character(144) :: inf2
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aim, aut
       character(4) :: browse
       character(30) :: sps
@@ -825,7 +829,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -852,7 +857,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -881,7 +887,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -913,7 +920,7 @@ C Local variables for GetCommandLineArguments.
       integer :: module, iverb, ikey
       real ::  data1,data2,data3
       character(144) :: inf2
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aut
       character(30) :: sps
 
@@ -944,7 +951,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aim
 
       module = CONST_PARSIM
@@ -973,7 +980,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
