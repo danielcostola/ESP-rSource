@@ -26,6 +26,65 @@ reanalysis solar data for the recent periods):
   SWE_Stockholm.Arlanda_TMYx.2009-2023        SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.2009-2023.epw
   USA_Baltimore.BWI_TMYx.2009-2023            USA_MD_Baltimore-Washington.Intl-Marshall.AP.724060_TMYx.2009-2023.epw
 
+Library files replaced (56; old file names in each climatelist help
+text). They replace IWEC and other files without a free licence:
+  ARE_Abu.Dhabi.Intl.AP_TMYx.2009-2023        ARE_AZ_Abu.Dhabi.Intl.AP.412170_TMYx.2009-2023.epw
+  AUS_Mascot.AP-Sydney.I_TMYx.2009-2023       AUS_NSW_Mascot.AP-Sydney.Intl.AP.947670_TMYx.2009-2023.epw
+  BEL_Brussels.Natl.AP_TMYx.2009-2023         BEL_BRU_Brussels.Natl.AP.064510_TMYx.2009-2023.epw
+  CHE_Geneva.Intl.AP_TMYx.2009-2023           CHE_GE_Geneva.Intl.AP.067000_TMYx.2009-2023.epw
+  CHL_Santiago-Pudahuel_TMYx.2009-2023        CHL_RM_Santiago-Pudahuel-Benitez.Intl.AP.855740_TMYx.2009-2023.epw
+  CHN_Guangzhou_TMYx.2009-2023                CHN_GD_Guangzhou.592870_TMYx.2009-2023.epw
+  CZE_Praha-Ruzyne.AP_TMYx.2009-2023          CZE_PM_Praha-Ruzyne.AP.115180_TMYx.2009-2023.epw
+  DEU_Hamburg-Schmidt.AP_TMYx.2009-2023       DEU_HH_Hamburg-Schmidt.AP.101470_TMYx.2009-2023.epw
+  DEU_Munich.AP_TMYx.2009-2023                DEU_BY_Munich.AP.108700_TMYx.2009-2023.epw
+  DEU_Stuttgart.AP_TMYx.2009-2023             DEU_BW_Stuttgart.AP.107380_TMYx.2009-2023.epw
+  DNK_Copenhagen-Kastrup_TMYx.2009-2023       DNK_HS_Copenhagen-Kastrup.AP.061800_TMYx.2009-2023.epw
+  EGY_Aswan.Intl.AP_TMYx.2009-2023            EGY_AN_Aswan.Intl.AP.624140_TMYx.2009-2023.epw
+  EGY_Cairo.Intl.AP_TMYx.2009-2023            EGY_QH_Cairo.Intl.AP.623660_TMYx.2009-2023.epw
+  ESP_Madrid-Barajas-Sua_TMYx.2009-2023       ESP_MD_Madrid-Barajas-Suarez.AP.082210_TMYx.2009-2023.epw
+  FRA_Dijon-Bourgogne.AP_TMYx.2009-2023       FRA_BF_Dijon-Bourgogne.AP.072800_TMYx.2009-2023.epw
+  FRA_Lyon.St.Exupery.AP_TMYx.2009-2023       FRA_AR_Lyon.St.Exupery.AP.074810_TMYx.2009-2023.epw
+  FRA_Paris-Orly.AP_TMYx.2009-2023            FRA_IF_Paris-Orly.AP.071490_TMYx.2009-2023.epw
+  GBR_Aughton_TMYx.2011-2025                  GBR_ENG_Aughton.033220_TMYx.2011-2025.epw
+  GBR_Hemsby_TMYx.2011-2025                   GBR_ENG_Hemsby.034960_TMYx.2011-2025.epw
+  GBR_Oban_TMYx.2009-2023                     GBR_SCT_Oban.031140_TMYx.2009-2023.epw
+  HKG_Hong.Kong.Intl.AP_TMYx.2009-2023        HKG_HKI_Hong.Kong.Intl.AP.450070_TMYx.2009-2023.epw
+  IRL_Dublin.AP_TMYx.2009-2023                IRL_EM_Dublin.AP.039690_TMYx.2009-2023.epw
+  IRL_Malin.Head_TMYx.2009-2023               IRL_NW_Malin.Head.039800_TMYx.2009-2023.epw
+  ITA_Firenze-Peretola.A_TMYx.2009-2023       ITA_TC_Firenze-Peretola.AP.161700_TMYx.2009-2023.epw
+  ITA_Ghedi.AB_TMYx.2009-2023                 ITA_LM_Ghedi.AB.160880_TMYx.2009-2023.epw
+  ITA_NAS.Signoella_TMYx.2009-2023            ITA_SC_NAS.Signoella.164590_TMYx.2009-2023.epw
+  ITA_Pisa-Galileo.Galil_TMYx.2009-2023       ITA_TC_Pisa-Galileo.Galilei.AP.161580_TMYx.2009-2023.epw
+  ITA_Rome-Fiumicino-da_TMYx.2009-2023        ITA_LZ_Rome-Fiumicino-da.Vinci.AP.162420_TMYx.2009-2023.epw
+  ITA_Torino-Caselle.AP_TMYx.2009-2023        ITA_PM_Torino-Caselle.AP.160590_TMYx.2009-2023.epw
+  JEY_Jersey.AP_TMYx.2009-2023                JEY_JE_Jersey.AP.038950_TMYx.2009-2023.epw
+  JPN_Ibaraki.AP-Hyakuri_TMYx.2009-2023       JPN_IB_Ibaraki.AP-Hyakuri.AB.477150_TMYx.2009-2023.epw
+  JPN_Kagoshima_TMYx.2009-2023                JPN_KS_Kagoshima.478270_TMYx.2009-2023.epw
+  JPN_Osaka.Intl.AP_TMYx.2009-2023            JPN_OS_Osaka.Intl.AP.477710_TMYx.2009-2023.epw
+  JPN_Sapporo_TMYx.2009-2023                  JPN_HK_Sapporo.474120_TMYx.2009-2023.epw
+  KOR_Gangneung_TMYx.2009-2023                KOR_KW_Gangneung.471050_TMYx.2009-2023.epw
+  KOR_Gwangju_TMYx.2009-2023                  KOR_KJ_Gwangju.471560_TMYx.2009-2023.epw
+  KOR_Incheon.WS_TMYx.2009-2023               KOR_IN_Incheon.WS.471120_TMYx.2009-2023.epw
+  KOR_Seoul.WS_TMYx.2009-2023                 KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw
+  KOR_Suwon.WS_TMYx.2009-2023                 KOR_KG_Suwon.WS.471190_TMYx.2009-2023.epw
+  KOR_Ulsan_TMYx.2009-2023                    KOR_UL_Ulsan.471520_TMYx.2009-2023.epw
+  MEX_Cuidad.Mexico-Mexi_TMYx.2009-2023       MEX_CMX_Cuidad.Mexico-Mexico.City.Intl.AP-Juarez.Intl.AP.766793_TMYx.2009-2023.epw
+  NZL_Wellington.Intl.AP_TMYx.2009-2023       NZL_WGN_Wellington.Intl.AP.934360_TMYx.2009-2023.epw
+  PRT_Porto-Carneiro.AP_TMYx.2009-2023        PRT_NO_Porto-Carneiro.AP.085450_TMYx.2009-2023.epw
+  SGP_Singapore-Changi.I_TMYx.2009-2023       SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw
+  USA_Albuquerque.Intl.S_TMYx.2009-2023       USA_NM_Albuquerque.Intl.Sunport.723650_TMYx.2009-2023.epw
+  USA_Burlington.Intl.AP_TMYx.2009-2023       USA_VT_Burlington.Intl.AP.726170_TMYx.2009-2023.epw
+  USA_Chicago.OHare.Intl_TMYx.2009-2023       USA_IL_Chicago.OHare.Intl.AP.725300_TMYx.2009-2023.epw
+  USA_Duluth.Intl.AP-Dul_TMYx.2009-2023       USA_MN_Duluth.Intl.AP-Duluth.ANGB.727450_TMYx.2009-2023.epw
+  USA_El.Paso.Intl.AP_TMYx.2009-2023          USA_TX_El.Paso.Intl.AP.722700_TMYx.2009-2023.epw
+  USA_Fairbanks.Intl.AP_TMYx.2009-2023        USA_AK_Fairbanks.Intl.AP.702610_TMYx.2009-2023.epw
+  USA_Houston-Bush.Inter_TMYx.2009-2023       USA_TX_Houston-Bush.Intercontinental.AP.722430_TMYx.2009-2023.epw
+  USA_Lexington-Blue.Gra_TMYx.2009-2023       USA_KY_Lexington-Blue.Grass.AP.724220_TMYx.2009-2023.epw
+  USA_Memphis.Intl.AP_TMYx.2009-2023          USA_TN_Memphis.Intl.AP.723340_TMYx.2009-2023.epw
+  USA_Miami.Natl.Hurrica_TMYx.2009-2023       USA_FL_Miami.Natl.Hurricane.Center.722020_TMYx.2009-2023.epw
+  USA_Minneapolis-St.Pau_TMYx.2009-2023       USA_MN_Minneapolis-St.Paul.Intl.AP.726580_TMYx.2009-2023.epw
+  USA_Phoenix-Sky.Harbor_TMYx.2009-2023       USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMYx.2009-2023.epw
+
 Please cite:
   Lawrie, Linda K, Drury B Crawley. 2026. Development of Global Typical
   Meteorological Years (TMYx). https://climate.onebuilding.org
