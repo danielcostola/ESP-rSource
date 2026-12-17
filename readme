@@ -37,6 +37,23 @@ library combinations. The native (and preferred) environment
 is Linux. Instructions for configuring Ubuntu 18.04 LTS for
 ESP-r are available at the above download page.
 
+Ubuntu / Debian: all build dependencies and development tools in one
+command (keep this list up to date whenever a new dependency enters
+ESP-r, also in .circleci/config.yml and debian/control):
+
+  sudo apt install -y build-essential gfortran g++ libx11-dev \
+    libxft-dev libxml2-dev libxslt1-dev libsqlite3-dev x11-common \
+    csh xterm perl debhelper devscripts lintian pbuilder piuparts
+
+Or install them step by step, according to what you need:
+- to build ESP-r: build-essential gfortran g++ (compilers and make),
+  libx11-dev libxft-dev x11-common (graphic interface), libxml2-dev
+  libxslt1-dev (XML/CSV results), libsqlite3-dev (SQLite results);
+- to run ESP-r: csh (model scripts), xterm, perl (modish);
+- to build and check the Debian package: debhelper devscripts
+  (debuild), lintian (package checks), pbuilder (clean-chroot build),
+  piuparts (install/upgrade/remove test). See debian/README.source.
+
 5. OPTIONAL FEATURES
 
 By default, the ESP-r simulation engine (bps) creates a binary results
