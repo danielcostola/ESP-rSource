@@ -170,6 +170,10 @@ C      end
       return
       end
 
+      subroutine setaxisfnt(n)
+      return
+      end
+
       subroutine feedbox(menu_char,id_lines,igw,igh)
       return
       end

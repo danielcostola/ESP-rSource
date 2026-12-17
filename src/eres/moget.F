@@ -524,6 +524,14 @@ C Note: 60 is the maximum number of items associated with an anchor point.
       integer IAC        ! for user selection
       integer IOT,IWM    ! for radio buttons
       integer NITMS,INO  ! max items and current menu item
+      integer iaxfnt     ! graph axis font (-1 = as dialogs), see setaxisfnt
+      save iaxfnt
+      data iaxfnt/-1/
+#ifdef OSI
+      integer iaxf
+#else
+      integer*8 iaxf
+#endif
       integer IZLEN      ! length of ZSDESS
       integer ISLEN      ! length of SUFFIX
       integer ITLEN      ! length of ZSDES
@@ -784,7 +792,15 @@ C Setup menu items.
 
 C Set ILFLAG to define tabular labels
       if (MENUTYPE.eq.3) then
-        ITEM(27)='  - N/A -'
+        if(iaxfnt.lt.0)then
+          ITEM(27)='& axis font >> dialog  '
+        elseif(iaxfnt.le.3)then
+          write(ITEM(27),'(a,i0,a)') '& axis font >> mono ',
+     &      iaxfnt+8,'pt'
+        else
+          write(ITEM(27),'(a,i0,a)') '& axis font >> sans ',
+     &      iaxfnt+4,'pt'
+        endif
       else
         if(ILFLAG.eq.0)then
           ITEM(27)='& labels >> multiline  '
@@ -3730,9 +3746,19 @@ C Toggle time format and day separators.
 
       elseif(INO.EQ.27)then
 
-C Toggle headers.
+C Toggle headers (lists) or choose the graph axis font (graphs).
         if(MENUTYPE.eq.3) then
-          continue  ! nothing
+          helptopic='res_graph_axis_font'
+          call gethelptext(helpinsub,helptopic,nbhelp)
+          CALL EASKMBOX(' ','Graph axis font:','as dialogs','sans 8',
+     &      'sans 9','sans 10','sans 11','mono 9','mono 10','cancel',
+     &      iaf,nbhelp)
+          if(iaf.eq.1) iaxfnt=-1
+          if(iaf.ge.2.and.iaf.le.5) iaxfnt=iaf+2
+          if(iaf.eq.6) iaxfnt=1
+          if(iaf.eq.7) iaxfnt=2
+          iaxf=iaxfnt
+          call setaxisfnt(iaxf)
         else
           ILFLAG=ILFLAG+1
           if(ILFLAG.GT.2)ILFLAG=0
