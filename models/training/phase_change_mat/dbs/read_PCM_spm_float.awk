@@ -1,4 +1,4 @@
-#! /usr/local/bin/gawk -f
+#!/usr/bin/gawk -f
 ###! /usr/bin/gawk -f
 #
 # read_PCM_spm.awk - Read a special materials definition file with PCM

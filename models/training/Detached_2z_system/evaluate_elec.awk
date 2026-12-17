@@ -1,4 +1,4 @@
-#! /opt/local/bin/gawk -f
+#!/usr/bin/gawk -f
 ###! /usr/bin/gawk -f
 #
 # evaluate_elec.awk - Calculate electricity metrics from electric network data.

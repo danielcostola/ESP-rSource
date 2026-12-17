@@ -1,4 +1,4 @@
-#! /opt/local/bin/gawk -f
+#!/usr/bin/gawk -f
 ###! /usr/bin/gawk -f
 #
 # write_PCM_spm.awk - Write a special materials definition file with PCM

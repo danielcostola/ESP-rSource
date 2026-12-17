@@ -16,7 +16,7 @@ Rules-Requires-Root: no
 
 Package: esp-r
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm
+Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm, csh
 Description: integrated building performance simulation (ESP-r)
  ESP-r models the thermal, visual, acoustic and energy performance of
  buildings, with air flow networks, plant and control systems, CFD,

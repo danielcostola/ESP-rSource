@@ -1,0 +1,2 @@
+# ESP-r ASCII databases use the suffix .a (e.g. material.db3.a); they are not ar archives.
+esp-r: unpack-message-for-deb-data ar failed for *

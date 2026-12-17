@@ -1,4 +1,4 @@
-#! /opt/local/bin/gawk -f
+#!/usr/bin/gawk -f
 ###! /usr/bin/gawk -f
 #
 # This script takes a .csv file from h3k output and splits even / odd

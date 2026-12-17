@@ -20,6 +20,11 @@ override_dh_auto_install:
 	install -D -m 755 debian/esp-r.sh $(PKG)/usr/bin/esp-r
 	# prebuilt 32-bit binary without source (needs libg2c), not used by the model
 	rm -f $(PKG)$(DATA)/validation/CEN/13791/whole_model/glazing
+	# data: no macOS metadata; executable bit only on sh/csh scripts (prj runs
+	# model csh scripts); awk, python and R helpers are run via their interpreter
+	find $(PKG)$(DATA)/ \( -name .DS_Store -o -name '._*' \) -type f -exec rm -f {} +
+	find $(PKG)$(DATA)/ -type f -perm /111 | while read -r f; do \
+	  head -n1 "$$f" | grep -qa '^#!.*sh' || chmod a-x "$$f"; done
 
 override_dh_auto_clean:
 	find src -name '*.o' -delete -o -name '*.mod' -delete -o -name '*.a' -delete
