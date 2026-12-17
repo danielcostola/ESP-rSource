@@ -91,7 +91,7 @@ C Ask to overwrite flag.
       dimension ITEM(22)
       character LASCI*96,outs*124,outs248*248
       character PERST1*14,PERST2*44,PERST3*44,LCMDFL*144
-      character inf*144,ascif*96,pascif*96,llasci*144
+      character inf*144,ascif*144,pascif*144,llasci*144
       character pact*16,aut*12,paction*16
       character path*72,xfile*144,tg*1,delim*1
       character tab*1,fs*1,OUTSTR*124
