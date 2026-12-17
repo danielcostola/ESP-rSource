@@ -1,0 +1,22 @@
+Weather files from Climate.OneBuilding.org (TMYx)
+==================================================
+
+The following ESP-r weather files were converted (clm, EPW to ESP-r)
+from TMYx typical meteorological years published by Climate.OneBuilding
+(source data: NOAA NCEI Integrated Surface Database, with ERA5
+reanalysis solar data for the recent periods):
+
+  ESP-r file                                  source EPW
+  GBR_ENG_Cardinham-Bodmin.AF_TMYx.2011-2025  GBR_ENG_Cardinham-Bodmin.AF.038230_TMYx.2011-2025.epw
+  GBR_ENG_Leeds.Wea.Ctr_TMYx.2011-2025        GBR_ENG_Leeds.Wea.Ctr.033470_TMYx.2011-2025.epw
+  GBR_ENG_London-Heathrow_TMYx.2011-2025      GBR_ENG_London-Heathrow.Intl.AP.037720_TMYx.2011-2025.epw
+  GBR_NIR_Belfast.City.AP_TMYx.2011-2025      GBR_NIR_Belfast.City.AP.039240_TMYx.2011-2025.epw
+  GBR_SCT_Inverness.AP_TMYx.2011-2025         GBR_SCT_Inverness.AP.030590_TMYx.2011-2025.epw
+  GBR_SCT_Lerwick-Shetland_TMYx.2011-2025     GBR_SCT_Lerwick-Shetland.Islands.030050_TMYx.2011-2025.epw
+  GBR_WAL_Cardiff.AP_TMYx.2011-2025           GBR_WAL_Cardiff.AP.037150_TMYx.2011-2025.epw
+
+Please cite:
+  Lawrie, Linda K, Drury B Crawley. 2026. Development of Global Typical
+  Meteorological Years (TMYx). https://climate.onebuilding.org
+
+Add any further file taken from the site to this list.
