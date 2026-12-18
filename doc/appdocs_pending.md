@@ -16,9 +16,6 @@ Format: one heading per online page; one line per change:
 - (PR #78) "open existing" offers `exemplar`, `other`, `archived`; a short note on opening an archived model.
 - (PR #83) archive model: asks whether to keep shared databases or copy them into the model first.
 
-### Pages showing the graphic area (Features list)
-- (PR #84) images: the Features list is now "Features:" with "  - " entries, no boxes.
-
 ### Pages showing yes / no dialogs
 - (PR #81) images: yes / no / ? buttons have the same size, text centred.
 
