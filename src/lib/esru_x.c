@@ -10281,6 +10281,7 @@ point*/
 /* right mouse click */
 /* if view controls are present, enable pan until mouse is released */
         } else if (butid==3) {
+          int panned = 0;   /* right click without moving opens image control */
           if (azi_avail >=1) {
             x_old=x;
             y_old=y;
@@ -10295,6 +10296,7 @@ point*/
                   if (abs(idx)>10 || abs(idy)>10) {
                     chgpan_(&idx,&idy,&ifrlk);
                     x_old=x; y_old=y;
+                    panned = 1;
                   }
                   break;
                 case ButtonRelease:   /* button released so jump out of loop  */
@@ -10308,6 +10310,12 @@ point*/
                   break;
               }
             }
+          }
+          if (azi_avail >= 1 && !panned && wire_avail >= 1) {
+            saved_font = menu_fnt; bottom = disp.b_top; left = wire_left;
+            doitbox(wire,"image control",13,15,&saved_font,&box_fnt,&bottom,&left,"wire",'!');
+            XftDrawDestroy(draw);
+            return (0);
           }
           but_rlse=5;
 
