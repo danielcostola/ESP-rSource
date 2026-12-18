@@ -1070,6 +1070,45 @@ C Simulation toggles.
      &     '*sim-toggle ','bld-diffuse-shading enabled'
         endif
       endif
+      if ( bUserAvg ) then
+        if ( iUserAvg == 0 ) then
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-timestep-averaging enabled'
+        else
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-timestep-averaging disabled'
+        endif
+      endif
+      if ( bUserClmInt ) then
+        if ( iUserClmInt == 0 ) then
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','weather-interpolation enabled'
+        else
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','weather-interpolation disabled'
+        endif
+      endif
+      if ( bUserExtLW ) WRITE(IFCFG,'(2A,i2)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','ext-longwave-model ',iUserExtLW
+      if ( bUserTinit ) WRITE(IFCFG,'(2A,f7.2)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','bld-initial-temperature ',fUserTinit
+      if ( bUserPEqu ) WRITE(IFCFG,'(2A,i2)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','plt-equations ',iUserPEqu
+      if ( bUserPsMod ) WRITE(IFCFG,'(2A,i2)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','mfs-stack-pressure ',iUserPsMod
+      if ( bUserMSlv ) WRITE(IFCFG,'(2A,i2)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','mfs-solver ',iUserMSlv
+      if ( bUserMfTs ) then
+        if ( iUserMfTs == 0 ) then
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','mfs-timestep hour'
+        else
+          WRITE(IFCFG,'(2A)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','mfs-timestep zone'
+        endif
+      endif
+      if ( bUserMfTrc ) WRITE(IFCFG,'(2A,i3)',IOSTAT=IOS,ERR=2)
+     &     '*sim-toggle ','mfs-trace ',iUserMfTrc
 
 C Primary energy conversions.
       if(icfgv.lt.5.and.ipconv.eq.1)then

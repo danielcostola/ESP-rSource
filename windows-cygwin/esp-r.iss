@@ -1,5 +1,5 @@
 ; Inno Setup script for the ESP-r Windows installer (bundle from make_bundle.sh).
-; Build on Windows: iscc /DBundle=C:\path\esp-r-win /DAppVersion=13.3.18 windows\esp-r.iss
+; Build on Windows: iscc /DBundle=C:\path\esp-r-win /DAppVersion=13.3.18 windows-cygwin\esp-r.iss
 #ifndef AppVersion
   #define AppVersion "dev"
 #endif

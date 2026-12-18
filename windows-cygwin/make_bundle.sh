@@ -2,7 +2,7 @@
 # Build a minimal, self-contained Cygwin root with ESP-r and an X server,
 # ready for the Windows installer (esp-r.iss). Run inside Cygwin after
 #   ./Install --silent -d /opt/esp-r
-# Usage: windows/make_bundle.sh [/opt/esp-r] [output folder]
+# Usage: windows-cygwin/make_bundle.sh [/opt/esp-r] [output folder]
 # Layout (cygwin1.dll takes the folder above bin as its root "/"):
 #   bin/  (Cygwin also maps /usr/bin to it) cygwin1.dll, the DLLs ESP-r and XWin need, sh/bash, a few tools, XWin
 #   opt/esp-r/  the ESP-r installation       etc/, usr/share/  fonts and X data

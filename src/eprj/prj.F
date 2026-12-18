@@ -191,7 +191,7 @@ C for most topics.
 C      character outs248*248
       character path*72,exemplar*144
       character LAPROB*72
-      character ITEMS(28)*34
+      character ITEMS(29)*34
       character ltcmdfl*144
       character ctldoc*248,lctlf*72,ETEXT*82
       character tfile*72
@@ -1338,22 +1338,24 @@ C      ITRC=1  ! why reset this ?
       ITEMS(22)  =  ' ..... Miscellaneous .....'
       if(CFGOK)then
         ITEMS(23) = 'r save model'
-        ITEMS(24) = 's save model as'
+        ITEMS(24) = 's save cfg file as'
+        ITEMS(25) = 'u save whole model as'
       else
         ITEMS(23) = '  save model'
-        ITEMS(24) = '  save model as'
+        ITEMS(24) = '  save cfg file as'
+        ITEMS(25) = '  save whole model as'
       endif
       IF(ITRC.EQ.0)THEN
-        ITEMS(25) = 'v feedback >> silent'
+        ITEMS(26) = 'v feedback >> silent'
       ELSEIF(ITRC.EQ.1)THEN
-        ITEMS(25) = 'v feedback >> summary'
+        ITEMS(26) = 'v feedback >> summary'
       ELSEIF(ITRC.EQ.2)THEN
-        ITEMS(25) = 'v feedback >> detailed'
+        ITEMS(26) = 'v feedback >> detailed'
       ENDIF
-      ITEMS(26) =   '* preferences'
-      ITEMS(27) =   '? help'
-      ITEMS(28) =   '- quit module'
-      MITEM=28
+      ITEMS(27) =   '* preferences'
+      ITEMS(28) =   '? help'
+      ITEMS(29) =   '- quit module'
+      MITEM=29
 
 C If user has defined model and perhaps resized the display then
 C redraw the model image. If in registration mode do not attempt
@@ -1469,9 +1471,27 @@ C Open an exemplar or other existing model.
         helptopic='exemplar_or_other'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EASKMBOX(' ','Options:',
-     &    'exemplar','other','cancel',' ',' ',' ',' ',' ',IW,nbhelp)
-        if(iw.eq.3)then
+     &    'exemplar','other','archived','cancel',' ',' ',' ',' ',
+     &    IW,nbhelp)
+        if(iw.eq.4)then
           continue
+        elseif(iw.eq.3)then
+
+C Open an archived model (tar.gz made by `archive model`).
+          call OPENARCH(ltcmdfl,ier)
+          if(ier.eq.0)then
+            write(LCMDFL,'(a)') ltcmdfl(1:lnblnk(ltcmdfl))
+            call fdroot(ltcmdfl,path,LCFGF)
+            itisanexemplar=.false.
+            browse=.false.
+            confirm=.false.
+            ckpath=.true.
+            call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+            if(ier.eq.-3)ier=0
+            call mupdate(ier)
+          endif
+          ier=0
+          goto 3
         elseif(iw.eq.1)then
 
 C Scan exemplars file specified in the user's .esprc file (or from
@@ -1692,6 +1712,31 @@ C Export, if something other than registration or plant only.
 
 C Archive model facility.
       ELSEIF(INO.EQ.19)THEN
+
+C Archive the whole model folder as a tar.gz file.
+        if(CFGOK)then
+          call ARCHMODEL(ier)
+          ier=0
+        endif
+        goto 3
+
+C Save the whole model (all files and folders) in a new folder and
+C open the copy.
+      ELSEIF(INO.EQ.25)THEN
+        if(.not.CFGOK)goto 3
+        call SAVEWHOLE(LCFGF,ltcmdfl,ier)
+        if(ier.eq.0)then
+          write(LCMDFL,'(a)') ltcmdfl(1:lnblnk(ltcmdfl))
+          call fdroot(ltcmdfl,path,LCFGF)
+          itisanexemplar=.false.
+          browse=.false.
+          confirm=.false.
+          ckpath=.true.
+          call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+          if(ier.eq.-3)ier=0
+        endif
+        ier=0
+        goto 3
 
 C Project folders and files.
       ELSEIF(INO.EQ.21)THEN
@@ -6303,5 +6348,234 @@ C Set folder separator (fs) to \ or / as required.
 
 C Dummy subroutine.
       SUBROUTINE GRAAPH(IDRW1,IDRW2)
+      return
+      end
+
+C ******************** MODFOLD ********************
+C MODFOLD: from the current folder (the model's cfg folder) return the
+C model folder (mdir), its name (mname), the folder holding it (pdir)
+C and the cfg folder name (cname).
+      SUBROUTINE MODFOLD(mdir,mname,pdir,cname)
+      integer lnblnk  ! function definition
+      character*(*) mdir,mname,pdir,cname
+      character cwd*144
+      integer l,i
+      call usrdir(cwd)
+      l=lnblnk(cwd)
+      if(l.gt.1.and.cwd(l:l).eq.'/')l=l-1
+      i=index(cwd(1:l),'/',.true.)
+      cname=cwd(i+1:l)
+      mdir=cwd(1:max(1,i-1))
+      l=lnblnk(mdir)
+      i=index(mdir(1:l),'/',.true.)
+      mname=mdir(i+1:l)
+      pdir=mdir(1:max(1,i-1))
+      return
+      end
+
+C ******************** ARCHMODEL ********************
+C ARCHMODEL: archive the whole model folder (files and sub-folders as
+C they are on disk) as a .tar.gz file chosen by the user.
+      SUBROUTINE ARCHMODEL(ier)
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character mdir*144,mname*72,pdir*144,cname*32
+      character afile*144,dfile*144,doit*496,outs*248
+      logical XST
+      integer ier
+      ier=0
+      helpinsub='prj'
+      helptopic='archive_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      call MODFOLD(mdir,mname,pdir,cname)
+      write(dfile,'(4a)') pdir(1:lnblnk(pdir)),'/',
+     &  mname(1:lnblnk(mname)),'.tar.gz'
+      afile=dfile
+      CALL EASKF(afile,'Archive of the whole model folder',
+     &  '(tar.gz file)?',144,dfile,'archive file',IER,nbhelp)
+      if(ier.ne.0.or.afile(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      write(doit,'(7a)') 'tar -czf "',afile(1:lnblnk(afile)),
+     &  '" -C "',pdir(1:lnblnk(pdir)),'" "',mname(1:lnblnk(mname)),'"'
+      call runit(doit,'-')
+      INQUIRE(FILE=afile,EXIST=XST)
+      if(XST)then
+        write(outs,'(4a)') 'Model folder ',mname(1:lnblnk(mname)),
+     &    ' archived in ',afile(1:lnblnk(afile))
+        call edisp(iuout,outs)
+      else
+        call usrmsg('Could not create the archive',afile,'W')
+        ier=1
+      endif
+      return
+      end
+
+C ******************** OPENARCH ********************
+C OPENARCH: extract a model archive (.tar.gz from ARCHMODEL) into a
+C folder chosen by the user and return the full name of its cfg file.
+      SUBROUTINE OPENARCH(newcfg,ier)
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) newcfg
+      character afile*144,dest*144,doit*496,outs*248,line*144
+      character tlist*144,cwd*144,cfl(40)*144
+      logical XST
+      integer ier,iuf,ios,ncf,i
+      ier=0
+      newcfg=' '
+      helpinsub='prj'
+      helptopic='open_archived_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      afile=' '
+      CALL EASKF(afile,'Model archive','(tar.gz file)?',144,' ',
+     &  'archive file',IER,nbhelp)
+      if(ier.ne.0.or.afile(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      INQUIRE(FILE=afile,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Archive not found:',afile,'W')
+        ier=1
+        return
+      endif
+      call usrdir(cwd)
+      dest=cwd
+      CALL EASKS(dest,'Extract the model into folder',
+     &  '(the archive holds the model folder)?',96,cwd,
+     &  'destination folder',IER,nbhelp)
+      if(ier.ne.0.or.dest(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+
+C List the cfg files in the archive (model/cfg/x.cfg).
+      write(tlist,'(2a)') dest(1:lnblnk(dest)),'/.esp-r-archive-cfgs'
+      write(doit,'(5a)') 'tar -tzf "',afile(1:lnblnk(afile)),
+     &  '" | grep "^[^/]*/[^/]*/[^/]*\.cfg$" > "',
+     &  tlist(1:lnblnk(tlist)),'"'
+      call runit(doit,'-')
+      write(doit,'(5a)') 'tar -xzf "',afile(1:lnblnk(afile)),
+     &  '" -C "',dest(1:lnblnk(dest)),'"'
+      call runit(doit,'-')
+      iuf=99
+      line=' '
+      ncf=0
+      open(iuf,file=tlist,status='old',iostat=ios)
+      if(ios.eq.0)then
+   20   read(iuf,'(a)',iostat=ios) cfl(ncf+1)
+        if(ios.eq.0.and.ncf.lt.40)then
+          ncf=ncf+1
+          goto 20
+        endif
+        close(iuf,status='delete')
+      endif
+      if(ncf.gt.0)line=cfl(1)
+
+C Several cfg files: list them and ask which one to open.
+      if(ncf.gt.1)then
+        call edisp(iuout,'Model cfg files in the archive:')
+        do i=1,ncf
+          call edisp(iuout,cfl(i))
+        enddo
+        CALL EASKS(line,'Which cfg file (as listed) to open?',' ',
+     &    96,cfl(1),'cfg file in archive',IER,nbhelp)
+        if(line(1:2).eq.'  ')line=cfl(1)
+      endif
+      if(line(1:2).eq.'  ')then
+        call usrmsg('No model cfg file (model/cfg/*.cfg) found in',
+     &    afile,'W')
+        ier=1
+        return
+      endif
+      write(newcfg,'(3a)') dest(1:lnblnk(dest)),'/',line(1:lnblnk(line))
+      write(outs,'(2a)') 'Extracted, opening ',newcfg(1:lnblnk(newcfg))
+      call edisp(iuout,outs)
+      return
+      end
+
+C ******************** SAVEWHOLE ********************
+C SAVEWHOLE: copy the whole model folder (files and sub-folders) to a
+C new folder, optionally rename the cfg file of the copy, and return
+C the full name of the copy's cfg file (which is then opened).
+      SUBROUTINE SAVEWHOLE(oldcfg,newcfg,ier)
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) oldcfg,newcfg
+      character mdir*144,mname*72,pdir*144,cname*32
+      character ndir*144,dndir*144,ncfg*72,doit*496,outs*248
+      logical OK,XST
+      integer ier
+      ier=0
+      newcfg=' '
+      helpinsub='prj'
+      helptopic='save_whole_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      call MODFOLD(mdir,mname,pdir,cname)
+      write(outs,'(3a)') 'The whole model folder (',
+     &  mname(1:lnblnk(mname)),
+     &  ', all files and sub-folders) will be copied to a new folder.'
+      CALL EASKOK(outs,
+     &  'Then you can rename its cfg file. Proceed?',
+     &  OK,nbhelp)
+      if(.not.OK)then
+        ier=-3
+        return
+      endif
+      write(dndir,'(3a)') pdir(1:lnblnk(pdir)),'/',
+     &  mname(1:lnblnk(mname))//'_copy'
+   10 ndir=dndir
+      CALL EASKS(ndir,'New model folder (full path or name next to',
+     &  'the current model)?',96,dndir,'new model folder',IER,nbhelp)
+      if(ier.ne.0.or.ndir(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      if(index(ndir(1:lnblnk(ndir)),' ').gt.0)then
+        call usrmsg('Folder names cannot contain blank spaces.',
+     &    'Please re-enter.','W')
+        goto 10
+      endif
+      if(ndir(1:1).ne.'/')then
+        outs=ndir
+        write(ndir,'(3a)') pdir(1:lnblnk(pdir)),'/',outs(1:lnblnk(outs))
+      endif
+      INQUIRE(FILE=ndir,EXIST=XST)
+      if(XST)then
+        call usrmsg('This folder already exists, choose another:',
+     &    ndir,'W')
+        goto 10
+      endif
+      write(doit,'(5a)') 'cp -r "',mdir(1:lnblnk(mdir)),'" "',
+     &  ndir(1:lnblnk(ndir)),'"'
+      call runit(doit,'-')
+      write(outs,'(3a)') ndir(1:lnblnk(ndir)),'/',cname(1:lnblnk(cname))
+      INQUIRE(FILE=outs,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Could not copy the model to',ndir,'W')
+        ier=1
+        return
+      endif
+      ncfg=oldcfg
+      CALL EASKS(ncfg,'Name of the cfg file in the copy?',' ',72,
+     &  oldcfg,'copied configuration file',IER,nbhelp)
+      if(ier.ne.0.or.ncfg(1:2).eq.'  ')ncfg=oldcfg
+      if(ncfg.ne.oldcfg)then
+        write(doit,'(9a)') 'mv "',ndir(1:lnblnk(ndir)),'/',
+     &    cname(1:lnblnk(cname)),'/',oldcfg(1:lnblnk(oldcfg)),'" "',
+     &    ndir(1:lnblnk(ndir)),'/'//cname(1:lnblnk(cname))//'/'//
+     &    ncfg(1:lnblnk(ncfg))//'"'
+        call runit(doit,'-')
+      endif
+      write(newcfg,'(5a)') ndir(1:lnblnk(ndir)),'/',
+     &  cname(1:lnblnk(cname)),'/',ncfg(1:lnblnk(ncfg))
+      write(outs,'(2a)') 'Model copied; opening ',
+     &  newcfg(1:lnblnk(newcfg))
+      call edisp(iuout,outs)
       return
       end

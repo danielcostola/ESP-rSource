@@ -331,6 +331,7 @@ static char choice_type_list[10];
 static int choice_list_w[10]; 
 static int choice_width = 0;    /* current max choice character width */
 static int choice_boxes = 0;    /* current number of abcdef boxes */
+static int eqbox_w = 0;          /* common width of abcdef + ? boxes for short options (0 = per text) */
 
 static char cappl[5];	/* f77 application name */
 /* static char cfgroot[33];	f77 project root name    */
@@ -2888,6 +2889,7 @@ void qbox_(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   long int saved_font;
   int vfw;      /* pixels width for the box */
   int padding;  /* character difference between msglen and asklen */
+  int tx;       /* text offset from the left of the box */
 
   bottom = *b_bottom; left = *b_left;
   lm1=msglen; padding=(asklen - msglen);
@@ -2900,6 +2902,8 @@ void qbox_(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   if( info.xOff > vfw ) vfw= info.xOff + (padding * f_width);  /* impose requested additional space */
 //  fprintf(stderr,"qbox msg %s lm1 %d asklen %d vwf %d f_width %d asktimesfw %d\n",msg,lm1,asklen,vfw,f_width,(asklen * f_width));
   if( (asklen * f_width) > vfw ) vfw = asklen * f_width;
+  if (eqbox_w > 0) vfw = eqbox_w;
+  tx = (vfw - info.xOff) / 2; if (tx < 3) tx = 3;   /* centre the text */
 //  fprintf(stderr,"qbox new vfw is %d\n",vfw);
 
   querb.b_top = bottom - (f_height + 6);
@@ -2911,16 +2915,16 @@ void qbox_(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
   if(act == '-') {
     xbox(querb,fg,white,BMCLEAR |BMEDGES);   /* draw querry box with edges  */
-    XftDrawString8(draw, &xft_color,fst,querb.b_left+3,querb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,querb.b_left+tx,querb.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if(act == '!') {
     xbox(querb,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
     XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-    XftDrawString8(draw, &xft_color,fst,querb.b_left+3,querb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,querb.b_left+tx,querb.b_bottom-3,(XftChar8 *) msg,lm1);
     XFlush(theDisp);
     XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
     Timer(200);
     xbox(querb,fg,white, BMCLEAR | BMEDGES);             /* clear box */
-    XftDrawString8(draw, &xft_color,fst,querb.b_left+3,querb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,querb.b_left+tx,querb.b_bottom-3,(XftChar8 *) msg,lm1);
   }
   XFlush(theDisp);  /* added to force draw */
   XftDrawDestroy(draw);
@@ -3638,6 +3642,15 @@ void alt2box(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act)
   NOTE: expects boxes "a = b = c = d = e = f = g - h" to have been
   done in the calling function.
 */
+/* Left offset that centres text s (l chars, current font) in box bx. */
+static int box_tx(box bx, char *s, int l)
+{
+  XGlyphInfo i; int tx;
+  XftTextExtents8(theDisp,fst,(XftChar8 *) s,l,&i);
+  tx = ((bx.b_right - bx.b_left) - i.xOff) / 2;
+  return (tx < 3) ? 3 : tx;
+}
+
 void abcdboxs(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
 /* where:  msg is the text in box,
  *         msglen,asklen character width of the text and input box,
@@ -3651,6 +3664,7 @@ void abcdboxs(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act
   long int saved_font;
   int vfw;      /* pixels width for the box */
   int padding;  /* character difference between msglen and asklen */
+  int tx;       /* text offset from the left of the box */
 
   bottom = *b_bottom; left = *b_left;
   lm1=msglen;  padding=(asklen - msglen);
@@ -3663,6 +3677,8 @@ void abcdboxs(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act
   if( info.xOff > vfw ) vfw= info.xOff + (padding * f_width);  /* impose requested additional space */
 //  fprintf(stderr,"abcdboxs msg %s lm1 %d asklen %d vwf %d f_width %d asktimesfw %d\n",msg,lm1,asklen,vfw,f_width,(asklen * f_width));
   if( (asklen * f_width) > vfw ) vfw = asklen * f_width;
+  if (eqbox_w > 0) vfw = eqbox_w;
+  tx = (vfw - info.xOff) / 2; if (tx < 3) tx = 3;   /* centre the text */
 //  fprintf(stderr,"abcdboxs new vfw is %d\n",vfw);
 
 // Define local drawable for Xft font.
@@ -3674,56 +3690,56 @@ void abcdboxs(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act
     a.b_left = left;
     a.b_right = a.b_left + vfw;
     xbox(a,fg,white,BMCLEAR |BMEDGES);   /* draw a box with edges  */
-    XftDrawString8(draw, &xft_color,fst,a.b_left+3,a.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,a.b_left+tx,a.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'b') {
     b.b_top = bottom - (f_height + 6);
     b.b_bottom = bottom -2;
     b.b_left = left;
     b.b_right = b.b_left + vfw;
     xbox(b,fg,white,BMCLEAR |BMEDGES);   /* draw b box with edges  */
-    XftDrawString8(draw, &xft_color,fst,b.b_left+3,b.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,b.b_left+tx,b.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'c') {
     c.b_top = bottom - (f_height + 6);
     c.b_bottom = bottom -2;
     c.b_left = left;
     c.b_right = c.b_left + vfw;
     xbox(c,fg,white,BMCLEAR |BMEDGES);   /* draw c box with edges  */
-    XftDrawString8(draw, &xft_color,fst,c.b_left+3,c.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,c.b_left+tx,c.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'd') {
     d.b_top = bottom - (f_height + 6);
     d.b_bottom = bottom -2;
     d.b_left = left;
     d.b_right = d.b_left + vfw;
     xbox(d,fg,white,BMCLEAR |BMEDGES);   /* draw d box with edges  */
-    XftDrawString8(draw, &xft_color,fst,d.b_left+3,d.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,d.b_left+tx,d.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'e') {
     e.b_top = bottom - (f_height + 6);
     e.b_bottom = bottom -2;
     e.b_left = left;
     e.b_right = e.b_left + vfw;
     xbox(e,fg,white,BMCLEAR |BMEDGES);   /* draw e box with edges  */
-    XftDrawString8(draw, &xft_color,fst,e.b_left+3,e.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,e.b_left+tx,e.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'f') {
     f.b_top = bottom - (f_height + 6);
     f.b_bottom = bottom -2;
     f.b_left = left;
     f.b_right = f.b_left + vfw;
     xbox(f,fg,white,BMCLEAR |BMEDGES);   /* draw f box with edges  */
-    XftDrawString8(draw, &xft_color,fst,f.b_left+3,f.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,f.b_left+tx,f.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'g') {
     g.b_top = bottom - (f_height + 6);
     g.b_bottom = bottom -2;
     g.b_left = left;
     g.b_right = g.b_left + vfw +1;
     xbox(g,fg,white,BMCLEAR |BMEDGES);   /* draw g box with edges  */
-    XftDrawString8(draw, &xft_color,fst,g.b_left+3,g.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,g.b_left+tx,g.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if ( act == 'h') {
     h.b_top = bottom - (f_height + 6);
     h.b_bottom = bottom -2;
     h.b_left = left;
     h.b_right = h.b_left + vfw +1;
     xbox(h,fg,white,BMCLEAR |BMEDGES);   /* draw h box with edges  */
-    XftDrawString8(draw, &xft_color,fst,h.b_left+3,h.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,h.b_left+tx,h.b_bottom-3,(XftChar8 *) msg,lm1);
   }
   XFlush(theDisp);  /* added to force draw */
   XftDrawDestroy(draw);
@@ -6242,7 +6258,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
    if (saved_font != butn_fnt) winfnt_(&butn_fnt);
 
 /* Use XftTextExtents8 logic for sizing each option box */
-   vfw=vfwa=vfwb=vfwc=vfwd=vfwe=vfwf=vfwg=vfwm1=vfwm2=0;
+   vfw=vfwa=vfwb=vfwc=vfwd=vfwe=vfwf=vfwg=vfwh=vfwm1=vfwm2=0;
 
 /* Find ends of strings passed and terminate. Add 2 character widths
    to each vfwm* to allow a bit of white space around the word. */
@@ -6310,8 +6326,21 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
   XGetWindowAttributes(theDisp,win,&wa);
   start_height = (unsigned int)wa.height; start_width = (unsigned int)wa.width;
 
-/* query box is right box and 2 char total to the right */
-  qbox_left = msgbx.b_right - ((f_width * 2)+3 );
+/* Short options (e.g. yes / no): all option boxes and the ? box get the
+   same width, text centred. */
+  {
+    int w = vfwa, k, v[8];
+    v[0]=vfwa; v[1]=vfwb; v[2]=vfwc; v[3]=vfwd; v[4]=vfwe; v[5]=vfwf; v[6]=vfwg; v[7]=vfwh;
+    for (k = 1; k < nopts; k++) if (v[k] > w) w = v[k];
+    if (w <= 8 * f_width) {
+      if (w < 4 * f_width) w = 4 * f_width;
+      eqbox_w = w;
+      vfwa = vfwb = vfwc = vfwd = vfwe = vfwf = vfwg = vfwh = w;
+    } else eqbox_w = 0;
+  }
+/* query box is right box and 2 char total to the right (or as wide as the options) */
+  if (eqbox_w > 0) qbox_left = msgbx.b_right - (eqbox_w + 3);
+  else qbox_left = msgbx.b_right - ((f_width * 2)+3 );
 /* a, b, c, d, e, f g and h boxs ... */
   if (nopts == 2) {
     bbox_left = qbox_left - (vfwb+6 );
@@ -6442,7 +6471,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(a,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,a.b_left+3,a.b_bottom-3,(XftChar8 *) choice_list[0],lm3);
+          XftDrawString8(draw, &xft_color,fst,a.b_left+box_tx(a,choice_list[0],lm3),a.b_bottom-3,(XftChar8 *) choice_list[0],lm3);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 1;
    	  break;
@@ -6451,7 +6480,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(b,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,b.b_left+3,b.b_bottom-3,(XftChar8 *) choice_list[1],lm4);
+          XftDrawString8(draw, &xft_color,fst,b.b_left+box_tx(b,choice_list[1],lm4),b.b_bottom-3,(XftChar8 *) choice_list[1],lm4);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 2;
           break;
@@ -6460,7 +6489,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(c,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,c.b_left+3,c.b_bottom-3,(XftChar8 *) choice_list[2],lm5);
+          XftDrawString8(draw, &xft_color,fst,c.b_left+box_tx(c,choice_list[2],lm5),c.b_bottom-3,(XftChar8 *) choice_list[2],lm5);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 3;
           break;
@@ -6469,7 +6498,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(d,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,d.b_left+3,d.b_bottom-3,(XftChar8 *) choice_list[3],lm6);
+          XftDrawString8(draw, &xft_color,fst,d.b_left+box_tx(d,choice_list[3],lm6),d.b_bottom-3,(XftChar8 *) choice_list[3],lm6);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 4;
           break;
@@ -6478,7 +6507,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(e,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,e.b_left+3,e.b_bottom-3,(XftChar8 *) choice_list[4],lm7);
+          XftDrawString8(draw, &xft_color,fst,e.b_left+box_tx(e,choice_list[4],lm7),e.b_bottom-3,(XftChar8 *) choice_list[4],lm7);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 5;
           break;
@@ -6487,7 +6516,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(f,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,f.b_left+3,f.b_bottom-3,(XftChar8 *) choice_list[5],lm8);
+          XftDrawString8(draw, &xft_color,fst,f.b_left+box_tx(f,choice_list[5],lm8),f.b_bottom-3,(XftChar8 *) choice_list[5],lm8);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 6;
           break;
@@ -6496,7 +6525,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(g,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,g.b_left+3,g.b_bottom-3,(XftChar8 *) choice_list[6],lm9);
+          XftDrawString8(draw, &xft_color,fst,g.b_left+box_tx(g,choice_list[6],lm9),g.b_bottom-3,(XftChar8 *) choice_list[6],lm9);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 7;
           break;
@@ -6505,7 +6534,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
           xbox(h,fg,ginvert,BMEDGES|BMNOT|BMCLEAR); /* invert box */
           Timer(50);
           XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-          XftDrawString8(draw, &xft_color,fst,h.b_left+3,h.b_bottom-3,(XftChar8 *) choice_list[7],lm10);
+          XftDrawString8(draw, &xft_color,fst,h.b_left+box_tx(h,choice_list[7],lm10),h.b_bottom-3,(XftChar8 *) choice_list[7],lm10);
           XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
           *ok = 8;
           break;
@@ -6574,6 +6603,7 @@ void openmultibox_(msg1,msg2,ok,len1,len2)
   }
   if (saved_font != butn_fnt) winfnt_(&saved_font);
   XftDrawDestroy(draw);
+  eqbox_w = 0;
   return;
 } /* openmultibox */
 
@@ -9554,6 +9584,16 @@ int aux_menu(event)  XEvent *event; {
       break;
     case ButtonPress:
       x = event->xbutton.x;  y = event->xbutton.y;  butid = (int)event->xbutton.button;
+/* mouse wheel over the text feedback area: scroll 3 lines (4 = up, 5 = down) */
+      if ((butid == 4 || butid == 5) && disp_opened &&
+          (xboxinside(disp,x,y) || xboxinside(scroll,x,y))) {
+        scroll_index = scroll_index + ((butid == 5) ? 3 : -3);
+        if ( scroll_index > edisp_index ) scroll_index = edisp_index;
+        if ( scroll_index < tfb_limtty ) scroll_index = tfb_limtty;
+        disptext();
+        XftDrawDestroy(draw);
+        return (2);
+      }
       if (dbx1_avail == 1 && xboxinside(dbx1,x,y)) {
 
 /* The following code is used only if network graphics is on. */
@@ -10701,6 +10741,7 @@ void findrtb_(long int* right,long int* top,long int* bottom)
 }
 
 /* curmodule - pass in info on the current application from fortran */
+extern void esp_crash_init_(void);
 void curmodule_(fcmodule,len_fcmodule)
   char *fcmodule;	/* f77 application name */
   int  len_fcmodule;	/* length of string passed */
@@ -10711,6 +10752,7 @@ void curmodule_(fcmodule,len_fcmodule)
   strncpy(cappl,"    ",4);
   f_to_c_l(fcmodule,&len_fcmodule,&l_fcmodule); strncpy(cappl,fcmodule,(unsigned int)l_fcmodule);	/* copy to static */
   cappl[l_fcmodule] = '\0';
+  esp_crash_init_();	/* local crash reports (esru_util.c) */
 }
 
 
@@ -11236,3 +11278,85 @@ int igraphiclib_()
   return 1;  /* use a one for X11 */
 }
 
+
+/* ************** notifydismiss: small message window with a dismiss button ************** */
+/* A separate small window, kept above the ESP-r window, with up to two lines
+   of text (split at the first ". " if long) and a single "dismiss" button.
+   Returns when the button (or Return, Escape, or the window close box) is used. */
+void notifydismiss_(char *msg, int len)
+{
+  Window nw;
+  XEvent ev;
+  XftDraw *draw;
+  XGlyphInfo info;
+  XWindowAttributes wa;
+  XSizeHints hints;
+  Atom wm_del, st, above;
+  char l1[256], l2[256];
+  int n, i, cut = -1, w1, w2, bw, bh, ww, wh, bx, by, x, y, done = 0;
+  long int saved_font = current_font;
+
+  if (theDisp == NULL) return;
+  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+  n = len; while (n > 0 && (msg[n-1] == ' ' || msg[n-1] == '\0')) n--;
+  if (n > 255) n = 255;
+  for (i = 0; i + 1 < n; i++) if (msg[i] == '.' && msg[i+1] == ' ' && i > 10) { cut = i + 1; break; }
+  if (cut > 0 && n > 50) {
+    memcpy(l1, msg, (size_t) cut); l1[cut] = '\0';
+    i = cut; while (i < n && msg[i] == ' ') i++;
+    memcpy(l2, msg + i, (size_t) (n - i)); l2[n - i] = '\0';
+  } else { memcpy(l1, msg, (size_t) n); l1[n] = '\0'; l2[0] = '\0'; }
+  XftTextExtents8(theDisp, fst, (XftChar8 *) l1, (int) strlen(l1), &info); w1 = info.xOff;
+  XftTextExtents8(theDisp, fst, (XftChar8 *) l2, (int) strlen(l2), &info); w2 = info.xOff;
+  XftTextExtents8(theDisp, fst, (XftChar8 *) "dismiss", 7, &info);
+  bw = info.xOff + 2 * f_width; bh = f_height + 8;
+  ww = (w1 > w2 ? w1 : w2) + 4 * f_width; if (ww < bw + 4 * f_width) ww = bw + 4 * f_width;
+  wh = (l2[0] ? 2 : 1) * (f_height + 4) + bh + 3 * f_height;
+  XGetWindowAttributes(theDisp, win, &wa);
+  { Window ch; XTranslateCoordinates(theDisp, win, wa.root, 0, 0, &x, &y, &ch); }
+  x += (wa.width - ww) / 2; y += (wa.height - wh) / 2;
+  nw = XCreateSimpleWindow(theDisp, wa.root, x, y, (unsigned) ww, (unsigned) wh, 1, fg, white);
+  XStoreName(theDisp, nw, "File name");
+  XSetTransientForHint(theDisp, nw, win);
+  hints.flags = PPosition | PMinSize | PMaxSize; hints.x = x; hints.y = y;
+  hints.min_width = hints.max_width = ww; hints.min_height = hints.max_height = wh;
+  XSetWMNormalHints(theDisp, nw, &hints);
+  wm_del = XInternAtom(theDisp, "WM_DELETE_WINDOW", False);
+  XSetWMProtocols(theDisp, nw, &wm_del, 1);
+  st = XInternAtom(theDisp, "_NET_WM_STATE", False); above = XInternAtom(theDisp, "_NET_WM_STATE_ABOVE", False);
+  XChangeProperty(theDisp, nw, st, XA_ATOM, 32, PropModeReplace, (unsigned char *) &above, 1);
+  XSelectInput(theDisp, nw, ExposureMask | ButtonPressMask | KeyPressMask | StructureNotifyMask);
+  XMapRaised(theDisp, nw);
+  bx = (ww - bw) / 2; by = wh - bh - f_height;
+  draw = XftDrawCreate(theDisp, nw, theVisual, theCmap);
+  while (!done) {
+    XNextEvent(theDisp, &ev);
+    if (ev.xany.window != nw) continue;
+    switch (ev.type) {
+      case Expose:
+        if (ev.xexpose.count) break;
+        XClearWindow(theDisp, nw);
+        XftDrawString8(draw, &xft_color, fst, 2 * f_width, f_height + 6, (XftChar8 *) l1, (int) strlen(l1));
+        if (l2[0]) XftDrawString8(draw, &xft_color, fst, 2 * f_width, 2 * f_height + 10, (XftChar8 *) l2, (int) strlen(l2));
+        XSetForeground(theDisp, theGC, fg);
+        XDrawRectangle(theDisp, nw, theGC, bx, by, (unsigned) bw, (unsigned) bh);
+        XftDrawString8(draw, &xft_color, fst, bx + f_width, by + bh - 5, (XftChar8 *) "dismiss", 7);
+        XFlush(theDisp);
+        break;
+      case ButtonPress:
+        if (ev.xbutton.x >= bx && ev.xbutton.x <= bx + bw && ev.xbutton.y >= by && ev.xbutton.y <= by + bh) done = 1;
+        break;
+      case KeyPress: {
+        KeySym ks = XLookupKeysym(&ev.xkey, 0);
+        if (ks == XK_Return || ks == XK_KP_Enter || ks == XK_Escape) done = 1;
+        break; }
+      case ClientMessage:
+        if ((Atom) ev.xclient.data.l[0] == wm_del) done = 1;
+        break;
+    }
+  }
+  XftDrawDestroy(draw);
+  XDestroyWindow(theDisp, nw);
+  XFlush(theDisp);
+  if (saved_font != butn_fnt) winfnt_(&saved_font);
+}

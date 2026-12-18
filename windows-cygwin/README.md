@@ -1,4 +1,7 @@
-# ESP-r Windows installer (no WSL)
+# ESP-r Windows installer, Cygwin build (no WSL)
+
+This folder is the Cygwin/X11 route. It is separate from the native Windows
+port (MinGW + GTK) found elsewhere in the source tree.
 
 ESP-r runs on Windows as a Cygwin X11 build. Instead of a full Cygwin
 installation, the installer carries a minimal Cygwin root with only what ESP-r

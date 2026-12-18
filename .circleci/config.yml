@@ -1,6 +1,11 @@
 # ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
 # Runs only for a pull request from "dev" into "homologation", before it is
-# merged (result shown on the PR). Needs the CircleCI GitHub App integration
+# merged (result shown on the PR).
+# Release: for a pull request from "homologation" into "master", build the
+# Debian package (amd64, arm64) on Debian unstable, check it with lintian and
+# piuparts, install it and run the tests again; the .deb files are kept as
+# artifacts and, if a GITHUB_TOKEN project variable is set,
+# attached to a GitHub pre-release. Needs the CircleCI GitHub App integration
 # and a GitHub trigger "PR opened or pushed to" in Project Settings.
 version: 2.1
 
@@ -70,7 +75,7 @@ jobs:
           command: |
             $p = (Get-Location).Path
             $u = '/cygdrive/' + $p.Substring(0,1).ToLower() + $p.Substring(2).Replace('\','/')
-            C:\cygwin64\bin\bash.exe -lc "cd '$u' && ./Install --silent -d /opt/esp-r > build.log 2>&1; tail -3 build.log; windows/make_bundle.sh /opt/esp-r /cygdrive/c/esp-r-win"
+            C:\cygwin64\bin\bash.exe -lc "cd '$u' && ./Install --silent -d /opt/esp-r > build.log 2>&1; tail -3 build.log; windows-cygwin/make_bundle.sh /opt/esp-r /cygdrive/c/esp-r-win"
             if ($LASTEXITCODE -ne 0) { exit 1 }
       - run:
           name: Smoke test (text mode, no X)
@@ -82,11 +87,99 @@ jobs:
           name: Installer (Inno Setup)
           command: |
             choco install innosetup -y --no-progress | Out-Null
-            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win /DAppVersion=dev /Ooutput windows\esp-r.iss
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win /DAppVersion=dev /Ooutput windows-cygwin\esp-r.iss
       - store_artifacts:
           path: output
       - store_artifacts:
           path: build.log
+  debian-package:
+    parameters:
+      arch:
+        type: string
+      rc:
+        type: string
+    docker:
+      - image: debian:sid
+    resource_class: << parameters.rc >>
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - run:
+          name: Install packaging tools
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential devscripts equivs lintian > /dev/null
+      - checkout
+      - run:
+          name: Build dependencies (debian/control)
+          command: mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control > /dev/null
+      - run:
+          name: Build package
+          no_output_timeout: 60m
+          command: |
+            dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
+            mkdir -p debs/<< parameters.arch >>; cp ../esp-r_*.deb ../esp-r_*.changes debs/<< parameters.arch >>/
+            ls -l debs/<< parameters.arch >>
+      - run:
+          name: lintian (fails on errors)
+          command: lintian --fail-on error --info debs/<< parameters.arch >>/esp-r_*.changes
+      - run:
+          name: Install package and start each module
+          command: |
+            apt-get install -y -qq ./debs/<< parameters.arch >>/esp-r_*.deb csh xterm > /dev/null
+            for m in prj bps res clm ish mrt; do esp-r $m -mode text -help < /dev/null > /dev/null 2>&1 || { echo "$m failed"; exit 1; }; done
+            echo "esp-r and modules start"
+      - run:
+          name: Tests on the installed package
+          no_output_timeout: 60m
+          command: tester/ci_tests.sh /usr/share/esp-r ci_logs
+      - run:
+          name: Summary
+          when: always
+          command: |
+            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
+            else echo "Tests did not run (see the steps above)."; fi
+      - store_artifacts:
+          path: debs
+      - store_artifacts:
+          path: ci_logs
+      - persist_to_workspace:
+          root: .
+          paths:
+            - debs/<< parameters.arch >>
+
+  piuparts:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: piuparts (install, upgrade, purge in a clean Debian unstable chroot)
+          no_output_timeout: 60m
+          command: |
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq piuparts debootstrap debian-archive-keyring > /dev/null
+            sudo piuparts -d sid -m http://deb.debian.org/debian \
+              --keyring /usr/share/keyrings/debian-archive-keyring.gpg debs/amd64/esp-r_*.deb
+
+  prerelease:
+    docker:
+      - image: debian:sid
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: GitHub pre-release with the .deb files (skipped without GITHUB_TOKEN)
+          command: |
+            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are in the artifacts)."; exit 0; fi
+            apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
+            tag="deb-${CIRCLE_SHA1:0:8}"
+            gh release create "$tag" debs/*/esp-r_*.deb --repo "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" \
+              --target "$CIRCLE_SHA1" --prerelease --title "Debian packages $tag (PR to master)" \
+              --notes "Provisional packages built from homologation for the pull request into master."
 
 workflows:
   homologation:
@@ -97,3 +190,18 @@ workflows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
       - windows-installer
+  release:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
+    jobs:
+      - debian-package:
+          name: debian-amd64
+          arch: amd64
+          rc: large
+      - debian-package:
+          name: debian-arm64
+          arch: arm64
+          rc: arm.large
+      - piuparts:
+          requires: [debian-amd64]
+      - prerelease:
+          requires: [debian-amd64, debian-arm64, piuparts]
