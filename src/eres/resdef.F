@@ -118,8 +118,10 @@ C name with the full path.
         else
           ISTRW=96
         endif
+        call setbrowseext('.res')  ! browser shows *.res files
         CALL EASKF(ltmpc,' ','Building results file name?',ISTRW,DEFRLB,
      &    'library file',IER,nbhelp)
+        call setbrowseext(' ')
 
 C If user cancel set iftype to -2 and return (assume calling code
 C will act on this.

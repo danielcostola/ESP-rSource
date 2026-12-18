@@ -1171,8 +1171,10 @@ C but if using GTK then we need the full length to avoid truncation.
           else
             ISTRW=96
           endif
+          call setbrowseext('.cfg')  ! browser shows *.cfg files
           CALL EASKF(longtmp,'Model configuration file?',' ',ISTRW,
      &      DFCFG,'config file name',IER,nbhelp)
+          call setbrowseext(' ')
           if(ier.eq.-3) return  ! cancel detected pass back -3 in ier.
 
           if (longtmp(1:2).ne.'  ') GOTO 289
