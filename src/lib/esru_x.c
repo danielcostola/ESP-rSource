@@ -9554,6 +9554,16 @@ int aux_menu(event)  XEvent *event; {
       break;
     case ButtonPress:
       x = event->xbutton.x;  y = event->xbutton.y;  butid = (int)event->xbutton.button;
+/* mouse wheel over the text feedback area: scroll 3 lines (4 = up, 5 = down) */
+      if ((butid == 4 || butid == 5) && disp_opened &&
+          (xboxinside(disp,x,y) || xboxinside(scroll,x,y))) {
+        scroll_index = scroll_index + ((butid == 5) ? 3 : -3);
+        if ( scroll_index > edisp_index ) scroll_index = edisp_index;
+        if ( scroll_index < tfb_limtty ) scroll_index = tfb_limtty;
+        disptext();
+        XftDrawDestroy(draw);
+        return (2);
+      }
       if (dbx1_avail == 1 && xboxinside(dbx1,x,y)) {
 
 /* The following code is used only if network graphics is on. */
