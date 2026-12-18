@@ -314,6 +314,74 @@ C via removing - _ or spaces if required.
       return
       end      ! of hashname
 
+C ********** fnprompt
+C fnprompt: true if the label of a prompt (ERMSG of EASKS) says it asks
+C for a file name: it contains the word "file" or "filename" (not as
+C part of another word such as "profile").
+      LOGICAL FUNCTION fnprompt(ermsg)
+      CHARACTER*(*) ermsg
+      character lw*96, c*1
+      integer i,n,k
+      fnprompt=.false.
+      n=min(len(ermsg),96)
+      lw=' '
+      do i=1,n
+        c=ermsg(i:i)
+        if(c.ge.'A'.and.c.le.'Z')c=char(ichar(c)+32)
+        lw(i:i)=c
+      enddo
+      k=index(lw(1:n),'file')
+      do while(k.gt.0)
+        if(k.eq.1)then
+          fnprompt=.true.
+        elseif(lw(k-1:k-1).eq.' '.or.lw(k-1:k-1).eq.'_')then
+          fnprompt=.true.
+        endif
+        if(fnprompt)return
+        i=index(lw(k+4:n),'file')
+        if(i.eq.0)return
+        k=k+3+i
+      enddo
+      return
+      end
+
+C ********** chkfname
+C chkfname: check a file name typed by the user. Returns ok=.true. if it
+C has no blanks inside and only letters, digits and . _ - / + ~ (and
+C \ : for Windows paths); otherwise ok=.false. and msg says why.
+      SUBROUTINE chkfname(fname,msg,ok)
+      CHARACTER*(*) fname,msg
+      LOGICAL ok
+      integer lnblnk  ! function definition
+      integer i,i1,i2
+      character c*1
+      ok=.true.
+      msg=' '
+      i2=lnblnk(fname)
+      if(i2.lt.1)return
+      i1=1
+      do while(i1.lt.i2.and.fname(i1:i1).eq.' ')
+        i1=i1+1
+      enddo
+      do i=i1,i2
+        c=fname(i:i)
+        if(c.eq.' '.or.ichar(c).eq.9)then
+          ok=.false.
+          write(msg,'(a)')
+     &      'File names cannot contain blank spaces (use _ or -).'
+          return
+        endif
+        if(.not.((c.ge.'a'.and.c.le.'z').or.(c.ge.'A'.and.c.le.'Z')
+     &    .or.(c.ge.'0'.and.c.le.'9').or.index('._-/+~\:',c).gt.0))then
+          ok=.false.
+          write(msg,'(3a)')'File names cannot contain the character `',
+     &      c,'` (use letters, digits and . _ - only).'
+          return
+        endif
+      enddo
+      return
+      end
+
 C ********** st2file
 C Given `string' strip blanks & wildcards and return as `name'.
 C Useful to check file names.

@@ -109,6 +109,9 @@ C Function definitions
       integer :: lnblnk
       integer :: iargc
 
+C Local crash reports (C, lib/esru_util.c): install the handler once.
+      call esp_crash_init()
+
 C Variable initialisation
       argument = ' '
       data1=0.0

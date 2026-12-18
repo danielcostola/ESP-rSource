@@ -583,6 +583,15 @@ C Initialise simulation toggle flags .
       bUserSky = .false.
       bUserDifShd = .false.
       bUserPltSolvConfig = .false. 
+      bUserAvg = .false.
+      bUserClmInt = .false.
+      bUserExtLW = .false.
+      bUserTinit = .false.
+      bUserPEqu = .false.
+      bUserPsMod = .false.
+      bUserMSlv = .false.
+      bUserMfTs = .false.
+      bUserMfTrc = .false.
       
       LUALF='UNKNOWN'
       bidirfile='UNKNOWN'
@@ -1530,6 +1539,74 @@ C Flag for solar processing.
              else
                bError = .true.
              endif
+          elseif (
+     &       bStringsMatch(cLnWords(2),'bld-timestep-averaging')) then
+             bUserAvg = .true.
+             if ( bStringsMatch(cLnWords(3),'enabled' )) then
+               iUserAvg = 0
+             elseif ( bStringsMatch(cLnWords(3),'disabled')) then
+               iUserAvg = 1
+             else
+               bError = .true.
+             endif
+          elseif (
+     &       bStringsMatch(cLnWords(2),'weather-interpolation')) then
+             bUserClmInt = .true.
+             if ( bStringsMatch(cLnWords(3),'enabled' )) then
+               iUserClmInt = 0
+             elseif ( bStringsMatch(cLnWords(3),'disabled')) then
+               iUserClmInt = 1
+             else
+               bError = .true.
+             endif
+          elseif (
+     &       bStringsMatch(cLnWords(2),'ext-longwave-model')) then
+             bUserExtLW = .true.
+             iUserExtLW = iCtoI_err( cLnWords(3),
+     &                           'External longwave model', bError )
+             if ( iUserExtLW < 0 .or. iUserExtLW > 5 ) bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'bld-initial-temperature')) then
+             bUserTinit = .true.
+             fUserTinit = fCtoR_err( cLnWords(3),
+     &                           'Building initial temperature',
+     &                           bError )
+             if ( fUserTinit < -50. .or. fUserTinit > 100. )
+     &         bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'plt-equations')) then
+             bUserPEqu = .true.
+             iUserPEqu = iCtoI_err( cLnWords(3),
+     &                           'Plant equation type', bError )
+             if ( iUserPEqu < 1 .or. iUserPEqu > 4 ) bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'mfs-stack-pressure')) then
+             bUserPsMod = .true.
+             iUserPsMod = iCtoI_err( cLnWords(3),
+     &                           'Mass flow stack pressure', bError )
+             if ( iUserPsMod < 1 .or. iUserPsMod > 2 ) bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'mfs-solver')) then
+             bUserMSlv = .true.
+             iUserMSlv = iCtoI_err( cLnWords(3),
+     &                           'Mass flow solver', bError )
+             if ( iUserMSlv < 1 .or. iUserMSlv > 2 ) bError = .true.
+          elseif (
+     &       bStringsMatch(cLnWords(2),'mfs-timestep')) then
+             bUserMfTs = .true.
+             if ( bStringsMatch(cLnWords(3),'hour' )) then
+               iUserMfTs = 0
+             elseif ( bStringsMatch(cLnWords(3),'zone')) then
+               iUserMfTs = 1
+             else
+               bError = .true.
+             endif
+          elseif (
+     &       bStringsMatch(cLnWords(2),'mfs-trace')) then
+             bUserMfTrc = .true.
+             iUserMfTrc = iCtoI_err( cLnWords(3),
+     &                           'Mass flow trace', bError )
+             if ( iUserMfTrc < -1 .or. iUserMfTrc > 3 ) bError = .true.
           elseif ( 
      &       bStringsMatch(cLnWords(2),'plt-max-iterations')) then 
              bUserPltSolvConfig = .true. 
