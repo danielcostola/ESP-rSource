@@ -3444,6 +3444,22 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
   Standard redraw and invocation for a box displaying a symbol. Takes symbox indes
   character width of box and pixels for lower left corner.
 */
+/* Filled triangle centred in box b pointing 'l'eft, 'r'ight, 'u'p or 'd'own
+   (camera buttons). */
+static void sym_tri(box b, char dir)
+{
+  XPoint p[3];
+  int w = b.b_right - b.b_left, h = b.b_bottom - b.b_top;
+  int cx = b.b_left + w / 2, cy = b.b_top + h / 2, r = (h < w ? h : w) * 3 / 10;
+  if (r < 3) r = 3;
+  if (dir == 'l') { p[0].x = cx - r; p[0].y = cy; p[1].x = cx + r; p[1].y = cy - r; p[2].x = cx + r; p[2].y = cy + r; }
+  else if (dir == 'r') { p[0].x = cx + r; p[0].y = cy; p[1].x = cx - r; p[1].y = cy - r; p[2].x = cx - r; p[2].y = cy + r; }
+  else if (dir == 'u') { p[0].x = cx; p[0].y = cy - r; p[1].x = cx - r; p[1].y = cy + r; p[2].x = cx + r; p[2].y = cy + r; }
+  else { p[0].x = cx; p[0].y = cy + r; p[1].x = cx - r; p[1].y = cy - r; p[2].x = cx + r; p[2].y = cy - r; }
+  XSetForeground(theDisp, theGC, fg);
+  XFillPolygon(theDisp, win, theGC, p, 3, Convex, CoordModeOrigin);
+}
+
 void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_bottom,
 	int* b_left,char* topic,char act){
 /* where:  dobox is the box to do it in,
@@ -3465,7 +3481,9 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
   if (s_font != u_font) winfnt_(&u_font);
 
   dobox.b_bottom = bottom - 2;  dobox.b_top = bottom - (f_height + 4);
-  dobox.b_left = left;  dobox.b_right = dobox.b_left + (asklen * f_width);
+  dobox.b_left = left;   /* square, but leave a gap before the next box (3 char widths apart) */
+  dobox.b_right = dobox.b_left + (((dobox.b_bottom - dobox.b_top) < (3 * f_width - 4)) ?
+                  (dobox.b_bottom - dobox.b_top) : (3 * f_width - 4));
   if (strncmp(topic, "aziplus", 7) == 0) {	/* assign relevant box structure */
     aziplus = dobox;          /* + arrow  */
   } else if (strncmp(topic, "aziminus", 8) == 0) {
@@ -3480,13 +3498,13 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
     axt = dobox.b_left+5;         /* points for symbol */
     ayt = dobox.b_bottom - (f_height/2);
     if (strncmp(topic, "aziplus", 7) == 0) {
-      sym=30; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* + arrow  */
+      sym_tri(dobox,'r');          /* + arrow  */
     } else if (strncmp(topic, "aziminus", 8) == 0) {
-      sym=31; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* - arrow  */
+      sym_tri(dobox,'l');          /* - arrow  */
     } else if (strncmp(topic, "elevplus", 8) == 0) {
-      sym=1; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* up arrow  */
+      sym_tri(dobox,'u');          /* up arrow  */
     } else if (strncmp(topic, "elevminus", 9) == 0) {
-      sym=2; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* down arrow  */
+      sym_tri(dobox,'d');          /* down arrow  */
     }
   } else if (act == '!') {
     xbox(dobox,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);        /* invert */
@@ -3521,13 +3539,13 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
     axt = dobox.b_left+5;         /* points for symbol */
     ayt = dobox.b_bottom - (f_height/2);
     if (strncmp(topic, "aziplus", 7) == 0) {
-      sym=30; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* + arrow  */
+      sym_tri(dobox,'r');          /* + arrow  */
     } else if (strncmp(topic, "aziminus", 8) == 0) {
-      sym=31; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* - arrow  */
+      sym_tri(dobox,'l');          /* - arrow  */
     } else if (strncmp(topic, "elevplus", 8) == 0) {
-      sym=1; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* up arrow  */
+      sym_tri(dobox,'u');          /* up arrow  */
     } else if (strncmp(topic, "elevminus", 9) == 0) {
-      sym=2; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* down arrow  */
+      sym_tri(dobox,'d');          /* down arrow  */
     }
   }
   XFlush(theDisp);  /* added to force draw */
