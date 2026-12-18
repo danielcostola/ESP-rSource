@@ -1,0 +1,239 @@
+In the MLC database:
+../dbs/TM33.mlc
+ 
+ 
+ Details of opaque construction: Type_n.1
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   21   115.0 Outer layer
+    2   22    60.0 Mineral wool 1
+    3   23   175.0 Masonry
+    4   24    15.0 Plaster internal
+ Standardised U value =    0.49
+ 
+ Details of opaque construction: Type_n.2
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   25    12.0 Plaster gypsum
+    2   22   100.0 Mineral wool 1
+    3   25    12.0 Plaster gypsum
+ Standardised U value =    0.36
+ 
+ Details of opaque construction: Type_n.3
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   26     4.0 Covering plastic
+    2   27    60.0 Cement floor
+    3   30    40.0 Mineral wool 2
+    4   31    90.0 Concrete
+    5   31    90.0 Concrete
+ Standardised U value =    0.76
+ 
+ Details of opaque construction: Type_n.4
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   26     4.0 Covering plastic
+    2   27    60.0 Cement floor
+    3   30    40.0 Mineral wool 2
+    4   31    90.0 Concrete
+    5   31    90.0 Concrete
+    6   30   100.0 Mineral wool 2
+    7   28    20.0 Acoustic board
+ Standardised U value =    0.24
+ 
+ Details of opaque construction: Type_n.5
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   29     4.0 Rain protection (0e)
+    2   30    80.0 Mineral wool 2
+    3   31   100.0 Concrete
+    4   31   100.0 Concrete
+ Standardised U value =    0.44
+ 
+ Details of transparent construction: dbl_glz_shd  with DG_CIBSE_5l  optics.
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   32     2.0 2mm shade
+    2    0     6.0 air  0.08 0.08 0.08
+    3   33     6.0 6mm glass
+    4    0     6.0 air  0.17 0.17 0.17
+    5   33     6.0 6mm glass
+ Standardised U value =    2.26
+ 
+ Details of transparent construction: dbl_glz_A    with DG_CIBSE-cl- optics.
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   36     6.0 6mm glass (zero ext ir)
+    2    0    12.0 air  0.34 0.34 0.34
+    3   33     6.0 6mm glass
+ Standardised U value =    1.89
+ 
+ Details of transparent construction: dbl_glz_B    with DG_CIBSE-hp- optics.
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   36     6.0 6mm glass (zero ext ir)
+    2    0    12.0 air  0.45 0.45 0.45
+    3   33     6.0 6mm glass
+ Standardised U value =    1.56
+ 
+ Details of opaque construction: External
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   34    55.0 Outer layer (zero ext ir)
+    2   34    60.0 Outer layer (zero ext ir)
+    3   22    60.0 Mineral wool 1
+    4   23    30.0 Masonry
+    5   23    60.0 Masonry
+    6   23    60.0 Masonry
+    7   23    25.0 Masonry
+    8   24    15.0 Plaster internal
+ Standardised U value =    0.49
+ 
+ Details of opaque construction: Internal_1
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   22    30.0 Mineral wool 1
+    2   22    20.0 Mineral wool 1
+    3   25    12.0 Plaster gypsum
+ Standardised U value =    0.67
+ 
+ Details of opaque construction: Internal_2
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   23    32.5 Masonry
+    2   23    30.0 Masonry
+    3   23    25.0 Masonry
+    4   25    12.0 Plaster gypsum
+ Standardised U value =    2.89
+ 
+ Details of opaque construction: Internal_1al
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   25    12.0 Plaster gypsum
+    2   22    20.0 Mineral wool 1
+    3   22    60.0 Mineral wool 1
+    4   22    20.0 Mineral wool 1
+    5   25    12.0 Plaster gypsum
+ Standardised U value =    0.36
+ 
+ Details of opaque construction: Internal_2al
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   25    12.0 Plaster gypsum
+    2   23    25.0 Masonry
+    3   23    30.0 Masonry
+    4   23    65.0 Masonry
+    5   23    30.0 Masonry
+    6   23    25.0 Masonry
+    7   25    12.0 Plaster gypsum
+ Standardised U value =    1.95
+ 
+ Details of opaque construction: int_floor
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   28    20.0 Acoustic board
+    2   30   100.0 Mineral wool 2
+    3   31    60.0 Concrete
+    4   31    60.0 Concrete
+    5   31    60.0 Concrete
+    6   30    40.0 Mineral wool 2
+    7   27    60.0 Cement floor
+    8   26     4.0 Covering plastic
+ Standardised U value =    0.24
+ 
+ Details of opaque construction: floor_1
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   30   500.0 Mineral wool 2
+    2   30   500.0 Mineral wool 2
+    3   31    50.0 Concrete
+    4   31    50.0 Concrete
+    5   31    50.0 Concrete
+    6   31    40.0 Concrete
+    7   31    10.0 Concrete
+ Standardised U value =    0.04
+ 
+ Details of opaque construction: floor_2
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   30   250.0 Mineral wool 2
+    2   30   250.0 Mineral wool 2
+    3   30   250.0 Mineral wool 2
+    4   30   230.0 Mineral wool 2
+    5   30    20.0 Mineral wool 2
+    6   37    25.0 Timber_test2_2
+ Standardised U value =    0.04
+ 
+ Details of opaque construction: ceiling
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   26     4.0 Covering plastic
+    2   27    60.0 Cement floor
+    3   30    40.0 Mineral wool 2
+    4   31    60.0 Concrete
+    5   31    60.0 Concrete
+    6   31    60.0 Concrete
+    7   30   100.0 Mineral wool 2
+    8   28    20.0 Acoustic board
+ Standardised U value =    0.24
+ 
+ Details of opaque construction: roof
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   29     4.0 Rain protection (0e)
+    2   30    80.0 Mineral wool 2
+    3   38    50.0 Concrete roof
+    4   38    50.0 Concrete roof
+    5   38    50.0 Concrete roof
+    6   38    50.0 Concrete roof
+ Standardised U value =    0.44
+ 
+ Details of opaque construction: roof_2
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   29     4.0 Rain protection (0e)
+    2   30    80.0 Mineral wool 2
+    3   38   100.0 Concrete roof
+    4   38   100.0 Concrete roof
+    5    0   200.0 air  0.18 0.18 0.18
+    6   28    20.0 Acoustic board
+ Standardised U value =    0.36
+ 
+ Details of transparent construction: G3_1_glz1    with DG_CIBSE-cl- optics.
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   33     6.0 6mm glass
+    2    0    12.0 air  0.16 0.16 0.16
+    3   36     6.0 6mm glass (zero ext ir)
+ Standardised U value =    2.86
+ 
+ Details of transparent construction: G3_1_glz2    with DG_CIBSE-cl- optics.
+ 
+ Layer|Prim|Thick | Description
+      |db  |(mm)  | of material
+    1   33     6.0 6mm glass
+    2    0    12.0 air  0.40 0.40 0.40
+    3   36     6.0 6mm glass (zero ext ir)
+ Standardised U value =    1.70
+ U value assumes: external wall with Rso = 0.055m**2deg.C/W
+                  and Rsi = 0.123m**2deg.C/W

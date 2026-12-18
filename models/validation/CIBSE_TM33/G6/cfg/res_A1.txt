@@ -1,0 +1,447 @@
+Welcome to the Results analysis of ESP-r V13.3.18 of 16 May 2025.
+(currently blank)
+ 
+Building results file name?  
+Simulation year and day type mismatch rectified
+Comparing zone attributes with connections list...
+ 
+There are differences between the surface attributes and
+the master connections list. Go into each zone and confirm
+via browse->composition->geometry which is correct.
+ 
+ Set|Control    |Start |Finish| Time   | Save |Average|Pre|Slr_hr|Aid memoire
+ no.| name      | day  | day  |steps/hr|option| Flag  |sim| Flag |(for this set)
+  1 100% convect 19, 1  19, 1       6      4       0   18      0  Results G6
+ 
+Simulation year and day type mismatch rectified
+Comparing zone attributes with connections list...
+ 
+There are differences between the surface attributes and
+the master connections list. Go into each zone and confirm
+via browse->composition->geometry which is correct.
+ 
+ All zones considered for output.
+ 
+ Output period: 00:05 on 19/01/67 to 23:54 on 19/01/67
+Output time-step interval = 1
+
+Module options: 
+  1 results file           f indoor environment  
+  2 result set             g electrical results  
+  3 output period          h flow results (CFD)  
+  4 building zones         i sensitivity results 
+    --------------------   j IPV                 
+  a graphs                   --------------------
+  c reports                r report >> silent    
+  d enquire about          * preferences         
+  e plant results          ? help                
+  - quit module
+
+ Module options:?> 
+Tabular Output: 
+  2 select result set         ___________________  
+  3 define period             formatting...        
+  4 select zones            > output >> screen     
+    ___________________     * time >> 10h30        
+  g performance metrics     & labels >> multiline  
+  h special material data   ^ delim >> normal      
+  i network air/wtr flow    ? help                 
+  - exit
+
+ Tabular Output:?> Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures                                   
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> normal      
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?>  
+ Units when reporting flux:  a) normal, b) W or Wh, c) kW or kWh, e) cancel ? Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures                                   
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> W or Wh     
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?>  
+::
+  a dry bulb (db) temp.             j surf - dewpoint temp.        
+  b (db - ambient) temp.            k outside surface temp.        
+  c (db - other zone) temp.         l construction node temp.      
+  d control point temp.             m sensor operative temp.       
+  e resultant temp.                                                
+  f zone mean radiant temp.           _____________________________
+  g sensor mean radiant temp.       < index select                 
+  h dew point temp.                 ? help                         
+  i inside surface temp.            - exit menu                    
+
+ ::?> ::
+  a dry bulb (db) temp.             j surf - dewpoint temp.        
+  b (db - ambient) temp.            k outside surface temp.        
+  c (db - other zone) temp.         l construction node temp.      
+  d control point temp.             m sensor operative temp.       
+  e resultant temp.                                                
+  f zone mean radiant temp.           _____________________________
+  g sensor mean radiant temp.       < index select                 
+  h dew point temp.                 ? help                         
+  i inside surface temp.        *   - exit menu                    
+
+ ::?> ::
+  a dry bulb (db) temp.             j surf - dewpoint temp.        
+  b (db - ambient) temp.            k outside surface temp.        
+  c (db - other zone) temp.         l construction node temp.      
+  d control point temp.             m sensor operative temp.       
+  e resultant temp.                                                
+  f zone mean radiant temp.           _____________________________
+  g sensor mean radiant temp.       < index select                 
+  h dew point temp.                 ? help                         
+  i inside surface temp.        *   - exit menu                    
+
+ ::?>  
+Which surfaces in room         to include:
+
+:: 
+  a Surf-1           g surf-7        
+  b Surf-2           * All items     
+  c Surf-3             ______________
+  d Surf-4           < index select  
+  e Surf-5           ? help          
+  f Surf-6           - exit menu     
+
+ ::?> 
+:: 
+  a Surf-1       *   g surf-7       *
+  b Surf-2       *   * All items     
+  c Surf-3       *     ______________
+  d Surf-4       *   < index select  
+  e Surf-5       *   ? help          
+  f Surf-6       *   - exit menu     
+
+ ::?> Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures            q edit selections      
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> W or Wh     
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?> Select an HVAC load metric
+ Load choices::
+  a Sensible heating load        h Aggregate heating load    
+  b Sensible cooling load        i Aggregate cooling load    
+  c Dehumidification load        j Aggregate dehumidification
+  d Humidification load          k Aggregate humidification  
+  e Sensible H+C loads             __________________________
+  f Latent H+C loads                                         
+  g All Sensible + latent load   ? help                      
+  - exit menu
+
+  Load choices::?>  
+Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures            q edit selections      
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> W or Wh     
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?>  
+Zone flux metric::
+  a infiltration                 i opaq surf. conv. @partns  
+  b ventilation                  j tran surf. conv. @extrn   
+  c occupant casual gain         k tran surf. conv. @partns  
+  d lighting casual gain         l total surf. conv.         
+  e small power casual gain        __________________________
+  f other casual gain                                        
+  g controlled casual gain       ? help                      
+  h opaq surf. conv. @extrn      - exit menu                 
+
+ Zone flux metric::?>  
+Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures            q edit selections      
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> W or Wh     
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?> Timestep performance metrics.
+Results library: libb; (Results G6)
+Output period: 00:05 on 19/01/67 to 23:54 on 19/01/67  (STS=10m, OTS=10m)
+Time |Surf-1:roo|Surf-2:roo|Surf-3:roo|Surf-4:roo|Surf-5:roo|Surf-6:roo|surf-7:roo|room HeatI|room Inf
+     |m InSurT  |m InSurT  |m InSurT  |m InSurT  |m InSurT  |m InSurT  |m InSurT  |nj        |
+     |          |          |          |          |          |          |          |          |
+     | (C)      | (C)      | (C)      | (C)      | (C)      | (C)      | (C)      | (W)      | (W)
+00h10      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.65    -119.98
+00h20      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.64    -119.98
+00h30      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.64    -119.98
+00h40      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.64    -119.98
+00h50      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.64    -119.98
+01h00      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.63    -119.98
+01h10      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.63    -119.98
+01h20      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.63    -119.98
+01h30      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.63    -119.98
+01h40      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.63    -119.98
+01h50      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.62    -119.98
+02h00      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.62    -119.98
+02h10      20.55      20.68      20.55      19.41      20.89      20.13      10.97     668.62    -119.98
+02h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.62    -119.98
+02h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.62    -119.98
+02h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.61    -119.98
+02h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.61    -119.98
+03h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.61    -119.98
+03h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.61    -119.98
+03h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.60    -119.98
+03h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.60    -119.98
+03h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.60    -119.98
+03h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.60    -119.98
+04h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.60    -119.98
+04h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+04h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+04h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+04h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+04h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+05h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.59    -119.98
+05h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.58    -119.98
+05h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.58    -119.98
+05h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.58    -119.98
+05h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.58    -119.98
+05h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.58    -119.98
+06h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.57    -119.97
+06h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.57    -119.97
+06h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.57    -119.97
+06h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.57    -119.97
+06h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.57    -119.97
+06h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.56    -119.97
+07h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.55    -119.97
+08h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.55    -119.97
+08h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.55    -119.97
+08h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.55    -119.97
+08h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.55    -119.97
+08h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.54    -119.97
+08h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.54    -119.97
+09h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.54    -119.97
+09h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.54    -119.97
+09h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.54    -119.97
+09h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+09h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+09h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+10h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+10h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+10h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.53    -119.97
+10h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+10h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+10h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+11h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+11h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+11h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.52    -119.97
+11h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.51    -119.97
+11h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.51    -119.97
+11h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.51    -119.97
+12h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.51    -119.97
+12h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.51    -119.97
+12h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.50    -119.97
+12h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.50    -119.97
+12h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.50    -119.97
+12h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.50    -119.97
+13h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.50    -119.97
+13h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+13h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+13h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+13h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+13h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+14h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.49    -119.97
+14h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+14h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+14h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+14h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+14h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+15h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.48    -119.97
+15h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+15h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+15h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+15h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+15h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+16h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.47    -119.97
+16h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.46    -119.97
+16h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.46    -119.97
+16h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.46    -119.97
+16h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.46    -119.97
+16h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.46    -119.97
+17h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+17h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+17h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+17h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+17h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+17h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.45    -119.97
+18h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+18h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+18h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+18h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+18h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+18h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.44    -119.97
+19h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.43    -119.97
+19h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.43    -119.97
+19h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.43    -119.97
+19h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.43    -119.97
+19h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.43    -119.97
+19h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+20h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.42    -119.97
+21h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+21h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+21h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+21h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+21h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+21h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.41    -119.97
+22h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+22h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+22h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+22h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+22h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+22h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.40    -119.97
+23h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+23h10      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+23h20      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+23h30      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+23h40      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+23h50      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.39    -119.97
+00h00      20.55      20.68      20.55      19.41      20.89      20.14      10.97     668.38    -119.97
+Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures                                   
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> normal      
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?> Resetting maximum columns to 22
+
+Performance metrics: 
+  2 result set              m renewables/adv. comp.
+  3 display period          n network air/wtr flow 
+  4 building zones          o CFD metrics          
+    ------------------      p observed:temporal    
+  a weather                   ------------------   
+  b temperatures                                   
+  c comfort metrics         > Display to >> screen 
+  d solar processes         % data: as values      
+    ------------------      + filter >> none       
+  f zone flux               * time >> 10h30        
+  g surface flux            & labels >> multiline  
+  h heat/cool/humidify      ^ delim >> normal      
+  i zone RH                 " units >> normal      
+  j casual gains            ! list data            
+  k electrical demand       ? help                 
+    ------------------      - exit menu            
+
+ Performance metrics:?>  
+
+Tabular Output: 
+  2 select result set         ___________________  
+  3 define period             formatting...        
+  4 select zones            > output >> screen     
+    ___________________     * time >> 10h30        
+  g performance metrics     & labels >> multiline  
+  h special material data   ^ delim >> normal      
+  i network air/wtr flow    ? help                 
+  - exit
+
+ Tabular Output:?> 
+Module options: 
+  1 results file           f indoor environment  
+  2 result set             g electrical results  
+  3 output period          h flow results (CFD)  
+  4 building zones         i sensitivity results 
+    --------------------   j IPV                 
+  a graphs                   --------------------
+  c reports                r report >> silent    
+  d enquire about          * preferences         
+  e plant results          ? help                
+  - quit module
+
+ Module options:?>  Warning:
+ Unable to free error channel!

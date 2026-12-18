@@ -1,0 +1,27 @@
+# composite construction db defined in ../dbs/G3_2.constrdb
+# based on materials db ../dbs/G3_2.mdb
+    4     # no of composites 
+# layers  description   optics name   symmetry tag
+    2    G3_2_1        OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+    1    0.1000  G3_2_1ext
+    2    0.1000  G3_2_1int
+# layers  description   optics name   symmetry tag
+    2    G3_2_2        OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+    3    0.0500  G3_2_2ext
+    4    0.0500  G3_2_2int
+# layers  description   optics name   symmetry tag
+    4    G3_2_3        OPAQ  OPAQUE        G3_2_4        
+# mat ref thickness (m) mat descr & air gap R
+    5    0.1000  G3_2_3ext
+    8    0.1000  G3_2_4int
+    6    0.1000  G3_2_3and4mid
+    7    0.0050  G3_2_3int
+# layers  description   optics name   symmetry tag
+    4    G3_2_4        OPAQ  OPAQUE        G3_2_3        
+# mat ref thickness (m) mat descr & air gap R
+    9    0.0050  G3_2_4ext
+    6    0.1000  G3_2_3and4mid
+    8    0.1000  G3_2_4int
+    8    0.1000  G3_2_4int

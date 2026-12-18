@@ -1,0 +1,21 @@
+ Shading information for Jul
+Jul hourly shading for test
+   1  Sun not up
+   5  Surface fully shaded
+   6  Surface fully shaded
+   7  Surface fully shaded
+   8  Surface not shaded
+   9  Surface not shaded
+  10      8
+  11     25
+  12     30
+  13     30
+  14     14
+  15  Surface not shaded
+  16  Surface not shaded
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for test sun-up hours =  50

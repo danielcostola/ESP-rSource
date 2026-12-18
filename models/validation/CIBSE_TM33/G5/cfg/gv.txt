@@ -1,0 +1,1195 @@
+Welcome to the Project manager of ESP-r V13.3.18 of 16 May 2025.
+ 
+ In /tmp/update_notes.txt error reading (upgrade notes) EOF sensed.
+Most recent published ESP-r version is V13.3.18 of 16 May 2025
+For upgrade history and download visit:
+https://www.strath.ac.uk/research/energysystemsresearchunit/applications/esp-r
+ 
+ Warning: Could not find
+/usr/esru/esp-r/databases/pressc.db1
+ Warning: problems reading press coef db
+ Warning: Pressure Coefficients db not found
+or there was a problem reading it!
+ Warning: Possible problems with one or more of the construction
+and optical databases, please check!
+ 
+Model management:
+  a introduction                      ..... Import & export .....    
+  b databases                        n invoke CAD tool               
+  c self testing                     o import CAD file               
+   ..... Model selection ....        p export model                  
+  d open existing                    q archive model                 
+  e create new                        ..... Model location .....     
+   ...... Current model .....        t folders & files               
+    cfg: G5.cfg                       ..... Miscellaneous .....      
+    path: ./                         r save model                    
+  g root: G5                         s save model as                 
+  h title: To show compliance with   v feedback >> silent            
+  j variants                         * preferences                   
+  m browse/edit/simulate             ? help                          
+                                     - quit module                   
+
+ Model management:?> 
+Database management: 
+    Folder paths:
+    <std> = /home/user/esp-r-work/opt/esp-r-18/databases/
+    <mod> = ./../dbs/
+    _______________________________
+  a annual weather: /usr/esru/esp-r/climate/clm67
+  b multi-year weather: None
+  c material properties: <mod>TM33.pdb
+  d optical properties: <mod>TM33.opt
+  e constructions: <mod>testG5.mlc
+  f active components: /home/user/esp-r-work/opt/esp-r-18/database
+  g event profiles: /usr/esru/esp-r/databases/profiles.db1
+  h pressure coefficients: /usr/esru/esp-r/databases/pressc.db1
+  i plant components: /usr/esru/esp-r/databases/plantc.db1
+  j mould isopleths: /home/user/esp-r-work/opt/esp-r-18/database
+  k CFC layers: /home/user/esp-r-work/opt/esp-r-18/database
+  l predefined objects: /home/user/esp-r-work/opt/esp-r-18/database
+    _______________________________
+  ? help
+  - exit menu
+
+ Database management:?>  
+Optical properties <mod>:
+  a browse/edit                      f not applicable                
+  b select file from list            g create new optics             
+  c select from model ../dbs           __________________________    
+  d copy default file to model       * default (option `a`)          
+  e copy file from common to model   ? help                          
+  - exit menu
+
+ Optical properties <mod>:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE_shd
+  b descrip: CIBSE shaded double 6mm glazin
+  c visible transmittance :   0.14
+  d solar abs & refl (for docu):  0.00 0.42
+  e U-value (for docu):   2.30
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.140 0.140 0.140 0.140 0.140
+    reflect. : 0.416 0.416 0.416 0.416 0.416
+  g heat gain (doc): 0.14 0.14 0.14 0.14 0.14
+    __________________________________
+    layers:  5
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.432 0.432 0.432 0.432 0.432
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.007 0.007 0.007 0.007 0.007
+  k    1.000 0.000 0.000 0.000 0.000 0.000
+  l    1.520 0.005 0.005 0.005 0.005 0.005
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE_5l
+  b descrip: CIBSE 5layer double 6mm glazin
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  5
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.000 0.000 0.000 0.000 0.000 0.000
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.028 0.030 0.033 0.036 0.040
+  k    1.000 0.000 0.000 0.000 0.000 0.000
+  l    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE_5l
+  b descrip: CIBSE 5layer double 6mm glazin
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  5
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.000 0.000 0.000 0.000 0.000 0.000
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.028 0.030 0.033 0.036 0.040
+  k    1.000 0.000 0.000 0.000 0.000 0.000
+  l    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE-cl-
+  b descrip: CIBSE clear-low_e 6mm glazing
+  c visible transmittance :   0.54
+  d solar abs & refl (for docu):  0.00 0.13
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.538 0.507 0.442 0.295 0.125
+    reflect. : 0.130 0.138 0.195 0.351 0.574
+  g heat gain (doc): 0.54 0.51 0.44 0.29 0.12
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.149 0.164 0.177 0.195 0.196
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.183 0.191 0.186 0.159 0.105
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE_5l
+  b descrip: CIBSE 5layer double 6mm glazin
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  5
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.000 0.000 0.000 0.000 0.000 0.000
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.028 0.030 0.033 0.036 0.040
+  k    1.000 0.000 0.000 0.000 0.000 0.000
+  l    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE-cl-
+  b descrip: CIBSE clear-low_e 6mm glazing
+  c visible transmittance :   0.54
+  d solar abs & refl (for docu):  0.00 0.13
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.538 0.507 0.442 0.295 0.125
+    reflect. : 0.130 0.138 0.195 0.351 0.574
+  g heat gain (doc): 0.54 0.51 0.44 0.29 0.12
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.149 0.164 0.177 0.195 0.196
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.183 0.191 0.186 0.159 0.105
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE-hp-
+  b descrip: CIBSE highperf-clr 6mm glazing
+  c visible transmittance :   0.32
+  d solar abs & refl (for docu):  0.00 0.32
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.318 0.307 0.286 0.228 0.123
+    reflect. : 0.321 0.325 0.345 0.408 0.546
+  g heat gain (doc): 0.32 0.31 0.29 0.23 0.12
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.305 0.307 0.305 0.297 0.273
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.056 0.061 0.064 0.067 0.058
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE-hp-
+  b descrip: CIBSE highperf-clr 6mm glazing
+  c visible transmittance :   0.32
+  d solar abs & refl (for docu):  0.00 0.32
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.318 0.307 0.286 0.228 0.123
+    reflect. : 0.321 0.325 0.345 0.408 0.546
+  g heat gain (doc): 0.32 0.31 0.29 0.23 0.12
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.305 0.307 0.305 0.297 0.273
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.056 0.061 0.064 0.067 0.058
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : 2DG_CIBSE-cl
+  b descrip: xCIBSE clear-low_e 6mm glazing
+  c visible transmittance :   0.54
+  d solar abs & refl (for docu):  0.00 0.13
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.539 0.507 0.442 0.295 0.125
+    reflect. : 0.140 0.147 0.204 0.359 0.578
+  g heat gain (doc): 0.54 0.51 0.44 0.29 0.12
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.151 0.165 0.178 0.196 0.197
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.170 0.181 0.176 0.150 0.100
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> Making temporary copy of db...
+Making temporary copy of db...done.
+
+Optical Property Set: 
+  a type   : DG_CIBSE
+  b descrip: CIBSE double 6mm glazing
+  c visible transmittance :   0.71
+  d solar abs & refl (for docu):  0.00 0.24
+  e U-value (for docu):   2.69
+    __________________________________
+            @  0deg  40deg 55deg 70deg 80deg
+  f direc trn: 0.711 0.692 0.623 0.449 0.233
+    reflect. : 0.240 0.256 0.321 0.494 0.710
+  g heat gain (doc): 0.71 0.69 0.62 0.45 0.23
+    __________________________________
+    layers:  3
+     refrac. abs@0 abs@40 abs@55 @70 @80
+  h    1.520 0.028 0.030 0.033 0.036 0.040
+  i    1.000 0.000 0.000 0.000 0.000 0.000
+  j    1.520 0.021 0.022 0.023 0.021 0.017
+    ___________________________
+  1 add/delete/copy layer
+  ? help
+  - exit menu
+
+ Optical Property Set:?> 
+Optical Properties db: 
+  a DG_CIBSE_shd   CIBSE shaded double 6mm glazing
+  b DG_CIBSE       CIBSE double 6mm glazing
+  c DG_CIBSE_5l    CIBSE 5layer double 6mm glazing
+  d DG_CIBSE-cl-   CIBSE clear-low_e 6mm glazing
+  e DG_CIBSE-hp-   CIBSE highperf-clr 6mm glazing
+  f 2DG_CIBSE-cl   xCIBSE clear-low_e 6mm glazing
+    _____________________________
+  * import/add/delete/copy element
+  ! list optical properties db.
+  ? help
+  - exit menu
+
+ Optical Properties db:?> emenu: error composing prompt.
+ 
+Optical properties <mod>:
+  a browse/edit                      f not applicable                
+  b select file from list            g create new optics             
+  c select from model ../dbs           __________________________    
+  d copy default file to model       * default (option `a`)          
+  e copy file from common to model   ? help                          
+  - exit menu
+
+ Optical properties <mod>:?> 
+Database management: 
+    Folder paths:
+    <std> = /home/user/esp-r-work/opt/esp-r-18/databases/
+    <mod> = ./../dbs/
+    _______________________________
+  a annual weather: /usr/esru/esp-r/climate/clm67
+  b multi-year weather: None
+  c material properties: <mod>TM33.pdb
+  d optical properties: <mod>TM33.opt
+  e constructions: <mod>testG5.mlc
+  f active components: /home/user/esp-r-work/opt/esp-r-18/database
+  g event profiles: /usr/esru/esp-r/databases/profiles.db1
+  h pressure coefficients: /usr/esru/esp-r/databases/pressc.db1
+  i plant components: /usr/esru/esp-r/databases/plantc.db1
+  j mould isopleths: /home/user/esp-r-work/opt/esp-r-18/database
+  k CFC layers: /home/user/esp-r-work/opt/esp-r-18/database
+  l predefined objects: /home/user/esp-r-work/opt/esp-r-18/database
+    _______________________________
+  ? help
+  - exit menu
+
+ Database management:?>  Warning: The use of multi-year assessments is
+restricted to results save level 5.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?> emenu: error composing prompt.
+ 
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  
+Verifying multi-year climate db:
+ Warning: Climate file records were not
+          in order.
+ 
+
+Multi-year Climate db: 
+  a Multi-year climate db: None
+    _______________________________
+  ? help
+  - exit menu
+
+ Multi-year Climate db:?>  EMENU: EOF detected, error in input command. -

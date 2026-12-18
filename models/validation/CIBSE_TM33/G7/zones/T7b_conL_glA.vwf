@@ -1,0 +1,20 @@
+# zone viewfactors and MRT sensor definition of T7b_conL_glA
+# defined in ../zones/T7b_conL_glA.vwf
+*VIEWFACTORS
+*GEOM  ../zones/T7b_conL_glA_lay.geo
+   0   7   6    # no sensors, zone surfs, zone no
+# Zone viewfactors follow
+ 0.00,0.23932,0.0359154,0.24017,0.24234,0.24233,0.00
+ 0.0352498,0.00,0.0845274,0.28905,0.27135,0.27136,0.0485554
+ 0.0170070,0.22900,0.00,0.22823,0.25139,0.25139,0.0230734
+ 0.0361684,0.28905,0.0838053,0.00,0.27135,0.27136,0.0483588
+ 0.0323415,0.24135,0.0843925,0.24066,0.00,0.34930,0.0520504
+ 0.0314603,0.24135,0.0843920,0.24066,0.34930,0.00,0.0529319
+ 0.00,0.21983,0.0378271,0.21983,0.25803,0.26448,0.00
+ sum over row  1 is :   1.0000846386
+ sum over row  2 is :   1.0000965595
+ sum over row  3 is :   1.0000879765
+ sum over row  4 is :   1.0000965595
+ sum over row  5 is :   1.0000895262
+ sum over row  6 is :   1.0000891685
+ sum over row  7 is :   0.9999993443

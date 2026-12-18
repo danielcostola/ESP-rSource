@@ -1,0 +1,10 @@
+*HC_CTL for zone cube_3.2.4
+*Date,Wed Jun  7 09:53:23 2006
+   1 # number control intervals
+   6 # number of surfaces
+# (south east north west top base)
+  0.00    24.00 # start and end time of interval
+   1 # calculation control type
+*Doc,User supplied hc values
+ -1.0000,-1.0000,-1.0000,-1.0000,-1.0000,-1.0000
+ 8.0000,8.0000,8.0000,8.0000,8.0000,8.0000
