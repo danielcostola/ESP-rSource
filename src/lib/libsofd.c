@@ -2393,6 +2393,7 @@ static int fib_filter_filetype(const char *name) {
 
 /* Extension filter for xbrowsefile_ (empty = all files). */
 static char browse_ext[16] = "";
+extern char esp_browse_hint[16];   /* esru_util.c, setbrowseext_ */
 static int fib_filter_ext(const char *name) {
     const int len = strlen(name), le = strlen(browse_ext);
     if (le == 0) return 1;
@@ -2406,13 +2407,19 @@ static int fib_filter_ext(const char *name) {
 void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
   Display *dpy;
   int i, n = 0, st = 0;
+  char title[48];
   for (i = 0; i < lext && n < 15; i++) if (ext[i] != ' ') browse_ext[n++] = ext[i];
   browse_ext[n] = '\0';
+  if (n == 0 && esp_browse_hint[0] != '\0') {   /* expected type set by the prompt */
+    strncpy(browse_ext, esp_browse_hint, 15); browse_ext[15] = '\0'; n = (int) strlen(browse_ext);
+  }
   *ier = -3;
   dpy = XOpenDisplay(0);
   if (!dpy) return;
   x_fib_cfg_filter_callback(fib_filter_ext);
-  x_fib_configure(1, n ? "Select file" : "Select file (all)");
+  if (n) snprintf(title, sizeof(title), "Select file (*%s)", browse_ext);
+  else snprintf(title, sizeof(title), "Select file (all)");
+  x_fib_configure(1, title);
   x_fib_show(dpy, 0, 300, 300);
   while (st == 0) {
     XEvent event;

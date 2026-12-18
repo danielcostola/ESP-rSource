@@ -1,0 +1,410 @@
+*start_set
+*winfnt
+0
+*winfnt
+1
+*winfnt
+1
+*win3d
+36 4 1 1 3 41 596 21 365 555 344
+*axiscale
+555 344 -105.065941 107.588242 -85.526115 81.020615 2.609871 2.065486 2.065486 105.065941 85.526115 
+*linescale
+41 105.065941 2.065486 365 85.526115 2.065486
+*eswline
+262 347 287 337
+*eswline
+287 337 288 339
+*eswline
+288 339 290 333
+*eswline
+290 333 281 332
+*eswline
+281 332 283 334
+*eswline
+283 334 264 342
+*eswline
+264 342 251 331
+*eswline
+251 331 254 330
+*eswline
+254 330 245 329
+*eswline
+245 329 243 334
+*eswline
+243 334 246 333
+*eswline
+246 333 262 347
+*wstxpt
+243 246
+room_3           the outside             door_d2      
+*eswline
+359 306 322 276
+*eswline
+322 276 323 219
+*eswline
+323 219 308 207
+*eswline
+308 207 307 263
+*eswline
+307 263 258 223
+*eswline
+258 223 258 149
+*eswline
+258 149 360 231
+*eswline
+360 231 359 306
+*eswline
+258 223 232 234
+*eswline
+232 234 232 178
+*eswline
+232 178 211 186
+*eswline
+211 186 211 242
+*eswline
+211 242 163 260
+*eswline
+163 260 162 185
+*eswline
+162 185 258 149
+*eswline
+258 149 258 223
+*eswline
+163 260 263 344
+*eswline
+263 344 263 268
+*eswline
+263 268 162 185
+*eswline
+162 185 163 260
+*eswline
+263 344 359 306
+*eswline
+359 306 360 231
+*eswline
+360 231 263 268
+*eswline
+263 268 263 344
+*eswline
+263 344 274 337
+*eswline
+274 337 274 270
+*eswline
+274 270 350 240
+*eswline
+350 240 349 307
+*eswline
+349 307 274 337
+*eswline
+274 337 263 344
+*eswline
+360 231 258 149
+*eswline
+258 149 162 185
+*eswline
+162 185 263 268
+*eswline
+263 268 360 231
+*eswline
+359 306 263 344
+*eswline
+263 344 163 260
+*eswline
+163 260 211 242
+*eswline
+211 242 232 234
+*eswline
+232 234 258 223
+*eswline
+258 223 307 263
+*eswline
+307 263 322 276
+*eswline
+322 276 359 306
+*eswline
+274 337 349 307
+*eswline
+349 307 350 240
+*eswline
+350 240 274 270
+*eswline
+274 270 274 337
+*eswline
+322 276 307 263
+*eswline
+307 263 308 207
+*eswline
+308 207 323 219
+*eswline
+323 219 322 276
+*eswline
+232 234 211 242
+*eswline
+211 242 211 186
+*eswline
+211 186 232 178
+*eswline
+232 178 232 234
+*wstxpt
+338 209
+room_4           surface  8 in zone  3   door_d2      
+*eswline
+454 268 352 187
+*eswline
+352 187 353 113
+*eswline
+353 113 456 194
+*eswline
+456 194 454 268
+*eswline
+352 187 258 223
+*eswline
+258 223 258 149
+*eswline
+258 149 353 113
+*eswline
+353 113 352 187
+*eswline
+359 306 454 268
+*eswline
+454 268 456 194
+*eswline
+456 194 360 231
+*eswline
+360 231 359 306
+*eswline
+359 306 370 299
+*eswline
+370 299 371 232
+*eswline
+371 232 445 203
+*eswline
+445 203 444 270
+*eswline
+444 270 370 299
+*eswline
+370 299 359 306
+*eswline
+456 194 353 113
+*eswline
+353 113 258 149
+*eswline
+258 149 360 231
+*eswline
+360 231 456 194
+*eswline
+454 268 359 306
+*eswline
+359 306 322 276
+*eswline
+322 276 307 263
+*eswline
+307 263 258 223
+*eswline
+258 223 352 187
+*eswline
+352 187 454 268
+*eswline
+370 299 444 270
+*eswline
+444 270 445 203
+*eswline
+445 203 371 232
+*eswline
+371 232 370 299
+*eswline
+322 276 359 306
+*eswline
+359 306 360 231
+*eswline
+360 231 258 149
+*eswline
+258 149 258 223
+*eswline
+258 223 307 263
+*eswline
+307 263 308 207
+*eswline
+308 207 323 219
+*eswline
+323 219 322 276
+*eswline
+307 263 322 276
+*eswline
+322 276 323 219
+*eswline
+323 219 308 207
+*eswline
+308 207 307 263
+*wstxpt
+144 164
+room_1           surface  8 in zone  1   door_d2      
+*eswline
+258 223 161 144
+*eswline
+161 144 161 71
+*eswline
+161 71 258 149
+*eswline
+258 149 258 223
+*eswline
+67 179 163 260
+*eswline
+163 260 162 185
+*eswline
+162 185 66 106
+*eswline
+66 106 67 179
+*eswline
+161 144 67 179
+*eswline
+67 179 78 173
+*eswline
+78 173 151 146
+*eswline
+151 146 150 80
+*eswline
+150 80 76 107
+*eswline
+76 107 78 173
+*eswline
+78 173 67 179
+*eswline
+67 179 66 106
+*eswline
+66 106 161 71
+*eswline
+161 71 161 144
+*eswline
+258 149 161 71
+*eswline
+161 71 66 106
+*eswline
+66 106 162 185
+*eswline
+162 185 258 149
+*eswline
+67 179 161 144
+*eswline
+161 144 258 223
+*eswline
+258 223 232 234
+*eswline
+232 234 211 242
+*eswline
+211 242 163 260
+*eswline
+163 260 67 179
+*eswline
+151 146 78 173
+*eswline
+78 173 76 107
+*eswline
+76 107 150 80
+*eswline
+150 80 151 146
+*eswline
+232 234 258 223
+*eswline
+258 223 258 149
+*eswline
+258 149 162 185
+*eswline
+162 185 163 260
+*eswline
+163 260 211 242
+*eswline
+211 242 211 186
+*eswline
+211 186 232 178
+*eswline
+232 178 232 234
+*eswline
+211 242 232 234
+*eswline
+232 234 232 178
+*eswline
+232 178 211 186
+*eswline
+211 186 211 242
+*wstxpt
+238 129
+room_2           surface  9 in zone  1   door_d2      
+*eswline
+352 187 254 110
+*eswline
+254 110 254 37
+*eswline
+254 37 353 113
+*eswline
+353 113 352 187
+*eswline
+258 223 352 187
+*eswline
+352 187 353 113
+*eswline
+353 113 258 149
+*eswline
+258 149 258 223
+*eswline
+161 144 258 223
+*eswline
+258 223 258 149
+*eswline
+258 149 161 71
+*eswline
+161 71 161 144
+*eswline
+254 110 161 144
+*eswline
+161 144 172 138
+*eswline
+172 138 244 111
+*eswline
+244 111 244 46
+*eswline
+244 46 171 72
+*eswline
+171 72 172 138
+*eswline
+172 138 161 144
+*eswline
+161 144 161 71
+*eswline
+161 71 254 37
+*eswline
+254 37 254 110
+*eswline
+353 113 254 37
+*eswline
+254 37 161 71
+*eswline
+161 71 258 149
+*eswline
+258 149 353 113
+*eswline
+161 144 254 110
+*eswline
+254 110 352 187
+*eswline
+352 187 258 223
+*eswline
+258 223 161 144
+*eswline
+244 111 172 138
+*eswline
+172 138 171 72
+*eswline
+171 72 244 46
+*eswline
+244 46 244 111
+*viewtext
+1 1 1
+Project: Four zone model for TEST 11 - interzone flow
+*winfnt
+1
+*winfnt
+1
+*end_set
+*end_wwc	CIBSE_flow_wire

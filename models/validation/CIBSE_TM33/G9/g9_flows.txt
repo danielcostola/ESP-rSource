@@ -1,0 +1,226 @@
+Welcome to the Results analysis of ESP-r V13.3.17 of 6 March 2024.
+(currently: CIBSE_flow.res)
+ 
+Building results file name?  The name (CIBSE_flow.res) will be used.
+ 
+ Set|Control    |Start |Finish| Time   | Save |Average|Pre|Slr_hr|Aid memoire
+ no.| name      | day  | day  |steps/hr|option| Flag  |sim| Flag |(for this set)
+  1 room control 15, 7  15, 7       1      4       0   10      0  Results CIBSE_flow
+ 
+ All zones considered for output.
+ 
+ Output period: 00:30 on 15/07/96 to 23:30 on 15/07/96
+Output time-step interval = 1
+
+Module options: 
+  1 results file           f indoor environment  
+  2 result set             g electrical results  
+  3 output period          h flow results (CFD)  
+  4 building zones         i sensitivity results 
+    --------------------   j IPV                 
+  a graphs                   --------------------
+  c reports                r report >> silent    
+  d enquire about          * preferences         
+  e plant results          ? help                
+  - quit module
+
+ Module options:?> 
+Tabular Output: 
+  2 select result set         ___________________  
+  3 define period             formatting...        
+  4 select zones            > output >> screen     
+    ___________________     * time >> 10h30        
+  g performance metrics     & labels >> multiline  
+  h special material data   ^ delim >> normal      
+  i network air/wtr flow    ? help                 
+  - exit
+
+ Tabular Output:?> (currently: CIBSE_flow.mfr)
+Flow Library name?  The name (CIBSE_flow.mfr) will be used.
+
+Performance metrics: 
+  2 result set             k  air changes        
+  3 display period         l  velocity @ conn    
+  4 output >> tabular      m  contaminant @ node 
+    ------------------     n  watts assoc w/ flow
+  a  ambient temperature     ------------------  
+  b  wind speed                                  
+  c  wind direction        > display to >> screen
+  d  ambient RH            & data: as values     
+  e  press @ node          + filter >> none      
+  f  press diff @ conn     * time >> 10h30       
+  g  stack pres @ conn     ^ delim >> normal     
+  h  node temperature      @ labels>>short       
+  i  mass flow rate        ! list data           
+  j  volume flow rate      ? help                
+  - exit
+
+ Performance metrics:?> Volume flow expresed as:
+    a) m^3/s, b) litres/s, c) m^3/h ? Select a flow option
+(a is suggested)
+ :
+  a individual connections       f cancel                    
+  b total of connections @node     __________________________
+  c total entering node          * default is option `a`     
+  d total to/from ambient        ? help                      
+  e inter-nodal flow             - exit menu                 
+
+  :?> xx
+yy
+
+:: 
+  a r1_north    ->room_1       via B1
+  b r1_west     ->room_1       via B2
+  c room_3      ->room_1       via D1
+  d r2_east     ->room_2       via B6
+  e r2_roof     ->room_2       via R1
+  f r3_west     ->room_3       via B3
+  g r3_south    ->room_3       via B4
+  h room_4      ->room_3       via D2
+  i r4_roof     ->room_4       via R2
+  j r4_south    ->room_4       via B5
+  * All items in list
+    _____________________________________________
+  < index select
+  ? help
+  - exit menu
+
+ ::?> 
+:: 
+  a r1_north    ->room_1       via B1           *
+  b r1_west     ->room_1       via B2           *
+  c room_3      ->room_1       via D1           *
+  d r2_east     ->room_2       via B6           *
+  e r2_roof     ->room_2       via R1           *
+  f r3_west     ->room_3       via B3           *
+  g r3_south    ->room_3       via B4           *
+  h room_4      ->room_3       via D2           *
+  i r4_roof     ->room_4       via R2           *
+  j r4_south    ->room_4       via B5           *
+  * All items in list
+    _____________________________________________
+  < index select
+  ? help
+  - exit menu
+
+ ::?> Selected flow entities are:
+ node         node         component
+r1_north    ->room_1       via B1
+r1_west     ->room_1       via B2
+room_3      ->room_1       via D1
+r2_east     ->room_2       via B6
+r2_roof     ->room_2       via R1
+r3_west     ->room_3       via B3
+r3_south    ->room_3       via B4
+room_4      ->room_3       via D2
+r4_roof     ->room_4       via R2
+r4_south    ->room_4       via B5
+
+Performance metrics: 
+  2 result set             k  air changes        
+  3 display period         l  velocity @ conn    
+  4 output >> tabular      m  contaminant @ node 
+    ------------------     n  watts assoc w/ flow
+  a  ambient temperature     ------------------  
+  b  wind speed            q edit selections     
+  c  wind direction        > display to >> screen
+  d  ambient RH            & data: as values     
+  e  press @ node          + filter >> none      
+  f  press diff @ conn     * time >> 10h30       
+  g  stack pres @ conn     ^ delim >> normal     
+  h  node temperature      @ labels>>short       
+  i  mass flow rate        ! list data           
+  j  volume flow rate      ? help                
+  - exit
+
+ Performance metrics:?> Mass flow timestep performance metrics.
+Results library: CIBSE_flow.mfr; Results CIBSE_flow
+Time |r1_north=>|r1_west=>r|room_3=>ro|r2_east=>r|r2_roof=>r|r3_west=>r|r3_south=>|room_4=>ro|r4_roof=>r|r4_south=>
+     |room_1 l/s|oom_1 l/s |om_1 l/s  |oom_2 l/s |oom_2 l/s |oom_3 l/s |room_3 l/s|om_3 l/s  |oom_4 l/s |room_4 l/s
+     |          |          |          |          |          |          |          |          |          |
+01h00   -11.5906    16.6370    -5.5081    26.3752   -27.2906    13.8109    -7.1651   -12.6675   -21.1527     8.3353
+02h00   -11.5925    16.6317    -5.5081    26.3752   -27.2906    13.8093    -7.1772   -12.6762   -21.1527     8.3353
+03h00   -11.5906    16.6370    -5.5081    26.3760   -27.2998    13.8109    -7.1651   -12.6675   -21.1527     8.3353
+04h00   -11.5925    16.6317    -5.5081    26.3752   -27.2906    13.8093    -7.1772   -12.6674   -21.1406     8.3327
+05h00   -11.5906    16.6370    -5.5081    26.3752   -27.2906    13.8109    -7.1651   -12.6675   -21.1527     8.3353
+06h00   -11.5925    16.6317    -5.5081    26.3752   -27.2906    13.8093    -7.1772   -12.6674   -21.1406     8.3327
+07h00   -20.6029    17.1587     3.3651    11.5700   -11.7173     5.3198    10.6364   -12.8184   -23.3930    10.5986
+08h00   -20.6029    17.1587     3.3667    11.5682   -11.6959     5.3157    10.6282   -12.8270   -23.3930    10.5986
+09h00   -20.6029    17.1587     3.3651    11.5700   -11.7173     5.3198    10.6364   -12.8184   -23.3930    10.5986
+10h00   -20.6029    17.1587     3.3651    11.5700   -11.7173     5.3198    10.6364   -12.8184   -23.3930    10.5986
+11h00   -20.6029    17.1587     3.3651    11.5700   -11.7173     5.3198    10.6364   -12.8184   -23.3930    10.5986
+12h00   -20.6029    17.1587     3.3651    11.5700   -11.7173     5.3198    10.6364   -12.8184   -23.3930    10.5986
+13h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+14h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+15h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+16h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+17h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+18h00   -36.0437    29.9078     5.9915    13.7067   -13.8574     8.9437    17.8820   -21.5030   -38.6850    17.2205
+19h00   -20.3782    28.7436    -9.2177    39.4418   -40.7122    23.3868   -17.3155   -16.1127   -23.7534     7.1696
+20h00   -20.3782    28.7436    -9.2171    39.4412   -40.7060    23.3859   -17.3205   -16.1196   -23.7534     7.1696
+21h00   -20.3782    28.7436    -9.2177    39.4418   -40.7122    23.3868   -17.3155   -16.1127   -23.7534     7.1696
+22h00   -20.3782    28.7436    -9.2171    39.4412   -40.7060    23.3859   -17.3205   -16.1196   -23.7534     7.1696
+23h00   -20.3782    28.7436    -9.2177    39.4418   -40.7122    23.3868   -17.3155   -16.1127   -23.7534     7.1696
+00h00   -20.3793    28.7406    -9.2177    39.4412   -40.7060    23.3859   -17.3205   -16.1196   -23.7534     7.1696
+
+Performance metrics: 
+  2 result set             k  air changes        
+  3 display period         l  velocity @ conn    
+  4 output >> tabular      m  contaminant @ node 
+    ------------------     n  watts assoc w/ flow
+  a  ambient temperature     ------------------  
+  b  wind speed            q edit selections     
+  c  wind direction        > display to >> screen
+  d  ambient RH            & data: as values     
+  e  press @ node          + filter >> none      
+  f  press diff @ conn     * time >> 10h30       
+  g  stack pres @ conn     ^ delim >> normal     
+  h  node temperature      @ labels>>short       
+  i  mass flow rate        ! list data           
+  j  volume flow rate      ? help                
+  - exit
+
+ Performance metrics:?> 
+Performance metrics: 
+  2 result set             k  air changes        
+  3 display period         l  velocity @ conn    
+  4 output >> tabular      m  contaminant @ node 
+    ------------------     n  watts assoc w/ flow
+  a  ambient temperature     ------------------  
+  b  wind speed            q edit selections     
+  c  wind direction        > display to >> screen
+  d  ambient RH            & data: as values     
+  e  press @ node          + filter >> none      
+  f  press diff @ conn     * time >> 10h30       
+  g  stack pres @ conn     ^ delim >> normal     
+  h  node temperature      @ labels>>short       
+  i  mass flow rate        ! list data           
+  j  volume flow rate      ? help                
+  - exit
+
+ Performance metrics:?>  
+
+Tabular Output: 
+  2 select result set         ___________________  
+  3 define period             formatting...        
+  4 select zones            > output >> screen     
+    ___________________     * time >> 10h30        
+  g performance metrics     & labels >> multiline  
+  h special material data   ^ delim >> normal      
+  i network air/wtr flow    ? help                 
+  - exit
+
+ Tabular Output:?> 
+Module options: 
+  1 results file           f indoor environment  
+  2 result set             g electrical results  
+  3 output period          h flow results (CFD)  
+  4 building zones         i sensitivity results 
+    --------------------   j IPV                 
+  a graphs                   --------------------
+  c reports                r report >> silent    
+  d enquire about          * preferences         
+  e plant results          ? help                
+  - quit module
+
+ Module options:?> 

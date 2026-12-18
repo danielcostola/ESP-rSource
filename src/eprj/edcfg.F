@@ -3166,6 +3166,7 @@ C Also scan utility files if they exist.
 
         LTMP=' '    ! reset return string
         call edisp(iuout,'  ')  ! echo a blank line
+        call setbrowseext('.cfg')  ! browser shows *.cfg files
 #ifdef OSX
         CALL EASKXORGTKF(LCMDFL,
      &    ' ','Configuration file?',
@@ -3175,6 +3176,7 @@ C Also scan utility files if they exist.
      &    ' ','Configuration file?',
      &    DFCFG,LTMP,'model config file name',IER,nbhelp)
 #endif
+        call setbrowseext(' ')
 
 C Cancel request, return and ensure that the calling
 C routine deals with the -3 ier passed back.

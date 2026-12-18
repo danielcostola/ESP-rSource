@@ -342,8 +342,10 @@ C name with the full path.
         else
           ISTRW=96
         endif
+        call setbrowseext('.cfg')  ! browser shows *.cfg files
         CALL EASKF(L144,' ','Model configuration file?',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
+        call setbrowseext(' ')
 
         if(L144(1:2).ne.'  '.and.L144(1:4).ne.'UNKN')then
           write(LCMDFL,'(a)') L144(1:lnblnk(L144))

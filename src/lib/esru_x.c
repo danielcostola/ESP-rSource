@@ -3244,6 +3244,25 @@ int *ino;
   Standard redraw and invocation box. Takes text to display
   character width of box, pixels for lower left corner.
 */
+/* Text label (no box) on the bar between graphic and text feedback areas,
+   right-aligned to pixel `right` (e.g. just left of its arrow buttons). */
+static void bar_label(char *s, int n, int right, int bottom, long int *sav_font, long int *use_font)
+{
+  XGlyphInfo info;
+  XftDraw *draw;
+  int x, w;
+  if (*sav_font != *use_font) winfnt_(use_font);
+  XftTextExtents8(theDisp, fst, (XftChar8 *) s, n, &info);
+  w = info.xOff; x = right - w - 4;
+  XSetForeground(theDisp, theGC, gfeedfr);
+  XFillRectangle(theDisp, win, theGC, x - 2, bottom - (f_height + 3), (unsigned int) (w + 4), (unsigned int) (f_height + 1));
+  XSetForeground(theDisp, theGC, fg);
+  draw = XftDrawCreate(theDisp, win, theVisual, theCmap);
+  XftDrawString8(draw, &xft_color, fst, x, bottom - 4, (XftChar8 *) s, n);
+  XftDrawDestroy(draw);
+  if (*sav_font != *use_font) winfnt_(sav_font);
+}
+
 void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long int* use_font,
 	int* b_bottom,int* b_left,char* topic,char act){
 /* where:  dobox is the box to do it in,
@@ -3425,6 +3444,22 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
   Standard redraw and invocation for a box displaying a symbol. Takes symbox indes
   character width of box and pixels for lower left corner.
 */
+/* Filled triangle centred in box b pointing 'l'eft, 'r'ight, 'u'p or 'd'own
+   (camera buttons). */
+static void sym_tri(box b, char dir)
+{
+  XPoint p[3];
+  int w = b.b_right - b.b_left, h = b.b_bottom - b.b_top;
+  int cx = b.b_left + w / 2, cy = b.b_top + h / 2, r = (h < w ? h : w) * 3 / 10;
+  if (r < 3) r = 3;
+  if (dir == 'l') { p[0].x = cx - r; p[0].y = cy; p[1].x = cx + r; p[1].y = cy - r; p[2].x = cx + r; p[2].y = cy + r; }
+  else if (dir == 'r') { p[0].x = cx + r; p[0].y = cy; p[1].x = cx - r; p[1].y = cy - r; p[2].x = cx - r; p[2].y = cy + r; }
+  else if (dir == 'u') { p[0].x = cx; p[0].y = cy - r; p[1].x = cx - r; p[1].y = cy + r; p[2].x = cx + r; p[2].y = cy + r; }
+  else { p[0].x = cx; p[0].y = cy + r; p[1].x = cx - r; p[1].y = cy - r; p[2].x = cx + r; p[2].y = cy - r; }
+  XSetForeground(theDisp, theGC, fg);
+  XFillPolygon(theDisp, win, theGC, p, 3, Convex, CoordModeOrigin);
+}
+
 void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_bottom,
 	int* b_left,char* topic,char act){
 /* where:  dobox is the box to do it in,
@@ -3446,7 +3481,9 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
   if (s_font != u_font) winfnt_(&u_font);
 
   dobox.b_bottom = bottom - 2;  dobox.b_top = bottom - (f_height + 4);
-  dobox.b_left = left;  dobox.b_right = dobox.b_left + (asklen * f_width);
+  dobox.b_left = left;   /* square, but leave a gap before the next box (3 char widths apart) */
+  dobox.b_right = dobox.b_left + (((dobox.b_bottom - dobox.b_top) < (3 * f_width - 4)) ?
+                  (dobox.b_bottom - dobox.b_top) : (3 * f_width - 4));
   if (strncmp(topic, "aziplus", 7) == 0) {	/* assign relevant box structure */
     aziplus = dobox;          /* + arrow  */
   } else if (strncmp(topic, "aziminus", 8) == 0) {
@@ -3461,13 +3498,13 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
     axt = dobox.b_left+5;         /* points for symbol */
     ayt = dobox.b_bottom - (f_height/2);
     if (strncmp(topic, "aziplus", 7) == 0) {
-      sym=30; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* + arrow  */
+      sym_tri(dobox,'r');          /* + arrow  */
     } else if (strncmp(topic, "aziminus", 8) == 0) {
-      sym=31; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* - arrow  */
+      sym_tri(dobox,'l');          /* - arrow  */
     } else if (strncmp(topic, "elevplus", 8) == 0) {
-      sym=1; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* up arrow  */
+      sym_tri(dobox,'u');          /* up arrow  */
     } else if (strncmp(topic, "elevminus", 9) == 0) {
-      sym=2; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* down arrow  */
+      sym_tri(dobox,'d');          /* down arrow  */
     }
   } else if (act == '!') {
     xbox(dobox,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);        /* invert */
@@ -3502,13 +3539,13 @@ void dosymbox(box dobox,int asklen,long int* sav_font,long int* use_font,int* b_
     axt = dobox.b_left+5;         /* points for symbol */
     ayt = dobox.b_bottom - (f_height/2);
     if (strncmp(topic, "aziplus", 7) == 0) {
-      sym=30; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* + arrow  */
+      sym_tri(dobox,'r');          /* + arrow  */
     } else if (strncmp(topic, "aziminus", 8) == 0) {
-      sym=31; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* - arrow  */
+      sym_tri(dobox,'l');          /* - arrow  */
     } else if (strncmp(topic, "elevplus", 8) == 0) {
-      sym=1; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* up arrow  */
+      sym_tri(dobox,'u');          /* up arrow  */
     } else if (strncmp(topic, "elevminus", 9) == 0) {
-      sym=2; sz=0; esymbol_(&axt,&ayt,&sym,&sz);          /* down arrow  */
+      sym_tri(dobox,'d');          /* down arrow  */
     }
   }
   XFlush(theDisp);  /* added to force draw */
@@ -3824,7 +3861,7 @@ void openaskbox_(msg1,msg2,asklen,len1,len2)
   asklprompt = lprompt;  /* remember both the top and lower */
   asktprompt = tprompt;
 
-  msgbx.b_top =  xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom=  xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -3919,7 +3956,7 @@ void openaskaltbox_(msg1,msg2,alt,asklen,len1,len2,len3)
   asklprompt = lprompt;   /* remember both the top and lower */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -4015,7 +4052,7 @@ void openaskcnclbox_(msg1,msg2,cncl,asklen,len1,len2,len3)
   asklprompt = lprompt;   /* remember the position */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -4132,7 +4169,7 @@ void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
   asklprompt = lprompt;   /* remember the position */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -5714,7 +5751,7 @@ void msgbox_(msg1,msg2,len1,len2)
 
 /* Set number of dialogue line =2 to signal that the dialogue box exists */
   dialogue_lines = 2;
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
 /*  msgbx.b_right = xrt_width - (f_width * 11); */
@@ -6747,8 +6784,8 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
    bottom = disp.b_top; left = aziminus_left;
    dosymbox(aziminus,2,&saved_font,&box_fnt,&bottom,&left,"aziminus",'-');
 
-   bottom = disp.b_top; left = azi_left;
-   doitbox(azi,"azimuth",7,9,&saved_font,&box_fnt,&bottom,&left,"azi",'-');
+   bottom = disp.b_top;
+   bar_label("azimuth",7,aziminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
    bottom = disp.b_top; left = elevplus_left;
    dosymbox(elevplus,2,&saved_font,&box_fnt,&bottom,&left,"elevplus",'-');
@@ -6756,8 +6793,8 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
    bottom = disp.b_top; left = elevminus_left;
    dosymbox(elevminus,2,&saved_font,&box_fnt,&bottom,&left,"elevminus",'-');
 
-   bottom = disp.b_top; left = elev_left;
-   doitbox(elev,"elevation",9,11,&saved_font,&box_fnt,&bottom,&left,"elev",'-');
+   bottom = disp.b_top;
+   bar_label("elevation",9,elevminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
  }
 
   xbox(disp,fg,white,BMCLEAR |BMEDGES);      /* draw outer box with edges  */
@@ -10618,8 +10655,8 @@ void updazi_(avail)
     bottom = disp.b_top; left = aziminus_left;
     dosymbox(aziminus,2,&saved_font,&box_fnt,&bottom,&left,"aziminus",'-');
 
-    bottom = disp.b_top; left = azi_left;
-    doitbox(azi,"azimuth",7,9,&saved_font,&box_fnt,&bottom,&left,"azi",'-');
+    bottom = disp.b_top;
+    bar_label("azimuth",7,aziminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
     bottom = disp.b_top; left = elevplus_left;
     dosymbox(elevplus,2,&saved_font,&box_fnt,&bottom,&left,"elevplus",'-');
@@ -10627,8 +10664,8 @@ void updazi_(avail)
     bottom = disp.b_top; left = elevminus_left;
     dosymbox(elevminus,2,&saved_font,&box_fnt,&bottom,&left,"elevminus",'-');
 
-    bottom = disp.b_top; left = elev_left;
-    doitbox(elev,"elevation",9,11,&saved_font,&box_fnt,&bottom,&left,"elev",'-');
+    bottom = disp.b_top;
+    bar_label("elevation",9,elevminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
     if (saved_font != butn_fnt) winfnt_(&saved_font);  /* restore std font */
     azi_avail = (int) *avail;         /* tell the world it is available */

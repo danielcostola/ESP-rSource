@@ -1,0 +1,29 @@
+BEGIN{
+count=0
+energyC=0
+energyH=0
+energyF=0
+powerC=0
+powerH=0
+powerF1=0
+powerF2=0
+tstps=1800
+}
+{
+if(count>3){
+powerC=$5
+powerH=$3
+powerF1=$4
+powerF2=$2
+energyC=energyC+(powerC/tstps)
+energyH=energyH+(powerH/tstps)
+energyF=energyF+((powerF1+powerF2)/tstps)
+}
+count++
+}
+END{
+print "total heating energy kWhrs = ",energyH/1000
+print "total cooling energy kWhrs = ",energyC/-1000
+print "total fan energy kWhrs     = ",energyF/-1000
+print "time steps                 = ",count
+}

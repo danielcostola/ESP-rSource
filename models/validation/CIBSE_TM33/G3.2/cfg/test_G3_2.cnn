@@ -1,0 +1,27 @@
+*connections  for test_G3_2
+*Date Tue Jun 13 13:46:52 2006
+     24   # number of connections
+   1   1   0   0   0  #   1  south in cube_3.2.1 is External
+   1   2   0   0   0  #   2  east in cube_3.2.1 is External
+   1   3   0   0   0  #   3  north in cube_3.2.1 is External
+   1   4   0   0   0  #   4  west in cube_3.2.1 is External
+   1   5   0   0   0  #   5  top in cube_3.2.1 is External
+   1   6   0   0   0  #   6  base in cube_3.2.1 is External
+   2   1   0   0   0  #   7  south in cube_3.2.2 is External
+   2   2   0   0   0  #   8  east in cube_3.2.2 is External
+   2   3   0   0   0  #   9  north in cube_3.2.2 is External
+   2   4   0   0   0  #  10  west in cube_3.2.2 is External
+   2   5   0   0   0  #  11  top in cube_3.2.2 is External
+   2   6   0   0   0  #  12  base in cube_3.2.2 is External
+   3   1   0   0   0  #  13  south in cube_3.2.3 is External
+   3   2   0   0   0  #  14  east in cube_3.2.3 is External
+   3   3   0   0   0  #  15  north in cube_3.2.3 is External
+   3   4   0   0   0  #  16  west in cube_3.2.3 is External
+   3   5   0   0   0  #  17  top in cube_3.2.3 is External
+   3   6   0   0   0  #  18  base in cube_3.2.3 is External
+   4   1   0   0   0  #  19  south in cube_3.2.4 is External
+   4   2   0   0   0  #  20  east in cube_3.2.4 is External
+   4   3   0   0   0  #  21  north in cube_3.2.4 is External
+   4   4   0   0   0  #  22  west in cube_3.2.4 is External
+   4   5   0   0   0  #  23  top in cube_3.2.4 is External
+   4   6   0   0   0  #  24  base in cube_3.2.4 is External

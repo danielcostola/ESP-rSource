@@ -1,0 +1,67 @@
+# composite construction db defined in ../dbs/testG5.mlc
+# based on materials db ../dbs/TM33.pdb
+   10     # no of composites 
+# layers  description   optics name   symmetry tag
+    3    clr-clr       TRAN  DG_CIBSE-cl-  SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0060  6mm glass
+    0    0.0120  air  0.172 0.172 0.172
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    clr-lowe      TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.338 0.338 0.338
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    abs-lowe      TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.338 0.338 0.338
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    hip-clr       TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.451 0.451 0.451
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    5    clr_3         TRAN  DG_CIBSE-cl-  SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0060  6mm glass
+    0    0.0120  air  0.172 0.172 0.172
+   36    0.0060  6mm glass (zero ext ir)
+    0    0.0120  air  0.172 0.172 0.172
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    Ar-clr-clr    TRAN  DG_CIBSE-cl-  SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0060  6mm glass
+    0    0.0120  air  0.192 0.192 0.192
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    Ar-clr-lowe   TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.428 0.428 0.428
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    Ar-abs-lowe   TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.428 0.428 0.428
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    Ar-hip-clr    TRAN  DG_CIBSE-cl-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0070  6mm glass
+    0    0.0120  air  0.624 0.624 0.624
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    5    Ar-clr_3      TRAN  DG_CIBSE-cl-  SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0060  6mm glass
+    0    0.0120  air  0.194 0.194 0.194
+   36    0.0060  6mm glass (zero ext ir)
+    0    0.0120  air  0.194 0.194 0.194
+   33    0.0060  6mm glass

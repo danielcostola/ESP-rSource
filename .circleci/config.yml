@@ -9,6 +9,9 @@
 # and a GitHub trigger "PR opened or pushed to" in Project Settings.
 version: 2.1
 
+orbs:
+  win: circleci/windows@5.0
+
 jobs:
   homologation:
     docker:
@@ -53,6 +56,42 @@ jobs:
       - store_artifacts:
           path: build.log
 
+  windows-installer:
+    executor:
+      name: win/server-2022
+      size: large
+    steps:
+      - checkout
+      - run:
+          name: Install Cygwin with the build and runtime packages
+          no_output_timeout: 60m
+          command: |
+            Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile C:\setup-cygwin.exe
+            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
+            Start-Process -Wait -FilePath C:\setup-cygwin.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
+      - run:
+          name: Build ESP-r (Cygwin, X11) and the bundle
+          no_output_timeout: 90m
+          command: |
+            $p = (Get-Location).Path
+            $u = '/cygdrive/' + $p.Substring(0,1).ToLower() + $p.Substring(2).Replace('\','/')
+            C:\cygwin64\bin\bash.exe -lc "cd '$u' && ./Install --silent -d /opt/esp-r > build.log 2>&1; tail -3 build.log; windows-cygwin/make_bundle.sh /opt/esp-r /cygdrive/c/esp-r-win"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+      - run:
+          name: Smoke test (text mode, no X)
+          command: |
+            $env:PATH = "C:\esp-r-win\bin;" + $env:PATH
+            C:\esp-r-win\opt\esp-r\bin\bps.exe -mode text -help
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+      - run:
+          name: Installer (Inno Setup)
+          command: |
+            choco install innosetup -y --no-progress | Out-Null
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win /DAppVersion=dev /Ooutput windows-cygwin\esp-r.iss
+      - store_artifacts:
+          path: output
+      - store_artifacts:
+          path: build.log
   debian-package:
     parameters:
       arch:
@@ -147,6 +186,10 @@ workflows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
       - homologation
+  windows:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
+    jobs:
+      - windows-installer
   release:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:

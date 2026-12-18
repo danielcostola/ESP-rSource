@@ -1,0 +1,51 @@
+#!/bin/bash
+# Script to run CIBSE TM33 test G6 "Steady state heat loss from room"
+# This script runs bps and extracts results via res
+
+A=G6_A1.cfg
+
+rm -f libb res.record scratch.file
+bps -file $A -mode text << XZX > scratch.file
+
+c
+
+19 1
+19 1
+18
+6
+n
+s
+y
+y
+
+y
+y
+-
+-
+XZX
+
+res -mode text << XCX > res.record
+libb
+c
+g
+b
+i
+*
+-
+b
+a
+h
+a
+f
+a
+!
+-
+-
+-
+XCX
+
+echo "Displaying temperature (ext,int), infil and surf cond loss"
+more res.record | grep 09h3 | grep . 
+
+echo " REFERENCE RESULTS for TEST G6 A1"
+echo "           20.5       20.6       20.5       19.4       20.9       20.2       11.1       22.2      0.663    -121"

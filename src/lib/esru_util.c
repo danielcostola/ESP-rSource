@@ -20,6 +20,7 @@ These routines are called from ESP-r fortran code. The routines are :-
 #include <string.h>
 #if !defined(MINGW) && !defined(WIN32)
 #include <signal.h>
+#include <ctype.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <time.h>
@@ -714,24 +715,111 @@ void pushnznog_(jnznog,jnznogv)
 }
 
 
-/* ********************* Local crash reports *********************
-   esp_crash_init_() is called once at start-up of every module (from
+/* ********************* Crash reports *********************
+   esp_crash_init_() is called once at start-up of every module (curmodule,
    GetCommandLineArguments). On SIGSEGV, SIGFPE, SIGILL, SIGBUS or SIGABRT
-   the handler writes a short report (signal, program, command line,
-   folder, backtrace where available) to ~/.config/esp-r/crash/ and tells
-   the user where it is; then the signal is raised again, so the exit is
-   as before. Nothing is sent anywhere. Off with ESP_NO_CRASH_REPORT=1. */
+   the handler writes a local report (signal, command line, folder,
+   backtrace) to ~/.config/esp-r/crash/ and, from a terminal, asks whether
+   to send a short public report: a GitHub issue pre-filled in the browser
+   (program, signal, system and backtrace only; no model, no file names or
+   folders; the user can edit it before submitting, no token is used).
+   Answers: yes / not now / never (no more reports) / always (open the
+   issue without asking). The choice is kept in ~/.config/esp-r/settings as
+   "crash_reports ask|always|never"; "crash_repo owner/name" sets the
+   repository. Then the signal is raised again (exit status as before).
+   ESP_NO_CRASH_REPORT=1 turns everything off. */
 #if !defined(MINGW) && !defined(WIN32)
+#include <sys/utsname.h>
+#include <sys/wait.h>
 static char crash_dir[512];
 static char crash_cmd[1024];
+static char crash_set[512];          /* settings file */
+static char crash_repo[128] = "danielcostola/ESP-rSource";
+static char crash_sys[200];          /* uname summary */
+static char crash_prog[64];          /* program name without folder */
+static int  crash_mode = 0;          /* 0 ask, 1 always, 2 never */
 static char crash_alt_stack[65536];
+static char crash_buf[16384];        /* report text to send */
+static char crash_url[60000];
 
 static void crash_put(int fd, const char *s) { if (s) { ssize_t r = write(fd, s, strlen(s)); (void) r; } }
 
+/* Append s to crash_buf. */
+static void crash_add(const char *s)
+{
+  size_t n = strlen(crash_buf), m = strlen(s);
+  if (n + m < sizeof(crash_buf) - 1) memcpy(crash_buf + n, s, m + 1);
+}
+
+/* Rewrite the crash_reports line of the settings file. */
+static void crash_save_mode(const char *val)
+{
+  char b[8192], o[8400];
+  int fd, n = 0, k = 0, i = 0;
+  fd = open(crash_set, O_RDONLY);
+  if (fd >= 0) { n = (int) read(fd, b, sizeof(b) - 1); close(fd); if (n < 0) n = 0; }
+  b[n] = '\0';
+  while (i < n) {                       /* copy lines except crash_reports */
+    int j = i; while (j < n && b[j] != '\n') j++;
+    if (!(j - i >= 13 && strncmp(b + i, "crash_reports", 13) == 0)) {
+      memcpy(o + k, b + i, (size_t) (j - i)); k += j - i; o[k++] = '\n';
+    }
+    i = j + 1;
+  }
+  k += snprintf(o + k, sizeof(o) - (size_t) k, "crash_reports %s\n", val);
+  fd = open(crash_set, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd >= 0) { ssize_t r = write(fd, o, (size_t) k); (void) r; close(fd); }
+}
+
+/* Open the pre-filled GitHub issue in the browser. */
+static void crash_open_issue(const char *signame)
+{
+  static const char hex[] = "0123456789ABCDEF";
+  char title[160];
+  size_t k;
+  const char *p;
+  pid_t pid;
+  snprintf(title, sizeof(title), "Crash: %s, %s", crash_prog, signame);
+  k = (size_t) snprintf(crash_url, sizeof(crash_url), "https://github.com/%s/issues/new?title=", crash_repo);
+  for (p = title; *p && k < sizeof(crash_url) - 4; p++) {
+    unsigned char c = (unsigned char) *p;
+    if (isalnum(c) || c == '-' || c == '_' || c == '.') crash_url[k++] = (char) c;
+    else { crash_url[k++] = '%'; crash_url[k++] = hex[c >> 4]; crash_url[k++] = hex[c & 15]; }
+  }
+  k += (size_t) snprintf(crash_url + k, sizeof(crash_url) - k, "&body=");
+  for (p = crash_buf; *p && k < sizeof(crash_url) - 4; p++) {
+    unsigned char c = (unsigned char) *p;
+    if (isalnum(c) || c == '-' || c == '_' || c == '.') crash_url[k++] = (char) c;
+    else { crash_url[k++] = '%'; crash_url[k++] = hex[c >> 4]; crash_url[k++] = hex[c & 15]; }
+  }
+  crash_url[k] = '\0';
+  pid = fork();
+  if (pid == 0) {
+    int dn = open("/dev/null", O_WRONLY);
+    if (dn >= 0) { dup2(dn, 1); dup2(dn, 2); }
+#if defined(OSX)
+    execlp("open", "open", crash_url, (char *) NULL);
+#elif defined(CYGW)
+    execlp("cygstart", "cygstart", crash_url, (char *) NULL);
+#else
+    execlp("xdg-open", "xdg-open", crash_url, (char *) NULL);
+#endif
+    _exit(127);
+  } else if (pid > 0) {
+    int st = 0; waitpid(pid, &st, 0);
+    if (WIFEXITED(st) && WEXITSTATUS(st) == 0)
+      crash_put(2, "The report was opened in your browser: check it, then submit it there.\n");
+    else {
+      crash_put(2, "Could not open a browser. To report, open this address:\n");
+      crash_put(2, crash_url); crash_put(2, "\n");
+    }
+  }
+}
+
 static void crash_handler(int sig)
 {
-  char path[700], buf[64], cwd[512];
-  int fd;
+  char path[700], buf[64], cwd[512], rb[16384];
+  int fd, n, i;
   time_t now = time(NULL);
   struct tm tmv;
   const char *nm = (sig == SIGSEGV) ? "SIGSEGV (invalid memory access)" :
@@ -739,25 +827,71 @@ static void crash_handler(int sig)
                    (sig == SIGILL)  ? "SIGILL (illegal instruction)" :
                    (sig == SIGBUS)  ? "SIGBUS (bus error)" :
                    (sig == SIGABRT) ? "SIGABRT (abort)" : "signal";
+  if (crash_mode == 2) {                     /* reports turned off */
+    crash_put(2, "\nESP-r stopped unexpectedly ("); crash_put(2, nm);
+    crash_put(2, ").\nCrash reports are off; to turn them on again put the line\n"
+                 "  crash_reports ask\nin "); crash_put(2, crash_set); crash_put(2, "\n");
+    signal(sig, SIG_DFL); raise(sig); return;
+  }
   gmtime_r(&now, &tmv);
   strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", &tmv);
   snprintf(path, sizeof(path), "%s/crash-%s-%d.txt", crash_dir, buf, (int) getpid());
-  fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+  fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+  crash_buf[0] = '\0';
+  crash_add("ESP-r crash report\nprogram: "); crash_add(crash_prog);
+  crash_add("\nsignal: "); crash_add(nm);
+  crash_add("\nsystem: "); crash_add(crash_sys);
+  crash_add("\nbacktrace (program offsets, for addr2line):\n");
   if (fd >= 0) {
-    crash_put(fd, "ESP-r crash report\nsignal: "); crash_put(fd, nm);
+    crash_put(fd, "ESP-r crash report (local copy)\nsignal: "); crash_put(fd, nm);
     crash_put(fd, "\ntime (UTC): "); crash_put(fd, buf);
     crash_put(fd, "\ncommand: "); crash_put(fd, crash_cmd);
     crash_put(fd, "\nfolder: "); crash_put(fd, getcwd(cwd, sizeof(cwd)) ? cwd : "?");
+    crash_put(fd, "\nsystem: "); crash_put(fd, crash_sys);
     crash_put(fd, "\nbacktrace:\n");
 #if defined(__GLIBC__)
-    { void *bt[64]; int n = backtrace(bt, 64); backtrace_symbols_fd(bt, n, fd); }
+    { void *bt[64]; int nb = backtrace(bt, 64); off_t at = lseek(fd, 0, SEEK_CUR);
+      backtrace_symbols_fd(bt, nb, fd);
+      /* the report to send: each frame without its folder (no user names) */
+      lseek(fd, at, SEEK_SET); n = (int) read(fd, rb, sizeof(rb) - 1); if (n < 0) n = 0; rb[n] = '\0';
+      i = 0;
+      while (i < n) {
+        int j = i, s = i; char line[300];
+        while (j < n && rb[j] != '\n') { if (rb[j] == '/') s = j + 1; j++; }
+        if (j - s > 0 && j - s < (int) sizeof(line) - 2) { memcpy(line, rb + s, (size_t) (j - s)); line[j - s] = '\n'; line[j - s + 1] = '\0'; crash_add(line); }
+        i = j + 1;
+      }
+      lseek(fd, 0, SEEK_END); }
 #else
     crash_put(fd, "(not available on this system)\n");
+    crash_add("(not available on this system)\n");
 #endif
     close(fd);
-    crash_put(2, "\nESP-r stopped unexpectedly ("); crash_put(2, nm);
-    crash_put(2, ").\nA crash report was written to "); crash_put(2, path);
-    crash_put(2, "\nPlease send it, with the model if you can, to the ESP-r developers.\n");
+  }
+  crash_put(2, "\nESP-r stopped unexpectedly ("); crash_put(2, nm);
+  crash_put(2, ").\nA local crash report was written to "); crash_put(2, path); crash_put(2, "\n");
+  if (crash_mode == 1) { crash_open_issue(nm); }
+  else {
+    int tty = open("/dev/tty", O_RDWR);
+    if (tty >= 0) {
+      char a[16]; int r;
+      crash_put(tty, "\nSend a crash report to the ESP-r developers? It opens a GitHub issue in your\n"
+                     "browser, which is PUBLIC. It holds only the program name, the error, the\n"
+                     "system and the program offsets: no model, no file names or folders. You can\n"
+                     "edit it before submitting.\n"
+                     "[y]es / [n]ot now / ne[v]er / [a]lways (send without asking): ");
+      r = (int) read(tty, a, sizeof(a) - 1); if (r < 0) r = 0; a[r] = '\0';
+      close(tty);
+      if (a[0] == 'y' || a[0] == 'Y') crash_open_issue(nm);
+      else if (a[0] == 'a' || a[0] == 'A') { crash_save_mode("always"); crash_open_issue(nm); }
+      else if (a[0] == 'v' || a[0] == 'V') {
+        crash_save_mode("never");
+        crash_put(2, "Crash reports turned off. To turn them on again put the line\n  crash_reports ask\nin ");
+        crash_put(2, crash_set); crash_put(2, "\n");
+      }
+    } else {
+      crash_put(2, "Please report it to the ESP-r developers (see the file above).\n");
+    }
   }
   signal(sig, SIG_DFL);
   raise(sig);
@@ -768,7 +902,10 @@ void esp_crash_init_(void)
   static int done = 0;
   const char *h = getenv("HOME"), *x = getenv("XDG_CONFIG_HOME"), *off = getenv("ESP_NO_CRASH_REPORT");
   struct sigaction sa;
+  struct utsname u;
   stack_t ss;
+  FILE *f;
+  char line[256], key[64], val[160];
   int fd, i, n;
   if (done) return;
   done = 1;
@@ -777,6 +914,15 @@ void esp_crash_init_(void)
   else if (h != NULL) snprintf(crash_dir, sizeof(crash_dir), "%s/.config/esp-r", h);
   else return;
   mkdir(crash_dir, 0755);
+  snprintf(crash_set, sizeof(crash_set), "%s/settings", crash_dir);
+  if ((f = fopen(crash_set, "r")) != NULL) {
+    while (fgets(line, sizeof(line), f) != NULL) {
+      if (sscanf(line, "%63s %159s", key, val) != 2) continue;
+      if (strcmp(key, "crash_reports") == 0) crash_mode = strcmp(val, "always") == 0 ? 1 : strcmp(val, "never") == 0 ? 2 : 0;
+      else if (strcmp(key, "crash_repo") == 0) { strncpy(crash_repo, val, sizeof(crash_repo) - 1); }
+    }
+    fclose(f);
+  }
   strncat(crash_dir, "/crash", sizeof(crash_dir) - strlen(crash_dir) - 1);
   mkdir(crash_dir, 0700);
   crash_cmd[0] = '\0';
@@ -788,6 +934,10 @@ void esp_crash_init_(void)
     for (i = 0; i < n; i++) if (crash_cmd[i] == '\0') crash_cmd[i] = ' ';
     crash_cmd[n] = '\0';
   }
+  { const char *p = crash_cmd, *s = crash_cmd; while (*p && *p != ' ') { if (*p == '/') s = p + 1; p++; }
+    n = (int) (p - s); if (n > (int) sizeof(crash_prog) - 1) n = (int) sizeof(crash_prog) - 1;
+    memcpy(crash_prog, s, (size_t) n); crash_prog[n] = '\0'; }
+  if (uname(&u) == 0) snprintf(crash_sys, sizeof(crash_sys), "%s %s %s", u.sysname, u.release, u.machine);
   ss.ss_sp = crash_alt_stack; ss.ss_size = sizeof(crash_alt_stack); ss.ss_flags = 0;
   sigaltstack(&ss, NULL);                          /* handler works after a stack overflow */
   memset(&sa, 0, sizeof(sa));
@@ -800,3 +950,15 @@ void esp_crash_init_(void)
 #else
 void esp_crash_init_(void) { }
 #endif
+
+/* Expected file type for the next file browser (e.g. ".cfg"), used when the
+   current or default file name has no extension. Set with
+   call setbrowseext('.cfg') before a file prompt, clear with
+   call setbrowseext(' ') after it. */
+char esp_browse_hint[16] = "";
+void setbrowseext_(char *ext, int lext)
+{
+  int i, n = 0;
+  for (i = 0; i < lext && n < 15; i++) if (ext[i] != ' ') esp_browse_hint[n++] = ext[i];
+  esp_browse_hint[n] = '\0';
+}
