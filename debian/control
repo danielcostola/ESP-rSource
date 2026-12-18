@@ -4,7 +4,6 @@ Priority: optional
 Maintainer: ESP-r packaging (to be set) <TODO@example.org>
 Build-Depends: debhelper-compat (= 13),
                gfortran,
-               g++,
                libx11-dev,
                libxft-dev,
                libxml2-dev,

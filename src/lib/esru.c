@@ -205,6 +205,7 @@ void pauses_(is)
 
 
 /* curmodule - pass in info on the current application from fortran */
+extern void esp_crash_init_(void);
 void curmodule_(fcmodule,len_fcmodule)
   char *fcmodule;	/* f77 application name */
   int  len_fcmodule;	/* length of string passed */
@@ -215,6 +216,7 @@ void curmodule_(fcmodule,len_fcmodule)
   strncpy(cappl,"    ",4);
   f_to_c_l(fcmodule,&len_fcmodule,&l_fcmodule); strncpy(cappl,fcmodule,(unsigned int)l_fcmodule);	/* copy to static */
   cappl[l_fcmodule] = '\0';
+  esp_crash_init_();	/* local crash reports (esru_util.c) */
 /* debug   fprintf(stderr,"the current application is %s\n",cappl); */ 
 }
 

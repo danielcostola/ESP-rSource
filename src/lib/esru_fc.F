@@ -658,6 +658,7 @@ C      end
 
       subroutine curmodule(fcmodule)
       character*(*) fcmodule
+      call esp_crash_init()  ! local crash reports (esru_util.c)
       return
       end
 
@@ -806,5 +807,12 @@ C File selection dialog box.
       subroutine xdialogfilebox(file_return,argc,argv)
       character*(*) file_return
 	    write(*,*) 'file_return-fc=', file_return
+      return
+      end
+
+C notifydismiss: text-only version of the X11 message window.
+      subroutine notifydismiss(msg)
+      character*(*) msg
+      call usrmsg(msg,'Please re-enter.','W')
       return
       end

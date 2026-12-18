@@ -10,7 +10,7 @@ thermal_report|exploring-a-thermal-model|training/simple|bld_simple.cfg|m\nu\nn|
 thermal_simulation|exploring-a-thermal-model|training/simple|bld_simple.cfg|m\ns|s simulation;;g from:;;q integrated simulation
 # Book "Introduction to ESP-r", page "Changing climate data and HVAC controls"
 climate_open_multizone|changing-climate-data-and-hvac-controls|training/simple|bld_simple.cfg|d\na\na\nf\n-|d open existing;;a) exemplar;;a simple;;f multi-zone with convective heating & basic control;;- proceed;;a) proceed
-climate_select_chicago|changing-climate-data-and-hvac-controls|training/basic|bld_basic.cfg|b\na\nb\nu\ny|b databases;;a annual weather;;b select another;;u USA, Chicago IL, 2001;;Use weather year?
+climate_select_chicago|changing-climate-data-and-hvac-controls|training/basic|bld_basic.cfg|b\na\nb\nq\ny|b databases;;a annual weather;;b select another;;q USA, Chicago IL, TMYx 2009-2023;;Use weather year?
 climate_scope|changing-climate-data-and-hvac-controls|training/basic|bld_basic.cfg|m\ni\n\ne\nc|i zones;;e scope: HEATONLY;;c) heating & cooling;;e scope: HEATCOOL
 climate_sim_presets|changing-climate-data-and-hvac-controls|training/basic|bld_basic.cfg|m\ns\nq|s simulation;;c start-up days;;d zone timestep/h;;f result save level;;g from:;;h zone results;;q integrated simulation;;a) interactive, b) automated
 climate_ctl_period|changing-climate-data-and-hvac-controls|training/basic|bld_basic.cfg|m\ni\n\nf\nd|f   1 heat to 20C        weekday;;b sensor details;;c actuator details;;d period data

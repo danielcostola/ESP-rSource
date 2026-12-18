@@ -18,6 +18,15 @@ These routines are called from ESP-r fortran code. The routines are :-
 #include <dirent.h>
 #include <sys/time.h>
 #include <string.h>
+#if !defined(MINGW) && !defined(WIN32)
+#include <signal.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <time.h>
+#if defined(__GLIBC__)
+#include <execinfo.h>
+#endif
+#endif
 #include <fc_commons.h>
 /* external defines are found in wwxlegacy.h */
 #include "wwxlegacy.h"
@@ -704,6 +713,93 @@ void pushnznog_(jnznog,jnznogv)
   cgzonpik_.nznog[item]= *jnznogv;
 }
 
+
+/* ********************* Local crash reports *********************
+   esp_crash_init_() is called once at start-up of every module (from
+   GetCommandLineArguments). On SIGSEGV, SIGFPE, SIGILL, SIGBUS or SIGABRT
+   the handler writes a short report (signal, program, command line,
+   folder, backtrace where available) to ~/.config/esp-r/crash/ and tells
+   the user where it is; then the signal is raised again, so the exit is
+   as before. Nothing is sent anywhere. Off with ESP_NO_CRASH_REPORT=1. */
+#if !defined(MINGW) && !defined(WIN32)
+static char crash_dir[512];
+static char crash_cmd[1024];
+static char crash_alt_stack[65536];
+
+static void crash_put(int fd, const char *s) { if (s) { ssize_t r = write(fd, s, strlen(s)); (void) r; } }
+
+static void crash_handler(int sig)
+{
+  char path[700], buf[64], cwd[512];
+  int fd;
+  time_t now = time(NULL);
+  struct tm tmv;
+  const char *nm = (sig == SIGSEGV) ? "SIGSEGV (invalid memory access)" :
+                   (sig == SIGFPE)  ? "SIGFPE (floating point error)" :
+                   (sig == SIGILL)  ? "SIGILL (illegal instruction)" :
+                   (sig == SIGBUS)  ? "SIGBUS (bus error)" :
+                   (sig == SIGABRT) ? "SIGABRT (abort)" : "signal";
+  gmtime_r(&now, &tmv);
+  strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", &tmv);
+  snprintf(path, sizeof(path), "%s/crash-%s-%d.txt", crash_dir, buf, (int) getpid());
+  fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+  if (fd >= 0) {
+    crash_put(fd, "ESP-r crash report\nsignal: "); crash_put(fd, nm);
+    crash_put(fd, "\ntime (UTC): "); crash_put(fd, buf);
+    crash_put(fd, "\ncommand: "); crash_put(fd, crash_cmd);
+    crash_put(fd, "\nfolder: "); crash_put(fd, getcwd(cwd, sizeof(cwd)) ? cwd : "?");
+    crash_put(fd, "\nbacktrace:\n");
+#if defined(__GLIBC__)
+    { void *bt[64]; int n = backtrace(bt, 64); backtrace_symbols_fd(bt, n, fd); }
+#else
+    crash_put(fd, "(not available on this system)\n");
+#endif
+    close(fd);
+    crash_put(2, "\nESP-r stopped unexpectedly ("); crash_put(2, nm);
+    crash_put(2, ").\nA crash report was written to "); crash_put(2, path);
+    crash_put(2, "\nPlease send it, with the model if you can, to the ESP-r developers.\n");
+  }
+  signal(sig, SIG_DFL);
+  raise(sig);
+}
+
+void esp_crash_init_(void)
+{
+  static int done = 0;
+  const char *h = getenv("HOME"), *x = getenv("XDG_CONFIG_HOME"), *off = getenv("ESP_NO_CRASH_REPORT");
+  struct sigaction sa;
+  stack_t ss;
+  int fd, i, n;
+  if (done) return;
+  done = 1;
+  if (off != NULL && off[0] != '\0' && off[0] != '0') return;
+  if (x != NULL && x[0] != '\0') snprintf(crash_dir, sizeof(crash_dir), "%s/esp-r", x);
+  else if (h != NULL) snprintf(crash_dir, sizeof(crash_dir), "%s/.config/esp-r", h);
+  else return;
+  mkdir(crash_dir, 0755);
+  strncat(crash_dir, "/crash", sizeof(crash_dir) - strlen(crash_dir) - 1);
+  mkdir(crash_dir, 0700);
+  crash_cmd[0] = '\0';
+  fd = open("/proc/self/cmdline", O_RDONLY);       /* Linux and Cygwin */
+  if (fd >= 0) {
+    n = (int) read(fd, crash_cmd, sizeof(crash_cmd) - 1);
+    close(fd);
+    if (n < 0) n = 0;
+    for (i = 0; i < n; i++) if (crash_cmd[i] == '\0') crash_cmd[i] = ' ';
+    crash_cmd[n] = '\0';
+  }
+  ss.ss_sp = crash_alt_stack; ss.ss_size = sizeof(crash_alt_stack); ss.ss_flags = 0;
+  sigaltstack(&ss, NULL);                          /* handler works after a stack overflow */
+  memset(&sa, 0, sizeof(sa));
+  sa.sa_handler = crash_handler;
+  sa.sa_flags = SA_ONSTACK;
+  sigemptyset(&sa.sa_mask);
+  sigaction(SIGSEGV, &sa, NULL); sigaction(SIGFPE, &sa, NULL); sigaction(SIGILL, &sa, NULL);
+  sigaction(SIGBUS, &sa, NULL);  sigaction(SIGABRT, &sa, NULL);
+}
+#else
+void esp_crash_init_(void) { }
+#endif
 
 /* Expected file type for the next file browser (e.g. ".cfg"), used when the
    current or default file name has no extension. Set with

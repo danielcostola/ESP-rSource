@@ -777,6 +777,8 @@ C Attributes of session keystroke file.
       integer*8 IERB
 #endif
       LOGICAL OK
+      LOGICAL fnok         ! file name passes chkfname
+      CHARACTER fnmsg*124  ! reason if not
 
 #ifdef OSI
       integer IISTRW,idef,iquery
@@ -911,7 +913,12 @@ C wishes to use prior/existing string.
           ENDIF
         ENDIF
 
-C Must have input a character string.
+C Must have input a character string: check it is a usable file name.
+        call chkfname(WORD144,fnmsg,fnok)
+        if(.not.fnok)then
+          call notifydismiss(fnmsg)
+          GOTO 20
+        endif
         write(FILEN,'(a)',iostat=ios,err=3) WORD144(1:ISTRW)
         call usrmsg('  ','  ','-')
         IMFS=lastmenufont    ! reset to proportional font
@@ -980,7 +987,12 @@ C wishes to use prior/existing file name.
           ENDIF
         ELSE
 
-C Must have input a character string.
+C Must have input a character string: check it is a usable file name.
+          call chkfname(WORD144,fnmsg,fnok)
+          if(.not.fnok)then
+            CALL USRMSG(fnmsg,'Please re-enter.','W')
+            GOTO 20
+          endif
           write(FILEN,'(a)',iostat=ios,err=3) WORD144(1:ISTRW)
           RETURN
         ENDIF
@@ -1067,6 +1079,8 @@ C Attributes of session keystroke file.
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,STRVAL,DSTR
       CHARACTER WORD*96,A*1,LASTS*96,OUTSTR*124,dh*72,outs*124
       LOGICAL OK
+      LOGICAL fnok,fnprompt  ! file name check for file prompts
+      CHARACTER fnmsg*124
 
 C A reply is being asked for: parse errors are not from a file.
       currentfile=' '
@@ -1149,7 +1163,14 @@ C wishes to use prior/existing string.
           ENDIF
         ENDIF
 
-C Must have input a character string.
+C Must have input a character string; for a file name prompt check it.
+        if(fnprompt(ERMSG))then
+          call chkfname(WORD,fnmsg,fnok)
+          if(.not.fnok)then
+            call notifydismiss(fnmsg)
+            GOTO 20
+          endif
+        endif
         STRVAL=WORD(1:ISTRW)
         call usrmsg('  ','  ','-')
         IMFS=lastmenufont    ! reset to proportional font
@@ -1218,7 +1239,14 @@ C wishes to use prior/existing string.
           ENDIF
         ELSE
 
-C Must have input a character string.
+C Must have input a character string; for a file name prompt check it.
+          if(fnprompt(ERMSG))then
+            call chkfname(WORD,fnmsg,fnok)
+            if(.not.fnok)then
+              CALL USRMSG(fnmsg,'Please re-enter.','W')
+              GOTO 20
+            endif
+          endif
           STRVAL=WORD(1:ISTRW)
           RETURN
         ENDIF
