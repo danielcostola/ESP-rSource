@@ -1,6 +1,6 @@
 #!/bin/sh
 # tm33_g10.sh <G10/cfg folder>: CIBSE TM33 G10 air handling units AHU1-3.
-# Needs London_CIBSE.try in ../dbs (CIBSE data, not distributed). Runs bps with
+# Weather: ../dbs/TM-33_London_deprecated. Runs bps with
 # the cfg presets (AHU1/2: 1-7 July, 1800 plant steps/h; AHU3: 4-10 Jan, 450),
 # lists plant results with res (same selections as the 2009 ESRU scripts) and
 # integrates the energies with awk_sc_1..3.
