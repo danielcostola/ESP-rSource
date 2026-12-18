@@ -1,0 +1,43 @@
+ Shading/Insolation file: ../zones/test_1.shd
+  Jul - Shading
+ Shading information for Jul
+Jul hourly shading for south
+   1  Sun not up
+   5  Surface fully shaded
+   6  Surface fully shaded
+   7  Surface fully shaded
+   8     45
+   9     47
+  10     45
+  11     46
+  12     52
+  13     48
+  14     44
+  15     46
+  16     46
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for south sun-up hours =  69
+Jul hourly shading for test
+   1  Sun not up
+   5  Surface fully shaded
+   6  Surface fully shaded
+   7  Surface fully shaded
+   8     42
+   9     71
+  10     69
+  11     60
+  12     60
+  13     60
+  14     69
+  15     73
+  16     48
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for test sun-up hours =  78

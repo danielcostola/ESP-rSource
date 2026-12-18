@@ -1,0 +1,10 @@
+*HC_CTL for zone room
+*Date,Mon May 22 16:28:15 2006
+   1 # number control intervals
+   7 # number of surfaces
+# (Surf-1 Surf-2 Surf-3 Surf-4 Surf-5 Surf-6 surf-7)
+  0.00    24.00 # start and end time of interval
+   1 # calculation control type
+*Doc,User supplied hc values (internal first, then external)
+ 2.5000,2.5000,2.5000,2.5000,5.0000,0.70000,2.5000 
+ 7.69,7.69,7.69,25.0,5.88,10.0,25.0 

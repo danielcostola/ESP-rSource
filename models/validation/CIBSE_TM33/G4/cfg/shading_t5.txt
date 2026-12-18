@@ -1,0 +1,41 @@
+ Shading information for Jul
+Jul hourly shading for east_w
+   1  Sun not up
+   5      7
+   6     14
+   7     22
+   8     29
+   9     34
+  10     43
+  11     67
+  12     66
+  13  Surface fully shaded
+  14  Surface fully shaded
+  15  Surface fully shaded
+  16  Surface fully shaded
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for east_w sun-up hours =  67
+Jul hourly shading for test
+   1  Sun not up
+   5  Surface not shaded
+   6  Surface not shaded
+   7  Surface not shaded
+   8     10
+   9     25
+  10     55
+  11     95
+  12     95
+  13  Surface fully shaded
+  14  Surface fully shaded
+  15  Surface fully shaded
+  16  Surface fully shaded
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for test sun-up hours =  67
