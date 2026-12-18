@@ -523,6 +523,9 @@ C Use specified plant solution parameters.
 C Save computed values for user report. 
       endif UsrPltConfig
 
+C Options set in the cfg file (*sim-toggle) over the defaults above.
+      call USRTOG2
+
 C Initialise reading of vertical solar data.
       VTSOL=.false.
 
@@ -2955,3 +2958,36 @@ C Redisplay menu.
       goto 10
       end
  
+
+C ******************** USRTOG2 ********************
+C Applies the further *sim-toggle options of the cfg file (see
+C UserSimulationToggles.h) after the defaults of MZSIML, before its
+C menu, so the menu shows them and can still change them.
+      subroutine USRTOG2
+#include "building.h"
+#include "net_flow.h"
+#include "UserSimulationToggles.h"
+      COMMON/AVRAGE/IDAVER
+      COMMON/PCEQU/IMPEXP,RATIMP
+      COMMON/MFSINC/MFBSNC
+      COMMON/MFCALC/IPSMOD,MSLVTP
+      COMMON/MFLITR/MAXITF,FERREL,FERMFL,PMAX,STEFFR,MFTRAC,ITER,IOK
+      COMMON/CLMFLG/ICLMFL
+      COMMON/Vld30/Tinitial
+      REAL :: Tinitial
+      COMMON/EXLONGWV/iExt_longwave_flg
+      integer iExt_longwave_flg
+
+      if ( bUserAvg ) IDAVER = iUserAvg
+      if ( bUserClmInt ) ICLMFL = iUserClmInt
+      if ( bUserExtLW ) iExt_longwave_flg = iUserExtLW
+      if ( bUserTinit ) Tinitial = fUserTinit
+      if ( bUserPEqu ) IMPEXP = iUserPEqu
+
+C Mass flow options only where a mass flow network is active (0 = NA).
+      if ( bUserPsMod .and. IPSMOD.ne.0 ) IPSMOD = iUserPsMod
+      if ( bUserMSlv .and. MSLVTP.ne.0 ) MSLVTP = iUserMSlv
+      if ( bUserMfTs ) MFBSNC = iUserMfTs
+      if ( bUserMfTrc ) MFTRAC = iUserMfTrc
+      return
+      end
