@@ -6377,18 +6377,54 @@ C ******************** ARCHMODEL ********************
 C ARCHMODEL: archive the whole model folder (files and sub-folders as
 C they are on disk) as a .tar.gz file chosen by the user.
       SUBROUTINE ARCHMODEL(ier)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
 #include "help.h"
       integer lnblnk  ! function definition
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       character mdir*144,mname*72,pdir*144,cname*32
       character afile*144,dfile*144,doit*496,outs*248
-      logical XST
-      integer ier
+      logical XST,anyc
+      integer ier,ipth(11),i,iw
       ier=0
       helpinsub='prj'
       helptopic='archive_model'
       call gethelptext(helpinsub,helptopic,nbhelp)
       call MODFOLD(mdir,mname,pdir,cname)
+
+C Databases and weather taken from the ESP-r install (standard folder)
+C or from elsewhere are not in the archive: keep them so (they are often
+C shared) or copy them into the model first.
+      ipth(1)=ipathmat
+      ipth(2)=ipathmul
+      ipth(3)=ipathoptdb
+      ipth(4)=ipathpcdb
+      ipth(5)=ipathapres
+      ipth(6)=ipathmsc
+      ipth(7)=ipathmould
+      ipth(8)=ipathprodb
+      ipth(9)=ipathclim
+      ipth(10)=ipathcfc
+      ipth(11)=ipathpredef
+      anyc=.false.
+      do i=1,11
+        if(ipth(i).eq.2.or.ipth(i).eq.0)anyc=.true.
+      enddo
+      if(anyc)then
+        CALL EASKMBOX('Databases/weather outside the model folder',
+     &    'are not archived. Before archiving:',
+     &    'keep as they are','copy into the model','cancel',
+     &    ' ',' ',' ',' ',' ',iw,nbhelp)
+        if(iw.eq.3)then
+          ier=-3
+          return
+        elseif(iw.eq.2)then
+          call DBTOMODEL(ier)
+          CALL EMKCFG('s',ier)
+          call edisp(iuout,'Databases copied into the model.')
+        endif
+      endif
       write(dfile,'(4a)') pdir(1:lnblnk(pdir)),'/',
      &  mname(1:lnblnk(mname)),'.tar.gz'
       afile=dfile
@@ -6577,5 +6613,73 @@ C the full name of the copy's cfg file (which is then opened).
       write(outs,'(2a)') 'Model copied; opening ',
      &  newcfg(1:lnblnk(newcfg))
       call edisp(iuout,outs)
+      return
+      end
+
+C ******************** DBTOMODEL ********************
+C DBTOMODEL: copy the databases and weather file that the model takes
+C from the ESP-r install (standard folders) or from other places into
+C the model's databases folder (dbspth) and refer to the local copies.
+      SUBROUTINE DBTOMODEL(ier)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
+      integer ier
+      ier=0
+      call DBCOPY1(LFMAT,ipathmat,0)
+      call DBCOPY1(LFMUL,ipathmul,0)
+      call DBCOPY1(LOPTDB,ipathoptdb,0)
+      call DBCOPY1(LPCDB,ipathpcdb,0)
+      call DBCOPY1(lapres,ipathapres,0)
+      call DBCOPY1(MCMPDBFL,ipathmsc,0)
+      call DBCOPY1(lfmould,ipathmould,0)
+      call DBCOPY1(LPRFDB,ipathprodb,0)
+      call DBCOPY1(LCLIM,ipathclim,1)
+      call DBCOPY1(LCFCDB,ipathcfc,0)
+      call DBCOPY1(LPREDEF,ipathpredef,0)
+      return
+      end
+
+C DBCOPY1: copy one file (name fname, path flag ipath: 2 standard folder,
+C 0 given path) into dbspth; on success fname becomes the local name and
+C ipath 1. isclm 1 = weather file (standard weather folder).
+      SUBROUTINE DBCOPY1(fname,ipath,isclm)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) fname
+      integer ipath,isclm,i
+      character src*144,base*72,dest*144,doit*400
+      logical XST
+      if(ipath.ne.2.and.ipath.ne.0)return
+      if(fname(1:2).eq.'  '.or.fname(1:4).eq.'UNKN')return
+      if(ipath.eq.2)then
+        if(isclm.eq.1)then
+          write(src,'(3a)') standardclmpath(1:lnblnk(standardclmpath)),
+     &      '/',fname(1:lnblnk(fname))
+        else
+          write(src,'(3a)') standarddbpath(1:lnblnk(standarddbpath)),
+     &      '/',fname(1:lnblnk(fname))
+        endif
+      else
+        src=fname
+      endif
+      INQUIRE(FILE=src,EXIST=XST)
+      if(.not.XST)return
+      i=index(src(1:lnblnk(src)),'/',.true.)
+      base=src(i+1:lnblnk(src))
+      write(dest,'(3a)') dbspth(1:lnblnk(dbspth)),'/',
+     &  base(1:lnblnk(base))
+      write(doit,'(7a)') 'mkdir -p "',dbspth(1:lnblnk(dbspth)),
+     &  '" && cp "',src(1:lnblnk(src)),'" "',dest(1:lnblnk(dest)),'"'
+      call runit(doit,'-')
+      INQUIRE(FILE=dest,EXIST=XST)
+      if(XST)then
+        fname=dest
+        ipath=1
+        call edisp(iuout,dest)
+      endif
       return
       end
