@@ -144,7 +144,7 @@ jobs:
 
 workflows:
   homologation:
-    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and (pipeline.event.github.pull_request.head.ref == "dev" or pipeline.event.github.pull_request.head.ref == "ci-test-broken-results")
     jobs:
       - homologation
   release:
