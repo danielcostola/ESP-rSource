@@ -10052,11 +10052,11 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgs,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2,"Context     ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2,"  - Context",11);
         avail_cfg = 's';
         cfgpk_(&avail_cfg,len_avail);	/* pass back zones to fortran */
-        xbox(cfgs,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2,"Context     ",12);
+        xbox(cfgs,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2,"  - Context",11);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgnet >= 1 && xboxinside(cfgnet,x,y)) {
 
@@ -10064,14 +10064,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgnet,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"Fluid flow  ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"  - Fluid flow",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 'n';
         cfgpk_(&avail_cfg,len_avail);	/* pass back plant to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgnet,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"Fluid flow  ",12);
+        xbox(cfgnet,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"  - Fluid flow",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgpln >= 1 && xboxinside(cfgpln,x,y)) {
 
@@ -10085,7 +10085,7 @@ point*/
         cfgpk_(&avail_cfg,len_avail);	/* pass back plant to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgpln,fg,white, BMCLEAR |BMEDGES);      /* invert box */
+        xbox(cfgpln,fg,white, BMCLEAR);      /* invert box */
         XftDrawString8(draw, &xft_color,fst,cfgpln.b_left+3,cfgpln.b_bottom-2,"HVAC        ",12);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgeln >= 1 && xboxinside(cfgeln,x,y)) {
@@ -10094,14 +10094,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgeln,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"Electrical  ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"  - Electrical",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 'e';
         cfgpk_(&avail_cfg,len_avail);	/* pass back plant to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgeln,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"Electrical  ",12);
+        xbox(cfgeln,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"  - Electrical",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgc >= 1 && xboxinside(cfgc,x,y)) {
 
@@ -10109,14 +10109,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgc,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2,"Control     ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2,"  - Control",11);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 'c';
         cfgpk_(&avail_cfg,len_avail);	/* pass back plant to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgc,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2,"Control     ",12);
+        xbox(cfgc,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2,"  - Control",11);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgren >= 1 && xboxinside(cfgren,x,y)) {
 
@@ -10124,14 +10124,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgren,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2,"Renewables  ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2,"  - Renewables",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 't';
         cfgpk_(&avail_cfg,len_avail);	/* pass back cfd to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgren,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2,"Renewables  ",12);
+        xbox(cfgren,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2,"  - Renewables",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgbeh >= 1 && xboxinside(cfgbeh,x,y)) {
 
@@ -10139,14 +10139,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgbeh,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"Behaviour   ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"  - Behaviour",13);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 'o';
         cfgpk_(&avail_cfg,len_avail);	/* pass back cfd to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgbeh,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"Behaviour   ",12);
+        xbox(cfgbeh,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"  - Behaviour",13);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (ocfgsim >= 1 && xboxinside(cfgsim,x,y)) {
 
@@ -10154,14 +10154,14 @@ point*/
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
         xbox(cfgsim,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"Automation  ",12);
+        XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"  - Automation",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
         avail_cfg = 'a';
         cfgpk_(&avail_cfg,len_avail);	/* pass back cfd to fortran */
         saved_font = current_font;
         if (saved_font != disp_fnt) winfnt_(&disp_fnt);
-        xbox(cfgsim,fg,white, BMCLEAR |BMEDGES);      /* invert box */
-        XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"Automation  ",12);
+        xbox(cfgsim,fg,white, BMCLEAR);      /* invert box */
+        XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"  - Automation",14);
         if (saved_font != disp_fnt) winfnt_(&saved_font);  /* restore std font */
       } else if (mouse_avail > 0 && xboxinside(mouse,x,y)) {
 
@@ -10451,79 +10451,79 @@ void opencfg_(cfg_type,icfgz,icfgs,icfgnet,icfgc,icfgpln,icfgeln,icfgren,
 
   bh = f_height+2;	/* box height is font height +2 */
   hdl = viewbx.b_right - (f_width * 16);
-  XftDrawString8(draw, &xft_color,fst,hdl,viewbx.b_top+bh-1,"Features",8);
+  XftDrawString8(draw, &xft_color,fst,hdl,viewbx.b_top+bh-1,"Features:",9);
   
   cfgs.b_top = viewbx.b_top + (1 * bh) +2;    cfgs.b_bottom = cfgs.b_top + bh;
   cfgs.b_right = viewbx.b_right - 2; cfgs.b_left = cfgs.b_right - (f_width * 16);
-  xbox(cfgs,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgs,fg,white, BMCLEAR);
   if (oocfgs >= 1) {	/* site */
-    XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2, "Context     ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgs.b_left+3,cfgs.b_bottom-2, "  - Context",11);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgs.b_left+3,cfgs.b_bottom-2,"Context     ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgs.b_left+3,cfgs.b_bottom-2,"  - Context",11);
   }
   cfgpln.b_top   = viewbx.b_top + (2 * bh) +5;   cfgpln.b_bottom = cfgpln.b_top + bh;
   cfgpln.b_right = viewbx.b_right - 2; cfgpln.b_left = cfgpln.b_right - (f_width * 16);
-  xbox(cfgpln,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgpln,fg,white, BMCLEAR);
   if (oocfgpln >= 1) {	/* HVAC or Plant */
-    XftDrawString8(draw, &xft_color,fst,cfgpln.b_left+3,cfgpln.b_bottom-2, "Plant       ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgpln.b_left+3,cfgpln.b_bottom-2, "  - Plant",9);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgpln.b_left+3,cfgpln.b_bottom-2,"Plant       ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgpln.b_left+3,cfgpln.b_bottom-2,"  - Plant",9);
   }
   cfgeln.b_top   = viewbx.b_top + (3 * bh) +8;   cfgeln.b_bottom = cfgeln.b_top + bh;
   cfgeln.b_right = viewbx.b_right - 2; cfgeln.b_left = cfgeln.b_right - (f_width * 16);
-  xbox(cfgeln,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgeln,fg,white, BMCLEAR);
   if (oocfgeln >= 1) {	/* Electrical */
-    XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2, "Electrical  ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgeln.b_left+3,cfgeln.b_bottom-2, "  - Electrical",14);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"Electrical  ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgeln.b_left+3,cfgeln.b_bottom-2,"  - Electrical",14);
   }
   cfgren.b_top   = viewbx.b_top + (4 * bh) +11;   cfgren.b_bottom = cfgren.b_top + bh;
   cfgren.b_right = viewbx.b_right - 2; cfgren.b_left = cfgren.b_right - (f_width * 16);
-  xbox(cfgren,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgren,fg,white, BMCLEAR);
   if (oocfgren >= 1) {	/* special materials */
-    XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2, "Renewables  ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgren.b_left+3,cfgren.b_bottom-2, "  - Renewables",14);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgren.b_left+3,cfgren.b_bottom-2,"Renewables  ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgren.b_left+3,cfgren.b_bottom-2,"  - Renewables",14);
   }
   cfgnet.b_top   = viewbx.b_top + (5 * bh) +14;   cfgnet.b_bottom = cfgnet.b_top + bh;
   cfgnet.b_right = viewbx.b_right - 2; cfgnet.b_left = cfgnet.b_right - (f_width * 16);
-  xbox(cfgnet,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgnet,fg,white, BMCLEAR);
   if (oocfgnet >= 1) {	/* network */
-    XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2, "Fluid flow  ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgnet.b_left+3,cfgnet.b_bottom-2, "  - Fluid flow",14);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"Fluid flow  ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgnet.b_left+3,cfgnet.b_bottom-2,"  - Fluid flow",14);
   }
   cfgc.b_top   = viewbx.b_top + (6 * bh) +17;   cfgc.b_bottom = cfgc.b_top + bh;
   cfgc.b_right = viewbx.b_right - 2; cfgc.b_left = cfgc.b_right - (f_width * 16);
-  xbox(cfgc,fg,white, BMCLEAR | BMEDGES);   /* draw the controls box */
+  xbox(cfgc,fg,white, BMCLEAR);   /* draw the controls box */
   if (oocfgc >= 1) {	/* control */
-    XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2, "Control     ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgc.b_left+3,cfgc.b_bottom-2, "  - Control",11);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgc.b_left+3,cfgc.b_bottom-2,"Control    ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgc.b_left+3,cfgc.b_bottom-2,"  - Control",11);
   }
   cfgfab.b_top   = viewbx.b_top + (7 * bh) +20;   cfgfab.b_bottom = cfgfab.b_top + bh;
   cfgfab.b_right = viewbx.b_right - 2; cfgfab.b_left = cfgfab.b_right - (f_width * 16);
-  xbox(cfgfab,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgfab,fg,white, BMCLEAR);
   if (oocfgfab >= 1) {	/* special materials */
-    XftDrawString8(draw, &xft_color,fst,cfgfab.b_left+3,cfgfab.b_bottom-2, "Enhanced fabric",15);
+    XftDrawString8(draw, &xft_color,fst,cfgfab.b_left+3,cfgfab.b_bottom-2, "  - Enhanced fabric",19);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgfab.b_left+3,cfgfab.b_bottom-2,"Enhanced fabric",15);
+    XftDrawString8(draw, &xft_grey50,fst,cfgfab.b_left+3,cfgfab.b_bottom-2,"  - Enhanced fabric",19);
   }
   cfgbeh.b_top   = viewbx.b_top + (8 * bh) +23;   cfgbeh.b_bottom = cfgbeh.b_top + bh;
   cfgbeh.b_right = viewbx.b_right - 2; cfgbeh.b_left = cfgbeh.b_right - (f_width * 16);
-  xbox(cfgbeh,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgbeh,fg,white, BMCLEAR);
   if (oocfgbeh >= 1) {	/* high res occupant */
-    XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2, "Behaviour   ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2, "  - Behaviour",13);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"Behaviour   ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgbeh.b_left+3,cfgbeh.b_bottom-2,"  - Behaviour",13);
   }
   cfgsim.b_top   = viewbx.b_top + (9 * bh) +26;   cfgsim.b_bottom = cfgsim.b_top + bh;
   cfgsim.b_right = viewbx.b_right - 2; cfgsim.b_left = cfgsim.b_right - (f_width * 16);
-  xbox(cfgsim,fg,white, BMCLEAR | BMEDGES);
+  xbox(cfgsim,fg,white, BMCLEAR);
   if (oocfgsim >= 1) {	/* high res occupant */
-    XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2, "Automation  ",12);
+    XftDrawString8(draw, &xft_color,fst,cfgsim.b_left+3,cfgsim.b_bottom-2, "  - Automation",14);
   } else {
-    XftDrawString8(draw, &xft_grey50,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"Automation  ",12);
+    XftDrawString8(draw, &xft_grey50,fst,cfgsim.b_left+3,cfgsim.b_bottom-2,"  - Automation",14);
   }
 
 
