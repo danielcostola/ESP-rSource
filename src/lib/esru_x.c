@@ -11236,3 +11236,85 @@ int igraphiclib_()
   return 1;  /* use a one for X11 */
 }
 
+
+/* ************** notifydismiss: small message window with a dismiss button ************** */
+/* A separate small window, kept above the ESP-r window, with up to two lines
+   of text (split at the first ". " if long) and a single "dismiss" button.
+   Returns when the button (or Return, Escape, or the window close box) is used. */
+void notifydismiss_(char *msg, int len)
+{
+  Window nw;
+  XEvent ev;
+  XftDraw *draw;
+  XGlyphInfo info;
+  XWindowAttributes wa;
+  XSizeHints hints;
+  Atom wm_del, st, above;
+  char l1[256], l2[256];
+  int n, i, cut = -1, w1, w2, bw, bh, ww, wh, bx, by, x, y, done = 0;
+  long int saved_font = current_font;
+
+  if (theDisp == NULL) return;
+  if (saved_font != butn_fnt) winfnt_(&butn_fnt);
+  n = len; while (n > 0 && (msg[n-1] == ' ' || msg[n-1] == '\0')) n--;
+  if (n > 255) n = 255;
+  for (i = 0; i + 1 < n; i++) if (msg[i] == '.' && msg[i+1] == ' ' && i > 10) { cut = i + 1; break; }
+  if (cut > 0 && n > 50) {
+    memcpy(l1, msg, (size_t) cut); l1[cut] = '\0';
+    i = cut; while (i < n && msg[i] == ' ') i++;
+    memcpy(l2, msg + i, (size_t) (n - i)); l2[n - i] = '\0';
+  } else { memcpy(l1, msg, (size_t) n); l1[n] = '\0'; l2[0] = '\0'; }
+  XftTextExtents8(theDisp, fst, (XftChar8 *) l1, (int) strlen(l1), &info); w1 = info.xOff;
+  XftTextExtents8(theDisp, fst, (XftChar8 *) l2, (int) strlen(l2), &info); w2 = info.xOff;
+  XftTextExtents8(theDisp, fst, (XftChar8 *) "dismiss", 7, &info);
+  bw = info.xOff + 2 * f_width; bh = f_height + 8;
+  ww = (w1 > w2 ? w1 : w2) + 4 * f_width; if (ww < bw + 4 * f_width) ww = bw + 4 * f_width;
+  wh = (l2[0] ? 2 : 1) * (f_height + 4) + bh + 3 * f_height;
+  XGetWindowAttributes(theDisp, win, &wa);
+  { Window ch; XTranslateCoordinates(theDisp, win, wa.root, 0, 0, &x, &y, &ch); }
+  x += (wa.width - ww) / 2; y += (wa.height - wh) / 2;
+  nw = XCreateSimpleWindow(theDisp, wa.root, x, y, (unsigned) ww, (unsigned) wh, 1, fg, white);
+  XStoreName(theDisp, nw, "File name");
+  XSetTransientForHint(theDisp, nw, win);
+  hints.flags = PPosition | PMinSize | PMaxSize; hints.x = x; hints.y = y;
+  hints.min_width = hints.max_width = ww; hints.min_height = hints.max_height = wh;
+  XSetWMNormalHints(theDisp, nw, &hints);
+  wm_del = XInternAtom(theDisp, "WM_DELETE_WINDOW", False);
+  XSetWMProtocols(theDisp, nw, &wm_del, 1);
+  st = XInternAtom(theDisp, "_NET_WM_STATE", False); above = XInternAtom(theDisp, "_NET_WM_STATE_ABOVE", False);
+  XChangeProperty(theDisp, nw, st, XA_ATOM, 32, PropModeReplace, (unsigned char *) &above, 1);
+  XSelectInput(theDisp, nw, ExposureMask | ButtonPressMask | KeyPressMask | StructureNotifyMask);
+  XMapRaised(theDisp, nw);
+  bx = (ww - bw) / 2; by = wh - bh - f_height;
+  draw = XftDrawCreate(theDisp, nw, theVisual, theCmap);
+  while (!done) {
+    XNextEvent(theDisp, &ev);
+    if (ev.xany.window != nw) continue;
+    switch (ev.type) {
+      case Expose:
+        if (ev.xexpose.count) break;
+        XClearWindow(theDisp, nw);
+        XftDrawString8(draw, &xft_color, fst, 2 * f_width, f_height + 6, (XftChar8 *) l1, (int) strlen(l1));
+        if (l2[0]) XftDrawString8(draw, &xft_color, fst, 2 * f_width, 2 * f_height + 10, (XftChar8 *) l2, (int) strlen(l2));
+        XSetForeground(theDisp, theGC, fg);
+        XDrawRectangle(theDisp, nw, theGC, bx, by, (unsigned) bw, (unsigned) bh);
+        XftDrawString8(draw, &xft_color, fst, bx + f_width, by + bh - 5, (XftChar8 *) "dismiss", 7);
+        XFlush(theDisp);
+        break;
+      case ButtonPress:
+        if (ev.xbutton.x >= bx && ev.xbutton.x <= bx + bw && ev.xbutton.y >= by && ev.xbutton.y <= by + bh) done = 1;
+        break;
+      case KeyPress: {
+        KeySym ks = XLookupKeysym(&ev.xkey, 0);
+        if (ks == XK_Return || ks == XK_KP_Enter || ks == XK_Escape) done = 1;
+        break; }
+      case ClientMessage:
+        if ((Atom) ev.xclient.data.l[0] == wm_del) done = 1;
+        break;
+    }
+  }
+  XftDrawDestroy(draw);
+  XDestroyWindow(theDisp, nw);
+  XFlush(theDisp);
+  if (saved_font != butn_fnt) winfnt_(&saved_font);
+}
