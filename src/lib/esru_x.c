@@ -354,15 +354,23 @@ static int ter = -1;            /* terminal type passed on initial call (set ini
 static int child_ter = -1;      /* child process terminal type  */
 
 static char *fontmenu[] = {
-                    "menu       : smaller    ",
-                    "               : larger ",
-                    "text feedback: smaller  ",
-                    "               : larger ",
-                    "dialogs   : smaller     ",
-                    "              : larger  ",
-                    "reset to defaults       ",
-                    "GUI scale (next start)  ",
-                    "dismiss                 ", 0 };
+                    "Menu font:",
+                    "      smaller",
+                    "      larger",
+                    "",
+                    "Text feedback font:",
+                    "      smaller",
+                    "      larger",
+                    "",
+                    "Dialog font:",
+                    "      smaller",
+                    "      larger",
+                    "",
+                    "Reset fonts to defaults",
+                    "GUI scale (next start)",
+                    "dismiss", 0 };
+/* fontmenu line -> action (-1 = heading or blank, shows the menu again) */
+static int fontmenu_act[] = {-1, 0, 1, -1, -1, 2, 3, -1, -1, 4, 5, -1, 6, 7, 8};
 static char *scalemenu[] = {"1.00         ",
                     "1.25         ",
                     "1.50         ",
@@ -3087,7 +3095,7 @@ int *ino;
 
   ilen = 0; iwth = 0;
   for(num=0;listptr[num]!=NULLPTR(char);num++){
-    if((l=(int)strlen(listptr[num]))>ilen)iwth = l;
+    if((l=(int)strlen(listptr[num]))>iwth)iwth = l;   /* longest line */
   }
   ilen = num;
   if(ilen == 0){	/* don't bother if no list */
@@ -3114,6 +3122,15 @@ int *ino;
   mib_height = (ilen+1)*(f_height+2);   /* inner pixel height */
   mob_height = mib_height + (5 + (f_height + 8));  /* include space for title  */
   mib_width = (iwth*f_width);	/* inner pixel width */
+  {  /* at least the widest line (and title) in pixels, proportional fonts */
+    XGlyphInfo gi; int k, wpx;
+    XftTextExtents8(theDisp,fst,(XftChar8 *) titleptr,lt1,&gi); wpx = gi.xOff;
+    for (k = 0; k < ilen; k++) {
+      XftTextExtents8(theDisp,fst,(XftChar8 *) listptr[k],(int) strlen(listptr[k]),&gi);
+      if (gi.xOff > wpx) wpx = gi.xOff;
+    }
+    if (wpx + 2 * f_width > mib_width) mib_width = wpx + 2 * f_width;
+  }
   mob_width = mib_width +20;	/* box slightly wider than longest line */
 /*
  If a specific box starting point has been passed then try to honor
@@ -3147,7 +3164,7 @@ int *ino;
 /* display lines of text.  */
   for ( i = 0; i < ilen; i++ ) {
     iy = menubx.b_top + ((i + 1) * (f_height+2)) + 5;
-    XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],iwth-1);
+    XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],(int) strlen(listptr[i]));
   }
   XFlush(theDisp); /* force drawing of menu text */
   no_valid_event = TRUE;
@@ -3168,7 +3185,7 @@ int *ino;
 /* re-display lines of text.  */
           for ( i = 0; i < ilen; i++ ) {
             iy = menubx.b_top + ((i + 1) * (f_height+2)) + 5;
-            XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],iwth-1);
+            XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],(int) strlen(listptr[i]));
           }
           XFlush(theDisp);
         }
@@ -3190,7 +3207,7 @@ int *ino;
 /* re-display lines of text.  */
           for ( i = 0; i < ilen; i++ ) {
             iy = menubx.b_top + ((i + 1) * (f_height+2)) + 5;
-            XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],iwth-1);
+            XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],(int) strlen(listptr[i]));
           }
           XFlush(theDisp);
         }
@@ -3208,7 +3225,7 @@ int *ino;
 /* debug   fprintf(stderr,"item %s %d %d %d %d\n",listptr[i],i,iy,hl_box.b_bottom,hl_box.b_top);  */
            xbox(hl_box,fg,ginvert, BMCLEAR | BMNOT );        /* grey item */
            XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-           XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],iwth-1);
+           XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) listptr[i],(int) strlen(listptr[i]));
            XFlush(theDisp);
            XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
            Timer(300);
@@ -3352,7 +3369,11 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
        iupx = disp.b_left + (disp.b_right - disp.b_left)/2;
        iupy = dbx1.b_bottom -25; 
        if (iupy < 200) iupy=200;  /* keep it disapearing off the top */
-       epopup_("font options",fontmenu,&iupx,&iupy,&choice);
+       do {   /* a heading line (Menu font: etc.) shows the menu again */
+         choice = -1;
+         epopup_("Font options",fontmenu,&iupx,&iupy,&choice);
+         if (choice >= 0 && choice < 15) choice = fontmenu_act[choice]; else choice = 8;
+       } while (choice == -1);
 
        last=disp_fnt;
        lastm=menu_fnt;
