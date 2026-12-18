@@ -658,6 +658,7 @@ C      end
 
       subroutine curmodule(fcmodule)
       character*(*) fcmodule
+      call esp_crash_init()  ! local crash reports (esru_util.c)
       return
       end
 
