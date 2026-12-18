@@ -3244,6 +3244,25 @@ int *ino;
   Standard redraw and invocation box. Takes text to display
   character width of box, pixels for lower left corner.
 */
+/* Text label (no box) on the bar between graphic and text feedback areas,
+   right-aligned to pixel `right` (e.g. just left of its arrow buttons). */
+static void bar_label(char *s, int n, int right, int bottom, long int *sav_font, long int *use_font)
+{
+  XGlyphInfo info;
+  XftDraw *draw;
+  int x, w;
+  if (*sav_font != *use_font) winfnt_(use_font);
+  XftTextExtents8(theDisp, fst, (XftChar8 *) s, n, &info);
+  w = info.xOff; x = right - w - 4;
+  XSetForeground(theDisp, theGC, gfeedfr);
+  XFillRectangle(theDisp, win, theGC, x - 2, bottom - (f_height + 3), (unsigned int) (w + 4), (unsigned int) (f_height + 1));
+  XSetForeground(theDisp, theGC, fg);
+  draw = XftDrawCreate(theDisp, win, theVisual, theCmap);
+  XftDrawString8(draw, &xft_color, fst, x, bottom - 4, (XftChar8 *) s, n);
+  XftDrawDestroy(draw);
+  if (*sav_font != *use_font) winfnt_(sav_font);
+}
+
 void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long int* use_font,
 	int* b_bottom,int* b_left,char* topic,char act){
 /* where:  dobox is the box to do it in,
@@ -6747,8 +6766,8 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
    bottom = disp.b_top; left = aziminus_left;
    dosymbox(aziminus,2,&saved_font,&box_fnt,&bottom,&left,"aziminus",'-');
 
-   bottom = disp.b_top; left = azi_left;
-   doitbox(azi,"azimuth",7,9,&saved_font,&box_fnt,&bottom,&left,"azi",'-');
+   bottom = disp.b_top;
+   bar_label("azimuth",7,aziminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
    bottom = disp.b_top; left = elevplus_left;
    dosymbox(elevplus,2,&saved_font,&box_fnt,&bottom,&left,"elevplus",'-');
@@ -6756,8 +6775,8 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
    bottom = disp.b_top; left = elevminus_left;
    dosymbox(elevminus,2,&saved_font,&box_fnt,&bottom,&left,"elevminus",'-');
 
-   bottom = disp.b_top; left = elev_left;
-   doitbox(elev,"elevation",9,11,&saved_font,&box_fnt,&bottom,&left,"elev",'-');
+   bottom = disp.b_top;
+   bar_label("elevation",9,elevminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
  }
 
   xbox(disp,fg,white,BMCLEAR |BMEDGES);      /* draw outer box with edges  */
@@ -10618,8 +10637,8 @@ void updazi_(avail)
     bottom = disp.b_top; left = aziminus_left;
     dosymbox(aziminus,2,&saved_font,&box_fnt,&bottom,&left,"aziminus",'-');
 
-    bottom = disp.b_top; left = azi_left;
-    doitbox(azi,"azimuth",7,9,&saved_font,&box_fnt,&bottom,&left,"azi",'-');
+    bottom = disp.b_top;
+    bar_label("azimuth",7,aziminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
     bottom = disp.b_top; left = elevplus_left;
     dosymbox(elevplus,2,&saved_font,&box_fnt,&bottom,&left,"elevplus",'-');
@@ -10627,8 +10646,8 @@ void updazi_(avail)
     bottom = disp.b_top; left = elevminus_left;
     dosymbox(elevminus,2,&saved_font,&box_fnt,&bottom,&left,"elevminus",'-');
 
-    bottom = disp.b_top; left = elev_left;
-    doitbox(elev,"elevation",9,11,&saved_font,&box_fnt,&bottom,&left,"elev",'-');
+    bottom = disp.b_top;
+    bar_label("elevation",9,elevminus_left,bottom,&saved_font,&box_fnt);   /* label, not a button */
 
     if (saved_font != butn_fnt) winfnt_(&saved_font);  /* restore std font */
     azi_avail = (int) *avail;         /* tell the world it is available */
