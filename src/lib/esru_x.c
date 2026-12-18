@@ -3824,7 +3824,7 @@ void openaskbox_(msg1,msg2,asklen,len1,len2)
   asklprompt = lprompt;  /* remember both the top and lower */
   asktprompt = tprompt;
 
-  msgbx.b_top =  xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom=  xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -3919,7 +3919,7 @@ void openaskaltbox_(msg1,msg2,alt,asklen,len1,len2,len3)
   asklprompt = lprompt;   /* remember both the top and lower */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -4015,7 +4015,7 @@ void openaskcnclbox_(msg1,msg2,cncl,asklen,len1,len2,len3)
   asklprompt = lprompt;   /* remember the position */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -4132,7 +4132,7 @@ void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
   asklprompt = lprompt;   /* remember the position */
   asktprompt = tprompt;
 
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
   msgbx.b_right = xrt_width - 2;
@@ -5714,7 +5714,7 @@ void msgbox_(msg1,msg2,len1,len2)
 
 /* Set number of dialogue line =2 to signal that the dialogue box exists */
   dialogue_lines = 2;
-  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 3;
+  msgbx.b_top = xrt_height - ((f_height+4) * 2) - 5;  /* shares its top line with the feedback box */
   msgbx.b_bottom= xrt_height - 3;
   msgbx.b_left  = 2;
 /*  msgbx.b_right = xrt_width - (f_width * 11); */
