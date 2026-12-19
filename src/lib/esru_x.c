@@ -2947,6 +2947,9 @@ void qbox_(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   return;
 } /* qbox_ */
 
+/* True if a button label (not null terminated) is empty or only blanks. */
+static int lbl_blank(const char *s,int n){ int i; for (i = 0; i < n; i++) if (s[i] != ' ' && s[i] != '\0') return 0; return 1; }
+
 /* **************  Open a defaults box *************** */
 /*
   Standard defaults box for dialog that needs one. Takes text to display
@@ -2965,6 +2968,7 @@ void dbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   long int saved_font;
   int vfw;      /* pixels width for the box */
   int padding;  /* character difference between msglen and asklen */
+  int tx;       /* text offset in the box */
 
   bottom = *b_bottom; left = *b_left;
   lm1=msglen; padding=(asklen - msglen);
@@ -2977,6 +2981,8 @@ void dbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   if( info.xOff > vfw ) vfw= info.xOff + (padding * f_width);  /* impose requested additional space */
 //  fprintf(stderr,"dbox msg %s lm1 %d asklen %d vwf %d f_width %d asktimesfw %d\n",msg,lm1,asklen,vfw,f_width,(asklen * f_width));
   if( (asklen * f_width) > vfw ) vfw = asklen * f_width;
+  if (eqbox_w > 0) vfw = eqbox_w;
+  tx = (vfw - info.xOff) / 2; if (tx < 3) tx = 3;   /* centre the text */
 //  fprintf(stderr,"dbox new vfw is %d\n",vfw);
 
   defb.b_top = bottom - (f_height + 6);
@@ -2989,16 +2995,16 @@ void dbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
   if(act == '-') {
     xbox(defb,fg,white,BMCLEAR |BMEDGES);   /* draw querry box with edges  */
-    XftDrawString8(draw, &xft_color,fst,defb.b_left+3,defb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,defb.b_left+tx,defb.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if (act == '!') {
     xbox(defb,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);       /* invert box */
     XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-    XftDrawString8(draw, &xft_color,fst,defb.b_left+3,defb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,defb.b_left+tx,defb.b_bottom-3,(XftChar8 *) msg,lm1);
     XFlush(theDisp);
     XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
     Timer(200);
     xbox(defb,fg,white, BMCLEAR | BMEDGES);              /* clear box */
-    XftDrawString8(draw, &xft_color,fst,defb.b_left+3,defb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,defb.b_left+tx,defb.b_bottom-3,(XftChar8 *) msg,lm1);
   }
   XFlush(theDisp);  /* added to force draw */
   XftDrawDestroy(draw);
@@ -3024,6 +3030,7 @@ void okbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   long int saved_font;
   int vfw;      /* pixels width for the box */
   int padding;  /* character difference between msglen and asklen */
+  int tx;       /* text offset in the box */
 
   bottom = *b_bottom; left = *b_left;
   lm1=msglen;  padding=(asklen - msglen);
@@ -3036,6 +3043,8 @@ void okbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   if( info.xOff > vfw ) vfw= info.xOff + (padding * f_width);  /* impose requested additional space */
 //  fprintf(stderr,"okbox msg %s lm1 %d asklen %d vwf %d f_width %d asktimesfw %d\n",msg,lm1,asklen,vfw,f_width,(asklen * f_width));
   if( (asklen * f_width) > vfw ) vfw = asklen * f_width;
+  if (eqbox_w > 0) vfw = eqbox_w;
+  tx = (vfw - info.xOff) / 2; if (tx < 3) tx = 3;   /* centre the text */
 //  fprintf(stderr,"okbox new vfw is %d\n",vfw);
 
   okb.b_top = bottom - (f_height + 6);
@@ -3048,16 +3057,16 @@ void okbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
    draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
   if(act == '-') {
     xbox(okb,fg,white,BMCLEAR |BMEDGES);   /* draw querry box with edges  */
-    XftDrawString8(draw, &xft_color,fst,okb.b_left+3,okb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,okb.b_left+tx,okb.b_bottom-3,(XftChar8 *) msg,lm1);
   } else if (act == '!') {
     xbox(okb,fg,ginvert, BMCLEAR | BMNOT |BMEDGES);        /* invert box */
     XSetForeground(theDisp,theGC, white); XSetBackground(theDisp,theGC, ginvert);
-    XftDrawString8(draw, &xft_color,fst,okb.b_left+3,okb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,okb.b_left+tx,okb.b_bottom-3,(XftChar8 *) msg,lm1);
     XFlush(theDisp);
     XSetForeground(theDisp,theGC, fg); XSetBackground(theDisp,theGC, bg);
     Timer(200);
     xbox(okb,fg,white, BMCLEAR | BMEDGES);               /* clear box */
-    XftDrawString8(draw, &xft_color,fst,okb.b_left+3,okb.b_bottom-3,(XftChar8 *) msg,lm1);
+    XftDrawString8(draw, &xft_color,fst,okb.b_left+tx,okb.b_bottom-3,(XftChar8 *) msg,lm1);
   }
   XFlush(theDisp);  /* added to force draw */
   XftDrawDestroy(draw);
@@ -3601,6 +3610,10 @@ void altbox(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act){
   int padding;  /* character difference between msglen and asklen */
 
   bottom = *b_bottom; left = *b_left;
+  if (lbl_blank(msg,msglen)) {   /* blank label: no button (and nothing to click) */
+    altb.b_left = altb.b_right = altb.b_top = altb.b_bottom = -10;
+    return;
+  }
   lm1=msglen;  padding=(asklen - msglen);
   saved_font = current_font;
   if (saved_font != butn_fnt) winfnt_(&butn_fnt);
@@ -3660,6 +3673,10 @@ void alt2box(char* msg,int msglen,int asklen,int* b_bottom,int* b_left,char act)
   int padding;  /* character difference between msglen and asklen */
 
   bottom = *b_bottom; left = *b_left;
+  if (lbl_blank(msg,msglen)) {   /* blank label: no button (and nothing to click) */
+    altc.b_left = altc.b_right = altc.b_top = altc.b_bottom = -10;
+    return;
+  }
   lm1=msglen;  padding=(asklen - msglen);
   saved_font = current_font;
   if (saved_font != butn_fnt) winfnt_(&butn_fnt);
@@ -4122,11 +4139,13 @@ static int btn_w(char *msg,int lm,int asklen){
 /* Place buttons ok ? d alt alt2 right to left from their drawn widths. */
 static void place_2alt(char *alt,int lm3,char *alt2,int lm4,
   int *okl,int *ql,int *dl,int *al,int *a2l){
-  *a2l = msgbx.b_right - 5 - btn_w(alt2,lm4,lm4+1);
-  *al  = *a2l - 5 - btn_w(alt,lm3,lm3+1);
-  *dl  = *al - 5 - btn_w("d",1,2);
-  *ql  = *dl - 5 - btn_w("?",1,2);
-  *okl = *ql - 5 - btn_w("ok",2,3);
+  int w = btn_w("ok",2,3);   /* ok ? d all as wide as ok (eqbox_w), blank alt buttons left out */
+  *a2l = msgbx.b_right - (lbl_blank(alt2,lm4) ? 0 : 5 + btn_w(alt2,lm4,lm4+1));
+  *al  = *a2l - (lbl_blank(alt,lm3) ? 0 : 5 + btn_w(alt,lm3,lm3+1));
+  *dl  = *al - 5 - w;
+  *ql  = *dl - 5 - w;
+  *okl = *ql - 5 - w;
+  eqbox_w = w;
 }
 
 void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
@@ -4212,6 +4231,7 @@ void openask2altbox_(msg1,msg2,alt,alt2,asklen,len1,len2,len3,len4)
   dbox("d",1,2,&msgbx.b_bottom,&dbox_left,'-');
   okbox("ok",2,3,&msgbx.b_bottom,&okbox_left,'-');
   xbox(askbx,fg,white,BMCLEAR |BMEDGES);   /* draw input box with edges  */
+  eqbox_w = 0;
   if (saved_font != butn_fnt) winfnt_(&saved_font);
   XFlush(theDisp);
   XftDrawDestroy(draw);
@@ -5826,6 +5846,7 @@ void ask2altdialog_(sstr,alt,alt2,id,iq,f_len,a_len,b_len)
   if (!edit_esc) strncpy(sstr,sbuf,(unsigned int)f_len);   /* ESC: keep the original string */
   XUndefineCursor(theDisp,win);  XDefineCursor(theDisp,win,arrow_cursor);
   XftDrawDestroy(draw);
+  eqbox_w = 0;
   if (saved_font != butn_fnt) winfnt_(&saved_font);
 } /* ask2altdialog */
 
