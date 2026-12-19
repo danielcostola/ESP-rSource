@@ -263,6 +263,7 @@ static int f_baseline,f_lbearing;	/* num pixels under baseline and from origin t
 /* boxes outer viewing box, inner viewing box, dialogue box, text display, and scroll bar. */
 static box	dbx1, viewbx, msgbx, askbx, disp, scroll, scrollbar;
 static box      scrollv, scrollbarv,scrollh, scrollbarh;
+static box      scrup, scrdn;   /* line up/down buttons at the ends of the feedback scroll bar */
 static box	fbb, setup, cpw; /* feedback box background, setup, copyright */
 static box	wire, capture, captext ;	/* wireframe ctl, capture graphics & capture text button */
 static box	azi,aziplus,aziminus;	/* buttons for view azimuth changes */
@@ -6744,28 +6745,33 @@ void drscrollbar()
 {
   int bottom, height, totsize;
 
-/* Draw scroll box */
-  scroll.b_left = disp.b_left - 9;
+/* Draw scroll box (16 pixels wide) with line up/down buttons at its ends */
+  scroll.b_left = disp.b_left - 16;
   scroll.b_right = disp.b_left;
   scroll.b_top = disp.b_top;
   scroll.b_bottom = disp.b_bottom;
   xbox(scroll,fg,white,BMCLEAR |BMEDGES);      /* draw box with edges  */
+  scrup = scroll;  scrup.b_bottom = scroll.b_top + 16;
+  scrdn = scroll;  scrdn.b_top = scroll.b_bottom - 16;
+  xbox(scrup,fg,white,BMCLEAR |BMEDGES);  sym_tri(scrup,'u');
+  xbox(scrdn,fg,white,BMCLEAR |BMEDGES);  sym_tri(scrdn,'d');
 
 /* Draw visible text box - make slightly narrower than scroll box */
-  scrollbar.b_left = disp.b_left - 8;
-  scrollbar.b_right = disp.b_left - 1;
+  scrollbar.b_left = scroll.b_left + 2;
+  scrollbar.b_right = scroll.b_right - 2;
 
 /* Calculate the size of the visible text wrt amount of text in buffer */
-  totsize = scroll.b_bottom - scroll.b_top - 1;
+  totsize = scrdn.b_top - scrup.b_bottom - 1;
   if ( edisp_index > tfb_limtty ) {
     height = (int) ((tfb_limtty * totsize)/edisp_index );
+    if (height < 8) height = 8;   /* keep the thumb visible with long feedback */
     bottom = (int) (((edisp_index-scroll_index) * totsize)/edisp_index );
     if ((bottom+height) > totsize) bottom = totsize - height;
   } else {
     height = totsize;
     bottom = 0;
   }
-  scrollbar.b_bottom = disp.b_bottom - bottom - 1;
+  scrollbar.b_bottom = scrdn.b_top - bottom - 1;
   scrollbar.b_top = scrollbar.b_bottom - height;
   xbox(scrollbar,fg,ginvert,BMCLEAR);      /* draw box */
 
@@ -6808,7 +6814,7 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
   disp_opened = 1;                 /* signal that display box exists */
   disp_lines = lines;              /* signal number of available lines */
   disp.b_bottom= xrt_height - ((f_height+4) * (*dialogue_l)) - (label_ht + 7);
-  disp.b_left  = 18;
+  disp.b_left  = 24;   /* room for the 16 pixel scroll bar */
   disp.b_right = xrt_width - (mf_width * (*menu_char)) - 16;
 
 /* sort out boxs along the horizontal line between graphics and text feedback boxes */
@@ -10009,7 +10015,12 @@ point*/
         refreshenv_();
         return (but_rlse);
       } else if (xboxinside(scroll,x,y)) {
-        if (xboxinside(scrollbar,x,y)) {
+        if (xboxinside(scrup,x,y) || xboxinside(scrdn,x,y)) {	/* one line up/down */
+            scroll_index = scroll_index + (xboxinside(scrdn,x,y) ? 1 : -1);
+            if ( scroll_index > edisp_index ) scroll_index = edisp_index;
+            if ( scroll_index < tfb_limtty ) scroll_index = tfb_limtty;
+            disptext();
+        } else if (xboxinside(scrollbar,x,y)) {
           vert = y;
           scrlold = scroll_index;
           no_valid_event = TRUE;
