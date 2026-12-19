@@ -5137,46 +5137,17 @@ C If image info altered (view point) then update display.
         endif
       ENDIF
 
-C Display the menu. If in response to image control button
-C then shift its position slighty (taking into account the current
-C width of the control menu.
+C Display the menu. If in response to the image control button it
+C is shown in the menu area over the greyed current menu.
       if(act.eq.'-')then
         head='Viewing environment'
         CALL EMENU(head,ITEMS,MVERT,IVERT)
       elseif(act.eq.'B')then
-        call findrtb(iappr,iappt,iappb)
+
+C Image control button: in the menu area, over the greyed menu.
         head='Image control'
-        if(menuchw.lt.10)then
-          iapprp=iappr-160
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.10.and.menuchw.lt.20)then
-          iapprp=iappr-120
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.20.and.menuchw.lt.30)then
-          iapprp=iappr-60
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.30.and.menuchw.lt.35)then
-          iapprp=iappr-20
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.35)then
-          iapprp=iappr-10
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        endif
+        call greymenuon
+        CALL EMENU(head,ITEMS,MVERT,IVERT)
       endif
       IF(IVERT.EQ.MVERT)THEN
 
@@ -5187,6 +5158,7 @@ C        IFS=lastifs
 C        ITFS=lastitfs
 C        call userfonts(IFS,ITFS,IMFS)
 
+        call greymenuoff
         RETURN
       ELSEIF(IVERT.EQ.1)THEN
         H(1)='The eye point is relative to the site coordinate system.'
@@ -5453,6 +5425,7 @@ C Test with groups as well via local version of ASKMULTIZON.
           MODIFYVIEW=.TRUE.
         ELSE
           CALL USRMSG(' ','Model not yet defined!','W')
+          call greymenuoff
           RETURN
         ENDIF
       ELSEIF(IVERT.EQ.19.AND.INPIC.GE.1)THEN
@@ -5465,7 +5438,10 @@ C Refresh the image.
           iZBFLG(ix)=0
   444   continue
         CALL redraw(IER)
-        IF(ier.NE.0)RETURN
+        IF(ier.NE.0)then
+          call greymenuoff
+          RETURN
+        endif
         MODLEN=.FALSE.
         MODBND=.FALSE.
         MODIFYVIEW=.FALSE.
