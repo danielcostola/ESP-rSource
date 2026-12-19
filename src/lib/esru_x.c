@@ -9744,6 +9744,11 @@ static void undo_buttons() {
   }
   XftDrawDestroy(draw);
   undo_btn = 1;
+  if (barwin != 0 && barbx.b_left < redobx.b_right + 4 && barbx.b_right > redobx.b_right + 14) {
+    barbx.b_left = redobx.b_right + 4;      /* the drag bar starts right of the buttons */
+    XMoveResizeWindow(theDisp,barwin,barbx.b_left,barbx.b_top,
+      (unsigned int)(barbx.b_right-barbx.b_left),(unsigned int)(barbx.b_bottom-barbx.b_top));
+  }
   winfnt_(&sf);
   XFlush(theDisp);
 }
