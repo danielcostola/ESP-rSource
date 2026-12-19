@@ -108,6 +108,9 @@ C Set folder separator (fs) to \ or / as required.
         fs = char(92)
       endif
 
+C Remember the menu font (restored at 999, also after cancel).
+      iimfs=IMFS
+
 C Ask for agent file name.
     3 write(ctmp,'(a,a)')cfgroot(1:lnblnk(cfgroot)),'.agt'
       itmp=0
@@ -182,7 +185,6 @@ C Save this to common.
       AGTFIL=agtfil_tmp
 
 C Switch to monospace menu font.
-      iimfs=IMFS
       if (IMFS.ge.4 .and. IMFS.le.7) IMFS=IMFS-4
       call userfonts(IFS,ITFS,IMFS)
 
