@@ -292,6 +292,9 @@ static int undo_unwind_menu(int n, long int *ino);
 static int undo_unwind = 0;        /* >0: leaving menus to reach Model management */
 static box undobx, redobx;
 static int undo_btn = 0;           /* buttons drawn */
+static box  last_menubx;         /* outer box of the last command menu drawn */
+static int  last_menu_ok = 0;
+static int  menu_emph = 0;       /* 1: menu below greyed, current menu with a dark border */
 static int dbx1_tbot = 0;       /* bottom of the title strip at the top of the graphic box */
 static int c3dcl,c3dcr,c3dct,c3dcb; /* dbx1 char offsets left, right, top, bottom */
 static int disp_opened = 0;     /* flag for existance of text display box. */
@@ -9182,6 +9185,27 @@ void closemouse_()
   return;
 } /* closemouse */
 
+/* Grey the last command menu (stipple) before a menu shown over it, e.g. image
+   control; that menu then gets a dark border. greymenuoff_ ends this. */
+void greymenuon_()
+{
+  static char st[] = {0x01,0x02};
+  Pixmap sp;
+  if (menu_emph || !last_menu_ok) { menu_emph = 1; return; }
+  sp = XCreateBitmapFromData(theDisp,win,st,2,2);
+  XSetStipple(theDisp,theGC,sp);
+  XSetFillStyle(theDisp,theGC,FillStippled);
+  XSetForeground(theDisp,theGC,grey43);
+  XFillRectangle(theDisp,win,theGC,last_menubx.b_left,last_menubx.b_top,
+    (unsigned int)(last_menubx.b_right-last_menubx.b_left+1),(unsigned int)(last_menubx.b_bottom-last_menubx.b_top+1));
+  XSetFillStyle(theDisp,theGC,FillSolid);
+  XSetForeground(theDisp,theGC,fg);
+  XFreePixmap(theDisp,sp);
+  XFlush(theDisp);
+  menu_emph = 1;
+}
+void greymenuoff_() { menu_emph = 0; }
+
 /* *************** ESRU pop-up menu box. *************** */
 /*
  This function takes current menu text and displays it in a box
@@ -9320,6 +9344,10 @@ int		len_title;
 
   xbox(gmenubx,fg,gpopfr,BMCLEAR |BMEDGES);	/* draw boarder box with edges  */
   xbox(gmenubx,fg,bg,BMEDGES);
+  if (menu_emph) {   /* dark 2 pixel border (menu over a greyed menu) */
+    box eb = gmenubx; eb.b_left++; eb.b_top++; eb.b_right--; eb.b_bottom--;
+    xbox(gmenubx,black,bg,BMEDGES); xbox(eb,black,bg,BMEDGES);
+  } else { last_menubx = gmenubx; last_menu_ok = 1; }
   xbox(menubx,fg,white,BMCLEAR|BMEDGES);	/* draw menu display box  */
 
   XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,menubx.b_top-5,(XftChar8 *) titleptr,lt1);
@@ -9394,10 +9422,14 @@ int		len_title;
          } else if (!xboxinside(gmenubx,x,y)){   /* outside menu - check aux menu */
            no_valid_event = FALSE;
 /* debug   fprintf(stderr,"outside menu at x %d y %d\n",x,y); */
-           *irpx=(long int) x;
-           *irpy=(long int) y;
            iaux = aux_menu((XEvent *) &event);
            i = OFFEND;
+/* set the results after aux_menu: a menu opened from it (e.g. image control) uses
+   the same fortran (static) variables, so its choice must not be returned here */
+           *ino = (long int) -1;
+           *irpx=(long int) x;
+           *irpy=(long int) y;
+           *uresp = (long int) 0;
            if (undo_unwind) undo_unwind_menu(m_lines,ino);   /* undo/redo button: leave this menu */
            if ( iaux == 5 ) {
 /* debug     fprintf(stderr,"Inside graphics display x %d y %d button %d\n",x,y,butid); */

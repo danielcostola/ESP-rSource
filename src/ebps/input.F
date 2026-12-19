@@ -560,7 +560,7 @@ C In interactive mode, prompt user for new database.
             helptopic='materials_db_not_found'
             call gethelptext(helpinsub,helptopic,nbhelp)
             write(lltmp,'(a)') LFMAT(1:lnblnk(LFMAT))
-  56        CALL EASKS(lltmp,' ','Material database?',
+  56        CALL EASKF(lltmp,' ','Material database?',
      &              144,DFCON,'materials db file name',IER,nbhelp)
             if(lltmp(1:2).ne.'  '.and.lltmp(1:4).ne.'UNKN')then
               write(LFMAT,'(a)') lltmp(1:lnblnk(lltmp))
@@ -650,7 +650,7 @@ C In interactive mode, prompt user for new database.
             helptopic='CFClayers_db_not_found'
             call gethelptext(helpinsub,helptopic,nbhelp)
             write(lltmp,'(a)') LCFCDB(1:lnblnk(LCFCDB))
-  58        CALL EASKS(lltmp,' ','CFClayers database?',
+  58        CALL EASKF(lltmp,' ','CFClayers database?',
      &             144,DCFCDB,'CFClayers db file name',IER,nbhelp)
             if(lltmp(1:2).ne.'  '.and.lltmp(1:4).ne.'UNKN')then
               write(LCFCDB,'(a)') lltmp(1:lnblnk(lltmp))

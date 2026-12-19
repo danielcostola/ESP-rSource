@@ -801,7 +801,7 @@ C Option to read another icon file name (flow icons in the install folder).
           DFILE=DICONDBFL
         endif
         ltmp=ICONDBFL
-  2     CALL EASKS(ltmp,'icon database filename ?',
+  2     CALL EASKF(ltmp,'icon database filename ?',
      &    ' ',72,DFILE,'ecomp dbnam',IER,nbhelp)
         if(LTMP(1:2).ne.'  '.and.LTMP(1:4).ne.'UNKN') ICONDBFL=ltmp
 

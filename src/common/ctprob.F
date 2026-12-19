@@ -467,7 +467,7 @@ C Setup Contaminant Model network
      &      'Please reset before exiting.','W')
             goto 2000
           endif
-   81     CALL EASKS(CTMF,'Contaminant model file?',
+   81     CALL EASKF(CTMF,'Contaminant model file?',
      &      ' ',72,' ','contaminant model file',IER,nbhelp)
           IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
             CNTMFIL=CTMF
@@ -2620,7 +2620,7 @@ C (differienciate between unix and non-unix machine types).
         ENDIF
       ENDIF
       
-   81 CALL EASKS(CTMF,'Contaminant model file?',
+   81 CALL EASKF(CTMF,'Contaminant model file?',
      &  ' ',72,' ','contaminant model file',IER,nbhelp)
       IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
         CNTMFIL=CTMF

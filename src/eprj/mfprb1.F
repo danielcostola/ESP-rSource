@@ -608,7 +608,7 @@ C attributes also setup name for the legacy file variant.
         helptopic='flow_network_file_name'
         call gethelptext(helpinsub,helptopic,nbhelp)
         ltmp=LAPROB
-   83   CALL EASKS(ltmp,'Fluid flow network file ? ',
+   83   CALL EASKF(ltmp,'Fluid flow network file ? ',
      &    ' ',72,' ','mass flow file',IER,nbhelp)
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LAPROB=LTMP  ! save name for model cfg file
