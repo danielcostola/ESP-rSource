@@ -285,6 +285,7 @@ static int wire_left,capture_left,captext_left;	                        /* left 
 static long int ocfgz,ocfgs,ocfgnet,ocfgc,ocfgpln;          /* persistant toggles for problem type boxes */
 static long int ocfgeln,ocfgren,ocfgfab,ocfgbeh,ocfgsim;
 static int dbx1_avail = 0;      /* flag for existance of graphic display box */
+static int dbx1_tbot = 0;       /* bottom of the title strip at the top of the graphic box */
 static int c3dcl,c3dcr,c3dct,c3dcb; /* dbx1 char offsets left, right, top, bottom */
 static int disp_opened = 0;     /* flag for existance of text display box. */
 static int dialogue_lines = 0;  /* number of lines of text in dialogue box */
@@ -2235,6 +2236,19 @@ void win3dwwc_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
  return;
 } /* win3dwwc_ */
 
+/* Title strip at the top of the graphic box, as the title area of the menu
+   (same colour, same height with the menu font, so their lines align). */
+static void dbx1_title_strip()
+{
+  box tb;
+  long int sf = current_font;
+  winfnt_(&menu_fnt);
+  dbx1_tbot = dbx1.b_top + f_height + 8;
+  winfnt_(&sf);
+  tb = dbx1; tb.b_bottom = dbx1_tbot;
+  xbox(tb,fg,gpopfr,BMCLEAR |BMEDGES);
+}
+
 /* **************  Open a 3D viewing box *************** */
 /*
  Passed the character width of the main control menu (menu_char),
@@ -2268,7 +2282,7 @@ void win3d_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
  winfnt_(&menu_fnt);  /* menu font to get right side of box.  */
  mf_width = f_width;
  winfnt_(&butn_fnt);  /* button font (used for graph text).  */
- dbx1.b_top = 8;
+ dbx1.b_top = 2;   /* same top as the menu box */
  if (disp_opened == 1){
    dbx1.b_bottom= disp.b_top - label_ht;
  } else {
@@ -2277,8 +2291,10 @@ void win3d_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
  dbx1.b_left  = 8;
  dbx1.b_right = (int) xrt_width - (mf_width * (*menu_char)) -16;
  xbox(dbx1,fg,white,BMCLEAR |BMEDGES);        /* draw outer box with edges  */
+ dbx1_title_strip();                          /* model title goes here (viewtext line 1) */
 
  viewbx.b_top = dbx1.b_top + (f_height * (*ct));
+ if (viewbx.b_top < dbx1_tbot + 4) viewbx.b_top = dbx1_tbot + 4;
  viewbx.b_bottom = dbx1.b_bottom - 9 - (f_height * (*cb));
  viewbx.b_left = dbx1.b_left + 9 + (f_width * (*cl));
  viewbx.b_right = dbx1.b_right - (f_width * (*cr));
@@ -2308,6 +2324,7 @@ void win3d_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
 void win3dclr_()
 {
   xbox(dbx1,fg,white,BMCLEAR|BMEDGES);            /* clear graphic display box */
+  dbx1_title_strip();
 
 /* re draw on the vertical and horizontal scroll bars */
   if(network_gpc) scrollvh();
@@ -2372,7 +2389,9 @@ void viewtext_(msg,linep,side,size,len)
   saved_font = current_font;	/* save current font  */
   winfnt_(&the_font);	        /* set to size        */
 
-  iy = dbx1.b_top + 3 + (f_height * *linep);
+  if (*linep == 1 && dbx1_tbot > 0) iy = dbx1_tbot - 5;   /* line 1 in the title strip */
+  else if (dbx1_tbot > 0) iy = dbx1_tbot + 3 + (f_height * (*linep - 1));
+  else iy = dbx1.b_top + 3 + (f_height * *linep);
   if (*side == 0) {
       ix = dbx1.b_left + 7;
   } else if (*side == 1) {
@@ -2386,7 +2405,7 @@ void viewtext_(msg,linep,side,size,len)
   fitpix = info.width;
   backing.b_bottom= iy; backing.b_top = backing.b_bottom - f_height;
   backing.b_left =ix; backing.b_right = backing.b_left + fitpix;
-  xbox(backing,fg,white,BMCLEAR);            /* clear area under text */
+  xbox(backing,fg,(*linep == 1 && dbx1_tbot > 0) ? gpopfr : white,BMCLEAR);  /* clear area under text */
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
   XftDrawString8(draw, &xft_color,fst,ix,iy,(XftChar8 *) msg,t_len);
   XftDrawDestroy(draw);
@@ -2417,7 +2436,9 @@ void findviewtext_(charposp,linep,size,irx,iry)
   saved_font = current_font;	/* save current font  */
   winfnt_(&the_font);	        /* set to size        */
 
-  *iry = dbx1.b_top + 3 + (f_height * *linep);	/* y pixel at base of font */
+  if (*linep == 1 && dbx1_tbot > 0) *iry = dbx1_tbot - 5;	/* y pixel at base of font */
+  else if (dbx1_tbot > 0) *iry = dbx1_tbot + 3 + (f_height * (*linep - 1));
+  else *iry = dbx1.b_top + 3 + (f_height * *linep);
   *irx = dbx1.b_left + 7 + (f_width * charpos);	/* x pixel at left of font (always have 7 pixels) */
   winfnt_(&saved_font);                     /* restore font */
   return;
