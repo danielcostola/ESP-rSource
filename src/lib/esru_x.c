@@ -4493,6 +4493,32 @@ void updhelp_(items,nitmsptr,iw,len_items)
  If the longest string will not fit in the width of the box then a
  smaller font will be used.
 */
+/* Help window text with a scroll bar (when more than 20 lines): lines ist.. */
+static box help_sb;          /* scroll bar track of the help window */
+static void help_draw(XftDraw *draw, box hb, int ist, int ilen)
+{
+  int i, m = 0, iy, th, tt, trk;
+  xbox(hb,fg,white,BMCLEAR|BMEDGES);
+  for (i = ist; i < ilen && m < 20; i++) {
+    m++;
+    iy = hb.b_top + (m * (f_height+1)) + 10;
+    if ((int) strlen(help_list[i]) > 0)
+      XftDrawString8(draw, &xft_color,fst,hb.b_left+10,iy,(XftChar8 *) help_list[i],help_width);
+  }
+  if (ilen > 20) {
+    help_sb.b_left = hb.b_right - 14; help_sb.b_right = hb.b_right - 2;
+    help_sb.b_top = hb.b_top + 2;     help_sb.b_bottom = hb.b_bottom - 2;
+    xbox(help_sb,fg,gfeedfr,BMCLEAR|BMEDGES);
+    trk = help_sb.b_bottom - help_sb.b_top;
+    th = trk * 20 / ilen; if (th < 12) th = 12;
+    tt = help_sb.b_top + (trk - th) * ist / (ilen - 20);
+    XSetForeground(theDisp,theGC,grey43);
+    XFillRectangle(theDisp,win,theGC,help_sb.b_left+2,tt,(unsigned int)(help_sb.b_right-help_sb.b_left-3),(unsigned int) th);
+    XSetForeground(theDisp,theGC,fg);
+  }
+  XFlush(theDisp);
+}
+
 void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   long int  *impx,*impy;	/* box position (if 0,0 use default) */
   long int  *ipflg,*ishowmoreflg;	/* paging if ipflg=1, showmore box if ishowmoreflg=1 */
@@ -4521,6 +4547,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   unsigned int start_height,start_width;
   int vfw;
   int dtx;            /* offset of the dismiss label in its box */
+  int scr;            /* scroll bar mode (more than 20 lines) */
   long int help_font = 5;  /* one up from smallest proportional font */
 
   ilen = help_lines;
@@ -4531,6 +4558,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   start_height = (unsigned int)wa.height; start_width = (unsigned int)wa.width; config_altered = 0;
 
   xb = (int) *impx;  yb = (int) *impy; pflg = (int) *ipflg; showmoreflg = (int) *ishowmoreflg;
+  scr = (ilen > 20); if (scr) pflg = 0;   /* scroll bar + wheel instead of page buttons */
   changed_font = 0;
 
 /* Help messages can always be in proportional font. Save existing and reset if necessary */
@@ -4553,6 +4581,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   }
   // fprintf(stderr,"help is h_width %d or vfw %d pixels wide\n",h_width,vfw);
   if ( vfw+10 > h_width ) h_width=vfw+10;
+  if (scr) h_width += 16;   /* room for the scroll bar */
 /*
  If a specific box starting point has been passed then try to honor
  this otherwise place it slightly above the dialogue box.
@@ -4651,6 +4680,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
       xbox(nextbx,fg,white,BMCLEAR|BMEDGES); sym=2; sz=0; esymbol_(&exb,&eyb,&sym,&sz);	/* next arrow  */
     }
   }
+  if (scr) { winfnt_(&use_font); help_draw(draw,helpbx,ist,ilen); }
   no_valid_event = TRUE;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
@@ -4693,6 +4723,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
               xbox(nextbx,fg,white,BMCLEAR|BMEDGES); sym=2; sz=0; esymbol_(&exb,&eyb,&sym,&sz);	/* next arrow  */
             }
           }
+          if (scr) help_draw(draw,helpbx,ist,ilen);
           XFlush(theDisp);
         }
         break;
@@ -4739,11 +4770,43 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
               xbox(nextbx,fg,white,BMCLEAR|BMEDGES); sym=2; sz=0; esymbol_(&exb,&eyb,&sym,&sz);	/* next arrow  */
             }
           }
+          if (scr) help_draw(draw,helpbx,ist,ilen);
           XFlush(theDisp);
         }
         break;
       case ButtonPress:
         x = event.xbutton.x;  y = event.xbutton.y;
+        if (scr && (event.xbutton.button == 4 || event.xbutton.button == 5) && xboxinside(ghelpbx,x,y)) {
+          ist += (event.xbutton.button == 5) ? 3 : -3;      /* wheel: 3 lines */
+          if (ist > ilen - 20) ist = ilen - 20;
+          if (ist < 0) ist = 0;
+          help_draw(draw,helpbx,ist,ilen);
+          break;
+        }
+        if (scr && xboxinside(help_sb,x,y)) {
+          int trk = help_sb.b_bottom - help_sb.b_top, th = trk * 20 / ilen, tt;
+          if (th < 12) th = 12;
+          tt = help_sb.b_top + (trk - th) * ist / (ilen - 20);
+          if (y < tt) ist -= 20;                       /* above the thumb: page up */
+          else if (y > tt + th) ist += 20;             /* below: page down */
+          else {                                       /* drag the thumb */
+            int y0 = y, ist0 = ist, drag = 1;
+            XEvent ev;
+            while (drag) {
+              XNextEvent(theDisp,&ev);
+              if (ev.type == MotionNotify) {
+                ist = ist0 + (ev.xmotion.y - y0) * (ilen - 20) / ((trk - th) > 0 ? (trk - th) : 1);
+                if (ist > ilen - 20) ist = ilen - 20;
+                if (ist < 0) ist = 0;
+                help_draw(draw,helpbx,ist,ilen);
+              } else if (ev.type == ButtonRelease) drag = 0;
+            }
+          }
+          if (ist > ilen - 20) ist = ilen - 20;
+          if (ist < 0) ist = 0;
+          help_draw(draw,helpbx,ist,ilen);
+          break;
+        }
         if ( pflg == 1 && xboxinside(prevbx,x,y)){
            saved_font = current_font;
            if (saved_font != use_font) winfnt_(&use_font);
@@ -4817,6 +4880,12 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
             no_valid_event = FALSE;
             *uresp = 0;
    	    break;
+          } else if (scr && (buf[0] == '>' || buf[0] == '<')) {  /* page with > and < */
+            ist += (buf[0] == '>') ? 20 : -20;
+            if (ist > ilen - 20) ist = ilen - 20;
+            if (ist < 0) ist = 0;
+            help_draw(draw,helpbx,ist,ilen);
+            break;
           } else if (buf[0] == '>' && pflg == 1 ) {  /*  > key so move to next page  */
             saved_font = current_font;
             if (saved_font != use_font) winfnt_(&use_font);
