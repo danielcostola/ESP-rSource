@@ -198,6 +198,7 @@ extern nwkupdtpos_();
 extern icntfm_();
 extern cfgpk_();
 extern updview_();
+extern void updmenuchw_();
 extern aux_menu();
 
 /* global data types */
@@ -271,6 +272,8 @@ static box	elev,elevplus,elevminus;	/* buttons for view elevation changes */
 static box     altb,altc,querb,defb,okb;	/* boxes for alts,query help, default, confirm */
 static box     barbx;          /* bar between graphics and text feedback: drag to resize */
 static Window  barwin = 0;     /* input-only window over barbx with the resize cursor */
+static box     mbarbx;         /* gap between graphics/feedback and the menu: drag to resize the menu area */
+static Window  mbarwin = 0;    /* input-only window over mbarbx with the resize cursor */
 static box     a,b,c,d,e,f,g,h;	                                        /* boxes for multiple choices */
 static box      cfgs,cfgnet,cfgc,cfgpln,cfgeln,cfgren;	/* boxes for model features */
 static box	cfgfab,cfgbeh,cfgsim;
@@ -287,6 +290,7 @@ static int disp_opened = 0;     /* flag for existance of text display box. */
 static int dialogue_lines = 0;  /* number of lines of text in dialogue box */
 static int disp_lines = 0;      /* number of lines of text in text display box */
 static int menu_offset = 24;    /* character offset to right side of feedback  */
+static int menu_offset0 = 0;    /* menu width at start: smallest width when dragging */
 static int fbb_b_lines = 2;    /* character offset to bottom of feedback      */
 static int setup_avail = 0;     /* setup box existence */
 static int cpw_avail = 0;       /* copyright box existence */
@@ -2109,6 +2113,7 @@ void feedbox_(menu_char,d_lines,gw,gh)
 
   saved_font = current_font;
   menu_offset = (int) *menu_char;    /* remember feedbox right character offset  */
+  if (menu_offset0 == 0) menu_offset0 = menu_offset;
   fbb_b_lines = (int) *d_lines;     /* remember feedbox bottom character margine */
   fbb.b_top   = 2;
   winfnt_(&butn_fnt); /* small font (used for continue text).  */
@@ -6864,6 +6869,17 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
      (unsigned int)(barbx.b_right-barbx.b_left),(unsigned int)(barbx.b_bottom-barbx.b_top));
    XMapWindow(theDisp,barwin);
  }
+ /* the gap right of the graphics and text feedback: drag it to resize the menu area */
+ mbarbx.b_left = disp.b_right - 2;  mbarbx.b_right = disp.b_right + 4;
+ mbarbx.b_top = 2;  mbarbx.b_bottom = disp.b_bottom;
+ if (mbarwin == 0) {
+   XSetWindowAttributes swa;
+   swa.cursor = XCreateFontCursor(theDisp,XC_sb_h_double_arrow);
+   mbarwin = XCreateWindow(theDisp,win,0,0,1,1,0,0,InputOnly,CopyFromParent,CWCursor,&swa);
+ }
+ XMoveResizeWindow(theDisp,mbarwin,mbarbx.b_left,mbarbx.b_top,
+   (unsigned int)(mbarbx.b_right-mbarbx.b_left),(unsigned int)(mbarbx.b_bottom-mbarbx.b_top));
+ XMapWindow(theDisp,mbarwin);
  winfnt_(&saved_font);  /* Restore font.  */
 
 /* include image control button just in from right edge */
@@ -9987,6 +10003,42 @@ point*/
 
         } /* -> end of network graphics here */
 /* debug  fprintf(stderr," inside graphic display at: xpos %d ypos %d \n",x,y); */
+      }
+      if (disp_opened && xboxinside(mbarbx,x,y)) {
+/* drag the gap left of the menu: an inverted line follows the mouse, release sets the
+   new menu area width (in menu font characters, from the start width to 90) */
+        int x0 = x, lx = -1, moved = 0, mfw, nc;
+        long int sf = current_font;
+        GC xgc = XCreateGC(theDisp,win,0,NULL);
+        winfnt_(&menu_fnt); mfw = f_width; winfnt_(&sf);
+        XSetFunction(theDisp,xgc,GXinvert);
+        no_valid_event = TRUE;
+        while ( no_valid_event) {
+          XNextEvent(theDisp,event);
+          if (event->type == MotionNotify) {
+            x = event->xmotion.x;
+            if (x > xrt_width - 16 - menu_offset0*mfw) x = xrt_width - 16 - menu_offset0*mfw;
+            if (x < xrt_width - 16 - 90*mfw) x = xrt_width - 16 - 90*mfw;
+            if (x < 200) x = 200;
+            if (lx >= 0) XDrawLine(theDisp,win,xgc,lx,2,lx,disp.b_bottom);
+            XDrawLine(theDisp,win,xgc,x,2,x,disp.b_bottom);
+            lx = x; XFlush(theDisp);
+            if (abs(x - x0) > 2) moved = 1;
+          } else if (event->type == ButtonRelease) {
+            no_valid_event = FALSE;
+          }
+        }
+        if (lx >= 0) XDrawLine(theDisp,win,xgc,lx,2,lx,disp.b_bottom);
+        XFreeGC(theDisp,xgc);
+        if (!moved) return (0);
+        nc = (xrt_width - 16 - lx) / mfw;
+        if (nc < menu_offset0) nc = menu_offset0;
+        if (nc > 90) nc = 90;
+        menu_offset = nc;
+        { long int lnc = nc; updmenuchw_(&lnc); }   /* fortran VIEWPX menuchw */
+        but_rlse = 2;    /* signal change in image as well as mouse  */
+        refreshenv_();
+        return (but_rlse);
       }
       if (disp_opened && xboxinside(barbx,x,y)) {
 /* drag the bar: an inverted line follows the mouse, release sets the new top of the text feedback */
