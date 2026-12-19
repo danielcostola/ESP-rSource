@@ -9676,6 +9676,8 @@ static char undo_dir[1100];
 static uent *ucur = NULL;          /* files of the current state, sorted by path */
 static int nucur = 0;
 static int undo_cur = 0, undo_last = 0;   /* current and last state (0: none) */
+static int undo_first = 1;          /* oldest state kept */
+#define UNDO_MAX 50                 /* states kept; older ones are dropped */
 static int undo_top = 0, undo_pend = 0;
 
 static int ucmp(const void *a, const void *b) { return strcmp(((const uent *)a)->p, ((const uent *)b)->p); }
@@ -9740,7 +9742,7 @@ static void undo_write_state(int k, uent *a, int n) {
   for (i = 0; i < n; i++) fprintf(fp, "%lld %lld %016llx %s\n", a[i].sz, a[i].mt, a[i].h, a[i].p);
   fclose(fp);
   snprintf(s, sizeof(s), "%s/HEAD", undo_dir);
-  if ((fp = fopen(s, "w")) != NULL) { fprintf(fp, "%d %d\n", undo_cur, undo_last); fclose(fp); }
+  if ((fp = fopen(s, "w")) != NULL) { fprintf(fp, "%d %d %d\n", undo_cur, undo_last, undo_first); fclose(fp); }
 }
 
 static int undo_read_state(int k, uent **a, int *n) {
@@ -9772,7 +9774,7 @@ static void undo_buttons() {
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
   for (i = 0; i < 2; i++) {
     box *b = (i == 0) ? &undobx : &redobx;
-    int ok = (i == 0) ? (undo_cur > 1) : (undo_cur < undo_last);
+    int ok = (i == 0) ? (undo_cur > undo_first) : (undo_cur < undo_last);
     XftTextExtents8(theDisp,fst,(XftChar8 *) lab[i],4,&info);
     w = info.xOff + 2 * f_width;
     b->b_left = (i == 0) ? disp.b_left + 2 : undobx.b_right + 4;
@@ -9790,6 +9792,47 @@ static void undo_buttons() {
   }
   winfnt_(&sf);
   XFlush(theDisp);
+}
+
+static int hcmp(const void *a, const void *b) {
+  unsigned long long x = *(const unsigned long long *)a, y = *(const unsigned long long *)b;
+  return x < y ? -1 : x > y;
+}
+
+/* Delete stored contents no kept state refers to. */
+static void undo_prune() {
+  unsigned long long *h = NULL, v; int nh = 0, cap = 0, k, i, n; uent *a;
+  char d[1400], f[1500]; DIR *dp; struct dirent *de;
+  for (k = undo_first; k <= undo_last; k++) {
+    if (undo_read_state(k, &a, &n) != 0) continue;
+    for (i = 0; i < n; i++) {
+      if (nh >= cap) { cap = cap ? 2 * cap : 1024; h = realloc(h, (size_t)cap * sizeof(*h)); }
+      h[nh++] = a[i].h;
+    }
+    free(a);
+  }
+  qsort(h, (size_t)nh, sizeof(*h), hcmp);
+  snprintf(d, sizeof(d), "%s/blobs", undo_dir);
+  if ((dp = opendir(d)) == NULL) { free(h); return; }
+  while ((de = readdir(dp)) != NULL) {
+    if (de->d_name[0] == '.' || sscanf(de->d_name, "%llx", &v) != 1) continue;
+    if (nh == 0 || bsearch(&v, h, (size_t)nh, sizeof(*h), hcmp) == NULL) {
+      snprintf(f, sizeof(f), "%s/%s", d, de->d_name); unlink(f);
+    }
+  }
+  closedir(dp); free(h);
+}
+
+/* Right-click on undo/redo: clear the history (the current files become state 1). */
+static void undo_clear() {
+  char s[1400], m[120]; int k; long int l = 0;
+  for (k = undo_first; k <= undo_last; k++) { snprintf(s, sizeof(s), "%s/states/%d", undo_dir, k); unlink(s); }
+  undo_first = 1; undo_cur = undo_last = 0;
+  undo_prune();                       /* no state left: all contents go */
+  free(ucur); ucur = NULL; nucur = 0;
+  undo_snapshot();
+  snprintf(m, sizeof(m), "Undo history cleared.");
+  egdisp_(m, &l, (int)strlen(m));
 }
 
 /* Store a new state if the model files changed since the current one. */
@@ -9818,7 +9861,14 @@ static void undo_snapshot() {
       snprintf(s, sizeof(s), "%s/states/%d", undo_dir, i); unlink(s);
     }
     undo_cur++; undo_last = undo_cur;
-    undo_write_state(undo_cur, a, n);
+    if (undo_last - undo_first + 1 > UNDO_MAX) {      /* drop the oldest states */
+      while (undo_last - undo_first + 1 > UNDO_MAX) {
+        snprintf(s, sizeof(s), "%s/states/%d", undo_dir, undo_first); unlink(s);
+        undo_first++;
+      }
+      undo_write_state(undo_cur, a, n);
+      undo_prune();
+    } else undo_write_state(undo_cur, a, n);
   } else if (touched) undo_write_state(undo_cur, a, n);
   free(ucur); ucur = a; nucur = n;
   undo_buttons();
@@ -9844,10 +9894,12 @@ void undoinit_(char *cfg, int len) {
   snprintf(s, sizeof(s), "%s/blobs", undo_dir);  mkdir(s, 0755);
   snprintf(s, sizeof(s), "%s/states", undo_dir);
   if (mkdir(s, 0755) != 0 && stat(s, &st) != 0) { undo_root[0] = '\0'; return; }   /* read-only model */
-  free(ucur); ucur = NULL; nucur = 0; undo_cur = undo_last = 0;
+  free(ucur); ucur = NULL; nucur = 0; undo_cur = undo_last = 0; undo_first = 1;
   snprintf(s, sizeof(s), "%s/HEAD", undo_dir);
   if ((fp = fopen(s, "r")) != NULL) {
-    if (fscanf(fp, "%d %d", &undo_cur, &undo_last) != 2) undo_cur = undo_last = 0;
+    int k = fscanf(fp, "%d %d %d", &undo_cur, &undo_last, &undo_first);
+    if (k < 2) undo_cur = undo_last = 0;
+    if (k < 3 || undo_first < 1) undo_first = 1;
     fclose(fp);
     if (undo_cur > 0 && undo_read_state(undo_cur, &ucur, &nucur) != 0) undo_cur = undo_last = 0;
   }
@@ -9864,7 +9916,7 @@ void undopending_(int *iu) { *iu = undo_pend; undo_pend = 0; }
 static int undo_request(int d) {
   char m[160]; long int l = 0;
   if (!undo_root[0]) return 0;
-  if (d < 0 && undo_cur <= 1) snprintf(m, sizeof(m), "Nothing to undo.");
+  if (d < 0 && undo_cur <= undo_first) snprintf(m, sizeof(m), "Nothing to undo.");
   else if (d > 0 && undo_cur >= undo_last) snprintf(m, sizeof(m), "Nothing to redo.");
   else {
     undo_pend = d;
@@ -10386,6 +10438,14 @@ point*/
 /* debug  fprintf(stderr," inside graphic display at: xpos %d ypos %d \n",x,y); */
       }
       if (undo_btn && (xboxinside(undobx,x,y) || xboxinside(redobx,x,y))) {
+        if (butid == 3) {   /* right-click: clear the history */
+          static char *um[] = {"clear undo history", "cancel", 0};
+          long int ux = undobx.b_left + 200, uy = dbx1.b_bottom - 25;
+          int uc = -1;   /* epopup_ returns an int index */
+          epopup_("Undo",um,&ux,&uy,&uc);
+          if (uc == 0) undo_clear();
+          return (0);
+        }
         undo_request(xboxinside(undobx,x,y) ? -1 : 1);   /* acted on by prj after the menu returns */
         return (0);
       }
