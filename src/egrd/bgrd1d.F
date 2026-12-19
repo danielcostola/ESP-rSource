@@ -565,7 +565,7 @@ C Assign (hc) for the complete building.
       ELSEIF(INO.EQ.6)THEN
 
 C Read the (hc) values from a file.
-  100   CALL EASKS(HCFILE,' Hc distribution file name ?',' ',
+  100   CALL EASKF(HCFILE,' Hc distribution file name ?',' ',
      &    72,' ',' (hc) distr. file ',IER,nbhelp)
         IUNIT=IFIL+1
         CALL EFOPSEQ(IUNIT,HCFILE,1,IER)
@@ -602,7 +602,7 @@ C Read the (hc) values from a file.
       ELSEIF(INO.EQ.7)THEN
 
 C Save the current (hc) values in a file.
-  150   CALL EASKS(HCFILE,'Grid configuration file name?',' ',
+  150   CALL EASKF(HCFILE,'Grid configuration file name?',' ',
      &    72,' ',' grid confg. file ',IER,nbhelp)
         IUNIT=IFIL+1
         CALL EFOPSEQ(IUNIT,HCFILE,4,IER)

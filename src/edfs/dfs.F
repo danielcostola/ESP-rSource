@@ -704,7 +704,7 @@ C editor preference specified in the `dot' file.
 C Execute xten.
 C Get logical name of terminal type, expand problem name
 C to include the path and create a string to drive xten.
-  389     CALL EASKS(RESFL,'CFD results file name?',
+  389     CALL EASKF(RESFL,'CFD results file name?',
      &      '  ',72,LPHI(1),' Result file',IER,nbhelp)
           IF(RESFL.EQ.'  ')GOTO 389
           INQUIRE (FILE=RESFL,EXIST=XST)

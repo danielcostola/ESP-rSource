@@ -412,7 +412,7 @@ C are any utility files. If found, ask if the user wants to save in
 C the older format.
         DFILE=' '
         ltmp=LCFGF
-   89   CALL EASKS(ltmp,' ','Update system configuration file?',
+   89   CALL EASKF(ltmp,' ','Update system configuration file?',
      &    72,DFILE,'update configuration file',IER,nbhelp)
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LCFGF=ltmp

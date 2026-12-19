@@ -1775,7 +1775,7 @@ C Ask for file name. If save as and V4.2 then offer to save as V4.0
           call gethelptext(helpinsub,helptopic,nbhelp)
           DFILE=' '
           ltmp=LCFGF
-   89     CALL EASKS(ltmp,' ','Updated configuration file?',
+   89     CALL EASKF(ltmp,' ','Updated configuration file?',
      &      72,DFILE,'updated configuration file',IER,nbhelp)
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LCFGF=ltmp

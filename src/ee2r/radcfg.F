@@ -2282,7 +2282,7 @@ C Calculate grid points.
 C Get file name for grid points.
       write (ldfg,'(a,a4)') 
      &  SCENERT(ISCENE)(1:lnblnk(SCENERT(ISCENE))),'.grd'
- 55   CALL EASKS(LDFG,'DF or illuminance grid points file name?',
+ 55   CALL EASKF(LDFG,'DF or illuminance grid points file name?',
      &  ' ',72,'points.grd','df points file name',IER,nbhelp)
       IF(LDFG.EQ.' ') GOTO 55
       LDFGRID(ISCENE)=LDFG
