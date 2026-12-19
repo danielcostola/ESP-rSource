@@ -4499,6 +4499,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   static int blen = 0;
   unsigned int start_height,start_width;
   int vfw;
+  int dtx;            /* offset of the dismiss label in its box */
   long int help_font = 5;  /* one up from smallest proportional font */
 
   ilen = help_lines;
@@ -4555,10 +4556,14 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   under = XCreatePixmap(theDisp,win,(unsigned int) u_width,(unsigned int) u_height,dispDEEP);
   box_to_pix(win,ghelpbx,under,u_width,u_height);   /* save rect under ghelpbx to under */
 
-  dismissbx.b_left = ghelpbx.b_left + 8;
-  dismissbx.b_right = dismissbx.b_left + (9 * f_width);
+  /* dismiss button: left edge aligned with the text area, sized to its
+     label in the button font, label centred */
+  XftTextExtents8(theDisp,fst,(XftChar8 *) "dismiss",7,&info);
+  dismissbx.b_left = helpbx.b_left;
+  dismissbx.b_right = dismissbx.b_left + info.xOff + (2 * f_width);
   dismissbx.b_bottom= helpbx.b_bottom + f_height + 5;
   dismissbx.b_top = helpbx.b_bottom + 3;
+  dtx = f_width;
   if( pflg == 1) {
     prevbx.b_left = ghelpbx.b_right - ( 24 * f_width);
     prevbx.b_right = prevbx.b_left + 20;
@@ -4587,7 +4592,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
   draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
 
   if (use_font != butn_fnt) winfnt_(&butn_fnt);
-    XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+3,dismissbx.b_bottom-2,(XftChar8 *) "dismiss",7);
+    XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+dtx,dismissbx.b_bottom-3,(XftChar8 *) "dismiss",7);
   if( showmoreflg == 1) {
     xbox(showmorebx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
     XftDrawString8(draw, &xft_color,fst,showmorebx.b_left+3,showmorebx.b_bottom-2,(XftChar8 *) "more",4);
@@ -4638,7 +4643,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
           xbox(helpbx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
           xbox(dismissbx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
           if (use_font != butn_fnt) winfnt_(&butn_fnt);
-          XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+3,dismissbx.b_bottom-2,(XftChar8 *) "dismiss",7);
+          XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+dtx,dismissbx.b_bottom-3,(XftChar8 *) "dismiss",7);
           if( showmoreflg == 1) {
             xbox(showmorebx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
             XftDrawString8(draw, &xft_color,fst,showmorebx.b_left+3,showmorebx.b_bottom-2,(XftChar8 *) "more",4);
@@ -4684,7 +4689,7 @@ void egphelp_(impx,impy,ipflg,ishowmoreflg,uresp)
           xbox(helpbx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
           xbox(dismissbx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
           if (use_font != butn_fnt) winfnt_(&butn_fnt);
-          XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+3,dismissbx.b_bottom-2,(XftChar8 *) "dismiss",7);
+          XftDrawString8(draw, &xft_color,fst,dismissbx.b_left+dtx,dismissbx.b_bottom-3,(XftChar8 *) "dismiss",7);
           if( showmoreflg == 1) {
             xbox(showmorebx,fg,white,BMCLEAR|BMEDGES);	/* draw help display box  */
             XftDrawString8(draw, &xft_color,fst,showmorebx.b_left+3,showmorebx.b_bottom-2,(XftChar8 *) "show more",9); 
