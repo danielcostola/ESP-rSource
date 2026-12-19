@@ -223,6 +223,31 @@ C      end
       return
       end
 
+C Undo/redo of model files: X11 only (esru_x.c).
+      subroutine undoinit(cfg)
+      character*(*) cfg
+      return
+      end
+
+      subroutine undotop(it)
+      integer it
+      return
+      end
+
+      subroutine undopending(iu)
+      integer iu
+      iu=0
+      return
+      end
+
+      subroutine undostep(iu,msg,ier)
+      integer iu,ier
+      character*(*) msg
+      msg=' '
+      ier=1
+      return
+      end
+
       subroutine pausems(msec)
       return
       end
