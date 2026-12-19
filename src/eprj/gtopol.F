@@ -60,7 +60,7 @@ C Read ground file, if not found use data.
       helptopic='ground_form_overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
       ltmp=gtgeom
- 46   CALL EASKS(ltmp,' Ground topology/geometry file name ? ',
+ 46   CALL EASKF(ltmp,' Ground topology/geometry file name ? ',
      &      ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
       if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
         gtgeom=ltmp

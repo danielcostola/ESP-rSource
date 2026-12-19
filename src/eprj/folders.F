@@ -1300,7 +1300,7 @@ C Loop back and see if another zone is requested.
 
       elseif(ino.eq.15)then
 C List out an ASCII file.
-    6   CALL EASKS(LFIL,' ','ASCII file name?',
+    6   CALL EASKF(LFIL,' ','ASCII file name?',
      &    72,' ','ASCII file',IER,nbhelp)
 
         IUNIT=IFIL+1
@@ -2063,7 +2063,7 @@ C There is no zone optic file so offer restricted choice.
      &      ZN(1:lnblnk(ZN)),'.tmc'
         endif
         write(outs,'(3a)')'TMC file for ',ZN(1:lnblnk(ZN)),'?'
-   51   CALL EASKS(L,outs,'Confirm:',72,D,'tmc file',IER,nbhelp)
+   51   CALL EASKF(L,outs,'Confirm:',72,D,'tmc file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 51
         LTWIN(IZ)=L
         ITW(IZ)=1
@@ -2233,7 +2233,7 @@ C There is no zone casual gain control file so offer restricted choice.
         L=' '
         write(outs,'(3a)')'Casual gain control file for ',
      &    ZN(1:lnblnk(ZN)),'?'
-   52   CALL EASKS(L,outs,'Confirm:',72,D,'casual gain control file',
+   52   CALL EASKF(L,outs,'Confirm:',72,D,'casual gain control file',
      &    IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 52
         LCGCIN(IZ)=L
@@ -2445,7 +2445,7 @@ C There is no zone view factor file so offer restricted choice.
         endif
         L=LCFD(IZ)
         write(outs,'(3a)')'Domain flow file for ',ZN(1:lnblnk(ZN)),'?'
-   53   CALL EASKS(L,outs,'Confirm:',72,D,
+   53   CALL EASKF(L,outs,'Confirm:',72,D,
      &    'Domain flow model file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 53
         LCFD(IZ)=L
@@ -2637,7 +2637,7 @@ C There is no zone cfc file so offer restricted choice.
      &      ZN(1:lnblnk(ZN)),'.cfc'
         endif
         write(outs,'(3a)')'CFC file for ',ZN(1:lnblnk(ZN)),'?'
-  511   CALL EASKS(L,outs,'Confirm:',72,D,'cfc file',IER,nbhelp)
+  511   CALL EASKF(L,outs,'Confirm:',72,D,'cfc file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 511
         lcfcin(IZ)=L
         icfc(IZ)=1

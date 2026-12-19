@@ -77,7 +77,7 @@ C exist, confirm with user that this is to hold a new description.
       END IF
       helptopic='mass_flow_overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
-  289 CALL EASKS(LAPROB,' ','Network flow file?',
+  289 CALL EASKF(LAPROB,' ','Network flow file?',
      &     72,DAPROB,'mass flow network file',IER,nbhelp)
       IF(LAPROB.EQ.' ')GOTO 289
       CALL ERPFREE(IFPRB,ISTAT)

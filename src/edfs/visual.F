@@ -1184,7 +1184,7 @@ C Check that we have a file name.
         t72='CFDvis.par'
         helptopic='flow_vis_parameter_file'
         call gethelptext(helpinsub,helptopic,nbhelp)
- 1      call EASKS(t72,'File name for flow visualization parameters ?',
+ 1      call EASKF(t72,'File name for flow visualization parameters ?',
      &    '  ',72,' CFDvis.par','vis par file',IER,nbhelp)
         if (IER.ne.0) goto 1
         Lflpar(ICOMP)=t72

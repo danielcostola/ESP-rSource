@@ -4110,7 +4110,7 @@ C nothing has been selected.
         endif
 
         DFILE='new.geo'
-   79   CALL EASKS(LFILG,PROMPT,' Geometry file name?',
+   79   CALL EASKF(LFILG,PROMPT,' Geometry file name?',
      &    72,DFILE,'geom name',IER,nbhelp)
         IF(LFILG.NE.' ')THEN
           LGEOM(IZONE)=LFILG
