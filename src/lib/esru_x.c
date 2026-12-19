@@ -269,7 +269,8 @@ static box	wire, capture, captext ;	/* wireframe ctl, capture graphics & capture
 static box	azi,aziplus,aziminus;	/* buttons for view azimuth changes */
 static box	elev,elevplus,elevminus;	/* buttons for view elevation changes */
 static box     altb,altc,querb,defb,okb;	/* boxes for alts,query help, default, confirm */
-static box     updown_text;	                                        /* box for resizing text feedback */
+static box     barbx;          /* bar between graphics and text feedback: drag to resize */
+static Window  barwin = 0;     /* input-only window over barbx with the resize cursor */
 static box     a,b,c,d,e,f,g,h;	                                        /* boxes for multiple choices */
 static box      cfgs,cfgnet,cfgc,cfgpln,cfgeln,cfgren;	/* boxes for model features */
 static box	cfgfab,cfgbeh,cfgsim;
@@ -6799,8 +6800,6 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
  int lines = (int) *displ_l; /* page length */
  long int saved_font;       /* nominal font used within rest of application.  */
  int udh;		/* updown height */
- long int xt,yt,xb,yb; /* centre for up/down symbols  */
- long int sym,sz;      /* symbol and symbol size      */
  int  bottom,left;	/* ll position of capture box */
  int label_ht,label_wid,mf_width;     /* box label height and width of menu characters */
 
@@ -6849,18 +6848,22 @@ void opengdisp_(menu_char,displ_l,dialogue_l,gdw,gdh)
   drscrollbar();
 
 /* create the updown box */
- updown_text.b_bottom = disp.b_top -2;
- updown_text.b_top = updown_text.b_bottom - udh;
- updown_text.b_left =  disp.b_right - (f_width * 72);
- updown_text.b_right = updown_text.b_left + 30;
- xt = updown_text.b_left+10;         /* points for arrows */
- xb = updown_text.b_left+20;        /* points for arrows */
- yt = yb = updown_text.b_bottom - (f_height/2);
- xbox(updown_text,fg,white,BMCLEAR |BMEDGES);   /*   draw updown box with edges  */
- sym=1; sz=0;
- esymbol_(&xt,&yt,&sym,&sz);          /* upper arrow  */
- sym=2; sz=0;
- esymbol_(&xb,&yb,&sym,&sz);          /* lower arrow  */
+ /* the bar left of the view buttons: drag it to resize graphics and text feedback
+    (an input-only window over it shows the resize cursor) */
+ barbx.b_bottom = disp.b_top;
+ barbx.b_top = disp.b_top - 2 - udh;
+ barbx.b_left = disp.b_left - 16;
+ barbx.b_right = azi_left - 4;
+ if (barbx.b_right > barbx.b_left + 10) {
+   if (barwin == 0) {
+     XSetWindowAttributes swa;
+     swa.cursor = XCreateFontCursor(theDisp,XC_sb_v_double_arrow);
+     barwin = XCreateWindow(theDisp,win,0,0,1,1,0,0,InputOnly,CopyFromParent,CWCursor,&swa);
+   }
+   XMoveResizeWindow(theDisp,barwin,barbx.b_left,barbx.b_top,
+     (unsigned int)(barbx.b_right-barbx.b_left),(unsigned int)(barbx.b_bottom-barbx.b_top));
+   XMapWindow(theDisp,barwin);
+ }
  winfnt_(&saved_font);  /* Restore font.  */
 
 /* include image control button just in from right edge */
@@ -9985,33 +9988,31 @@ point*/
         } /* -> end of network graphics here */
 /* debug  fprintf(stderr," inside graphic display at: xpos %d ypos %d \n",x,y); */
       }
-      if (xboxinside(updown_text,x,y)) {
-        vert = updown_text.b_left+15;
+      if (disp_opened && xboxinside(barbx,x,y)) {
+/* drag the bar: an inverted line follows the mouse, release sets the new top of the text feedback */
+        int y0 = y, ly = -1, moved = 0;
+        GC xgc = XCreateGC(theDisp,win,0,NULL);
+        XSetFunction(theDisp,xgc,GXinvert);
         no_valid_event = TRUE;
         while ( no_valid_event) {
           XNextEvent(theDisp,event);
-          switch (event->type) {
-            case MotionNotify:	/* while mouse is moving track position  */
-              x = event->xmotion.x;  y = event->xmotion.y;
-              idiff = (int)(updown_text.b_bottom-5) - (int)y;
-              drawdwl(vert,updown_text.b_bottom-5,vert,y);
-              XFlush(theDisp); /* added to force draw */
-              XNextEvent(theDisp,event);
-              if (event->type == ButtonRelease) {
-                no_valid_event = FALSE;
-                break;
-              }
-              break;
-            case ButtonRelease:	/* button released so jump out of loop  */
-              no_valid_event = FALSE;
-              break;
-            default:
-              no_valid_event = FALSE;
-              break;
+          if (event->type == MotionNotify) {
+            y = event->xmotion.y;
+            if (y < 60) y = 60;
+            if (y > disp.b_bottom - 3*(f_height+1)) y = disp.b_bottom - 3*(f_height+1);
+            if (ly >= 0) XDrawLine(theDisp,win,xgc,disp.b_left,ly,disp.b_right,ly);
+            XDrawLine(theDisp,win,xgc,disp.b_left,y,disp.b_right,y);
+            ly = y; XFlush(theDisp);
+            if (abs(y - y0) > 2) moved = 1;
+          } else if (event->type == ButtonRelease) {
+            no_valid_event = FALSE;
           }
         }
+        if (ly >= 0) XDrawLine(theDisp,win,xgc,disp.b_left,ly,disp.b_right,ly);
+        XFreeGC(theDisp,xgc);
+        if (!moved) return (0);
         but_rlse = 2;    /* signal change in image as well as mouse  */
-        disp.b_top = y;
+        disp.b_top = ly;
         refreshenv_();
         return (but_rlse);
       } else if (xboxinside(scroll,x,y)) {
