@@ -223,6 +223,14 @@ C      end
       return
       end
 
+      subroutine greymenuon
+      return
+      end
+
+      subroutine greymenuoff
+      return
+      end
+
       subroutine pausems(msec)
       return
       end
