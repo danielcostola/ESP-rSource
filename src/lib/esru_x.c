@@ -284,6 +284,8 @@ static int dbx1_avail = 0;      /* flag for existance of graphic display box */
 static void undo_snapshot();     /* undo/redo of model files, see undoinit_ */
 static void undo_buttons();
 static int undo_request(int d);
+static int undo_unwind_menu(int n, long int *ino);
+static int undo_unwind = 0;        /* >0: leaving menus to reach Model management */
 static int c3dcl,c3dcr,c3dct,c3dcb; /* dbx1 char offsets left, right, top, bottom */
 static int disp_opened = 0;     /* flag for existance of text display box. */
 static int dialogue_lines = 0;  /* number of lines of text in dialogue box */
@@ -9173,6 +9175,7 @@ int		len_title;
 
   if(m_lines == 0)return;	/* don't bother if no menu */
   iw = (int) *iwth;  /* character width to display */
+  if (undo_unwind && undo_unwind_menu(m_lines,ino)) return;   /* leaving menus for undo/redo */
 
   xb = (int) *impx;  yb = (int) *impy; pflg = (int) *ipflg;
   f_to_c_l(titleptr,&len_title,&lt1);  /* get actual width of title xrt_height*/
@@ -9318,6 +9321,7 @@ int		len_title;
            *irpy=(long int) y;
            iaux = aux_menu((XEvent *) &event);
            i = OFFEND;
+           if (undo_unwind) undo_unwind_menu(m_lines,ino);   /* undo/redo button: leave this menu */
            if ( iaux == 5 ) {
 /* debug     fprintf(stderr,"Inside graphics display x %d y %d button %d\n",x,y,butid); */
              *uresp=(long int) butid;    /* Set to id of button pressed */
@@ -9381,7 +9385,10 @@ int		len_title;
             XBell(theDisp, 50);
    	    break;
           } else if (buf[0] == '\032' || buf[0] == '\031') {   /* Ctrl+Z undo, Ctrl+Y redo */
-            if (undo_request(buf[0] == '\032' ? -1 : 1)) no_valid_event = FALSE;
+            if (undo_request(buf[0] == '\032' ? -1 : 1)) {
+              if (undo_unwind && !undo_unwind_menu(m_lines,ino)) break;   /* this menu: its exit item */
+              no_valid_event = FALSE;
+            }
    	    break;
           } else if (buf[0] >= ' ' && buf[0] < '\177') {
 /* debug    fprintf(stderr,"buf[0] is key %c \n",buf[0]); */
@@ -9745,10 +9752,30 @@ void undopending_(int *iu) { *iu = undo_pend; undo_pend = 0; }
 static int undo_request(int d) {
   char m[160]; long int l = 0;
   if (!undo_root[0]) return 0;
-  if (!undo_top) snprintf(m, sizeof(m), "Undo/redo work from the Model management menu: go back there first.");
-  else if (d < 0 && undo_cur <= 1) snprintf(m, sizeof(m), "Nothing to undo.");
+  if (d < 0 && undo_cur <= 1) snprintf(m, sizeof(m), "Nothing to undo.");
   else if (d > 0 && undo_cur >= undo_last) snprintf(m, sizeof(m), "Nothing to redo.");
-  else { undo_pend = d; return 1; }
+  else {
+    undo_pend = d;
+    if (!undo_top) {   /* leave the open menus first (their exit items), then act */
+      undo_unwind = 1;
+      snprintf(m, sizeof(m), "%s: going back to Model management.", d < 0 ? "Undo" : "Redo");
+      egdisp_(m, &l, (int)strlen(m));
+    }
+    return 1;
+  }
+  egdisp_(m, &l, (int)strlen(m));
+  return 0;
+}
+
+/* While unwinding: a menu returns its last item if it is an exit ("- ..."), Model
+   management returns no item (prj then does the undo/redo). 1: return now. */
+static int undo_unwind_menu(int n, long int *ino) {
+  const char *s = m_list[n-1]; long int l = 0; char m[160];
+  if (undo_top) { undo_unwind = 0; *ino = -1; return 1; }
+  while (*s == ' ') s++;
+  if (*s == '-' && undo_unwind++ < 40) { *ino = (long int) n; return 1; }
+  undo_unwind = 0; undo_pend = 0;
+  snprintf(m, sizeof(m), "Undo/redo stopped: go back to Model management and use it there.");
   egdisp_(m, &l, (int)strlen(m));
   return 0;
 }
@@ -9758,7 +9785,9 @@ static int undo_request(int d) {
 void undostep_(int *iu, char *msg, int *ier, int mlen) {
   uent *t = NULL, *a = NULL; int nt = 0, n = 0, cap = 0, i, j, k, nch = 0;
   char f[1400], b[1400], m[400], names[300] = "";
-  int target = undo_cur + *iu;
+  int target;
+  undo_snapshot();   /* changes saved while leaving the menus */
+  target = undo_cur + *iu;
   *ier = 1;
   memset(msg, ' ', (size_t)mlen);
   if (!undo_root[0] || target < 1 || target > undo_last || undo_read_state(target, &t, &nt) != 0) return;
