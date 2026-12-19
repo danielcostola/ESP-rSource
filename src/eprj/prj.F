@@ -183,6 +183,7 @@ C for most topics.
       logical browse,confirm,XST,ckpath
       logical unixok,changedit
       logical itisanexemplar  ! passed to newprb to ensure browse mode.
+      integer iundo           ! undo (-1) / redo (1) requested
 
       character dstmp*24,uname*24
       character LTMP*72
@@ -1396,8 +1397,26 @@ C Re-draw the configuration buttons.
 C Use askabout to instantiate the initial help messages (2nd parameter is one).
       call askabout('prj ',1)
 
-C Present opening menu.
+C Present opening menu. Undo/redo of model files (undo / redo buttons,
+C Ctrl+Z / Ctrl+Y) act from this menu; the model is then read again.
+      call undoinit(LCMDFL)
+      call undotop(1)
       CALL EMENU('Model management',ITEMS,MITEM,INO)
+      call undotop(0)
+      call undopending(iundo)
+      if(iundo.ne.0)then
+        call undostep(iundo,outs,ier)
+        call edisp(iuout,outs)
+        if(ier.eq.0)then
+          CALL ERPFREE(IFCFG,ISTAT)   ! read the model again as at start
+          itisanexemplar=.false.
+          confirm=.false.
+          ckpath=.true.
+          call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+        endif
+        ier=0
+        goto 3
+      endif
       IF(INO.EQ.MITEM)THEN
         if(changedit)then
           helptopic='exit_without_save'
