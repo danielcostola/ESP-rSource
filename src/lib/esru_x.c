@@ -9128,6 +9128,20 @@ int		len_title;
  this otherwise place it slightly above the dialogue box.
 */
   if (xb == 0) {
+/* menu area right of the graphics box: a wider menu first tries up to two smaller
+   fonts (if more than a character too wide), a narrower one fills the area so
+   its left edge lines up */
+    if (dbx1_avail == 1) {
+      int avail = xrt_width - 2 - (dbx1.b_right + 4), steps = 0;
+      while (mob_width > avail + f_width && steps < 2 && use_font != 0 && use_font != 4) {
+        use_font--; steps++; winfnt_(&use_font); changed_font = 1;
+        mib_height = (m_lines+1)*(f_height+2);
+        mob_height = mib_height + (5 + (f_height + 8));
+        mib_width = (iw*f_width+2);
+        mob_width = mib_width +20;
+      }
+      if (mob_width < avail) mob_width = avail;
+    }
     xb= xrt_width - (mob_width + 2);  yb = mob_height + 2;
   }
 
