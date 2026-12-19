@@ -875,7 +875,7 @@ C Edit or browse for operations file name.
           LTMP=LPROJ(ICOMP)
         endif
 
-    8   CALL EASKS(LTMP,' ','Zone operations file name?',
+    8   CALL EASKF(LTMP,' ','Zone operations file name?',
      &        72,GFILE,'operations file',IER,nbhelp)
         IF(LTMP(1:2).NE.'  ')THEN
           LPROJ(ICOMP)=LTMP

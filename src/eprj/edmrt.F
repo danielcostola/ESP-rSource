@@ -490,7 +490,7 @@ C List viewfactor contents. Switch to fixed font for text feedback.
 
 C Save viewfactor & sensor file...
         LTMP=LVIEW(ICOMP)
-   48   CALL EASKS(LTMP,' Zone viewfactor file? ',
+   48   CALL EASKF(LTMP,' Zone viewfactor file? ',
      &    ' ',72,VFILE,'viewfactor file',IER,nbhelp)
         IF(IER.NE.0)GOTO 48
         IF(LTMP(1:2).NE.'  ')THEN
