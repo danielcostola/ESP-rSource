@@ -8765,7 +8765,7 @@ C Edit vertex identified by KEYIND.
 C Show the point to be edited on the current wireframe. 42 is
 C a jump back point if user requests a different vertex.
   42    if(MMOD.eq.8)then
-          call wiresymbol(X(IFOC),Y(IFOC),Z(IFOC),1,24)
+          call wiresymbol(X(IFOC),Y(IFOC),Z(IFOC),0,34)  ! red, ring
         endif
 
 C Remind user what other surfaces reference this vertex.
@@ -8846,16 +8846,14 @@ C allow for jump to previous or next.
         iZBFLG(ICOMP)=0
         call warnmod(ICOMP,'str')
 
-C Jump previous or next or return.  Change just edited vertex symbol
-C back to black.  If the user happened to edit a vertex and ask for
-C a jump then the display will not have a chance to re-draw fully
-C so at least draw the vertex in its new location.
+C Jump previous or next or return. Redraw the image (removes the
+C highlight of the vertex just edited and shows its new location).
         if(iclkok.eq.1.and.ifoc.gt.1) then
-          call wiresymbol(X(IFOC),Y(IFOC),Z(IFOC),1,24)
+          if(MMOD.eq.8) call redraw(IER)
           ifoc=ifoc-1
           goto 42
         elseif(iclkok.eq.2.and.ifoc.lt.NZTV(icomp)) then
-          call wiresymbol(X(IFOC),Y(IFOC),Z(IFOC),1,24)
+          if(MMOD.eq.8) call redraw(IER)
           ifoc=ifoc+1
           goto 42
         else
