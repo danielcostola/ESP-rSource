@@ -248,6 +248,14 @@ C Undo/redo of model files: X11 only (esru_x.c).
       return
       end
 
+      subroutine greymenuon
+      return
+      end
+
+      subroutine greymenuoff
+      return
+      end
+
       subroutine pausems(msec)
       return
       end

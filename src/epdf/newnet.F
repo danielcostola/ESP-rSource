@@ -239,7 +239,7 @@ C If newnet is called with mode 'G' skip menu.
 C Change plant network file.
       if (ino.eq.1) then 
         ltmp=LPNF
- 301    CALL EASKS(ltmp,'Plant network definition file?',
+ 301    CALL EASKF(ltmp,'Plant network definition file?',
      &    ' ',72,DPNF,'plant network file',IER,4)
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LPNF=ltmp

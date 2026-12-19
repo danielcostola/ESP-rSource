@@ -49,7 +49,7 @@ C flow network throughout the simulation.
       call gethelptext(helpinsub,helptopic,nbhelp)
       DFILE=' '
       LTMP=LCTLF
-   47 CALL EASKS(LTMP,' Zone/flow/plant control file: ',
+   47 CALL EASKF(LTMP,' Zone/flow/plant control file: ',
      &   ' ',72,DFILE,'control file name',IER,nbhelp)
       IF(LTMP(1:2).NE.'  ')THEN
         LCTLF=LTMP
