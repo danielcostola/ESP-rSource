@@ -3000,6 +3000,48 @@ C Fill common blocks
       RETURN
       END
 
+C ******************* MF320I
+C MVHR inlet-side (320) or outlet-side (330): the fan of that side with
+C the unit's internal losses folded into its curve (input as for 310,
+C air only), plus heat recovery efficiency and electrical efficiency
+C (Wh/m3) of the unit, kept for reference (the AFN does not use them;
+C link to bps/plant by hand if wanted).
+
+      SUBROUTINE MF320I(ICMP,IER)
+#include "building.h"
+#include "net_flow.h"
+#include "net_flow_data.h"
+#include "help.h"
+      COMMON/MFLOWIT/fndegc,imix
+
+      helpinsub='mfprb2'  ! set for subroutine
+      helptopic='flow_cmp_310'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+
+C Fan curve and validity range as for 310 (air).
+      imixs=imix
+      imix=1
+      CALL MF310I(ICMP,IER)
+      imix=imixs
+      ISDCMP(ICMP)=9
+      ISDCNN(ICMP)=0
+
+C Heat recovery efficiency (-) and electrical efficiency (Wh/m3).
+      VAL=SUPCMP(ICMP,8)
+   20 CALL EASKR(VAL,'Heat recovery efficiency of the unit (0-1)?',
+     &  '(reference only, not used by the flow network)',0.,'F',
+     &  1.,'F',0.8,'mvhr efficiency',IER,nbhelp)
+      IF(IER.NE.0) GOTO 20
+      SUPCMP(ICMP,8)=VAL
+      VAL=SUPCMP(ICMP,9)
+   30 CALL EASKR(VAL,'Electrical efficiency of the unit (Wh/m3)?',
+     &  '(reference only, not used by the flow network)',0.,'F',
+     &  5.,'W',0.3,'mvhr elec efficiency',IER,nbhelp)
+      IF(IER.NE.0) GOTO 30
+      SUPCMP(ICMP,9)=VAL
+      RETURN
+      END
+
 C ******************* MF410I 
 C Fluid flow component supplementary data input or check for
 C general flow corrector (ie. valve or damper)

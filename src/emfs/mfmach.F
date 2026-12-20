@@ -258,7 +258,7 @@ C depending on component type.
             CALL MF240C(ICNN,DP,DFDDP)
           ELSE IF(ITCN.EQ.250) THEN
             CALL MF250C(ICNN,DP,DFDDP)
-          ELSE IF(ITCN.EQ.310) THEN
+          ELSE IF(ITCN.EQ.310.OR.ITCN.EQ.320.OR.ITCN.EQ.330) THEN
             CALL MF310C(ICNN,DP,DFDDP)
           ELSE IF(ITCN.EQ.410) THEN
             CALL MF410C(ICNN,DP,DFDDP)
