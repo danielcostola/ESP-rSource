@@ -2886,7 +2886,7 @@ C Volume flow rate lower limit for dP(m) relation.
       VAL=SUPCMP(ICMP,2)
    20 CALL EASKR(VAL,
      &  ' Vol. flow rate lower limit for dP(m) relation (m^3/s) ?',
-     &  '(help for synopsis)',0.001,'F',0.,'-',1.,'vol lower limit',
+     &  '(help for synopsis)',0.,'F',0.,'-',0.,'vol lower limit',
      &  IER,nbhelp)
       IF(IER.NE.0) GOTO 20
       SUPCMP(ICMP,2)=VAL
@@ -2897,6 +2897,11 @@ C Volume flow rate upper limit for dP(m) relation.
      &  ' Vol. flow rate upper limit for dP(m) relation (m^3/s) ?',
      &   0.001,'F',0.,'-',1.,'vol upper limit',IER,nbhelp)
       IF(IER.NE.0) GOTO 30
+      IF(VAL.LE.SUPCMP(ICMP,2))THEN
+        call usrmsg('The upper limit must be above the lower limit.',
+     &    ' ','W')
+        GOTO 30
+      ENDIF
       SUPCMP(ICMP,3)=VAL
 
 C Coefficients or performance curve 
