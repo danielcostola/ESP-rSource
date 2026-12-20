@@ -1404,6 +1404,22 @@ C Type 310 general flow inducer.
         CALL ECLOSE(SUPCMP(ICMP,7),0.0,0.001,close3)
         if(close1.and.close2.and.close3)
      &    call MFERR(ICMP,' all coefficients equal zero',IER)
+      ELSE IF(ITPCMP(ICMP).EQ.320.OR.ITPCMP(ICMP).EQ.330) THEN
+
+C Types 320/330 MVHR inlet-side/outlet-side: as 310 plus heat
+C recovery efficiency and electrical efficiency (Wh/m3), for reference.
+        if(NSDC.NE.9.OR.ISDCNN(ICMP).NE.0)then
+          call MFERR(ICMP,' Number of suppl data items incorrect.',IER)
+          goto 999
+        endif
+        if(IS1.NE.1)
+     &    call MFERR(ICMP,' Fluid type must be 1 (air). ',IER)
+        if(SUPCMP(ICMP,3).LE.SUPCMP(ICMP,2))
+     &    call MFERR(ICMP,' Upper and lower range cross',IER)
+        if(SUPCMP(ICMP,8).LT.0..OR.SUPCMP(ICMP,8).GT.1.)
+     &    call MFERR(ICMP,' Heat recovery efficiency not 0-1.',IER)
+        if(SUPCMP(ICMP,9).LT.0.)
+     &    call MFERR(ICMP,' Electrical efficiency below 0.',IER)
       ELSE IF(ITPCMP(ICMP).EQ.410) THEN
 
 C Type 410 general flow corrector.
@@ -1801,6 +1817,10 @@ C Attributes for each different component type.
           ELSE IF(ITPCMP(ICMP).EQ.310) THEN
             call edisp(itru,
      &  '   With lower & upper vol rate, flow coef a0 - a3')
+          ELSE IF(ITPCMP(ICMP).EQ.320.OR.ITPCMP(ICMP).EQ.330) THEN
+            call edisp(itru,
+     &  '   With lower & upper vol rate, flow coef a0 - a3,')
+            call edisp(itru,'   heat recov eff (-), elec eff (Wh/m3)')
           ELSE IF(ITPCMP(ICMP).EQ.410) THEN
             call edisp(itru,
      &  '   With density, pres dif, lin/log, open & closed vol flow,')
@@ -2328,6 +2348,10 @@ C Make up comment for each component type.
           ELSE IF(ITPCMP(ICMP).EQ.310) THEN
             WRITE(com,'(a)')
      &      '  # Fluid lower & upper vol rate flow coef a0 - a3'
+          ELSE IF(ITPCMP(ICMP).EQ.320.OR.ITPCMP(ICMP).EQ.330) THEN
+            WRITE(com,'(2a)')
+     &      '  # Fluid lower & upper vol rate flow coef a0 - a3',
+     &      ' heat recovery eff elec eff (Wh/m3)'
           ELSE IF(ITPCMP(ICMP).EQ.410) THEN
             WRITE(com,'(2a)')
      &      '  # Fluid density pres dif lin/log open & closed vol flow',

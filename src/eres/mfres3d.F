@@ -188,7 +188,8 @@ C << CONSIDER NWPCMP()  >>
           ELSE IF(ITPCMP(ICMP).EQ.250) THEN
             call symbol_flow_cmp(name,'cd',col,xc,yc,zc) ! Conduit starts in diverg 4 leg
             call pausems(idms)
-          ELSE IF(ITPCMP(ICMP).EQ.310) THEN
+          ELSE IF(ITPCMP(ICMP).EQ.310.OR.ITPCMP(ICMP).EQ.320.OR.
+     &            ITPCMP(ICMP).EQ.330) THEN
             if(.NOT.iswater)then
               call symbol_flow_cmp(name,'bx',col,xc,yc,zc) ! General flow inducer (box)
             else
@@ -715,7 +716,8 @@ C << CONSIDER NWPCMP()  >>
               call symbol_flow_cmp(name,'cd',col,xc,yc,zc) ! Conduit ending in conv 4 leg
             ELSE IF(ITPCMP(ICMP).EQ.250) THEN
               call symbol_flow_cmp(name,'cd',col,xc,yc,zc) ! Conduit starts in diverg 4 leg
-            ELSE IF(ITPCMP(ICMP).EQ.310) THEN
+            ELSE IF(ITPCMP(ICMP).EQ.310.OR.ITPCMP(ICMP).EQ.320.OR.
+     &              ITPCMP(ICMP).EQ.330) THEN
               if(.NOT.iswater)then
                 call symbol_flow_cmp(name,'bx',col,xc,yc,zc) ! General flow inducer (box)
               else

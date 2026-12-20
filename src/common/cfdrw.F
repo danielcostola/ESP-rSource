@@ -2943,6 +2943,10 @@ C Provide a heading string for each different component type.
         ELSE IF(ITPCMP(ICMP).EQ.310) THEN
           call edisp(iuout,
      &  '   Fluid, lower & upper vol rate, flow coef a0 - a3')
+        ELSE IF(ITPCMP(ICMP).EQ.320.OR.ITPCMP(ICMP).EQ.330) THEN
+          call edisp(iuout,
+     &  '   Fluid, lower & upper vol rate, flow coef a0 - a3,')
+          call edisp(iuout,'   heat recovery eff (-), elec eff (Wh/m3)')
         ELSE IF(ITPCMP(ICMP).EQ.410) THEN
           call edisp(iuout,
      &  '   Fluid, density, pres dif, lin/log, open & closed vol flow,')
