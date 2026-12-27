@@ -1,0 +1,10 @@
+*HC_CTL for zone 460
+*Date,Thu May 18 19:08:53 2017
+  1 # number control intervals
+  9 # number of surfaces
+# (South_Wall South_Wall2 East_Wall North_Wall West_Wall Window Window2 Roof Floor)
+  0.00    24.00 # start and end time of interval
+  1 # fixed coefficients calculation control type
+*Doc,User supplied hc values
+ 1.8000,1.8000,1.8000,1.8000,1.8000,4.5000,4.5000,1.7000,3.7000
+ -1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0

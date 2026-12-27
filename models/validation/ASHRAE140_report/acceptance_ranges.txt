@@ -1,0 +1,141 @@
+TF low mass    600            heat             4.36  [4.10, 4.77]  PASS
+TF low mass    600            cool             6.16  [5.32, 6.51]  PASS
+TF low mass    610-600        heat             0.16  [-0.15, 0.30]  PASS
+TF low mass    610-600        cool            -1.93  [-2.17, -0.89]  PASS
+TF low mass    620-600        heat             0.15  [-0.09, 0.46]  PASS
+TF low mass    620-600        cool            -1.92  [-2.21, -1.62]  PASS
+TF low mass    630-620        heat             0.54  [0.01, 0.74]  PASS
+TF low mass    630-620        cool            -1.65  [-1.88, -0.64]  PASS
+TF low mass    640-600        heat            -1.71  [-1.98, -1.46]  PASS
+TF low mass    640-600        cool            -0.27  [-0.56, 0.03]  PASS
+TF low mass    650-600        cool            -1.22  [-1.51, -0.92]  PASS
+TF low mass    660-600        heat            -0.57  [-1.18, -0.05]  PASS
+TF low mass    660-600        cool            -2.94  [-3.27, -2.09]  PASS
+TF low mass    670-600        heat             1.61  [0.77, 2.48]  PASS
+TF low mass    670-600        cool             0.36  [0.13, 0.84]  PASS
+TF low mass    680-600        heat            -2.23  [-2.44, -2.00]  PASS
+TF low mass    680-600        cool             0.37  [-0.12, 0.94]  PASS
+TF low mass    685-600        heat             0.56  [0.33, 0.77]  PASS
+TF low mass    685-600        cool             2.98  [2.58, 3.55]  PASS
+TF low mass    695-685        heat            -2.17  [-2.39, -1.94]  PASS
+TF low mass    695-685        cool             0.02  [-0.55, 0.65]  PASS
+TF high mass   900            heat             1.58  [1.16, 2.27]  PASS
+TF high mass   900            cool             2.49  [2.20, 2.67]  PASS
+TF high mass   900-910        heat            -0.48  [-0.40, -0.17]  FAIL
+TF high mass   900-910        cool             1.20  [0.76, 1.33]  PASS
+TF high mass   920-900        heat             1.71  [1.51, 1.92]  PASS
+TF high mass   920-900        cool             0.33  [0.08, 0.48]  PASS
+TF high mass   930-920        heat             0.98  [0.44, 1.00]  PASS
+TF high mass   930-920        cool            -1.16  [-1.40, -0.34]  PASS
+TF high mass   940-900        heat            -0.57  [-0.81, -0.33]  PASS
+TF high mass   940-900        cool            -0.06  [-0.19, 0.06]  PASS
+TF high mass   950-900        cool            -1.83  [-2.06, -1.47]  PASS
+TF high mass   960-900        heat             1.04  [0.60, 1.48]  PASS
+TF high mass   960-900        cool            -1.54  [-1.76, -1.31]  PASS
+TF high mass   980-900        heat            -1.23  [-1.64, -1.01]  PASS
+TF high mass   980-900        cool             1.29  [0.62, 1.86]  PASS
+TF high mass   985-900        heat             0.70  [0.62, 0.79]  PASS
+TF high mass   985-900        cool             3.77  [3.46, 4.23]  PASS
+TF high mass   995-985        heat            -1.38  [-1.76, -1.14]  PASS
+TF high mass   995-985        cool             0.90  [0.39, 1.31]  PASS
+CE             CE300          total           35212  [33497, 37023]  PASS
+CE             CE310-CE300    total            4180  [2671, 6197]  PASS
+CE             CE320-CE300    total            3799  [2610, 6136]  PASS
+CE             CE330-CE320    total            1196  [-766, 2760]  PASS
+CE             CE330-CE300    total            4995  [3697, 7223]  PASS
+CE             CE340-CE300    total            4899  [3172, 6698]  PASS
+CE             CE330-CE340    total              95  [-1393, 2133]  PASS
+CE             CE350-CE300    total           -3830  [-5354, -1828]  PASS
+CE             CE360-CE300    total           19987  [18084, 21610]  PASS
+CE             CE400-CE300    total           -2879  [-5783, -2179]  PASS
+CE             CE410-CE300    total           -2336  [-5929, -371]  PASS
+CE             CE420-CE300    total           -1634  [-3945, -419]  PASS
+CE             CE430-CE300    total           -2360  [-4762, -1236]  PASS
+CE             CE440-CE300    total           -1486  [-3694, -168]  PASS
+HE             HE210          input           52.63  [49.86, 55.11]  PASS
+HE             HE220-HE210    input           -2.62  [-5.48, -0.23]  PASS
+HE             HE230-HE220    input           -7.65  [-9.10, -3.86]  PASS
+HE             HE210          fans           292.39  [279.55, 308.98]  PASS
+HE             HE220-HE210    fans           -14.54  [-30.21, -0.78]  PASS
+HE             HE230-HE220    fans           192.81  [186.29, 216.78]  PASS
+AE             AE301          heat             3.10  [2.80, 4.20]  PASS
+AE             AE401          heat            10.25  [9.75, 10.77]  PASS
+AE             AE301-AE401    heat            -7.15  [-7.67, -6.16]  PASS
+AE             AE201          heat             8.36  [7.94, 8.78]  PASS
+AE             AE205          tot              1.91  [1.82, 2.01]  PASS
+AE             AE245-AE205    tot              0.29  [0.20, 0.39]  PASS
+AE             AE206          tot              2.71  [2.54, 2.85]  PASS
+AE             AE226-AE206    tot              0.71  [0.55, 0.82]  PASS
+AE             AE305          tot              9.32  [8.77, 9.85]  PASS
+AE             AE305-AE405    tot              5.22  [4.55, 5.75]  PASS
+AE             AE345-AE305    tot              0.30  [-0.15, 0.79]  PASS
+AE             AE345-AE445    tot              5.47  [4.76, 6.01]  PASS
+AE             AE306          tot             14.49  [13.65, 15.08]  PASS
+AE             AE306-AE406    tot              6.14  [5.42, 6.86]  PASS
+AE             AE326-AE306    tot              6.55  [5.68, 7.12]  PASS
+AE             AE326-AE426    tot             12.08  [11.21, 12.65]  PASS
+AE             AE405          tot              4.10  [3.90, 4.31]  PASS
+AE             AE445-AE405    tot              0.06  [-0.15, 0.26]  PASS
+AE             AE406          tot              8.34  [7.81, 8.82]  PASS
+AE             AE426-AE406    tot              0.62  [0.20, 1.02]  PASS
+AE             AE205          sen              1.91  [1.82, 2.01]  PASS
+AE             AE245-AE205    sen              0.29  [0.20, 0.39]  PASS
+AE             AE206          sen              1.71  [1.62, 1.79]  PASS
+AE             AE226-AE206    sen             -0.15  [-0.23, -0.06]  PASS
+AE             AE305          sen              9.32  [8.77, 9.85]  PASS
+AE             AE305-AE405    sen              5.22  [4.55, 5.75]  PASS
+AE             AE345-AE305    sen              0.30  [-0.15, 0.79]  PASS
+AE             AE345-AE445    sen              5.47  [4.76, 6.01]  PASS
+AE             AE306          sen              8.89  [8.30, 9.37]  PASS
+AE             AE306-AE406    sen              5.28  [4.64, 5.73]  PASS
+AE             AE326-AE306    sen             -0.54  [-0.91, -0.01]  PASS
+AE             AE326-AE426    sen              4.80  [4.27, 5.31]  PASS
+AE             AE405          sen              4.10  [3.90, 4.31]  PASS
+AE             AE445-AE405    sen              0.06  [-0.15, 0.26]  PASS
+AE             AE406          sen              3.60  [3.45, 3.82]  PASS
+AE             AE426-AE406    sen             -0.05  [-0.22, 0.14]  PASS
+AE             AE301          reheat1          7.65  [7.23, 8.10]  PASS
+AE             AE401          reheat1          4.50  [4.27, 4.72]  PASS
+AE             AE301-AE401    reheat1          3.15  [2.70, 3.60]  PASS
+AE             AE305          reheat1          2.24  [1.92, 2.46]  PASS
+AE             AE345-AE305    reheat1         -0.01  [-0.11, 0.11]  PASS
+AE             AE306          reheat1          2.26  [1.92, 2.48]  PASS
+AE             AE326-AE306    reheat1         -0.00  [-0.11, 0.11]  PASS
+AE             AE405          reheat1         -0.00  [0.00, 0.00]  PASS
+AE             AE406          reheat1         -0.00  [0.00, 0.00]  PASS
+AE             AE301          reheat2          8.31  [7.77, 8.81]  PASS
+AE             AE401          reheat2          4.88  [4.63, 5.12]  PASS
+AE             AE301-AE401    reheat2          3.43  [2.87, 3.93]  PASS
+AE             AE305          reheat2          2.43  [2.02, 2.71]  PASS
+AE             AE345-AE305    reheat2         -0.01  [-0.12, 0.12]  PASS
+AE             AE306          reheat2          2.46  [2.02, 2.74]  PASS
+AE             AE326-AE306    reheat2         -0.00  [-0.12, 0.12]  PASS
+AE             AE405          reheat2         -0.00  [0.00, 0.00]  PASS
+AE             AE406          reheat2         -0.00  [0.00, 0.00]  PASS
+TF low mass    600            feb1     r 0.999 (min 0.879)  RMSE 0.168 (max 0.419)  PASS
+TF low mass    640            feb1     r 0.999 (min 0.879)  RMSE 0.183 (max 0.656)  PASS
+TF low mass    660            feb1     r 0.999 (min 0.879)  RMSE 0.064 (max 0.309)  PASS
+TF low mass    670            feb1     r 0.999 (min 0.879)  RMSE 0.238 (max 0.788)  PASS
+TF low mass    680            feb1     r 1.000 (min 0.879)  RMSE 0.108 (max 0.399)  PASS
+TF low mass    685            feb1     r 0.999 (min 0.879)  RMSE 0.168 (max 0.464)  PASS
+TF low mass    695            feb1     r 1.000 (min 0.879)  RMSE 0.119 (max 0.207)  PASS
+TF low mass    600            jul14    r 0.999 (min 0.879)  RMSE 0.073 (max 0.192)  PASS
+TF low mass    660            jul14    r 0.998 (min 0.879)  RMSE 0.048 (max 0.170)  PASS
+TF low mass    670            jul14    r 1.000 (min 0.879)  RMSE 0.047 (max 0.302)  PASS
+TF low mass    680            jul14    r 0.999 (min 0.879)  RMSE 0.058 (max 0.210)  PASS
+TF low mass    685            jul14    r 1.000 (min 0.879)  RMSE 0.058 (max 0.322)  PASS
+TF low mass    695            jul14    r 1.000 (min 0.879)  RMSE 0.043 (max 0.200)  PASS
+TF high mass   900            feb1     r 0.997 (min 0.879)  RMSE 0.045 (max 0.372)  PASS
+TF high mass   940            feb1     r 0.992 (min 0.879)  RMSE 0.056 (max 0.430)  PASS
+TF high mass   980            feb1     r 0.999 (min 0.879)  RMSE 0.019 (max 0.297)  PASS
+TF high mass   985            feb1     r 0.996 (min 0.879)  RMSE 0.109 (max 0.417)  PASS
+TF high mass   995            feb1     r 0.997 (min 0.879)  RMSE 0.102 (max 0.294)  PASS
+TF high mass   900            jul14    r 0.997 (min 0.879)  RMSE 0.043 (max 0.097)  PASS
+TF high mass   980            jul14    r 0.997 (min 0.879)  RMSE 0.039 (max 0.099)  PASS
+TF high mass   985            jul14    r 0.993 (min 0.879)  RMSE 0.075 (max 0.205)  PASS
+TF high mass   995            jul14    r 0.996 (min 0.879)  RMSE 0.051 (max 0.247)  PASS
+TF low mass    34/34 (needed 30)  PASS
+TF high mass   27/28 (needed 25)  PASS
+CE             14/14 (needed 12)  PASS
+HE             6/6 (needed 5)  PASS
+AE             54/54 (needed 48)  PASS

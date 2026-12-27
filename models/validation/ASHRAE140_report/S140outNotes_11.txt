@@ -1,0 +1,189 @@
+MODELING NOTES FOR ANSI/ASHRAE STANDARD 140-2023
+Tests: air-side HVAC equipment performance tests (Section 11)
+
+===============================================================================
+A. SOFTWARE INFORMATION
+===============================================================================
+
+1. SOFTWARE VENDOR: Energy Systems Research Unit (ESRU), University of
+   Strathclyde, Glasgow, United Kingdom (open source, GPL)
+
+2. SOFTWARE NAME: ESP-r
+
+3. SOFTWARE VERSION (unique software version identifier): 13.3.18 (development branch, commit 06749a84)
+
+4. OPERATING SYSTEM REQUIREMENTS: Linux (used for these results: Ubuntu,
+   x86-64, gfortran build, double precision)
+
+5. APPROX HARD DISK SPACE REQUIRED FOR INSTALLATION: 0.6 GB
+
+6. MINIMUM RAM REQUIRED FOR SOFTWARE OPERATION: 1 GB
+
+7. MINIMUM DISPLAY MONITOR REQUIREMENTS: none for simulation in text mode
+
+8. OTHER HARDWARE OR SOFTWARE-RELATED REQUIREMENTS: none
+
+===============================================================================
+B. REPORT BLOCK FOR ALTERNATIVE MODELING METHODS
+===============================================================================
+
+NOTE 1 - Air System Model
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    Air flows, coils and fans of the air systems.
+
+1.2 Optional Settings or Modeling Capabilities:
+    Idealized HVAC model.
+    Explicit plant network: ducts, mixing boxes, coils and fans connected in an
+    air network and solved with the zone energy balance.
+
+1.3 Setting or Capability Used:
+    Explicit plant network.
+
+
+NOTE 2 - Coil Control
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Coil duty needed to hold the specified zone and supply air temperatures.
+
+2.2 Optional Settings or Modeling Capabilities:
+    Feedback control of the coil heat flux during the simulation.
+    Fixed coil heat flux.
+
+2.3 Setting or Capability Used:
+    Fixed coil heat flux. The flux of each coil was found by repeating the
+    simulation until the specified temperatures were met in the steady state
+    (Section 11.2.1.1.6.3 permits adjusting the set point for each case).
+
+
+NOTE 3 - Outputs that are Not Direct Program Outputs
+-------------------------------------------------------------------------------
+3.1 Describe the Effect Being Simulated:
+    Quantities of the output form that ESP-r does not report directly.
+
+3.2 Optional Settings or Modeling Capabilities:
+    ESP-r reports temperature, air flow and moisture flow at each component.
+
+3.3 Setting or Capability Used:
+    Calculated with a script (scripts/ae_extract.py) from the last hour:
+    humidity ratio = moisture flow / dry air flow; specific volume (L/kg) =
+    0.287042 (T + 273.15) (1 + 1.607858 W) / 101.325 x 1000; enthalpy (J/g) =
+    1.006 T + W (2501 + 1.86 T); coil loads = air flow x enthalpy difference
+    between coil inlet and outlet, with the sensible part at constant humidity
+    ratio; coil outlet relative humidity from temperature and humidity ratio,
+    limited to 100 %. Zone loads are the specified loads, entered as inputs.
+
+===============================================================================
+C. REPORT BLOCK FOR EQUIVALENT MODELING METHODS
+===============================================================================
+
+NOTE 1 - Zone Loads
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    Specified sensible and latent zone loads.
+
+1.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    11.2.2.1.4 and the related sections of the other cases
+
+1.3 Equivalent Input(s) Used:
+    Adiabatic zones without solar radiation or infiltration. The specified
+    loads are constant convective gains (negative for heating loads) and latent
+    gains.
+
+1.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    With no other heat flow in the zone, the load on the system equals the
+    specified load.
+
+
+NOTE 2 - Economizer Operation with Full Outdoor Air
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Economizer fully open, with no return air in the supply.
+
+2.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    Sections of Cases AE226, AE245, AE326, AE345, AE426 and AE445
+
+2.3 Equivalent Input(s) Used:
+    Outdoor air fraction of 99.9 %. The return fan is not in the path of the
+    supply air.
+
+2.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    The mixing component needs a flow in each of its inlets. At 0.1 % return
+    air the mixed air differs from outdoor air by less than 0.01 K.
+
+
+NOTE 3 - Fan Heat
+-------------------------------------------------------------------------------
+3.1 Describe the Effect Being Simulated:
+    Heat added to the air by supply and return fans.
+
+3.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    11.2.2.1.1 and the related sections of the other cases
+
+3.3 Equivalent Input(s) Used:
+    Fan power as calculated from the specified pressure rise, efficiency and
+    flow, added to the air in the supply fan component and, for the return fan,
+    in a heating component.
+
+3.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    All fan heat goes to the air stream, as specified.
+
+===============================================================================
+D. REPORT BLOCK FOR USE OF NON-SPECIFIED INPUTS
+===============================================================================
+
+NONE
+
+===============================================================================
+E. REPORT BLOCK FOR OMITTED TEST CASES AND RESULTS
+===============================================================================
+
+NOTE 1 - Fan-Coil Cases and Cases without Acceptance Range
+-------------------------------------------------------------------------------
+1.1 List the Case(s) where Results Were Omitted, and which Results Were Omitted for the Case(s):
+    AE101, AE103, AE104, AE203, AE204, AE303, AE304, AE403 and AE404: all
+    results.
+
+1.2 Explanation for Omitting the Test Case(s) Results:
+    Not modelled. These cases have no acceptance range in Annex A3.
+
+
+NOTE 2 - Return Fan States
+-------------------------------------------------------------------------------
+2.1 List the Case(s) where Results Were Omitted, and which Results Were Omitted for the Case(s):
+    AE226, AE245, AE326, AE345, AE401, AE426 and AE445: return fan inlet (rfi)
+    and outlet (rfo) states.
+
+2.2 Explanation for Omitting the Test Case(s) Results:
+    In these cases the air leaving through the return fan does not reach the
+    supply air. Its flow is not represented in the model, so there is no result
+    to report.
+
+===============================================================================
+F. REPORT BLOCK FOR CHANGES TO SOURCE CODE FOR THE PURPOSE OF RUNNING THE
+   TESTS, WHERE SUCH CHANGES ARE NOT AVAILABLE IN PUBLICLY RELEASED VERSIONS
+   OF THE SOFTWARE
+===============================================================================
+
+NOTE 1 - Condensation in the Flux-Controlled Cooling Coil
+-------------------------------------------------------------------------------
+1.1 List the Change(s) to the Source Code:
+    The condensation term of the plant cooling coil with flux control is now
+    solved implicitly, which removed an oscillation of the outlet state.
+
+1.2 List the Test Case(s) Relevant to the Change(s) in the Source Code:
+    Cases with a wet coil: AE206, AE226, AE306, AE326, AE406 and AE426.
+
+1.3 Explanation of Why the Change is Not Included in the Publicly Released Version of the Software:
+    The change was made after public release 13.3.18. It is in the public
+    development branch and is planned for the next release.
+
+===============================================================================
+G. REPORT BLOCK FOR ANOMALOUS RESULTS
+===============================================================================
+
+NONE
+
+===============================================================================
+<END OF DOCUMENT>
+===============================================================================
