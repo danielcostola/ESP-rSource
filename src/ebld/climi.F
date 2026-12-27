@@ -431,6 +431,10 @@ C Call climate interpolation routine.
      &               HF,TWBF,HEXTF,GEXTF)
       ENDIF
 
+C CI TEST ONLY (do not merge): outdoor air temperature raised by 5 K so
+C that the homologation tests must fail.
+      TF=TF+5.0
+
 C Assign flow climate variables.
       QFLWP=QFP
       QFLWF=QFF
