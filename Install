@@ -1160,6 +1160,9 @@ case $xLibs in
   noX) ULIBS="$ULIBS -lnoxesru";;
 esac
 
+# dlopen (esru_x.c) is a library of its own before glibc 2.34 (Ubuntu 20.04, 21.04).
+if [ "$platform" = linux ]; then ULIBS="$ULIBS -ldl"; fi
+
 # Append XML output libraries (libxml2 and libstdc++) to ULIBS if required. 
 case $xml_support in
   yes)
