@@ -1,7 +1,11 @@
 #!/bin/bash
 # ESP-r homologation tests (used by .circleci/config.yml, also runnable by hand).
 # Usage: tester/ci_tests.sh [ESP-r install folder, default /opt/esp-r] [log folder]
-# 1. Validation: prj runs every item of validation/stds_list (BESTEST, CEN).
+#        tester/ci_tests.sh ashrae140 [ESP-r install folder] [log folder]
+# The first form runs tests 1 to 4; the second only the ASHRAE 140-2023 tests
+# (needs python3; a separate CI job, in parallel). They replace the 1995
+# BESTEST cases, which stay available in prj.
+# 1. Validation: prj runs the CEN tests of validation/stds_list.
 #    Passes if the number of results inside their ranges is not below MIN_INSIDE.
 # 2. Exemplars: every model in training/exemplars is simulated for 1 day
 #    (first preset, end date set to the start date) on a copy of training/.
@@ -14,9 +18,11 @@
 #    tutorials in prj. Passes if every documented key and option is found.
 # Exit status 0 only if all pass.
 
-MIN_INSIDE=341    # results inside range on 2026-12-13 (dev); raise it when results improve
+MIN_INSIDE=60    # CEN results inside range on 2026-12-27 (dev); raise it when results improve
+MIN_ASHRAE=113    # same for ASHRAE 140-2023 (of 114; outside: 900-910 annual heating)
 TIMEOUT=600       # seconds per exemplar
 
+SET=main; [ "$1" = ashrae140 ] && { SET=ashrae140; shift; }
 ESP=${1:-/opt/esp-r}
 LOG=${2:-$PWD/ci_logs}
 export PATH="$ESP/bin:$PATH"
@@ -27,10 +33,19 @@ fail=0
 say() { echo "$1" | tee -a "$LOG/summary.txt"; }
 : > "$LOG/summary.txt"
 
-# ---- 1. validation standards (prj: self testing > BESTEST > all models > report to file)
+# ---- ASHRAE 140-2023 (on its own)
+if [ $SET = ashrae140 ]; then
+  python3 "$ESP/validation/ASHRAE140_report/scripts/run_tests.py" all -m $MIN_ASHRAE -o "$LOG/ashrae140_report.txt"
+  rc=$?
+  if [ -s "$LOG/ashrae140_report.txt" ]; then grep -E 'needed|FAIL|^PASS' "$LOG/ashrae140_report.txt" > "$LOG/summary.txt"
+  else say "FAIL ASHRAE 140-2023: the tests did not finish"; fi
+  exit $rc
+fi
+
+# ---- 1. validation standards (prj: self testing > BESTEST > CEN group > all its tests > report to file)
 echo "== Validation standards ($ESP/validation/stds_list)"
 rm -f /tmp/Stand_tests.txt
-printf 'c\nb\n*\na\n\n-\n-\n-\n' | prj -mode text > "$LOG/validation_prj.log" 2>&1
+printf 'c\nb\ng\n*\n-\na\n\n-\n-\n-\n-\n' | prj -mode text > "$LOG/validation_prj.log" 2>&1
 if [ -s /tmp/Stand_tests.txt ]; then
   cp /tmp/Stand_tests.txt "$LOG/validation_report.txt"
   inside=$(grep -c ' inside ' "$LOG/validation_report.txt")

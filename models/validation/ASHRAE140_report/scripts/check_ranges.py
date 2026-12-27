@@ -2,9 +2,9 @@
 """check_ranges.py <tf.json> <ce.json> <ae.json> [Addendum a text]
 Compare the ESP-r results with the acceptance ranges of ASHRAE 140-2023 Annex A3 (annual and
 steady-state ranges as narrowed by Addendum c). With the text of Addendum a (not supplied here:
-ASHRAE copyright) the hourly curves of Feb 1 and Jul 14 are checked too."""
+ASHRAE copyright) the hourly curves of Feb 1 and Jul 14 are checked too. "-" = not run."""
 import json, math, re, sys
-TF, CE, AE = (json.load(open(f)) for f in sys.argv[1:4])
+TF, CE, AE = (json.load(open(f)) if f != '-' else None for f in sys.argv[1:4])
 F = {('600', None): (4.1, 4.77, 5.32, 6.51), ('610', '600'): (-0.15, 0.30, -2.17, -0.89), ('620', '600'): (-0.09, 0.46, -2.21, -1.62),
      ('630', '620'): (0.01, 0.74, -1.88, -0.64), ('640', '600'): (-1.98, -1.46, -0.56, 0.03), ('650', '600'): (None, None, -1.51, -0.92),
      ('660', '600'): (-1.18, -0.05, -3.27, -2.09), ('670', '600'): (0.77, 2.48, 0.13, 0.84), ('680', '600'): (-2.44, -2.0, -0.12, 0.94),
@@ -34,17 +34,17 @@ n = {}
 def line(g, name, q, v, lo, hi, nd, need=None):
     ok = lo - 1e-9 <= round(v, nd) <= hi + 1e-9; a = n.setdefault(g, [0, 0]); a[0] += ok; a[1] += 1
     print('%-14s %-14s %-8s %12.*f  [%.*f, %.*f]  %s' % (g, name, q, nd, v, nd, lo, nd, hi, 'PASS' if ok else 'FAIL'))
-for (c, b), r in F.items():
+for (c, b), r in F.items() if TF else ():
     for i, k in enumerate(('heat', 'cool')):
         if r[2 * i] is not None: line('TF low mass' if c[0] == '6' else 'TF high mass', c + ('-' + b if b else ''), k, TF[c][k] - (TF[b][k] if b else 0), r[2 * i], r[2 * i + 1], 2)
-for g, k, c, b, lo, hi in E:
+for g, k, c, b, lo, hi in E if CE else ():
     v = lambda x: CE[x]['sums'][0] if g == 'CE' else CE[x][k]
     line(g, c + ('-' + b if b else ''), 'total' if g == 'CE' else k, v(c) - (v(b) if b else 0), lo, hi, 0 if g == 'CE' else 2)
 Q = dict(H='heat', P='heat', T='tot', S='sen', Z1='reheat1', Z2='reheat2')
-for q, L in T.items():
+for q, L in T.items() if AE else ():
     for name, lo, hi in L:
         a, _, b = name.partition('-'); line('AE', name, Q[q], AE[a][Q[q]] - (AE[b][Q[q]] if b else 0) + 0., lo, hi, 2)
-if len(sys.argv) > 4:
+if TF and len(sys.argv) > 4:
     L = open(sys.argv[4]).read().splitlines(); num = lambda s: [float(x.replace('–', '-')) for x in re.findall(r'[–-]?\d+\.\d+', s)]
     def rows(t):
         i = next(k for k, l in enumerate(L) if re.search(t, l)); R = []

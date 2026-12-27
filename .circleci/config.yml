@@ -1,4 +1,6 @@
-# ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
+# ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh; the
+# ASHRAE 140-2023 cases run in a second job, in parallel. If a job fails and a
+# GITHUB_TOKEN project variable is set, the summary is posted on the PR.
 # Runs only for a pull request from "dev" into "homologation", before it is
 # merged (result shown on the PR).
 # Release: for a pull request from "homologation" into "master", build the
@@ -14,6 +16,10 @@ orbs:
 
 jobs:
   homologation:
+    parameters:
+      set:   # tests to run: empty = all but ASHRAE 140; ashrae140
+        type: string
+        default: ""
     docker:
       - image: ubuntu:24.04
     resource_class: large
@@ -26,7 +32,7 @@ jobs:
           command: |
             apt-get update -qq
             apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
-              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm > /dev/null
+              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm python3 gh > /dev/null
       - checkout
       - run:
           name: Build ESP-r
@@ -42,15 +48,29 @@ jobs:
             echo "Build FAILED. Last lines of build.log:"; tail -25 build.log
             echo "First compiler errors:"; grep -n -i -m10 'error' build.log || true
       - run:
-          name: Tests (validation standards, exemplars 1 day)
+          name: Tests (CEN, exemplars, menus and documentation; or ASHRAE 140-2023)
           no_output_timeout: 60m
-          command: tester/ci_tests.sh /opt/esp-r ci_logs
+          command: tester/ci_tests.sh << parameters.set >> /opt/esp-r ci_logs
       - run:
           name: Summary
           when: always
           command: |
             if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
             else echo "Tests did not run (see the build step)."; fi
+      - run:
+          name: Comment on the pull request (if failed; skipped without GITHUB_TOKEN)
+          when: on_fail
+          command: |
+            [ -n "$GITHUB_TOKEN" ] || { echo "No GITHUB_TOKEN project variable: skipped."; exit 0; }
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            pr=$(gh api "repos/$repo/commits/$CIRCLE_SHA1/pulls" \
+              --jq '[.[] | select(.state == "open" and .base.ref == "homologation")][0].number // empty')
+            [ -n "$pr" ] || { echo "No open pull request for $CIRCLE_SHA1."; exit 0; }
+            { echo "CircleCI: **$CIRCLE_JOB** failed ([log]($CIRCLE_BUILD_URL))."; echo; echo '```'
+              if [ -f ci_logs/summary.txt ]; then head -40 ci_logs/summary.txt
+              else echo "Build failed:"; grep -i -m10 'error' build.log || tail -10 build.log; fi
+              echo '```'; } > comment.md
+            gh pr comment "$pr" --repo "$repo" --body-file comment.md
       - store_artifacts:
           path: ci_logs
       - store_artifacts:
@@ -186,6 +206,9 @@ workflows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
       - homologation
+      - homologation:
+          name: ashrae140
+          set: ashrae140
   windows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:

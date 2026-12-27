@@ -20,7 +20,17 @@ not run for the equipment sections; they are listed in block E of the notes.
 The forms are ASHRAE's own files from the Standard 140-2023 accompanying material,
 filled with ESP-r results.
 
-## Repeat
+## Run the tests
+
+From prj: self testing > ASHRAE 140-2023. Or, with the ESP-r programs on PATH:
+
+    python3 scripts/run_tests.py all          # or fabric, equipment, airside
+
+It runs the 82 cases on a copy of the models and compares them with the acceptance
+ranges, except the hourly curves of Addendum a (113 of 114 results inside). CI runs it
+on every pull request into homologation (tester/ci_tests.sh ashrae140).
+
+## Repeat the package
 
 Run the models as described in their README files, then, from this folder
 (F, Q, A = run folders of ASHRAE140_fabric, _equipment, _airside):

@@ -14766,12 +14766,34 @@ Casual gains can be specified with various units:'
 'There are a number of test suites that can be run:'
 ' a) an analytical solution of transient conduction within'
 '    multi-layer constructions,'
-' b) BESTEST (ASHRAE 140 and CEN/ISO standards),
+' b) BESTEST (1995 cases of ASHRAE 140) and CEN/ISO standards,'
 ' c) self test using two versions of ESP-r against a suite of'
 '    models (similar to the tester.pl script).'
 ' d) exemplar-test checks exemplar models distributed with'
 '    ESP-r to see if they still support assessments and also'
 '    to check if changes in source code have an impact.'
+' e) ASHRAE 140-2023 (fabric, equipment and air-side tests),'
+' f) CIBSE TM33 software tests.'
+*enditem
+
+*item mvalid ashrae140-2023
+'Runs the ASHRAE 140-2023 cases on a copy of the models and compares'
+'the results with the acceptance ranges of the standard (Annex A3).'
+'The standard asks for 90% of the results of each group in range.'
+'  '
+'Fabric takes a few minutes and equipment about 10 minutes. Python 3'
+'is needed. The models, the reporting forms and the notes are in the'
+'validation folders ASHRAE140_fabric, _equipment, _airside, _report.'
+*enditem
+
+*item mvalid cibse-tm33
+'Runs the CIBSE TM33 (2006) software tests on a copy of the models and'
+'compares the results with the TM33 reference values. Python 3 is'
+'needed. TM33 was withdrawn: the tests are kept for reference.'
+'  '
+'G7, G8 and G10 have results outside the tolerance for known reasons,'
+'explained in validation/CIBSE_TM33/README.md. G9 is the only test of'
+'air flow networks in these suites.'
 *enditem
 
 *item mvalid selftest-overview
