@@ -6,6 +6,7 @@ Build-Depends: debhelper-compat (= 13),
                gfortran,
                libx11-dev,
                libxft-dev,
+               libxrender-dev,
                libxml2-dev,
                libxslt1-dev,
                libsqlite3-dev

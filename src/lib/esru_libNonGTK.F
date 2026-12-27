@@ -816,6 +816,12 @@ C A folder was chosen: put the current name in it and ask again.
      &          WORD144,'W')
               GOTO 20
             endif
+C The name may have been typed in the browser.
+            call chkfname(WORD144,fnmsg,fnok)
+            if(.not.fnok)then
+              call notifydismiss(fnmsg)
+              GOTO 20
+            endif
             FILEN=WORD144(1:lnblnk(WORD144))
             call usrmsg(' ',' ','-')  ! clear lower display
             RETURN

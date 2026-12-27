@@ -44,6 +44,8 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <libgen.h>
+#include <limits.h>
+#include <X11/extensions/Xrender.h>
 #include <time.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -345,6 +347,14 @@ const char *x_fib_recent_file(const char *appname) {
 #include <X11/Xutil.h>
 #include <X11/keysym.h>
 #include <X11/Xos.h>
+#include <X11/Xft/Xft.h>
+
+/* style of the interface (esru_x.c) */
+int ui_px(int n);
+unsigned long ui_colour(int k);
+const char *ui_font(void);
+void ui_round(Display *d, Drawable w, GC g, int x, int y, int wd, int h, int r,
+  unsigned long edge, unsigned long fill, unsigned long out);
 
 #ifndef MIN
 #define MIN(A,B) ( (A) < (B) ? (A) : (B) )
@@ -357,7 +367,6 @@ const char *x_fib_recent_file(const char *appname) {
 static Window   _fib_win = 0;
 static GC       _fib_gc = 0;
 static XColor   _c_gray0, _c_gray1, _c_gray2, _c_gray3, _c_gray4, _c_gray5, _c_gray6;
-static Font     _fibfont = 0;
 static Pixmap   _pixbuffer = None;
 
 static int      _fib_width  = 100;
@@ -446,33 +455,39 @@ static int            _pathparts = 0;
 static int            _placecnt = 0;
 
 static int            _pick_dir = 0;   /* 1: choose a folder */
+static char           _name[256] = ""; /* file name field, position of its cursor and start of its box */
+static int            _name_c = 0;
+static int            _name_x = 0;
+static FibButton     _btn_enter;       /* open a folder when choosing one */
 static FibButton     _btn_ok;
 static FibButton     _btn_cancel;
 static FibButton     _btn_filter;
 /* static FibButton     _btn_places;
 static FibButton     _btn_hidden; */
-static FibButton    *_btns[] = {&_btn_filter, &_btn_cancel, &_btn_ok};
+static FibButton    *_btns[] = {&_btn_filter, &_btn_cancel, &_btn_enter, &_btn_ok};
 /* static FibButton    *_btns[] = {&_btn_places, &_btn_filter, &_btn_hidden, &_btn_cancel, &_btn_ok}; */
 
 static int (*_fib_filter_function)(const char *filename);
 
 /* hardcoded layout */
-#define DSEP 6 // px; horiz space beween elements, also l+r margin for file-list
-#define PSEP 4 // px; horiz space beween paths
+#define DSEP ui_px (6) // px; horiz space beween elements, also l+r margin for file-list
+#define PSEP ui_px (4) // px; horiz space beween paths
 #define FILECOLUMN (17 * _fib_dir_indent) //px;  min width of file-column
-#define LISTTOP 2.7 //em;  top of the file-browser list
-#define LISTBOT 4.75 //em;  bottom of the file-browers list
+#define LISTTOP 3.1 //em;  top of the file-browser list
+#define LISTBOT 7.4 //em;  bottom of the file-browers list
+#define NAMETOP (_fib_height - (int) (3.9 * _fib_font_vsep)) //px; top of the name field
+#define NAMEH (_fib_font_height + ui_px (6)) //px
 #define BTNBTMMARGIN 0.75 //em;  height/margin of the button row
-#define BTNPADDING 2 // px - only used for open/cancel buttons
-#define SCROLLBARW (3 + (_fib_spc_norm&~1)) //px; - should be SCROLLBARW = (N * 2 + 3)
-#define SCROLLBOXH 10 //px; arrow box top+bottom
+#define BTNPADDING ui_px (3) // px - only used for open/cancel buttons
+#define SCROLLBARW ui_px (12) //px; - should be SCROLLBARW = (N * 2 + 3)
+#define SCROLLBOXH ui_px (10) //px; arrow box top+bottom
 #define PLACESW _fib_place_width //px;
 #define PLACESWMAX (15 *_fib_spc_norm) //px;
-#define PATHBTNTOP _fib_font_vsep //px; offset by (_fib_font_ascent);
-#define FAREAMRGB 3 //px; base L+R margin
+#define PATHBTNTOP (_fib_font_vsep + ui_px (4)) //px; offset by (_fib_font_ascent);
+#define FAREAMRGB ui_px (9) //px; base L+R margin
 #define FAREAMRGR (FAREAMRGB + 1) //px; right margin of file-area + 1 (line width)
 #define FAREAMRGL (FAREAMRGB) //px; left margin of file-area
-#define TEXTSEP 4 //px;
+#define TEXTSEP ui_px (6) //px;
 #define FAREATEXTL (FAREAMRGL + TEXTSEP) //px; filename text-left FAREAMRGL + TEXTSEP
 #define SORTBTNOFF -10 //px;
 
@@ -483,36 +498,46 @@ static int (*_fib_filter_function)(const char *filename);
 #define DRAW_OUTLINE
 #define DOUBLE_BUFFER
 
-static int query_font_geometry (Display *dpy, GC gc, const char *txt, int *w, int *h, int *a, int *d) {
-  XCharStruct text_structure;
-  int font_direction, font_ascent, font_descent;
-  XFontStruct *fontinfo = XQueryFont (dpy, XGContextFromGC (gc));
+static XftFont *_xf = NULL;
 
-  if (!fontinfo) { return -1; }
-  XTextExtents (fontinfo, txt, strlen (txt), &font_direction, &font_ascent, &font_descent, &text_structure);
-  if (w) *w = XTextWidth (fontinfo, txt, strlen (txt));
-  if (h) *h = text_structure.ascent + text_structure.descent;
-  if (a) *a = text_structure.ascent;
-  if (d) *d = text_structure.descent;
-  XFreeFontInfo (NULL, fontinfo, 1);
+static int query_font_geometry (Display *dpy, GC gc, const char *txt, int *w, int *h, int *a, int *d) {
+  XGlyphInfo e;
+  (void) gc;
+  if (!_xf) { return -1; }
+  XftTextExtents8 (dpy, _xf, (const FcChar8 *) txt, strlen (txt), &e);
+  if (w) *w = e.xOff;
+  if (h) *h = _xf->ascent + _xf->descent;
+  if (a) *a = _xf->ascent;
+  if (d) *d = _xf->descent;
   return 0;
 }
 
-static void VDrawRectangle (Display *dpy, Drawable d, GC gc, int x, int y, unsigned int w, unsigned int h) {
-  const unsigned long blackColor = BlackPixel (dpy, DefaultScreen (dpy));
-#ifdef DRAW_OUTLINE
-  XSetForeground (dpy, gc, _c_gray5.pixel);
-  XDrawLine (dpy, d, gc, x + 1, y + h, x + w, y + h);
-  XDrawLine (dpy, d, gc, x + w, y + 1, x + w, y + h);
-
-  XSetForeground (dpy, gc, blackColor);
-  XDrawLine (dpy, d, gc, x + 1, y, x + w, y);
-  XDrawLine (dpy, d, gc, x, y + 1, x, y + h);
-#else
-  XSetForeground (dpy, _fib_gc, blackColor);
-  XDrawRectangle (dpy, d, gc, x, y, w, h);
-#endif
+/* Text in the colour of the GC, inside clp if given. */
+static void fib_str (Display *dpy, Drawable win, GC gc, int x, int y, const char *s, int n, XRectangle *clp) {
+  static XftColor c;
+  XGCValues v;
+  XftDraw *dw = XftDrawCreate (dpy, win, DefaultVisual (dpy, DefaultScreen (dpy)), DefaultColormap (dpy, DefaultScreen (dpy)));
+  if (!dw) return;
+  XGetGCValues (dpy, gc, GCForeground, &v);
+  if (c.color.alpha == 0 || c.pixel != v.foreground) {
+    XColor q;
+    q.pixel = c.pixel = v.foreground;
+    XQueryColor (dpy, DefaultColormap (dpy, DefaultScreen (dpy)), &q);
+    c.color.red = q.red;  c.color.green = q.green;  c.color.blue = q.blue;  c.color.alpha = 0xffff;
+  }
+  if (clp) XftDrawSetClipRectangles (dw, 0, 0, clp, 1);
+  XftDrawString8 (dw, &c, _xf, x, y, (const FcChar8 *) s, n);
+  XftDrawDestroy (dw);
 }
+
+/* Folder: a tab and a body. */
+static void fib_folder (Display *dpy, Drawable win, GC gc, int x, int y) {
+  int w = ui_px (10), h = ui_px (7);
+  XFillRectangle (dpy, win, gc, x, y - h - ui_px (2), w / 2, ui_px (2));
+  XFillRectangle (dpy, win, gc, x, y - h, w, h);
+}
+
+static void fib_name_draw (Display *dpy, Drawable win);
 
 static void fib_expose (Display *dpy, Window realwin) {
   int i;
@@ -578,7 +603,7 @@ static void fib_expose (Display *dpy, Window realwin) {
     } else {
       XSetForeground (dpy, _fib_gc, blackColor);
     }
-    XDrawString (dpy, win, _fib_gc, ppx, PATHBTNTOP, "<", 1);
+    fib_str (dpy, win, _fib_gc, ppx, PATHBTNTOP, "<", 1, NULL);
     ppx += _pathbtn[0].xw + PSEP;
     if (i == _pathparts) --i;
   }
@@ -586,19 +611,11 @@ static void fib_expose (Display *dpy, Window realwin) {
   _view_p = i;
 
   while (i < _pathparts) {
-    if (i == _hov_p) {
-      XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-    } else {
-      XSetForeground (dpy, _fib_gc, _c_gray2.pixel);
-    }
-    XFillRectangle (dpy, win, _fib_gc,
-        ppx + 1, PATHBTNTOP - _fib_font_ascent,
-        _pathbtn[i].xw - 1, _fib_font_height);
-    VDrawRectangle (dpy, win, _fib_gc,
-        ppx, PATHBTNTOP - _fib_font_ascent,
-        _pathbtn[i].xw, _fib_font_height);
-    XDrawString (dpy, win, _fib_gc, ppx + 1 + BTNPADDING, PATHBTNTOP,
-        _pathbtn[i].name, strlen (_pathbtn[i].name));
+    ui_round (dpy, win, _fib_gc, ppx, PATHBTNTOP - _fib_font_ascent - 1, _pathbtn[i].xw, _fib_font_height + 2,
+        ui_px (5), ui_colour (1), (i == _hov_p) ? ui_colour (3) : whiteColor, _c_gray1.pixel);
+    XSetForeground (dpy, _fib_gc, blackColor);
+    fib_str (dpy, win, _fib_gc, ppx + 1 + BTNPADDING, PATHBTNTOP,
+        _pathbtn[i].name, strlen (_pathbtn[i].name), NULL);
     _pathbtn[i].x0 = ppx; // current position
     ppx += _pathbtn[i].xw + PSEP;
     ++i;
@@ -633,30 +650,24 @@ static void fib_expose (Display *dpy, Window realwin) {
     _scrl_f = fstop;
   }
 
-  // list header
-  XSetForeground (dpy, _fib_gc, _c_gray3.pixel);
-  XFillRectangle (dpy, win, _fib_gc, FAREAMRGL, ltop - _fib_font_vsep, fsel_width, _fib_font_vsep);
+  // list header and files in one box, line under the header
+  ui_round (dpy, win, _fib_gc, FAREAMRGL, ltop - _fib_font_vsep - ui_px (4), _fib_width - FAREAMRGL - FAREAMRGR,
+      fsel_height + _fib_font_vsep + ui_px (8), ui_px (6), ui_colour (1), whiteColor, _c_gray1.pixel);
 
-  // draw background of file list
-  XSetForeground (dpy, _fib_gc, _c_gray2.pixel);
-  XFillRectangle (dpy, win, _fib_gc, FAREAMRGL, ltop, fsel_width, fsel_height);
-
-#ifdef DRAW_OUTLINE
-  VDrawRectangle (dpy, win, _fib_gc, FAREAMRGL, ltop - _fib_font_vsep -1, _fib_width - FAREAMRGL - FAREAMRGR, fsel_height + _fib_font_vsep + 1);
-#endif
-
+  XSetForeground (dpy, _fib_gc, ui_colour (1));
+  XDrawLine (dpy, win, _fib_gc, FAREAMRGL + 1, ltop - 1, _fib_width - FAREAMRGR - 2, ltop - 1);
   switch (_hov_h) {
     case 1:
       XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-      XFillRectangle (dpy, win, _fib_gc, t_x + _fib_dir_indent - TEXTSEP + 1, ltop - _fib_font_vsep, t_t - t_x - _fib_dir_indent - 1, _fib_font_vsep);
+      XFillRectangle (dpy, win, _fib_gc, t_x + _fib_dir_indent - TEXTSEP + 1, ltop - _fib_font_vsep, t_t - t_x - _fib_dir_indent - 1, _fib_font_vsep - 1);
       break;
     case 2:
       XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-      XFillRectangle (dpy, win, _fib_gc, t_t - TEXTSEP + 1, ltop - _fib_font_vsep, _fib_font_size_width + TEXTSEP - 1, _fib_font_vsep);
+      XFillRectangle (dpy, win, _fib_gc, t_t - TEXTSEP + 1, ltop - _fib_font_vsep, _fib_font_size_width + TEXTSEP - 1, _fib_font_vsep - 1);
       break;
     case 3:
       XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-      XFillRectangle (dpy, win, _fib_gc, t_s - TEXTSEP + 1, ltop - _fib_font_vsep, TEXTSEP + TEXTSEP + _fib_font_time_width - 1, _fib_font_vsep);
+      XFillRectangle (dpy, win, _fib_gc, t_s - TEXTSEP + 1, ltop - _fib_font_vsep, _fib_font_time_width + TEXTSEP - 1, _fib_font_vsep - 1);
       break;
     default:
       break;
@@ -699,56 +710,18 @@ static void fib_expose (Display *dpy, Window realwin) {
       break;
   }
 
-#if 0 // bottom header bottom border
-  XSetForeground (dpy, _fib_gc, _c_gray5.pixel);
-  XSetLineAttributes (dpy, _fib_gc, 1, LineOnOffDash, CapButt, JoinMiter);
-  XDrawLine (dpy, win, _fib_gc,
-      FAREAMRGL + 1, ltop,
-      FAREAMRGL + fsel_width, ltop);
-  XSetLineAttributes (dpy, _fib_gc, 1, LineSolid, CapButt, JoinMiter);
-#endif
-
-  XSetForeground (dpy, _fib_gc, _c_gray4.pixel);
-  XDrawLine (dpy, win, _fib_gc,
-      t_x + _fib_dir_indent - TEXTSEP, ltop - _fib_font_vsep + 3,
-      t_x + _fib_dir_indent - TEXTSEP, ltop - 3);
-
-  XSetForeground (dpy, _fib_gc, blackColor);
-  XDrawString (dpy, win, _fib_gc, t_x + _fib_dir_indent, ttop, "Name", 4);
+  XSetForeground (dpy, _fib_gc, ui_colour (5));
+  fib_str (dpy, win, _fib_gc, t_x + _fib_dir_indent, ttop, "Name", 4, NULL);
 
   if (_columns & 1) {
-    XSetForeground (dpy, _fib_gc, _c_gray4.pixel);
-    XDrawLine (dpy, win, _fib_gc,
-        t_t - TEXTSEP, ltop - _fib_font_vsep + 3,
-        t_t - TEXTSEP, ltop - 3);
-    XSetForeground (dpy, _fib_gc, blackColor);
-    XDrawString (dpy, win, _fib_gc, t_t, ttop, "Size", 4);
+    fib_str (dpy, win, _fib_gc, t_t, ttop, "Size", 4, NULL);
   }
 
   if (_columns & 2) {
-    XSetForeground (dpy, _fib_gc, _c_gray4.pixel);
-    XDrawLine (dpy, win, _fib_gc,
-        t_s - TEXTSEP, ltop - _fib_font_vsep + 3,
-        t_s - TEXTSEP, ltop - 3);
-    XSetForeground (dpy, _fib_gc, blackColor);
     if (_pathparts > 0)
-      XDrawString (dpy, win, _fib_gc, t_s, ttop, "Last Modified", 13);
+      fib_str (dpy, win, _fib_gc, t_s, ttop, "Last modified", 13, NULL);
     else
-      XDrawString (dpy, win, _fib_gc, t_s, ttop, "Last Used", 9);
-  }
-
-  // scrollbar sep
-  if (llen < _dircount) {
-    const int sx0 = _fib_width - SCROLLBARW - FAREAMRGR;
-    XSetForeground (dpy, _fib_gc, _c_gray4.pixel);
-    XDrawLine (dpy, win, _fib_gc,
-        sx0 - 1, ltop - _fib_font_vsep,
-#ifdef DRAW_OUTLINE
-        sx0 - 1, ltop + fsel_height
-#else
-        sx0 - 1, ltop - 1
-#endif
-        );
+      fib_str (dpy, win, _fib_gc, t_s, ttop, "Last used", 9, NULL);
   }
 
   // clip area for file-name
@@ -763,31 +736,32 @@ static void fib_expose (Display *dpy, Window realwin) {
 
     XSetForeground (dpy, _fib_gc, blackColor);
     if (_dirlist[j].flags & 2) {
-      XSetForeground (dpy, _fib_gc, blackColor);
-      XFillRectangle (dpy, win, _fib_gc,
-          FAREAMRGL, t_y - _fib_font_ascent, fsel_width, _fib_font_height);
+      ui_round (dpy, win, _fib_gc, FAREAMRGL + ui_px (3), t_y - _fib_font_ascent, fsel_width - ui_px (6),
+          _fib_font_height, ui_px (4), ui_colour (2), ui_colour (2), whiteColor);
       XSetForeground (dpy, _fib_gc, whiteColor);
     }
     if (_hov_f == j && !(_dirlist[j].flags & 2)) {
+      ui_round (dpy, win, _fib_gc, FAREAMRGL + ui_px (3), t_y - _fib_font_ascent, fsel_width - ui_px (6),
+          _fib_font_height, ui_px (4), ui_colour (3), ui_colour (3), whiteColor);
       XSetForeground (dpy, _fib_gc, blackColor);
     }
     if (_dirlist[j].flags & 4) {
-      XDrawString (dpy, win, _fib_gc, t_x, t_y, "\\", 1);
+      if (!(_dirlist[j].flags & 2)) XSetForeground (dpy, _fib_gc, ui_colour (4));
+      fib_folder (dpy, win, _fib_gc, t_x + ui_px (2), t_y);
+      XSetForeground (dpy, _fib_gc, (_dirlist[j].flags & 2) ? whiteColor : blackColor);
     }
-    XSetClipRectangles (dpy, _fib_gc, 0, 0, &clp, 1, Unsorted);
-    XDrawString (dpy, win, _fib_gc,
+    fib_str (dpy, win, _fib_gc,
         t_x + _fib_dir_indent, t_y,
-        _dirlist[j].name, strlen (_dirlist[j].name));
-    XSetClipMask (dpy, _fib_gc, None);
+        _dirlist[j].name, strlen (_dirlist[j].name), &clp);
 
     if (_columns & 1) // right-aligned 'size'
-      XDrawString (dpy, win, _fib_gc,
+      fib_str (dpy, win, _fib_gc,
           t_s - TEXTSEP - 2 - _dirlist[j].ssizew, t_y,
-          _dirlist[j].strsize, strlen (_dirlist[j].strsize));
+          _dirlist[j].strsize, strlen (_dirlist[j].strsize), NULL);
     if (_columns & 2)
-      XDrawString (dpy, win, _fib_gc,
+      fib_str (dpy, win, _fib_gc,
           t_s, t_y,
-          _dirlist[j].strtime, strlen (_dirlist[j].strtime));
+          _dirlist[j].strtime, strlen (_dirlist[j].strtime), NULL);
   }
 
   // scrollbar
@@ -804,37 +778,15 @@ static void fib_expose (Display *dpy, Window realwin) {
     _scrl_y1 = _scrl_y0 + sy1;
 
     assert (fstop + llen <= _dircount);
-    // scroll-bar background
-    XSetForeground (dpy, _fib_gc, _c_gray3.pixel);
-    XFillRectangle (dpy, win, _fib_gc, sx0, stop, SCROLLBARW, fsel_height + _fib_font_vsep);
-
-    // scroller
-    if (_hov_s == 0) {
-      XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-    } else {
-      XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
-    }
-    XFillRectangle (dpy, win, _fib_gc, sx0 + 1, stop + SCROLLBOXH + sy0, SCROLLBARW - 2, sy1);
-
-    int scrw = (SCROLLBARW -3) / 2;
-    // arrows top and bottom
-    if (_hov_s == 1) {
-      XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-    } else {
-      XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
-    }
-    XPoint ptst[4] = { {sx0 + 1, stop + 8}, {scrw, -7}, {scrw, 7}, {-2 * scrw, 0}};
+    // scroller, arrows top and bottom
+    ui_round (dpy, win, _fib_gc, sx0 + ui_px (3), _scrl_y0, SCROLLBARW - ui_px (6), sy1, ui_px (3),
+        ui_colour (4), ui_colour (4), whiteColor);
+    const int scrw = ui_px (3), xm = sx0 + SCROLLBARW / 2, yt = stop + SCROLLBOXH / 2, yb = ltop + fsel_height - SCROLLBOXH / 2;
+    XSetForeground (dpy, _fib_gc, ui_colour (4));
+    XPoint ptst[3] = { {xm - scrw, yt + scrw / 2}, {scrw, -scrw}, {scrw, scrw}};
     XFillPolygon (dpy, win, _fib_gc, ptst, 3, Convex, CoordModePrevious);
-    XDrawLines (dpy, win, _fib_gc, ptst, 4, CoordModePrevious);
-
-    if (_hov_s == 2) {
-      XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-    } else {
-      XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
-    }
-    XPoint ptsb[4] = { {sx0 + 1, ltop + fsel_height - 9}, {2*scrw, 0}, {-scrw, 7}, {-scrw, -7}};
+    XPoint ptsb[3] = { {xm - scrw, yb - scrw / 2}, {scrw, scrw}, {scrw, -scrw}};
     XFillPolygon (dpy, win, _fib_gc, ptsb, 3, Convex, CoordModePrevious);
-    XDrawLines (dpy, win, _fib_gc, ptsb, 4, CoordModePrevious);
   } else {
     _scrl_y0 = _scrl_y1 = -1;
   }
@@ -892,6 +844,8 @@ static void fib_expose (Display *dpy, Window realwin) {
     } 
   } */
 
+  fib_name_draw (dpy, win);
+
   // Bottom Buttons
   const int numb = sizeof(_btns) / sizeof(FibButton*);
   int xtra = _fib_width - _btn_span;
@@ -905,44 +859,21 @@ static void fib_expose (Display *dpy, Window realwin) {
     if (_btns[i]->flags & 4) {
       // checkbutton
       const int cby0 = bbase - cbox + 1 + BTNPADDING;
-      if (i == _hov_b) {
-        XSetForeground (dpy, _fib_gc, _c_gray4.pixel);
-      } else {
-        XSetForeground (dpy, _fib_gc, blackColor);
-      }
-      XDrawRectangle (dpy, win, _fib_gc,
-          bx, cby0 - 1, cbox + 1, cbox + 1);
-
-      if (i == _hov_b) {
-        XSetForeground (dpy, _fib_gc, _c_gray5.pixel);
-      } else {
-        XSetForeground (dpy, _fib_gc, blackColor);
-      }
-      XDrawString (dpy, win, _fib_gc, BTNPADDING + bx + _fib_font_ascent, 1 + bbase + BTNPADDING,
-          _btns[i]->text, strlen (_btns[i]->text));
-
-      if (i == _hov_b) {
-        XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-      } else {
-        if (_btns[i]->flags & 2) {
-          XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
-        } else {
-          XSetForeground (dpy, _fib_gc, _c_gray2.pixel);
-        }
-      }
-      XFillRectangle (dpy, win, _fib_gc,
-          bx+1, cby0, cbox, cbox);
+      XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
+      XFillRectangle (dpy, win, _fib_gc, bx, cby0 - 2, _btns[i]->xw + 2 * BTNPADDING, cbox + ui_px (6));
+      XSetForeground (dpy, _fib_gc, blackColor);
+      fib_str (dpy, win, _fib_gc, BTNPADDING + bx + _fib_font_ascent, 1 + bbase + BTNPADDING,
+          _btns[i]->text, strlen (_btns[i]->text), NULL);
 
       if (_btns[i]->flags & 2) {
-        XSetLineAttributes (dpy, _fib_gc, cblw, LineSolid, CapRound, JoinMiter);
-        XSetForeground (dpy, _fib_gc, _c_gray6.pixel);
-        XDrawLine (dpy, win, _fib_gc,
-            bx + 2, cby0 + 1,
-            bx + cbox - 1, cby0 + cbox - 2);
-        XDrawLine (dpy, win, _fib_gc,
-            bx + cbox - 1, cby0 + 1,
-            bx + 2, cby0 + cbox - 2);
+        ui_round (dpy, win, _fib_gc, bx, cby0 - 1, cbox + 2, cbox + 2, ui_px (3), ui_colour (2), ui_colour (2), _c_gray1.pixel);
+        XSetLineAttributes (dpy, _fib_gc, cblw, LineSolid, CapRound, JoinRound);
+        XSetForeground (dpy, _fib_gc, whiteColor);
+        XDrawLine (dpy, win, _fib_gc, bx + cbox / 4, cby0 + cbox / 2, bx + cbox * 2 / 5, cby0 + cbox * 3 / 4);
+        XDrawLine (dpy, win, _fib_gc, bx + cbox * 2 / 5, cby0 + cbox * 3 / 4, bx + cbox * 4 / 5, cby0 + cbox / 4);
         XSetLineAttributes (dpy, _fib_gc, 1, LineSolid, CapButt, JoinMiter);
+      } else {
+        ui_round (dpy, win, _fib_gc, bx, cby0 - 1, cbox + 2, cbox + 2, ui_px (3), ui_colour (4), whiteColor, _c_gray1.pixel);
       }
     } else {
       if (xtra > 0) {
@@ -953,24 +884,19 @@ static void fib_expose (Display *dpy, Window realwin) {
 
       uint8_t can_hover = 1; // special case
       if (_btns[i] == &_btn_ok) {
-        if (!_pick_dir && (_fsel < 0 || _fsel >= _dircount)) {
+        if (!_pick_dir && !_name[0] && (_fsel < 0 || _fsel >= _dircount)) {
           can_hover = 0;
         }
       }
+      if (_btns[i] == &_btn_enter && (_fsel < 0 || _fsel >= _dircount)) can_hover = 0;
 
-      if (can_hover && i == _hov_b) {
-        XSetForeground (dpy, _fib_gc, _c_gray0.pixel);
-      } else {
-        XSetForeground (dpy, _fib_gc, _c_gray2.pixel);
-      }
-      XFillRectangle (dpy, win, _fib_gc,
-          bx + 1, bbase - _fib_font_ascent,
-          _btn_w - 1, _fib_font_height + BTNPADDING + BTNPADDING);
-      VDrawRectangle (dpy, win, _fib_gc,
-          bx, bbase - _fib_font_ascent,
-          _btn_w, _fib_font_height + BTNPADDING + BTNPADDING);
-      XDrawString (dpy, win, _fib_gc, bx + (_btn_w - _btns[i]->tw) * .5, 1 + bbase + BTNPADDING,
-          _btns[i]->text, strlen (_btns[i]->text));
+      { int blue = (_btns[i] == &_btn_ok && can_hover);     /* Enter opens or selects */
+        ui_round (dpy, win, _fib_gc, bx, bbase - _fib_font_ascent - BTNPADDING, _btn_w,
+            _fib_font_height + 3 * BTNPADDING, ui_px (6), blue ? ui_colour (2) : ui_colour (1),
+            blue ? ui_colour (2) : (can_hover && i == _hov_b) ? ui_colour (3) : whiteColor, _c_gray1.pixel);
+        XSetForeground (dpy, _fib_gc, blue ? whiteColor : can_hover ? blackColor : ui_colour (5)); }
+      fib_str (dpy, win, _fib_gc, bx + (_btn_w - _btns[i]->tw) * .5, bbase + BTNPADDING / 2,
+          _btns[i]->text, strlen (_btns[i]->text), NULL);
     }
     _btns[i]->x0 = bx;
     bx += _btns[i]->xw + DSEP;
@@ -1123,6 +1049,10 @@ static void fib_select (Display *dpy, int item) {
   _fsel = item;
   if (_fsel >= 0 && _fsel < _dircount) {
     _dirlist[_fsel].flags |= 2;
+    if (!(_dirlist[_fsel].flags & 4)) {
+      strcpy (_name, _dirlist[_fsel].name);
+      _name_c = strlen (_name);
+    }
     const int llen = (_fib_height - LISTBOT * _fib_font_vsep) / _fib_font_vsep;
     if (_fsel < _scrl_f) {
       _scrl_f = _fsel;
@@ -1158,10 +1088,7 @@ static void fib_pre_opendir (Display *dpy) {
 }
 
 static void fib_post_opendir (Display *dpy, const char *sel) {
-  if (_dircount > 0)
-    _fsel = 0; // select first
-  else
-    _fsel = -1;
+  _fsel = -1;
   fib_resort (sel);
 
   if (_dircount > 0 && _fsel >= 0) {
@@ -1174,10 +1101,9 @@ static void fib_post_opendir (Display *dpy, const char *sel) {
 static int fib_dirlistadd (Display *dpy, const int i, const char* path, const char *name, time_t mtime) {
   char tp[1024];
   struct stat fs;
-/*   if (!_fib_hidden_fn && name[0] == '.') return -1; */
   if (!strcmp (name, ".")) return -1;
   if (!strcmp (name, "..")) return -1;
-  if (_pick_dir && name[0] == '.') return -1;   /* no hidden folders */
+  if (_fib_filter_fn && name[0] == '.') return -1;   /* hidden: only with all files */
   strcpy (tp, path);
   strcat (tp, name);
   if (access (tp, R_OK)) {
@@ -1216,7 +1142,7 @@ static int fib_openrecent (Display *dpy, const char *sel) {
   unsigned int j;
   assert (_recentcnt > 0);
   fib_pre_opendir (dpy);
-  query_font_geometry (dpy, _fib_gc, "Last Used", &_fib_font_time_width, NULL, NULL, NULL);
+  query_font_geometry (dpy, _fib_gc, "Last used", &_fib_font_time_width, NULL, NULL, NULL);
   _dirlist = (FibFileEntry*) calloc (_recentcnt, sizeof(FibFileEntry));
   _dircount = _recentcnt;
   for (j = 0, i = 0; j < _recentcnt; ++j) {
@@ -1255,7 +1181,7 @@ static int fib_opendir (Display *dpy, const char* path, const char *sel) {
 
   fib_pre_opendir (dpy);
 
-  query_font_geometry (dpy, _fib_gc, "Last Modified", &_fib_font_time_width, NULL, NULL, NULL);
+  query_font_geometry (dpy, _fib_gc, "Last modified", &_fib_font_time_width, NULL, NULL, NULL);
   DIR *dir = opendir (path);
   if (!dir) {
     strcpy (_cur_path, "/");
@@ -1350,6 +1276,82 @@ static void cb_open (Display *dpy) {
   }
   if (_fsel >= 0 && _fsel < _dircount) {
     fib_open (dpy, _fsel);
+  } else if (_name[0]) {   /* the name typed, of a file or of a folder to show */
+    struct stat fs;
+    char tp[1300];
+    snprintf (tp, sizeof(tp), "%s%s", _name[0] == '/' ? "" : _cur_path, _name);
+    if (!stat (tp, &fs) && S_ISDIR (fs.st_mode)) {
+      char rp[PATH_MAX];
+      if (realpath (tp, rp) && strlen (rp) < sizeof(_cur_path) - 2) {
+        _name[0] = '\0';
+        _name_c = 0;
+        fib_opendir (dpy, rp, NULL);
+      }
+    } else if (strlen (tp) < sizeof(_rv_open)) {
+      strcpy (_rv_open, tp);
+      _status = 1;
+    }
+  }
+}
+
+static void cb_enter (Display *dpy) {
+  if (_fsel >= 0 && _fsel < _dircount) fib_open (dpy, _fsel);
+}
+
+/* Keys of the name field: 1 if used. */
+static int fib_name_key (Display *dpy, KeySym key, const char *b, int nb) {
+  int n = strlen (_name), i;
+  if (_pick_dir) return 0;
+  if (key == XK_Left) { if (_name_c > 0) _name_c--; }
+  else if (key == XK_Right) { if (_name_c < n) _name_c++; }
+  else if (key == XK_Home) _name_c = 0;
+  else if (key == XK_End) _name_c = n;
+  else {
+    if (key == XK_BackSpace) { if (_name_c > 0) { memmove (_name + _name_c - 1, _name + _name_c, n - _name_c + 1); _name_c--; } }
+    else if (key == XK_Delete) { if (_name_c < n) memmove (_name + _name_c, _name + _name_c + 1, n - _name_c); }
+    else {
+      if (nb < 1 || (unsigned char) b[0] < 32 || b[0] == 127) return 0;
+      for (i = 0; i < nb && n < (int) sizeof(_name) - 1; i++, n++) {
+        memmove (_name + _name_c + 1, _name + _name_c, n - _name_c + 1);
+        _name[_name_c++] = b[i];
+      }
+    }
+    if (_fsel >= 0 && _fsel < _dircount) _dirlist[_fsel].flags &= ~2;   /* the name typed is used */
+    _fsel = -1;
+  }
+  fib_expose (dpy, _fib_win);
+  return 1;
+}
+
+/* Name field, or the folder that will be returned. */
+static void fib_name_draw (Display *dpy, Drawable win) {
+  char t[1300];
+  const char *lab = _pick_dir ? "Folder" : "File name";
+  int lw = 0, w = 0, k = 0, y = NAMETOP, x, bw;
+  int base = y + (NAMEH - _xf->ascent - _xf->descent) / 2 + _xf->ascent;
+  if (_pick_dir) snprintf (t, sizeof(t), "%s%s", _cur_path, (_fsel >= 0 && _fsel < _dircount) ? _dirlist[_fsel].name : "");
+  else strcpy (t, _name);
+  query_font_geometry (dpy, _fib_gc, lab, &lw, NULL, NULL, NULL);
+  x = _name_x = FAREAMRGL + lw + ui_px (8);
+  bw = _fib_width - FAREAMRGR - x;
+  XSetForeground (dpy, _fib_gc, _c_gray1.pixel);
+  XFillRectangle (dpy, win, _fib_gc, 0, y, _fib_width, NAMEH + 1);
+  XSetForeground (dpy, _fib_gc, BlackPixel (dpy, DefaultScreen (dpy)));
+  fib_str (dpy, win, _fib_gc, FAREAMRGL, base, lab, strlen (lab), NULL);
+  ui_round (dpy, win, _fib_gc, x, y, bw, NAMEH, ui_px (5), ui_colour (_pick_dir ? 1 : 2),
+      _pick_dir ? _c_gray1.pixel : WhitePixel (dpy, DefaultScreen (dpy)), _c_gray1.pixel);
+  XSetForeground (dpy, _fib_gc, BlackPixel (dpy, DefaultScreen (dpy)));
+  /* show the end of a long name */
+  while (query_font_geometry (dpy, _fib_gc, t + k, &w, NULL, NULL, NULL) == 0 && w > bw - ui_px (14) && t[k] && (_pick_dir || k < _name_c)) k++;
+  { XRectangle clp = {x + 1, y, bw - 2, NAMEH};
+    fib_str (dpy, win, _fib_gc, x + ui_px (6), base, t + k, strlen (t + k), &clp); }
+  if (!_pick_dir) {
+    char c = t[_name_c];
+    t[_name_c] = '\0'; w = 0;
+    if (_name_c > k) query_font_geometry (dpy, _fib_gc, t + k, &w, NULL, NULL, NULL);
+    t[_name_c] = c;
+    XSetForeground (dpy, _fib_gc, BlackPixel (dpy, DefaultScreen (dpy)));
+    XFillRectangle (dpy, win, _fib_gc, x + ui_px (6) + w, y + ui_px (4), 1, NAMEH - ui_px (8));
   }
 }
 
@@ -1885,12 +1887,6 @@ static void populate_places (Display *dpy) {
   }
 }
 
-static uint8_t font_err = 0;
-static int x_error_handler (Display *d, XErrorEvent *e) {
-  font_err = 1;
-  return 0;
-}
-
 int x_fib_show (Display *dpy, Window parent, int x, int y) {
   if (_fib_win) {
     XSetInputFocus (dpy, _fib_win, RevertToParent, CurrentTime);
@@ -1901,32 +1897,10 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
   _rv_open[0] = '\0';
 
   Colormap colormap = DefaultColormap (dpy, DefaultScreen (dpy));
-  _c_gray1.flags= DoRed | DoGreen | DoBlue;
-/*   _c_gray0.red = _c_gray0.green = _c_gray0.blue = 61710; // 95% hover prelight
-  _c_gray1.red = _c_gray1.green = _c_gray1.blue = 60416; // 93% window bg, scrollbar-fg
-  _c_gray2.red = _c_gray2.green = _c_gray2.blue = 54016; // 83% button & list bg
-  _c_gray3.red = _c_gray3.green = _c_gray3.blue = 48640; // 75% heading + scrollbar-bg
-  _c_gray4.red = _c_gray4.green = _c_gray4.blue = 26112; // 40% prelight text, sep lines
-  _c_gray5.red = _c_gray5.green = _c_gray5.blue = 12800; // 20% 3D border
-  _c_gray6.red = _c_gray6.green = _c_gray6.blue =  6400; // 10% checkbox cross, sort triangles */
-
-  _c_gray0.red = _c_gray0.green = _c_gray0.blue = 61710; // 95% hover prelight
-  _c_gray1.red = _c_gray1.green = _c_gray1.blue = 60416; // 93% window bg, scrollbar-fg
-  _c_gray2.red = _c_gray2.green = _c_gray2.blue = 65535; // 83% button & list bg      WHITE
-  _c_gray3.red = _c_gray3.green = _c_gray3.blue = 54016; // 75% heading + scrollbar-bg    LIGHT gray
-  _c_gray4.red = _c_gray4.green = _c_gray4.blue = 26112; // 40% prelight text, sep lines
-  _c_gray5.red = _c_gray5.green = _c_gray5.blue = 12800; // 20% 3D border
-  _c_gray6.red = _c_gray6.green = _c_gray6.blue =  6400; // 10% checkbox cross, sort triangles  
-   
-  
-
-  if (!XAllocColor (dpy, colormap, &_c_gray0)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray1)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray2)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray3)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray4)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray5)) return -1;
-  if (!XAllocColor (dpy, colormap, &_c_gray6)) return -1;
+  { XColor *c[7] = {&_c_gray0, &_c_gray1, &_c_gray2, &_c_gray3, &_c_gray4, &_c_gray5, &_c_gray6};
+    unsigned long p[7] = {ui_colour (3), ui_colour (0), WhitePixel (dpy, DefaultScreen (dpy)), ui_colour (1),
+      ui_colour (5), ui_colour (1), ui_colour (4)};   /* hover, background, list, header, grey text, border, sort */
+    for (int k = 0; k < 7; k++) { c[k]->pixel = p[k]; XQueryColor (dpy, colormap, c[k]); } }
 
   XSetWindowAttributes attr;
   memset (&attr, 0, sizeof(XSetWindowAttributes));
@@ -1958,32 +1932,9 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
   const char dl[1] = {1};
   XSetDashes (dpy, _fib_gc, 0, dl, 1);
 
-  int (*handler)(Display *, XErrorEvent *) = XSetErrorHandler (&x_error_handler);
+  _xf = XftFontOpenName (dpy, DefaultScreen (dpy), ui_font ());
 
-#define _XTESTFONT(FN) \
-    { \
-        font_err = 0; \
-        _fibfont = XLoadFont(dpy, FN); \
-        if (_fibfont == 0) { \
-            font_err = 1; \
-        } else { \
-            XSetFont(dpy, _fib_gc, _fibfont); \
-            XSync(dpy, False); \
-        } \
-    }
-
-  font_err = 1;
-/* this does not work as it should, and a proper solution would require xft and susbstantial changes in the code*/     
-    if (getenv ("XJFONT")) _XTESTFONT (getenv ("XJFONT"));
-  if (font_err) _XTESTFONT ("DejaVu Sans Mono-7:medium");
-  if (font_err) _XTESTFONT ("-*-vegfrdana-medium-r-normal-*-12-*-*-*-*-*-*-*");    
-  if (font_err) _XTESTFONT ("-misc-fixed-medium-r-normal-*-13-*-*-*-*-*-*-*");
-  if (font_err) _XTESTFONT ("-misc-fixed-medium-r-normal-*-12-*-*-*-*-*-*-*");
-
-  XSync (dpy, False);
-  XSetErrorHandler (handler);
-
-  if (_fib_font_height == 0) { // 1st time only
+  {
     query_font_geometry (dpy, _fib_gc, "D ", &_fib_dir_indent, NULL, NULL, NULL);
     query_font_geometry (dpy, _fib_gc, "_", &_fib_spc_norm, NULL, NULL, NULL);
     if (query_font_geometry (dpy, _fib_gc, "|0Yy", NULL, &_fib_font_height, &_fib_font_ascent, NULL)) {
@@ -1992,8 +1943,9 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
       _fib_win = 0;
       return -1;
     }
-    _fib_font_height += 3;
-    _fib_font_ascent += 2;
+    _fib_font_height += ui_px (4);
+    _fib_font_ascent += ui_px (2);
+    if (_fib_dir_indent < ui_px (18)) _fib_dir_indent = ui_px (18);
     _fib_font_vsep = _fib_font_height + 2;
   }
 
@@ -2001,12 +1953,15 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
 
   strcpy (_btn_ok.text,     _pick_dir ? "Select" : "Open");
   strcpy (_btn_cancel.text, "Cancel");
-  strcpy (_btn_filter.text, "List All Files");
+  strcpy (_btn_enter.text,  "Open");
+  strcpy (_btn_filter.text, "List all files");
 /*   strcpy (_btn_places.text, "Show Places");
   strcpy (_btn_hidden.text, "Show Hidden"); */
 
   _btn_ok.callback     = &cb_open;
   _btn_cancel.callback = &cb_cancel;
+  _btn_enter.callback  = &cb_enter;
+  _btn_enter.flags = _pick_dir ? 0 : 8;
   _btn_filter.callback = &cb_filter;
 /*   _btn_places.callback = &cb_places;
   _btn_hidden.callback = &cb_hidden; */
@@ -2048,10 +2003,13 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
 
   sync_button_states () ;
 
-  _fib_height = _fib_font_vsep * (15.8);
-  _fib_width  = MAX (_btn_span, 440);
+  _fib_height = _fib_font_vsep * (26.4);
+  if (_fib_height > DisplayHeight (dpy, DefaultScreen (dpy)) - ui_px (80)) _fib_height = DisplayHeight (dpy, DefaultScreen (dpy)) - ui_px (80);
+  _fib_width  = MAX (_btn_span, ui_px (460));
 
-  XResizeWindow (dpy, _fib_win, _fib_width, _fib_height);
+  x = MAX (0, MIN (x, DisplayWidth (dpy, DefaultScreen (dpy)) - _fib_width - 4));
+  y = MAX (0, MIN (y, DisplayHeight (dpy, DefaultScreen (dpy)) - _fib_height - 4));
+  XMoveResizeWindow (dpy, _fib_win, x, y, _fib_width, _fib_height);
 
   XTextProperty x_wname, x_iname;
   XSizeHints hints;
@@ -2059,7 +2017,7 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
 
   hints.flags = PSize | PMinSize;
   hints.min_width = _btn_span;
-  hints.min_height = 8 * _fib_font_vsep;
+  hints.min_height = 11 * _fib_font_vsep;
 
   char *w_name = & _fib_cfg_title[0];
 
@@ -2102,8 +2060,8 @@ void x_fib_close (Display *dpy) {
   _dirlist = NULL;
   free (_pathbtn);
   _pathbtn = NULL;
-  if (_fibfont != None) XUnloadFont (dpy, _fibfont);
-  _fibfont = None;
+  if (_xf) XftFontClose (dpy, _xf);
+  _xf = NULL;
   free (_placelist);
   _placelist = NULL;
   _dircount = 0;
@@ -2111,14 +2069,6 @@ void x_fib_close (Display *dpy) {
   _placecnt = 0;
   if (_pixbuffer != None) XFreePixmap (dpy, _pixbuffer);
   _pixbuffer = None;
-  Colormap colormap = DefaultColormap (dpy, DefaultScreen (dpy));
-  XFreeColors (dpy, colormap, &_c_gray0.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray1.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray2.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray3.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray4.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray5.pixel, 1, 0);
-  XFreeColors (dpy, colormap, &_c_gray6.pixel, 1, 0);
   _recentlock = 0;
 }
 
@@ -2180,82 +2130,59 @@ int x_fib_handle_events (Display *dpy, XEvent *event) {
         KeySym key;
         char buf[100];
         static XComposeStatus stat;
-        static int up_counter = 0;  // Counters to track how many times up or down keys are pressed
-        static int down_counter = 0;        
-        static int left_counter = 0;   // Counter to track left arrow presses
-        static int right_counter = 0;  // Counter to track right arrow presses  
-        static int page_up_counter = 0;  // Counter to track page up presses
-        static int page_down_counter = 0; // Counter to track page down presses        
-        XLookupString (&event->xkey, buf, sizeof(buf), &key, &stat);
+        int nb = XLookupString (&event->xkey, buf, sizeof(buf), &key, &stat);
+        if (fib_name_key (dpy, key, buf, nb)) break;
         switch (key) {
           case XK_Escape:
             _status = -1;
             break;
           case XK_Up:
-            if (up_counter % 2 == 0) {  // Only move every second key press
-              if (_fsel > 0) {
-                fib_select(dpy, _fsel - 1);
-              }
+            if (_fsel > 0) {
+              fib_select(dpy, _fsel - 1);
             }
-            up_counter++;          
             break;
           case XK_Down:
-            if (down_counter % 2 == 0) {  // Only move every second key press
-              if (_fsel < _dircount - 1) {
-                fib_select(dpy, _fsel + 1);
-              }
+            if (_fsel < _dircount - 1) {
+              fib_select(dpy, _fsel + 1);
             }
-            down_counter++;
             break;
           case XK_Page_Up:
-            if (page_up_counter % 2 == 0) {  // Only move every second key press
-              if (_fsel > 0) {
-                int llen = (_fib_height - LISTBOT * _fib_font_vsep) / _fib_font_vsep;
-                if (llen < 1) llen = 1; else --llen;
-                int fs = MAX(0, _fsel - llen);
-                fib_select(dpy, fs);
-              }
+            if (_fsel > 0) {
+              int llen = (_fib_height - LISTBOT * _fib_font_vsep) / _fib_font_vsep;
+              if (llen < 1) llen = 1; else --llen;
+              int fs = MAX(0, _fsel - llen);
+              fib_select(dpy, fs);
             }
-            page_up_counter++;
             break;
 
           case XK_Page_Down:
-            if (page_down_counter % 2 == 0) {  // Only move every second key press
-              if (_fsel < _dircount) {
-                int llen = (_fib_height - LISTBOT * _fib_font_vsep) / _fib_font_vsep;
-                if (llen < 1) llen = 1; else --llen;
-                int fs = MIN(_dircount - 1, _fsel + llen);
-                fib_select(dpy, fs);
-              }
+            if (_fsel < _dircount) {
+              int llen = (_fib_height - LISTBOT * _fib_font_vsep) / _fib_font_vsep;
+              if (llen < 1) llen = 1; else --llen;
+              int fs = MIN(_dircount - 1, _fsel + llen);
+              fib_select(dpy, fs);
             }
-            page_down_counter++;
             break;
           case XK_Left:
-            if (left_counter % 2 == 0) {  // Only move every second key press
-              if (_pathparts > 1) {
-                int i = 0;
-                char path[1024] = "/";
-                while (++i < _pathparts - 1) {
-                  strcat(path, _pathbtn[i].name);
-                  strcat(path, "/");
-                }
-                char *sel = strdup(_pathbtn[_pathparts - 1].name);
-                fib_opendir(dpy, path, sel);
-                free(sel);
+            if (_pathparts > 1) {
+              int i = 0;
+              char path[1024] = "/";
+              while (++i < _pathparts - 1) {
+                strcat(path, _pathbtn[i].name);
+                strcat(path, "/");
               }
+              char *sel = strdup(_pathbtn[_pathparts - 1].name);
+              fib_opendir(dpy, path, sel);
+              free(sel);
             }
-            left_counter++;
             break;
 
           case XK_Right:
-            if (right_counter % 2 == 0) {  // Only move every second key press
-              if (_fsel >= 0 && _fsel < _dircount) {
-                if (_dirlist[_fsel].flags & 4) {
-                  fib_open(dpy, _fsel);
-                }
+            if (_fsel >= 0 && _fsel < _dircount) {
+              if (_dirlist[_fsel].flags & 4) {
+                fib_open(dpy, _fsel);
               }
             }
-            right_counter++;
             break;
           case XK_Return:
             if (_pick_dir && _fsel >= 0 && _fsel < _dircount) fib_open (dpy, _fsel);
@@ -2405,10 +2332,12 @@ static int fib_filter_filetype(const char *name) {
 
 /* Extension filter for xbrowsefile_ (empty = all files). */
 static char browse_ext[16] = "";
+extern void ui_browse_done(void);     /* esru_x.c */
 extern char esp_browse_hint[16];   /* esru_util.c, setbrowseext_ */
 static int fib_filter_ext(const char *name) {
     const int len = strlen(name), le = strlen(browse_ext);
     if (_pick_dir) return 0;     /* folders only */
+    if (!_fib_filter_fn) return 1;
     if (le == 0) return 1;
     return (len > le && !strcasecmp(&name[len - le], browse_ext));
 }
@@ -2421,7 +2350,7 @@ static int fib_filter_ext(const char *name) {
 void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
   Display *dpy;
   int i, n = 0, st = 0;
-  char title[48], dir[256];
+  char title[48];
   struct stat fs;
   for (i = 0; i < lext && n < 15; i++) if (ext[i] != ' ') browse_ext[n++] = ext[i];
   browse_ext[n] = '\0';
@@ -2432,18 +2361,27 @@ void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
   if (_pick_dir) n = 0;
   *ier = -3;
   dpy = XOpenDisplay(0);
-  if (!dpy) return;
+  if (!dpy) return; 
+  /* XRender before Xft: they are closed in the reverse order, and Xft still uses XRender when it
+     closes; the other way round the next connection gets wrong X requests. */
+  { int a, b; XRenderQueryExtension(dpy, &a, &b); }
   x_fib_cfg_filter_callback(fib_filter_ext);
   if (_pick_dir) snprintf(title, sizeof(title), "Select folder");
   else if (n) snprintf(title, sizeof(title), "Select file (*%s)", browse_ext);
   else snprintf(title, sizeof(title), "Select file (all)");
   x_fib_configure(1, title);
-  dir[0] = '\0';
-  if (fret[0] == '/' && lfret < (int) sizeof(dir)) {
-    memcpy(dir, fret, lfret); dir[lfret] = '\0';
-    *(strrchr(dir, '/') + 1) = '\0';
+  /* start in the folder of the current name, with that name in its field */
+  { char nm[512], rp[PATH_MAX], *b;
+    int l = lfret < 511 ? lfret : 511;
+    memcpy(nm, fret, l); nm[l] = '\0';
+    while (l > 0 && nm[l-1] == ' ') nm[--l] = '\0';
+    if (strcmp(nm, "UNKNOWN") == 0) { nm[0] = '\0'; l = 0; }   /* no name yet */
+    b = strrchr(nm, '/');
+    snprintf(_name, sizeof(_name), "%s", b ? b + 1 : nm);
+    _name_c = strlen(_name);
+    if (b) { if (b == nm) b++; *b = '\0'; } else strcpy(nm, ".");
+    if ((l > 0 || _cur_path[0] == '\0') && realpath(nm, rp) && !stat(rp, &fs) && S_ISDIR(fs.st_mode)) x_fib_configure(0, rp);
   }
-  if (dir[0] && !stat(dir, &fs) && S_ISDIR(fs.st_mode)) x_fib_configure(0, dir);
   _fib_filter_fn = 1;
   x_fib_show(dpy, 0, 300, 300);
   while (st == 0) {
@@ -2467,6 +2405,7 @@ void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
   }
   _pick_dir = 0;
   XCloseDisplay(dpy);
+  ui_browse_done();
 }
 
 /* void xdialogfilebox_(int argc, char **argv) {  */
