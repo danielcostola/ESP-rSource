@@ -201,10 +201,9 @@ C Set default values for IGETNO array and associated plotting/ labeling arrays.
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       integer ILNCOL            ! user line colours (MOLSTY)
       COMMON/GETCOL/ILNCOL(MZS)
-      character LNLTXT*36       ! user line labels (MOLSTY, MOLLBL)
-      integer LNLPX,LNLPY,LNLDX,LNLDY
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
+      character LNLTXT*36       ! user line labels (MOLSTY)
+      integer LNLPX,LNLPY       ! and positions if moved
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
@@ -234,8 +233,6 @@ C Reset to no choices and current result set.
       LNLTXT=' '
       LNLPX=0
       LNLPY=0
-      LNLDX=0
-      LNLDY=0
       do 10 I=1,MZS
         IGETNO(I,1)=0
         IGETNO(I,2)=0
@@ -467,6 +464,9 @@ C ialstused is the anchor point used for selection (0 if unused)
       common/getmenu/menutype,igetind(65),igetflux(65)
 
 C Optional title for graph and up to 10 other labels and their positions.
+      character LNLTXT*36       ! user line labels (MOLSTY)
+      integer LNLPX,LNLPY       ! and positions if moved
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
       common/grextras/graftitle,grlbl(10),ngrlbl,lblpx(10),lblpy(10)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
@@ -3947,22 +3947,32 @@ C Show help message for the current menu type.
         MENUTYPE=-1
         return
 
-      elseif(INO.lt.-300000000.and.INO.gt.-400000000.and.
+      elseif(INO.le.-700000000.and.INO.gt.-800000000.and.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
-C Right-click on the graph: change line colour/style, then redraw.
+C Graph settings button: change line colour, style etc., then redraw.
         call MOLSTY(ichg)
         if(ichg.eq.1) return
         goto 1
 
-      elseif(INO.lt.-10000.and.INO.gt.-200000000.and.
+      elseif(INO.le.-800000000.and.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
-C Click (left button: code without or with button 1) on a line label
-C in the graph: move it, then redraw.
-        il=MOLHIT(mod(-INO,100000000)/10000,mod(-INO,10000))
-        if(il.eq.0) goto 1
-        call MOLLBL(il,ichg)
+C The window or menu was resized: redraw the graph.
+        return
+
+      elseif(INO.lt.-600000000.and.INO.gt.-700000000.and.
+     &       MENUTYPE.eq.3.and.NGET.gt.0)then
+
+C A label was dragged: keep its new position, then redraw.
+        call lblmoved(il)
+        if(il.gt.1000)then
+          lblpx(il-1000)=mod(-INO,100000000)/10000
+          lblpy(il-1000)=mod(-INO,10000)
+        elseif(il.gt.0)then
+          LNLPX(il)=mod(-INO,100000000)/10000
+          LNLPY(il)=mod(-INO,10000)
+        endif
         return
 
       else

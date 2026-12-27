@@ -206,6 +206,7 @@ C      character outs248*248
       CHARACTER dinstpath*60,dirpath*72
       character useraction*8  ! returned from exemplar access call.
       character menu*72       ! model title for pregist call
+      character undomsg*248
       character fs*1
 
 C Passed parameters for pregist.
@@ -1405,8 +1406,8 @@ C Ctrl+Z / Ctrl+Y) act from this menu; the model is then read again.
       call undotop(0)
       call undopending(iundo)
       if(iundo.ne.0)then
-        call undostep(iundo,outs,ier)
-        call edisp(iuout,outs)
+        call undostep(iundo,undomsg,ier)
+        call edisp248(iuout,undomsg,90)
         if(ier.eq.0)then
           CALL ERPFREE(IFCFG,ISTAT)   ! read the model again as at start
           itisanexemplar=.false.

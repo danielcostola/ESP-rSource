@@ -4548,7 +4548,13 @@ C Graphic capture, window dump: label, command.
       character path*72,uname*24,fs*1
       character sstr*144
       character lltmp*144,outs*124
-      character gcmd*144
+      character gcmd*248
+      logical okcap
+#ifdef OSI
+      integer idw,icx,icy,icw,ich
+#else
+      integer*8 idw,icx,icy,icw,ich
+#endif
       integer ltf  ! position of last character in string.
       integer iw   ! for user selection
 
@@ -4629,11 +4635,30 @@ C If user requested jump back, re-display the menu.
       LN=max(1,lnblnk(gprcmd))
       write(gcmd,'(3a)') gprcmd(1:LN),' ',lltmp(1:ltf)
 
+C `import` alone waits for the user to select an area while all other
+C windows are blocked: give it the graphics area instead.
+      if(gprcmd(1:6).eq.'import')then
+        call isinstalled('import                          ',okcap)
+        if(.not.okcap)then
+          call usrmsg('Image capture needs `import`:',
+     &      'please install ImageMagick.','W')
+          return
+        endif
+        call capwin(idw,icx,icy,icw,ich)
+        if(gprcmd(7:).eq.' '.and.icw.gt.0)then
+          write(gcmd,'(a,i0,4(a,i0),3a)') 'import -silent -window ',idw,
+     &      ' -crop ',icw,'x',ich,'+',icx,'+',icy,' +repage "',
+     &      lltmp(1:ltf),'"'
+        endif
+      endif
+
 C Invoke the application named in gprcmd with the file name.
-
-C << todo figure out how to determine if gprcmd is installed >>
-
       call runit(gcmd,'-')
+      INQUIRE(FILE=lltmp,EXIST=okcap)
+      if(okcap)then
+        write(outs,'(2a)') 'Image saved in ',lltmp(1:min(ltf,100))
+        call edisp(iuout,outs)
+      endif
 
       return
 
