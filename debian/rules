@@ -12,7 +12,9 @@ PKG = $(CURDIR)/debian/esp-r
 override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
 
 override_dh_auto_install:
-	./Install --silent --force --destdir $(PKG) -d $(DATA)
+	# pdb, clm and ish write a log in HOME, which build chroots lack
+	mkdir -p $(CURDIR)/debian/home
+	HOME=$(CURDIR)/debian/home ./Install --silent --force --destdir $(PKG) -d $(DATA)
 	mkdir -p $(PKG)/usr/lib/esp-r
 	mv $(PKG)$(DATA)/bin $(PKG)/usr/lib/esp-r/bin
 	rm -f $(PKG)/usr/lib/esp-r/bin/esp-r   # replaced by /usr/bin/esp-r
@@ -22,3 +24,4 @@ override_dh_auto_install:
 override_dh_auto_clean:
 	find src -name '*.o' -delete -o -name '*.mod' -delete -o -name '*.a' -delete
 	rm -f src/include/espinstalldir.h
+	rm -rf debian/home
