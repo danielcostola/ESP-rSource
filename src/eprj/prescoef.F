@@ -343,7 +343,7 @@ C Produce help text for the vertex menu.
 
 C Save coordinates.
         LTMP=FICOCP
- 878    CALL EASKS(LTMP,' ','Facade coordinates file?',
+ 878    CALL EASKF(LTMP,' ','Facade coordinates file?',
      &      72,' ','facade coordinates file',IER,5)
         call usrmsg(' ',' ','-')
         IF(LTMP(1:2).NE.'  ')FICOCP=LTMP

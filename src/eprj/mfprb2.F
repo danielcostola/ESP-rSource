@@ -849,8 +849,47 @@ C Input fluid type.
         SUPCMP(ICMP,1)=REAL(IW)
       endif
 
-C Flow coefficients.
+C Flow coefficients, typed or fitted to two points of pressure drop
+C against flow (e.g. coil or filter data).
       write(hold,'(2f12.5)')SUPCMP(ICMP,2),SUPCMP(ICMP,3)
+      CALL EASKMBOX('Coefficients a, b or two points (flow, pressure',
+     &  'drop), e.g. from coil or filter data?','coefficients',
+     &  'two points',' ',' ',' ',' ',' ',' ',IWP,nbhelp)
+      if(IWP.eq.2)then
+        write(hold,'(a)') ' 0.1  20. '
+  41    CALL EASKS(hold,'Point 1: flow rate (m^3/s) and pressure',
+     &    'drop (Pa)?',32,' 0.1  20. ','comp 20 point 1',IER,nbhelp)
+        K=0
+        CALL EGETWR(hold,K,Q1,0.,99.,'F','point 1 flow',IER)
+        CALL EGETWR(hold,K,P1,0.,99999.,'F','point 1 dP',IER)
+        IF(IER.NE.0) GOTO 41
+        write(hold,'(a)') ' 0.2  70. '
+  42    CALL EASKS(hold,'Point 2: flow rate (m^3/s) and pressure',
+     &    'drop (Pa)?',32,' 0.2  70. ','comp 20 point 2',IER,nbhelp)
+        K=0
+        CALL EGETWR(hold,K,Q2,0.,99.,'F','point 2 flow',IER)
+        CALL EGETWR(hold,K,P2,0.,99999.,'F','point 2 dP',IER)
+        IF(IER.NE.0) GOTO 42
+
+C Solve a.Q1+b.Q1^2=P1, a.Q2+b.Q2^2=P2.
+        DET=Q1*Q2*(Q2-Q1)
+        if(Q1.le.0..or.Q2.le.0..or.ABS(DET).lt.1.E-9)then
+          call usrmsg('The two flow rates must differ and be above 0.',
+     &      'Give the coefficients instead.','W')
+        else
+          VA=(P1*Q2*Q2-P2*Q1*Q1)/DET
+          VB=(P2*Q1-P1*Q2)/DET
+          write(outs,'(a,f12.4,a,f12.4)') 'Fitted dP=a.Q+b.Q^2: a=',
+     &      VA,'  b=',VB
+          call edisp(iuout,outs)
+          if(VA.lt.0..or.VB.lt.0.)then
+            call usrmsg('A fitted coefficient is negative: check the',
+     &        'points, or give the coefficients.','W')
+          else
+            write(hold,'(2f12.5)') VA,VB
+          endif
+        endif
+      endif
   43  CALL EASKS(hold,
      &  'Coef `a` and exponent `b` in dP=a.Q+b.Q^2 (Pa/m^3/s) ?',
      &  '(help for synopsis)',32,' 1. 1. ','comp 20',IER,nbhelp)
@@ -2886,7 +2925,7 @@ C Volume flow rate lower limit for dP(m) relation.
       VAL=SUPCMP(ICMP,2)
    20 CALL EASKR(VAL,
      &  ' Vol. flow rate lower limit for dP(m) relation (m^3/s) ?',
-     &  '(help for synopsis)',0.001,'F',0.,'-',1.,'vol lower limit',
+     &  '(help for synopsis)',0.,'F',0.,'-',0.,'vol lower limit',
      &  IER,nbhelp)
       IF(IER.NE.0) GOTO 20
       SUPCMP(ICMP,2)=VAL
@@ -2897,6 +2936,11 @@ C Volume flow rate upper limit for dP(m) relation.
      &  ' Vol. flow rate upper limit for dP(m) relation (m^3/s) ?',
      &   0.001,'F',0.,'-',1.,'vol upper limit',IER,nbhelp)
       IF(IER.NE.0) GOTO 30
+      IF(VAL.LE.SUPCMP(ICMP,2))THEN
+        call usrmsg('The upper limit must be above the lower limit.',
+     &    ' ','W')
+        GOTO 30
+      ENDIF
       SUPCMP(ICMP,3)=VAL
 
 C Coefficients or performance curve 
@@ -2997,6 +3041,48 @@ C Fill common blocks
         SUPCMP(ICMP,7)=REAL(RIHAS(4))
       ENDIF
 
+      RETURN
+      END
+
+C ******************* MF320I
+C MVHR inlet-side (320) or outlet-side (330): the fan of that side with
+C the unit's internal losses folded into its curve (input as for 310,
+C air only), plus heat recovery efficiency and electrical efficiency
+C (Wh/m3) of the unit, kept for reference (the AFN does not use them;
+C link to bps/plant by hand if wanted).
+
+      SUBROUTINE MF320I(ICMP,IER)
+#include "building.h"
+#include "net_flow.h"
+#include "net_flow_data.h"
+#include "help.h"
+      COMMON/MFLOWIT/fndegc,imix
+
+      helpinsub='mfprb2'  ! set for subroutine
+      helptopic='flow_cmp_310'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+
+C Fan curve and validity range as for 310 (air).
+      imixs=imix
+      imix=1
+      CALL MF310I(ICMP,IER)
+      imix=imixs
+      ISDCMP(ICMP)=9
+      ISDCNN(ICMP)=0
+
+C Heat recovery efficiency (-) and electrical efficiency (Wh/m3).
+      VAL=SUPCMP(ICMP,8)
+   20 CALL EASKR(VAL,'Heat recovery efficiency of the unit (0-1)?',
+     &  '(reference only, not used by the flow network)',0.,'F',
+     &  1.,'F',0.8,'mvhr efficiency',IER,nbhelp)
+      IF(IER.NE.0) GOTO 20
+      SUPCMP(ICMP,8)=VAL
+      VAL=SUPCMP(ICMP,9)
+   30 CALL EASKR(VAL,'Electrical efficiency of the unit (Wh/m3)?',
+     &  '(reference only, not used by the flow network)',0.,'F',
+     &  5.,'W',0.3,'mvhr elec efficiency',IER,nbhelp)
+      IF(IER.NE.0) GOTO 30
+      SUPCMP(ICMP,9)=VAL
       RETURN
       END
 

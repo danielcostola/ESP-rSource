@@ -449,7 +449,7 @@ C value lastrec which is equivalent to irecx.
          call gethelptext(helpinsub,helptopic,nbhelp)
          write(expfil,'(2a)')
      &     lshad(icomp)(1:lnblnk(lshad(icomp))),'a'
-   17    call easks(expfil,' ','Import file name?',96,'siimp.txt',
+   17    call easkf(expfil,' ','Import file name?',96,'siimp.txt',
      &     'shdins import',ier,nbhelp)
          call efopseq(iuj,expfil,1,ier)
          if(ier.ne.0)goto 1002

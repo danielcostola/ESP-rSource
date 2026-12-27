@@ -98,7 +98,7 @@ C allow decimal day representation if day format is DOY
       ELSEIF(INO1.EQ.6)THEN
 
 C List out an ASCII file.
-    6   CALL EASKS(LFIL,' ASCII file name?',
+    6   CALL EASKF(LFIL,' ASCII file name?',
      &    ' ',72,' ','ASCII file',IER,nbhelp)
 
         IUNIT=IFIL+1
@@ -123,7 +123,7 @@ C If vi then spawn a new window to do the editing in.
       ELSEIF(INO1.EQ.8)THEN
 
 C Ask for commented file name and open it, IER=-301 if not found.
-    8   CALL EASKS(LFIL,' Commented file name?',
+    8   CALL EASKF(LFIL,' Commented file name?',
      &      ' ',72,' ','commented file name',IER,nbhelp)
 
         IUNIT=IFIL+1
@@ -131,7 +131,7 @@ C Ask for commented file name and open it, IER=-301 if not found.
         IF(IER.LT.0)GOTO 8
 
 C Ask for name of file to put uncommented text into.
-    9   CALL EASKS(SFILE,' Uncommented file name?',
+    9   CALL EASKF(SFILE,' Uncommented file name?',
      &    ' ',72,' ','Uncommented file name',IER,nbhelp)
 
 c Place output into IFIL+2, first close that unit, open any exiting

@@ -347,7 +347,7 @@ C construction file.
           ITW(ICOMP)=1
           LTWIN(ICOMP)=DFILE
           ltmp=LTWIN(ICOMP)
-          IF(.NOT.QUIET)CALL EASKS(ltmp,'TMC file name?',
+          IF(.NOT.QUIET)CALL EASKF(ltmp,'TMC file name?',
      &      ' ',72,DFILE,'TMC file name',IER,nbehlp)
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LTWIN(ICOMP)=ltmp

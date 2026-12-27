@@ -28,7 +28,5 @@ Modelling notes (equivalent methods):
 - HE: fixed hc (*ihc), 20 W/m2K roof, 0.1 elsewhere; rho/cp 0.1, emissivity
   and absorptivity 0.01 (as the ESP-r/HOT3000 modeller report).
 
-Result (Dec 2026): CE 13/14 range cases (12 needed), HE 6/6 (5 needed).
-CE400-CE300 -6367 kWh is below the range (-5783): with integrated
-economizer + compressor, outdoor air cooling already in the zone balance
-is subtracted again from the compressor load.
+Result (Dec 2026): CE 14/14 range cases (12 needed), HE 6/6 (5 needed).
+Reporting forms and modelling notes: ../ASHRAE140_report.

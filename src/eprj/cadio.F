@@ -1925,7 +1925,7 @@ C Clear arrays.
 
 C Attempt to scan ESP-r META file.
         LFIL='  '
-  29    CALL EASKS(LFIL,' ','ESP-r META file to import?',
+  29    CALL EASKF(LFIL,' ','ESP-r META file to import?',
      &    72,' ','META file',IER,nbhelp)
 
 C Read the first couple of lines of the import file to see if it

@@ -305,7 +305,7 @@ C If the file changed then warn the user about lost data.
           CALL easkok(' ','Save changes?',OK,nbhelp)
           IF(.not.OK) return
           LTMP=bdmds
-   91     CALL EASKS(LTMP,' Project demands file name: ',
+   91     CALL EASKF(LTMP,' Project demands file name: ',
      &      ' ',72,GFILE,'proj demands file',IER,nbhelp)
           IF(LTMP(1:2).NE.'  ')THEN
             bdmds=LTMP
@@ -405,7 +405,7 @@ C Save common block information to file.
           LTMP=bdmds
         endif
 
-   9    CALL EASKS(LTMP,' Dispersed demands file name: ',
+   9    CALL EASKF(LTMP,' Dispersed demands file name: ',
      &    ' ',72,GFILE,'demands file',IER,nbhelp)
         IF(LTMP(1:2).NE.'  ')THEN
           bdmds=LTMP

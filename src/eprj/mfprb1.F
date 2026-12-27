@@ -608,7 +608,7 @@ C attributes also setup name for the legacy file variant.
         helptopic='flow_network_file_name'
         call gethelptext(helpinsub,helptopic,nbhelp)
         ltmp=LAPROB
-   83   CALL EASKS(ltmp,'Fluid flow network file ? ',
+   83   CALL EASKF(ltmp,'Fluid flow network file ? ',
      &    ' ',72,' ','mass flow file',IER,nbhelp)
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LAPROB=LTMP  ! save name for model cfg file
@@ -2121,6 +2121,8 @@ C To supporting 3D overlay increment NCMP.
           CALL MF250I(IFCMP,IERL)
         ELSE IF(ITPCMP(IFCMP).EQ.310) THEN
           CALL MF310I(IFCMP,IERL)
+        ELSE IF(ITPCMP(IFCMP).EQ.320.OR.ITPCMP(IFCMP).EQ.330) THEN
+          CALL MF320I(IFCMP,IERL)
         ELSE IF(ITPCMP(IFCMP).EQ.410) THEN
           CALL MF410I(IFCMP,IERL)
         ELSE IF(ITPCMP(IFCMP).EQ.420) THEN

@@ -1,0 +1,222 @@
+MODELING NOTES FOR ANSI/ASHRAE STANDARD 140-2023
+Tests: building thermal envelope and fabric load tests (Section 7)
+
+===============================================================================
+A. SOFTWARE INFORMATION
+===============================================================================
+
+1. SOFTWARE VENDOR: Energy Systems Research Unit (ESRU), University of
+   Strathclyde, Glasgow, United Kingdom (open source, GPL)
+
+2. SOFTWARE NAME: ESP-r
+
+3. SOFTWARE VERSION (unique software version identifier): 13.3.18 (development branch, commit 06749a84)
+
+4. OPERATING SYSTEM REQUIREMENTS: Linux (used for these results: Ubuntu,
+   x86-64, gfortran build, double precision)
+
+5. APPROX HARD DISK SPACE REQUIRED FOR INSTALLATION: 0.6 GB
+
+6. MINIMUM RAM REQUIRED FOR SOFTWARE OPERATION: 1 GB
+
+7. MINIMUM DISPLAY MONITOR REQUIREMENTS: none for simulation in text mode
+
+8. OTHER HARDWARE OR SOFTWARE-RELATED REQUIREMENTS: none
+
+===============================================================================
+B. REPORT BLOCK FOR ALTERNATIVE MODELING METHODS
+===============================================================================
+
+NOTE 1 - Exterior Surface Convection
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    Convective heat transfer at exterior surfaces.
+
+1.2 Optional Settings or Modeling Capabilities:
+    McAdams: coefficient calculated each time step from wind speed and
+    direction relative to the surface.
+    MoWiTT: coefficient calculated each time step from wind speed and surface-
+    to-air temperature difference.
+    Fixed: coefficients given by the user for each surface.
+
+1.3 Setting or Capability Used:
+    McAdams for all cases except 450 and 470, which use the fixed coefficients
+    specified in the Standard.
+
+
+NOTE 2 - Interior Surface Convection
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Convective heat transfer at interior surfaces.
+
+2.2 Optional Settings or Modeling Capabilities:
+    Alamdari and Hammond: buoyancy correlation evaluated each time step from
+    surface-to-air temperature difference, surface height and direction of heat
+    flow.
+    Fixed: coefficients given by the user for each surface.
+
+2.3 Setting or Capability Used:
+    Alamdari and Hammond for all cases except 450 and 460, which use the fixed
+    coefficients specified in the Standard.
+
+
+NOTE 3 - Longwave Radiation Exchange
+-------------------------------------------------------------------------------
+3.1 Describe the Effect Being Simulated:
+    Longwave exchange between interior surfaces, and between exterior surfaces
+    and sky, ground and surroundings.
+
+3.2 Optional Settings or Modeling Capabilities:
+    Interior: exchange calculated each time step from surface temperatures,
+    emissivities and view factors.
+    Exterior: exchange with sky, ground and surroundings calculated each time
+    step; the sky temperature can be calculated with one of several models
+    (default: Martin and Berdahl, 1984).
+
+3.3 Setting or Capability Used:
+    Time-step calculation inside and outside; Martin and Berdahl sky
+    temperature.
+
+
+NOTE 4 - Diffuse Sky Radiation
+-------------------------------------------------------------------------------
+4.1 Describe the Effect Being Simulated:
+    Diffuse solar radiation on tilted surfaces.
+
+4.2 Optional Settings or Modeling Capabilities:
+    Isotropic; Klucher; Muneer; Perez 1987; Perez 1990.
+
+4.3 Setting or Capability Used:
+    Perez 1990 (default).
+
+
+NOTE 5 - Interior Solar Distribution
+-------------------------------------------------------------------------------
+5.1 Describe the Effect Being Simulated:
+    Distribution of solar radiation transmitted by the windows.
+
+5.2 Optional Settings or Modeling Capabilities:
+    Beam radiation given to user-named surfaces or spread over all surfaces.
+    Insolation analysis: the sunlit part of each interior surface is calculated
+    for each hour of a typical day of each month and stored in a file.
+
+5.3 Setting or Capability Used:
+    Insolation analysis for the cases with windows. Reflected and diffuse
+    radiation is distributed by area and absorptivity.
+
+
+NOTE 6 - Window Thermal Model
+-------------------------------------------------------------------------------
+6.1 Describe the Effect Being Simulated:
+    Heat transfer and solar transmission of the windows.
+
+6.2 Optional Settings or Modeling Capabilities:
+    Glazing layers modelled as separate conducting and solar-absorbing layers
+    with a gap resistance; transmission and absorption given at five incidence
+    angles.
+    Complex fenestration (layer-by-layer convection and radiation in the gaps).
+
+6.3 Setting or Capability Used:
+    Separate layers with a gap resistance and optical data at five incidence
+    angles.
+
+
+NOTE 7 - Outputs that are Not Direct Program Outputs
+-------------------------------------------------------------------------------
+7.1 Describe the Effect Being Simulated:
+    Quantities of the output form not reported directly in the units or at the
+    interval required.
+
+7.2 Optional Settings or Modeling Capabilities:
+    Results are saved at four time steps per hour (hourly averages for Case
+    610) and averaged to hourly values by the ESP-r results program.
+
+7.3 Setting or Capability Used:
+    Annual and monthly sums, peaks, and mean, minimum and maximum temperatures
+    were taken from the hourly averages with a script (scripts/tf_extract.py).
+    For Cases 620 and 630 the solar radiation transmitted by the west window
+    was taken from an additional run with the east window opaque
+    (scripts/west_window.sh). Sky temperature is the hourly average of the
+    ESP-r output of Case 600.
+
+===============================================================================
+C. REPORT BLOCK FOR EQUIVALENT MODELING METHODS
+===============================================================================
+
+NOTE 1 - Raised Floor Exposed to Air
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    Thermal decoupling of the floor from the ground.
+
+1.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    7.2.1.4 and 7.2.1.5
+
+1.3 Equivalent Input(s) Used:
+    The floor is an external surface facing outdoor air. Its insulation is
+    1.003 m thick (conductivity 0.04 W/mK) with density 10 kg/m3 and specific
+    heat 100 J/kgK, and the exterior solar absorptivity is 0.001.
+
+1.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    The Standard specifies underfloor insulation without density or specific
+    heat; the values used are small and give a negligible heat capacity. ESP-r
+    does not accept a zero absorptivity, so the smallest practical value is
+    used.
+
+
+NOTE 2 - Combined Surface Coefficients
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Constant combined (convective and radiative) surface coefficients.
+
+2.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    7.2.3.21, 7.2.3.22 and 7.2.3.23
+
+2.3 Equivalent Input(s) Used:
+    Cases 450, 460 and 470: the combined coefficient is entered as a fixed
+    convection coefficient, and the emissivity of the same side of the surfaces
+    is 0.001.
+
+2.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    ESP-r treats convection and longwave radiation separately. With an
+    emissivity near zero, all heat transfer at the surface follows the
+    specified combined coefficient.
+
+===============================================================================
+D. REPORT BLOCK FOR USE OF NON-SPECIFIED INPUTS
+===============================================================================
+
+NONE
+
+===============================================================================
+E. REPORT BLOCK FOR OMITTED TEST CASES AND RESULTS
+===============================================================================
+
+NONE
+
+===============================================================================
+F. REPORT BLOCK FOR CHANGES TO SOURCE CODE FOR THE PURPOSE OF RUNNING THE
+   TESTS, WHERE SUCH CHANGES ARE NOT AVAILABLE IN PUBLICLY RELEASED VERSIONS
+   OF THE SOFTWARE
+===============================================================================
+
+NONE
+
+===============================================================================
+G. REPORT BLOCK FOR ANOMALOUS RESULTS
+===============================================================================
+
+NOTE 1 - Difference Between Cases 900 and 910, Annual Heating
+-------------------------------------------------------------------------------
+1.1 Test Case(s) and Specific Results from the Case(s) that are Anomalous:
+    Annual heating of Case 900 minus Case 910 is -0.48 MWh. The range of
+    the Standard is -0.52 to -0.02 MWh, so the result is inside it. The
+    narrower range of Addendum c is -0.40 to -0.17 MWh, and the result is
+    outside it.
+
+1.2 Explanation of Reason for the Anomalous Results:
+    Not known. The sensitivity of heating to the south overhang in winter is
+    larger than the Addendum c range. No input error was found.
+
+===============================================================================
+<END OF DOCUMENT>
+===============================================================================

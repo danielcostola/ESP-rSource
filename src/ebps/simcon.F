@@ -2690,7 +2690,7 @@ C in the pre-simulation period.
         dtrace = 'fort.33'
         ltrace = ' '
         write(ltrace,'(a,a3)') cfgroot(1:lnblnk(cfgroot)),'.33'
-  44    CALL EASKS(ltrace,' ','Trace file name ?',
+  44    CALL EASKF(ltrace,' ','Trace file name ?',
      &    72,dtrace,'scratch file',IER,nbhelp)
         ITU=33
         call fpopen(itu,istat,1,3,ltrace)

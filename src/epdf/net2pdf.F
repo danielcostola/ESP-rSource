@@ -50,7 +50,7 @@ C a user defined name later.
 
 C Read the components data from file.
       h(1)='The icon data file << ... >> '
-11    CALL EASKS(icnf,'icon data file name ? ',' ',74,'save.icn',
+11    CALL EASKF(icnf,'icon data file name ? ',' ',74,'save.icn',
      &  'con file',IER,1)
       CALL EFOPSEQ(ICNUNIT,icnf,1,IER)
       IF(IER.LT.0) THEN
@@ -153,7 +153,7 @@ C Read new value for selected item(s).
 
 C Read the connections data from file.
       h(1)='An icon connections file << ... >> '
-12    CALL EASKS(conf,'icon connections file ?',' ',74,' ','con file',
+12    CALL EASKF(conf,'icon connections file ?',' ',74,' ','con file',
      &IER,1)
       CALL EFOPSEQ(ICONUNIT,conf,1,IER)
       IF(IER.LT.0) THEN

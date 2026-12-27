@@ -9281,6 +9281,18 @@ C Set MODIFYVIEW=true to force any wire-frame images to be redrawn.
       return
       end
 
+C ********************* UPDMENUCHW *********************
+C Called from C code in esru_x.c when the user drags the menu area
+C to a new width (menu characters): keep VIEWPX in step.
+
+      subroutine updmenuchw(imc)
+      integer imc
+      integer menuchw,igl,igr,igt,igb,igw,igwh
+      COMMON/VIEWPX/menuchw,igl,igr,igt,igb,igw,igwh
+      menuchw=imc
+      return
+      end
+
 C ********************* WIREPK *********************
 C Called from C code in esru_x.c with current
 C number of zones which have been selected for display.

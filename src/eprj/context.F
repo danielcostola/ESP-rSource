@@ -882,7 +882,7 @@ C Offer choice of a classic IPV or user define scheme.
             endif
           endif
           ipvaction='ipv'
- 142      CALL EASKS(ltmp,' ','IPV description file?',
+ 142      CALL EASKF(ltmp,' ','IPV description file?',
      &      72,'xxx.ipv','IPV file',IER,nbhelp)
           if(ltmp(1:2).ne.'  ')then
             lipvdatf=ltmp

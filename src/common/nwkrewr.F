@@ -968,6 +968,8 @@ C Find matching network flow component text descriptor and remember it.
               ISDCMP(NCMP)=17
             elseif(ITPCMP(NCMP).eq.310)then
               ISDCMP(NCMP)=7
+            elseif(ITPCMP(NCMP).eq.320.or.ITPCMP(NCMP).eq.330)then
+              ISDCMP(NCMP)=9
             elseif(ITPCMP(NCMP).eq.410)then
               ISDCMP(NCMP)=7
             elseif(ITPCMP(NCMP).eq.420)then

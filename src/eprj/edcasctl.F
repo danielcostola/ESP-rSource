@@ -188,7 +188,7 @@ C Read existing file or setup initial values.
   48      continue
 
           LTMP=DLCGCIN
-  246     CALL EASKS(LTMP,'Zone casual gain control file name.',
+  246     CALL EASKF(LTMP,'Zone casual gain control file name.',
      &      'Specify:',72,DLCGCIN,'cgc control file',IER,nbhelp)
           IF(IER.NE.0)GOTO 246
           IF(LTMP(1:2).NE.'  ')THEN
@@ -523,7 +523,7 @@ C Help.
 
 C Save data.
         LTMP=LCGCIN(ICOMP)
-  247   CALL EASKS(LTMP,' Zone casual gain control file ?',
+  247   CALL EASKF(LTMP,' Zone casual gain control file ?',
      &    ' ',72,DLCGCIN,'cgc control file',IER,nbhelp)
         IF(IER.NE.0)GOTO 247
         IF(LTMP(1:2).NE.'  ')THEN

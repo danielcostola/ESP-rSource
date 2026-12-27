@@ -791,7 +791,7 @@ C                write(6,*) ltmp
           endif
           WRITE(OUTSTR,'(a,i3,3a)')' For zone ',IC,' ',
      &      zname(IC)(1:lnzname(IC)),' the operations are defined in:'
- 295      CALL EASKS(LTMP,OUTSTR,' ',72,DFILE,'opr file',IER,nbhelp)
+ 295      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'opr file',IER,nbhelp)
           IF(LTMP(1:2).EQ.'  ')GOTO 295
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
@@ -847,7 +847,7 @@ C                write(6,*) ltmp
           WRITE(OUTSTR,'(a,i3,3a)')' For zone ',IC,' ',
      &      zname(IC)(1:lnzname(IC)),
      &      ' the constructions are defined in:'
- 297      CALL EASKS(LTMP,OUTSTR,' ',72,DFILE,'constr file',IER,nbhelp)
+ 297      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'constr file',IER,nbhelp)
           IF(LTMP(1:2).EQ.'  ')GOTO 297
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
@@ -896,7 +896,7 @@ C Existing zip geom file.
         DFILE=' '
         WRITE(OUTSTR,'(a,i3,a)')'For zone ',IC,
      &    ' the geometry is to be scanned from:'
- 396    CALL EASKS(LTMP,' ',OUTSTR,72,DFILE,'zip file',IER,nbhelp)
+ 396    CALL EASKF(LTMP,' ',OUTSTR,72,DFILE,'zip file',IER,nbhelp)
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
@@ -1757,7 +1757,7 @@ C Write out control file to update control/zone list.
       helptopic='zone_delete_update_cfg'
       call gethelptext(helpinsub,helptopic,nbhelp)
       ltmp=LCFGF
- 49   CALL EASKS(ltmp,' Updated configuration file? ',
+ 49   CALL EASKF(ltmp,' Updated configuration file? ',
      &   ' ',72,'revised.cfg','updated config file',IER,nbhelp)
       if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
         LCFGF=ltmp
@@ -2491,7 +2491,7 @@ C Also update lodlabel commons before writing out. If the version
 C is greater or equal 21 then additional data structures should be copied.
           CALL ERPFREE(IUF,ISTAT)
           CALL EROPER(0,iuout,IUF,IC,IER)
-   91     CALL EASKS(DFILE,' New zone operations file name:',
+   91     CALL EASKF(DFILE,' New zone operations file name:',
      &       ' ',72,'new.opr','operations file',IER,nbhelp)
           IF(DFILE.NE.' ')THEN
             LPROJ(NCOMP)=DFILE
@@ -2595,7 +2595,7 @@ C associated zone geometry file.
           if(irop.eq.1)then
             CALL ERPFREE(IUF,ISTAT)
             CALL ERMRT(0,itru,IUF,LVIEW(IC),IC,IER)
-   92       CALL EASKS(DFILE,' ','New view factor file name?',
+   92       CALL EASKF(DFILE,' ','New view factor file name?',
      &         72,'new.vwf','viewfactor file',IER,nbhelp)
             IF(DFILE.NE.' ')THEN
               LVIEW(NCOMP)=DFILE
@@ -2661,7 +2661,7 @@ C See if the source zone has a casual gain control file.
             CALL ERPFREE(IUNIT,ISTAT)
             call ercgcf(0,iuout,LCGCIN(IC),IC,ier)
 
-   93       CALL EASKS(DFILE,' ','Zone CG file name?',
+   93       CALL EASKF(DFILE,' ','Zone CG file name?',
      &        72,'new.cgc','casual gain control file',IER,nbhelp)
             IF(DFILE.NE.' ')THEN
 
@@ -2764,7 +2764,7 @@ C See if the source zone has a convection regime file.
           if(irop.eq.1)then
             CALL ERPFREE(IUF,ISTAT)
             call ehtcff(LHCCO(IC),IUF,IER)
-   94       CALL EASKS(DFILE,' ','Zone CC file name?',
+   94       CALL EASKF(DFILE,' ','Zone CC file name?',
      &        72,'new.vwf','convection regime file',IER,nbhelp)
             IF(DFILE.NE.' ')THEN
               LHCCO(NCOMP)=DFILE

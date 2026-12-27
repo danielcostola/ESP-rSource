@@ -3,6 +3,14 @@
 # files while ESP-r refers to /usr/share/esp-r (data). Executables go to
 # /usr/lib/esp-r/bin, run through /usr/bin/esp-r.
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# ESP-r is built without optimisation (as upstream); keep Debian's other flags.
+export DEB_CFLAGS_MAINT_STRIP = -O2
+export DEB_CXXFLAGS_MAINT_STRIP = -O2
+export DEB_FFLAGS_MAINT_STRIP = -O2
+# Install appends these to its own flags.
+export ESP_EXTRA_FFLAGS = $(FFLAGS)
+export ESP_EXTRA_CFLAGS = $(CFLAGS) $(CPPFLAGS)
+export ESP_EXTRA_LDFLAGS = $(LDFLAGS)
 DATA = /usr/share/esp-r
 PKG = $(CURDIR)/debian/esp-r
 
@@ -12,13 +20,20 @@ PKG = $(CURDIR)/debian/esp-r
 override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
 
 override_dh_auto_install:
-	./Install --silent --force --destdir $(PKG) -d $(DATA)
+	# pdb, clm and ish write a log in HOME, which build chroots lack
+	mkdir -p $(CURDIR)/debian/home
+	HOME=$(CURDIR)/debian/home ./Install --silent --force --destdir $(PKG) -d $(DATA)
 	mkdir -p $(PKG)/usr/lib/esp-r
 	mv $(PKG)$(DATA)/bin $(PKG)/usr/lib/esp-r/bin
 	rm -f $(PKG)/usr/lib/esp-r/bin/esp-r   # replaced by /usr/bin/esp-r
 	ln -s ../../lib/esp-r/bin $(PKG)$(DATA)/bin
 	install -D -m 755 debian/esp-r.sh $(PKG)/usr/bin/esp-r
+	# data: executable bit only on sh/csh scripts (prj runs
+	# model csh scripts); awk, python and R helpers are run via their interpreter
+	find $(PKG)$(DATA)/ -type f -perm /111 | while read -r f; do \
+	  head -n1 "$$f" | grep -qa '^#!.*sh' || chmod a-x "$$f"; done
 
 override_dh_auto_clean:
 	find src -name '*.o' -delete -o -name '*.mod' -delete -o -name '*.a' -delete
 	rm -f src/include/espinstalldir.h
+	rm -rf debian/home

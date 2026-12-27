@@ -2000,7 +2000,7 @@ C Daylight factors output file.
      &    'choose another name',' ',' ',' ',' ',' ',' ',IWR,0)
         if (IWR.eq.2) then
           ltmp = df
- 1221     CALL EASKS(ltmp,
+ 1221     CALL EASKF(ltmp,
      &      'Daylight factors results file name (modify slightly)?',
      &      ' ',72,'xx.df','df resfile name',IER,nbhelp)
           if(ltmp.ne.'  '.and.ltmp.ne.df) then
@@ -2582,7 +2582,7 @@ C Illuminance output file.
      &    'choose another name',' ',' ',' ',' ',' ',' ',IWR,0)
         if (IWR.eq.2) then
           ltmp = df
- 1221     CALL EASKS(ltmp,
+ 1221     CALL EASKF(ltmp,
      &      'Illuminance results file name (modify slightly)?',
      &      ' ',72,'xx.lux','lux resfile name',IER,nbhelp)
           if(ltmp.ne.'  '.and.ltmp.ne.df) then

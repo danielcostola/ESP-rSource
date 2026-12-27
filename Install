@@ -911,6 +911,12 @@ case $xLibs in
               X11_found="yes"
               XINSTALLDIR="/usr/lib64"
             fi
+            # Multiarch systems (Debian) may have no lib/X11 directory:
+            # the header shows that the development package is there.
+            if [ -r /usr/include/X11/Xlib.h ] && [ "$X11_found" = "no" ]; then
+              X11_found="yes"
+              XINSTALLDIR="/usr"
+            fi
          ;;
        esac
        # If X11 not found, ask user for location.
@@ -944,7 +950,7 @@ case $xLibs in
          echo " "
          echo "Error: X11 libraries not found ... exiting."
          echo " "
-         exit
+         exit 1
        fi
        # Check if the required include files are installed.
        if [ -r $XINSTALLDIR/include/X11/X.h ]; then
@@ -959,7 +965,7 @@ case $xLibs in
            echo "located at $XINSTALLDIR/include/X11. Please check if"
            echo "the X11 development package is installed (usually called"
            echo "xfree86-devel, xorg-X11-devel or libX11-devel.)"
-           exit
+           exit 1
          fi
        fi
      ;;
@@ -1227,6 +1233,12 @@ esac
     if [ "$enable_cosim" == "yes" ] ; then
        LD_FLAGS="-DMINGW -shared";
     fi
+
+# Extra flags from the environment, appended (e.g. Debian hardening flags
+# passed by debian/rules): ESP_EXTRA_FFLAGS, ESP_EXTRA_CFLAGS, ESP_EXTRA_LDFLAGS.
+[ -n "$ESP_EXTRA_FFLAGS" ] && FFLAGS="$FFLAGS $ESP_EXTRA_FFLAGS"
+[ -n "$ESP_EXTRA_CFLAGS" ] && CFLAGS="$CFLAGS $ESP_EXTRA_CFLAGS"
+[ -n "$ESP_EXTRA_LDFLAGS" ] && LD_FLAGS="$LD_FLAGS $ESP_EXTRA_LDFLAGS"
 
 # EXE: Set exe file extention.
 case $platform in
@@ -1695,7 +1707,7 @@ do
         echo " "
         echo " Executable ${target} could not be built!"
         echo " Installation aborted."
-        exit
+        exit 1
       fi
    else
      echo " done."

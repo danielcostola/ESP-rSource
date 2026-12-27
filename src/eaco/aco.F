@@ -759,7 +759,7 @@ C Select/change ESP-r configuration file.
         helptopic='model_cfg_file_name'
         call gethelptext(helpinsub,helptopic,nbhelp)
         TTmp=LCFGF
-  289   CALL EASKS(TTmp,'System configuration file name? ',' ',72,DFCFG,
+  289   CALL EASKF(TTmp,'System configuration file name? ',' ',72,DFCFG,
      &    'config file name',IER,nbhelp)
         LCFGF=TTmp
         IF(LCFGF(1:2).EQ.'  ')GOTO 289

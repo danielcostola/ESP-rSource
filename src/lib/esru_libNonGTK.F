@@ -4925,6 +4925,9 @@ C represents the zone that is currently being edited.
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       COMMON/gzonpik/izgfoc,nzg,nznog(mcom)
+      common/initv/initvt,EYEMI(3),VIEWMI(3),ANGI
+      REAL :: angi,EYEMI,VIEWMI
+      INTEGER :: initvt
 
       integer ncomp,ncon
       COMMON/C1/NCOMP,NCON
@@ -4953,7 +4956,7 @@ C ITPPSW current view - perspective/plan/south/west
 
       LOGICAL CFGOK,MLDBOK,MATDBOK,CTLOK,CFCDBOK
       LOGICAL OPTKOK,CLOSE,OK,found,concat,do_redraw
-      DIMENSION ITEMS(24),IVALS(MCOM),FALT(9),IVAL(9)
+      DIMENSION ITEMS(25),IVALS(MCOM),FALT(9),IVAL(9)
       CHARACTER ITEMS*32,LFIL*72,outs*124
       DIMENSION STMP(MS)
       character STMP*46
@@ -5110,10 +5113,11 @@ C Highlight surface based on OPQ/TRAN or construction.
       ITEMS(19)  ='! refresh image                 '
       ITEMS(20)  ='1 hidden line view              '
       ITEMS(21)  ='2 views from sun                '
-      ITEMS(22)  ='* mouse controls                '
-      ITEMS(23)  ='? help                          '
-      ITEMS(24)  ='- exit menu                     '
-      MVERT=24
+      ITEMS(22)  ='o restore default view          '
+      ITEMS(23)  ='* mouse controls                '
+      ITEMS(24)  ='? help                          '
+      ITEMS(25)  ='- exit menu                     '
+      MVERT=25
 
 C If image info altered (view point) then update display.
       IF(MODIFYVIEW)THEN
@@ -5133,46 +5137,17 @@ C If image info altered (view point) then update display.
         endif
       ENDIF
 
-C Display the menu. If in response to image control button
-C then shift its position slighty (taking into account the current
-C width of the control menu.
+C Display the menu. If in response to the image control button it
+C is shown in the menu area over the greyed current menu.
       if(act.eq.'-')then
         head='Viewing environment'
         CALL EMENU(head,ITEMS,MVERT,IVERT)
       elseif(act.eq.'B')then
-        call findrtb(iappr,iappt,iappb)
+
+C Image control button: in the menu area, over the greyed menu.
         head='Image control'
-        if(menuchw.lt.10)then
-          iapprp=iappr-160
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.10.and.menuchw.lt.20)then
-          iapprp=iappr-120
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.20.and.menuchw.lt.30)then
-          iapprp=iappr-60
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.30.and.menuchw.lt.35)then
-          iapprp=iappr-20
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        elseif(menuchw.ge.35)then
-          iapprp=iappr-10
-          iapptp=32
-          iappbp=iappb-50
-          call vwmenu (head,ITEMS,MVERT,iapprp,
-     &      iappbp,iapptp,irpx,irpy,IVERT)
-        endif
+        call greymenuon
+        CALL EMENU(head,ITEMS,MVERT,IVERT)
       endif
       IF(IVERT.EQ.MVERT)THEN
 
@@ -5183,6 +5158,7 @@ C        IFS=lastifs
 C        ITFS=lastitfs
 C        call userfonts(IFS,ITFS,IMFS)
 
+        call greymenuoff
         RETURN
       ELSEIF(IVERT.EQ.1)THEN
         H(1)='The eye point is relative to the site coordinate system.'
@@ -5449,6 +5425,7 @@ C Test with groups as well via local version of ASKMULTIZON.
           MODIFYVIEW=.TRUE.
         ELSE
           CALL USRMSG(' ','Model not yet defined!','W')
+          call greymenuoff
           RETURN
         ENDIF
       ELSEIF(IVERT.EQ.19.AND.INPIC.GE.1)THEN
@@ -5461,7 +5438,10 @@ C Refresh the image.
           iZBFLG(ix)=0
   444   continue
         CALL redraw(IER)
-        IF(ier.NE.0)RETURN
+        IF(ier.NE.0)then
+          call greymenuoff
+          RETURN
+        endif
         MODLEN=.FALSE.
         MODBND=.FALSE.
         MODIFYVIEW=.FALSE.
@@ -5537,12 +5517,39 @@ C declination in June). Use chgsun subroutine in cfommon3dv.F
 
 C List mouse controls in the view window.
       ELSEIF(IVERT.EQ.22)THEN
+
+C Restore the default view: the model's view (cfg *vew) if there is
+C one, else the standard eye point; all zones in the image, no focus
+C zone, optimum view bounds (which set view point and angle).
+        if(initvt.eq.1)then
+          EYEM(1)=EYEMI(1)
+          EYEM(2)=EYEMI(2)
+          EYEM(3)=EYEMI(3)
+          VIEWM(1)=VIEWMI(1)
+          VIEWM(2)=VIEWMI(2)
+          VIEWM(3)=VIEWMI(3)
+          ANG=ANGI
+        else
+          EYEM(1)=-100.0
+          EYEM(2)=-100.0
+          EYEM(3)=100.0
+        endif
+        izgfoc=0
+        nzg=NCOMP
+        do 46 mz=1,NCOMP
+          nznog(mz)=mz
+  46    continue
+        ITBND=1
+        MODBND=.TRUE.
+        MODLEN=.TRUE.
+        MODIFYVIEW=.TRUE.
+      ELSEIF(IVERT.EQ.23)THEN
         helptopic='mouse_controls'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL PHELPD('mouse controls',nbhelp,'-',0,0,IER)
 
 C Help text.
-      ELSEIF(IVERT.EQ.23)THEN
+      ELSEIF(IVERT.EQ.24)THEN
         helptopic='lib_general'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL PHELPD('3dv menu',nbhelp,'-',0,0,IER)

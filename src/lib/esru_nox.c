@@ -404,5 +404,8 @@ int lensstr,lentitle,lenlist;	/* fortrant passed lengths */
   return;
 }
 
-
-
+/* Undo/redo of model files: X11 only (esru_x.c). */
+void undoinit_(char *cfg, int len) { (void)cfg; (void)len; }
+void undotop_(int *t) { (void)t; }
+void undopending_(int *iu) { *iu = 0; }
+void undostep_(int *iu, char *msg, int *ier, int mlen) { int i; (void)iu; for (i = 0; i < mlen; i++) msg[i] = ' '; *ier = 1; }

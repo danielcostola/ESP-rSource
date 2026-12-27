@@ -1,0 +1,220 @@
+MODELING NOTES FOR ANSI/ASHRAE STANDARD 140-2023
+Tests: space-cooling equipment performance comparative tests (Sections 9.2.3
+and 9.2.4)
+
+===============================================================================
+A. SOFTWARE INFORMATION
+===============================================================================
+
+1. SOFTWARE VENDOR: Energy Systems Research Unit (ESRU), University of
+   Strathclyde, Glasgow, United Kingdom (open source, GPL)
+
+2. SOFTWARE NAME: ESP-r
+
+3. SOFTWARE VERSION (unique software version identifier): 13.3.18 (development branch, commit 06749a84)
+
+4. OPERATING SYSTEM REQUIREMENTS: Linux (used for these results: Ubuntu,
+   x86-64, gfortran build, double precision)
+
+5. APPROX HARD DISK SPACE REQUIRED FOR INSTALLATION: 0.6 GB
+
+6. MINIMUM RAM REQUIRED FOR SOFTWARE OPERATION: 1 GB
+
+7. MINIMUM DISPLAY MONITOR REQUIREMENTS: none for simulation in text mode
+
+8. OTHER HARDWARE OR SOFTWARE-RELATED REQUIREMENTS: none
+
+===============================================================================
+B. REPORT BLOCK FOR ALTERNATIVE MODELING METHODS
+===============================================================================
+
+NOTE 1 - Air-Conditioner Model
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    Performance of the cooling system at full and part load.
+
+1.2 Optional Settings or Modeling Capabilities:
+    Idealized HVAC model: capacity, coefficient of performance and sensible
+    heat ratio from curves, solved with the zone energy balance.
+    Explicit plant network: components connected in an air and refrigerant
+    network.
+
+1.3 Setting or Capability Used:
+    Idealized HVAC model with user-defined curves (unit type 5).
+
+
+NOTE 2 - Outputs that are Not Direct Program Outputs
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Quantities of the output form not reported directly in the units or at the
+    interval required.
+
+2.2 Optional Settings or Modeling Capabilities:
+    Time-step results written by ESP-r to a text file; hourly zone temperature
+    and relative humidity from the ESP-r results program.
+
+2.3 Setting or Capability Used:
+    Sums, means, maxima and minima were calculated from hourly averages with a
+    script (scripts/ce_extract.py). Zone and outdoor humidity ratio were
+    calculated from dry-bulb temperature, relative humidity and pressure. For
+    CE300 on June 28, the entering (mixed) air state was calculated from the
+    zone and outdoor states with 15 % outdoor air, and its wet-bulb temperature
+    from the adiabatic saturation relation. Hours with a coil load below 1 % of
+    the annual maximum were left out of the COP2 maxima and minima, as Section
+    9.3.2.1.4 suggests.
+
+===============================================================================
+C. REPORT BLOCK FOR EQUIVALENT MODELING METHODS
+===============================================================================
+
+NOTE 1 - Near-Adiabatic Envelope
+-------------------------------------------------------------------------------
+1.1 Describe the Effect Being Simulated:
+    A zone envelope with very low conductance and no heat capacity.
+
+1.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    9.2.3.4
+
+1.3 Equivalent Input(s) Used:
+    One layer 0.5 m thick with conductivity 0.00154 W/mK, density 10 kg/m3 and
+    specific heat 840 J/kgK, instead of 1 m with 0.00308 W/mK.
+
+1.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    Thickness divided by conductivity is the same, so the conductance is the
+    same. The density and specific heat are the smallest values that gave a
+    stable solution.
+
+
+NOTE 2 - Indoor Fan Heat
+-------------------------------------------------------------------------------
+2.1 Describe the Effect Being Simulated:
+    Heat of the continuously operating draw-through indoor fan added to the
+    supply air.
+
+2.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    9.2.3.10.5.1
+
+2.3 Equivalent Input(s) Used:
+    The fan heat (1242 W) is a constant convective gain in the zone air.
+
+2.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    The fan operates in all hours and all its heat goes to the supply air,
+    which enters the zone. The heat added to the zone energy balance is the
+    same.
+
+
+NOTE 3 - Performance Map
+-------------------------------------------------------------------------------
+3.1 Describe the Effect Being Simulated:
+    Full-load capacity, efficiency and sensible heat ratio as functions of
+    outdoor and entering air conditions.
+
+3.2 Section(s) of the Standard where Relevant Inputs are Specified:
+    9.2.3.10.3
+
+3.3 Equivalent Input(s) Used:
+    Curves fitted to the performance map supplied with the Standard
+    (scripts/ce_mapfit.py of the ASHRAE140_equipment folder).
+
+3.4 Physical, Mathematical or Logical Justification of the Equivalent Input(s):
+    The model accepts curves, not tables. The curves are fitted to the points
+    of the map.
+
+===============================================================================
+D. REPORT BLOCK FOR USE OF NON-SPECIFIED INPUTS
+===============================================================================
+
+NONE
+
+===============================================================================
+E. REPORT BLOCK FOR OMITTED TEST CASES AND RESULTS
+===============================================================================
+
+NOTE 1 - Analytical Verification Cases
+-------------------------------------------------------------------------------
+1.1 List the Case(s) where Results Were Omitted, and which Results Were Omitted for the Case(s):
+    CE100 to CE200: all results.
+
+1.2 Explanation for Omitting the Test Case(s) Results:
+    These cases belong to a separate test suite (Sections 9.2.1 and 9.2.2) and
+    were not modelled.
+
+
+NOTE 2 - Cases CE500 to CE545
+-------------------------------------------------------------------------------
+2.1 List the Case(s) where Results Were Omitted, and which Results Were Omitted for the Case(s):
+    CE500, CE510, CE520, CE522, CE525, CE530, CE540 and CE545: all results.
+
+2.2 Explanation for Omitting the Test Case(s) Results:
+    Not modelled. These cases have no acceptance range in Annex A3.
+
+===============================================================================
+F. REPORT BLOCK FOR CHANGES TO SOURCE CODE FOR THE PURPOSE OF RUNNING THE
+   TESTS, WHERE SUCH CHANGES ARE NOT AVAILABLE IN PUBLICLY RELEASED VERSIONS
+   OF THE SOFTWARE
+===============================================================================
+
+NOTE 1 - Unit Type 5: User-Defined Performance Curves
+-------------------------------------------------------------------------------
+1.1 List the Change(s) to the Source Code:
+    The idealized air-conditioner model accepts performance curves and a part-
+    load curve given by the user.
+
+1.2 List the Test Case(s) Relevant to the Change(s) in the Source Code:
+    CE300 to CE440.
+
+1.3 Explanation of Why the Change is Not Included in the Publicly Released Version of the Software:
+    The change was made after public release 13.3.18. It is in the public
+    development branch and is planned for the next release.
+
+
+NOTE 2 - Economizer Enthalpy Limit
+-------------------------------------------------------------------------------
+2.1 List the Change(s) to the Source Code:
+    The enthalpy limit of the economizer was compared in different units (kJ/kg
+    and J/kg); both are now in kJ/kg.
+
+2.2 List the Test Case(s) Relevant to the Change(s) in the Source Code:
+    CE430 and CE440.
+
+2.3 Explanation of Why the Change is Not Included in the Publicly Released Version of the Software:
+    The change was made after public release 13.3.18. It is in the public
+    development branch and is planned for the next release.
+
+
+NOTE 3 - Economizer Minimum Outdoor Air
+-------------------------------------------------------------------------------
+3.1 List the Change(s) to the Source Code:
+    The minimum outdoor air is now supplied in all hours, including hours
+    without cooling load.
+
+3.2 List the Test Case(s) Relevant to the Change(s) in the Source Code:
+    CE400 to CE440.
+
+3.3 Explanation of Why the Change is Not Included in the Publicly Released Version of the Software:
+    The change was made after public release 13.3.18. It is in the public
+    development branch and is planned for the next release.
+
+
+NOTE 4 - Economizer Cooling Counted Once
+-------------------------------------------------------------------------------
+4.1 List the Change(s) to the Source Code:
+    Outdoor air cooling that was already in the zone energy balance is no
+    longer subtracted again from the compressor load.
+
+4.2 List the Test Case(s) Relevant to the Change(s) in the Source Code:
+    CE400 to CE440.
+
+4.3 Explanation of Why the Change is Not Included in the Publicly Released Version of the Software:
+    The change was made after public release 13.3.18. It is in the public
+    development branch and is planned for the next release.
+
+===============================================================================
+G. REPORT BLOCK FOR ANOMALOUS RESULTS
+===============================================================================
+
+NONE
+
+===============================================================================
+<END OF DOCUMENT>
+===============================================================================
