@@ -1,4 +1,4 @@
-#!/opt/local/bin/gawk -f
+#!/usr/bin/gawk -f
 ###! /usr/bin/gawk -f
 #
 # This script takes .csv files from h3k output and extracts the desired

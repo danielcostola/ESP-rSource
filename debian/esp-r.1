@@ -1,0 +1,62 @@
+.TH ESP-R 1 "December 2026" "ESP-r 13.3" "User Commands"
+.SH NAME
+esp-r \- integrated building performance simulation (ESP-r)
+.SH SYNOPSIS
+.B esp-r
+[\fIoptions\fR]
+.br
+.B esp-r
+\fImodule\fR [\fIoptions\fR]
+.SH DESCRIPTION
+.B esp-r
+starts the ESP-r Project Manager (\fBprj\fR), or the ESP-r module named
+as first argument. ESP-r simulates the thermal, visual, acoustic and
+energy performance of buildings, with air flow networks, plant and
+control systems, CFD and electrical networks.
+.PP
+The executables are installed in \fI/usr/lib/esp-r/bin\fR; databases,
+climate files, training and validation models are in
+\fI/usr/share/esp-r\fR.
+.SH MODULES
+.TP
+.B prj
+project manager (default)
+.TP
+.B bps
+simulator
+.TP
+.B res
+results analysis
+.TP
+.B clm
+climate data
+.TP
+.B ish, mrt, enet, e2r, ecnv, pdb, mld, ...
+shading, view factors, network graphics, Radiance export, conversion,
+plant and material databases and the other ESP-r tools.
+.SH COMMON OPTIONS
+.TP
+.BI "\-file " model.cfg
+model configuration file to open
+.TP
+.BI "\-mode " "text|graphic"
+text (terminal) or graphic (X11) interface
+.TP
+.BI "\-p " "preset silent"
+(bps) run the named simulation preset without prompts
+.SH EXAMPLES
+.nf
+esp-r
+esp-r \-file mymodel/cfg/mymodel.cfg
+esp-r bps \-file mymodel.cfg \-mode text \-p annual silent
+esp-r res \-file mymodel.res \-mode text
+.fi
+.SH FILES
+.TP
+.I ~/.config/esp-r/settings
+local settings (e.g. GUI scale)
+.TP
+.I /usr/share/esp-r/esprc
+default preferences
+.SH SEE ALSO
+https://appdocs.esru.strath.ac.uk (ESP-r documentation)
