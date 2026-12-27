@@ -97,7 +97,10 @@ for cfg in $(awk '$1=="*cfg"{sub(".*/training/","",$2); print $2}' "$ESP/trainin
 done
 rm -rf "$WORK"
 grep -E '^FAIL' "$LOG/exemplars.txt" | tee -a "$LOG/summary.txt"
-if [ $nbad -eq 0 ]; then
+if [ $nok -eq 0 ] && [ $nbad -eq 0 ]; then
+  say "FAIL exemplars: none ran, $nskip skipped; check $ESP/training"
+  fail=1
+elif [ $nbad -eq 0 ]; then
   say "PASS exemplars: $nok ran 1 day with exit 0, $nskip skipped (no preset)"
 else
   say "FAIL exemplars: $nbad failed, $nok ran, $nskip skipped (no preset); see exemplars.txt, exemplar_*.log"
