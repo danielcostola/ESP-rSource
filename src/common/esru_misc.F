@@ -996,6 +996,8 @@ C s=site, n=fluid flow, c=control, p=plant e=elec net
 C m=moisture, o=occupants, a=automation
 C z= zones t= enhanced fabric
 
+      common/OUTIN/IUOUT,IUIN,IEOUT
+
       character act*1
 
 C Passed parameters because these are also used by c function opencfg
@@ -1094,7 +1096,6 @@ C Show control-related images.
           call imgdisp(1,'FCTL',ier)
           helptopic='cfg_context_control'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL PHELPD('electrical button popup',nbhelp,'-',0,0,IER)
           if(ncf.gt.0)then
             call edisp(iuout,' Zones - control included.')
           else

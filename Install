@@ -2099,7 +2099,7 @@ if [ "$install_exes" = "yes" ]; then
   echo " done."
 
 # Makeup an appropriate esp-r script.
-  if [ ${MCTYPE} = sun ]; then
+  if [ ${MCTYPE} = sun ] || [ ${MCTYPE} = lin ] || [ ${MCTYPE} = cygw ] || [ ${MCTYPE} = osx ]; then
     echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
     echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
     echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
@@ -2107,37 +2107,11 @@ if [ "$install_exes" = "yes" ]; then
     echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
     echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
     echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = lin ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
+# esp-r <module> [options] runs that module (e.g. esp-r bps), otherwise prj.
+    echo "if [ \$# -gt 0 ] && [ -f \"${RUNdir}/bin/\$1\" ]; then" >> ${ESPdir}/bin/esp-r
+    echo "      m=\$1; shift; exec \"${RUNdir}/bin/\$m\" \"\$@\"" >> ${ESPdir}/bin/esp-r
     echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = cygw ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
-    echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = osx ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
-    echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
+    echo "\"${RUNdir}/bin/prj\" \"\$@\" &" >> ${ESPdir}/bin/esp-r
     chmod a+x ${ESPdir}/bin/esp-r
   elif [ ${MCTYPE} = mingw ]; then
     echo "@rem batch file to start project manager - associate with cfg files" > ${ESPdir}/bin/esp-r.cmd
