@@ -249,8 +249,8 @@ C irecdata - zone and surface number for results recovery (=0 if all)
 
       character name(MNVCASE)*24,stddesc(MNVCASE)*72
       dimension ncfgitem(MNVCASE)
-      character cfgitem(MNVCASE,MNVOPT)*72
-      character rootitem(MNVCASE,MNVOPT)*72
+      character cfgitem(MNVCASE,MNVOPT)*144
+      character rootitem(MNVCASE,MNVOPT)*144
       character actitem(MNVCASE,MNVOPT)*72
       character recitem(MNVCASE,MNVOPT)*72
       character pathitem(MNVCASE,MNVOPT)*72
@@ -580,7 +580,7 @@ C Round results to 4 significant figures and create reporting string.
           NSIG=4
           call sigfig(xd,NSIG,RNO,t12,LSTR)
           xd=RNO
-          if (xd.gt.xmax.or.xd.lt.xmin) then
+          if (.not.(xd.le.xmax.and.xd.ge.xmin)) then  ! also if NaN
             chkresult=' outside'
           else
             chkresult='  inside'
