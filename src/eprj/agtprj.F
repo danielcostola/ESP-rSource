@@ -184,10 +184,6 @@ C If we've made it this far, we should have a valid file name.
 C Save this to common.
       AGTFIL=agtfil_tmp
 
-C Switch to monospace menu font.
-      if (IMFS.ge.4 .and. IMFS.le.7) IMFS=IMFS-4
-      call userfonts(IFS,ITFS,IMFS)
-
 C Set up (possibly) multi-page menu.
       get_pagstr=.false.
       saved=.true.
@@ -269,7 +265,7 @@ C Control options.
         NITEMS=m+MCTL
       endif
 
-      CALL EMENU('Agents',ITEMS,NITEMS,IPICK)
+      CALL EMENUT('Agents',ITEMS,NITEMS,IPICK)
 
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
@@ -424,17 +420,9 @@ C Set log file.
 C Edit an agent.
       elseif (IPICK.gt.MHEAD .and. IPICK.le.(NITEMS-MCTL)) then
 
-C Set variable font.
-        IMFS=IMFS+4
-        call userfonts(IFS,ITFS,IMFS) ! variable font
-
         CALL KEYIND(NITEMS,IPICK,ind,io)
         itmp=indagt(ind)
         CALL AGT_ED(itmp,saved,IER)
-
-C Return to monospace menu font.
-        IMFS=IMFS-4
-        call userfonts(IFS,ITFS,IMFS)
 
 C If the menu is paged, make sure the menu returns to the current page.
         if (IPFLG.gt.0) then

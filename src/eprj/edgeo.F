@@ -8976,10 +8976,6 @@ C Check if we have colour.
 C Switch to fixed width font for menu. Base size on current
 C IMFS or ITFS sizes and remember so can restore.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       if(ITFS.eq.4) ITFS=0
@@ -9082,7 +9078,7 @@ C Help text for this menu.
 
 C Now display the menu.
       write(head,'(A,A)')'Surface topology of ',zname(ICOMP)
-      CALL EMENU(head,VERT,MVERT,IVERT)
+      CALL EMENUT(head,VERT,MVERT,IVERT)
       IF(IVERT.LE.MHEAD)THEN
 
 C Within the header so skip request.
@@ -10588,10 +10584,6 @@ C Also clear tagged items list (IVLST).
 C Switch to fixed width font for menu. Base size on current
 C IMFS or ITFS sizes and remember so can restore.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       IER=0
@@ -10654,7 +10646,7 @@ C If a long list include page facility text.
       item(M+4)  ='- exit                           '
 
 C Help text for this menu is passed from calling routine.
-      CALL EMENU(TITLE,item,MVERT,IVERT)
+      CALL EMENUT(TITLE,item,MVERT,IVERT)
       IF(IVERT.LE.MHEAD)THEN
 
 C Within the header so skip request.

@@ -202,6 +202,8 @@ C      character outs248*248
       character CMDLBL*12,CMDLNAM*80
       CHARACTER topt*72
       character t32*32,DFILE*72,DCNN*72
+      character oldcfg*72,oldroot*32,oldcnn*72  ! to undo a cancelled save as
+      logical cnclsave
       character bidirfile*72,bidirname*12
       CHARACTER dinstpath*60,dirpath*72
       character useraction*8  ! returned from exemplar access call.
@@ -1775,8 +1777,14 @@ C Ask for file name. If save as and V4.2 then offer to save as V4.0
           call gethelptext(helpinsub,helptopic,nbhelp)
           DFILE=' '
           ltmp=LCFGF
+          oldcfg=LCFGF; oldroot=cfgroot; oldcnn=LCNN
+          ioldv=icfgv; ioldu=usecurcfg
    89     CALL EASKF(ltmp,' ','Updated configuration file?',
      &      72,DFILE,'updated configuration file',IER,nbhelp)
+          if(ier.eq.-3)then  ! cancel
+            ier=0
+            goto 3
+          endif
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LCFGF=ltmp
           else
@@ -1788,9 +1796,12 @@ C Give option to alter the base name of the project files.
           helptopic='model_root_name'
           call gethelptext(helpinsub,helptopic,nbhelp)
           t32=cfgroot
-          CALL EASKS(t32,' ','Base name for project files?',
-     &      32,'project','root name',
-     &      IER,nbhelp)
+          CALL EASKSCNCL(t32,' ','Base name for project files?',
+     &      'cancel',cnclsave,32,'project','root name',IER,nbhelp)
+          if(cnclsave)then
+            LCFGF=oldcfg
+            goto 3
+          endif
           if(t32(1:2).ne.'  '.and.t32(1:4).ne.'UNKN')cfgroot=t32
         endif
 
@@ -1804,8 +1815,13 @@ C Also check about connections file.
               write(DCNN,'(a,a)')cfgroot(1:lnblnk(cfgroot)),'.cnn'
               if(LCNN(1:1).eq.' ')LCNN=DCNN
               ltmp=LCNN
-              CALL EASKS(ltmp,' ','Surface connections file name?',
-     &          72,DCNN,'system connx file name',IER,nbhelp)
+              CALL EASKSCNCL(ltmp,' ','Surface connections file name?',
+     &          'cancel',cnclsave,72,DCNN,'system connx file name',
+     &          IER,nbhelp)
+              if(cnclsave)then
+                LCFGF=oldcfg; cfgroot=oldroot; LCNN=oldcnn
+                goto 3
+              endif
               if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
                 LCNN=ltmp
               else
@@ -1818,6 +1834,12 @@ C Also check about connections file.
 
         if(INO.EQ.24)then
           CALL EMKCFG('v',IER)  ! Ask user about version as well.
+          if(ier.eq.-3)then     ! cancel
+            LCFGF=oldcfg; cfgroot=oldroot; LCNN=oldcnn
+            icfgv=ioldv; usecurcfg=ioldu
+            ier=0
+            goto 3
+          endif
         else
           CALL EMKCFG('-',IER)
         endif
@@ -6477,9 +6499,9 @@ C folder chosen by the user and return the full name of its cfg file.
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
       character*(*) newcfg
       character afile*144,dest*144,doit*496,outs*248,line*144
-      character tlist*144,cwd*144,cfl(40)*144
-      logical XST
-      integer ier,iuf,ios,ncf,i
+      character tlist*144,cwd*144,cfl(40)*72,ddest*144,base*144
+      logical XST,OK
+      integer ier,iuf,ios,ncf,i,ivl(40),ix,is,maxw,ld
       ier=0
       newcfg=' '
       helpinsub='prj'
@@ -6498,56 +6520,97 @@ C folder chosen by the user and return the full name of its cfg file.
         ier=1
         return
       endif
-      call usrdir(cwd)
-      dest=cwd
-      CALL EASKS(dest,'Extract the model into folder',
-     &  '(the archive holds the model folder)?',96,cwd,
-     &  'destination folder',IER,nbhelp)
-      if(ier.ne.0.or.dest(1:2).eq.'  ')then
-        ier=-3
-        return
-      endif
 
 C List the cfg files in the archive (model/cfg/x.cfg).
-      write(tlist,'(2a)') dest(1:lnblnk(dest)),'/.esp-r-archive-cfgs'
+      call usrhome(tlist)
+      tlist=tlist(1:lnblnk(tlist))//'/.esp-r-archive-cfgs'
       write(doit,'(5a)') 'tar -tzf "',afile(1:lnblnk(afile)),
      &  '" | grep "^[^/]*/[^/]*/[^/]*\.cfg$" > "',
      &  tlist(1:lnblnk(tlist)),'"'
       call runit(doit,'-')
-      write(doit,'(5a)') 'tar -xzf "',afile(1:lnblnk(afile)),
-     &  '" -C "',dest(1:lnblnk(dest)),'"'
-      call runit(doit,'-')
       iuf=99
-      line=' '
       ncf=0
+      maxw=15
       open(iuf,file=tlist,status='old',iostat=ios)
       if(ios.eq.0)then
-   20   read(iuf,'(a)',iostat=ios) cfl(ncf+1)
+   20   read(iuf,'(a)',iostat=ios) line
         if(ios.eq.0.and.ncf.lt.40)then
           ncf=ncf+1
+          cfl(ncf)=line
+          maxw=max(maxw,lnblnk(line))
           goto 20
         endif
         close(iuf,status='delete')
       endif
-      if(ncf.gt.0)line=cfl(1)
-
-C Several cfg files: list them and ask which one to open.
-      if(ncf.gt.1)then
-        call edisp(iuout,'Model cfg files in the archive:')
-        do i=1,ncf
-          call edisp(iuout,cfl(i))
-        enddo
-        CALL EASKS(line,'Which cfg file (as listed) to open?',' ',
-     &    96,cfl(1),'cfg file in archive',IER,nbhelp)
-        if(line(1:2).eq.'  ')line=cfl(1)
-      endif
-      if(line(1:2).eq.'  ')then
+      if(ncf.eq.0)then
         call usrmsg('No model cfg file (model/cfg/*.cfg) found in',
      &    afile,'W')
         ier=1
         return
       endif
-      write(newcfg,'(3a)') dest(1:lnblnk(dest)),'/',line(1:lnblnk(line))
+
+C Several cfg files: list them and ask which one to open.
+      line=cfl(1)
+      if(ncf.gt.1)then
+        maxw=min(maxw,70)
+        call SORTSTRA(cfl,ncf)
+        ix=1
+        CALL EPICKS(ix,ivl,'Model cfg files in the archive.',
+     &    'Which one to open?',maxw,ncf,cfl,'Model cfg files',IER,
+     &    nbhelp)
+        if(ix.ne.1)then
+          ier=-3
+          return
+        endif
+        line=cfl(ivl(1))
+      endif
+
+C Folder for the model: by default the name in the archive. If it
+C exists ask, and if it is not to be overwritten suggest name_1 etc.
+      call usrdir(cwd)
+      is=index(line,'/')
+      ddest=cwd(1:lnblnk(cwd))//'/'//line(1:is-1)
+      i=index(afile,'/',.true.)
+      if(i.gt.0)ddest=afile(1:i)//line(1:is-1)
+      if(i.gt.0.and.afile(1:1).ne.'/')
+     &  ddest=cwd(1:lnblnk(cwd))//'/'//afile(1:i)//line(1:is-1)
+      dest=ddest
+   30 call setbrowseext('/')
+      CALL EASKF(dest,'Extract the model into folder',
+     &  '(it is created if new)?',96,ddest,'model folder',IER,nbhelp)
+      call setbrowseext(' ')
+      if(ier.ne.0.or.dest(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      if(dest(1:1).ne.'/')dest=cwd(1:lnblnk(cwd))//'/'//dest
+      ld=lnblnk(dest)
+      if(ld.gt.1.and.dest(ld:ld).eq.'/')dest(ld:ld)=' '
+      INQUIRE(FILE=dest,EXIST=XST)
+      if(XST)then
+        CALL EASKOK('This folder already exists:',
+     &    dest(1:lnblnk(dest))//'. Overwrite its files?',OK,nbhelp)
+        if(.not.OK)then
+          base=dest
+          i=0
+   31     i=i+1
+          write(dest,'(2a,i0)') base(1:lnblnk(base)),'_',i
+          INQUIRE(FILE=dest,EXIST=XST)
+          if(XST)goto 31
+          goto 30
+        endif
+      endif
+      write(doit,'(7a)') 'mkdir -p "',dest(1:lnblnk(dest)),
+     &  '" && tar -xzf "',afile(1:lnblnk(afile)),
+     &  '" --strip-components=1 -C "',dest(1:lnblnk(dest)),'"'
+      call runit(doit,'-')
+      write(newcfg,'(2a)') dest(1:lnblnk(dest)),line(is:lnblnk(line))
+      INQUIRE(FILE=newcfg,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Could not extract the model into',dest,'W')
+        ier=1
+        return
+      endif
       write(outs,'(2a)') 'Extracted, opening ',newcfg(1:lnblnk(newcfg))
       call edisp(iuout,outs)
       return
@@ -6585,8 +6648,10 @@ C the full name of the copy's cfg file (which is then opened).
       write(dndir,'(3a)') pdir(1:lnblnk(pdir)),'/',
      &  mname(1:lnblnk(mname))//'_copy'
    10 ndir=dndir
-      CALL EASKS(ndir,'New model folder (full path or name next to',
+      call setbrowseext('/')
+      CALL EASKF(ndir,'New model folder (full path or name next to',
      &  'the current model)?',96,dndir,'new model folder',IER,nbhelp)
+      call setbrowseext(' ')
       if(ier.ne.0.or.ndir(1:2).eq.'  ')then
         ier=-3
         return

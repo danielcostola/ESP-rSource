@@ -29,12 +29,44 @@
 'be lost.'
 *enditem
 
+*item prj save_whole_model
+'The whole model folder, with all its files and sub-folders, is'
+'copied to a new folder, which must not exist yet. The copy is then'
+'opened; the current model is left as it is.'
+' '
+'Give the full path of the new folder, or only a name to place it'
+'next to the current model. Browse selects the folder in which'
+'the new one is created.'
+' '
+'You can also rename the configuration file of the copy.'
+*enditem
+
+*item prj archive_model
+'The whole model folder, with all its files and sub-folders, is'
+'written to one compressed file (.tar.gz), e.g. to send it to'
+'someone or to keep it.'
+' '
+'Databases and weather files taken from outside the model folder'
+'are not in the archive unless they are first copied into the'
+'model. The model then refers to its own copies.'
+*enditem
+
+*item prj open_archived_model
+'Opens a model kept in a compressed file (.tar.gz) made by'
+'archive model.'
+' '
+'If the archive has several configuration files choose the one to'
+'open. Then give the folder for the model. If the folder exists you'
+'are asked whether its files may be overwritten; if not, a new name'
+'is suggested.'
+*enditem
+
 *item prj exemplar_or_other
 'Exemplar models are distributed with ESP-r and used for'
 'teaching & learning purposes or, perhaps, as a starting'
 'point for a new project.'
 ' '
-'The `other` option requires that you have access to a'
+'The other option requires that you have access to a'
 'previously constructed model and that you are able to'
 'specify the location of its configuration file.'
 *enditem

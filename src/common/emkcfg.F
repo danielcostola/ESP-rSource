@@ -312,6 +312,7 @@ C Array of mass flow nodes for writing.
       IER=0
 
 C Open any existing file by this name or create a new file.
+      INQUIRE(FILE=LCFGF,EXIST=lexist)
       CALL EFOPSEQ(IFCFG,LCFGF,3,IER)
       IF(IER.LT.0)THEN
         IER=1
@@ -367,7 +368,7 @@ C     &  ' ',LCNN(1:lnblnk(LCNN)),' ',act
      &      'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
           if(IW.EQ.4)then
             call edisp(iuout,'System configuration file not updated.')
-            return
+            goto 990
           endif
         endif
 
@@ -395,7 +396,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &        'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
             if(IW.EQ.4)then
               call edisp(iuout,'System configuration file not updated.')
-              return
+              goto 990
             endif
           else
             if(LCNN(1:8).eq.'internal')then
@@ -412,7 +413,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &      'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
             if(IW.EQ.4)then
               call edisp(iuout,'System configuration file not updated.')
-              return
+              goto 990
             endif
           endif
         else
@@ -428,7 +429,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &          'legacy','cancel',' ',' ',' ',' ',IW,nbhelp)
               if(IW.EQ.4)then
                 call edisp(iuout,'System configuration not updated.')
-                return 
+                goto 990
               endif
             else
               if(LCNN(1:8).eq.'internal')then
@@ -445,7 +446,7 @@ C surface attributes are correct, otherwise stick to separate cnn file.
      &      'NA','cancel',' ',' ',' ',' ',IW,nbhelp)
               if(IW.EQ.4)then
                 call edisp(iuout,'System configuration not updated.')
-                return
+                goto 990
               endif
             endif
           else
@@ -1981,6 +1982,15 @@ C the total number of connections is written).
         CALL ERPFREE(IUF,IOS)   ! free the connections file
       endif
 
+      RETURN
+
+C Cancelled: do not leave an empty file if there was none.
+  990 if(lexist)then
+        CALL ERPFREE(IFCFG,IOS)
+      else
+        CALL EFDELET(IFCFG,IOS)
+      endif
+      if(act(1:1).eq.'v')IER=-3
       RETURN
 
 C Error messages.

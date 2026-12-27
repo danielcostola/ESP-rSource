@@ -918,10 +918,6 @@ C with ier=1.
 
 C Switch to fixed width font for both the menu and text feedback.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       if(ITFS.eq.4) ITFS=0
@@ -1050,7 +1046,7 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
 C Menu control.
-      CALL EMENU('Surface construction attributes',ISD,ISDN,INODA)
+      CALL EMENUT('Surface construction attributes',ISD,ISDN,INODA)
       IF(INODA.EQ.ISDN)THEN
         IMFS=lastmenufont    ! reset to proportional font
         ITFS=lasttextfont

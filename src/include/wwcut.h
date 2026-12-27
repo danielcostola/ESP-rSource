@@ -158,15 +158,13 @@ void	openaskcnclbox_(char* msg1,char* msg2,char* cncl,long int* asklen,int len1,
 void	openask2altbox_(char* msg1,char* msg2,char* alt,char* alt2,long int* asklen,int len1,
 	int len2,int len3,int len4);
 void	update_edit_str(box ebox,char* edstr,int* xbar,int* lstrlen);
-/* void	track_edit_str(char[] sbuf,XEvent event,int* tx1,int* tf_len,int* tlen,
-	int* tfitchars,int* toffsc,int* tno_valid_event); */
 void	updhelp_(char* items,long int* nitmsptr,long int* iw,int len_items);
 void	egphelp_(long int* impx,long int* impy,long int* ipflg,
 	long int* ishowmoreflg,long int* uresp);
-void	askdialog_(char* sstr,long int* id,long int* iq,int f_len);
-void	askaltdialog_(char* sstr,char* alt,long int* id,long int* iq,int f_len,int a_len);
-void	askcncldialog_(char* sstr,char* cncl,long int* id,long int* iq,int f_len,int a_len);
-void	ask2altdialog_(char* sstr,char* alt,char* alt2,long int* id,long int* iq,
+void	askdialog_(char* sstr,int *id,long int* iq,int f_len);
+void	askaltdialog_(char* sstr,char* alt,int *id,long int* iq,int f_len,int a_len);
+void	askcncldialog_(char* sstr,char* cncl,int *id,long int* iq,int f_len,int a_len);
+void	ask2altdialog_(char* sstr,char* alt,char* alt2,int *id,long int* iq,
 	int f_len,int a_len,int b_len);
 void	msgbox_(char* msg1,char* msg2,int len1,int len2);
 void	abbox_(char* msg1,char* msg2,char* opta,char* optb,long int* ok,
