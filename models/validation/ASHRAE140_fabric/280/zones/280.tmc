@@ -1,0 +1,12 @@
+# transparent properties of 280 defined in zones/280.tmc
+   9   # surfaces
+# tmc index for each surface
+0,0,0,0,0,1,1,0,0
+   3  DG_Bestest   # layers in tmc type 1
+# Transmission @ 5 angles & visible tr.
+   0.703   0.678   0.612   0.438   0.208   0.870
+# For each layer absorption @ 5 angles
+   0.096   0.106   0.115   0.127   0.130
+   0.000   0.000   0.000   0.000   0.000
+   0.072   0.077   0.078   0.070   0.050
+   0  # optical control flag
