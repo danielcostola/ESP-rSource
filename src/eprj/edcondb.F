@@ -45,6 +45,7 @@ C allow choice.
 C Parameters.
       integer iwhich         ! is the legacy database record CLARIFY USE
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       integer imatarrayindex ! is the returned index in matdatarray
 
       common/FILEP/IFIL
@@ -99,6 +100,8 @@ C Assume no changes to db amd user has not entered password.
       chgdb=.false.
       t32 = ' '
       IAF=IFIL+1
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathmat,LFMAT,ronly)
       iwhich=1   ! initial material selections
       iwhich2=1
 
@@ -180,6 +183,10 @@ C Help text for this menu.
 C Now display the menu.
       CALL EMENU('Materials Classes',CLSDES,NCO,ICO)
       IF(ICO.EQ.NCO)THEN
+        if(ronly.and.MODDB)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          MODDB=.false.
+        endif
         IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -545,6 +552,10 @@ C a common data file.
           PDBM(NC+2)='                                 '
           PDBM(NC+3)='                                 '
         endif
+        if(ronly)then
+          PDBM(NC+2)='  add/ delete/ copy: read only   '
+          PDBM(NC+3)='  save: read only                '
+        endif
         PDBM(NC+4)=  '? help                           '
         PDBM(NC+5)=  '- exit menu                      '
         NITMS=NC+5
@@ -561,6 +572,10 @@ C Help text for this menu.
         CALL EMENU(heading,PDBM,NITMS,INO)
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -627,6 +642,8 @@ C material database.
           GOTO 4         ! go back and rebuild initial menu
         ELSEIF(INO.EQ.1.AND.INO.LE.4)THEN
           GOTO 3         ! not a useful selection redo inner menu
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-3))THEN
+          GOTO 3         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='materials_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -1127,6 +1144,7 @@ C allow choice.
 C Parameters
       integer iwhich         ! is the legacy database record CLARIFY USE
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       integer icfcarrayindex ! is the returned index in matdatarray
 
       common/FILEP/IFIL
@@ -1167,6 +1185,8 @@ C Set folder separator (fs) to \ or / as required.
 C Assume no changes to db amd user has not entered password.
       MODDB=.FALSE.
       chgdb=.false.
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathcfc,LCFCDB,ronly)
       t32 = ' '
       IAF=IFIL+1
       iwhich=1   ! initial material selections
@@ -1470,6 +1490,10 @@ C a common data file.
           PDBM(NC+2)='                                 '
           PDBM(NC+3)='                                 '
         endif
+        if(ronly)then
+          PDBM(NC+2)='  add/ delete/ copy: read only   '
+          PDBM(NC+3)='  save: read only                '
+        endif
         PDBM(NC+4)=  '? help                           '
         PDBM(NC+5)=  '- exit menu                      '
         NITMS=NC+5
@@ -1483,6 +1507,10 @@ C Help text for this menu.
         CALL EMENU('CFC Layers Database',PDBM,NITMS,INO)
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -1542,6 +1570,8 @@ C Also edit classification documentation.
           endif
         ELSEIF(INO.GE.4.AND.INO.LE.6)THEN
           GOTO 2
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-3))THEN
+          GOTO 2         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='CFC_layers_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -1923,7 +1953,7 @@ C Passed parameters.
       real IRTRAN,SOLDRTRN,soldrotrfl,soldrinrfl,vistran
       real visotrfl,visinrfl,render
       real airg1,airg2,airg3  ! for gap resistance
-      logical modify,ok
+      logical modify,ok,ronly
 
 C Local variables for gas materials.
       integer jsur   ! for radio button
@@ -2018,6 +2048,8 @@ C Help text for this menu.
 C If there has been a modification check with user prior to
 C updating the common blocks.
         if(modify)then
+          call dbaccess(ipathmat,LFMAT,ronly)   ! says so if read only
+          if(ronly)return
           CALL EASKOK(' ','Accept changes?',OK,nbhelp)
           if(OK)then
             write(matname(index),'(a)') tnam(1:lnblnk(tnam))
@@ -2268,7 +2300,7 @@ C Passed parameters.
       DIMENSION PELM(30)
       CHARACTER PELM*40,tnam*32,tdoc*248,message*32
       real DBCON,DBDEN,DBSHT,THICK
-      logical modify,ok
+      logical modify,ok,ronly
 
 C.....CFC shade or fill gas layer attributes
       real locCFCsolreflout
@@ -2533,6 +2565,8 @@ C.......sum to 100%, alert user and goto 3
 C If there has been a modification check with user prior to
 C updating the common blocks.
         if(modify)then
+          call dbaccess(ipathcfc,LCFCDB,ronly)   ! says so if read only
+          if(ronly)return
           CALL EASKOK(' ','Accept changes in CFC layer?',
      &      OK,nbhelp)
           if(OK)then
@@ -2979,6 +3013,7 @@ C id string.
 C Passed parameters
       integer itrc    ! non-zero if trace active
       logical chgdb   ! if constructions altered
+      logical ronly   ! true if the file cannot be written
       integer ier     ! IER 0 OK IER 1 or 2 problem
       integer isel    ! returns zero is nothing edited otherwise the item
 
@@ -3032,6 +3067,7 @@ C Set folder separator (fs) to \ or / as required.
       ISEL=0  ! reset
       moddb = .false.
       chgdb=.false.
+      call dbaccess(ipathmul,LFMUL,ronly)
       matarrayindex=0
 
 C If the common block MLC has not yet been filled the read in the
@@ -3122,6 +3158,10 @@ C If a long list include page facility text.
       else
         MLCITM(M+5)='> save (to file outside model)'
       endif
+      if(ronly)then
+        MLCITM(M+3)='  add/delete/copy: read only '
+        MLCITM(M+5)='  save: read only '
+      endif
       MLCITM(M+6)='? help                          '
       MLCITM(M+7)='- exit menu                     '
       INO=-4
@@ -3132,6 +3172,13 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       CALL EMENU('Constuctions file',MLCITM,NITMS,INO)
+      if(ronly)then
+        if(INO.EQ.NITMS-2.or.INO.EQ.NITMS-4)goto 2  ! cannot be saved
+        if(INO.EQ.NITMS.and.moddb)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+        endif
+      endif
 
       IF(INO.EQ.NITMS.or.INO.EQ.NITMS-2)THEN
 
@@ -3915,6 +3962,7 @@ C allow choice.
 
 C Parameters
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       character ACTION*1
       integer isel ! is the returned index in mlcdatarray
       integer ier     ! IER 0 OK IER 1 or 2 problem
@@ -3980,6 +4028,8 @@ C Set folder separator (fs) to \ or / as required.
 C Assume no changes to db amd user has not entered password.
       MODDB=.FALSE.
       chgdb=.false.
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathmul,LFMUL,ronly)
       t32 = ' '; t24 = ' '
       IAF=IFIL+1
       iwhich=1   ! initial construction selections
@@ -4063,6 +4113,10 @@ C Help text for this menu.
 C Now display the menu.
       CALL EMENU('Construction Classes',CLSDES,NCO,ICO)
       IF(ICO.EQ.NCO)THEN
+        if(ronly.and.MODDB)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          MODDB=.false.
+        endif
         IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -4493,6 +4547,10 @@ C If a long list include page facility text.
           MLCITM(NC+6)='? help                      '
           MLCITM(NC+7)='- exit menu                 '
         endif
+        if(ronly)then
+          MLCITM(NC+3)='  add/delete/copy: read only'
+          MLCITM(NC+5)='  save: read only           '
+        endif
         NITMS=NC+7
         INO=-4
 
@@ -4507,6 +4565,10 @@ C Help text for this menu.
 
         CALL EMENU(heading,MLCITM,NITMS,INO)
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -4555,6 +4617,8 @@ C prepended.
           ITFS=lasttextfont
           call userfonts(IFS,ITFS,IMFS)
           GOTO 4         ! not a useful selection redo inner menu
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-4))THEN
+          GOTO 2         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='constr_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -7387,3 +7451,56 @@ C Not one of the legal menu choices.
 
       END 
 
+C ********** dbaccess
+C Can the current user save changes to a database? Ronly is returned
+C true, with a message, if the file or its folder cannot be written.
+C Ipath is as in esprdbfile.h (2 is the standard folder).
+      SUBROUTINE dbaccess(ipath,lfile,ronly)
+#include "esprdbfile.h"
+      integer lnblnk  ! function definition
+      integer ipath
+      character*(*) lfile
+      logical ronly
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character longtfile*248,outs*248
+      logical concat,XST
+#ifdef OSI
+      integer ifold,iaccess,icerr
+#else
+      integer*8 ifold,iaccess,icerr
+#endif
+
+      ronly=.false.
+      longtfile=' '
+      if(ipath.eq.2)then
+        lndbp=lnblnk(standarddbpath)
+        write(longtfile,'(3a)') standarddbpath(1:lndbp),'/',
+     &    lfile(1:lnblnk(lfile))
+      else
+        call addpath(lfile,longtfile,concat)
+      endif
+      INQUIRE(FILE=longtfile(1:max(1,lnblnk(longtfile))),EXIST=XST)
+      if(.NOT.XST)return
+      call ckaccess(ifold,iaccess,icerr,longtfile)
+      ronly=iaccess.eq.1
+
+C Saving replaces the file so its folder has to be writable as well.
+      do 10 i=lnblnk(longtfile),2,-1
+        if(longtfile(i:i).eq.'/'.or.longtfile(i:i).eq.char(92))goto 11
+  10  continue
+      goto 12
+  11  call ckaccess(ifold,iaccess,icerr,longtfile(1:i-1))
+      if(iaccess.eq.1)ronly=.true.
+  12  if(ronly)then
+        call edisp(iuout,' ')
+        write(outs,'(2a)') 'Read only: ',longtfile(1:lnblnk(longtfile))
+        call egbold()
+        call edisp(iuout,outs)
+        call egbold()
+        call edisp(iuout,
+     &  'You can browse it but not save changes. To edit, copy it to')
+        call egbold()
+        call edisp(iuout,'the model (previous menu).')
+      endif
+      return
+      end

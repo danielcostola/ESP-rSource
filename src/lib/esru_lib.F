@@ -936,14 +936,27 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
 c ******************** EFDELET ********************
 C Delete file IUN and return ISTAT for compatibility.
 C IUN (integer) is the file unit number
-C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
+C ISTAT (integer) is its status 0=OK, 1=if IUN was zero, 2=if the file
+C cannot be deleted (e.g. read only folder): the file is left as it was.
 
       SUBROUTINE EFDELET(IUN,ISTAT)
       LOGICAL OPND
+      character lfil*144
+      ISTAT=0
       IF(IUN.NE.0)THEN
         INQUIRE(IUN,OPENED=OPND)
-        IF(OPND)CLOSE(IUN,STATUS='DELETE')
-        ISTAT=0
+        IF(OPND)THEN
+          lfil=' '
+          INQUIRE(IUN,NAME=lfil)
+          CLOSE(IUN,STATUS='DELETE',IOSTAT=ios)
+          if(ios.ne.0)then
+            ISTAT=2
+            INQUIRE(IUN,OPENED=OPND)
+            if(OPND)close(IUN,iostat=ios)
+            CALL LUSRMSG('Cannot update (no write permission):',
+     &        lfil,'W')
+          endif
+        ENDIF
       ELSE
         CALL USRMSG(' ',' Unable to delete error channel! ','W')
         ISTAT=1
@@ -1597,6 +1610,10 @@ C overwritten with a file by the same name.
           CALL EASKOK(longtfile,'Overwrite file?',OK,NHELP)
           IF(OK)THEN
             CALL EFDELET(IUN,ISTAT)
+            if(ISTAT.ne.0)then
+              IER=ISTAT
+              return
+            endif
             OPEN(IUN,FILE=longtfile,ACCESS='SEQUENTIAL',
      &           STATUS='NEW',IOSTAT=ISTAT)
           ELSE
