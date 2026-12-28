@@ -5,7 +5,9 @@
 # The first form runs groups 1 to 4; the second one group only: validation,
 # exemplars, prj-menus, documentation or ashrae140 (in CI, one job each, in
 # parallel). ashrae140 (needs python3) replaces the 1995 BESTEST cases, which
-# stay available in prj.
+# stay available in prj. The group quick (pull requests into dev, Ubuntu
+# packages) runs three CEN tests (QUICK_CEN), the
+# exemplars of QUICK and the prj menus.
 # 1. Validation: prj runs the CEN tests of validation/stds_list.
 #    Passes if the number of results inside their ranges is not below MIN_INSIDE.
 # 2. Exemplars: every model in training/exemplars is simulated for 1 day
@@ -19,12 +21,15 @@
 #    tutorials in prj. Passes if every documented key and option is found.
 # Exit status 0 only if all pass.
 
-MIN_INSIDE=60    # CEN results inside range on 2026-12-27 (dev); raise it when results improve
+MIN_INSIDE=110   # CEN results inside range on 2026-12-28 (dev); raise it when results improve
 MIN_ASHRAE=113    # same for ASHRAE 140-2023 (of 114; outside: 900-910 annual heating)
 TIMEOUT=600       # seconds per exemplar
+MIN_QUICK=60      # CEN results of the group quick, all of them
+QUICK_CEN='a\nb\nc'   # conduction, long-wave radiation, solar shading
+QUICK="basic/cfg/bld_basic.cfg cellular_various/cfg/cellular_natv.cfg cellular_various/cfg/cellular_pv.cfg simple/cfg/bld_simple.cfg"
 
 SET=main
-case "$1" in validation|exemplars|prj-menus|documentation|ashrae140) SET=$1; shift;; esac
+case "$1" in validation|exemplars|prj-menus|documentation|ashrae140|quick) SET=$1; shift;; esac
 ESP=${1:-/opt/esp-r}
 LOG=${2:-$PWD/ci_logs}
 export PATH="$ESP/bin:$PATH"
@@ -32,7 +37,9 @@ unset DISPLAY
 mkdir -p "$LOG"
 LOG=$(cd "$LOG" && pwd)   # absolute: tests below write logs from other folders
 fail=0
-run() { [ $SET = main ] || [ $SET = "$1" ]; }   # is this group to be run?
+run() {   # is this group to be run?
+  [ $SET = main ] || [ $SET = "$1" ] || { [ $SET = quick ] && [ "$1" != documentation ]; }
+}
 say() { echo "$1" | tee -a "$LOG/summary.txt"; }
 : > "$LOG/summary.txt"
 
@@ -49,7 +56,9 @@ if run validation; then
 # ---- 1. validation standards (prj: self testing > BESTEST > CEN group > all its tests > report to file)
 echo "== Validation standards ($ESP/validation/stds_list)"
 rm -f /tmp/Stand_tests.txt
-printf 'c\nb\ng\n*\n-\na\n\n-\n-\n-\n-\n' | prj -mode text > "$LOG/validation_prj.log" 2>&1
+CEN='*'
+[ $SET = quick ] && CEN=$QUICK_CEN && MIN_INSIDE=$MIN_QUICK
+printf "c\nb\ng\n$CEN\n-\na\n\n-\n-\n-\n-\n" | prj -mode text > "$LOG/validation_prj.log" 2>&1
 if [ -s /tmp/Stand_tests.txt ]; then
   cp /tmp/Stand_tests.txt "$LOG/validation_report.txt"
   inside=$(grep -c ' inside ' "$LOG/validation_report.txt")
@@ -75,7 +84,9 @@ WORK=$(mktemp -d)
 cp -r "$ESP/training" "$WORK/"
 nok=0; nbad=0; nskip=0
 : > "$LOG/exemplars.txt"
-for cfg in $(awk '$1=="*cfg"{sub(".*/training/","",$2); print $2}' "$ESP/training/exemplars" | sort -u); do
+LIST=$(awk '$1=="*cfg"{sub(".*/training/","",$2); print $2}' "$ESP/training/exemplars" | sort -u)
+[ $SET = quick ] && LIST=$QUICK
+for cfg in $LIST; do
   f="$WORK/training/$cfg"; d=$(dirname "$f"); b=$(basename "$f")
   name=$(awk '$1=="*set"{print $11; exit}' "$f" 2>/dev/null)
   if [ -z "$name" ]; then
