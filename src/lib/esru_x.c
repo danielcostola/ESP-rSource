@@ -2434,11 +2434,12 @@ static void dlg_clear(void)
 
 /* The width of the menu panel is in characters of the proportional menu font, also when the menu is
    a table with the monospaced one: the panel would change with the menu. */
-static void panel_font(void)
+static void prop_font(long int f)
 {
-  long int f = (menu_fnt < 4) ? menu_fnt + 4 : menu_fnt;
+  if (f < 4) f = f + 4;
   winfnt_(&f);
 }
+static void panel_font(void) { prop_font(menu_fnt); }
 
 /* Sides of the panels, for a menu of menu_char characters. */
 static void panel_sides(int menu_char)
@@ -2449,7 +2450,7 @@ static void panel_sides(int menu_char)
   panel_font();
   pmenu.b_right = xrt_width - g;
   pmenu.b_left = pmenu.b_right - f_width*menu_char - U(20);
-  winfnt_(&disp_fnt);
+  prop_font(disp_fnt);                     /* as feat_draw */
   pfeat.b_left = g;  pfeat.b_right = 0;
   if (cfg_boxs >= 0) {
     if (!feat_wide) pfeat.b_right = g + U(30);
@@ -8903,7 +8904,7 @@ static void feat_draw(void)
   box a;
   if (cfg_boxs < 0) return;
   draw_panel(pfeat);
-  winfnt_(&menu_fnt);
+  panel_font();
   y = pfeat.b_top + U(9) + f_height;   /* base of the title, as in the menu */
   ll = U(14);
   feat_icon.b_right = pfeat.b_right - U(8);  feat_icon.b_left = feat_icon.b_right - ll;
@@ -8919,7 +8920,7 @@ static void feat_draw(void)
   sym_tri(a,feat_wide ? 'l' : 'r',black,white);
   if (feat_wide) {
     put_text(bold_font(),&xft_color,pfeat.b_left+U(12),y,"Features",8);
-    winfnt_(&disp_fnt);
+    prop_font(disp_fnt);
     h = f_height + U(9);  dy = h + U(7);
     y += U(14);
     if (y + 9*dy > pfeat.b_bottom - U(4)) {     /* low window */
@@ -8952,11 +8953,11 @@ static int feat_click(int x, int y)
   }
   if (!feat_wide) return 0;
   for (k = 0; k < 9; k++) if (*feat[k].on >= 1 && feat[k].code && xboxinside(*feat[k].b,x,y)) {
-    winfnt_(&disp_fnt);
+    prop_font(disp_fnt);
     feat_btn(k,'!');  XFlush(theDisp);
     winfnt_(&sf);
     cfgpk_(&feat[k].code,1);	/* tell fortran */
-    winfnt_(&disp_fnt);
+    prop_font(disp_fnt);
     feat_btn(k,' ');  XFlush(theDisp);
     winfnt_(&sf);
     return 1;
