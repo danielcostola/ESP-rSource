@@ -4464,6 +4464,14 @@ C account whether we are browsing the model or own it.
         endif
       endif
 
+C Do not suggest a file that exists: name.gif, name_1.gif, name_2.gif ...
+      LN=lnblnk(sstr)-4
+      lltmp=sstr
+      do 12 i=1,999
+        INQUIRE(FILE=sstr,EXIST=okcap)
+        if(okcap)write(sstr,'(2a,i0,a)') lltmp(1:LN),'_',i,'.gif'
+   12 continue
+
 C The X11 version will be returning only the name of the
 C file, while the GTK version will be returning the
 C name with the full path. sstr is the suggested name and
