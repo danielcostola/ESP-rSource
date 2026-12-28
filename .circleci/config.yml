@@ -6,10 +6,13 @@
 # merged (result shown on the PR).
 # Release: for a pull request from "homologation" into "master", build the
 # Debian package (amd64, arm64) on Debian unstable, check it with lintian and
-# piuparts, install it and run the tests again; the .deb files are kept as
-# artifacts and, if a GITHUB_TOKEN project variable is set,
-# attached to a GitHub pre-release. Needs the CircleCI GitHub App integration
+# piuparts, install it and run the tests again. The package is also built,
+# installed and tried on each Ubuntu version. The .deb files are kept as
+# artifacts and, if a GITHUB_TOKEN project variable is set, attached with the
+# Windows installer to a GitHub pre-release. Needs the CircleCI GitHub App integration
 # and a GitHub trigger "PR opened or pushed to" in Project Settings.
+# Short check: for a pull request into "dev", build on Ubuntu 24.04 and run the
+# quick group of tester/ci_tests.sh. The full tests are run by the developer.
 version: 2.1
 
 orbs:
@@ -74,6 +77,31 @@ jobs:
           paths:
             - esp-r
 
+  dev-check:
+    docker:
+      - image: ubuntu:24.04
+    resource_class: large
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - install-packages
+      - checkout
+      - run:
+          name: Build ESP-r (in parallel, then a normal pass)
+          no_output_timeout: 60m
+          command: |
+            MAKEFLAGS="-j4 -k" ./Install --silent -d /opt/esp-r > /dev/null 2>&1 || true
+            ./Install --silent --quick_rebuild -d /opt/esp-r > build.log 2>&1 || { tail -40 build.log; exit 1; }
+      - run:
+          name: Quick tests
+          no_output_timeout: 20m
+          command: tester/ci_tests.sh quick /opt/esp-r ci_logs
+      - store_artifacts:
+          path: build.log
+      - store_artifacts:
+          path: ci_logs
+
   tests:
     parameters:
       group:   # test group of tester/ci_tests.sh
@@ -115,7 +143,7 @@ jobs:
           no_output_timeout: 60m
           command: |
             Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile C:\setup-cygwin.exe
-            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
+            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,ImageMagick,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
             Start-Process -Wait -FilePath C:\setup-cygwin.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
       - run:
           name: Build ESP-r (Cygwin, X11) and the bundle
@@ -140,6 +168,11 @@ jobs:
           path: output
       - store_artifacts:
           path: build.log
+      - persist_to_workspace:
+          root: .
+          paths:
+            - output
+
   debian-package:
     parameters:
       arch:
@@ -198,6 +231,54 @@ jobs:
           paths:
             - debs/<< parameters.arch >>
 
+  ubuntu-package:
+    parameters:
+      version:
+        type: string
+    docker:
+      - image: ubuntu:<< parameters.version >>
+    resource_class: large
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - run:
+          name: Install packaging tools
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential devscripts equivs > /dev/null
+            if [ << parameters.version >> = 20.04 ]; then   # debhelper 13 is in the backports
+              echo "deb http://archive.ubuntu.com/ubuntu focal-backports main universe" >> /etc/apt/sources.list
+              apt-get update -qq; apt-get install -y -qq -t focal-backports debhelper > /dev/null
+            fi
+      - checkout
+      - run:
+          name: Build dependencies (debian/control)
+          command: mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control > /dev/null
+      - run:
+          name: Build package
+          no_output_timeout: 60m
+          command: |
+            dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
+            mkdir -p debs/ubuntu<< parameters.version >>
+            for f in ../esp-r_*.deb; do n=$(basename $f .deb); cp $f debs/ubuntu<< parameters.version >>/${n%_*}_ubuntu<< parameters.version >>_${n##*_}.deb; done
+            ls -l debs/*
+      - run:
+          name: Install package and run the quick tests
+          no_output_timeout: 20m
+          command: |
+            apt-get install -y -qq ./debs/*/esp-r_*.deb > /dev/null
+            tester/ci_tests.sh quick /usr/share/esp-r ci_logs
+      - comment-if-failed
+      - store_artifacts:
+          path: debs
+      - store_artifacts:
+          path: ci_logs
+      - persist_to_workspace:
+          root: .
+          paths:
+            - debs/ubuntu<< parameters.version >>
+
   piuparts:
     machine:
       image: ubuntu-2404:current
@@ -221,16 +302,20 @@ jobs:
       - attach_workspace:
           at: .
       - run:
-          name: GitHub pre-release with the .deb files (skipped without GITHUB_TOKEN)
+          name: GitHub pre-release with the .deb files and the Windows installer (skipped without GITHUB_TOKEN)
           command: |
             if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are in the artifacts)."; exit 0; fi
             apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
             tag="deb-${CIRCLE_SHA1:0:8}"
-            gh release create "$tag" debs/*/esp-r_*.deb --repo "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" \
-              --target "$CIRCLE_SHA1" --prerelease --title "Debian packages $tag (PR to master)" \
+            gh release create "$tag" debs/*/esp-r_*.deb output/*.exe --repo "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" \
+              --target "$CIRCLE_SHA1" --prerelease --title "Packages $tag (PR to master)" \
               --notes "Provisional packages built from homologation for the pull request into master."
 
 workflows:
+  dev:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "dev"
+    jobs:
+      - dev-check
   homologation:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
@@ -257,13 +342,10 @@ workflows:
           group: ashrae140
           rc: large
           requires: [build]
-  windows:
-    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
-    jobs:
-      - windows-installer
   release:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
+      - windows-installer
       - debian-package:
           name: debian-amd64
           arch: amd64
@@ -272,7 +354,13 @@ workflows:
           name: debian-arm64
           arch: arm64
           rc: arm.large
+      - ubuntu-package:
+          name: ubuntu-<< matrix.version >>
+          matrix:
+            alias: ubuntu
+            parameters:
+              version: ["20.04", "22.04", "24.04", "26.04"]
       - piuparts:
           requires: [debian-amd64]
       - prerelease:
-          requires: [debian-amd64, debian-arm64, piuparts]
+          requires: [debian-amd64, debian-arm64, piuparts, ubuntu, windows-installer]

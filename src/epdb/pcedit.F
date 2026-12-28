@@ -57,17 +57,17 @@ C end-of-file marker will be adjusted accordingly.
       dummy=999.
       write(ifil,rec=nxtrec,iostat=istat,err=1) dummy
       
-      zitem(1)='a Generic type      '
-      zitem(2)='b Description       ' 
-      zitem(3)='c Component code    '
-      zitem(4)='d Nodal description '
-      zitem(5)='e Miscellaneous data'
+      zitem(1)='a generic type      '
+      zitem(2)='b description       ' 
+      zitem(3)='c component code    '
+      zitem(4)='d nodal description '
+      zitem(5)='e miscellaneous data'
       zitem(6)=' ------------------ '
-      zitem(7)='f Save changes      '
+      zitem(7)='f save changes      '
       zitem(8)=' ------------------ '
       zitem(9)='! list current data '
       zitem(10)='? help              '
-      zitem(11)='- Exit              '
+      zitem(11)='- exit              '
 
       if(ival.eq.0) then
 

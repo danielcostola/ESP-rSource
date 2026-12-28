@@ -548,7 +548,7 @@ C If a long list, include page facility text.
         VERT(M+1)='  _______________________________________________'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page ------- Part: ',I2,' of ',I2,
+   15   FORMAT   ('0 page ------- Part: ',I2,' of ',I2,
      &    ' -----------')
       ENDIF
       VERT(M+2)  ='+ add/delete/copy control loop            '
@@ -1614,31 +1614,31 @@ C starting up the menu based control period definition.
         endif
 
         ictyp=0
-        SALT(1)= 'Basic ideal control                    '
-        SALT(2)= 'No control (free-floating)             '
-        SALT(3)= 'Pre-heat (cool)control                 '
-        SALT(4)= 'Fixed heat injection and extraction    '
+        SALT(1)= 'basic ideal control                    '
+        SALT(2)= 'no control (free-floating)             '
+        SALT(3)= 'pre-heat (cool)control                 '
+        SALT(4)= 'fixed heat injection and extraction    '
         SALT(5)= 'PID control action                     '
-        SALT(6)= 'Flux connection between zone & plant   '
-        SALT(7)= 'Multi-stage control with hysteresis    '
-        SALT(8)= 'Variable supply temp. with constraints '
-        SALT(9)= 'Heat pipe emulator                     '
-        SALT(10)='Two position controller                '
-        SALT(11)='Match sensed & recorded values (ideal) '
-        SALT(12)='Match sensed & recorded values (on/off)'
-        SALT(13)='Time-proportioning (on/off)            '
-        SALT(14)='Floating three-position control        '
-        SALT(15)='Optimum start control (with rewind)    '
-        SALT(16)='Optimum stop control                   '
-        SALT(17)='Fuzzy Logic PI or PD control           '
-        SALT(18)='Null control                           '
-        SALT(19)='Multi-sensor control                   '
-        SALT(20)='Evaporative source (surface)           '
-        SALT(21)='Slave capacity control                 '
+        SALT(6)= 'flux connection between zone & plant   '
+        SALT(7)= 'multi-stage control with hysteresis    '
+        SALT(8)= 'variable supply temp. with constraints '
+        SALT(9)= 'heat pipe emulator                     '
+        SALT(10)='two position controller                '
+        SALT(11)='match sensed & recorded values (ideal) '
+        SALT(12)='match sensed & recorded values (on/off)'
+        SALT(13)='time-proportioning (on/off)            '
+        SALT(14)='floating three-position control        '
+        SALT(15)='optimum start control (with rewind)    '
+        SALT(16)='optimum stop control                   '
+        SALT(17)='fuzzy logic PI or PD control           '
+        SALT(18)='null control                           '
+        SALT(19)='multi-sensor control                   '
+        SALT(20)='evaporative source (surface)           '
+        SALT(21)='slave capacity control                 '
         SALT(22)='VAV cooling with CAV reheat            '
-        SALT(23)='Match sensed values (2 setpoints)      '
-        SALT(24)='Adaptive human comfort model           '
-        SALT(25)='Occupancy activated basic ideal control'
+        SALT(23)='match sensed values (2 setpoints)      '
+        SALT(24)='adaptive human comfort model           '
+        SALT(25)='occupancy activated basic ideal control'
         if(iclaw.ne.0)then
           write(outs,'(a,a)') 'Current control law: ',SALT(iclaw)
           call edisp(iuout,outs)
@@ -4298,7 +4298,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _______________________________ '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' --')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' --')
       ENDIF
       WRITE(vert(m+2),'(a)') '* add/ delete a period '
       WRITE(vert(m+3),'(a)') '? help '
@@ -4872,8 +4872,8 @@ C of if:elseif:else recover.
         write(outs,'(a,i3,a)')'Select a control law (currently: ',
      &    ino,')'
         call MENUATOL(outs,' Available laws',
-     &   'a Global on-off controller','b Global capacity controller',
-     &   'c Global schedule on controller','d Global multisensor ',
+     &   'a global on-off controller','b global capacity controller',
+     &   'c global schedule on controller','d global multisensor ',
      &   ' ',' ',' ',' ',' ',' ',' ',' ',ino,idno,nbhelp)
         if(ino.eq.0)then
           continue
@@ -6829,7 +6829,7 @@ C Following calendar day types.
       CALL EVCNTRL(icfoc,icloop,iday,iper,'T',SSTR)
       write(VERT(3),'(2a)')        '    ',SSTR(1:40)
       write(VERT(4),'(a)')         '  _________________________________'
-      write(VERT(5),'(a,f6.3)')    '1 Starting at: ',tcpst
+      write(VERT(5),'(a,f6.3)')    '1 starting at: ',tcpst
 
 C Display the control law from the file or if modval is true then
 C use the value set when the user selected the other control.
@@ -6838,7 +6838,7 @@ C use the value set when the user selected the other control.
       else
         CALL EVCNTRLAW(icfoc,icloop,iday,iper,TMP,LTMP)
       endif
-      write(VERT(6),'(2a)')        '2 Law: ',TMP(1:38)
+      write(VERT(6),'(2a)')        '2 law: ',TMP(1:38)
 
 C Loop through the items until the page to be displayed. M is the 
 C current menu line index. Build up text strings for the menu. 
@@ -6880,15 +6880,15 @@ C If a long list include page facility text.
 
 C Offer switch to previous or next period.
       if(iper.gt.1.and.iper.lt.nper)then
-        VERT(M+2)='+ Shift to earlier or later period'
+        VERT(M+2)='+ shift to earlier or later period'
       elseif(iper.eq.1)then
-        VERT(M+2)='+ Shift to later period          '
+        VERT(M+2)='+ shift to later period          '
       elseif(iper.eq.nper)then
-        VERT(M+2)='+ Shift to earlier period        '
+        VERT(M+2)='+ shift to earlier period        '
       endif
-      VERT(M+3)  ='! List details                   '
-      VERT(M+4)  ='? Help                           '
-      VERT(M+5)  ='- Exit                           '
+      VERT(M+3)  ='! list details                   '
+      VERT(M+4)  ='? help                           '
+      VERT(M+5)  ='- exit                           '
 
 C Now display the menu.
       CALL EMENU(head,VERT,MVERT,IVERT)
@@ -6971,31 +6971,31 @@ C control law to trap changes.
         iclawcurrent=iclaw
        if(icfoc.eq.0)then
         if(ictyp.eq.0)then
-          SALT(1)= 'Basic controller for heating/cooling   '
-          SALT(2)= 'Free-float controller                  '
-          SALT(3)= 'Basic pre-heat or pre-cool controller  '
-          SALT(4)= 'Fixed heat injection and extraction    '
+          SALT(1)= 'basic controller for heating/cooling   '
+          SALT(2)= 'free-float controller                  '
+          SALT(3)= 'basic pre-heat or pre-cool controller  '
+          SALT(4)= 'fixed heat injection and extraction    '
           SALT(5)= 'PID control action for heating/cooling '
           SALT(6)= ' Flux connection between zone & plant  '
-          SALT(7)= 'Multi-stage control with hysteresis    '
+          SALT(7)= 'multi-stage control with hysteresis    '
           SALT(8)= 'CAV variable supply T with constraints '
           SALT(9)= ' Heat pipe from `outside` to inside    '
-          SALT(10)='Two position controller for heat/cool  '
+          SALT(10)='two position controller for heat/cool  '
           SALT(11)=' Match sensed/recorded value (ideal)   '
           SALT(12)=' Match sensed/recorded value (on/off)  '
-          SALT(13)='Time-proportioning separate (on/off)   '
-          SALT(14)='Floating `three-position` control      '
-          SALT(15)='Optimum start (with rewind) control    '
+          SALT(13)='time-proportioning separate (on/off)   '
+          SALT(14)='floating `three-position` control      '
+          SALT(15)='optimum start (with rewind) control    '
           SALT(16)=' Optimum stop control                  '
           SALT(17)=' Fuzzy Logic PI-PD control             '
           SALT(18)=' Null controller.                      '
           SALT(19)=' Multi-sensor heating/cooling          '
           SALT(20)=' Evaporative source (surface)          '
-          SALT(21)='Slave Capacity Controller              '
+          SALT(21)='slave capacity controller              '
           SALT(22)='VAV cooling with CAV reheat (BETA)     '
-          SALT(23)='Match sensed values (ideal:2 setpoints)'
-          SALT(24)='Adaptive human comfort model           '
-          SALT(25)='Occupancy activated basic controller   '
+          SALT(23)='match sensed values (ideal:2 setpoints)'
+          SALT(24)='adaptive human comfort model           '
+          SALT(25)='occupancy activated basic controller   '
           if(iclawcurrent.ne.0)then
             write(outs,'(2a)') ' Current control law: ',
      &        SALT(iclawcurrent)
@@ -7337,15 +7337,15 @@ C The user did not alter the control law.
        elseif(icfoc.eq.6)then
 
 C Complex fenestration control law        
-        SALT(1)= 'Basic control      '
-        SALT(2)= 'Schedule           '
+        SALT(1)= 'basic control      '
+        SALT(2)= 'schedule           '
         SALT(3)= '* undefined  *     '
         SALT(4)= '* undefined  *     '
         SALT(5)= '* undefined  *     '
         SALT(6)= '* undefined  *     '
         SALT(7)= '* undefined  *     '
         SALT(8)= '* undefined  *     '
-        SALT(9)= 'Temporal data file '
+        SALT(9)= 'temporal data file '
         if(iclawcurrent.ne.0)then
           write(outs,'(2a)') ' Current control law: ',
      &        SALT(iclawcurrent)
@@ -7724,27 +7724,27 @@ C used to that the index matches the cm position.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Maximum heating capacity (W)'
+          menu(2)='maximum heating capacity (W)'
           prompt1(2)='Maximum heating capacity (W) which is available'
           prompt2(2)='to meet the demand. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Minimum heating capacity (W)'
+          menu(3)='minimum heating capacity (W)'
           prompt1(3)='Minimum heating capacity (W) The flux injected'
           prompt2(3)='will never drop below this level. '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=0.0
-          menu(4)='Maximum cooling capacity (W)'
+          menu(4)='maximum cooling capacity (W)'
           prompt1(4)='Maximum cooling capacity (W) which is available'
           prompt2(4)='to meet the demand. '
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=1000.0
-          menu(5)='Minimum cooling capacity (W)'
+          menu(5)='minimum cooling capacity (W)'
           prompt1(5)='Minimum cooling capacity (W) The flux extracted'
           prompt2(5)='will never be less than this. '
           ndec(5)=1; vmin(5)=0.0; vmax(5)=999999.0; vdef(5)=0.0
-          menu(6)='Heating setpoint (C)'
+          menu(6)='heating setpoint (C)'
           prompt1(6)='Heating setpoint (C) (temperature to meet if'
           prompt2(6)='there is sufficient capacity) '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=300.0; vdef(6)=20.0
-          menu(7)='Cooling setpoint (C)'
+          menu(7)='cooling setpoint (C)'
           prompt1(7)='Cooling setpoint (C (temperature to meet if)'
           prompt2(7)='there is sufficient capacity) '
           ndec(7)=3; vmin(7)=-100.0; vmax(7)=400.0; vdef(7)=24.0
@@ -7775,20 +7775,20 @@ C Depending on the current number of miscel items also do humidity.
             ndec(12)=1; vmin(12)=0.0; vmax(12)=2.0; vdef(12)=0.0
             continue
           elseif(int(cm(1)).eq.11)then
-            menu(8)='Upper humidity set point (%)'
+            menu(8)='upper humidity set point (%)'
             prompt1(8)='Upper humidity set point (%)'
             prompt2(8)=' '
             ndec(8)=3; vmin(8)=0.0; vmax(8)=100.0; vdef(8)=40.0
-            menu(9)='Lower humidity set point (%)'
+            menu(9)='lower humidity set point (%)'
             prompt1(9)='Lower humidity set point (%)'
             prompt2(9)=' '
             ndec(9)=3; vmin(9)=0.0; vmax(9)=100.0; vdef(9)=40.0
             if(int(cm(12)).eq.1)then
-              menu(10)='Max Humidification rate (g/s)'
+              menu(10)='max Humidification rate (g/s)'
               prompt1(10)='Max Humidification rate (g/s)'
               prompt2(10)=' '
               ndec(10)=3; vmin(10)=0.0; vmax(10)=1000.0; vdef(10)=2.0
-              menu(11)='Max Dehumidification rate (g/s)'
+              menu(11)='max Dehumidification rate (g/s)'
               prompt1(11)='Max Dehumidification rate (g/s)'
               prompt2(11)=' '
               ndec(11)=3; vmin(11)=0.0; vmax(11)=1000.0; vdef(11)=2.0
@@ -7823,7 +7823,7 @@ C Depending on the current number of miscel items also do humidity.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Free floating control (no data)'
+          menu(2)='free floating control (no data)'
           prompt1(2)=' '
           prompt2(2)=' '
           ndec(2)=-1; vmin(2)=0.0; vmax(2)=0.0; vdef(2)=0.0
@@ -7835,19 +7835,19 @@ C Depending on the current number of miscel items also do humidity.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Heat injection (fixed W) '
+          menu(2)='heat injection (fixed W) '
           prompt1(2)='Heat injection (fixed W) if temperature drops'
           prompt2(2)='below the heating setpoint. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=9999999.0; vdef(2)=1000.0
-          menu(3)='Cooling extract (fixed W) '
+          menu(3)='cooling extract (fixed W) '
           prompt1(3)='Cooling extract (fixed W) if temperature goes '
           prompt2(3)='over the cooling setpoint. '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=9999999.0; vdef(3)=1000.0
-          menu(4)='Heating setpoint (C) '
+          menu(4)='heating setpoint (C) '
           prompt1(4)='Heating setpoint (C) below which heating will '
           prompt2(4)='be called for '
           ndec(4)=3; vmin(4)=0.0; vmax(4)=100.0; vdef(4)=20.0
-          menu(5)='Cooling setopoint (C) '
+          menu(5)='cooling setopoint (C) '
           prompt1(5)='Cooling setopoint (C) above which cooling will '
           prompt2(5)='be called for '
           ndec(5)=3; vmin(5)=0.0; vmax(5)=100.0; vdef(5)=24.0
@@ -7859,50 +7859,50 @@ C Depending on the current number of miscel items also do humidity.
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=100.0; vdef(1)=0.0
           if(nint(cm(2)).eq.1)then
-            menu(2)='Mode >> Proportional'
+            menu(2)='mode >> Proportional'
             nmenulines=10    ! set to the last cm index used
           elseif(nint(cm(2)).eq.2)then
-            menu(2)='Mode >> Proportional +integral'
+            menu(2)='mode >> Proportional +integral'
             nmenulines=11    ! set to the last cm index used
           elseif(nint(cm(2)).eq.3)then
-            menu(2)='Mode >> Proportional +derivitive'
+            menu(2)='mode >> Proportional +derivitive'
             nmenulines=11    ! set to the last cm index used
           elseif(nint(cm(2)).eq.4)then
-            menu(2)='Mode >>Proportional P+I+D'
+            menu(2)='mode >>Proportional P+I+D'
             nmenulines=12    ! set to the last cm index used
           endif
           prompt1(2)='Proportional is one, for P+I use two,'
           prompt2(2)='for P+D use three, for P+I+D use four.'
           ndec(2)=0; vmin(2)=0.0; vmax(2)=4.0; vdef(2)=0.0
-          menu(3)='Maximum heating capacity (W) '
+          menu(3)='maximum heating capacity (W) '
           prompt1(3)='Maximum heating capacity (W) '
           prompt2(3)=' '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=1000.0
-          menu(4)='Minimum heating capacity (W) '
+          menu(4)='minimum heating capacity (W) '
           prompt1(4)='Minimum heating capacity (W) (will not go below'
           prompt2(4)='this amount e.g. for uninsulated pipes)'
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=0.0
-          menu(5)='Heating setpoint (C)'
+          menu(5)='heating setpoint (C)'
           prompt1(5)='Heating setpoint (C) '
           prompt2(5)='(in the middle of the proportional band) '
           ndec(5)=3; vmin(5)=0.0; vmax(5)=100.0; vdef(5)=20.0
-          menu(6)='Heating throttling range (C) '
+          menu(6)='heating throttling range (C) '
           prompt1(6)='Heating throttling range (proportional band) (C)'
           prompt2(6)=' '
           ndec(6)=3; vmin(6)=0.0; vmax(6)=20.0; vdef(6)=2.0
-          menu(7)='Maximum cooling capacity (W)'
+          menu(7)='maximum cooling capacity (W)'
           prompt1(7)='Maximum cooling capacity (W) '
           prompt2(7)=' '
           ndec(7)=1; vmin(7)=0.0; vmax(7)=999999.0; vdef(7)=1000.0
-          menu(8)='Minimum cooling capacity (W)'
+          menu(8)='minimum cooling capacity (W)'
           prompt1(8)='Minimum cooling capacity (W) (will not drop below'
           prompt2(8)='this amount) '
           ndec(8)=1; vmin(8)=0.0; vmax(8)=999999.0; vdef(8)=0.0
-          menu(9)='Cooling setpoint (C) '
+          menu(9)='cooling setpoint (C) '
           prompt1(9)='Cooling setpoint (C) '
           prompt2(9)='(in the middle of the proportional band) '
           ndec(9)=3; vmin(9)=0.0; vmax(9)=100.0; vdef(9)=24.0
-          menu(10)='Cooling throttling range (C) '
+          menu(10)='cooling throttling range (C) '
           prompt1(10)='Cooling throttling range (proportional band) (C)'
           prompt2(10)=' '
           ndec(10)=3; vmin(10)=0.0; vmax(10)=10.0; vdef(10)=2.0
@@ -7916,7 +7916,7 @@ C Depending on the current number of miscel items also do humidity.
             prompt2(12)=' '
             ndec(12)=-1; vmin(12)=0.0; vmax(12)=0.0; vdef(12)=0.0
           elseif(nint(cm(2)).eq.2)then
-            menu(11)='Integral action time [secs] '
+            menu(11)='integral action time [secs] '
             prompt1(11)='Integral action time [secs] '
             prompt2(11)=' '
             ndec(11)=1; vmin(11)=0.0; vmax(11)=10000.0; vdef(11)=600.0
@@ -7925,7 +7925,7 @@ C Depending on the current number of miscel items also do humidity.
             prompt2(12)=' '
             ndec(12)=-1; vmin(12)=1.0; vmax(12)=0.0; vdef(12)=0.0
           elseif(nint(cm(2)).eq.3)then
-            menu(11)='Derivative action time [secs] '
+            menu(11)='derivative action time [secs] '
             prompt1(11)='Derivative action time [secs] '
             prompt2(11)=' '
             ndec(11)=1; vmin(11)=1.0; vmax(11)=10000.0; vdef(11)=600.0
@@ -7934,11 +7934,11 @@ C Depending on the current number of miscel items also do humidity.
             prompt2(12)=' '
             ndec(12)=-1; vmin(12)=0.0; vmax(12)=0.0; vdef(12)=0.0
           elseif(nint(cm(2)).eq.4)then
-            menu(11)='Integral action time [secs] '
+            menu(11)='integral action time [secs] '
             prompt1(11)='Integral action time [secs] '
             prompt2(11)=' '
             ndec(11)=1; vmin(11)=1.0; vmax(11)=10000.0; vdef(11)=600.0
-            menu(12)='Derivative action time [secs] '
+            menu(12)='derivative action time [secs] '
             prompt1(12)='Derivative action time [secs] '
             prompt2(12)=' '
             ndec(12)=1; vmin(12)=1.0; vmax(12)=10000.0; vdef(12)=600.0
@@ -7958,51 +7958,51 @@ C A multi-stage controller with hysteresis.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Heat capacity at OFF state (W)'
+          menu(2)='heat capacity at OFF state (W)'
           prompt1(2)='Heat capacity at OFF state (W) (typically zero'
           prompt2(2)='and a non-zero base load is allowed '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=0.0
-          menu(3)='Heat capacity at 1st stage (W) '
+          menu(3)='heat capacity at 1st stage (W) '
           prompt1(3)='Heat capacity at 1st stage (W)'
           prompt2(3)='(must be greater than base load)'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=1000.0
-          menu(4)='Heat capacity at 2nd stage (W)'
+          menu(4)='heat capacity at 2nd stage (W)'
           prompt1(4)='Heat capacity at 2nd stage (W)'
           prompt2(4)='(must be greater than 1st stage)'
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=2000.0
-          menu(5)='Heat capacity at 3rd stage (W)'
+          menu(5)='heat capacity at 3rd stage (W)'
           prompt1(5)='Heat capacity at 3rd stage (W)'
           prompt2(5)='(must be greater than 2nd stage)'
           ndec(5)=1; vmin(5)=0.0; vmax(5)=999999.0; vdef(5)=3000.0
-          menu(6)='Cool capacity at OFF state (W)'
+          menu(6)='cool capacity at OFF state (W)'
           prompt1(6)='Cool capacity at OFF state (W) (typically zero'
           prompt2(6)='and a non-zero base load is allowed '
           ndec(6)=1; vmin(6)=0.0; vmax(6)=999999.0; vdef(6)=0.0
-          menu(7)='Cool capacity at 1st stage (W)'
+          menu(7)='cool capacity at 1st stage (W)'
           prompt1(7)='Cool capacity at 1st stage (W)'
           prompt2(7)='(must be greater than base load) '
           ndec(7)=1; vmin(7)=0.0; vmax(7)=999999.0; vdef(7)=1000.0
-          menu(8)='Cool capacity at 2nd stage (W)'
+          menu(8)='cool capacity at 2nd stage (W)'
           prompt1(8)='Cool capacity at 2nd stage (W)'
           prompt2(8)='(must be greater than 1st stage)'
           ndec(8)=1; vmin(8)=0.0; vmax(8)=999999.0; vdef(8)=2000.0
-          menu(9)='Cool capacity at 3rd stage (W)'
+          menu(9)='cool capacity at 3rd stage (W)'
           prompt1(9)='Cool capacity at 3rd stage (W)'
           prompt2(9)='(must be greater than 2nd stage) '
           ndec(9)=1; vmin(9)=0.0; vmax(9)=999999.0; vdef(9)=3000.0
-          menu(10)='Heating setpoint (C)'
+          menu(10)='heating setpoint (C)'
           prompt1(10)='Heating setpoint (C)'
           prompt2(10)=' '
           ndec(10)=3; vmin(10)=0.0; vmax(10)=100.0; vdef(10)=20.0
-          menu(11)='Heating deadband (C)'
+          menu(11)='heating deadband (C)'
           prompt1(11)='Heating deadband (C)'
           prompt2(11)='(zero or greater)'
           ndec(11)=3; vmin(11)=0.0; vmax(11)=10.0; vdef(11)=1.0
-          menu(12)='Cooling setpoint (C)'
+          menu(12)='cooling setpoint (C)'
           prompt1(12)='Cooling setpoint (C)'
           prompt2(12)=' '
           ndec(12)=3; vmin(12)=0.0; vmax(12)=100.0; vdef(12)=24.0
-          menu(13)='Cooling deadband (C)'
+          menu(13)='cooling deadband (C)'
           prompt1(13)='Cooling deadband (C)'
           prompt2(13)='(zero or greater)'
           ndec(13)=3; vmin(13)=0.0; vmax(13)=10.0; vdef(13)=1.0
@@ -8016,33 +8016,33 @@ C Variable supply temperature with limit constraints.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Maximum supply temperature (C)'
+          menu(2)='maximum supply temperature (C)'
           prompt1(2)='Maximum (heating) supply temperature (C) '
           prompt2(2)=' '
           ndec(2)=3; vmin(2)=-10.0; vmax(2)=100.0; vdef(2)=30.0
-          menu(3)='Minimum supply temperature (C)'
+          menu(3)='minimum supply temperature (C)'
           prompt1(3)='Minimum (cooling) supply temperature (C)'
           prompt2(3)=' '
           ndec(3)=3; vmin(3)=-10.0; vmax(3)=100.0; vdef(3)=10.0
-          menu(4)='Air supply flow rate (m^3/sec) '
+          menu(4)='air supply flow rate (m^3/sec) '
           prompt1(4)='Air supply flow rate (m^3/sec) '
           prompt2(4)=' '
           ndec(4)=4; vmin(4)=0.0; vmax(4)=100.0; vdef(4)=1.0
-          menu(5)='Heating (room) setpoint (C)'
+          menu(5)='heating (room) setpoint (C)'
           prompt1(5)='Heating (room) setpoint (C) '
           prompt2(5)=' '
           ndec(5)=3; vmin(5)=-100.0; vmax(5)=100.0; vdef(5)=18.0
-          menu(6)='Cooling (room) setpoint (C)'
+          menu(6)='cooling (room) setpoint (C)'
           prompt1(6)='Cooling (room) setpoint (C)'
           prompt2(6)=' '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=100.0; vdef(6)=24.0
           if(int(cm(7)).eq.0)then
-            menu(7)='Cooling >> enabled '
+            menu(7)='cooling >> enabled '
             prompt1(7)='Cooling is available in the supply (value is'
             prompt2(7)='a zero) change to a one to turn off cooling)'
             ndec(7)=0; vmin(7)=0.0; vmax(7)=1.0; vdef(7)=0.0
           elseif(int(cm(7)).eq.1)then
-            menu(7)='Cooling >> not enabled '
+            menu(7)='cooling >> not enabled '
             prompt1(7)='Cooling is not available in the supply (value'
             prompt2(7)='is a one) change to zero to turn on cooling)'
             ndec(7)=0; vmin(7)=0.0; vmax(7)=1.0; vdef(7)=0.0
@@ -8062,27 +8062,27 @@ C Two position control with separate setpoints for heating and cooling.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Heating (fixed) capacity (W)'
+          menu(2)='heating (fixed) capacity (W)'
           prompt1(2)='Heating capacity (W) used for ON state'
           prompt2(2)='(injection is at a fixed rate)'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Cooling (fixed) capacity (W)'
+          menu(3)='cooling (fixed) capacity (W)'
           prompt1(3)='Cooling capacity (W) used for ON state'
           prompt2(3)='(extraction is at a fixed rate) '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=1000.0
-          menu(4)='Heating ON setpoint (C)'
+          menu(4)='heating ON setpoint (C)'
           prompt1(4)='Heating ON setpoint (C) (turn on heating if'
           prompt2(4)='the temperature falls below this setpoint)'
           ndec(4)=3; vmin(4)=-100.0; vmax(4)=100.0; vdef(4)=18.0
-          menu(5)='Heating OFF setpoint (C)'
+          menu(5)='heating OFF setpoint (C)'
           prompt1(5)='Heating OFF setpoint (C) (turn off heating if'
           prompt2(5)='the temperature goes above this point) '
           ndec(5)=3; vmin(5)=-100.0; vmax(5)=100.0; vdef(5)=22.0
-          menu(6)='Cooling ON setpoint (C) '
+          menu(6)='cooling ON setpoint (C) '
           prompt1(6)='Cooling ON setpoint (C) (turn on cooling if'
           prompt2(6)='the temperature goes above this setpoint) '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=100.0; vdef(6)=26.0
-          menu(7)='Cooling OFF setpoint (C) '
+          menu(7)='cooling OFF setpoint (C) '
           prompt1(7)='Cooling OFF setpoint (C) (turn off cooling if'
           prompt2(7)='the temperature goes below this setpoint) '
           ndec(7)=3; vmin(7)=-100.0; vmax(7)=100.0; vdef(7)=24.0
@@ -8107,51 +8107,51 @@ C and cooling (initial part of the input is similar to control 10).
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Heating (fixed) capacity (W)'
+          menu(2)='heating (fixed) capacity (W)'
           prompt1(2)='Heating capacity (W) used for ON state'
           prompt2(2)='(injection is at a fixed rate)'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Cooling (fixed) capacity (W)'
+          menu(3)='cooling (fixed) capacity (W)'
           prompt1(3)='Cooling capacity (W) used for ON state'
           prompt2(3)='(extraction is at a fixed rate) '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=1000.0
-          menu(4)='Heating ON setpoint (C)'
+          menu(4)='heating ON setpoint (C)'
           prompt1(4)='Heating ON setpoint (C) (turn on heating if'
           prompt2(4)='the temperature falls below this setpoint)'
           ndec(4)=3; vmin(4)=-100.0; vmax(4)=100.0; vdef(4)=18.0
-          menu(5)='Heating OFF setpoint (C)'
+          menu(5)='heating OFF setpoint (C)'
           prompt1(5)='Heating OFF setpoint (C) (turn off heating if'
           prompt2(5)='the temperature goes above this point) '
           ndec(5)=3; vmin(5)=-100.0; vmax(5)=100.0; vdef(5)=22.0
-          menu(6)='Cooling ON setpoint (C) '
+          menu(6)='cooling ON setpoint (C) '
           prompt1(6)='Cooling ON setpoint (C) (turn on cooling if'
           prompt2(6)='the temperature goes above this setpoint) '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=100.0; vdef(6)=26.0
-          menu(7)='Cooling OFF setpoint (C) '
+          menu(7)='cooling OFF setpoint (C) '
           prompt1(7)='Cooling OFF setpoint (C) (turn off cooling if'
           prompt2(7)='the temperature goes below this setpoint) '
           ndec(7)=3; vmin(7)=-100.0; vmax(7)=100.0; vdef(7)=24.0
-          menu(8)='Total minutues in heating cycle'
+          menu(8)='total minutues in heating cycle'
           prompt1(8)='Total minutues in heating cycle (must be equal'
           prompt2(8)='or greater than the sum of ON and OFF cycles).'
           ndec(8)=2; vmin(8)=2.0; vmax(8)=60.0; vdef(8)=10.0
-          menu(9)='Minimum heating ON minutes'
+          menu(9)='minimum heating ON minutes'
           prompt1(9)='Minimum ON minutes in heating cycle '
           prompt2(9)=' '
           ndec(9)=2; vmin(9)=1.0; vmax(9)=60.0; vdef(9)=5.0
-          menu(10)='Minimum heating OFF minutes'
+          menu(10)='minimum heating OFF minutes'
           prompt1(10)='Minimum OFF minutes in heating cycle'
           prompt2(10)=' '
           ndec(10)=2; vmin(10)=1.0; vmax(10)=60.0; vdef(10)=5.0
-          menu(11)='Total minutues in cooling cycle'
+          menu(11)='total minutues in cooling cycle'
           prompt1(11)='Total minutues in cooling cycle (must be equal'
           prompt2(11)='or greater than the sum of ON and OFF cycles)'
           ndec(11)=2; vmin(11)=2.0; vmax(11)=60.0; vdef(11)=10.0
-          menu(12)='Minimum cooling ON minutes'
+          menu(12)='minimum cooling ON minutes'
           prompt1(12)='Minimum ON minutes in cooling cycle'
           prompt2(12)=' '
           ndec(12)=2; vmin(12)=1.0; vmax(12)=60.0; vdef(12)=5.0
-          menu(13)='Minimum cooling OFF minutes'
+          menu(13)='minimum cooling OFF minutes'
           prompt1(13)='Minimum OFF minutes in cooling cycle'
           prompt2(13)=' '
           ndec(13)=2; vmin(13)=1.0; vmax(13)=60.0; vdef(13)=5.0
@@ -8163,59 +8163,59 @@ C and cooling (initial part of the input is similar to control 10).
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=100.0; vdef(1)=0.0
-          menu(2)='Heating set-point (C)'
+          menu(2)='heating set-point (C)'
           prompt1(2)='Heating set-point (deg.C) (remember there is'
           prompt2(2)='a deadband as well) '
           ndec(2)=3; vmin(2)=0.0; vmax(2)=100.0; vdef(2)=20.0
-          menu(3)='Heating deadband (C)'
+          menu(3)='heating deadband (C)'
           prompt1(3)='Heating deadband (C) (suggest that heating'
           prompt2(3)='and cooling T bands do not cross) '
           ndec(3)=3; vmin(3)=0.0; vmax(3)=10.0; vdef(3)=2.0
-          menu(4)='Heat shut switch differential C'
+          menu(4)='heat shut switch differential C'
           prompt1(4)='heating shut switch differential (C) '
           prompt2(4)=' '
           ndec(4)=3; vmin(4)=0.0; vmax(4)=10.0; vdef(4)=1.0
-          menu(5)='Heat open switch differential C'
+          menu(5)='heat open switch differential C'
           prompt1(5)='heat open switch differential (C)'
           prompt2(5)=' '
           ndec(5)=3; vmin(5)=0.0; vmax(5)=10.0; vdef(5)=1.0
-          menu(6)='Cooling set-point (C)'
+          menu(6)='cooling set-point (C)'
           prompt1(6)='Cooling set-point (deg.C) (remember there is'
           prompt2(6)='a deadband as well) '
           ndec(6)=3; vmin(6)=0.0; vmax(6)=100.0; vdef(6)=24.0
-          menu(7)='Cooling deadband (C) '
+          menu(7)='cooling deadband (C) '
           prompt1(7)='Cooling deadband (deg.C) (suggest that heating'
           prompt2(7)='and cooling T bands do not cross) '
           ndec(7)=3; vmin(7)=0.0; vmax(7)=10.0; vdef(7)=2.0
-          menu(8)='Cool open switch differential C'
+          menu(8)='cool open switch differential C'
           prompt1(8)='cooling open switch differential (C)'
           prompt2(8)=' '
           ndec(8)=3; vmin(8)=0.0; vmax(8)=10.0; vdef(8)=1.0
-          menu(9)='Cool shut switch differential C'
+          menu(9)='cool shut switch differential C'
           prompt1(9)='Cooling shut switch differential (C)'
           prompt2(9)=' '
           ndec(9)=3; vmin(9)=0.0; vmax(9)=10.0; vdef(9)=1.0
-          menu(10)='Maximum heating flux (W)'
+          menu(10)='maximum heating flux (W)'
           prompt1(10)='Maximum heating flux (W)'
           prompt2(10)=' '
           ndec(10)=1; vmin(10)=0.0; vmax(10)=999999.0; vdef(10)=1000.0
-          menu(11)='Minimum heating flux (W) '
+          menu(11)='minimum heating flux (W) '
           prompt1(11)='Minimum heating flux (W) (typically zero and'
           prompt2(11)='can be non-zero for uninsulated pipes etc.)'
           ndec(11)=1; vmin(11)=0.0; vmax(11)=999999.0; vdef(11)=0.0
-          menu(12)='Rate of change heater actuator'
+          menu(12)='rate of change heater actuator'
           prompt1(12)='Rate of change of heater actuator (in building'
           prompt2(12)='timesteps) moving from one state to another'
           ndec(12)=0; vmin(12)=0.0; vmax(12)=10.0; vdef(12)=1.0
-          menu(13)='Maximum cooling flux (W) '
+          menu(13)='maximum cooling flux (W) '
           prompt1(13)='Maximum cooling flux (W) '
           prompt2(13)=' '
           ndec(13)=1; vmin(13)=0.0; vmax(13)=999999.0; vdef(13)=1000.0
-          menu(14)='Minimum cooling flux (W) '
+          menu(14)='minimum cooling flux (W) '
           prompt1(14)='Minimum cooling flux (W) (typically zero and'
           prompt2(14)='can be non-zero for uninsulated pipes etc.)'
           ndec(14)=1; vmin(14)=0.0; vmax(14)=999999.0; vdef(14)=0.0
-          menu(15)='Rate of change cooling actuator'
+          menu(15)='rate of change cooling actuator'
           prompt1(15)='Rate of change of cooling actuator (in building'
           prompt2(15)='timesteps) moving from one state to another.'
           ndec(15)=0; vmin(15)=0.0; vmax(15)=10.0; vdef(15)=1.0
@@ -8226,29 +8226,29 @@ C and cooling (initial part of the input is similar to control 10).
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=100.0; vdef(1)=0.0
-          menu(2)='Heating capacity (W) '
+          menu(2)='heating capacity (W) '
           prompt1(2)='Heating capacity (W) available during the '
           prompt2(2)='startup period. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Heating setpoint (desired) (C) '
+          menu(3)='heating setpoint (desired) (C) '
           prompt1(3)='Heating setpoint (C) which we desire to '
           prompt2(3)='reach by the desired time-of-arrival '
           ndec(3)=3; vmin(3)=0.0; vmax(3)=100.0; vdef(3)=20.0
-          menu(4)='Temperature differential (C) '
+          menu(4)='temperature differential (C) '
           prompt1(4)='Temperature differential (C) to be applied to'
           prompt2(4)='the setpoint to create an acceptable band'
           ndec(4)=3; vmin(4)=0.0; vmax(4)=10.0; vdef(4)=1.0
-          menu(5)='Desired time-of-arrival (hours) '
+          menu(5)='desired time-of-arrival (hours) '
           prompt1(5)='Desired time-of-arrival (hours) when the '
           prompt2(5)='temperatrure should be within the accept band.'
           ndec(5)=2; vmin(5)=0.0; vmax(5)=24.0; vdef(5)=8.0
-          menu(6)='Minimum time difference (hours) '
+          menu(6)='minimum time difference (hours) '
           prompt1(6)='Minimum time difference (hours) to try before '
           prompt2(6)='or after guess. '
           ndec(6)=3; vmin(6)=0.1; vmax(6)=2.0; vdef(6)=0.2
           if(nint(cm(7)).eq.1)then
             nmenulines=8    ! set to the last cm index used
-            menu(7)='Start >> Default of 4.00 a.m.'
+            menu(7)='start >> Default of 4.00 a.m.'
             prompt1(7)='Default of 4.00 a.m. (value one), User start'
             prompt2(7)='(value two) and Birtles (value three) '
             ndec(7)=0; vmin(7)=0.0; vmax(7)=3.0; vdef(7)=1.0
@@ -8266,11 +8266,11 @@ C and cooling (initial part of the input is similar to control 10).
             ndec(10)=-1; vmin(10)=0.0; vmax(10)=0.0; vdef(10)=0.0
           elseif(nint(cm(7)).eq.2)then
             nmenulines=8    ! set to the last cm index used
-            menu(7)='Start >> User defined start'
+            menu(7)='start >> User defined start'
             prompt1(7)='User start (value two ),4.00 a.m. (value one)'
             prompt2(7)='and Birtles (value three) '
             ndec(7)=0; vmin(7)=0.0; vmax(7)=3.0; vdef(7)=1.0
-            menu(8)='Initial guess for start (hr)'
+            menu(8)='initial guess for start (hr)'
             prompt1(8)='Initial guess for start time (hr)'
             prompt2(8)=' '
             ndec(8)=3; vmin(8)=0.0; vmax(8)=24.0; vdef(8)=4.0
@@ -8284,7 +8284,7 @@ C and cooling (initial part of the input is similar to control 10).
             ndec(10)=-1; vmin(10)=0.0; vmax(10)=0.0; vdef(10)=0.0
           elseif(nint(cm(7)).eq.3)then
             nmenulines=10    ! set to the last cm index used
-            menu(7)='Start >> Birtles & John Eqn.'
+            menu(7)='start >> Birtles & John Eqn.'
             prompt1(7)='Birtles & John Eqn. (value three),4.00 a.m.'
             prompt2(7)='(value one), User start (value two)'
             ndec(7)=0; vmin(7)=0.0; vmax(7)=3.0; vdef(7)=1.0
@@ -8312,7 +8312,7 @@ C and cooling (initial part of the input is similar to control 10).
           ndec(1)=1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
           continue
         elseif(iclaw.eq.18)then
-          menu(1)='Null control has no data.'
+          menu(1)='null control has no data.'
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=0; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
@@ -8334,15 +8334,15 @@ C and cooling (initial part of the input is similar to control 10).
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Index of master control loop'
+          menu(2)='index of master control loop'
           prompt1(2)='Index of master control loop (this loop should'
           prompt2(2)='already exist) '
           ndec(2)=0; vmin(2)=1.0; vmax(2)=100.0; vdef(2)=1.0
-          menu(3)='Max slave heating capacity (W)'
+          menu(3)='max slave heating capacity (W)'
           prompt1(3)='Maximum slave heating capacity (W) (for when'
           prompt2(3)='the master control is at 100%) '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=1000.0
-          menu(4)='Max slave cooling capacity (W) '
+          menu(4)='max slave cooling capacity (W) '
           prompt1(4)='Maximum slave cooling capacity (W) (for when'
           prompt2(4)='the master control is at 100%)'
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=1000.0
@@ -8357,23 +8357,23 @@ C using reheat for heating mode.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Reheat maximum capacity (W)'
+          menu(2)='reheat maximum capacity (W)'
           prompt1(2)='Reheat maximum capacity (W) is injected into '
           prompt2(2)='the CAV supply stream. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=99999.0; vdef(2)=1000.0
-          menu(3)='Supply air temperature (C)'
+          menu(3)='supply air temperature (C)'
           prompt1(3)='Supply air temperature (C)'
           prompt2(3)=' '
           ndec(3)=3; vmin(3)=-10.0; vmax(3)=100.0; vdef(3)=12.0
-          menu(4)='Desired room air temp (C)'
+          menu(4)='desired room air temp (C)'
           prompt1(4)='Desired room air temperature (C)'
           prompt2(4)=' '
           ndec(4)=3; vmin(4)=-10.0; vmax(4)=100.0; vdef(4)=20.0
-          menu(5)='Air supply flow max rate (m^3/s)'
+          menu(5)='air supply flow max rate (m^3/s)'
           prompt1(5)='Air supply flow maximum rate (m^3/sec) '
           prompt2(5)=' '
           ndec(5)=4; vmin(5)=0.0; vmax(5)=100.0; vdef(5)=1.0
-          menu(6)='Air supply flow min rate (m^3/s)'
+          menu(6)='air supply flow min rate (m^3/s)'
           prompt1(6)='Air supply flow minimum rate (m^3/sec) '
           prompt2(6)=' '
           ndec(6)=4; vmin(6)=0.0; vmax(6)=100.0; vdef(6)=0.5
@@ -8386,11 +8386,11 @@ C Reading heating and cooling setpoints from temporal file
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=5.0
-          menu(2)='Heating setpoint column number'
+          menu(2)='heating setpoint column number'
           prompt1(2)='Set the column number which contains heating'
           prompt2(2)='setpoint value in the temporal (tdf) file'
           ndec(2)=0; vmin(2)=1.0; vmax(2)=80.0; vdef(2)=5.0
-          menu(3)='Cooling setpoint column number'
+          menu(3)='cooling setpoint column number'
           prompt1(3)='Set the column number which contains cooling'
           prompt2(3)='setpoint value in the temporal (tdf) file'
           ndec(3)=0; vmin(3)=1.0; vmax(3)=80.0; vdef(3)=6.0
@@ -8407,35 +8407,35 @@ C comfort temperature the control is activated
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Maximum heating capacity (W)'
+          menu(2)='maximum heating capacity (W)'
           prompt1(2)='Maximum heating capacity (W) which is available'
           prompt2(2)='to meet the demand. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Minimum heating capacity (W)'
+          menu(3)='minimum heating capacity (W)'
           prompt1(3)='Minimum heating capacity (W) The flux injected'
           prompt2(3)='will never drop below this level. '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=0.0
-          menu(4)='Maximum cooling capacity (W)'
+          menu(4)='maximum cooling capacity (W)'
           prompt1(4)='Maximum cooling capacity (W) which is available'
           prompt2(4)='to meet the demand. '
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=1000.0
-          menu(5)='Minimum cooling capacity (W)'
+          menu(5)='minimum cooling capacity (W)'
           prompt1(5)='Minimum cooling capacity (W) The flux extracted'
           prompt2(5)='will never be less than this. '
           ndec(5)=1; vmin(5)=0.0; vmax(5)=999999.0; vdef(5)=0.0
-          menu(6)='Heating setpoint (C)'
+          menu(6)='heating setpoint (C)'
           prompt1(6)='Heating setpoint (C) (temperature to meet if'
           prompt2(6)='there is sufficient capacity) '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=100.0; vdef(6)=20.0
-          menu(7)='Cooling setpoint (C)'
+          menu(7)='cooling setpoint (C)'
           prompt1(7)='Cooling setpoint (C (temperature to meet if)'
           prompt2(7)='there is sufficient capacity) '
           ndec(7)=3; vmin(7)=-100.0; vmax(7)=100.0; vdef(7)=24.0
-          menu(8)='Running mean response parameter'
+          menu(8)='running mean response parameter'
           prompt1(8)='Running mean response parameter'
           prompt2(8)=' '
           ndec(8)=3; vmin(8)=0.0; vmax(8)=0.99; vdef(8)=0.8
-          menu(9)='Comfort band '
+          menu(9)='comfort band '
           prompt1(9)='Comfort band (default is 2deg) '
           prompt2(9)=' '
           ndec(9)=3; vmin(8)=0.0; vmax(8)=0.99; vdef(8)=2.0
@@ -8450,27 +8450,27 @@ C Occupancy activated basic control.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Maximum heating capacity (W)'
+          menu(2)='maximum heating capacity (W)'
           prompt1(2)='Maximum heating capacity (W) which is available'
           prompt2(2)='to meet the demand. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=999999.0; vdef(2)=1000.0
-          menu(3)='Minimum heating capacity (W)'
+          menu(3)='minimum heating capacity (W)'
           prompt1(3)='Minimum heating capacity (W) The flux injected'
           prompt2(3)='will never drop below this level. '
           ndec(3)=1; vmin(3)=0.0; vmax(3)=999999.0; vdef(3)=0.0
-          menu(4)='Maximum cooling capacity (W)'
+          menu(4)='maximum cooling capacity (W)'
           prompt1(4)='Maximum cooling capacity (W) which is available'
           prompt2(4)='to meet the demand. '
           ndec(4)=1; vmin(4)=0.0; vmax(4)=999999.0; vdef(4)=1000.0
-          menu(5)='Minimum cooling capacity (W)'
+          menu(5)='minimum cooling capacity (W)'
           prompt1(5)='Minimum cooling capacity (W) The flux extracted'
           prompt2(5)='will never be less than this. '
           ndec(5)=1; vmin(5)=0.0; vmax(5)=999999.0; vdef(5)=0.0
-          menu(6)='Heating setpoint (C)'
+          menu(6)='heating setpoint (C)'
           prompt1(6)='Heating setpoint (C) (temperature to meet if'
           prompt2(6)='there is sufficient capacity) '
           ndec(6)=3; vmin(6)=-100.0; vmax(6)=300.0; vdef(6)=20.0
-          menu(7)='Cooling setpoint (C)'
+          menu(7)='cooling setpoint (C)'
           prompt1(7)='Cooling setpoint (C (temperature to meet if)'
           prompt2(7)='there is sufficient capacity) '
           ndec(7)=3; vmin(7)=-100.0; vmax(7)=400.0; vdef(7)=24.0
@@ -8561,11 +8561,11 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade ON (close) setpoint (C)'
+          menu(2)='shade ON (close) setpoint (C)'
           prompt1(2)='Temperature (C) above which shade is deployed'
           prompt2(2)='or slat angle is closed.'
           ndec(2)=1; vmin(2)=-100.0; vmax(2)=100.0; vdef(2)=25.0
-          menu(3)='Shade OFF (open) setpoint (C)'
+          menu(3)='shade OFF (open) setpoint (C)'
           prompt1(3)='Temperature (C) below which shade is retracted'
           prompt2(3)='or slat angle is opened.'
           ndec(3)=1; vmin(3)=-100.0; vmax(3)=100.0; vdef(3)=20.0
@@ -8574,19 +8574,19 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade ON (close) setpoint (C)'
+          menu(2)='shade ON (close) setpoint (C)'
           prompt1(2)='Temperature (C) above which shade is deployed'
           prompt2(2)='or slat angle is closed.'
           ndec(2)=1; vmin(2)=-100.0; vmax(2)=100.0; vdef(2)=25.0
-          menu(3)='Shade OFF (open) setpoint (C)'
+          menu(3)='shade OFF (open) setpoint (C)'
           prompt1(3)='Temperature (C) below which shade is retracted'
           prompt2(3)='or slat angle is opened.'
           ndec(3)=1; vmin(3)=-100.0; vmax(3)=100.0; vdef(3)=20.0
-          menu(4)='Slat angle (close) (deg)'
+          menu(4)='slat angle (close) (deg)'
           prompt1(4)='Slat angle (deg) for shade ON '
           prompt2(4)='or closed condition. '
           ndec(4)=1; vmin(4)=-89.9; vmax(4)=89.9; vdef(4)=60.0
-          menu(5)='Slat angle (open) (deg)'
+          menu(5)='slat angle (open) (deg)'
           prompt1(5)='Slat angle (deg) for shade OFF '
           prompt2(5)='or open position.'
           ndec(5)=1; vmin(5)=-89.9; vmax(5)=89.9; vdef(5)=0.0
@@ -8595,11 +8595,11 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade ON (close) setpoint (W/m2)'
+          menu(2)='shade ON (close) setpoint (W/m2)'
           prompt1(2)='Solar radiation (W/m2) above which'
           prompt2(2)='shade is deployed or slat angle is closed.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=1200.0; vdef(2)=600.0
-          menu(3)='Shade OFF (open) setpoint (W/m2)'
+          menu(3)='shade OFF (open) setpoint (W/m2)'
           prompt1(3)='Solar radiation (W/m2) below which shade is'
           prompt2(3)='retracted or slat angle is opened.'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=1200.0; vdef(3)=400.0
@@ -8608,19 +8608,19 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade ON (close) setpoint (W/m2)'
+          menu(2)='shade ON (close) setpoint (W/m2)'
           prompt1(2)='Solar radiation (W/m2) above which'
           prompt2(2)='shade is deployed or slat angle is closed.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=1200.0; vdef(2)=600.0
-          menu(3)='Shade OFF (open) setpoint (W/m2)'
+          menu(3)='shade OFF (open) setpoint (W/m2)'
           prompt1(3)='Solar radiation (W/m2) below which shade is'
           prompt2(3)='retracted or slat angle is opened.'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=1200.0; vdef(3)=400.0  
-          menu(4)='Slat angle (close) (deg)'
+          menu(4)='slat angle (close) (deg)'
           prompt1(4)='Slat angle (deg) for shade ON '
           prompt2(4)='or closed condition. '
           ndec(4)=1; vmin(4)=-89.9; vmax(4)=89.9; vdef(4)=60.0
-          menu(5)='Slat angle (open) (deg)'
+          menu(5)='slat angle (open) (deg)'
           prompt1(5)='Slat angle (deg) for shade OFF '
           prompt2(5)='or open position.'
           ndec(5)=1; vmin(5)=-89.9; vmax(5)=89.9; vdef(5)=0.0          
@@ -8629,11 +8629,11 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade ON (close) setpoint (m/s)'
+          menu(2)='shade ON (close) setpoint (m/s)'
           prompt1(2)='Wind speed (m/s) above which'
           prompt2(2)='shade is deployed.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=100.0; vdef(2)=10.0
-          menu(3)='Shade OFF (open) setpoint (m/s)'
+          menu(3)='shade OFF (open) setpoint (m/s)'
           prompt1(3)='Wind speed (m/s) below which shade'
           prompt2(3)='is retracted.'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=100.0; vdef(3)=5.0    
@@ -8642,11 +8642,11 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Start angle for shade OFF (deg)'
+          menu(2)='start angle for shade OFF (deg)'
           prompt1(2)='Start angle (deg) beyond which'
           prompt2(2)='shade is retracted.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=360.0; vdef(2)=180.0
-          menu(3)='End angle for shade OFF (deg)'
+          menu(3)='end angle for shade OFF (deg)'
           prompt1(3)='End angle (deg) below which shade'
           prompt2(3)='is retracted.'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=360.0; vdef(3)=270.0
@@ -8659,7 +8659,7 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(2)='Flag for shade ON/OFF (1/0)'
           prompt2(2)='for current period.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=1.0; vdef(2)=1.0
-          menu(3)='Slat angle (deg)'
+          menu(3)='slat angle (deg)'
           prompt1(3)='Slat angle for current period (deg).'
           prompt2(3)=''
           ndec(3)=1; vmin(3)=-89.9; vmax(3)=89.9; vdef(3)=45.0
@@ -8669,31 +8669,31 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(1)=' '
           prompt2(1)=' '
           ndec(1)=-1; vmin(1)=0.0; vmax(1)=0.0; vdef(1)=0.0
-          menu(2)='Shade OFF (open) setpoint (W/m2)'
+          menu(2)='shade OFF (open) setpoint (W/m2)'
           prompt1(2)='Solar radiation (W/m2) below which'
           prompt2(2)='shade is retracted. '
           ndec(2)=1; vmin(2)=0.0; vmax(2)=1200.0; vdef(2)=100.0
-          menu(3)='Shade ON (close) setpoint (W/m2)'
+          menu(3)='shade ON (close) setpoint (W/m2)'
           prompt1(3)='Solar radiation (W/m2) above which shade is'
           prompt2(3)='deployed at initial slat angle value.'
           ndec(3)=1; vmin(3)=0.0; vmax(3)=1200.0; vdef(3)=150.0
-          menu(4)='Shade ON (close) setpoint (W/m2)'
+          menu(4)='shade ON (close) setpoint (W/m2)'
           prompt1(4)='Solar radiation (W/m2) above which slat'
           prompt2(4)='angle changes to intermediate value.'
           ndec(4)=1; vmin(4)=0.0; vmax(4)=1200.0; vdef(4)=250.0
-          menu(5)='Shade ON (close) setpoint (W/m2)'
+          menu(5)='shade ON (close) setpoint (W/m2)'
           prompt1(5)='Solar radiation (W/m2) above which slat'
           prompt2(5)='angle changes to closed value.'
           ndec(5)=1; vmin(5)=0.0; vmax(5)=1200.0; vdef(5)=400.0
-          menu(6)='Slat angle (initial) (deg)'
+          menu(6)='slat angle (initial) (deg)'
           prompt1(6)='Slat angle (deg) for shade ON '
           prompt2(6)='and low radiation. '
           ndec(6)=1; vmin(6)=-89.9; vmax(6)=89.9; vdef(6)=0.0
-          menu(7)='Slat angle (intermediate) (deg)'
+          menu(7)='slat angle (intermediate) (deg)'
           prompt1(7)='Slat angle (deg) for shade ON '
           prompt2(7)='and medium radiation.'
           ndec(7)=1; vmin(7)=-89.9; vmax(7)=89.9; vdef(7)=45.0
-          menu(8)='Slat angle (closed) (deg)'
+          menu(8)='slat angle (closed) (deg)'
           prompt1(8)='Slat angle (deg) for shade ON '
           prompt2(8)='and high radiation.'
           ndec(8)=1; vmin(8)=-89.9; vmax(8)=89.9; vdef(8)=70.0
@@ -8707,7 +8707,7 @@ C Create prompts, min/max values for complex fen. data based on control type.
           prompt1(2)='Flag for shade ON/OFF (1/0)'
           prompt2(2)='for current period.'
           ndec(2)=1; vmin(2)=0.0; vmax(2)=1.0; vdef(2)=1.0
-          menu(3)='Slat angle (deg)'
+          menu(3)='slat angle (deg)'
           prompt1(3)='Slat angle for current period (deg).'
           prompt2(3)=''
           ndec(3)=1; vmin(3)=-89.9; vmax(3)=89.9; vdef(3)=0.0

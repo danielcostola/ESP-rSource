@@ -531,7 +531,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         cVERT(M+1)='  ________________ '
       ELSE
-        WRITE(cVERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(cVERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -790,7 +790,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -804,7 +804,7 @@ C If MOD has been passed as a M then add an item at the end.
       if(MMOD.EQ.8)then
         VERT(M+4)  ='                   '
       else
-        VERT(M+4)  ='< Index select     '
+        VERT(M+4)  ='< index select     '
       endif
       VERT(M+4)  =' '
       VERT(M+5)  ='? help'
@@ -996,12 +996,12 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
       IF(MOD.EQ.'M'.OR.MOD.EQ.'m')THEN
-        VERT(M+2)='+ Add (see help for delete) '
+        VERT(M+2)='+ add (see help for delete) '
         VERT(M+3)=' '
       ELSE
         VERT(M+2)='                   '
@@ -1286,6 +1286,10 @@ C Deal with local or standard db location when making up the selection string.
       endif
       CALL EASKF(lltmp,' ','Plant component database?',
      &  ISTRW,DPCDB,'Database name',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       
 C Figure out local or standard database folder.
       call findwhichdbpath('pdb',lltmp,ier)

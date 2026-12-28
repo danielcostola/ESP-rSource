@@ -254,46 +254,46 @@ C----------------------------------------------------------------------
 
             call GetReportConfig ("output_dictionary",cValue)
             if ( cValue(1:4) == 'true' ) then
-               cMenu(4) = 'b Dictionary output         *'
+               cMenu(4) = 'b dictionary output         *'
             else
-               cMenu(4) = 'b Dictionary output '
+               cMenu(4) = 'b dictionary output '
             endif
 
             call GetReportConfig ("hierarchy",cValue)
             if ( cValue(1:4) == 'flat' ) then
-               cMenu(5) = 'c XML structure: flat'
+               cMenu(5) = 'c xML structure: flat'
             else
-               cMenu(5) = 'c XML structure: tree'
+               cMenu(5) = 'c xML structure: tree'
             endif
 
             call GetReportConfig("time_step_averaging",cValue)
             if ( cValue(1:4) == 'true' ) then
-               cMenu (6) = 'd TS averaging: on'
+               cMenu (6) = 'd tS averaging: on'
             elseif ( cValue(1:5) == 'false' ) then
-               cMenu (6) = 'd TS averaging: off'
+               cMenu (6) = 'd tS averaging: off'
             else
-               cMenu (6) = 'd TS averaging: default'
+               cMenu (6) = 'd tS averaging: default'
             endif
 
             call GetReportConfig("report_startup_period_data",cValue)
             if ( cValue (1:4) == 'true' ) then
-               cMenu(7) = 'e Report startup period     *'
+               cMenu(7) = 'e report startup period     *'
             else
-               cmenu(7) = 'e Report startup period '
+               cmenu(7) = 'e report startup period '
             endif
 
             call GetReportConfig("save_to_disk",cValue)
             if ( cValue (1:4) == 'true' ) then
-               cMenu(8) = 'f Asynchronous save to disk *'
+               cMenu(8) = 'f asynchronous save to disk *'
             else
-               cmenu(8) = 'f Asynchronous save to disk '
+               cmenu(8) = 'f asynchronous save to disk '
             endif
 
             call GetReportConfig("sort_output",cValue)
             if ( cValue (1:4) == 'true' ) then
-               cMenu(9) = 'g Sort Output              *'
+               cMenu(9) = 'g sort Output              *'
             else
-               cmenu(9) = 'g Sort Output '
+               cmenu(9) = 'g sort Output '
             endif
 
             cMenu(10) = '  ____________________________'
@@ -302,27 +302,27 @@ C----------------------------------------------------------------------
 
             call GetReportConfig("step_output_format",cValue)
             if (cValue(1:3) == "all" ) then
-               cMenu(12) = 'h Step output format: all'
+               cMenu(12) = 'h step output format: all'
             else if(cValue(1:2) == "db" ) then
-               cMenu(12) = 'h Step output format: db'
+               cMenu(12) = 'h step output format: db'
             else !default csv
-               cMenu(12) = 'h Step output format: csv'
+               cMenu(12) = 'h step output format: csv'
             endif
 
             call GetReportConfig("log_output_format",cValue)
             if (cValue(1:3) == "all" ) then
-               cMenu(13) = 'i Log output format: all'
+               cMenu(13) = 'i log output format: all'
             else if(cValue(1:2) == "db" ) then
-               cMenu(13) = 'i Log output format: db'
+               cMenu(13) = 'i log output format: db'
             else !default xml
-               cMenu(13) = 'i Log output format: xml'
+               cMenu(13) = 'i log output format: xml'
             endif
 
             call GetReportConfig ("dump_all_data",cValue)
             if ( cValue(1:4) == "true" ) then
-               cMenu(14) = 'j All data                  *'
+               cMenu(14) = 'j all data                  *'
             else
-               cMenu(14) = 'j All data '
+               cMenu(14) = 'j all data '
             endif
 
             cMenu(15) = '  ____________________________'
@@ -363,26 +363,26 @@ C----------------------------------------------------------------------
             iSS_list_end = iMenu_Count
 
             cMenu(iMenu_Count+1) = ' '
-            cMenu(iMenu_Count+2) = 'k Path to xsl files... '
+            cMenu(iMenu_Count+2) = 'k path to xsl files... '
             iMenu_Count = iMenu_Count + 2
 
             if ( bStyleSheet_Selected ) then
 C..............xslt transform options
                call GetReportConfig ( "link_style_sheet" ,cValue)
                if ( cValue(1:4) == "true" ) then
-                  cMenu(iMenu_Count+1) = 'l Link style sheet          *'
+                  cMenu(iMenu_Count+1) = 'l link style sheet          *'
                else
-                  cMenu(iMenu_Count+1) = 'l Link style sheet          '
+                  cMenu(iMenu_Count+1) = 'l link style sheet          '
                endif
 
                call GetReportConfig ( "apply_style_sheet",cValue )
                if ( cValue(1:4) == "true" ) then
-                  cMenu(iMenu_Count+2) = 'm Apply style sheet         *'
-                  cMenu(iMenu_Count+3) = 'n Transform target file...   '
+                  cMenu(iMenu_Count+2) = 'm apply style sheet         *'
+                  cMenu(iMenu_Count+3) = 'n transform target file...   '
 C.................Set flag indicating that transform is available
                   bTransform_available = .true.
                else
-                  cMenu(iMenu_Count+2) = 'm Apply style sheet          '
+                  cMenu(iMenu_Count+2) = 'm apply style sheet          '
                   cMenu(iMenu_count+3) = ' '
 C.................Set flag indicating transform is unavailable
                   bTransform_available = .false.
@@ -414,8 +414,8 @@ C        Footer
 C----------------------------------------------------------------------
          iMenu_Count = iMenu_Count + 3
          cMenu(iMenu_count-2) = '  ____________________________'
-         cMenu(iMenu_count-1) = '? Help                        '
-         cMenu(iMenu_count-0) = '- Exit H3K Reports menu       '
+         cMenu(iMenu_count-1) = '? help                        '
+         cMenu(iMenu_count-0) = '- exit H3K Reports menu       '
 
 C----------------------------------------------------------------------
 C        Display menu

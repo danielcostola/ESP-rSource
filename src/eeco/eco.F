@@ -561,7 +561,7 @@ C Display menu
         write(ITEM(7),'(A,F8.3)') '  total mass (kg): ',WeigtMat
       endif
       ITEM(8) =                '  ----------Options-------------'
-      write(ITEM(9),'(2a)')'1 Calculation level >> ',TxtReport(1:10)
+      write(ITEM(9),'(2a)')'1 calculation level >> ',TxtReport(1:10)
       if(IRep.eq.1)then
         ITEM(10)=              '2 reporting level >> summary '
       else
@@ -750,6 +750,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Problem name? ',' ',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
 
         IF(L144.EQ.' ')GOTO 289
         LCMDFL=L144

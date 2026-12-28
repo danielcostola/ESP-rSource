@@ -1927,6 +1927,10 @@ C Attempt to scan ESP-r META file.
         LFIL='  '
   29    CALL EASKF(LFIL,' ','ESP-r META file to import?',
      &    72,' ','META file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          RETURN
+        ENDIF
 
 C Read the first couple of lines of the import file to see if it
 C is a DXF file.
@@ -2793,8 +2797,10 @@ C If prj was started in a model folder prepend to path.
      &                cfg_root(1:lcfgr)
                     helptopic='exemplar_copy_to'
                     call gethelptext(helpinsub,helptopic,nbhelp)
+                    call setbrowseext('/')
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',               
      &                dguess,lltmp,'models folder',IER,nbhelp)
+                    call setbrowseext(' ')
 
 C Cancel: back to the list of exemplar groups.
                     if(IER.eq.-3)then
@@ -2866,8 +2872,10 @@ C there is a file browser returning folder name via lltmp.
      &                modelroot(1:lcfgr)
                     helptopic='exemplar_copy_to'
                     call gethelptext(helpinsub,helptopic,nbhelp)
+                    call setbrowseext('/')
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',
      &                dguess,lltmp,'models folder',IER,0)
+                    call setbrowseext(' ')
 
 C Cancel: back to the list of exemplar groups.
                     if(IER.eq.-3)then

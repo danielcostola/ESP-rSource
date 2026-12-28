@@ -792,13 +792,18 @@ C                write(6,*) ltmp
           WRITE(OUTSTR,'(a,i3,3a)')' For zone ',IC,' ',
      &      zname(IC)(1:lnzname(IC)),' the operations are defined in:'
  295      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'opr file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            LTMP='UNKNOWN'  ! as if there was no existing file
+            GOTO 296
+          ENDIF
           IF(LTMP(1:2).EQ.'  ')GOTO 295
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
             CALL EASKOK('Operations file not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 295
           endif
-          LPROJ(IC)=LTMP
+ 296      LPROJ(IC)=LTMP
         else
           LPROJ(IC)='UNKNOWN'
         endif
@@ -848,6 +853,11 @@ C                write(6,*) ltmp
      &      zname(IC)(1:lnzname(IC)),
      &      ' the constructions are defined in:'
  297      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'constr file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            LTMP=DFILE      ! as if there was no existing file
+            GOTO 298
+          ENDIF
           IF(LTMP(1:2).EQ.'  ')GOTO 297
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
@@ -855,7 +865,7 @@ C                write(6,*) ltmp
      &        OK,nbhelp)
             IF(OK)GOTO 297
           endif
-          LTHRM(IC)=LTMP
+ 298      LTHRM(IC)=LTMP
         else
           LTHRM(IC)=DFILE
         endif
@@ -897,6 +907,10 @@ C Existing zip geom file.
         WRITE(OUTSTR,'(a,i3,a)')'For zone ',IC,
      &    ' the geometry is to be scanned from:'
  396    CALL EASKF(LTMP,' ',OUTSTR,72,DFILE,'zip file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 293
+        ENDIF
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
@@ -2493,7 +2507,9 @@ C is greater or equal 21 then additional data structures should be copied.
           CALL EROPER(0,iuout,IUF,IC,IER)
    91     CALL EASKF(DFILE,' New zone operations file name:',
      &       ' ',72,'new.opr','operations file',IER,nbhelp)
-          IF(DFILE.NE.' ')THEN
+          IF(IER.EQ.-3)THEN
+            IER=0
+          ELSEIF(DFILE.NE.' ')THEN
             LPROJ(NCOMP)=DFILE
             ip3ver(ncomp)=ip3ver(ic)      ! set copied to same version
             oprdesc(ncomp)=oprdesc(ic)    ! use same description
@@ -2597,7 +2613,9 @@ C associated zone geometry file.
             CALL ERMRT(0,itru,IUF,LVIEW(IC),IC,IER)
    92       CALL EASKF(DFILE,' ','New view factor file name?',
      &         72,'new.vwf','viewfactor file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
               LVIEW(NCOMP)=DFILE
               IVF(NCOMP)=1
               CALL ERPFREE(IUF,ISTAT)
@@ -2663,7 +2681,9 @@ C See if the source zone has a casual gain control file.
 
    93       CALL EASKF(DFILE,' ','Zone CG file name?',
      &        72,'new.cgc','casual gain control file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
 
 C Copy across the common block variables to the new zone.
               LCGCIN(NCOMP)=DFILE
@@ -2766,7 +2786,9 @@ C See if the source zone has a convection regime file.
             call ehtcff(LHCCO(IC),IUF,IER)
    94       CALL EASKF(DFILE,' ','Zone CC file name?',
      &        72,'new.vwf','convection regime file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
               LHCCO(NCOMP)=DFILE
               IHC(NCOMP)=1
               CALL ERPFREE(IUF,ISTAT)

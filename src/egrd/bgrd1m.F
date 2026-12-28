@@ -72,19 +72,19 @@ C *********************************************************************
       ELSE
         ZONENM=' '
       ENDIF
-      WRITE(ITEM(1),'(A,A)')'1 Selected zone: ',ZONENM
+      WRITE(ITEM(1),'(A,A)')'1 selected zone: ',ZONENM
       ITEM(2)='  --------------------------------'
-      ITEM(3)='a Assign n_nodes for all layers'
-      ITEM(4)='b Assign n_nodes for a layer'
-      ITEM(5)='c Assign hygric properties'
+      ITEM(3)='a assign n_nodes for all layers'
+      ITEM(4)='b assign n_nodes for a layer'
+      ITEM(5)='c assign hygric properties'
       ITEM(6)='  --------------------------------'
-      ITEM(7)='x Read 1D moisture file'
-      ITEM(8)='y Save 1D moisture file'
-      ITEM(9)='z Delete 1D moisture file'
+      ITEM(7)='x read 1D moisture file'
+      ITEM(8)='y save 1D moisture file'
+      ITEM(9)='z delete 1D moisture file'
       ITEM(10)='  --------------------------------'
-      ITEM(11)='! List nodes distribution'
-      ITEM(12)='? Help'
-      ITEM(13)='- Exit'
+      ITEM(11)='! list nodes distribution'
+      ITEM(12)='? help'
+      ITEM(13)='- exit'
       MITEM=13
 
 C Help for this menu.
@@ -310,16 +310,16 @@ C *********************************************************************
       ELSE
         SURFNM=' '
       ENDIF
-      WRITE(ITEM(1),'(A,A)')'1 Selected surface: ',SURFNM
-      WRITE(ITEM(2),'(A,I5)')'2 Selected layer: ',IL
+      WRITE(ITEM(1),'(A,A)')'1 selected surface: ',SURFNM
+      WRITE(ITEM(2),'(A,I5)')'2 selected layer: ',IL
       ITEM(3)='  -----------------------------'
-      ITEM(4)='x Enter moisture permeability'
-      ITEM(5)='y Enter moisture capacity'
-      ITEM(6)='z Enter thermal vapour diffusion'
+      ITEM(4)='x enter moisture permeability'
+      ITEM(5)='y enter moisture capacity'
+      ITEM(6)='z enter thermal vapour diffusion'
       ITEM(7)='  -----------------------------'
-      ITEM(8)='! List hygric properties'
-      ITEM(9)='? Help'
-      ITEM(10)='- Exit'
+      ITEM(8)='! list hygric properties'
+      ITEM(9)='? help'
+      ITEM(10)='- exit'
       MITEM=10
 
 C Help text for this menu.

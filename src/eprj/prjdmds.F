@@ -307,6 +307,11 @@ C If the file changed then warn the user about lost data.
           LTMP=bdmds
    91     CALL EASKF(LTMP,' Project demands file name: ',
      &      ' ',72,GFILE,'proj demands file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            INO=-4
+            GOTO 20
+          ENDIF
           IF(LTMP(1:2).NE.'  ')THEN
             bdmds=LTMP
             CALL EMKBDMD(IUO,bdmds,IER)
@@ -407,6 +412,11 @@ C Save common block information to file.
 
    9    CALL EASKF(LTMP,' Dispersed demands file name: ',
      &    ' ',72,GFILE,'demands file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          INO=-4
+          GOTO 20
+        ENDIF
         IF(LTMP(1:2).NE.'  ')THEN
           bdmds=LTMP
         ELSE
@@ -589,7 +599,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ___________________________________________  '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='* insert/ delete a period     '
       VERT(M+3)  ='! apply scaling to one type   '

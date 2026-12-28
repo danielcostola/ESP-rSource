@@ -74,13 +74,13 @@ C  imgtyp = 1 : 2d slice in Xbitmap format to file.
 C  imgtyp = 2 : 2d slice in Xpixmap format to file.
 C  imgtyp = 3 : 3d image drawn on screen.
       if (imgtyp.eq.0) then
-        ITEM(1)='a Image format >>screen2d'
+        ITEM(1)='a image format >>screen2d'
       elseif (imgtyp.eq.1) then
-        ITEM(1)='a Image format >> Xbitmap'
+        ITEM(1)='a image format >> Xbitmap'
       elseif (imgtyp.eq.2) then
-        ITEM(1)='a Image format >> XPM    '
+        ITEM(1)='a image format >> XPM    '
       elseif (imgtyp.eq.3) then
-        ITEM(1)='a Image format >>screen3d'
+        ITEM(1)='a image format >>screen3d'
       endif
       ITEM(2)=' ----------------------- '
 

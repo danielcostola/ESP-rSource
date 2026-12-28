@@ -62,6 +62,10 @@ C Read ground file, if not found use data.
       ltmp=gtgeom
  46   CALL EASKF(ltmp,' Ground topology/geometry file name ? ',
      &      ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
         gtgeom=ltmp
       else
@@ -2414,7 +2418,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _______________________________ '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' --')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' --')
       ENDIF
       VERT(M+2)  ='+ add / insert / copy a surface   '
       VERT(M+3)  ='* delete a surface                '

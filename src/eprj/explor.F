@@ -133,8 +133,8 @@ C text window size.
 
 C Standard menu entries first.
    28 ILEN=(itdedoy-itdbdoy+1)*NTSPH*24
-      WRITE(IPD(1),'(A,A)')  '1 Entry name : ',TAG(IFOC)
-      WRITE(IPD(2),'(A,A)')  '2 Description: ',TAIDE(IFOC)(1:36)
+      WRITE(IPD(1),'(A,A)')  '1 entry name : ',TAG(IFOC)
+      WRITE(IPD(2),'(A,A)')  '2 description: ',TAIDE(IFOC)(1:36)
       CDAY=itdbdoy+AINT(FLOAT(IST)/FLOAT(NTSPH*24))
       CALL STDATE(itdyear,INT(CDAY),DESCR,DESCR1,DESCR2)
       IFIELD=NTSTAT(IFOC)
@@ -268,14 +268,14 @@ C and include page facility text as appropriate.
       IF(IPFLG.EQ.0)THEN
         WRITE(IPD(IPDL-3),'(a,1x,a)')'  ------------',DESCR1
       ELSE
-        WRITE(IPD(IPDL-3),'(a,i3,a,i3,a,a)')'0 Page -- Part: ',
+        WRITE(IPD(IPDL-3),'(a,i3,a,i3,a,a)')'0 page -- Part: ',
      &    IPM,' of ',MPM,' - ',DESCR1
       ENDIF
 
 C Set the menu control text.
-      IPD(IPDL-2)  ='! Set display period or import raw data'
-      IPD(IPDL-1)  ='? Help                               '
-      IPD(IPDL)    ='- Exit to TDF contents               '
+      IPD(IPDL-2)  ='! set display period or import raw data'
+      IPD(IPDL-1)  ='? help                               '
+      IPD(IPDL)    ='- exit to TDF contents               '
 
 C Call the graphing routine.
       if(changed)then
@@ -892,13 +892,13 @@ C Standard menu entries first.
       WRITE(IMPT(2),'(A,A)') '  Description: ',TAIDE(IFOC)(1:26)
 
 C Import file.
-      WRITE(IMPT(3),'(A,A)') '1 Import file: ',LIMP(1:26)
+      WRITE(IMPT(3),'(A,A)') '1 import file: ',LIMP(1:26)
       IF(ITIMP.EQ.0)THEN
         IMPT(4) =    '  Import file: UNKNWN (go to setup)  '
       ELSEIF(ITIMP.EQ.1)THEN
         IMPT(4) =    '  Import file: column text '
       ENDIF
-      WRITE(IMPT(5),'(A,I3)') '2 Begin reading @ line: ',IMSTL
+      WRITE(IMPT(5),'(A,I3)') '2 begin reading @ line: ',IMSTL
       IMPT(6) =      '  __________________________________   '
       IMPT(7) =      '  Column associations:                 '
 
@@ -920,13 +920,13 @@ C Set the menu control text.
       M=M+1
       IMPT(M) =     '  __________________________________   '
       M=M+1
-      IMPT(M) =     '! View start of import file            '
+      IMPT(M) =     '! view start of import file            '
       M=M+1
-      IMPT(M) =     '< Import data                          '
+      IMPT(M) =     '< import data                          '
       M=M+1
-      IMPT(M) =     '? Help                                 '
+      IMPT(M) =     '? help                                 '
       M=M+1
-      IMPT(M) =     '- Exit to timestep display             '
+      IMPT(M) =     '- exit to timestep display             '
       IMPTL=M
 
 C Help text for this menu.
@@ -1219,8 +1219,8 @@ C Standard menu entries first.
 
 C<< Give only one value to this one
 C Import file.
-      WRITE(IMPT(3),'(A,A)') '1 Import file: ',LIMP(1:26)
-      WRITE(IMPT(4),'(A,I3)') '2 Begin reading @ line: ',IMSTL
+      WRITE(IMPT(3),'(A,A)') '1 import file: ',LIMP(1:26)
+      WRITE(IMPT(4),'(A,I3)') '2 begin reading @ line: ',IMSTL
       IMPT(5) =      '  __________________________________   '
       IMPT(6) =      '  Item associations:                 '
 
@@ -1242,13 +1242,13 @@ C Set the menu control text.
       M=M+1
       IMPT(M) =     '  __________________________________   '
       M=M+1
-      IMPT(M) =     '! View start of import file            '
+      IMPT(M) =     '! view start of import file            '
       M=M+1
-      IMPT(M) =     '< Import data                          '
+      IMPT(M) =     '< import data                          '
       M=M+1
-      IMPT(M) =     '? Help                                 '
+      IMPT(M) =     '? help                                 '
       M=M+1
-      IMPT(M) =     '- Exit to timestep display             '
+      IMPT(M) =     '- exit to timestep display             '
       IMPTL=M
 
 C Help text for this menu.

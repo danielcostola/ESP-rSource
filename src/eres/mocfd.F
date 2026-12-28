@@ -435,19 +435,19 @@ C  imgtyp = 2 : 2d slice in Xpixmap format to file.
 C  imgtyp = 3 : 3d image drawn on screen.
 C  imgtyp = 4 : TECplot data file.
 C  imgtyp = 5 : ParaView data file.
-      ITEM(1)='a Output period'
+      ITEM(1)='a output period'
       if (imgtyp.eq.0) then
-        ITEM(2)='b Image format >>screen2d'
+        ITEM(2)='b image format >>screen2d'
       elseif (imgtyp.eq.1) then
-        ITEM(2)='b Image format >> Xbitmap'
+        ITEM(2)='b image format >> Xbitmap'
       elseif (imgtyp.eq.2) then
-        ITEM(2)='b Image format >> XPM    '
+        ITEM(2)='b image format >> XPM    '
       elseif (imgtyp.eq.3) then
-        ITEM(2)='b Image format >>screen3d'
+        ITEM(2)='b image format >>screen3d'
       elseif (imgtyp.eq.4) then
-        ITEM(2)='b Output format >>TECplot'
+        ITEM(2)='b output format >>TECplot'
       elseif (imgtyp.eq.5) then
-        ITEM(2)='b Output format >>ParaView'
+        ITEM(2)='b output format >>ParaView'
       endif
       ITEM(3)=' ----------------------- '
 

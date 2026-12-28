@@ -218,6 +218,10 @@ C User supplied file. Use file browser with the GTK version.
         endif
         CALL EASKF(llclmdb,' ','Weather file name?',
      &    ISTRW,DCLIM,'weather file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 42
+        ENDIF
         IF(llclmdb(1:2).EQ.'  ')GOTO 289
 
 C Cast back to clmdb.

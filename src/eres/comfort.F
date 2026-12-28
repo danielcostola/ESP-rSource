@@ -260,10 +260,10 @@ C Begin with high level menu if in verbose mode.
       ITEMS(14)  =                 '- exit menu'
     3 NITMS=14
       if(ixopen.eq.1)then
-        ITEMS(12)='> Output >> file  '
+        ITEMS(12)='> output >> file  '
         itru = ixunit
       elseif(ixopen.eq.0)then
-        ITEMS(12)='> Output >> screen'
+        ITEMS(12)='> output >> screen'
         itru = icout
       endif
 

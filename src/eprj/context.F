@@ -884,6 +884,10 @@ C Offer choice of a classic IPV or user define scheme.
           ipvaction='ipv'
  142      CALL EASKF(ltmp,' ','IPV description file?',
      &      72,'xxx.ipv','IPV file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 3
+          ENDIF
           if(ltmp(1:2).ne.'  ')then
             lipvdatf=ltmp
             call FINDFIL(lipvdatf,XST)

@@ -123,20 +123,20 @@ C Initialize print list array INDXPR.
 
 C Build menu list options.
         if(IUCHAN.eq.IUOUT)then
-          zitem(1) ='a List >> feedback      '
+          zitem(1) ='a list >> feedback      '
         else
-          zitem(1) ='a List >> file          '
+          zitem(1) ='a list >> file          '
         endif
         zitem(2) ='  ------------------------'
-        zitem(3) ='b In numerical order      '
-        zitem(4) ='c In alphabetical order   '
-        zitem(5) ='d In user defined order   '
-        zitem(6) ='e Unordered (as in file)  '
-        zitem(7) ='f Export to new format '
-        zitem(8) ='g Summary of entries   '
+        zitem(3) ='b in numerical order      '
+        zitem(4) ='c in alphabetical order   '
+        zitem(5) ='d in user defined order   '
+        zitem(6) ='e unordered (as in file)  '
+        zitem(7) ='f export to new format '
+        zitem(8) ='g summary of entries   '
         zitem(9) ='  ---------------------'
-        zitem(10)='? Help                 '
-        zitem(11)='- Return to main menu  '
+        zitem(10)='? help                 '
+        zitem(11)='- return to main menu  '
 
 C Display menu and interpret pick.
   110   if(IUCHAN.ne.IUOUT)then

@@ -65,18 +65,18 @@ C main multi-D gridding menu.
    10 INO=-3
       WRITE(ITEM(1),'(A,I5)')'  TOTAL NODES       : ',NNDS
       ITEM(2)='  -----------------------------'
-      ITEM(3)='a Two nodes per each layer'
-      ITEM(4)='b Assign n_nodes for a layer'
-      ITEM(5)='c Automatic node distribution'
-      ITEM(6)='d Create lumped constructions'
+      ITEM(3)='a two nodes per each layer'
+      ITEM(4)='b assign n_nodes for a layer'
+      ITEM(5)='c automatic node distribution'
+      ITEM(6)='d create lumped constructions'
       ITEM(7)='  -----------------------------'
-      ITEM(8)='e Read 1D gridding file'
-      ITEM(9)='f Save 1D gridding file'
-      ITEM(10)='g Delete 1D gridding file'
+      ITEM(8)='e read 1D gridding file'
+      ITEM(9)='f save 1D gridding file'
+      ITEM(10)='g delete 1D gridding file'
       ITEM(11)='  -----------------------------'
-      ITEM(12)='! List nodes distribution'
-      ITEM(13)='? Help'
-      ITEM(14)='- Exit'
+      ITEM(12)='! list nodes distribution'
+      ITEM(13)='? help'
+      ITEM(14)='- exit'
       MITEM=14
 
 C Help text for menu.
@@ -295,22 +295,22 @@ C The required time step in seconds.
       TMR=3600./FLOAT(NSTP)
       WRITE(ITEM(1),'(A,I5)')'  Total nodes      :',NNDS
       IF(IVAR.EQ.1)THEN
-        WRITE(ITEM(2),'(A,A)')'1 Dynamic gridding :  ',ONFF
+        WRITE(ITEM(2),'(A,A)')'1 dynamic gridding :  ',ONFF
       ELSE
         ITEM(2)='  DYNAMIC GRIDDING :'
       ENDIF
       ITEM(3)='  ----------------------------'
-      WRITE(ITEM(4),'(A,F10.3)')'a Minimum   (Fo)  :',FMIN
-      WRITE(ITEM(5),'(A,F10.3)')'b Reference (Fo)  :',FREF
-      WRITE(ITEM(6),'(A,F10.3)')'c Maximum   (Fo)  :',FMAX
-      WRITE(ITEM(7),'(A,I3)')   'd Required (step/hr): ',NSTP
+      WRITE(ITEM(4),'(A,F10.3)')'a minimum   (Fo)  :',FMIN
+      WRITE(ITEM(5),'(A,F10.3)')'b reference (Fo)  :',FREF
+      WRITE(ITEM(6),'(A,F10.3)')'c maximum   (Fo)  :',FMAX
+      WRITE(ITEM(7),'(A,I3)')   'd required (step/hr): ',NSTP
       ITEM(8)='  ----------------------------'
-      ITEM(9)='e Invoke node distribution'
+      ITEM(9)='e invoke node distribution'
       ITEM(10)='  ----------------------------'
-      ITEM(11)='f List layers Fourier No'
-      ITEM(12)='! List nodes distribution'
-      ITEM(13)='? Help'
-      ITEM(14)='- Exit'
+      ITEM(11)='f list layers Fourier No'
+      ITEM(12)='! list nodes distribution'
+      ITEM(13)='? help'
+      ITEM(14)='- exit'
 
 C Help text for menu.
       helptopic='variable_node_distr'
@@ -473,19 +473,19 @@ C coefficient.
    30 INO=-3
       WRITE(ITEM(1),'(A,I5)')  '  Total nodes: ',NNDS
       ITEM(2)='  -----------------------------'
-      ITEM(3)='a Assign (hc) for a surface'
-      ITEM(4)='b Assign (hc) for the building'
+      ITEM(3)='a assign (hc) for a surface'
+      ITEM(4)='b assign (hc) for the building'
       ITEM(5)='  -----------------------------'
-      ITEM(6)='c Input (hc) from a file'
+      ITEM(6)='c input (hc) from a file'
       ITEM(7)='d save (hc) to a file'
       ITEM(8)='  -----------------------------'
-      ITEM(9)='e Create lumped capacities'
+      ITEM(9)='e create lumped capacities'
       ITEM(10)='  -----------------------------'
-      ITEM(11)='f List (hc) values'
-      ITEM(12)='h List Biot number values'
-      ITEM(13)='! List nodes distribution'
-      ITEM(14)='? Help'
-      ITEM(15)='- Exit'
+      ITEM(11)='f list (hc) values'
+      ITEM(12)='h list Biot number values'
+      ITEM(13)='! list nodes distribution'
+      ITEM(14)='? help'
+      ITEM(15)='- exit'
 
 C Help text for this menu.
       helptopic='lumped_constr_menu'
@@ -567,6 +567,10 @@ C Assign (hc) for the complete building.
 C Read the (hc) values from a file.
   100   CALL EASKF(HCFILE,' Hc distribution file name ?',' ',
      &    72,' ',' (hc) distr. file ',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 30
+        ENDIF
         IUNIT=IFIL+1
         CALL EFOPSEQ(IUNIT,HCFILE,1,IER)
         IF(IER.LT.0)THEN
@@ -604,6 +608,10 @@ C Read the (hc) values from a file.
 C Save the current (hc) values in a file.
   150   CALL EASKF(HCFILE,'Grid configuration file name?',' ',
      &    72,' ',' grid confg. file ',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 30
+        ENDIF
         IUNIT=IFIL+1
         CALL EFOPSEQ(IUNIT,HCFILE,4,IER)
         IF(IER.LT.0)THEN 

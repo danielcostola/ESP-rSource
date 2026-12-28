@@ -792,6 +792,8 @@ C Note: call to MZINPT corrupts IGR1D on some compilers.
 C Increment input flag if no input data errors detected.
           IF(IER.EQ.0)THEN
             INPOK=.TRUE.
+          ELSEIF(IER.EQ.-3)THEN
+            IER=0    ! cancelled, a model can be read from the menu
           ELSE
             if ( autook ) then
               call edisp(iuout,' ')
@@ -916,6 +918,10 @@ C simulator parameter file.
 C Enter configuration file.
       IF(INO.EQ.1)THEN
         CALL MZINPT(IREP,ier)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20    ! cancelled, keep the current model
+        ENDIF
 
 C Now increment input flag - but only if no input data errors
 C have been detected.

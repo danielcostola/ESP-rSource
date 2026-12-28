@@ -877,6 +877,10 @@ C Edit or browse for operations file name.
 
     8   CALL EASKF(LTMP,' ','Zone operations file name?',
      &        72,GFILE,'operations file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
         IF(LTMP(1:2).NE.'  ')THEN
           LPROJ(ICOMP)=LTMP
         ELSE
@@ -1276,7 +1280,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1652,7 +1656,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -3457,7 +3461,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ----------------------------- '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='@ edit casual gain labels:types'
       VERT(M+3)  ='+ add/delete/copy/import gains '

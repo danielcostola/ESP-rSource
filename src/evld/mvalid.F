@@ -225,6 +225,8 @@ C exfil is the tester_list file name.
       common/FILEP/IFIL
       common/selflst/selflbl,selffl
       character selflbl*20,selffl*96
+      common/vldlst/vldlbl,vldfl
+      character vldlbl*20,vldfl*96,vldpath*96,fil*96,dfl*96
       common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
@@ -251,19 +253,26 @@ C gh() is array of help entries.
 #endif
 
       helpinsub='mvalid'  ! set for subroutine
-      helptopic='self-checks-overview'
+      helptopic='selftest-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
 
 C selffl is located in the source distribution in the file
-C models/validation/selftest/selftest_list.
-      currentfile='  '; selffl='  '
+C models/validation/selftest/selftest_list. Suggest the installed one.
+      call fdroot(vldfl,vldpath,fil)
+      write(dfl,'(2a)') vldpath(1:lnblnk(vldpath)),
+     &  'selftest/selftest_list'
+      currentfile='  '; selffl=dfl
       summary_opnd = .false.; sum_hdr= .false.
       adiffs = 0; tdiffs = 0; anots = 0
       XST=.false.
       ISTRW=96
       CALL EASKF(selffl,' ','Self test list file?',
-     &   ISTRW,'selftest_list','Self test list',IER,nbhelp)
-      
+     &   ISTRW,dfl,'Self test list',IER,nbhelp)
+      if(IER.eq.-3)then
+        IER=0
+        return
+      endif
+
       if(selffl(1:2).ne.'  '.and.selffl(1:4).ne.'UNKN')then
         INQUIRE (FILE=selffl,EXIST=XST)
         if (.not.XST) then
@@ -632,7 +641,7 @@ C processed.
       INPIC=INM 
 
       if (IFLG.eq.0) then
-        helptopic='self-test-groups'
+        helptopic='selftest-groups'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EPICKS(INPIC,itemval,' ',' Which tests?',
      &    IW,INM,name,'test list',IER,nbhelp)
@@ -1823,7 +1832,7 @@ C espriou.h provides currentfile.
       common/OUTIN/IUOUT,IUIN,IEOUT
       common/FILEP/IFIL
       common/exemtlst/exemtlbl,exemtfl
-      character exemtlbl*20,exemtfl*96
+      character exemtlbl*20,exemtfl*96,expath*144,fil*96,dfl*96
       common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
@@ -1853,16 +1862,24 @@ C gh() is array of help entries.  Variable names same as in selftest.
       helptopic='exemplar-checks-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
 
-      currentfile='  '; exemtfl='  '
+C Suggest the list installed in the folder of the exemplars.
+      call fdroot(exemfl,expath,fil)
+      write(dfl,'(2a)') expath(1:lnblnk(expath)),
+     &  'exemplars_selftest_list'
+      currentfile='  '; exemtfl=dfl
       summary_opnd = .false.; sum_hdr= .false.
       adiffs = 0; tdiffs = 0; anots = 0; mtest = 0
       XST=.false.
       ISTRW=96
       CALL EASKF(exemtfl,' ','Exemplar list file?',
-     &   ISTRW,'exemplar_selftest_list','Exemplar list',IER,nbhelp)
-      
-      if(exemfl(1:2).ne.'  '.and.exemfl(1:4).ne.'UNKN')then
-        INQUIRE (FILE=exemfl,EXIST=XST)
+     &   ISTRW,dfl,'Exemplar list',IER,nbhelp)
+      if(IER.eq.-3)then
+        IER=0
+        return
+      endif
+
+      if(exemtfl(1:2).ne.'  '.and.exemtfl(1:4).ne.'UNKN')then
+        INQUIRE (FILE=exemtfl,EXIST=XST)
         if (.not.XST) then
           call edisp(iuout,'No exemplar list available (file missing)')
           call edisp(iuout,'returning to main menu.')
@@ -1952,7 +1969,7 @@ C use vwmenu or emenu depeding on graphic or text display.
       NCOG=inl+5
 
 C Help @ validation list file level.
-      helptopic='selftest-overview'
+      helptopic='exemplar-checks-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
       IW=0
       do 141 ij=1,NCOG
@@ -2194,7 +2211,7 @@ C processed.
       INPIC=INM 
 
       if (IFLG.eq.0) then
-        helptopic='exemplar-test-groups'
+        helptopic='selftest-groups'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EPICKS(INPIC,itemval,' ',' Which tests?',
      &    IW,INM,name,'test list',IER,nbhelp)
@@ -2222,7 +2239,7 @@ C Process selected models.
         continue
       else
         if (IRPT.eq.0) then
-          helptopic='exemplars-test-reporting'
+          helptopic='selftest-reporting'
           call gethelptext(helpinsub,helptopic,nbhelp)
           irpt=1
           CALL EASKMBOX(' Reporting to:',' ','file',

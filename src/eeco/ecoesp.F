@@ -222,7 +222,7 @@ C Display the materials of the classification in a menu.
     3   PDBM(1)= '  Units:  Conductivity W/(m deg.C), Density kg/m**3'
         PDBM(2)= '          Specific Heat J/(kg deg.C) '
         WRITE(PDBM(3),33)matcatname(IC)(1:lnblnk(matcatname(IC))),IC
-   33   FORMAT    ('a Classification: ',A,' (',I2,')')
+   33   FORMAT    ('a classification: ',A,' (',I2,')')
         WRITE(PDBM(4),'(A,I3)')'  Number of materials:',matcatitems(IC)
         PDBM(5)=   '  ___________________________________'
 
@@ -872,7 +872,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _____________________________   '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT   ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
       VERT(M+2)  ='* browse construction details     '
       VERT(M+3)  ='? help                            '

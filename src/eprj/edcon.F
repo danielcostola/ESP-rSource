@@ -349,6 +349,11 @@ C construction file.
           ltmp=LTWIN(ICOMP)
           IF(.NOT.QUIET)CALL EASKF(ltmp,'TMC file name?',
      &      ' ',72,DFILE,'TMC file name',IER,nbehlp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            ITW(ICOMP)=0; LTWIN(ICOMP)='UNKNOWN'
+            RETURN
+          ENDIF
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LTWIN(ICOMP)=ltmp
           endif
@@ -522,7 +527,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ________________________________   '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM
-   15   FORMAT   ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT   ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
       VERT(1)    ='  Surface      Type  Composition   Optics'
       VERT(M+2)  ='1 list construction details              '

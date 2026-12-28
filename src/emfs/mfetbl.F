@@ -82,14 +82,14 @@ C yet set.
 
 C Set up menu.
    10 INO=-2
-      ITEM(1) ='p Analysis period      '
+      ITEM(1) ='p analysis period      '
       ITEM(2) ='  __________________   '
-      ITEM(3) ='a Select flow stream   '
-      ITEM(4) ='! List performance     '
-      ITEM(5) ='c Clear                '
+      ITEM(3) ='a select flow stream   '
+      ITEM(4) ='! list performance     '
+      ITEM(5) ='c clear                '
       ITEM(6) ='  ___________________  '
-      ITEM(7) ='? Help                 '
-      ITEM(8) ='- Exit                 '
+      ITEM(7) ='? help                 '
+      ITEM(8) ='- exit                 '
       NITMS=8
 
 C Help text for this menu.

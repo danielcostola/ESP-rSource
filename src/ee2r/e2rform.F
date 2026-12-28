@@ -107,32 +107,32 @@ C If daylight factors then set sky to CIE overcast.
       if (SCENEPURP(ISCENE)(1:8).eq.'Day_fact') isky=1
 
 10    INO = -4
-      write(ITEM(1),'(A,F6.1)') 'a Site Latitude: ',sitelat
-      write(ITEM(2),'(A,F6.1)') 'b Longitude diff: ',sitelongdif
+      write(ITEM(1),'(A,F6.1)') 'a site latitude: ',sitelat
+      write(ITEM(2),'(A,F6.1)') 'b longitude diff: ',sitelongdif
 
-      write(ITEM(3),'(A,I6)')   'c Year: ',iryear
+      write(ITEM(3),'(A,I6)')   'c year: ',iryear
       call STDATE(IRYEAR,irdoy,DESCR,DESCR1,DESCR2)
       call EDTIME(rtime,DESCRH,DESCRD,DESCRJ,TIMER)
-      write(ITEM(4),'(A,A,A,A)') 'd Date: ',DESCR1,' @ ',DESCRH
-      write(ITEM(5),'(A,F6.1)')  'e Ground refl: ',rgrfl
+      write(ITEM(4),'(A,A,A,A)') 'd date: ',DESCR1,' @ ',DESCRH
+      write(ITEM(5),'(A,F6.1)')  'e ground refl: ',rgrfl
       if(isky.eq.1)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE std overcast   '
+        write(ITEM(6),'(A)')    'f sky >> CIE std overcast   '
         skopt= ' -c'  
       elseif(isky.eq.2)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE clear (no sun) '
+        write(ITEM(6),'(A)')    'f sky >> CIE clear (no sun) '
         skopt= ' -s'  
       elseif(isky.eq.3)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE clear sunny    '
+        write(ITEM(6),'(A)')    'f sky >> CIE clear sunny    '
         skopt= ' +s' 
       elseif(isky.eq.4)then
-        write(ITEM(6),'(A)')    'f Sky >> Uniform cloudy     '
+        write(ITEM(6),'(A)')    'f sky >> Uniform cloudy     '
         skopt= ' -u'  
       endif
       ITEM(7) =                 '  ------------------------  '
-      ITEM(8) =                 'g Generate sky description  '
-      ITEM(9)=                  '! Browse/edit sky info file '
+      ITEM(8) =                 'g generate sky description  '
+      ITEM(9)=                  '! browse/edit sky info file '
       ITEM(10)=                 '  ------------------------  '
-      ITEM(11)=                 '? Help                      '
+      ITEM(11)=                 '? help                      '
       ITEM(12)=                 '- exit                      '
       NITEMS = 12
 
@@ -367,28 +367,28 @@ C Fictitious transmission threshhold.
 10    INO = -4
       ITEM(1) =       ' Toggles ...                   '
       if(iscope.eq.1)then
-        ITEM(2) =     'a  Filter >> all surfaces      '
+        ITEM(2) =     'a  filter >> all surfaces      '
       elseif(iscope.eq.2)then
-        ITEM(2) =     'a  Filter >> all surfs & obstr '
+        ITEM(2) =     'a  filter >> all surfs & obstr '
       endif
       if(fict)then
-        ITEM(3) =     'b  Fictitious surf >> included '
+        ITEM(3) =     'b  fictitious surf >> included '
       else
-        ITEM(3) =     'b  Fictitious surf >> omitted  '
+        ITEM(3) =     'b  fictitious surf >> omitted  '
       endif
-      ITEM(4) =       'c  Ground topology             '
+      ITEM(4) =       'c  ground topology             '
 
       ITEM(5) =       '  ________________________     '
-      ITEM(6) =       'd Generate description         '
+      ITEM(6) =       'd generate description         '
       ITEM(7) =       '  Browse/edit:                 '
-      ITEM(8) =       'e  Glazing properties& compos. '
-      ITEM(9) =       'f  Opaque surface properites   '
-      ITEM(10) =      'g  Outside composition         '
-      ITEM(11) =      'h  Inside composition          '
+      ITEM(8) =       'e  glazing properties& compos. '
+      ITEM(9) =       'f  opaque surface properites   '
+      ITEM(10) =      'g  outside composition         '
+      ITEM(11) =      'h  inside composition          '
       ITEM(12) =      'i  IES entity xforms           '
       ITEM(13) =      '  ______________________       '
-      ITEM(14)=       '? Help                         '
-      ITEM(15)=       '- Exit                         '
+      ITEM(14)=       '? help                         '
+      ITEM(15)=       '- exit                         '
       NITEMS = 15
 
 C Help text for this menu.

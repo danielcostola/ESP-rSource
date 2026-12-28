@@ -345,6 +345,10 @@ C Save coordinates.
         LTMP=FICOCP
  878    CALL EASKF(LTMP,' ','Facade coordinates file?',
      &      72,' ','facade coordinates file',IER,5)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         call usrmsg(' ',' ','-')
         IF(LTMP(1:2).NE.'  ')FICOCP=LTMP
         CALL EFOPSEQ(IUM,FICOCP,4,IER)
@@ -1154,6 +1158,10 @@ C Read in pc from file c2e.cpdb rather than the standard pressure db.
           endif
           CALL EASKF(lltmp,' ','Pressure coefficients file?',
      &      ISTRW,DAPRES,'pressure coef database',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            RETURN
+          ENDIF
 
 C Write data to new file. 
 C 777      LAPRES=' '
@@ -1260,7 +1268,7 @@ C Display a pressure coefficient database and allow changes.
       character DEPRE*40,KEY*1,outwin*72,COMPS*40
       character*72 ITEMS(14)
       character LAPROB*72
-      character lworking*144,fs*1
+      character lworking*144,lltmp*144,fs*1
       LOGICAL OK,moddb
       logical ronly   ! true if the file cannot be written
       integer lndbp   ! for length of standard database path
@@ -1357,10 +1365,13 @@ C Check for changes/ask user to save.
           CALL EASKOK(' ',
      &      'Save changes to the pressure coefficients database?',
      &      OK,nbhelp)
+          if(OK)call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
           if(OK)then
-
-C << ipathapres >>
-            CALL EMKAPCDB(LAPRES,IER)
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
             moddb =.false.     
           endif      
         endif
@@ -1372,9 +1383,16 @@ C The block with the help messages.
       ELSEIF(IVERT.EQ.(NITMS-2)) THEN
 
 C Update pressure coefficient database. 
-C << ipathapres >>
-        CALL EMKAPCDB(LAPRES,IER)
-        moddb =.false. 
+        OK=.true.
+        call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
+        if(OK)then
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
+          moddb =.false.
+        endif
       ELSEIF(IVERT.EQ.(NITMS-3))THEN
 
 C List pressure coefficients. 

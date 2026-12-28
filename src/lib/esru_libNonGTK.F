@@ -816,6 +816,12 @@ C A folder was chosen: put the current name in it and ask again.
      &          WORD144,'W')
               GOTO 20
             endif
+C The name may have been typed in the browser.
+            call chkfname(WORD144,fnmsg,fnok)
+            if(.not.fnok)then
+              call notifydismiss(fnmsg)
+              GOTO 20
+            endif
             FILEN=WORD144(1:lnblnk(WORD144))
             call usrmsg(' ',' ','-')  ! clear lower display
             RETURN
@@ -2230,11 +2236,11 @@ C many items can be selected.
 
 C Include 'ALL' as the final item.
         IF(ISTRW.LE.8)THEN
-          LISTA(M+1) ='* All  '
+          LISTA(M+1) ='* all  '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.18)THEN
-          LISTA(M+1) ='* All items  '
+          LISTA(M+1) ='* all items  '
         ELSEIF(ISTRW.GT.18)THEN
-          LISTA(M+1) ='* All items in list    '
+          LISTA(M+1) ='* all items in list    '
         ENDIF
         ALL=.TRUE.
       ELSEIF(IALLOW.EQ.1)THEN
@@ -2264,16 +2270,16 @@ C If a long list include page facility text.
         LISTA(M+2)='  _____________________________________________ '
       ELSE
         IF(ISTRW.LE.8)THEN
-          LISTA(M+2)='0 Page '
+          LISTA(M+2)='0 page '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.16)THEN
           WRITE(LISTA(M+2),114)IPM,MPM
-  114     FORMAT   ('0 Page: ',I2,':',I2)
+  114     FORMAT   ('0 page: ',I2,':',I2)
         ELSEIF(ISTRW.GT.16.AND.ISTRW.LE.28)THEN
           WRITE(LISTA(M+2),115)IPM,MPM
-  115     FORMAT   ('0 Page part: ',I2,' of ',I2)
+  115     FORMAT   ('0 page part: ',I2,' of ',I2)
         ELSEIF(ISTRW.GT.28)THEN
           WRITE(LISTA(M+2),116)IPM,MPM
-  116     FORMAT   ('0 Page --- part: ',I2,' of ',I2,' ---')
+  116     FORMAT   ('0 page --- part: ',I2,' of ',I2,' ---')
         ENDIF
       ENDIF
       if(MMOD.EQ.8)then
@@ -4464,6 +4470,14 @@ C account whether we are browsing the model or own it.
         endif
       endif
 
+C Do not suggest a file that exists: name.gif, name_1.gif, name_2.gif ...
+      LN=lnblnk(sstr)-4
+      lltmp=sstr
+      do 12 i=1,999
+        INQUIRE(FILE=sstr,EXIST=okcap)
+        if(okcap)write(sstr,'(2a,i0,a)') lltmp(1:LN),'_',i,'.gif'
+   12 continue
+
 C The X11 version will be returning only the name of the
 C file, while the GTK version will be returning the
 C name with the full path. sstr is the suggested name and
@@ -5584,7 +5598,7 @@ C If a long list include page facility text and info on portion seen.
 C If groups defined.
       if(nzgroup.gt.0)then
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif
@@ -5602,7 +5616,7 @@ C If groups defined.
         endif
       else
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif

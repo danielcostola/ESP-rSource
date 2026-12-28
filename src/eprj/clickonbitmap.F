@@ -612,6 +612,10 @@ C Clear and start new zone or ground topology or obstruction.
           endif
  56       CALL EASKF(ltmp,'Ground topology/geometry file name ? ',
      &      ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 142
+          ENDIF
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             gtgeom=ltmp
           else
@@ -1296,6 +1300,10 @@ C << TODO clear doors and windows as well >>
             endif
  46         CALL EASKF(ltmp,' Ground topology/geometry file name ? ',
      &        ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+            IF(IER.EQ.-3)THEN
+              IER=0
+              GOTO 142
+            ENDIF
             if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
               gtgeom=ltmp
             else

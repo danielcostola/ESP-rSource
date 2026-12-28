@@ -874,6 +874,31 @@ static void crash_handler(int sig)
   raise(sig);
 }
 
+/* An error that does not end the program: write the local report and say where it is. */
+void esp_error_report(const char *what)
+{
+  char path[700], buf[64];
+  int fd;
+  time_t now = time(NULL);
+  struct tm tmv;
+  fprintf(stderr, "\nESP-r continues after an error (%s).\n", what);
+  if (crash_dir[0] == '\0' || crash_mode == 2) return;
+  gmtime_r(&now, &tmv);
+  strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", &tmv);
+  snprintf(path, sizeof(path), "%s/error-%s-%d.txt", crash_dir, buf, (int) getpid());
+  fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+  if (fd < 0) return;
+  crash_put(fd, "ESP-r error report (local copy)\nerror: "); crash_put(fd, what);
+  crash_put(fd, "\ncommand: "); crash_put(fd, crash_cmd);
+  crash_put(fd, "\nsystem: "); crash_put(fd, crash_sys);
+#if defined(__GLIBC__)
+  crash_put(fd, "\nbacktrace:\n");
+  { void *bt[64]; backtrace_symbols_fd(bt, backtrace(bt, 64), fd); }
+#endif
+  close(fd);
+  fprintf(stderr, "A report was written to %s\nPlease send it to the ESP-r developers.\n", path);
+}
+
 void esp_crash_init_(void)
 {
   static int done = 0;
@@ -926,6 +951,7 @@ void esp_crash_init_(void)
 }
 #else
 void esp_crash_init_(void) { }
+void esp_error_report(const char *what) { fprintf(stderr, "%s\n", what); }
 #endif
 
 /* Expected file type for the next file browser (e.g. ".cfg"), used when the

@@ -288,6 +288,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,' rvu view file?',' ',ISTRW,dtmp96,
      &    'view file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 334
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 142
         call st2file(L144,lltmp)

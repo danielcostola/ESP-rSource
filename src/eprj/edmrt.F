@@ -387,8 +387,8 @@ C current menu line index. Build up text strings for the menu.
     3 M=MHEAD
       WRITE(VERT(1),'(A,A)')  '  Viewfactor file: ',LVIEW(ICOMP)(1:26)
       VERT(2)='  ___________________________________________'
-      VERT(3)='a Edit zone viewfactors                      '
-      VERT(4)='b Calculate zone or MRT sensor viewfactors   '
+      VERT(3)='a edit zone viewfactors                      '
+      VERT(4)='b calculate zone or MRT sensor viewfactors   '
       VERT(5)='  ___________________________________________'
       WRITE(VERT(6),'(A,I2)') '  Number of MRT sensors: ',NCUB(ICOMP)
       VERT(7)='  ___________________________________________'
@@ -416,13 +416,13 @@ C If a long list include page facility text.
         VERT(M+1)='  ___________________________________________'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
-      VERT(M+2)  ='+ Add a MRT sensor                 '
-      VERT(M+3)  ='> Save MRT sensors & viewfactors '
-      VERT(M+4)  ='! List zone viewfactors            '
-      VERT(M+5)  ='? Help                             '
-      VERT(M+6)  ='- Exit to model definition         '
+      VERT(M+2)  ='+ add a MRT sensor                 '
+      VERT(M+3)  ='> save MRT sensors & viewfactors '
+      VERT(M+4)  ='! list zone viewfactors            '
+      VERT(M+5)  ='? help                             '
+      VERT(M+6)  ='- exit to model definition         '
 
 C If editing the MRT sensors and user has asked for an 
 C update of the image then use common block info for 
@@ -730,17 +730,17 @@ C Initial menu entry setup.
       IVERT=-3
 
 C Set menu header text.
-      WRITE(VERT(1),'(A,F7.3)') 'a Sensor origin X : ',XOC(ICUB)
-      WRITE(VERT(2),'(A,F7.3)') 'b Sensor origin Y : ',YOC(ICUB)
-      WRITE(VERT(3),'(A,F7.3)') 'c Sensor origin Z : ',ZOC(ICUB)
-      WRITE(VERT(4),'(A,F7.3)') 'd Sensor width (X): ',DXC(ICUB)
-      WRITE(VERT(5),'(A,F7.3)') 'e Sensor depth (Y): ',DYC(ICUB)
-      WRITE(VERT(6),'(A,F7.3)') 'f Sensor height(Z): ',DZC(ICUB)
-      WRITE(VERT(7),'(A,F6.1)') 'g Sensor rotation : ',CANG(ICUB)
-      WRITE(VERT(8),'(A,A6)')   'h Sensor name : ',CUBN(ICUB)
+      WRITE(VERT(1),'(A,F7.3)') 'a sensor origin X : ',XOC(ICUB)
+      WRITE(VERT(2),'(A,F7.3)') 'b sensor origin Y : ',YOC(ICUB)
+      WRITE(VERT(3),'(A,F7.3)') 'c sensor origin Z : ',ZOC(ICUB)
+      WRITE(VERT(4),'(A,F7.3)') 'd sensor width (X): ',DXC(ICUB)
+      WRITE(VERT(5),'(A,F7.3)') 'e sensor depth (Y): ',DYC(ICUB)
+      WRITE(VERT(6),'(A,F7.3)') 'f sensor height(Z): ',DZC(ICUB)
+      WRITE(VERT(7),'(A,F6.1)') 'g sensor rotation : ',CANG(ICUB)
+      WRITE(VERT(8),'(A,A6)')   'h sensor name : ',CUBN(ICUB)
       VERT(9)    ='  _______________________ '
-      VERT(10)   ='? Help                    '
-      VERT(11)   ='- Exit to MRT menu        '
+      VERT(10)   ='? help                    '
+      VERT(11)   ='- exit to MRT menu        '
 
 C If editing the sensors and user has asked for an update of the
 C image then use common block info for the zone as well as for the

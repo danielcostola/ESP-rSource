@@ -2964,7 +2964,7 @@ C Setup phrases for the menu and for editing length and psi values.
               phraselen(5)  ='wall-floor (exposed floor) '
               phrasemenu(6) ='f lintel above window or door  :'
               phraselen(6)  ='lintel above window or door '
-              phrasemenu(7) ='g Sill below window            :'
+              phrasemenu(7) ='g sill below window            :'
               phraselen(7)  ='Sill below window '
               phrasemenu(8) ='h jamb at window or door       :'
               phraselen(8)  ='jamb at window or door '

@@ -329,15 +329,15 @@ C start with normal output verbosity and winter season.
 
 C Interactive commands.
   3   if(iseas.eq.1)then
-        ITEM(1)= 'a Period >> winter'
+        ITEM(1)= 'a period >> winter'
       elseif(iseas.eq.2)then
-        ITEM(1)= 'a Period >> spring'
+        ITEM(1)= 'a period >> spring'
       elseif(iseas.eq.3)then
-        ITEM(1)= 'a Period >> summer'
+        ITEM(1)= 'a period >> summer'
       elseif(iseas.eq.4)then
-        ITEM(1)= 'a Period >> autumn'
+        ITEM(1)= 'a period >> autumn'
       elseif(iseas.eq.5)then
-        ITEM(1)= 'a Period >> winter'
+        ITEM(1)= 'a period >> winter'
       endif
       ITEM(2)   ='  ______________  '
       ITEM(3)   ='c generate report '
@@ -346,29 +346,29 @@ C Interactive commands.
       ITEM(6)   ='  ______________  '
       ITEM(7)   ='  Formatting...   '
       if(ixopen.eq.1)then
-        ITEM(8)= '> Output >> file  '
+        ITEM(8)= '> output >> file  '
       elseif(ixopen.eq.0)then
-        ITEM(8)= '> Output >> screen'
+        ITEM(8)= '> output >> screen'
       endif
       if(delim.eq.'-')then
-        ITEM(9)= '^ Delim >> normal '
+        ITEM(9)= '^ delim >> normal '
       elseif(delim.eq.'T')then
-        ITEM(9)= '^ Delim >> TAB    '
+        ITEM(9)= '^ delim >> TAB    '
       elseif(delim.eq.'C')then
-        ITEM(9)= '^ Delim >> comma  '
+        ITEM(9)= '^ delim >> comma  '
       elseif(delim.eq.'S')then
-        ITEM(9)= '^ Delim >> space  '
+        ITEM(9)= '^ delim >> space  '
       elseif(delim.eq.'X')then
         ITEM(9)= '^ delim >> tagged '
       endif
-      write(item(10),'(a,i2)') '* Output @ ',NOUT
+      write(item(10),'(a,i2)') '* output @ ',NOUT
       if(IAV.eq.0)then
-        item(11)='! Output not avgd '
+        item(11)='! output not avgd '
       elseif(IAV.eq.1)then
-        item(11)='! Output averaged '
+        item(11)='! output averaged '
       endif
-      ITEM(12)  ='? Help            '
-      ITEM(13)  ='- Exit            '
+      ITEM(12)  ='? help            '
+      ITEM(13)  ='- exit            '
       NITMS=13
 
 C Instantiate help strings for this menu.

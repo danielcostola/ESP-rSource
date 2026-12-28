@@ -1302,6 +1302,10 @@ C Loop back and see if another zone is requested.
 C List out an ASCII file.
     6   CALL EASKF(LFIL,' ','ASCII file name?',
      &    72,' ','ASCII file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 42
+        ENDIF
 
         IUNIT=IFIL+1
         CALL LISTAS(IUNIT,LFIL,IER)

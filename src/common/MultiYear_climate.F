@@ -637,7 +637,7 @@ C File name.
             cTemp = 'None'
          endif
 
-         cMenu(1) = 'a Multi-year climate db: ' // cTemp(1:44)
+         cMenu(1) = 'a multi-year climate db: ' // cTemp(1:44)
          iMenu_count = 1
 
 C File statistics.                 
@@ -733,14 +733,14 @@ C Page index and nuber of pages.
 C Page navigation.
             if ( iStartDisp .gt. 1 ) then
                cMenu ( iMenu_count + 3 ) =
-     &               '< Previous page                   '
+     &               '< previous page                   '
             else
                cMenu ( iMenu_count + 3 ) = ' '
             endif
 
             if (iStopDisp .lt. iMY_clm_file_count ) then
                cMenu ( iMenu_count + 4 ) =
-     &               '> Next page                       '
+     &               '> next page                       '
             else
                cMenu ( iMenu_count + 4 ) = ' '
             endif

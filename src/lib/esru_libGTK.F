@@ -2416,11 +2416,11 @@ C many items can be selected.
 
 C Include 'ALL' as the final item.
         IF(ISTRW.LE.8)THEN
-          LISTA(M+1) ='* All  '
+          LISTA(M+1) ='* all  '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.18)THEN
-          LISTA(M+1) ='* All items  '
+          LISTA(M+1) ='* all items  '
         ELSEIF(ISTRW.GT.18)THEN
-          LISTA(M+1) ='* All items in list    '
+          LISTA(M+1) ='* all items in list    '
         ENDIF
         ALL=.TRUE.
       ELSEIF(IALLOW.EQ.1)THEN
@@ -2450,16 +2450,16 @@ C If a long list include page facility text.
         LISTA(M+2)='  _____________________________________________ '
       ELSE
         IF(ISTRW.LE.8)THEN
-          LISTA(M+2)='0 Page '
+          LISTA(M+2)='0 page '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.16)THEN
           WRITE(LISTA(M+2),114)IPM,MPM
-  114     FORMAT   ('0 Page: ',I2,':',I2)
+  114     FORMAT   ('0 page: ',I2,':',I2)
         ELSEIF(ISTRW.GT.16.AND.ISTRW.LE.28)THEN
           WRITE(LISTA(M+2),115)IPM,MPM
-  115     FORMAT   ('0 Page part: ',I2,' of ',I2)
+  115     FORMAT   ('0 page part: ',I2,' of ',I2)
         ELSEIF(ISTRW.GT.28)THEN
           WRITE(LISTA(M+2),116)IPM,MPM
-  116     FORMAT   ('0 Page --- part: ',I2,' of ',I2,' ---')
+  116     FORMAT   ('0 page --- part: ',I2,' of ',I2,' ---')
         ENDIF
       ENDIF
       if(MMOD.EQ.8)then
@@ -5074,7 +5074,7 @@ C If a long list include page facility text and info on portion seen.
 C If groups defined.
       if(nzgroup.gt.0)then
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif
@@ -5092,7 +5092,7 @@ C If groups defined.
         endif
       else
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif

@@ -559,7 +559,7 @@ C Main Menu
       endif
       ITEM(18) =              ' --------------------------------- '
       ITEM(19) =              'l export results                   '
-      ITEM(20) =              'm Clear text feedback              '
+      ITEM(20) =              'm clear text feedback              '
       ITEM(21) =              '? help                             '
       ITEM(22) =              '- exit acoustic module             '
       NITEMS = 22
@@ -761,6 +761,10 @@ C Select/change ESP-r configuration file.
         TTmp=LCFGF
   289   CALL EASKF(TTmp,'System configuration file name? ',' ',72,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
         LCFGF=TTmp
         IF(LCFGF(1:2).EQ.'  ')GOTO 289
         write(LCMDFL,'(a)') TTmp(1:lnblnk(TTMP))

@@ -561,7 +561,7 @@ C New file.
       endif
 
 C Build main menu.
-  210  write(zitem(1),'(a,a)') 'a File: ',LTMP(1:19)
+  210  write(zitem(1),'(a,a)') 'a file: ',LTMP(1:19)
       zitem(2)='  _______________________   '
       zitem(3)='b list & export components  '
       zitem(4)='c insert & import components'

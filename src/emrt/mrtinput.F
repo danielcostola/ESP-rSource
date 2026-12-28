@@ -259,10 +259,10 @@ C If a long list include page facility text.
         STMENU(M+1)='  __________________________ '
       ELSE
         WRITE(STMENU(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
-      STMENU(M+2)  ='? Help                        '
-      STMENU(M+3)  ='- Exit to MRT Menu            '
+      STMENU(M+2)  ='? help                        '
+      STMENU(M+3)  ='- exit to MRT Menu            '
       IVERT=-3
 
 C Help text for menu.

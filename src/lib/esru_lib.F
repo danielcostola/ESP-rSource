@@ -927,7 +927,8 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN)
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to free error channel! ','W')
+
+C Nothing was opened, e.g. the keystroke file of a session without one.
         ISTAT=1
       ENDIF
       RETURN
@@ -8197,7 +8198,7 @@ C                   maximum 8 characters
       character dq*1
       integer system
       logical unixok
-      integer i
+      integer i,ic  ! ic stops a crash if cmd is not found
 
       dq = char(34)  ! double quote
 
@@ -8212,28 +8213,29 @@ C Find if Unix or NT.
           call getenv('DISPLAY',disp)
           if(found_xterm.and.disp(1:1).ne.' ')then  ! xterm needs X
             write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
-            call execute_command_line (tmp, exitstat=i)
+            call execute_command_line (tmp, exitstat=i,cmdstat=ic)
           else                        ! use fallback
             if(cmd(LN:LN).eq.'&')then   ! share the terminal: run it now
-              call execute_command_line (cmd(1:LN-1), exitstat=i)
+              call execute_command_line (cmd(1:LN-1),
+     &          exitstat=i,cmdstat=ic)
             else
-              call execute_command_line (cmd, exitstat=i)
+              call execute_command_line (cmd, exitstat=i,cmdstat=ic)
             endif
           endif
         elseif(tmode(1:6).eq.'silent')then  ! diverts chatter to /dev/null
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,a)') cmd(1:LN),' > /dev/null'
 C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         elseif(tmode(1:1).eq.'-')then  ! just make the system call
 C          i = system(cmd)
-          call execute_command_line (cmd, exitstat=i)
+          call execute_command_line (cmd, exitstat=i,cmdstat=ic)
         else          
           LN2=max(1,lnblnk(cmd))       ! record command to a file
           write(tmp,'(6a)') cmd(1:LN2),' >',tmode(1:LN),'.out 2>',
      &      tmode(1:LN),'.err'
 C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         endif
         if(i.gt.0.and.i.le.126)then
           LN=max(1,lnblnk(cmd))
@@ -8241,9 +8243,10 @@ C          i = system(tmp)
           call edisp(ieout,'requested task returned an error state.')
           call edisp248(ieout,tmp,100)
         elseif(i.eq.127)then
+          call edisp(iuout,'command not found (program not installed?)')
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp248(ieout,tmp,100)
+          call edisp248(iuout,tmp,100)
         endif
         return
       else
@@ -8271,7 +8274,7 @@ C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
         endif
 
 C        i = system(cmd)
-        call execute_command_line (tmp, exitstat=i)
+        call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         if(i.gt.0.and.i.le.126)then
 C         call edisp(iuout,' task terminated with an error condition')
           LN=lnblnk(cmd)
@@ -8306,7 +8309,7 @@ C working then try switching bweteen these options.
       subroutine runitv(cmd,tg,i)
       common/OUTIN/IUOUT,IUIN,IEOUT
       character*(*) cmd,tg
-      integer i
+      integer i,ic  ! ic stops a crash if cmd is not found
       character tmp*1200,ltmp*1200,tmode*8,message*248
       character dq*1
       integer system
@@ -8324,10 +8327,10 @@ C Find if Unix or NT.
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
 C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         else
 C          i = system(cmd)
-          call execute_command_line (cmd, exitstat=i)
+          call execute_command_line (cmd, exitstat=i,cmdstat=ic)
         endif
         if(i.gt.0.and.i.le.126)then
 C          call edisp(iuout,' task terminated with an error condition')
@@ -8366,7 +8369,7 @@ C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
         endif
 
 C        i = system(cmd)
-        call execute_command_line (tmp, exitstat=i)
+        call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         if(i.gt.0.and.i.le.126)then
 C         call edisp(iuout,'task terminated with an error condition')
           LN=lnblnk(cmd)
