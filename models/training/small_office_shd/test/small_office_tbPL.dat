@@ -11,7 +11,7 @@ Output period: 00:07 on 01/02/00 to 23:52 on 07/02/00  (STS=15m, OTS=15m)
  
     All                7.9      0.2     49.       -8.9     -0.2     56.        0.0     0.0        0.0     0.0
  
-    24.2 hours when heating required in at least one zone.
+    23.8 hours when heating required in at least one zone.
     28.5 hours when cooling required in at least one zone.
  
 # Sensible heating load (kW)
