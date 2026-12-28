@@ -1974,7 +1974,9 @@ if [ "$install_training" = "yes" ]; then
 # Process all models.
   cp -r ${MODdir}/training ${ESPdir}/training
   sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/training/exemplars > ${ESPdir}/training/exemplars
+  sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/training/exemplars_selftest_list > ${ESPdir}/training/exemplars_selftest_list
   cp -r ${MODdir}/validation ${ESPdir}/validation
+  sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/validation/selftest/selftest_list > ${ESPdir}/validation/selftest/selftest_list
   sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/validation/stds_list > ${ESPdir}/validation/stds_list
 #  Removing versioning information.
 #  find  ${ESPdir}/training -name "\.svn" | xargs rm -fr
