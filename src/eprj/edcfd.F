@@ -1501,7 +1501,7 @@ C Now create menu.
         ITEM(24)= 'r buoyancy >> ideal gas'
       elseif (IBUOY(ICFD).eq.2) then
         ITEM(24)= 'r buoyancy >> Boussinesq approx.'
-        write(ITEM(25),'(a,f6.2)')'s Reference temperature: ',
+        write(ITEM(25),'(a,f6.2)')'s reference temperature: ',
      &                                                       TBAR(ICFD)
       endif
       ITEM(26)=' ------- Convergence criteria ------ '
@@ -1985,7 +1985,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN  
         ITEM(M+1)=' --------------------'
       ELSE
-        WRITE(ITEM(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+        WRITE(ITEM(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &    ' --------'
       ENDIF
       ITEM(M+2)='+ add/ delete boundary definition'
@@ -10250,7 +10250,7 @@ C Create a menu showing definitions for different conflation schemes.
         iitms=12
       endif
       ITMSS(iitms+1) =' -----------------------------'
-      ITMSS(iitms+2)='? Help'
+      ITMSS(iitms+2)='? help'
       ITMSS(iitms+3)='- exit'
       NITMS=iitms+3
 

@@ -1280,7 +1280,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1656,7 +1656,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -3461,7 +3461,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ----------------------------- '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='@ edit casual gain labels:types'
       VERT(M+3)  ='+ add/delete/copy/import gains '

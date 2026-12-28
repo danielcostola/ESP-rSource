@@ -147,8 +147,8 @@ C Gather the names of the various classes and present this list.
      &  DFLTRANGE(4,4),sym
       ITEM(27)='* clear all defaults (to 0.01%)'
       ITEM(28)='* initialise defaults          '
-      ITEM(29)='? Help                         '
-      ITEM(30)='- Exit                         '
+      ITEM(29)='? help                         '
+      ITEM(30)='- exit                         '
       NCO=30
 
       CALL EMENU('Uncertainty ranges',ITEM,NCO,ICO)

@@ -527,7 +527,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ________________________________   '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM
-   15   FORMAT   ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT   ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
       VERT(1)    ='  Surface      Type  Composition   Optics'
       VERT(M+2)  ='1 list construction details              '

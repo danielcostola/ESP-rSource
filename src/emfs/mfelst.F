@@ -111,7 +111,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -120,8 +120,8 @@ C If MOD has been passed as a M then add an item at the end.
       ELSE
         VERT(M+2)='                           '
       ENDIF
-      VERT(M+3)  ='? Help                     '
-      VERT(M+4)  ='- Exit                     '
+      VERT(M+3)  ='? help                     '
+      VERT(M+4)  ='- exit                     '
 
 C Help text for this menu.
       helptopic='mfs_node_selection'
@@ -298,7 +298,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  _________________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -307,8 +307,8 @@ C If MOD has been passed as a M then add an item at the end.
       ELSE
         VERT(M+2)='                            '
       ENDIF
-      VERT(M+3)  ='? Help                      '
-      VERT(M+4)  ='- Exit                      '
+      VERT(M+3)  ='? help                      '
+      VERT(M+4)  ='- exit                      '
 
 C Help text for this menu.
       helptopic='mfs_component_selection'
@@ -498,7 +498,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' of ',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' of ',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.

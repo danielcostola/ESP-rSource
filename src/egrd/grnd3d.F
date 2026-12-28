@@ -84,14 +84,14 @@ C Display the menu.
       ITEM(6)='b define surface boundary   '
       ITEM(7)='m create material rectangle '
       ITEM(8)='  --------------------------'
-      ITEM(9)='2 Create 3D gridding files  '
-      ITEM(10)='3 Delete 3D gridding files  '
+      ITEM(9)='2 create 3D gridding files  '
+      ITEM(10)='3 delete 3D gridding files  '
       ITEM(11)='4 save 3D conf. into file   '
       ITEM(12)='5 read 3D conf. from file   '
       ITEM(13)='  --------------------------'
       ITEM(14)='s support facilities        '
       ITEM(15)='? help                      '
-      ITEM(16)='- Exit                      '
+      ITEM(16)='- exit                      '
       MITEM=16
 
 C Help text for the menu.
@@ -420,15 +420,15 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ------------------------------'
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 Page ------- Part: ',IPM,
+        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM,' -----'
       ENDIF
       VERT(M+2)  ='1 add new boundary type         '
       VERT(M+3)  ='2 delete existing boundary type '
       VERT(M+4)  ='3 define a boundary surface     '
       VERT(M+5)  ='  ------------------------------'
-      VERT(M+6)  ='? Help                          '
-      VERT(M+7)  ='- Exit                          '
+      VERT(M+6)  ='? help                          '
+      VERT(M+7)  ='- exit                          '
 
 C Draw the appropriate graph.
       IF(MODIFYVIEW)CALL GRAAPH(IDRW1,IDRW2)

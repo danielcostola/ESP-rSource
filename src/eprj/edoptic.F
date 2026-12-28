@@ -262,7 +262,7 @@ C Add a new item to the optical db
             SALT(6)='Out |glass|air|glass|air|glass| Inside          '
             SALT(7)='Out |glass|air|glass|air|glass||air|blind Inside'
             SALT(8)='Out |glass|air|glass|air|blind|air|glass| Inside'
-            SALT(9)='Other                                           '
+            SALT(9)='other                                           '
 
             helptopic='manual_optics_layout'
             call gethelptext(helpinsub,helptopic,nbhelp)

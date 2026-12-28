@@ -1254,10 +1254,10 @@ C Ask user to confirm use case hint from the name of the file.
       ino=0
       idno=1
       call MENUATOL('Select a scene purpose.','Scene purpose',
-     &  'a External images','b Internal images',
-     &  'c Glare sources','d Daylight factors','e Coupling',
-     &  'f Daylight coefficients','g Daylight lux @points',
-     &  'h Illuminance @points','i Night external',' ',' ',
+     &  'a external images','b internal images',
+     &  'c glare sources','d daylight factors','e coupling',
+     &  'f daylight coefficients','g daylight lux @points',
+     &  'h illuminance @points','i night external',' ',' ',
      &  ' ',ino,idno,nbhelp)
       IRP=INO
 
@@ -1617,10 +1617,10 @@ C Mode is not s then confirm purpose.
         ino=0
         idno=1
         call MENUATOL('Select a scene purpose.',' Scene purpose',
-     &    'a External images','b Internal images','c Glare sources',
-     &    'd Daylight factors','e Coupling','f Daylight coefficients',
-     &    'g Daylight lux @points','h Illuminance @points',
-     &    'i Night external',' ',' ',' ',ino,idno,nbhelp)
+     &    'a external images','b internal images','c glare sources',
+     &    'd daylight factors','e coupling','f daylight coefficients',
+     &    'g daylight lux @points','h illuminance @points',
+     &    'i night external',' ',' ',' ',ino,idno,nbhelp)
         IRP=INO
       endif
 

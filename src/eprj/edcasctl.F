@@ -241,21 +241,21 @@ C Reset all surface lines to standard width and redraw if revised data.
       endif
       NL=NLITZ(ICOMP)
       write(ITEM(1),'(A,A)')     '  Zone: ',zname(ICOMP)
-      write(ITEM(2),'(A,A36)')   'a Desc: ',cgcdesc(ICOMP)(1:36)
+      write(ITEM(2),'(A,A36)')   'a desc: ',cgcdesc(ICOMP)(1:36)
       if(NBDAYTYPE.le.3)then
-        write(ITEM(3),'(A,3i2)') 'b Control daytypes :',NCGTC(ICOMP,1),
+        write(ITEM(3),'(A,3i2)') 'b control daytypes :',NCGTC(ICOMP,1),
      &    NCGTC(ICOMP,2),NCGTC(ICOMP,2)
       else
-        write(ITEM(3),'(A,4i2,a)') 'b Control daytypes :',
+        write(ITEM(3),'(A,4i2,a)') 'b control daytypes :',
      &    NCGTC(ICOMP,1),NCGTC(ICOMP,2),NCGTC(ICOMP,3),NCGTC(ICOMP,4),
      &    '...'
       endif
       if(NBDAYTYPE.le.3)then
-        write(ITEM(4),'(A,6I3)') 'c Control periods  :',ICGCS(ICOMP,1),
+        write(ITEM(4),'(A,6I3)') 'c control periods  :',ICGCS(ICOMP,1),
      &    ICGCF(ICOMP,1),ICGCS(ICOMP,2),ICGCF(ICOMP,2),
      &    ICGCS(ICOMP,3),ICGCF(ICOMP,3)
       else
-        write(ITEM(4),'(A,6I3,a)') 'c Control periods  :',
+        write(ITEM(4),'(A,6I3,a)') 'c control periods  :',
      &    ICGCS(ICOMP,1),ICGCF(ICOMP,1),ICGCS(ICOMP,2),ICGCF(ICOMP,2),
      &    ICGCS(ICOMP,3),ICGCF(ICOMP,3),'...'
       endif
@@ -264,7 +264,7 @@ C Reset all surface lines to standard width and redraw if revised data.
 
 C If we got to this point and no lighting zone then there should be at least one.
       if (N.le.0) N=1 ! bounds error fix
-      write(ITEM(7),'(A,I2)')    'd Lighting zone >> ',N
+      write(ITEM(7),'(A,I2)')    'd lighting zone >> ',N
       info='unknown control'
       if(ICGCFL(ICOMP,N).eq.-1) info='Always On'
       if(ICGCFL(ICOMP,N).eq.0)  info='Always Off'
@@ -274,21 +274,21 @@ C If we got to this point and no lighting zone then there should be at least one
       if(ICGCFL(ICOMP,N).eq.4)  info='On-Off probability'
       if(ICGCFL(ICOMP,N).eq.31) info='Dimming-int. reset'
       if(ICGCFL(ICOMP,N).eq.32) info='Dimming-closd loop'
-      write(ITEM(8),'(A,A)') 'e Control type    : ',info(1:lnblnk(info))
+      write(ITEM(8),'(A,A)') 'e control type    : ',info(1:lnblnk(info))
       if(IDFST(ICOMP,N).eq.1)then
-        write(ITEM(9),'(A)')  'f Calculation type: Analytical DF'
+        write(ITEM(9),'(A)')  'f calculation type: Analytical DF'
       elseif(IDFST(ICOMP,N).eq.2)then
-        write(ITEM(9),'(A)')  'f Calculation type: User defined DF'
+        write(ITEM(9),'(A)')  'f calculation type: User defined DF'
       elseif(IDFST(ICOMP,N).eq.3)then
-        write(ITEM(9),'(A)')  'f Calculation type: External sensor'
+        write(ITEM(9),'(A)')  'f calculation type: External sensor'
       elseif(IDFST(ICOMP,N).eq.4)then
-        write(ITEM(9),'(A)')  'f Calculation type: Time step coupling'
+        write(ITEM(9),'(A)')  'f calculation type: Time step coupling'
       elseif(IDFST(ICOMP,N).eq.5)then
-        write(ITEM(9),'(A)')  'f Calculation type: Daylight coeff.' 
+        write(ITEM(9),'(A)')  'f calculation type: Daylight coeff.' 
       endif
-      write(ITEM(10),'(A,4F6.1,I3)') 'g Control data  :',SETPT(ICOMP,N),
+      write(ITEM(10),'(A,4F6.1,I3)') 'g control data  :',SETPT(ICOMP,N),
      & SOFFLL(ICOMP,N),SMLOUT(ICOMP,N),SMEOUT(ICOMP,N),IOFFDT(ICOMP,N)
-      write(ITEM(11),'(A,F6.2,I3)') 'h Photocell data:',SYSPER(ICOMP,N),
+      write(ITEM(11),'(A,F6.2,I3)') 'h photocell data:',SYSPER(ICOMP,N),
      &                              NDF(ICOMP,N)
 
       if(IDFST(ICOMP,N).EQ.1.OR.IDFST(ICOMP,N).EQ.2.OR.

@@ -578,7 +578,7 @@ C Paginated part.
 C Control options.
       if (IPFLG.gt.0) then
         write(ITEMS(M+1),'(A,I2,A,I2,A)')
-     & '0 Page --------------- Part: ',IPM,' of ',MPM,' ---------------'
+     & '0 page --------------- Part: ',IPM,' of ',MPM,' ---------------'
       else
         ITEMS(M+1)=
      &           ' ----------------------------------------------------'
@@ -742,7 +742,7 @@ C Edit details for an input.
      &    ctmp_30(1:lnblnk(ctmp_30))
         if (FMUIVAR(IFMU,IINP).gt.0) then
           if (FMIINSUP(FMUIVAR(IFMU,IINP)).gt.0) then
-            write(ITEMS(7),'(a)')'c Supplementary data:'
+            write(ITEMS(7),'(a)')'c supplementary data:'
             do itmp=1,FMIINSUP(FMUIVAR(IFMU,IINP))
               outs=ITEMS(7)
               write(ITEMS(7),'(a,1x,f4.2)')outs(1:lnblnk(outs)),
@@ -1009,7 +1009,7 @@ C Paginated part.
 C Control options.
       if (IPFLG.gt.0) then
         write(ITEMS(M+1),'(A,I2,A,I2,A)')
-     & '0 Page --------------- Part: ',IPM,' of ',MPM,' ---------------'
+     & '0 page --------------- Part: ',IPM,' of ',MPM,' ---------------'
       else
         ITEMS(M+1)=
      &           ' ----------------------------------------------------'
@@ -1172,7 +1172,7 @@ C Edit details for an output.
      &    ctmp_30(1:lnblnk(ctmp_30))
         if (FMUOVAR(IFMU,IOUT).gt.0) then
           if (FMIONSUP(FMUOVAR(IFMU,IOUT)).gt.0) then
-            write(ITEMS(7),'(a)')'c Supplementary data:'
+            write(ITEMS(7),'(a)')'c supplementary data:'
             do itmp=1,FMIONSUP(FMUOVAR(IFMU,IOUT))
               outs=ITEMS(7)
               write(ITEMS(7),'(a,1x,f4.2)')outs(1:lnblnk(outs)),

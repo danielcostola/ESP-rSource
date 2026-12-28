@@ -110,7 +110,7 @@ C If Wavefront variant needed setup rifwave file name.
       ITEM(20) =                '> save RIF file               '
       ITEM(21) =                '! browse/manually edit/refresh'
       ITEM(22) =                '* test RIF creation (dry run) '
-      ITEM(23) =                '? Help                        '
+      ITEM(23) =                '? help                        '
       ITEM(24) =                '- exit                        '
       NITEMS = 24
 

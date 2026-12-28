@@ -331,20 +331,20 @@ C ********** VldAdv **********
       call gethelptext(helpinsub,helptopic,nbhelp)
       
    10 INO=-3
-      WRITE(ITEM(1),'(A13,F8.1,A2)')'1 Time step: ',DTime,' s'
-      WRITE(ITEM(2),'(A,I5)')'2 Number of steps: ',NTime
+      WRITE(ITEM(1),'(A13,F8.1,A2)')'1 time step: ',DTime,' s'
+      WRITE(ITEM(2),'(A,I5)')'2 number of steps: ',NTime
       if(MonNod.eq.1)then
-        WRITE(ITEM(3),'(A)')'3 Monitored node: Ext. surface'
+        WRITE(ITEM(3),'(A)')'3 monitored node: Ext. surface'
       elseif(MonNod.eq.-1)then
-        WRITE(ITEM(3),'(A)')'3 Monitored node: Int. surface'
+        WRITE(ITEM(3),'(A)')'3 monitored node: Int. surface'
       else
-        WRITE(ITEM(3),'(A,I3)')'3 Monitored node: ',MonNod
+        WRITE(ITEM(3),'(A,I3)')'3 monitored node: ',MonNod
       endif
       ITEM(4)='  _____________________________'
-      WRITE(ITEM(5),'(A,F5.2)')'a Implicitness degree: ',Gam
+      WRITE(ITEM(5),'(A,F5.2)')'a implicitness degree: ',Gam
       ITEM(6)='  _____________________________'
-      WRITE(ITEM(7),'(A,I6)')'4 Number of eigenvalues: ',NRoot
-      WRITE(ITEM(8),'(A,I6)')'5 Maximum iterrations: ',NIter
+      WRITE(ITEM(7),'(A,I6)')'4 number of eigenvalues: ',NRoot
+      WRITE(ITEM(8),'(A,I6)')'5 maximum iterrations: ',NIter
       ITEM(9)='  _____________________________'
       ITEM(10)='? help '
       ITEM(11)='- exit menu'
@@ -522,14 +522,14 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         ITEM(M+1)='  ____________________________________________'
       ELSE
-        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 Page ------- Part: ',IPM,
+        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM
       ENDIF
       ITEM(M+2)  ='1 add a layer'
       ITEM(M+3)  ='2 delete a layer'
       ITEM(M+4)  ='  ____________________________________________'
-      ITEM(M+5)  ='? Help                     '
-      ITEM(M+6)  ='- Exit                     '
+      ITEM(M+5)  ='? help                     '
+      ITEM(M+6)  ='- exit                     '
 
 C Now display the menu.
       CALL USRMSG('  ','  ','-')

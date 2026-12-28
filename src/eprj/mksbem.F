@@ -2562,29 +2562,29 @@ C Enter building, owner and verifier information
   15  CALL EDISP(IUOUT,
      &  'Enter/Confirm building, owner and certifier details')
       INO=-1
-      ITEMS(1)  = 'a Project name: '
+      ITEMS(1)  = 'a project name: '
       write(ITEMS(2),'(A)') '  -'
-      ITEMS(3)  = 'b Building address: '
+      ITEMS(3)  = 'b building address: '
       write(ITEMS(4),'(A)') '  -'
       ITEMS(5)  = 'c  '
       write(ITEMS(6),'(A)') '  '
       ITEMS(7)  = 'd  '
       write(ITEMS(8),'(A)') '  '
-      ITEMS(9)  = 'e Building owner name: '
+      ITEMS(9)  = 'e building owner name: '
       write(ITEMS(10),'(A)') '  -'
       ITEMS(11) = 'f  '
       write(ITEMS(12),'(A)') '  '
-      ITEMS(13) = 'g Building owner address: '
+      ITEMS(13) = 'g building owner address: '
       write(ITEMS(14),'(A)') '  -'
       ITEMS(15) = 'h  '
       write(ITEMS(16),'(A)') '  '
       ITEMS(17) = 'i '
       write(ITEMS(18),'(A)') '  '
-      ITEMS(19) = 'j Certifier name: '
+      ITEMS(19) = 'j certifier name: '
       write(ITEMS(20),'(A)') '  -'
       ITEMS(21) = 'k  '
       write(ITEMS(22),'(A)') '  '
-      ITEMS(23) = 'l Certifier address: '
+      ITEMS(23) = 'l certifier address: '
       write(ITEMS(24),'(A)') '  -'
       ITEMS(25) = 'm  '
       write(ITEMS(26),'(A)') '  '
@@ -2698,36 +2698,36 @@ C Enter energy assessor and additional building information
      &  'Enter Energy Assessor and additional building details')
 
   55  INO=-1
-      ITEMS(1)  = 'a Unique Property Reference Number (UPRN): '
+      ITEMS(1)  = 'a unique property reference number (UPRN): '
       write(ITEMS(2),'(2A)') '  ',UPRN(1:48)
-      ITEMS(3)  = 'b Inspection date: '
+      ITEMS(3)  = 'b inspection date: '
       write(ITEMS(4),'(A,I2,A,I2,A,I4)') '  ',D_inspect,'  ',
      &  M_inspect,'  ',Y_inspect
-      ITEMS(5)  = 'd Accreditation Scheme (E,W and NI only): '
+      ITEMS(5)  = 'd accreditation scheme (E,W and NI only): '
       write(ITEMS(6),'(2A)') '  ',Accr_Scheme(1:48)
-      ITEMS(7)  = 'e Assessor registration number (E,W and NI only):'
+      ITEMS(7)  = 'e assessor registration number (E,W and NI only):'
       write(ITEMS(8),'(2A)') '  ',assessRegNumber(1:48)
-      ITEMS(9) =  'f Employer/trading name of energy assessor: '
+      ITEMS(9) =  'f employer/trading name of energy assessor: '
       write(ITEMS(10),'(2A)') '  ',empl_Trading_name(1:48)
-      ITEMS(11) = 'g Employer/trading address of energy assessor: '
+      ITEMS(11) = 'g employer/trading address of energy assessor: '
       write(ITEMS(12),'(2A)') '  ',addr_empl_Trading(1:48)
-      ITEMS(13) = 'h Related party disclosure: '
+      ITEMS(13) = 'h related party disclosure: '
       write(ITEMS(14),'(2A)') '  ',party_disclosure(1:48)
-      ITEMS(15) = 'i Qualifications of energy assessor (3 choices):'
+      ITEMS(15) = 'i qualifications of energy assessor (3 choices):'
       write(ITEMS(16),'(2A)') '  ',qualifications_assessor(1:48)
-      ITEMS(17) = 'j Insurer company: '
+      ITEMS(17) = 'j insurer company: '
       write(ITEMS(18),'(2A)') '  ',insurer_Company(1:48)
-      ITEMS(19) = 'k Insurance policy number: '
+      ITEMS(19) = 'k insurance policy number: '
       write(ITEMS(20),'(2A)') '  ',policyNumberInsurance(1:48)
-      ITEMS(21) = 'l Insurance policy start date: '
+      ITEMS(21) = 'l insurance policy start date: '
       write(ITEMS(22),'(A,I2,A,I2,A,I4)') '  ',S_Dinsur,'  ',
      &  S_Minsur,'  ',S_Yinsur
-      ITEMS(23) = 'o Insurance policy expiry date: '
+      ITEMS(23) = 'o insurance policy expiry date: '
       write(ITEMS(24),'(A,I2,A,I2,A,I4)') '  ',E_Dinsur,'  ',
      &  E_Minsur,'  ',E_Yinsur
-      ITEMS(25) = 'r Insurance policy cover limit: '
+      ITEMS(25) = 'r insurance policy cover limit: '
       write(ITEMS(26),'(A,I9)') '  ',pi_limit
-      ITEMS(27) = 's Complexity level of the project: '
+      ITEMS(27) = 's complexity level of the project: '
       write(ITEMS(28),'(2A)') '  ',pjLevComplexity(1:48)
       ITEMS(29) = '  _____________________________'
       ITEMS(30) = '? help'
@@ -15562,7 +15562,7 @@ C information).
       do while (.not.menulogical)
         INO=-1
         call edisp(iuout,'enter ductwork and ahu details')
-        write(ITEMS(1),'(2A)') 'a Ductwork class: ',
+        write(ITEMS(1),'(2A)') 'a ductwork class: ',
      &       ductwork(isystCurrent)(1:24)
         write(ITEMS(2),'(2A)') 'b AHU class: ',
      &       AHUleakage(isystCurrent)(1:24)
@@ -15642,8 +15642,8 @@ C the auxiliary energy calculation in iSBEM.
           i_define=0
           call menuatol('Define AHU leakage',
      &      'Does the AHU meet CEN leakage Standards?',
-     &      'a No, use default leakage','b Class L1','c Class L2',
-     &      'd Class L3','e Class Worse than L3',' ',' ',' ',' ',
+     &      'a no, use default leakage','b class L1','c class L2',
+     &      'd class L3','e class worse than L3',' ',' ',' ',' ',
      &      ' ',' ',' ',i_define,i_default,nbhelp)
           if(i_define.eq.1)then
             write(AHUleakage(isystCurrent)(1:24),'(a)')

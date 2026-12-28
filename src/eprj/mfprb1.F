@@ -412,7 +412,7 @@ C Display the name of the flow network file.
 
 C Display a description of the network
       if(IAIRN.eq.3)then
-        write(ITEM1(3),'(a,1x,a)') 'b Doc:',NWKDSC(1:24)
+        write(ITEM1(3),'(a,1x,a)') 'b doc:',NWKDSC(1:24)
       else
         write(ITEM1(3),'(a,1x,a)') 'b DOC:','<N/A>'
       endif
@@ -423,15 +423,15 @@ C Display a description of the network
 C Display model status.
       write(ITEM1(7),
      &'(a,i3,a)')' Number of nodes...      (',nnod,')'
-      ITEM1(8)    ='c Nodes                      '
+      ITEM1(8)    ='c nodes                      '
       ITEM1(9)    ='  __________________________ '
       write(ITEM1(10),
      &'(a,i3,a)')' Number of components... (',ncmp,')'
-      ITEM1(11)   ='d Components                 '
+      ITEM1(11)   ='d components                 '
       ITEM1(12)   ='  __________________________ '
       write(ITEM1(13),
      &'(a,i3,a)')' Number of connections...(',ncnn,')'
-      item1(14)   ='e Connections                '
+      item1(14)   ='e connections                '
       ITEM1(15)   ='  __________________________ '
 
 C Other definition functions.
@@ -443,7 +443,7 @@ C Other definition functions.
         write(ITEM1(16),'(a,F4.2,a)')
      &  ' Wind reduction factor (',wred,')'
       endif
-      ITEM1(17)   ='f Set wind reduction         '
+      ITEM1(17)   ='f set wind reduction         '
 
 C << place to add in simulation preferences >>
 C      if(IPSMOD.eq.1)then
@@ -478,14 +478,14 @@ C        ITEMG(12)=  'k Mass flow timestep >> 1 per zone_step '
 C      endif
 
       ITEM1(18)   ='  __________________________ '
-      ITEM1(19)   ='g Link nodes and zones       '
+      ITEM1(19)   ='g link nodes and zones       '
       ITEM1(20)   ='  __________________________ '
 
 C File handling functions.
-      ITEM1(21)   ='@ Browse network             '
-      ITEM1(22)   ='! Save network             '
+      ITEM1(21)   ='@ browse network             '
+      ITEM1(22)   ='! save network             '
       ITEM1(23)   ='? help                       '
-      ITEM1(24)   ='- Exit                       '
+      ITEM1(24)   ='- exit                       '
       NITMS1=24
 
 C Help text for this menu.

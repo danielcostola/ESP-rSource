@@ -1440,7 +1440,7 @@ C name if necessary in menu display.
         PDBM(1)= ' Units: Conductivity W/(m deg.C), Density kg/m**3'
         PDBM(2)= ' Specific Heat J/(kg deg.C)'
         lsn=MIN0(lnblnk(cfccatname(IC)),34)
-        WRITE(PDBM(3),'(3a,i3,a,i3,a)') '1 Classification: ',
+        WRITE(PDBM(3),'(3a,i3,a,i3,a)') '1 classification: ',
      &    cfccatname(IC)(1:lsn),' (',IC,') with ',
      &    cfccatitems(IC),' entries.'
         PDBM(4)=   '  ___________________________________'
@@ -2003,17 +2003,17 @@ C Work with local variables.
       airg3=matgapares(index,3)
 
    3  IW=-4
-      WRITE(PELM(1),'(A,1X,A)')    'a Name:',tnam(1:32)
-      WRITE(PELM(2),'(A,1X,A)')    'b Note:',tdoc(1:32)
-      WRITE(PELM(3),'(A,1X,F10.4)')'c Conductivity (W/(m-K)  :',DBCON
-      WRITE(PELM(4),'(A,1X,F8.2)') 'd Density (kg/m**3)      :',DBDEN
-      WRITE(PELM(5),'(A,1X,F8.2)') 'e Specific Heat (J/(kg-K):',DBSHT
-      WRITE(PELM(6),'(A,1X,F8.3)') 'f Emissivity out (-)     :',EOUT
-      WRITE(PELM(7),'(A,1X,F8.3)') 'g Emissivity in (-)      :',EIN
-      WRITE(PELM(8),'(A,1X,F8.3)') 'h Absorptivity out (-)   :',AOUT
-      WRITE(PELM(9),'(A,1X,F8.3)') 'i Absorptivity in (-)    :',AIN
-      WRITE(PELM(10),'(A,F9.2)')   'j Vapour res (MNs g^-1m^-1):',dbdrv
-      WRITE(PELM(11),'(A,F9.2)')   'k Default thickness (mm) :',THICK
+      WRITE(PELM(1),'(A,1X,A)')    'a name:',tnam(1:32)
+      WRITE(PELM(2),'(A,1X,A)')    'b note:',tdoc(1:32)
+      WRITE(PELM(3),'(A,1X,F10.4)')'c conductivity (W/(m-K)  :',DBCON
+      WRITE(PELM(4),'(A,1X,F8.2)') 'd density (kg/m**3)      :',DBDEN
+      WRITE(PELM(5),'(A,1X,F8.2)') 'e specific heat (J/(kg-K):',DBSHT
+      WRITE(PELM(6),'(A,1X,F8.3)') 'f emissivity out (-)     :',EOUT
+      WRITE(PELM(7),'(A,1X,F8.3)') 'g emissivity in (-)      :',EIN
+      WRITE(PELM(8),'(A,1X,F8.3)') 'h absorptivity out (-)   :',AOUT
+      WRITE(PELM(9),'(A,1X,F8.3)') 'i absorptivity in (-)    :',AIN
+      WRITE(PELM(10),'(A,F9.2)')   'j vapour res (MNs g^-1m^-1):',dbdrv
+      WRITE(PELM(11),'(A,F9.2)')   'k default thickness (mm) :',THICK
 
 C Depending on whether the item is legacy (-), opaque (o), transp (t),
 C or a gas (g), include additional items.
@@ -2025,14 +2025,14 @@ C or a gas (g), include additional items.
         m=12
       elseif(matopaq(index).eq.'t')then
        WRITE(PELM(12),'(A)')  'l type >>transparent  '
-       WRITE(PELM(13),'(A,F7.3)')'m Longwave tran (-)      :',IRTRAN
-       WRITE(PELM(14),'(A,F7.3)')'n Solar direct tran (-)  :',SOLDRTRN
-       WRITE(PELM(15),'(A,F7.3)')'o Solar reflec out (-)   :',soldrotrfl
-       WRITE(PELM(16),'(A,F7.3)')'p Solar refled in (-)    :',soldrinrfl
-       WRITE(PELM(17),'(A,F7.3)')'q Visable tran (-)       :',vistran
-       WRITE(PELM(18),'(A,F7.3)')'r Visable reflec out (-) :',visotrfl
-       WRITE(PELM(19),'(A,F7.3)')'s Visable reflec in (-)  :',visinrfl
-       WRITE(PELM(20),'(A,F7.2)')'t Colour rendering (-)   :',render
+       WRITE(PELM(13),'(A,F7.3)')'m longwave tran (-)      :',IRTRAN
+       WRITE(PELM(14),'(A,F7.3)')'n solar direct tran (-)  :',SOLDRTRN
+       WRITE(PELM(15),'(A,F7.3)')'o solar reflec out (-)   :',soldrotrfl
+       WRITE(PELM(16),'(A,F7.3)')'p solar refled in (-)    :',soldrinrfl
+       WRITE(PELM(17),'(A,F7.3)')'q visable tran (-)       :',vistran
+       WRITE(PELM(18),'(A,F7.3)')'r visable reflec out (-) :',visotrfl
+       WRITE(PELM(19),'(A,F7.3)')'s visable reflec in (-)  :',visinrfl
+       WRITE(PELM(20),'(A,F7.2)')'t colour rendering (-)   :',render
         m=20
       elseif(matopaq(index).eq.'g')then
         WRITE(PELM(12),'(A)')  'l type >>gap layer'
@@ -2043,8 +2043,8 @@ C or a gas (g), include additional items.
         m=15
       endif
       PELM(m+1) =' _____________________ '
-      PELM(m+2)='? Help                 '
-      PELM(m+3)='- Exit                 '
+      PELM(m+2)='? help                 '
+      PELM(m+3)='- exit                 '
       NELM=m+3   ! number of items to display
 
 C Help text for this menu.
@@ -2405,12 +2405,12 @@ C Work with local variables.
       locCFCfillSF6 = CFCfillSF6(index)
 
    3  IW=-4
-      WRITE(PELM(1),'(A,1X,A)')    'a Name:',tnam(1:32)
-      WRITE(PELM(2),'(A,1X,A)')    'b Note:',tdoc(1:32)
-      WRITE(PELM(3),'(A,1X,F9.3)') 'c Conductivity (W/(m.K)  :',DBCON
-      WRITE(PELM(4),'(A,1X,F8.2)') 'd Density (kg/m^3)      :',DBDEN
-      WRITE(PELM(5),'(A,1X,F8.2)') 'e Specific Heat (J/(kg.K):',DBSHT
-      WRITE(PELM(6),'(A,F9.2)')    'k Default thickness (mm) :',THICK
+      WRITE(PELM(1),'(A,1X,A)')    'a name:',tnam(1:32)
+      WRITE(PELM(2),'(A,1X,A)')    'b note:',tdoc(1:32)
+      WRITE(PELM(3),'(A,1X,F9.3)') 'c conductivity (W/(m.K)  :',DBCON
+      WRITE(PELM(4),'(A,1X,F8.2)') 'd density (kg/m^3)      :',DBDEN
+      WRITE(PELM(5),'(A,1X,F8.2)') 'e specific heat (J/(kg.K):',DBSHT
+      WRITE(PELM(6),'(A,F9.2)')    'k default thickness (mm) :',THICK
 
 
 C.......Show shade layer attributes depending on type
@@ -2419,126 +2419,126 @@ C.......Show shade layer attributes depending on type
             WRITE(PELM(8),'(A)')
      &      'Glazing properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Emissivity out         :',locCFCemissout
+     &      'p emissivity out         :',locCFCemissout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Emissivity in          :',locCFCemissin
+     &      'q emissivity in          :',locCFCemissin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Longwave tran.         :',locCFClwtran
+     &      'r longwave tran.         :',locCFClwtran
             WRITE(PELM(15),'(A,A8)')
      &      's IGDB ID                : ',locCFC_IGDB_ID
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Visual refl out (-)    :',locCFCvisreflout
+     &      't visual refl out (-)    :',locCFCvisreflout
             WRITE(PELM(17),'(A,F7.3)')
-     &      'u Visual refl in (-)     :',locCFCvisreflin
+     &      'u visual refl in (-)     :',locCFCvisreflin
             WRITE(PELM(18),'(A,F7.3)')
-     &      'v Visual direct tran     :',locCFCvistrandir
+     &      'v visual direct tran     :',locCFCvistrandir
             m=18
       elseif(CFCshdtp(index).eq.iVenBlind)then
             WRITE(PELM(7),'(A)')  'l type >>Ven. blind'
             WRITE(PELM(8),'(A)')
      &      'Slat properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl top         :',locCFCsolreflout
+     &      'm solar refl top         :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl bottom      :',locCFCsolreflin
+     &      'n solar refl bottom      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar beam-diff tran   :',locCFCslattran
+     &      'o solar beam-diff tran   :',locCFCslattran
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Emissivity top         :',locCFCemissout
+     &      'p emissivity top         :',locCFCemissout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Emissivity bottom      :',locCFCemissin
+     &      'q emissivity bottom      :',locCFCemissin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Longwave tran.         :',locCFClwtran
+     &      'r longwave tran.         :',locCFClwtran
             WRITE(PELM(15),'(A,F7.3)')
-     &      's Slat width (mm)        :',locCFCslatwidth
+     &      's slat width (mm)        :',locCFCslatwidth
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Slat spacing (mm)      :',locCFCslatspacing
+     &      't slat spacing (mm)      :',locCFCslatspacing
             WRITE(PELM(17),'(A,F7.3)')
-     &      'u Slat angle (deg)       :',locCFCslatangle
+     &      'u slat angle (deg)       :',locCFCslatangle
             WRITE(PELM(18),'(A,A6)')
-     &      'v Slat orient (HORZ/VERT):',locCFCslatorient
+     &      'v slat orient (HORZ/VERT):',locCFCslatorient
             WRITE(PELM(19),'(A,F7.3)')
-     &      'w Slat crown (mm)        :',locCFCslatcrown
+     &      'w slat crown (mm)        :',locCFCslatcrown
             WRITE(PELM(20),'(A,F7.3)')
-     &      'x Slat width/rad. ratio  :',locCFCslatwr
+     &      'x slat width/rad. ratio  :',locCFCslatwr
             WRITE(PELM(21),'(A,F7.3)')
-     &      'y Slat thickness (mm)    :',locCFCslatthk
+     &      'y slat thickness (mm)    :',locCFCslatthk
             m=21
       elseif(CFCshdtp(index).eq.iPleatedDrape)then
             WRITE(PELM(7),'(A)')  'l type >>Pleated drape'
             WRITE(PELM(8),'(A)')
      &      'Fabric properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             WRITE(PELM(14),'(A)')
      &      'Pleat geometry:'
             WRITE(PELM(15),'(A,F7.3)')
-     &      'u Width (mm)             :',locCFCdrpwidth
+     &      'u width (mm)             :',locCFCdrpwidth
             WRITE(PELM(16),'(A,F7.3)')
-     &      'v Spacing (mm)           :',locCFCdrpspacing
+     &      'v spacing (mm)           :',locCFCdrpspacing
             m=16
       elseif(CFCshdtp(index).eq.iRollerBlind)then
             WRITE(PELM(7),'(A)')  'l type >>Roller blind'
             WRITE(PELM(8),'(A)')
      &      'Fabric properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             m=13
       elseif(CFCshdtp(index).eq.iInsectScreen)then
             WRITE(PELM(7),'(A)')  'l type >>Insect screen'
             WRITE(PELM(8),'(A)')
      &      'Mesh properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Wire emissivity        :',locCFCwireemiss
+     &      'r wire emissivity        :',locCFCwireemiss
             WRITE(PELM(15),'(A,F7.3)')
-     &      's Wire diameter (mm)     :',locCFCwirediam
+     &      's wire diameter (mm)     :',locCFCwirediam
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Wire Spacing (mm)      :',locCFCwirespace
+     &      't wire spacing (mm)      :',locCFCwirespace
             m=16
       elseif(CFCshdtp(index).eq.iGasGap)then
             WRITE(PELM(7),'(A)')  'l type >>fill gas'
             WRITE(PELM(8),'(A)')
      &      'Fill gas mixture (% mole fraction):'
             WRITE(PELM(9),'(A,I4)')
-     &      'm Air (%)                :',locCFCfillAir
+     &      'm air (%)                :',locCFCfillAir
             WRITE(PELM(10),'(A,I4)')
-     &      'n Argon (%)              :',locCFCfillAr
+     &      'n argon (%)              :',locCFCfillAr
             WRITE(PELM(11),'(A,I4)')
-     &      'o Krypton (%)            :',locCFCfillKr
+     &      'o krypton (%)            :',locCFCfillKr
             WRITE(PELM(12),'(A,I4)')
-     &      'p Xenon (%)              :',locCFCfillXe
+     &      'p xenon (%)              :',locCFCfillXe
             WRITE(PELM(13),'(A,I4)')
      &      'q SF6-Sulfur hexafluoride (%) :',locCFCfillSF6
             WRITE(PELM(14),'(A,I4)')
@@ -2549,8 +2549,8 @@ C.......Show shade layer attributes depending on type
             m=14
       endif
       PELM(m+1) =' _____________________ '
-      PELM(m+2)='? Help                 '
-      PELM(m+3)='- Exit                 '
+      PELM(m+2)='? help                 '
+      PELM(m+3)='- exit                 '
       NELM=m+3   ! number of items to display
 
 C Help text for this menu.
@@ -5449,10 +5449,10 @@ C this in the menu.
 C Present editing menu and echo the construction documentation.
    2  lnm=lnblnk(mlcname(ifoc))
       if(lnm.gt.28) lnm=28
-      WRITE(MLED(1),'(A,1X,A)')'a Construction:',mlcname(ifoc)(1:lnm)
+      WRITE(MLED(1),'(A,1X,A)')'a construction:',mlcname(ifoc)(1:lnm)
       call edisp248(iuout,mlcdoc(ifoc),100)
       if(mlcver.eq.1)then
-        WRITE(MLED(2),'(A,1X,A12)')'b Category:',
+        WRITE(MLED(2),'(A,1X,A12)')'b category:',
      &    mlcincat(ifoc)(1:28)
       else
         MLED(2)='  Category: general'
@@ -5460,11 +5460,11 @@ C Present editing menu and echo the construction documentation.
       if(mlcver.eq.1)then
         lnm=lnblnk(mlcmenu(ifoc))
         if(lnm.gt.32) lnm=32
-        WRITE(MLED(3),'(A,1X,A)') 'c Menu:',
+        WRITE(MLED(3),'(A,1X,A)') 'c menu:',
      &    mlcmenu(ifoc)(1:lnm)
         lnm=lnblnk(mlcdoc(ifoc))
         if(lnm.gt.34) lnm=34
-        WRITE(MLED(4),'(A,1X,2A)')'d Doc:',
+        WRITE(MLED(4),'(A,1X,2A)')'d doc:',
      &    mlcdoc(ifoc)(1:lnm),'..'
       else
         WRITE(MLED(3),'(A,1X,A)') '  Menu:',
@@ -5474,15 +5474,15 @@ C Present editing menu and echo the construction documentation.
       endif
 
       IF(mlctype(ifoc)(1:4).EQ.'TRAN')THEN
-        MLED(5)='e General type: Transparent '
+        MLED(5)='e general type: Transparent '
       ELSEIF(mlctype(ifoc)(1:4).EQ.'CFC ')THEN
-        MLED(5)='e General type: Complex Fenestration'
+        MLED(5)='e general type: Complex Fenestration'
       ELSEIF(mlctype(ifoc)(1:4).EQ.'CFC2')THEN
-        MLED(5)='e General type: Complex Fenestration 2'
+        MLED(5)='e general type: Complex Fenestration 2'
       ELSE
-        MLED(5)='e General type: Opaque      '
+        MLED(5)='e general type: Opaque      '
       ENDIF
-      WRITE(MLED(6),'(A,1X,A)')'f Optical properties:',
+      WRITE(MLED(6),'(A,1X,A)')'f optical properties:',
      &  mlcoptical(ifoc)(1:22)
       WT=0.0   ! figure out the total thickness
       DO 22, IL=1,LAYERS(IFOC)
@@ -5491,10 +5491,10 @@ C Present editing menu and echo the construction documentation.
       WRITE(MLED(7),'(A,I2,a,F6.1,a)') '  Number of layers:',
      &  LAYERS(IFOC),' (',WT*1000.0,'mm thick)'
       if(showother)then
-        WRITE(MLED(8),'(2a)')  'g Linked with: ',
+        WRITE(MLED(8),'(2a)')  'g linked with: ',
      &    mlcsymetric(ifoc)(1:28)
       else
-        WRITE(MLED(8),'(2a)')  'g Layers are: ',
+        WRITE(MLED(8),'(2a)')  'g layers are: ',
      &    mlcsymetric(ifoc)(1:28)
       endif
       if(usedmlc(ifoc))then

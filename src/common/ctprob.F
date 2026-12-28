@@ -1037,10 +1037,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose source/sink model',ITEMS,NITEMS,INNO)
@@ -1097,10 +1097,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose contaminants',ITEMS,NITEMS,INNO)
@@ -1180,10 +1180,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose source/sink model',ITEMS,NITEMS,INNO)
@@ -1235,10 +1235,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose nodes',ITEMS,NITEMS,INNO)

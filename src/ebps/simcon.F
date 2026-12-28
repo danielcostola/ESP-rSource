@@ -556,7 +556,7 @@ C Set up the menu text.
       elseif(ISAVE.eq.1)then
         ITEM(4)= '* save >> 1 (temps & flux)   '
       elseif(ISAVE.eq.2)then
-        ITEM(4)= '* Save >> 2 (1+ surf temps)  '
+        ITEM(4)= '* save >> 2 (1+ surf temps)  '
       elseif(ISAVE.eq.3)then
         ITEM(4)= '* save >> 3 (2+ node temps)  '
       elseif(ISAVE.eq.4)then
@@ -1219,7 +1219,7 @@ C alternatives and allow one (only) to be selected.
         helptopic='toggle_int_hc_methods'
         call gethelptext(helpinsub,helptopic,nbhelp)
 
-        SALT(1)='Alamdari and Hammond (default) '
+        SALT(1)='alamdari and Hammond (default) '
         SALT(2)='Khalifa & Marshall, radiator located under window '
         SALT(3)='Khalifa & Marshall, no radiator under window  '
         SALT(4)='Halcrow, time invariant low    '
@@ -2457,7 +2457,7 @@ C Common for libsv3 trace.
       ITEM(27)='3 control functions          '
       ITEM(28)='4 time-step controller       '
       ITEM(29)='5 network flow results       '
-      ITEM(30)='6 Not applicable             '
+      ITEM(30)='6 not applicable             '
       ITEM(31)='7 CFD-MFS iteration          '
       ITEM(32)='  ___________________________'
       ITEM(33)='/ clear trace selections     '

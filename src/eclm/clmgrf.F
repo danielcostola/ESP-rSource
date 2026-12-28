@@ -92,7 +92,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         ITEM(M+1)='  _______________________ '
       ELSE
-        WRITE(ITEM(M+1),'(a8,i2,a4,i2,a)')'0 Page: ',IPM,' of ',MPM,
+        WRITE(ITEM(M+1),'(a8,i2,a4,i2,a)')'0 page: ',IPM,' of ',MPM,
      &    ' ________ '
       ENDIF
 

@@ -751,7 +751,7 @@ C Setup menu items.
           call usrmsg('Resetting maximum columns to 42',' ','-')
         endif
       elseif(ixopen.eq.0)then
-        ITEM(23)='> Display to >> screen'
+        ITEM(23)='> display to >> screen'
         if (MENUTYPE.eq.4) then
           MNGET=22  ! number of columns 11 char wide for 248 char buffer
           call usrmsg('Resetting maximum columns to 22',' ','-')
@@ -2495,12 +2495,12 @@ C Report flux (/m^2).
         inoc=0
         idnoc=0
         call MENUATOL('Select an HVAC load metric',' Load choices:',
-     &    'a Sensible heating load','b Sensible cooling load',
-     &    'c Dehumidification load','d Humidification load',
-     &    'e Sensible H+C loads','f Latent H+C loads',
-     &    'g All Sensible + latent load',
-     &    'h Aggregate heating load','i Aggregate cooling load',
-     &    'j Aggregate dehumidification','k Aggregate humidification',
+     &    'a sensible heating load','b sensible cooling load',
+     &    'c dehumidification load','d humidification load',
+     &    'e sensible H+C loads','f latent H+C loads',
+     &    'g all sensible + latent load',
+     &    'h aggregate heating load','i aggregate cooling load',
+     &    'j aggregate dehumidification','k aggregate humidification',
      &    '  ',inoc,idnoc,nbhelp)
         if(inoc.eq.0)goto 1
         call usrmsg('  ','  ','-')

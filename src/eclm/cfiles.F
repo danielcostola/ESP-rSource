@@ -593,14 +593,14 @@ C End of file encountered, close the file and return to menu.
 
 C Page this menu if needed.
       MHEAD=5
- 28   WRITE(IMPT(1),'(A,A)') '1 Import file: ',LASCI(1:26)
-      WRITE(IMPT(2),'(A,I3)') '2 Begin reading @ line: ',IMSTL
+ 28   WRITE(IMPT(1),'(A,A)') '1 import file: ',LASCI(1:26)
+      WRITE(IMPT(2),'(A,I3)') '2 begin reading @ line: ',IMSTL
       if(IREAD.eq.0)then
-        WRITE(IMPT(3),'(A)') '3 Demarcation lines: none'
+        WRITE(IMPT(3),'(A)') '3 demarcation lines: none'
       else
-        WRITE(IMPT(3),'(A)') '3 Demarcation lines: yes skip'
+        WRITE(IMPT(3),'(A)') '3 demarcation lines: yes skip'
       endif
-      write(IMPT(4),'(A,A)') '4 Enter site data'
+      write(IMPT(4),'(A,A)') '4 enter site data'
       IMPT(5) =      '  - - Column associations & units: - - - '
 
       ILEN=MCM*2
@@ -757,10 +757,10 @@ C If a long list include page facility text.
       else
         write(IMPT(M+1),'(a,i2,a,i2)')'0 page --- part: ',IPM,' of ',MPM
       endif
-      IMPT(M+2) = '! View start of import file            '
-      IMPT(M+3) = '< Import data                          '
-      IMPT(M+4) = '? Help                                 '
-      IMPT(M+5) = '- Exit                                 '
+      IMPT(M+2) = '! view start of import file            '
+      IMPT(M+3) = '< import data                          '
+      IMPT(M+4) = '? help                                 '
+      IMPT(M+5) = '- exit                                 '
 
 C Help text for this menu.
       helptopic='clm_import_param'
