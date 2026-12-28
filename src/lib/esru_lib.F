@@ -927,7 +927,8 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN)
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to free error channel! ','W')
+
+C Nothing was opened, e.g. the keystroke file of a session without one.
         ISTAT=1
       ENDIF
       RETURN
