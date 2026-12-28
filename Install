@@ -1143,17 +1143,17 @@ ULIBS="$ULIBS -lversion"
 # in lib rather than lib64.
 case $xLibs in
   X11) case $machine in
-         sun4u) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
-         i386) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
-         i86pc) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
-         i686) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
-         armv6l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lXrender";;
-         armv7l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lXrender";;
-         aarch64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lXrender";;
-         arm64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
+         sun4u) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i386) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i86pc) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i686) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         armv6l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         armv7l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         aarch64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         arm64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
          x86_64) case $platform in
-                 mac) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lXrender";;
-                 *) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib64 -lX11 -lXft -lXrender";;        
+                 mac) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+                 *) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib64 -lX11 -lXft -lfontconfig -lXrender";;        
                  esac;;
        esac;;
   GTK) ULIBS="$ULIBS -lgtkesru -L${XINSTALLDIR}";;
@@ -1746,6 +1746,8 @@ fi
 
 echo -n "    - installing help files ..."
 cp -r ${SRCdir}/tutorial/*.help ${ESPdir}/lib
+mkdir -p ${ESPdir}/lib/fonts
+cp ${DATdir}/fonts/* ${ESPdir}/lib/fonts
 
 # ESP-r default file.
 echo "*ESP-r Defaults" > ${ESPdir}/default

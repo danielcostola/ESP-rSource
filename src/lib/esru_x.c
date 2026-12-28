@@ -200,6 +200,7 @@ extern icntfm_();
 extern cfgpk_();
 extern updview_();
 extern void updmenuchw_();
+extern void instdir_(char *dir, int len);
 extern aux_menu();
 
 /* global data types */
@@ -908,12 +909,21 @@ static void btn_draw(box b, const char *s, int n, char style)
     b.b_left + (b.b_right-b.b_left+1-txt_w(s,n))/2,mid_base(b.b_top,b.b_bottom),s,n);
 }
 
-/* Open the eight fonts: environment variable, chosen family, DejaVu. */
+/* Open the eight fonts: environment variable, chosen family, DejaVu. The IBM Plex files are in
+   lib/fonts of the ESP-r folder. */
 static void load_fonts(void)
 {
+  static int added = 0;
   static char *fn[8] = {font_0,font_1,font_2,font_3,font_4,font_5,font_6,font_7};
   static XftFont **ft[8] = {&fst_0,&fst_1,&fst_2,&fst_3,&fst_4,&fst_5,&fst_6,&fst_7};
-  char v[8], *e; int i;
+  char v[8], *e, dir[80]; int i;
+  if (!added) {
+    instdir_(dir,60);
+    for (i = 60; i > 0 && dir[i-1] == ' '; i--);
+    strcpy(dir+i,"/lib/fonts");
+    FcConfigAppFontAddDir(NULL,(FcChar8 *) dir);
+    added = 1;
+  }
   for (i = 0; i < 8; i++) {
     if (*ft[i] != NULL) XftFontClose(theDisp,*ft[i]);
     if (b_fst[i] != NULL) XftFontClose(theDisp,b_fst[i]);
