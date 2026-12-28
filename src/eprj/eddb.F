@@ -60,6 +60,8 @@ C ITRU is channel for user output, IER=0 means no errors encountered.
       logical OK,XST,CFGOK,MLDBOK,MATDBOK,CTLOK,OPTKOK,CFCDBOK
       logical moddb,browse,modcon,QUIET
       logical haveconstr
+      common/dbmove/dbmoved
+      logical dbmoved   ! a standard database was copied to the model
       integer ihd  ! for radio button
       integer NITMS,INO ! max items and current menu item
 
@@ -80,6 +82,7 @@ C      character rootpdos*72,upathdos*72
 
       moddb=.false.
       modcon=.false.
+      dbmoved=.false.
 
 C Begin with menu of the current files. If there is
 C currently no model focus then use calls to findwhichdbpath
@@ -114,6 +117,13 @@ C yet defined.
  
     3 INO=-4
       IER=0
+
+C Record in the model the copies made of standard databases.
+      if(dbmoved)then
+        CALL EMKCFG('-',IER)
+        dbmoved=.false.
+        IER=0
+      endif
 
       if ( bMY_climates_defined ) then
         cTemp = cMY_climate_db_name
@@ -5301,7 +5311,7 @@ C is via a text editor.
       character tedlbl*20,teditor*20
       common/deflt4/dinstpath
 
-      CHARACTER lltmp*144,lprev*144
+      CHARACTER lltmp*144,lprev*144,lprev2*144
       character longtfile*144,longtfiledos*144
       CHARACTER DOIT*300,fs*1
       LOGICAL OK,COPYDEF,MODDB,XST,concat
@@ -5530,6 +5540,19 @@ C and copy that file into the model.
 C Test the selected or copied file. If a problem loop back
 C otherwise edit the contents.
    44 continue
+
+C The editor saves this file, so offer a copy in the model beforehand.
+      lprev2=MCMPDBFL
+      OK=.true.
+      call dbsavewhere('.miscdb',ipathmsc,MCMPDBFL,OK)
+      if(.NOT.OK)goto 60
+      if(MCMPDBFL.ne.lprev2)then
+        call addpath(MCMPDBFL,longtfile,concat)
+        write(doit,'(6a)') 'cp ',standarddbpath(1:lnblnk(
+     &    standarddbpath)),fs,lprev2(1:lnblnk(lprev2)),' ',
+     &    longtfile(1:lnblnk(longtfile))
+        call runit(doit,'-')
+      endif
 
       if(ipathmsc.eq.0.or.ipathmsc.eq.1)then
         lltmp=MCMPDBFL  ! use as is
