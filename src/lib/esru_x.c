@@ -143,6 +143,8 @@ intialisation and graphics, using ww. The routines are :-
 #include "wwcut.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <time.h>
+#include <utime.h>
 #include <dirent.h>
 #include <sys/time.h>
 #include <X11/X.h>
@@ -7686,11 +7688,13 @@ static void undo_blob(const uent *e) {   /* store the contents once */
 }
 
 static void undo_write_state(int k, uent *a, int n) {
-  char s[1400]; FILE *fp; int i;
+  char s[1400]; FILE *fp; int i, old; struct stat st; struct utimbuf t;
   snprintf(s, sizeof(s), "%s/states/%d", undo_dir, k);
+  old = (stat(s, &st) == 0);
   if ((fp = fopen(s, "w")) == NULL) return;
   for (i = 0; i < n; i++) fprintf(fp, "%lld %lld %016llx %s\n", a[i].sz, a[i].mt, a[i].h, a[i].p);
   fclose(fp);
+  if (old) { t.actime = t.modtime = st.st_mtime; utime(s, &t); }   /* keep the date of the state */
   snprintf(s, sizeof(s), "%s/HEAD", undo_dir);
   if ((fp = fopen(s, "w")) != NULL) { fprintf(fp, "%d %d %d\n", undo_cur, undo_last, undo_first); fclose(fp); }
 }
@@ -7775,6 +7779,37 @@ static void undo_clear() {
   undo_snapshot();
   snprintf(m, sizeof(m), "Undo history cleared.");
   egdisp_(m, &l, (int)strlen(m));
+}
+
+/* Right-click on undo/redo: list in the text feedback the files changed at each state. */
+static void undo_list() {
+  uent *a = NULL, *b = NULL; int na = 0, nb = 0, k, i, j, any = 0;
+  char m[340], s[1400], when[40]; struct stat st; long int l = 0;
+  for (k = undo_first; k <= undo_last; k++) {
+    if (undo_read_state(k, &b, &nb) != 0) continue;
+    snprintf(s, sizeof(s), "%s/states/%d", undo_dir, k);
+    when[0] = '\0';
+    if (stat(s, &st) == 0) strftime(when, sizeof(when), "%d %b %Y %H:%M", localtime(&st.st_mtime));
+    if (k > undo_first) {
+      if (!any) { snprintf(m, sizeof(m), "Modifications of the model files, oldest first:"); egdisp_(m, &l, (int)strlen(m)); }
+      any = 1;
+      snprintf(m, sizeof(m), "%d  %s%s", k - 1, when, (k > undo_cur) ? "  (undone)" : "");
+      egdisp_(m, &l, (int)strlen(m));
+      for (i = j = 0; i < na || j < nb; ) {
+        int c = (i >= na) ? 1 : (j >= nb) ? -1 : strcmp(a[i].p, b[j].p);
+        m[0] = '\0';
+        if (c < 0) snprintf(m, sizeof(m), "     deleted  %s", a[i].p);
+        else if (c > 0) snprintf(m, sizeof(m), "     new  %s", b[j].p);
+        else if (a[i].h != b[j].h) snprintf(m, sizeof(m), "     changed  %s", b[j].p);
+        if (m[0]) egdisp_(m, &l, (int)strlen(m));
+        if (c <= 0) i++;
+        if (c >= 0) j++;
+      }
+    }
+    free(a);  a = b;  na = nb;  b = NULL;
+  }
+  free(a);
+  if (!any) { snprintf(m, sizeof(m), "No modifications of the model files."); egdisp_(m, &l, (int)strlen(m)); }
 }
 
 /* Store a new state if the model files changed since the current one. */
@@ -8361,12 +8396,13 @@ point*/
 /* debug  fprintf(stderr," inside graphic display at: xpos %d ypos %d \n",x,y); */
       }
       if (undo_btn && (xboxinside(undobx,x,y) || xboxinside(redobx,x,y))) {
-        if (butid == 3) {   /* right-click: clear the history */
-          static char *um[] = {"clear undo history", "cancel", 0};
+        if (butid == 3) {   /* right-click: list the changes or clear the history */
+          static char *um[] = {"list modifications", "clear undo history", "cancel", 0};
           long int ux = undobx.b_left + 200, uy = dbx1.b_bottom - 25;
           int uc = -1;   /* epopup_ returns an int index */
           epopup_("Undo",um,&ux,&uy,&uc);
-          if (uc == 0) undo_clear();
+          if (uc == 0) undo_list();
+          else if (uc == 1) undo_clear();
           return (0);
         }
         undo_request(xboxinside(undobx,x,y) ? -1 : 1);   /* acted on by prj after the menu returns */
