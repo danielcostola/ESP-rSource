@@ -500,6 +500,30 @@ static void settings_put_scale(double v, const char *how)
   snprintf(s, sizeof(s), "%.2f   # %s", v, how);
   settings_put("gui_scale", (v > 0.0) ? s : "");   /* v<=0: detect again */
 }
+/* Font sizes set in the fonts menu, for all the ESP-r tools: lines "font_menu", "font_text" and
+   "font_buttons" of the settings file, in points (8 to 11: fonts 0-3 and 4-7). */
+static void settings_put_font(const char *name, long int fnt)
+{
+  char v[16];
+  snprintf(v, sizeof(v), "%d", (int) (fnt%4) + 8);
+  settings_put(name, v);
+}
+static long int settings_get_font(const char *name, long int fnt)   /* fnt with the saved size */
+{
+  char p[512], line[256], key[64]; int n; FILE *f;
+  settings_path(p, sizeof(p));
+  if (fnt < 0 || fnt > 7 || (f = fopen(p, "r")) == NULL) return fnt;
+  while (fgets(line, sizeof(line), f) != NULL)
+    if (sscanf(line, "%63s %d", key, &n) == 2 && strcmp(key, name) == 0 && n >= 8 && n <= 11) fnt = fnt - fnt%4 + n - 8;
+  fclose(f);
+  return fnt;
+}
+/* The next smaller (d=-1) or larger (d=1) font of the same kind, or fnt if there is none. */
+static long int font_step(long int fnt, int d)
+{
+  long int n = fnt + d;
+  return (n >= 0 && n/4 == fnt/4) ? n : fnt;
+}
 /* 1 if the settings file has the line "name value". */
 static int settings_is(const char *name, const char *value)
 {
@@ -1635,9 +1659,18 @@ long int *xcolid;	/* index of colour used by X */
 /* Pass font preferences from fortran. ifs for buttons and graphs,
  * itfs for text feedback and dialog, imfs for command menus
  */
+static int fonts_set = 0;         /* 1: set for the first time, with the sizes saved by the user */
 void userfonts_(ifs,itfs,imfs)
 long int *ifs,*itfs,*imfs;
 {
+ if (fonts_set == 0) {
+   int *b = (int *) ifs, *t = (int *) itfs, *m = (int *) imfs;   /* fortran integers have 4 bytes */
+   d_butn_fnt = *b;  d_disp_fnt = *t;  d_menu_fnt = *m;
+   *b = (int) settings_get_font("font_buttons",*b);
+   *t = (int) settings_get_font("font_text",*t);
+   *m = (int) settings_get_font("font_menu",*m);
+   fonts_set = 1;
+ }
  butn_fnt = (int) *ifs;	/* remember the button and graph text font size */
  disp_fnt = (int) *itfs;	/* dialogue and text feedback  */
  menu_fnt = (int) *imfs;	/* prefered menu font */
@@ -1651,6 +1684,7 @@ long int *ifs,*itfs,*imfs;
 void defaultfonts_(ifsd,itfsd,imfsd)
 long int *ifsd,*itfsd,*imfsd;
 {
+ if (fonts_set == 1) { fonts_set = 2; return; }   /* at start: noted in userfonts, before the saved sizes */
  d_butn_fnt = (int) *ifsd;	/* remember the button and graph text font size */
  d_disp_fnt = (int) *itfsd;	/* dialogue and text feedback  */
  d_menu_fnt = (int) *imfsd;	/* prefered menu font */
@@ -3577,7 +3611,7 @@ static void captext_draw(char style)
 static void do_button(const char *topic)
 {
   long int saved_font = current_font;
-  long int last,new,lastm,lastb; 	/* fonts for updating */
+  long int new; 	/* fonts for updating */
   long int avail_wire;	/* current value of wire_avail to pass to fortran. */
   long int iupx,iupy;	/* position of capture popup */
   long int chg,ifrlk = 0;
@@ -3632,56 +3666,26 @@ static void do_button(const char *topic)
        epopup_("Font options",fontmenu,&iupx,&iupy,&choice);
        choice = (choice >= 0 && choice < 14) ? fontmenu_act[choice] : 8;
 
-       last=disp_fnt;
-       lastm=menu_fnt;
-       lastb=butn_fnt;
-
        switch(choice){
-         case 0:  /* also this impacts menuchw */
-           if(menu_fnt >0 && menu_fnt <= 3) new = menu_fnt-1;
-           if(menu_fnt >4 && menu_fnt <= 7) new = menu_fnt-1;
-           if(menu_fnt != new) { menu_fnt = new; refreshenv_(); }
+         case 0: case 1:  /* also this impacts menuchw */
+           new = font_step(menu_fnt,choice == 0 ? -1 : 1);
+           if(menu_fnt != new) { menu_fnt = new; settings_put_font("font_menu",new); refreshenv_(); }
            break;
-         case 1:  /* also this impacts menuchw */
-           if(menu_fnt >=0 && menu_fnt < 3) new = menu_fnt+1;
-           if(menu_fnt >3 && menu_fnt < 7) new = menu_fnt+1;
-           if(menu_fnt != new) { menu_fnt = new; refreshenv_(); }
-           break;
-         case 2:
-           if(disp_fnt >0 && disp_fnt <= 3) new = disp_fnt-1;
-           if(disp_fnt >4 && disp_fnt <= 7) new = disp_fnt-1;
-           if (new != disp_fnt) { disp_fnt = new; winfnt_(&disp_fnt); }
+         case 2: case 3:
+           new = font_step(disp_fnt,choice == 2 ? -1 : 1);
+           if (new != disp_fnt) { disp_fnt = new; settings_put_font("font_text",new); winfnt_(&disp_fnt); }
            disp_lines = (int) ((disp.b_bottom - disp.b_top) / (f_height+1));
            refreshenv_();
            break;
-         case 3:
-           if(disp_fnt >=0 && disp_fnt < 3) new = disp_fnt+1;
-           if(disp_fnt >3 && disp_fnt < 7) new = disp_fnt+1;
-           if (new != disp_fnt) { disp_fnt = new; winfnt_(&disp_fnt); }
-           disp_lines = (int) ((disp.b_bottom - disp.b_top) / (f_height+1));
-           refreshenv_();
-           break;
-         case 4:
-           if(butn_fnt >0 && butn_fnt <= 3) new = butn_fnt-1;
-           if(butn_fnt >4 && butn_fnt <= 7) new = butn_fnt-1;
-           if(butn_fnt != new) { butn_fnt = new; refreshenv_(); }
-           break;
-         case 5:
-           if(butn_fnt >=0 && butn_fnt < 3) new = butn_fnt+1;
-           if(butn_fnt >3 && butn_fnt < 7) new = butn_fnt+1;
-           if(butn_fnt != new) { butn_fnt = new; refreshenv_(); }
+         case 4: case 5:
+           new = font_step(butn_fnt,choice == 4 ? -1 : 1);
+           if(butn_fnt != new) { butn_fnt = new; settings_put_font("font_buttons",new); refreshenv_(); }
            break;
          case 6:  /* re-establish the default fonts for the application */
-           if(menu_fnt >0 && menu_fnt <= 3) new = d_menu_fnt;
-           if(menu_fnt >4 && menu_fnt <= 7) new = d_menu_fnt;
-           if(menu_fnt != new) menu_fnt = new;
-           if(disp_fnt >=0 && disp_fnt < 3) new = d_disp_fnt;
-           if(disp_fnt >3 && disp_fnt < 7) new = d_disp_fnt;
-           if (new != disp_fnt) { disp_fnt = new; winfnt_(&disp_fnt); }
+           menu_fnt = d_menu_fnt;  disp_fnt = d_disp_fnt;  butn_fnt = d_butn_fnt;
+           settings_put("font_menu","");  settings_put("font_text","");  settings_put("font_buttons","");
+           winfnt_(&disp_fnt);
            disp_lines = (int) ((disp.b_bottom - disp.b_top) / (f_height+1));
-           if(butn_fnt >=0 && butn_fnt < 3) new = d_butn_fnt;
-           if(butn_fnt >3 && butn_fnt < 7) new = d_butn_fnt;
-           if(butn_fnt != new) butn_fnt = new;
            refreshenv_();
            break;
          case 7:  /* GUI scale for all ESP-r tools, saved in the settings file */
