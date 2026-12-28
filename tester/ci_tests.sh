@@ -19,7 +19,8 @@
 #    longer match the menus) and leaves no stray files named after keys.
 # 4. Documentation: tester/doc_tests (see its README.md) follows the online
 #    tutorials in prj. Passes if every documented key and option is found.
-# Exit status 0 only if all pass.
+# Exit status 0 only if all pass. summary.txt in the log folder has the results
+# in short, failures.txt the end of the log of each test that failed.
 
 MIN_INSIDE=110   # CEN results inside range on 2026-12-28 (dev); raise it when results improve
 MIN_ASHRAE=113    # same for ASHRAE 140-2023 (of 114; outside: 900-910 annual heating)
@@ -42,6 +43,11 @@ run() {   # is this group to be run?
 }
 say() { echo "$1" | tee -a "$LOG/summary.txt"; }
 : > "$LOG/summary.txt"
+: > "$LOG/failures.txt"
+detail() {   # detail <test> <log file> [lines]: end of the log of a failed test
+  { echo "---- $1: last ${3:-40} lines of $(basename "$2")"
+    tail -n "${3:-40}" "$2" 2>/dev/null | tr -d '\000\r' | cut -c1-200; echo; } >> "$LOG/failures.txt"
+}
 
 # ---- ASHRAE 140-2023 (on its own)
 if [ $SET = ashrae140 ]; then
@@ -49,6 +55,7 @@ if [ $SET = ashrae140 ]; then
   rc=$?
   if [ -s "$LOG/ashrae140_report.txt" ]; then grep -E 'needed|FAIL|^PASS' "$LOG/ashrae140_report.txt" > "$LOG/summary.txt"
   else say "FAIL ASHRAE 140-2023: the tests did not finish"; fi
+  [ $rc -eq 0 ] || detail "ASHRAE 140-2023" "$LOG/ashrae140_report.txt" 200
   exit $rc
 fi
 
@@ -73,6 +80,8 @@ else
   # name each result out of range, with its test
   awk '/^Test:/{sub(/^Test: */,""); t=$0} / outside /{print "FAIL " t ": " $0}' "$LOG/validation_report.txt" 2>/dev/null | tee -a "$LOG/summary.txt"
   say "     see validation_report.txt and validation_prj.log"
+  if [ -s "$LOG/validation_report.txt" ]; then detail validation "$LOG/validation_report.txt" 400
+  else detail validation "$LOG/validation_prj.log"; fi
   fail=1
 fi
 fi
@@ -103,7 +112,7 @@ for cfg in $LIST; do
   else
     [ $rc -eq 124 ] && why="timeout ${TIMEOUT}s" || why="exit $rc"
     echo "FAIL $cfg ($why): $(grep -a -m1 -i -E 'error|fatal|segmentation' "$lg" | cut -c1-100)" >> "$LOG/exemplars.txt"
-    nbad=$((nbad+1))
+    nbad=$((nbad+1)); detail "$cfg ($why)" "$lg"
   fi
 done
 rm -rf "$WORK"
@@ -134,7 +143,7 @@ for s in register dbmanage dbmadd_sg dbmadd_ptn create_zone define_control flow 
   [ -z "$why" ] && grep -a -q 'EOF detected' "$lg" && why="out of sync with menus (EOF detected)"
   stray=$(ls "$WORK/test_box/cfg" 2>/dev/null | grep -E '^-$|#')
   [ -z "$why" ] && [ -n "$stray" ] && why="stray file '$stray' (a key was taken as a file name)"
-  if [ -n "$why" ]; then say "FAIL prj test_box_$s: $why; see prj_$s.log"; nbad=$((nbad+1)); fi
+  if [ -n "$why" ]; then say "FAIL prj test_box_$s: $why; see prj_$s.log"; nbad=$((nbad+1)); detail "prj test_box_$s ($why)" "$lg" 60; fi
 done
 rm -rf "$WORK"
 if [ $nbad -eq 0 ]; then
@@ -156,6 +165,9 @@ if run documentation && [ -x "$D/run_doctests.sh" ]; then
     say "PASS documentation: $r"
   else
     grep '^FAIL' "$LOG/doc_tests.txt" | tee -a "$LOG/summary.txt"
+    for l in "$LOG"/doc_tests/t*/m/cfg/prj_*.log; do
+      n=$(basename "$l" .log); grep -q "^FAIL ${n#prj_} " "$LOG/doc_tests.txt" && detail "documentation ${n#prj_}" "$l" 60
+    done
     say "FAIL documentation: $r; see doc_tests.txt, doc_tests/ (README: the page or the code changed)"
     fail=1
   fi
