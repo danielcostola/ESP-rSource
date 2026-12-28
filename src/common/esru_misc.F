@@ -3971,11 +3971,12 @@ C block for later recovery.
       IDPN1(2)=IDPN(ICOMP,2)
       IDPN1(3)=IDPN(ICOMP,3)
 
+C Coordinates of the zone: X Y Z may be of the last zone read.
       NTV1=NZTV(ICOMP)
       DO 65 IV=1,NTV1
-        X1(IV)=X(IV)
-        Y1(IV)=Y(IV)
-        Z1(IV)=Z(IV)
+        X1(IV)=szcoords(ICOMP,IV,1)
+        Y1(IV)=szcoords(ICOMP,IV,2)
+        Z1(IV)=szcoords(ICOMP,IV,3)
    65 CONTINUE
 
       DO 66 IS=1,NZSUR(icomp)

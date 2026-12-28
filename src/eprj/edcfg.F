@@ -2387,6 +2387,16 @@ C error occurs.
         ELSE
           imc=ic
           CALL EDCON(ITRC,ITRU,IMC,QUIET,IER)
+
+C Draw all the zones again.
+          nzg=NCOMP
+          DO 2492 I=1,nzg
+            nznog(I)=I
+ 2492     CONTINUE
+          CALL INLNST(1)
+          izgfoc=0
+          MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
+          CALL redraw(IER)
         ENDIF
 
 C Loop back and see if another zone is requested.
