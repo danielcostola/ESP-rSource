@@ -345,6 +345,10 @@ C Save coordinates.
         LTMP=FICOCP
  878    CALL EASKF(LTMP,' ','Facade coordinates file?',
      &      72,' ','facade coordinates file',IER,5)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         call usrmsg(' ',' ','-')
         IF(LTMP(1:2).NE.'  ')FICOCP=LTMP
         CALL EFOPSEQ(IUM,FICOCP,4,IER)
@@ -1154,6 +1158,10 @@ C Read in pc from file c2e.cpdb rather than the standard pressure db.
           endif
           CALL EASKF(lltmp,' ','Pressure coefficients file?',
      &      ISTRW,DAPRES,'pressure coef database',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            RETURN
+          ENDIF
 
 C Write data to new file. 
 C 777      LAPRES=' '

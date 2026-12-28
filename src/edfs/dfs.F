@@ -504,6 +504,10 @@ C << Note: array index 1 is hard coded below! >>
         ISTRW=72
   289   CALL EASKF(LCFD(1),' ','Domain flow definition file name?',
      &    ISTRW,DFCFD,'Domain flow definition file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
         call usrmsg('File selected is',LCFD(1),'-')
         IF(LCFD(1).EQ.'  ')GOTO 289
         CALL ERPFREE(IFL,ISTAT)
@@ -706,6 +710,10 @@ C Get logical name of terminal type, expand problem name
 C to include the path and create a string to drive xten.
   389     CALL EASKF(RESFL,'CFD results file name?',
      &      '  ',72,LPHI(1),' Result file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 20
+          ENDIF
           IF(RESFL.EQ.'  ')GOTO 389
           INQUIRE (FILE=RESFL,EXIST=XST)
           IF(.NOT.XST)THEN

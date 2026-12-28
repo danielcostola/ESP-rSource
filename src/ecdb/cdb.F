@@ -277,6 +277,10 @@ C name with the full path.
       endif
       CALL EASKF(L144,'Open this database? ',' ',
      &  ISTRW,DICONDBFL,' Database name ',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        GOTO 205
+      ENDIF
 
       if(L144(1:2).ne.'  ')THEN
         LCMDFL=L144

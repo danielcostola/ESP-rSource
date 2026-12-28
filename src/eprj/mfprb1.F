@@ -610,6 +610,10 @@ C attributes also setup name for the legacy file variant.
         ltmp=LAPROB
    83   CALL EASKF(ltmp,'Fluid flow network file ? ',
      &    ' ',72,' ','mass flow file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 12
+        ENDIF
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LAPROB=LTMP  ! save name for model cfg file
           if(IAIRN.eq.3)then

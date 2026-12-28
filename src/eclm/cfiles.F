@@ -2030,6 +2030,14 @@ C name with the full path.
      &         96,DCLIM,'new weather file',IER,nbhelp)
             endif
 
+            IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+              if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+                LCMDFL=LCLIM; IER=0
+                RETURN
+              endif
+              write(LCMDFL,'(a)') DCLIM(1:lnblnk(DCLIM))
+            ENDIF
             IF(LCMDFL.EQ.' ')GOTO 291
             IER=0
             rescan=.false.
@@ -2060,6 +2068,14 @@ C name with the full path.
             CALL EASKF(LCMDFL,' ','Weather file name?',
      &        96,DCLIM,'weather file',IER,nbhelp)
           endif
+          IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+            if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+              LCMDFL=LCLIM; IER=0
+              RETURN
+            endif
+            write(LCMDFL,'(a)') DCLIM(1:lnblnk(DCLIM))
+          ENDIF
           IF(LCMDFL.EQ.' ')GOTO 289
           IER=0
           rescan=.true.
@@ -2095,6 +2111,14 @@ C name with the full path.
             CALL EASKF(L144,' ','Weather file name?',
      &        96,DCLIM,'weather file name',IER,nbhelp)
           endif
+          IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+            if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+              LCMDFL=LCLIM; IER=0
+              RETURN
+            endif
+            write(L144,'(a)') DCLIM(1:lnblnk(DCLIM))
+          ENDIF
           IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 290
           call st2file(L144,LCMDFL)
           IER=0

@@ -2284,6 +2284,10 @@ C Get file name for grid points.
      &  SCENERT(ISCENE)(1:lnblnk(SCENERT(ISCENE))),'.grd'
  55   CALL EASKF(LDFG,'DF or illuminance grid points file name?',
      &  ' ',72,'points.grd','df points file name',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       IF(LDFG.EQ.' ') GOTO 55
       LDFGRID(ISCENE)=LDFG
 

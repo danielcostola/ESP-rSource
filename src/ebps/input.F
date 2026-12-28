@@ -346,6 +346,7 @@ C name with the full path.
         CALL EASKF(L144,' ','Model configuration file?',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
         call setbrowseext(' ')
+        if(IER.eq.-3) return  ! cancelled: no model read
 
         if(L144(1:2).ne.'  '.and.L144(1:4).ne.'UNKN')then
           write(LCMDFL,'(a)') L144(1:lnblnk(L144))

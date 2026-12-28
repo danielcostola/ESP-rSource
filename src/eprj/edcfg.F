@@ -414,6 +414,10 @@ C the older format.
         ltmp=LCFGF
    89   CALL EASKF(ltmp,' ','Update system configuration file?',
      &    72,DFILE,'update configuration file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LCFGF=ltmp
         else

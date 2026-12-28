@@ -750,6 +750,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Problem name? ',' ',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
 
         IF(L144.EQ.' ')GOTO 289
         LCMDFL=L144
