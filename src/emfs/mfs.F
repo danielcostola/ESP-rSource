@@ -255,7 +255,7 @@ C and dialog.
 #ifdef OSX
         IFS=4  ! use a smaller dialog font
 #endif
-        ITFS=4
+        ITFS=5
         call userfonts(IFS,ITFS,IMFS)
         call defaultfonts(IFS,ITFS,IMFS)  ! and remember these as defaults
       ELSE

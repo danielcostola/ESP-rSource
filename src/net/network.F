@@ -332,7 +332,7 @@ C courier font.
         IMFS=0
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
         call userfonts(IFS,ITFS,IMFS)
         call defaultfonts(IFS,ITFS,IMFS)  ! and remember these as defaults
       ELSE

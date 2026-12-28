@@ -80,7 +80,6 @@ C Simulator parameters.
       INIT2=0
       IUNIT=IFIL
       INIT1=1
-      IFS=4  ! in case it was reset elsewhere
       call userfonts(IFS,ITFS,IMFS)
 
 C Initialise result library type
