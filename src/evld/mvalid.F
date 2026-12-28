@@ -314,8 +314,8 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       parameter (MNVCASE=124)
 
       character name(MNVCASE)*36
-      character cfgitem(MNVCASE)*72
-      character rootitem(MNVCASE)*72
+      character cfgitem(MNVCASE)*144
+      character rootitem(MNVCASE)*144
       character spsitem(MNVCASE)*24   ! simulation parameter set name
       character pifitem(MNVCASE)*72   ! PIF directives
       character resitem(MNVCASE,2)*72
@@ -1915,8 +1915,8 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       parameter (MNVCASE=124)
 
       character name(MNVCASE)*36
-      character cfgitem(MNVCASE)*72
-      character rootitem(MNVCASE)*72
+      character cfgitem(MNVCASE)*144
+      character rootitem(MNVCASE)*144
       character spsitem(MNVCASE)*24   ! simulation parameter set name
       character pifitem(MNVCASE)*72   ! PIF directives
       character resitem(MNVCASE)*72
