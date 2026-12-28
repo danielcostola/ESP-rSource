@@ -25,7 +25,6 @@ RUN mkdir /usr/esru \
 && apt-get install -y x11-apps \
 && apt-get install -y libxft-dev \
 && apt-get install -y xterm \
-&& apt-get install -y python3 \
 && apt-get install -y wget
 
 # Run clean up

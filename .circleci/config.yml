@@ -44,7 +44,7 @@ commands:
           command: |
             apt-get update -qq
             apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
-              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm python3 gh > /dev/null
+              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm gh > /dev/null
 
 jobs:
   build:
@@ -341,6 +341,10 @@ workflows:
           name: ashrae140-2023
           group: ashrae140
           rc: large
+          requires: [build]
+      - tests:
+          name: cibse-tm33
+          group: tm33
           requires: [build]
   release:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"

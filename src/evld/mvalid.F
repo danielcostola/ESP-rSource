@@ -16,7 +16,6 @@ C details.
 C ******
 C This file contains the following subroutines:
 C  MValid   - Menu for conduction, BESTEST and Selftests.
-C  stdscript - Menu and run of ASHRAE 140-2023 and CIBSE TM33 (python scripts).
 C  selftest - Scan tester_list file & user selections for self-test assessments.
 C  RUNSELF  - Read model details and directives and and invoke self-test runs.
 C  CMPASCI  - Line by line compare of two ASCII files.
@@ -35,7 +34,7 @@ C The main menu for conduction, BESTEST and self-testing.
       common/Vld10/VlDirR,VlDirL
       common/FILEP/IFIL
 
-      character*25 item(8)
+      character*25 item(9)
       character VlDirR*96,VlDirL*72
       integer MITEM,INO ! max items and current menu item
 
@@ -56,9 +55,10 @@ C  VlDirR='/opt/esp-r/validation'
       ITEM(4)='d exemplar-test'
       ITEM(5)='e ASHRAE 140-2023'
       ITEM(6)='f CIBSE TM33'
-      ITEM(7)='? help'
-      ITEM(8)='- exit menu'
-      MITEM=8
+      ITEM(7)='g test suite'
+      ITEM(8)='? help'
+      ITEM(9)='- exit menu'
+      MITEM=9
 
       helptopic='validation-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
@@ -83,10 +83,13 @@ C multi-layered construction.
         call exemplartest
 
       ELSEIF(INO.EQ.5)THEN  ! ASHRAE 140-2023.
-        call stdscript(1)
+        call tstmenu(1)
 
       ELSEIF(INO.EQ.6)THEN  ! CIBSE TM33.
-        call stdscript(2)
+        call tstmenu(2)
+
+      ELSEIF(INO.EQ.7)THEN  ! All the tests that check their results.
+        call tstmenu(3)
           
       ELSEIF(INO.EQ.MITEM)THEN  ! Exit menu.
         return
@@ -95,121 +98,6 @@ C multi-layered construction.
       
       GOTO 10
       END
-
-C ************** stdscript ***************
-C Menu of the ASHRAE 140-2023 (iset=1) or CIBSE TM33 (iset=2) tests. The
-C selection is run by a python script of the validation folder, on a copy
-C of the models, and its report is listed in the text feedback.
-      subroutine stdscript(iset)
-#include "espriou.h"
-#include "help.h"
-      integer lnblnk  ! function definition
-      integer iset
-
-      COMMON/SPAD/MMOD,LIMIT,LIMTTY
-      common/OUTIN/IUOUT,IUIN,IEOUT
-      common/FILEP/IFIL
-      common/vldlst/vldlbl,vldfl
-      character vldlbl*20,vldfl*96
-
-      integer MA,MT
-      parameter (MA=7,MT=16)
-      character itema(MA)*42,itemt(MT)*42
-      character arga(MA)*9,argt(MT)*4,what*9
-      character vldpath*96,fil*96,sname*40,script*144,report*40
-      character doit*248,outstr*124
-      logical XST
-      integer INO,iunit,istat
-
-      data itema/'a building fabric (52 cases)',
-     &  'b cooling and heating equipment (15)',
-     &  'c air-side equipment (15)',
-     &  '* all (82 cases)',
-     &  '  _______________________________',
-     &  '? help','- exit menu'/
-      data arga/'fabric','equipment','airside','all',3*' '/
-      data itemt/'a G1A  material properties','b G1B  weather data',
-     &  'c G2   solar position','d G3.1 U-values',
-     &  'e G3.2 dynamic conduction','f G4   solar shading',
-     &  'g G5   glazing g-values','h G6   room heat loss',
-     &  'i G7   annual heating and cooling',
-     &  'j G8   overheating hours','k G9   air flow network',
-     &  'l G10  air handling units','* all',
-     &  '  _______________________________',
-     &  '? help','- exit menu'/
-      data argt/'G1A','G1B','G2','G3.1','G3.2','G4','G5','G6','G7',
-     &  'G8','G9','G10','all',3*' '/
-
-      helpinsub='mvalid'  ! set for subroutine
-   10 INO=-2
-      if(iset.eq.1)then
-        helptopic='ashrae140-2023'
-        call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EMENU('ASHRAE 140-2023',itema,MA,INO)
-        if(INO.eq.MA)return
-        if(INO.eq.MA-1)CALL PHELPD('ashrae 140',nbhelp,'-',0,0,IER)
-        if(INO.lt.1.or.INO.gt.MA-3)goto 10
-        what=arga(INO)
-        sname='ASHRAE140_report/scripts/run_tests.py'
-        report='/tmp/ashrae140_report.txt'
-      else
-        helptopic='cibse-tm33'
-        call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EMENU('CIBSE TM33',itemt,MT,INO)
-        if(INO.eq.MT)return
-        if(INO.eq.MT-1)CALL PHELPD('tm33',nbhelp,'-',0,0,IER)
-        if(INO.lt.1.or.INO.gt.MT-3)goto 10
-        what=argt(INO)
-        sname='CIBSE_TM33/scripts/tm33_run.py'
-        report='/tmp/tm33_report.txt'
-      endif
-
-C The scripts are in the folder of the standards list (set in startup.F).
-      call fdroot(vldfl,vldpath,fil)
-      write(script,'(2a)') vldpath(1:lnblnk(vldpath)),
-     &  sname(1:lnblnk(sname))
-      INQUIRE(FILE=script,EXIST=XST)
-      if(.not.XST)then
-        call usrmsg('Test script not found:',script,'W')
-        goto 10
-      endif
-      call execute_command_line('command -v python3 >/dev/null 2>&1',
-     &  exitstat=istat)
-      if(istat.ne.0)then
-        call usrmsg('These tests need python3,',
-     &    'which was not found on this computer.','W')
-        goto 10
-      endif
-
-C Progress is shown in an xterm, or in this terminal without graphics.
-      call usrmsg('Running the tests, please wait ...',' ','-')
-      write(doit,'(6a)') 'python3 ',script(1:lnblnk(script)),' ',
-     &  what(1:lnblnk(what)),' -o ',report(1:lnblnk(report))
-      iunit=IFIL+1
-      open(iunit,file=report,iostat=istat)  ! remove an old report
-      if(istat.eq.0)close(iunit,status='delete',iostat=istat)
-      call runit(doit,'text')
-      call usrmsg(' ',' ','-')
-
-C List the report (in text mode the script has just printed it).
-      INQUIRE(FILE=report,EXIST=XST)
-      if(.not.XST)then
-        call usrmsg('The tests did not finish: no report written.',
-     &    ' ','W')
-      else
-        if(MMOD.eq.8)then
-          open(iunit,file=report,status='old',iostat=istat)
-          do while(istat.eq.0)
-            read(iunit,'(a)',iostat=istat) outstr
-            if(istat.eq.0)call edisp(iuout,outstr)
-          enddo
-          close(iunit)
-        endif
-        write(outstr,'(2a)') 'Report: ',report(1:lnblnk(report))
-        call edisp(iuout,outstr)
-      endif
-      goto 10
-      end
 
 C ************** selftest ***************
 C Scan the tester_list file [selftest_list], parse information and offer
