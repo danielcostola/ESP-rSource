@@ -515,6 +515,7 @@ static int settings_is(const char *name, const char *value)
 /* Size of the window (pixels at a scale of 1) and width of the menu (characters) when the module was
    last closed: line "window_<module>_<nominal height> width height menu" of the settings file. */
 static int lay_w = 0, lay_h = 0, lay_m = 0;
+#define MENU_MOST 140    /* widest menu panel, characters */
 static char lay_key[64] = "";
 static void layout_read(void)
 {
@@ -525,7 +526,7 @@ static void layout_read(void)
   if ((f = fopen(p, "r")) == NULL) return;
   while (fgets(line, sizeof(line), f) != NULL)
     if (sscanf(line, "%63s %d %d %d", key, &w, &h, &m) == 4 && strcmp(key, lay_key) == 0 &&
-        w >= MIN_WIDTH && h >= MIN_HEIGHT && w < 10000 && h < 10000 && m > 0 && m <= 90) { lay_w = w; lay_h = h; lay_m = m; }
+        w >= MIN_WIDTH && h >= MIN_HEIGHT && w < 10000 && h < 10000 && m > 0 && m <= MENU_MOST) { lay_w = w; lay_h = h; lay_m = m; }
   fclose(f);
 }
 static void layout_save(void)       /* at exit */
@@ -2370,7 +2371,6 @@ void refreshenv_();
 
 static box lbarbx;                       /* gap right of the features: drag to resize */
 static Window lbarwin = 0;
-static int menu_left = 0;                /* left side of a menu wider than its panel, else 0 */
 
 static int gap(void) { return U(9); }
 
@@ -2396,13 +2396,21 @@ static void dlg_clear(void)
   flat_box(0,msgbx.b_top-g/2,xrt_width,xrt_height-msgbx.b_top+g/2,ui_bg);
 }
 
+/* The width of the menu panel is in characters of the proportional menu font, also when the menu is
+   a table with the monospaced one: the panel would change with the menu. */
+static void panel_font(void)
+{
+  long int f = (menu_fnt < 4) ? menu_fnt + 4 : menu_fnt;
+  winfnt_(&f);
+}
+
 /* Sides of the panels, for a menu of menu_char characters. */
 static void panel_sides(int menu_char)
 {
   long int sf = current_font;
   int g = gap(), bottom;
   bottom = xrt_height - g - (dialogue_lines != 0 ? dlg_h() + g : 0);
-  winfnt_(&menu_fnt);
+  panel_font();
   pmenu.b_right = xrt_width - g;
   pmenu.b_left = pmenu.b_right - f_width*menu_char - U(20);
   winfnt_(&disp_fnt);
@@ -2420,6 +2428,26 @@ static void panel_sides(int menu_char)
   pgraph.b_right = ptext.b_right = pmenu.b_left - g;
 }
 
+/* Make the menu panel wide enough for lines of need pixels (as much as the window allows). 0: it was. */
+static int menu_wants = 0;                /* width needed by the menu shown */
+static int menu_cut = 0;                  /* the same when the user made the panel narrower than that */
+static int menu_widen(int need)
+{
+  long int sf = current_font, lnc;
+  int nc, most;
+  panel_font();
+  nc = (need - U(20) + f_width - 1)/f_width + 1;
+  most = (xrt_width - gap() - U(20) - pgraph.b_left - U(200))/f_width;
+  winfnt_(&sf);
+  if (most > MENU_MOST) most = MENU_MOST;
+  if (nc > most) nc = most;
+  if (nc <= menu_offset) return 0;
+  menu_offset = nc;
+  lnc = nc;  updmenuchw_(&lnc);           /* fortran VIEWPX menuchw */
+  refreshenv_();
+  return 1;
+}
+
 static void draw_panel(box b) { round_box(b,U(9),ui_line,white,ui_bg); }
 
 /* **************  Open feedback background box *************** */
@@ -2431,13 +2459,15 @@ static void draw_panel(box b) { round_box(b,U(9),ui_line,white,ui_bg); }
 void feedbox_(menu_char,d_lines,gw,gh)
  long int	*menu_char,*d_lines,*gw,*gh;
 {
-  if (menu_offset0 == 0) {           /* start: the width when last closed, else a bit wider than asked */
+  if (menu_offset0 == 0) {           /* start: the width when last closed, else wider than asked */
     menu_offset0 = (int) *menu_char;
     if (lay_m >= menu_offset0) *menu_char = (long int) lay_m;
     else {
-      long int sf = current_font;
-      winfnt_(&menu_fnt);
-      if (f_width*menu_offset0*5/4 < xrt_width*2/5) *menu_char = (long int) (menu_offset0*5/4);
+      long int sf = current_font;  int nc;
+      panel_font();
+      nc = menu_offset0*7/4;            /* fits the names of the exemplars */
+      if (f_width*nc > xrt_width*2/5) nc = xrt_width*2/5/f_width;
+      if (nc > menu_offset0) *menu_char = (long int) nc;
       winfnt_(&sf);
     }
     updmenuchw_(menu_char);
@@ -7067,12 +7097,23 @@ static int menu_heading(const char *s, char *out)
   return k;
 }
 
+/* Text at x,y, cut with dots at the right edge xr if it is longer. */
+static void put_cut(XftFont *f, XftColor *col, int x, int y, const char *s, int n, int xr)
+{
+  if (x + txt_w(s,n) > xr) {
+    int d = txt_w("...",3);
+    while (n > 0 && x + txt_w(s,n) + d > xr) n--;
+    put_text(f,col,x+txt_w(s,n),y,"...",3);
+  }
+  put_text(f,col,x,y,s,n);
+}
+
 /* Draw item k; style ' ' normal, 'h' under the pointer, '!' chosen. Headings are at the left, the
    key letters one character to the right and all the names, chosen or not available, in line. */
 static void mi_draw(mgeo *g, int k, char style)
 {
   char s[145], t[145];
-  int n = 0, i, y = g->in.b_top + k*g->lh, x, tx, yb;
+  int n = 0, i, y = g->in.b_top + k*g->lh, x, tx, yb, xr;
   long int sf = current_font, fn = g->font;
   XftColor *col = (style == '!') ? &xft_white : &xft_color;
   box b;
@@ -7090,19 +7131,41 @@ static void mi_draw(mgeo *g, int k, char style)
     while (j < n && s[j] == s[i]) j++;
     if (j == n) { flat_box(b.b_left+U(4),y+g->lh/2,b.b_right-b.b_left-U(8),1,ui_line); return; }
   }
-  x = b.b_left+U(13);  tx = x + g->tx;
+  x = b.b_left+U(13);  tx = x + g->tx;  xr = b.b_right-U(2);
   if (g->font < 4 && m_tab[k] != 1) fn += 4;       /* options of a menu with a table */
   winfnt_(&fn);
   yb = mid_base(y,y+g->lh-1);
-  if (!menu_selectable(s) && (n = menu_heading(s,t)) > 0) put_text(fst,&xft_head,b.b_left+U(6),yb,t,n);
+  if (!menu_selectable(s) && (n = menu_heading(s,t)) > 0) put_cut(fst,&xft_head,b.b_left+U(6),yb,t,n,xr);
   else {
     n = (int) strlen(s);
-    if (fn < 4) put_text(fst,col,x,yb,s,n);         /* line of a table */
-    else if (s[0] != ' ' && s[1] == ' ') { put_text(fst,col,x,yb,s,1);  put_text(fst,col,tx,yb,s+2,n-2); }
-    else if (s[0] == ' ') { i = (s[1] == ' ') ? 2 : 1;  put_text(fst,col,tx,yb,s+i,n-i); }
-    else put_text(fst,col,x,yb,s,n);
+    if (fn < 4) put_cut(fst,col,x,yb,s,n,xr);       /* line of a table */
+    else if (s[0] != ' ' && s[1] == ' ') { put_text(fst,col,x,yb,s,1);  put_cut(fst,col,tx,yb,s+2,n-2,xr); }
+    else if (s[0] == ' ') { i = (s[1] == ' ') ? 2 : 1;  put_cut(fst,col,tx,yb,s+i,n-i,xr); }
+    else put_cut(fst,col,x,yb,s,n,xr);
   }
   winfnt_(&sf);
+}
+
+/* Font of the menu (monospaced for tables) and width its lines need. */
+static int menu_need(long int *font)
+{
+  int i, k, len, iy, w, need = 0;
+  *font = menu_fnt;
+  if (!menu_table()) memset(m_tab,1,sizeof(m_tab));          /* all in the menu font */
+  else if (*font >= 4 && !classic_fonts) *font -= 4;         /* tables: monospaced font */
+  winfnt_(font);
+  for (i = 0; i < m_lines; i++) {
+    len = 124;
+    f_to_c_l(m_list[i],&len,&iy);
+    for (k = 0; k < iy && m_list[i][k] == ' '; k++);
+    if (k < iy && ispunct((unsigned char) m_list[i][k]) && m_list[i][k+1] == m_list[i][k]) {
+      char t[145], u[145];                                   /* separator or heading: drawn without its dots */
+      snprintf(t,sizeof(t),"%.*s",iy,m_list[i]);
+      w = txt_w(u,menu_heading(t,u));
+    } else w = txt_w(m_list[i],iy);
+    if (w > need) need = w;
+  }
+  return need + 2*U(17) + U(14);
 }
 
 void evwmenu_(titleptr,	/* title for menu                   */
@@ -7137,7 +7200,7 @@ int		len_title;
   int   overlab = 0;   /* mouse over a graph label */
   int   start_layout = n_layout;      /* to detect new panels, e.g. after a drag */
   mgeo  geo;
-  int   steps, title_h, lic = 0;      /* title height, line of the licence in the main menu */
+  int   title_h, lic = 0;             /* title height, line of the licence in the main menu */
   int   lic_on = 0;                   /* 1 if it was chosen */
   int   drawn = gr_drawn;
   unsigned int start_height,start_width;
@@ -7162,56 +7225,57 @@ int		len_title;
 /* Begin by changing to the current menu font. */
   if(saved_font != menu_fnt) { winfnt_(&menu_fnt); use_font = menu_fnt; }
 
-/* Size of the text (title and items) in the menu font; if the lines do not fit in the panel
-   first the space between them gets smaller, then the font. A wide menu goes over the graphic. */
+/* A menu wider than its panel: make the panel wider, for good, unless the user made it narrower
+   than such a menu before or there is a graph, which cannot be drawn again here (lines are cut). */
   if (pmenu.b_right <= pmenu.b_left) panel_sides(iw);
+  mob_width = menu_need(&use_font);
+  if (xb == 0 && mob_width > WIDTH(pmenu) && mob_width > menu_cut && !network_gpc &&
+      !had_graph && (!drawn || azi_avail >= 1) && menu_widen(mob_width)) {
+    long int no = 0;
+    if (drawn) chgazi_(&no,&no);         /* model image */
+    start_layout = n_layout;
+  }
+  menu_wants = mob_width;
   if (cpw_avail >= 1 && strncmp(m_list[m_lines-1],"- quit",6) == 0) {   /* main menu: licence above quit */
     lic = m_lines++;
     strcpy(m_list[lic],m_list[lic-1]);  strcpy(m_list[lic-1],"# license");
+    mob_width = menu_need(&use_font);
   }
+  winfnt_(&use_font);
+  changed_font = 1;
+
+/* The font stays the same: if the lines do not fit in the height of the panel the space between
+   them gets smaller, then the menu goes over the dialog area. Only a window too low for that
+   makes the font smaller. */
   geo.n = m_lines;
-  if (!menu_table()) memset(m_tab,1,sizeof(m_tab));          /* all in the menu font */
-  else if (use_font >= 4 && !classic_fonts) {                /* tables: monospaced font */
-    use_font -= 4;  changed_font = 1;
-    winfnt_(&use_font);
-  }
-  for (steps = 0; ; steps++) {
-    int w, h, mw = WIDTH(pmenu);
+  for (;;) {
+    int w, h = pmenu.b_bottom - pmenu.b_top, low;
     long int tf = (use_font < 4) ? use_font + 4 : use_font;
     geo.font = use_font;
-    mob_width = 0;
-    for (i = 0; i < m_lines; i++) {
-      f_to_c_l(m_list[i],&iw,&iy);
-      w = txt_w(m_list[i],iy);
-      if (w > mob_width) mob_width = w;
-    }
     geo.tx = 0;                          /* the widest key and a blank */
     for (i = 0; i < m_lines; i++) if (m_list[i][0] != ' ' && m_list[i][1] == ' ') {
       w = txt_w(m_list[i],1) + txt_w("  ",2);
       if (w > geo.tx) geo.tx = w;
     }
-    mob_width += 2*U(17) + U(14);
     winfnt_(&tf);
     title_h = f_height + U(20);          /* title, line */
     winfnt_(&use_font);
-    h = pmenu.b_bottom - pmenu.b_top;
+    low = f_height*9/10;
     geo.lh = (h - title_h - U(6))/geo.n;
     if (geo.lh > f_height + U(4)) geo.lh = f_height + U(4);
-    if (use_font == 0 || use_font == 4) break;
-    if (geo.lh >= f_height && (mob_width <= mw + f_width || steps >= 2)) break;
-    use_font--;  changed_font = 1;
+    if (geo.lh >= low) break;
+    geo.lh = (xrt_height - gap() - pmenu.b_top - title_h - U(6))/geo.n;
+    if (geo.lh > low) geo.lh = low;
+    if (geo.lh == low || use_font == 0 || use_font == 4) break;
+    use_font--;
     winfnt_(&use_font);
   }
-  if (geo.lh < f_height) geo.lh = f_height;
   gmenubx = pmenu;
-  if (mob_width > WIDTH(pmenu)) gmenubx.b_left = pmenu.b_right - mob_width;
-  if (gmenubx.b_left < 2) gmenubx.b_left = 2;
   mob_height = title_h + geo.n*geo.lh + U(6);
   if (xb != 0) {                        /* a position was given: lower left */
     gmenubx.b_left = xb;  gmenubx.b_right = xb + mob_width;
     gmenubx.b_bottom = yb;  gmenubx.b_top = yb - mob_height;
   } else if (gmenubx.b_top + mob_height > gmenubx.b_bottom) gmenubx.b_bottom = gmenubx.b_top + mob_height;
-  if (xb == 0 && gmenubx.b_left < pmenu.b_left) menu_left = gmenubx.b_left;
   menubx = gmenubx;
   menubx.b_top = gmenubx.b_top + title_h;  menubx.b_bottom = menubx.b_top + geo.n*geo.lh;
   menubx.b_left += U(8);  menubx.b_right -= U(8);
@@ -7422,7 +7486,6 @@ int		len_title;
     }
   }
 
-  menu_left = 0;
   if (overlab) XDefineCursor(theDisp,win,arrow_cursor);
   if (n_layout != start_layout) config_altered = 1;
   if (had_graph && (config_altered || nglab == 0) && *ino == start_ino && *uresp == 0) {   /* resized or uncovered: ask res to redraw its graph */
@@ -8305,14 +8368,13 @@ point*/
         undo_request(xboxinside(undobx,x,y) ? -1 : 1);   /* acted on by prj after the menu returns */
         return (0);
       }
-      if (disp_opened && (xboxinside(mbarbx,x,y) || xboxinside(lbarbx,x,y) ||
-          (x < menu_left && x >= menu_left - U(9)))) {
+      if (disp_opened && (xboxinside(mbarbx,x,y) || xboxinside(lbarbx,x,y))) {
 /* drag the gap left of the menu or right of the features: an inverted line follows the
    mouse, release sets the new width (menu: in menu font characters, from the start width to 90) */
         int x0 = x, lx = -1, moved = 0, mfw, nc, menu = !xboxinside(lbarbx,x,y);
         long int sf = current_font;
         GC xgc = XCreateGC(theDisp,win,0,NULL);
-        winfnt_(&menu_fnt); mfw = f_width; winfnt_(&sf);
+        panel_font(); mfw = f_width; winfnt_(&sf);
         XSetFunction(theDisp,xgc,GXinvert);
         no_valid_event = TRUE;
         while ( no_valid_event) {
@@ -8322,7 +8384,7 @@ point*/
             if (menu) {
               nc = xrt_width - gap() - U(20) - menu_offset0*mfw;
               if (x > nc) x = nc;
-              if (x < xrt_width - gap() - U(20) - 90*mfw) x = xrt_width - gap() - U(20) - 90*mfw;
+              if (x < xrt_width - gap() - U(20) - MENU_MOST*mfw) x = xrt_width - gap() - U(20) - MENU_MOST*mfw;
               if (x < pgraph.b_left + U(200)) x = pgraph.b_left + U(200);
             } else {
               if (x < U(90)) x = U(90);
@@ -8342,8 +8404,9 @@ point*/
         if (menu) {
           nc = (xrt_width - gap() - U(20) - lx) / mfw;
           if (nc < menu_offset0) nc = menu_offset0;
-          if (nc > 90) nc = 90;
+          if (nc > MENU_MOST) nc = MENU_MOST;
           menu_offset = nc;
+          menu_cut = (U(20) + nc*mfw < menu_wants) ? menu_wants : 0;
           { long int lnc = nc; updmenuchw_(&lnc); }   /* fortran VIEWPX menuchw */
         } else feat_w = lx - gap();
         but_rlse = 2;    /* signal change in image as well as mouse  */

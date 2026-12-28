@@ -431,10 +431,6 @@ C of font for the menu.
         IDS=IIDS
         IDF=IIDF
         lastmenu=IMFS
-        if(IMFS.gt.4)then
-          IMFS=IMFS-1
-          call userfonts(IFS,ITFS,IMFS)
-        endif
 
 C Altering the menu width sometimes causes re-draw issues so
 C comment this out and let the menu cover over part of the graph
