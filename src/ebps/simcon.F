@@ -1219,7 +1219,7 @@ C alternatives and allow one (only) to be selected.
         helptopic='toggle_int_hc_methods'
         call gethelptext(helpinsub,helptopic,nbhelp)
 
-        SALT(1)='alamdari and Hammond (default) '
+        SALT(1)='Alamdari and Hammond (default) '
         SALT(2)='Khalifa & Marshall, radiator located under window '
         SALT(3)='Khalifa & Marshall, no radiator under window  '
         SALT(4)='Halcrow, time invariant low    '

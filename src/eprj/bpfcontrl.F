@@ -7784,11 +7784,11 @@ C Depending on the current number of miscel items also do humidity.
             prompt2(9)=' '
             ndec(9)=3; vmin(9)=0.0; vmax(9)=100.0; vdef(9)=40.0
             if(int(cm(12)).eq.1)then
-              menu(10)='max Humidification rate (g/s)'
+              menu(10)='max humidification rate (g/s)'
               prompt1(10)='Max Humidification rate (g/s)'
               prompt2(10)=' '
               ndec(10)=3; vmin(10)=0.0; vmax(10)=1000.0; vdef(10)=2.0
-              menu(11)='max Dehumidification rate (g/s)'
+              menu(11)='max dehumidification rate (g/s)'
               prompt1(11)='Max Dehumidification rate (g/s)'
               prompt2(11)=' '
               ndec(11)=3; vmin(11)=0.0; vmax(11)=1000.0; vdef(11)=2.0

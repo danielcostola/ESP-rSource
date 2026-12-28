@@ -261,18 +261,18 @@ C----------------------------------------------------------------------
 
             call GetReportConfig ("hierarchy",cValue)
             if ( cValue(1:4) == 'flat' ) then
-               cMenu(5) = 'c xML structure: flat'
+               cMenu(5) = 'c XML structure: flat'
             else
-               cMenu(5) = 'c xML structure: tree'
+               cMenu(5) = 'c XML structure: tree'
             endif
 
             call GetReportConfig("time_step_averaging",cValue)
             if ( cValue(1:4) == 'true' ) then
-               cMenu (6) = 'd tS averaging: on'
+               cMenu (6) = 'd TS averaging: on'
             elseif ( cValue(1:5) == 'false' ) then
-               cMenu (6) = 'd tS averaging: off'
+               cMenu (6) = 'd TS averaging: off'
             else
-               cMenu (6) = 'd tS averaging: default'
+               cMenu (6) = 'd TS averaging: default'
             endif
 
             call GetReportConfig("report_startup_period_data",cValue)
@@ -291,9 +291,9 @@ C----------------------------------------------------------------------
 
             call GetReportConfig("sort_output",cValue)
             if ( cValue (1:4) == 'true' ) then
-               cMenu(9) = 'g sort Output              *'
+               cMenu(9) = 'g sort output              *'
             else
-               cmenu(9) = 'g sort Output '
+               cmenu(9) = 'g sort output '
             endif
 
             cMenu(10) = '  ____________________________'
@@ -415,7 +415,7 @@ C----------------------------------------------------------------------
          iMenu_Count = iMenu_Count + 3
          cMenu(iMenu_count-2) = '  ____________________________'
          cMenu(iMenu_count-1) = '? help                        '
-         cMenu(iMenu_count-0) = '- exit H3K Reports menu       '
+         cMenu(iMenu_count-0) = '- exit H3K reports menu       '
 
 C----------------------------------------------------------------------
 C        Display menu
