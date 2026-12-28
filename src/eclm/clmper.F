@@ -640,6 +640,10 @@ C Installed location of weather file. If GTK then use file browser.
         endif
         CALL EASKF(LLASCI,'Weather file installed location:',
      &    ' ',ISTRW,DCLIM,'weather file location',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         IF(LLASCI(1:2).EQ.'  '.or.LLASCI(1:4).eq.'UNKN')GOTO 290
 
 C Cast back to 72 char name.
@@ -1305,6 +1309,10 @@ C call mkitemclimatelist and then close file.
         endif
         CALL EASKF(llitem,' Climatelist entry text block?',
      &    ' ',ISTRW,DFILE,'climatelist entry file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         iuf=ifil+1
         CALL EFOPSEQ(iuf,llitem,4,IER)
         call mkitemclimatelist(iuf,ier)

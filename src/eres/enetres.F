@@ -79,6 +79,10 @@ C << to be done >>
       ISTRW=LLEN
       CALL EASKF(ltmp,'Electrical library name?',' ',ISTRW,DFILE,
      &  'electrical library file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       ELRFLNAM=LTMP(1:LNBLNK(LTMP))
       CALL USRMSG(' ',' ','-')
       IER=0 

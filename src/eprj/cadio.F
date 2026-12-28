@@ -1927,6 +1927,10 @@ C Attempt to scan ESP-r META file.
         LFIL='  '
   29    CALL EASKF(LFIL,' ','ESP-r META file to import?',
      &    72,' ','META file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          RETURN
+        ENDIF
 
 C Read the first couple of lines of the import file to see if it
 C is a DXF file.

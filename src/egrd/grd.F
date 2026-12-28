@@ -493,6 +493,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Model configuration file?',' ',ISTRW,' ',
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 289
         call st2file(L144,LCMDFL)

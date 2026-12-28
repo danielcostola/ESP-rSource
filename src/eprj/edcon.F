@@ -349,6 +349,11 @@ C construction file.
           ltmp=LTWIN(ICOMP)
           IF(.NOT.QUIET)CALL EASKF(ltmp,'TMC file name?',
      &      ' ',72,DFILE,'TMC file name',IER,nbehlp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            ITW(ICOMP)=0; LTWIN(ICOMP)='UNKNOWN'
+            RETURN
+          ENDIF
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LTWIN(ICOMP)=ltmp
           endif

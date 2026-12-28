@@ -553,11 +553,14 @@ C name with the full path.
         CALL EASKF(L144,'Model configuration file.','Confirm:',ISTRW,
      &    dtmp96,'model config file name',IER,nbhelp)
 
-        IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 1289
-        call st2file(L144,LCMDFL)
-        call usrmsg('File selected is',l144,'-')
         XST=.false.
-        INQUIRE (FILE=LCMDFL,EXIST=XST)
+        if(IER.ne.-3)then
+          IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 1289
+          call st2file(L144,LCMDFL)
+          call usrmsg('File selected is',l144,'-')
+          INQUIRE (FILE=LCMDFL,EXIST=XST)
+        endif
+        IER=0
         if (XST)then
           call MODLSU
         endif
@@ -846,6 +849,10 @@ C ESP-r configuration file.
         endif
         CALL EASKF(L144,' Model configuration file?',' ',ISTRW,
      &    dtmp96,'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 289
         call st2file(L144,LCMDFL)

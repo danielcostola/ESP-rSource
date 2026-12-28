@@ -2692,6 +2692,11 @@ C in the pre-simulation period.
         write(ltrace,'(a,a3)') cfgroot(1:lnblnk(cfgroot)),'.33'
   44    CALL EASKF(ltrace,' ','Trace file name ?',
      &    72,dtrace,'scratch file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          ITU=IUOUT
+          RETURN
+        ENDIF
         ITU=33
         call fpopen(itu,istat,1,3,ltrace)
       endif

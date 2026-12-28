@@ -469,6 +469,10 @@ C Setup Contaminant Model network
           endif
    81     CALL EASKF(CTMF,'Contaminant model file?',
      &      ' ',72,' ','contaminant model file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            RETURN
+          ENDIF
           IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
             CNTMFIL=CTMF
           ELSE
@@ -2622,6 +2626,10 @@ C (differienciate between unix and non-unix machine types).
       
    81 CALL EASKF(CTMF,'Contaminant model file?',
      &  ' ',72,' ','contaminant model file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
         CNTMFIL=CTMF
       ELSE

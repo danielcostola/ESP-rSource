@@ -761,6 +761,10 @@ C Select/change ESP-r configuration file.
         TTmp=LCFGF
   289   CALL EASKF(TTmp,'System configuration file name? ',' ',72,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
         LCFGF=TTmp
         IF(LCFGF(1:2).EQ.'  ')GOTO 289
         write(LCMDFL,'(a)') TTmp(1:lnblnk(TTMP))

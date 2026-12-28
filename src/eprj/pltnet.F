@@ -1286,6 +1286,10 @@ C Deal with local or standard db location when making up the selection string.
       endif
       CALL EASKF(lltmp,' ','Plant component database?',
      &  ISTRW,DPCDB,'Database name',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       
 C Figure out local or standard database folder.
       call findwhichdbpath('pdb',lltmp,ier)

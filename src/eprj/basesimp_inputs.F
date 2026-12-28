@@ -431,6 +431,10 @@ C Checks whether or not default.bsm file exists,rewrites or creates it.
         ISTRW=72
         CALL EASKF(bsmFile,'Confirm filename:',' ',ISTRW,bsmFile,
      &    'Invalid filename',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          RETURN
+        ENDIF
 
         CALL EFOPSEQ(iuo,bsmFile,4,IER)
       endif

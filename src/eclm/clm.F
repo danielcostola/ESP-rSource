@@ -809,6 +809,10 @@ C name with the full path.
         endif
         CALL EASKF(LLASCI,' ','ASCII weather file?',
      &    ISTRW,DCLIM,'ASCII weather file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         IF(LLASCI(1:2).EQ.'  '.or.LLASCI(1:4).eq.'UNKN')GOTO 290
 
 C Cast back to 96 char name.
