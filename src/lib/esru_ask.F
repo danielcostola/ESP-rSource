@@ -234,6 +234,15 @@ C Recover previous help via dh array.
       return
       end
 
+C ******************** instdir ********************
+C Folder where ESP-r is installed (for the C library).
+      subroutine instdir(dir)
+      character dir*60
+#include "espinstalldir.h"
+      dir=instpath
+      return
+      end
+
 C test subroutinhe to capture help text from external file (to be
 C found in the ESP-r distribution lib folder) with file ending
 C of *.help
