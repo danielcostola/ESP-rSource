@@ -281,6 +281,12 @@ static box	mouse,mouse1,mouse2,mouse3;	                        /* box for mouse 
 static char mseb1h[10],mseb2h[10],mseb3h[10];                           /* mouse help strings */
 static int aziplus_left,aziminus_left,azi_left,elevplus_left,elevminus_left,elev_left; /* left of azi&elev boxes */
 static int b_setup, l_setup, b_cpw, l_cpw;	                        /* ll of setup, copyright boxs */
+/* graph labels that can be dragged (lblbox_), the settings button of graphs with them */
+static struct { int id; box b; char s[40]; } glab[32];
+static int     nglab = 0, glab_moved = 0;
+static box     gsetbx;
+static box     kept_menubx;            /* menu left on the screen while the graph is redrawn */
+static int     kept_menu = 0;
 static int wire_left,capture_left,captext_left;	                        /* left of wire frame and capture control box */
 static long int ocfgz,ocfgs,ocfgnet,ocfgc,ocfgpln;          /* persistant toggles for problem type boxes */
 static long int ocfgeln,ocfgren,ocfgfab,ocfgbeh,ocfgsim;
@@ -3375,6 +3381,8 @@ void doitbox(box dobox,char* msg,int msglen,int asklen,long int* sav_font,long i
     capture = dobox;
   } else if (strncmp(topic, "captext", 7) == 0) {
     captext = dobox;
+  } else if (strncmp(topic, "gset", 4) == 0) {
+    gsetbx = dobox;
   } else if (strncmp(topic, "setup", 5) == 0) {
     setup = dobox;
   } else if (strncmp(topic, "copyright", 9) == 0) {
@@ -9207,6 +9215,99 @@ void greymenuon_()
 void greymenuoff_() { menu_emph = 0; }
 
 /* *************** ESRU pop-up menu box. *************** */
+/* fortran: call lblbox(id,ix,iy,text) - label id is drawn at ix,iy (as textsizeatxy, size 0)
+   and can be dragged; id 0 forgets all labels. */
+void lblbox_(int *id, int *ix, int *iy, char *t, int lt)
+{
+  long int sf = current_font, fn = 4;
+  XGlyphInfo info;
+  int i, n = 0, bottom, left;
+  if (*id == 0) {
+    if (nglab > 0) XClearArea(theDisp,win,gsetbx.b_left,gsetbx.b_top,
+      (unsigned int)(gsetbx.b_right-gsetbx.b_left+1),(unsigned int)(gsetbx.b_bottom-gsetbx.b_top+1),False);
+    nglab = 0;
+    return;
+  }
+  for (i = 0; i < nglab && glab[i].id != *id; i++);
+  if (i >= 32) return;
+  while (n < lt && n < 39) { glab[i].s[n] = t[n]; n++; }
+  while (n > 0 && glab[i].s[n-1] == ' ') n--;
+  glab[i].s[n] = '\0';
+  glab[i].id = *id;
+  winfnt_(&fn);
+  XftTextExtents8(theDisp,fst,(XftChar8 *) glab[i].s,n,&info);
+  glab[i].b.b_left = *ix - 2;  glab[i].b.b_right = *ix + info.xOff + 2;
+  glab[i].b.b_top = *iy - f_height;  glab[i].b.b_bottom = *iy + 4;
+  winfnt_(&sf);
+  if (i == nglab && nglab++ == 0) {
+    bottom = disp.b_top; left = disp.b_right - (f_width * 28);
+    doitbox(gsetbx,"graph settings",14,15,&sf,&box_fnt,&bottom,&left,"gset",'-');
+  }
+}
+
+/* fortran: call lblmoved(id) - the label that was dragged. */
+void lblmoved_(int *id) { *id = glab_moved; }
+
+static int glab_at(int x, int y)
+{
+  int i;
+  for (i = nglab - 1; i >= 0; i--) if (xboxinside(glab[i].b,x,y)) return i;
+  return -1;
+}
+
+/* Drag label k from x,y until the button is released: 1 and its new position in *nx,*ny if moved. */
+static int glab_drag(int k, int x, int y, long int *nx, long int *ny)
+{
+  XEvent ev;
+  XftDraw *draw = XftDrawCreate(theDisp,win,theVisual,theCmap);
+  long int sf = current_font, fn = 4;
+  int w = dbx1.b_right - dbx1.b_left - 1, h = dbx1.b_bottom - dbx1.b_top - 1;
+  int lx = glab[k].b.b_left + 2, ly = glab[k].b.b_bottom - 4;   /* where the text is drawn */
+  int bw = glab[k].b.b_right - glab[k].b.b_left, bh = glab[k].b.b_bottom - glab[k].b.b_top;
+  int cx = lx, cy = ly, moved = 0;
+  Pixmap pm = XCreatePixmap(theDisp,win,(unsigned int) w,(unsigned int) h,dispDEEP);
+  XCopyArea(theDisp,win,pm,theGC,dbx1.b_left+1,dbx1.b_top+1,(unsigned int) w,(unsigned int) h,0,0);
+  winfnt_(&fn);
+  do {
+    XNextEvent(theDisp,&ev);
+    if (ev.type == MotionNotify) {
+      while (XCheckTypedEvent(theDisp,MotionNotify,&ev));   /* the latest position */
+      XCopyArea(theDisp,pm,win,theGC,cx-2-dbx1.b_left-1,cy+4-bh-dbx1.b_top-1,
+        (unsigned int) bw+1,(unsigned int) bh+1,cx-2,cy+4-bh);
+      cx = lx + ev.xmotion.x - x;  cy = ly + ev.xmotion.y - y;
+      if (cx > dbx1.b_right - bw) cx = dbx1.b_right - bw;
+      if (cx < dbx1.b_left + 4) cx = dbx1.b_left + 4;
+      if (cy > dbx1.b_bottom - 6) cy = dbx1.b_bottom - 6;
+      if (cy < dbx1.b_top + bh) cy = dbx1.b_top + bh;
+      if (abs(cx - lx) > 2 || abs(cy - ly) > 2) moved = 1;
+      XftDrawString8(draw, &xft_color,fst,cx,cy,(XftChar8 *) glab[k].s,(int) strlen(glab[k].s));
+      XFlush(theDisp);
+    }
+  } while (ev.type != ButtonRelease);
+  winfnt_(&sf);
+  XFreePixmap(theDisp,pm);
+  XftDrawDestroy(draw);
+  *nx = (long int) cx;  *ny = (long int) cy;
+  glab_moved = glab[k].id;
+  return moved;
+}
+
+/* Headings, separators and options not available start with a blank or a line of dots etc. */
+static int menu_selectable(char *s)
+{
+  return (s[0] != ' ' && s[0] != '\0' && !(ispunct((unsigned char) s[0]) && s[1] == s[0]));
+}
+
+/* fortran: call capwin(id,ix,iy,iw,ih) - window id and extents of the graphics box (iw 0 if none). */
+void capwin_(long int *id, long int *ix, long int *iy, long int *iw, long int *ih)
+{
+  *id = (long int) win;
+  *ix = dbx1.b_left; *iy = dbx1.b_top; *iw = 0; *ih = 0;
+  if (dbx1_avail != 1) return;
+  *iw = dbx1.b_right - dbx1.b_left; *ih = dbx1.b_bottom - dbx1.b_top;
+  XSync(theDisp,False);
+}
+
 /*
  This function takes current menu text and displays it in a box
  and waits for the user to press a key or click a mouse to select
@@ -9247,8 +9348,11 @@ int		len_title;
   box	menubx, gmenubx;	/* menu display, outer box */
   box   hl_box;       /* for inverting box around text */
   Bool exp = 1;
-  int	no_valid_event,config_altered,iaux,butid;
-  int   oldi,notted;    /* remember last motion hilight and if an item yet hilighted */
+  long int start_ino;
+  int	no_valid_event,config_altered,iaux,butid,had_graph;
+  int   oldi;          /* last motion hilight (OFFEND if none) */
+  int   overlab = 0;   /* mouse over a graph label */
+  int   start_offset = menu_offset;   /* to detect a drag of the edge of the menu area */
   unsigned int start_height,start_width;
 
 // Offsets from right are defined via character widths which may be
@@ -9274,6 +9378,7 @@ int		len_title;
 /* remember position and size of the whole module (so as to detect changes) */
   XGetWindowAttributes(theDisp,win,&wa);
   start_height = (unsigned int)wa.height; start_width = (unsigned int)wa.width; config_altered = 0;
+  had_graph = (nglab > 0);  start_ino = *ino;  *uresp = 0;
 /* debug  fprintf(stderr,"evwmenu: sh sw sx sy %d %d \n",start_height,start_width); */
 
 /* Begin by changing to the current menu font. */
@@ -9338,6 +9443,11 @@ int		len_title;
     }
   }
 
+  if (kept_menu) {   /* left there after a label was dragged */
+    XClearArea(theDisp,win,kept_menubx.b_left,kept_menubx.b_top,(unsigned int) WIDTH(kept_menubx),
+      (unsigned int) HEIGHT(kept_menubx),False);
+    kept_menu = 0;
+  }
   u_width = WIDTH(gmenubx); u_height = HEIGHT(gmenubx); /* width & height area to save */
   under = XCreatePixmap(theDisp,win,(unsigned int) u_width,(unsigned int) u_height,dispDEEP);
   box_to_pix(win,gmenubx,under,u_width,u_height);   /* save rect under gmenubx to under */
@@ -9361,7 +9471,6 @@ int		len_title;
   XFlush(theDisp); /* force drawing of menu text */
 
   oldi = OFFEND;
-  notted = FALSE;
   no_valid_event = TRUE;
   while ( no_valid_event) {
     XNextEvent(theDisp, &event);
@@ -9419,6 +9528,21 @@ int		len_title;
 /* debug     fprintf(stderr,"click %s %d %d\n",m_list[i],i,*ino); */
    	     break;
            }
+         } else if (nglab > 0 && butid == 1 && (xboxinside(gsetbx,x,y) || glab_at(x,y) >= 0)) {
+
+/* graph settings button (uresp 7) or a graph label dragged to a new position (uresp 6) */
+           if (xboxinside(gsetbx,x,y)) {
+             saved_font = current_font; bottom = disp.b_top; left = gsetbx.b_left;
+             doitbox(gsetbx,"graph settings",14,15,&saved_font,&box_fnt,&bottom,&left,"gset",'!');
+             *irpx = (long int) x;  *irpy = (long int) y;  *uresp = (long int) 7;
+           } else {
+             if (!glab_drag(glab_at(x,y),x,y,irpx,irpy)) break;
+             *uresp = (long int) 6;
+             kept_menu = 1; kept_menubx = gmenubx;
+           }
+           *ino = (long int) -1;
+           no_valid_event = FALSE;
+           break;
          } else if (!xboxinside(gmenubx,x,y)){   /* outside menu - check aux menu */
            no_valid_event = FALSE;
 /* debug   fprintf(stderr,"outside menu at x %d y %d\n",x,y); */
@@ -9439,38 +9563,27 @@ int		len_title;
          }
       case MotionNotify:	/* (XKeyEvent)&ev  */
         x = event.xmotion.x;  y = event.xmotion.y;
-        if (xboxinside(menubx,x,y)) {
-          i = (( y - (menubx.b_top + 6)) / lineheight);
-          if ( i < m_lines ) {	/* one of the items */
-            if ( oldi != i ) {	/* changed area */
-              if ( notted ) {	/* clear and reprint text of previous hilighted item */
-                iy = menubx.b_top + ((oldi + 1) * (f_height+2)) + 5;
-                hl_box.b_bottom = iy + 3;
-                hl_box.b_top = hl_box.b_bottom - (f_height+4);
-                xbox(hl_box,fg,white, BMCLEAR | BMNOT);
-                XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) m_list[oldi],iw);
-                XNextEvent (theDisp,&event);	/* flush  */
-              }
-              iy = menubx.b_top + ((i + 1) * (f_height+2)) + 5;  /* hilight the current item */
-              hl_box.b_bottom = iy + 3;
-              hl_box.b_top = hl_box.b_bottom - (f_height+4);
-/* debug      fprintf(stderr,"m_list %s %d %d %d %d\n",m_list[i],i,iy,hl_box.b_bottom,hl_box.b_top);  */
-              xbox(hl_box,fg,gmenuhl, BMCLEAR | BMNOT);
-              XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) m_list[i],iw);
-              XNextEvent (theDisp,&event);	/* flush  */
-              oldi = i;   /* remember item hilighted and that one is hilighted*/
-              notted = TRUE;
-            }
+        if (nglab > 0) {   /* a cursor of its own over the labels */
+          static Cursor move_cursor = 0;
+          int over = (glab_at(x,y) >= 0);
+          if (!move_cursor) move_cursor = XCreateFontCursor(theDisp,XC_fleur);
+          if (over != overlab) XDefineCursor(theDisp,win,over ? move_cursor : arrow_cursor);
+          overlab = over;
+        }
+        i = xboxinside(menubx,x,y) ? (y - (menubx.b_top + 6)) / lineheight : m_lines;
+        if (i >= m_lines || !menu_selectable(m_list[i])) i = OFFEND;
+        if (oldi != i) {	/* restore the previous item and hilight the current one */
+          for (index = 0; index < 2; index++) {
+            int k = index ? i : oldi;
+            if (k == OFFEND) continue;
+            iy = menubx.b_top + ((k + 1) * (f_height+2)) + 5;
+            hl_box.b_bottom = iy + 3;
+            hl_box.b_top = hl_box.b_bottom - (f_height+4);
+            xbox(hl_box,fg,index ? gmenuhl : white, BMCLEAR | BMNOT);
+            XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) m_list[k],iw);
           }
-        } else if ( notted ) {	/* check for highlighted item and unhighlight if found */
-          iy = menubx.b_top + ((oldi + 1) * (f_height+2)) + 5;
-          hl_box.b_bottom = iy + 3;
-          hl_box.b_top = hl_box.b_bottom - (f_height+4);
-          xbox(hl_box,fg,white, BMCLEAR | BMNOT);
-          XftDrawString8(draw, &xft_color,fst,menubx.b_left+10,iy,(XftChar8 *) m_list[oldi],iw);
-          XNextEvent (theDisp,&event);	/* flush  */
-          oldi = OFFEND;
-          notted = FALSE;
+          XFlush(theDisp);
+          oldi = i;
         }
         break;
       case KeyPress:	/* (XKeyEvent)&ev */
@@ -9558,8 +9671,14 @@ int		len_title;
     }
   }
 
-  XClearArea(theDisp,win,gmenubx.b_left,gmenubx.b_top,(unsigned int) u_width,(unsigned int) u_height,exp);
-  if(config_altered == 0)pix_to_box(under,u_width,u_height,gmenubx,win);
+  if (overlab) XDefineCursor(theDisp,win,arrow_cursor);
+  if (menu_offset != start_offset) config_altered = 1;
+  if (had_graph && (config_altered || nglab == 0) && *ino == start_ino && *uresp == 0) {   /* resized or uncovered: ask res to redraw its graph */
+    *ino = -1;  *uresp = (long int) 8;  *irpx = 0;  *irpy = 0;
+  }
+  if (config_altered) kept_menu = 0;
+  if (!kept_menu) XClearArea(theDisp,win,gmenubx.b_left,gmenubx.b_top,(unsigned int) u_width,(unsigned int) u_height,exp);
+  if(config_altered == 0 && !kept_menu)pix_to_box(under,u_width,u_height,gmenubx,win);
   XFreePixmap(theDisp, under);
   XftDrawDestroy(draw);
   if(XPending(theDisp) > 0) {
@@ -9922,7 +10041,7 @@ static int undo_request(int d) {
     undo_pend = d;
     if (!undo_top) {   /* leave the open menus first (their exit items), then act */
       undo_unwind = 1;
-      snprintf(m, sizeof(m), "%s: going back to Model management.", d < 0 ? "Undo" : "Redo");
+      snprintf(m, sizeof(m), "%s must return to the Model management menu.", d < 0 ? "Undo" : "Redo");
       egdisp_(m, &l, (int)strlen(m));
     }
     return 1;
@@ -9984,8 +10103,9 @@ void undostep_(int *iu, char *msg, int *ier, int mlen) {
   }
   undo_write_state(undo_cur, a, n);
   free(ucur); ucur = a; nucur = n; free(t);
-  snprintf(m, sizeof(m), "%s: state %d of %d;%s%s%s", (*iu < 0) ? "Undo" : "Redo", undo_cur, undo_last,
-    nch ? " files:" : " no file changed", names, nch > 3 ? " ..." : "");
+  snprintf(m, sizeof(m), "%s: state %d of %d; %s%s%s%s%s", (*iu < 0) ? "Undo" : "Redo", undo_cur, undo_last,
+    nch ? "most recent changes in the following file(s) were " : "no file changed",
+    nch ? (*iu < 0 ? "undone" : "redone") : "", nch ? ":" : "", names, nch > 3 ? " ..." : "");
   memcpy(msg, m, strlen(m) < (size_t)mlen ? strlen(m) : (size_t)mlen);
   *ier = 0;
   undo_buttons();
@@ -10885,7 +11005,6 @@ point*/
 /* right mouse click */
 /* if view controls are present, enable pan until mouse is released */
         } else if (butid==3) {
-          int panned = 0;   /* right click without moving opens image control */
           if (azi_avail >=1) {
             x_old=x;
             y_old=y;
@@ -10900,7 +11019,6 @@ point*/
                   if (abs(idx)>10 || abs(idy)>10) {
                     chgpan_(&idx,&idy,&ifrlk);
                     x_old=x; y_old=y;
-                    panned = 1;
                   }
                   break;
                 case ButtonRelease:   /* button released so jump out of loop  */
@@ -10914,12 +11032,6 @@ point*/
                   break;
               }
             }
-          }
-          if (azi_avail >= 1 && !panned && wire_avail >= 1) {
-            saved_font = menu_fnt; bottom = disp.b_top; left = wire_left;
-            doitbox(wire,"image control",13,15,&saved_font,&box_fnt,&bottom,&left,"wire",'!');
-            XftDrawDestroy(draw);
-            return (0);
           }
           but_rlse=5;
 
@@ -11002,6 +11114,7 @@ void refreshenv_()
    xrt_width = xsh.width; xrt_height = xsh.height;  /* remember */
    xsh.x = xwa.x; xsh.y = xwa.y;
    XClearWindow(theDisp,win); /* clear the root window */
+   nglab = 0;   /* no graph until it is drawn again */
 
    menu_char=menu_offset;                        /* redraw feedbox  */
    d_lines=fbb_b_lines;
@@ -11022,6 +11135,7 @@ void refreshenv_()
      opencpw_();
    }
    if(capture_avail >= 1) {
+     avail = (long int) capture_avail;
      updcapt_(&avail);
    }
    if(setup_avail == 1) {                     /* if setup box redraw it */

@@ -248,6 +248,28 @@ C Undo/redo of model files: X11 only (esru_x.c).
       return
       end
 
+      subroutine lblbox(id,ix,iy,t)
+      integer id,ix,iy
+      character*(*) t
+      return
+      end
+
+      subroutine lblmoved(id)
+      integer id
+      id=0
+      return
+      end
+
+      subroutine capwin(id,ix,iy,iw,ih)
+#ifdef OSI
+      integer id,ix,iy,iw,ih
+#else
+      integer*8 id,ix,iy,iw,ih
+#endif
+      id=0; ix=0; iy=0; iw=0; ih=0
+      return
+      end
+
       subroutine greymenuon
       return
       end

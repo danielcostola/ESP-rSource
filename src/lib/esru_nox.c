@@ -404,6 +404,10 @@ int lensstr,lentitle,lenlist;	/* fortrant passed lengths */
   return;
 }
 
+/* Labels moved with the mouse: X11 only (esru_x.c). */
+void lblbox_(int *id, int *ix, int *iy, char *t, int lt) { }
+void lblmoved_(int *id) { *id = 0; }
+
 /* Undo/redo of model files: X11 only (esru_x.c). */
 void undoinit_(char *cfg, int len) { (void)cfg; (void)len; }
 void undotop_(int *t) { (void)t; }
