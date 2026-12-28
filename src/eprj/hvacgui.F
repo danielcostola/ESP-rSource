@@ -253,7 +253,7 @@ C de-referencing the file.
           else
 
 C If no files are present in the hvac folder, display a warning
-            call edisp(iuout,'No hvac file present in folder!')
+            call edisp(iuout,'No hvac file present in folder')
             CALL HVAC_ZERO
             hvacfile='  '        ! Clear hvac file path
             def_hvacfile='  '    ! Clear temporary hvac file path
@@ -344,7 +344,7 @@ C for each system within the hvac file
             CLOSE(hvacunit)
             ihvacflag=1
             CALL EMKCFG('-',IER)
-            call USRMSG('File Saved!',' ','-')
+            call USRMSG('File Saved',' ','-')
 
 C     If user chooses to edit a specific system, set the variable 'i' to 
 C     the system number to be edited and continue to the definition stage

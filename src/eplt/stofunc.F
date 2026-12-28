@@ -49,7 +49,7 @@ C Error checking
       if(StdDev.lt.1.0E-6)then
         Lcalc=.false.
         write(outs,'(a)')
-     &  'Stochastic.F; StdDisVal; Warning: std dist ~ 0!' 
+     &  'Stochastic.F; StdDisVal; Warning: std dist ~ 0' 
         call edisp(iuout,outs)
         write(outs,'(a)')
      &  'return value has been set to the mean' 

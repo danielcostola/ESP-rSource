@@ -122,7 +122,7 @@ C        call georead(IUNIT,LGEOM(J),J,1,IUOUT,IER)
           CALL EROPER(0,iuout,IUNIT,J,IER)  ! for older library versions
           if(ip3ver(J).eq.0)then
             write(outs,'(a,i3,a)') 
-     &      'Operation file for zone ',J,' periods being sorted!'
+     &      'Operation file for zone ',J,' periods being sorted'
             call edisp(iuout,outs)
             call PROCESSOLDCAS(J,0,iuout)
           endif
@@ -146,7 +146,7 @@ C Check existence of system control file.
           CALL EZCTLR(IUNIT,0,IUOUT,IER)
           IF(IER.EQ.1)then
             call edisp (iuout,' ')
-            call edisp(iuout,'System control file read error!')
+            call edisp(iuout,'System control file read error')
           endif
         endif
       endif

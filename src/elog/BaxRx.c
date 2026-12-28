@@ -42,7 +42,7 @@
 
 // Globals
 #ifndef MAX_BAX_INFO_ENTRIES
-	#warning "Device will not decrypt packets!"
+	#warning "Device will not decrypt packets"
 	#define MAX_BAX_INFO_ENTRIES 	0
 	#define MAX_BAX_SAVED_PACKETS 	0
 #endif

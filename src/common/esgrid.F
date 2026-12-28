@@ -316,9 +316,9 @@ C Boundary surface boxes details.
    60 CONTINUE
       CALL ERPFREE(IIN,ISTAT)
       IF(ITRC.NE.0)CALL EDISP(IOUT,
-     &    'Structured mesh configuration file read succesfuly !')
+     &    'Structured mesh configuration file read succesfuly')
       RETURN
-  777 CALL EDISP(IOUT,'Structured mesh configuration file ignored !!!')
+  777 CALL EDISP(IOUT,'Structured mesh configuration file ignored')
       CALL ERPFREE(IIN,ISTAT)
       RETURN
       END
@@ -416,7 +416,7 @@ C Boundary surface boxes details.
    30 CONTINUE
       CALL ERPFREE(IIN,ISTAT)
       IF(ITRC.NE.0)CALL EDISP(IOUT,
-     &    'Structured mesh configuration file saved succesfuly !')
+     &    'Structured mesh configuration file saved succesfuly')
       RETURN
       END
 

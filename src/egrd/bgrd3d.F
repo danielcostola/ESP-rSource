@@ -193,7 +193,7 @@ C Check if there are unacceptable 3D gridding directives.
           IF(IWRNG.GT.0)THEN
             helptopic='grd_3d_conduc_warn'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Warnings issued!','Continue?',OK,nbhelp)
+            CALL EASKOK('Warnings issued','Continue?',OK,nbhelp)
             IF(OK)THEN
 
 C Define the intersection points for all types of lines in surfaces.

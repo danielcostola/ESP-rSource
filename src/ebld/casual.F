@@ -1532,7 +1532,7 @@ C placed sensors supporting sensor differentiation or averaging.
         ZFRAC(N)=SYSPER(ICOMP,N)
         IF(IFT.EQ.1)then
           WRITE(outs,801)N,ZFRAC(N)
-  801     FORMAT(' Light zone ',I1,' always on!    ZFRAC=',F5.2)
+  801     FORMAT(' Light zone ',I1,' always on.    ZFRAC=',F5.2)
           call edisp(itu,outs)
         endif
         
@@ -1543,7 +1543,7 @@ C Update corresponding SHOCC lighting.
         ZFRAC(N)=0.
         IF(IFT.EQ.1)then
           WRITE(outs,802)N,ZFRAC(N)
-  802     FORMAT(' Light zone ',I1,' always off!   ZFRAC=',F5.2)
+  802     FORMAT(' Light zone ',I1,' always off.   ZFRAC=',F5.2)
           call edisp(itu,outs)
         endif
         
@@ -1873,7 +1873,7 @@ C force later calculation of probability.
 C Generate description for use in the trace.
           IF(IFT.EQ.1)then
             WRITE(outs,901)N,ZFRAC(N)
-  901      FORMAT(' Light zone ',I1,' Hunt: no occup! ZFRAC=(',F5.2,')')
+  901      FORMAT(' Light zone ',I1,' Hunt: no occup. ZFRAC=(',F5.2,')')
             call edisp(itu,outs)
           endif
         ELSE
@@ -2144,7 +2144,7 @@ C Establish solar data.
         ELSE
           Ev=0.
           IF(IFT.EQ.1)call edisp(itu,
-     &      '  not external surface, sensor not allowed!')
+     &      '  not external surface, sensor not allowed')
         ENDIF
         
       ELSEIF(IDFST(ICOMP,N).EQ.5)THEN
@@ -2261,7 +2261,7 @@ C daylight coefficient.
 
 C Warn about negative luminance.
             if(neglum)then
-              write (outs,'(a)') 'Sky patch luminance < = 0 occured!'
+              write (outs,'(a)') 'Sky patch luminance < = 0 occured'
               call edisp(iuout,outs)
               write (outs,'(a,I3,a,f6.1,a,f6.1,a,f4.1)') ' Day ',IDYP,
      &        ' Direct ',QDIR,' Diffuse ',QDIF,' Sun altitude ',SALT
@@ -2653,7 +2653,7 @@ C Keep track of total windows in zone with nt. Exclude skylights.
               IF(close)THEN
                 IF((NVER(J).NE.4).and.(IDFST(ICOMP,N).ne.2))then
                   WRITE(ITU,843) zname(icomp),J
-  843             format('Zone ',A,'TMC surf ',I3,' not 4 vertices!')
+  843             format('Zone ',A,'TMC surf ',I3,' not 4 vertices')
 
                 ENDIF
 
@@ -2680,7 +2680,7 @@ C Test if the TMC is rectangular.
                 ELSE
                   if(IDFST(ICOMP,N).ne.2)then
                     WRITE(ITU,842) zname(icomp),J
-  842             format('Zone ',A,'TMC',I3,' may not be rectangular!')
+  842             format('Zone ',A,'TMC',I3,' may not be rectangular')
                   endif
                 ENDIF 
 
@@ -2802,7 +2802,7 @@ C the glazing and get current visible transmission of glazing.
               ELSE
                 if(IDFST(ICOMP,N).ne.2)then
                   WRITE(ITU,844) zname(icomp),J
-  844         format('Zone ',A,'TMC',I3,'is not vertical-no dir illum!')
+  844         format('Zone ',A,'TMC',I3,'is not vertical-no dir illum')
                 endif
                 suncon=0.
                 CALL DWINVT(ICOMP,J,V,RATIO)

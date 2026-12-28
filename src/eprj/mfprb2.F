@@ -2332,7 +2332,7 @@ C diameter (.99 is used to avoid problems due to round off errors).
 C Sum of local dynamic loss factors (-).
       VAL=SUPCMP(ICMP,6)
    60 CALL EASKR(VAL,' Sum of local dynamic loss factors',
-     &  ' (Evaluated with average velocity in *this* conduit !!!) ?',
+     &  ' (Evaluated with average velocity in *this* conduit) ?',
      &  0.,'F',0.,'-',1.,'dynamic loss fac',IER,nbhelp)
       IF(IER.NE.0) GOTO 60
       SUPCMP(ICMP,6)=VAL
@@ -2583,7 +2583,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data!',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data',IER)
         return
       endif
 
@@ -2662,7 +2662,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data!',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data',IER)
         return
       endif
 
@@ -2744,7 +2744,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data!',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data',IER)
         return
       endif
 
@@ -2826,7 +2826,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data!',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data',IER)
         return
       endif
 

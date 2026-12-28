@@ -368,7 +368,7 @@ c Disable plant time-step controller.
 
 C Inform user that simulation complete before returning.
       call usrmsg(' Simulation now complete.',
-     &            ' Remember to SAVE your results!','-')
+     &            ' Remember to SAVE your results','-')
       return
 
  1000 write(outs,'(A,I3)') 'mznuma: weather file error @ rec ',irec

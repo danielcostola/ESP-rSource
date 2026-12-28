@@ -127,7 +127,7 @@ C base list.
       IF(IER.NE.0) THEN
         helptopic='scan_of_icon_db'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Could not locate the icons database!','Retry?',
+        CALL EASKOK('Could not locate the icons database','Retry?',
      &    OK,nbhelp)
         IF(.NOT.OK) THEN 
           IER=1

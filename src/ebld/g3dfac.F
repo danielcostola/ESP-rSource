@@ -92,7 +92,7 @@ C Skip the 1D zones.
           IF(OK)CALL FLORDR(ICOMP)
         ENDIF
         CALL USRMSG(' ',
-     &          ' Scaning associated 3D files... Please wait!','-')
+     &          ' Scaning associated 3D files... Please wait','-')
 
 C Create the nodes distribution file.
         FLTYP='nodes distribution'
@@ -473,7 +473,7 @@ C *********************************************************************
 
       helpinsub='g3dfac'  ! set for subroutine
 
-      CALL USRMSG(' ','Re-ordering in process. Please wait !','-')
+      CALL USRMSG(' ','Re-ordering in process. Please wait','-')
       L3DTMP=' '
       NTERM=CHAR(0)
       INDC=INDD

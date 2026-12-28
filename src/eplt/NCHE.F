@@ -413,10 +413,10 @@ C.....Is HX height close to zero?
       call eclose( ( fHX_height(N_NCHE) ), 0.0, 1.0E-10, isclose )
       IF ( isclose ) THEN
 
-         write (itu,*) 'NCHE Error: Specified height is zero!  '
+         write (itu,*) 'NCHE Error: Specified height is zero  '
          write (itu,'(A,I2,A,I2)') 
      &     'Check misc data item 5 in Component # ', iComp_index
-         stop 'NCHE_static_template (NCHE.F): Fatal error!'
+         stop 'NCHE_static_template (NCHE.F): Fatal error'
 
       ENDIF 
 

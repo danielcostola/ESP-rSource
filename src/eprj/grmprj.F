@@ -273,7 +273,7 @@ C Control options.
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
         if (.not.saved) then
-          CALL EASKMBOX('Modified data not saved!','Options:',
+          CALL EASKMBOX('Modified data not saved','Options:',
      &      'save and exit','exit without saving','cancel',
      &      ' ',' ',' ',' ',' ',itmp,nbhelp)
           if (itmp.eq.1) then
@@ -350,7 +350,7 @@ C after recalculating paging.
 C Delete a gremlin.
         elseif (itmp.eq.2) then
           if (ngrml.eq.0) then
-            CALL USRMSG('None to delete!',' ','-')
+            CALL USRMSG('None to delete',' ','-')
             goto 4
           endif
           ind=ngrml
@@ -377,7 +377,7 @@ C Copy a gremlin.
             goto 4
           endif
           if (ngrml.eq.0) then
-            CALL USRMSG('None to copy!',' ','-')
+            CALL USRMSG('None to copy',' ','-')
             goto 4
           endif
           ind=ngrml

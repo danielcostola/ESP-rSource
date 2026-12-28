@@ -108,7 +108,7 @@ C Open the file with user defined or existing filename
         IF(LFIL(1:3).NE.'   '.AND.LFIL(1:3).NE.'UNK') THEN
           LAPROB=LFIL
         ELSE
-          CALL EASKOK('Filename blank!','Retry?',OK,nbhelp)
+          CALL EASKOK('Filename blank','Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 2
           ELSE
@@ -746,7 +746,7 @@ C Now read *Waypoint to get XYZ coords.
       elseif(WORD(1:16).eq.'*End_connections')then
         if(INICNN.ne.NICNN)then
           call usrmsg('Expected number of icon connections not found',
-     &      'please check the network!','W')
+     &      'please check the network','W')
         endif
         continue
       elseif(WORD(1:12).eq.'*End_network')then

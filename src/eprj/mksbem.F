@@ -1107,7 +1107,7 @@ C If no zones specified in model advise user and go back to menu
  401      CONTINUE
           DO 102 IZ=1,NCOMP
             IF(IHLZ(IZ).EQ.0)THEN
-              TMPSTR=' No HVAC system for this zone!'
+              TMPSTR=' No HVAC system for this zone'
             ELSE
               WRITE(TMPSTR,'(2A)')' ',HVACNAME(IHLZ(IZ))
             ENDIF
@@ -1973,7 +1973,7 @@ C Depending on the topic generate a string and display.
           else
             write(outs,'(A,I3,A)')
      &        'Scottish building type: ',ISBT,
-     &        ' Scottish regulations not being followed! '
+     &        ' Scottish regulations not being followed '
             call edisp(itu,outs)
             write(outs,'(A)')
      &      'Accredited construction details (Scotland) followed?  N/A'
@@ -2052,7 +2052,7 @@ C System information.
         call edisp(itu,outs)
         DO 102 IZ=1,NCOMP
           IF(IHLZ(IZ).EQ.0)THEN
-            TMPSTR=' No HVAC system for this zone!'
+            TMPSTR=' No HVAC system for this zone'
           ELSE
             lnb=lnblnk(HVACNAME(IHLZ(IZ)))
             WRITE(TMPSTR,'(2A)')' ',HVACNAME(IHLZ(IZ))(1:lnb)
@@ -4619,7 +4619,7 @@ C If not then advise user and send him/her back
       IF(ISBEM.NE.2)THEN
         helptopic='ncm_details_missing'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
         ier=2  ! signal insufficient details
         RETURN
       ENDIF
@@ -4750,7 +4750,7 @@ C << (e.g. a zero activity) need to be marked at this point.
         if(ier.ne.0)then
           helptopic='ncm_geom_scan_issue'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+          CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
           ier=3  ! signal geometry issue
           return
         endif
@@ -4822,7 +4822,7 @@ C If there was an error.
         if(ier.ne.0)then
           helptopic='ncm_file_copy_issue'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+          CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
           ier=4  ! signal geometry issue
           return
         endif
@@ -4882,7 +4882,7 @@ C Re-establish glazing fractions based on UK NCM guidelines
       else
         helptopic='ncm_bld_type_not'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM building type undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM building type undefined',nbhelp,'-',0,0,IER)
         ier=5  ! signal ncm issue
         return
       endif
@@ -6080,7 +6080,7 @@ C update parent/child information and write out the zone.
           if(ier.ne.0)then
             helptopic='ncm_geom_scan_issue'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+            CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
             ier=3  ! signal geometry issue
 C            return
           endif
@@ -6118,7 +6118,7 @@ C Make a copy of constructions file and tmc file if applicable.
           if(ier.ne.0)then
             helptopic='ncm_file_copy_issue'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+            CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
             ier=4  ! signal geometry issue
 C           return
           endif
@@ -6254,7 +6254,7 @@ C If not then advise user and send him/her back
       IF(ISBEM.NE.2)THEN
         helptopic='ncm_details_missing'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
         ier=2  ! signal insufficient details
         RETURN
       ENDIF
@@ -6289,7 +6289,7 @@ C update parent/child information and write out the zone.
       if(ier.ne.0)then
         helptopic='ncm_geom_scan_issue'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
         ier=3  ! signal geometry issue
         return
       endif
@@ -6363,7 +6363,7 @@ C If there was an error.
       if(ier.ne.0)then
         helptopic='ncm_file_copy_issue'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM details undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM details undefined',nbhelp,'-',0,0,IER)
         ier=4  ! signal geometry issue
         return
       endif
@@ -6407,7 +6407,7 @@ C Re-establish glazing fractions based on UK NCM guidelines
       else
         helptopic='ncm_bld_type_not'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('NCM building type undefined!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('NCM building type undefined',nbhelp,'-',0,0,IER)
         ier=5  ! signal ncm issue
         return
       endif
@@ -7174,7 +7174,7 @@ C for all zones whether they are occupied and conditioned or not.
       DO 601 I=1,NZSUR(icomp)
         icc=izstocn(icomp,i)
         if(icc.eq.0)then
-          write(6,*) '601 zero icc ',icomp,i,' so skipping!!!!!'
+          write(6,*) '601 zero icc ',icomp,i,' so skipping'
           continue
         else
           USE=SUSE(icomp,i,1)

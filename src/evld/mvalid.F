@@ -293,7 +293,7 @@ C Open the self test models file.
 C Read the header and see if '*SELFTEST'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'selftest header',IER)
       if(outstr(1:9).ne.'*SELFTEST')then
-        call edisp(iuout,' Not a selftest models file!')
+        call edisp(iuout,' Not a selftest models file')
         ier=1
         return
       endif
@@ -326,7 +326,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups!')
+          call edisp(iuout,' Too many groups')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -505,7 +505,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Standards 1st line',IER)
       if (outstr(1:9).ne.'*SELFTEST') then
-        call edisp(iuout,' Not a selftest models file!')
+        call edisp(iuout,' Not a selftest models file')
         ier=1
         return
       endif
@@ -1442,7 +1442,7 @@ C Open flila on unit iunita.
           OPEN (IUNITA,FILE=LFILA(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPASCI: problem opening file!',LFILA,'W')
+          call usrmsg('CMPASCI: problem opening file',LFILA,'W')
           same = .false.; icount = icount + 1
           return
         endif
@@ -1471,7 +1471,7 @@ C Open flilB on unit iunitB.
           OPEN (IUNITB,FILE=LFILB(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPASCI: problem opening file!',LFILB,'W')
+          call usrmsg('CMPASCI: problem opening file',LFILB,'W')
           same = .false.; icount = icount + 1
           return
         endif
@@ -1529,7 +1529,7 @@ C Read a line from each ASCII file.
 
 C End of file encountered, close the files and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','CMPASCI: end of file problem!','-')
+        CALL USRMSG(' ','CMPASCI: end of file problem','-')
       else
         continue
       endif
@@ -1574,7 +1574,7 @@ C Open flila on unit iunita.
           OPEN (IUNITA,FILE=LFILA(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPSUMRY: problem opening file!',LFILA,'W')
+          call usrmsg('CMPSUMRY: problem opening file',LFILA,'W')
           same = .false.
           icount = icount +1
           return
@@ -1605,7 +1605,7 @@ C Open flilB on unit iunitB.
           OPEN (IUNITB,FILE=LFILB(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPSUMRY: problem opening file!',LFILB,'W')
+          call usrmsg('CMPSUMRY: problem opening file',LFILB,'W')
           same = .false.
           icount = icount +1
           return
@@ -1714,7 +1714,7 @@ C        write(6,*) 'A comparison',VALA,unitA,B comparison',VALB,unitB
 
 C End of file encountered, close the files and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','CMPSUMRY: end of file problem!','-')
+        CALL USRMSG(' ','CMPSUMRY: end of file problem','-')
       else
         continue
       endif
@@ -1890,7 +1890,7 @@ C Open the exemplar models list file.
 C Read the header and see if '*EXEMPLARTEST'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'selftest header',IER)
       if(outstr(1:13).ne.'*EXEMPLARTEST')then
-        call edisp(iuout,' Not a exemplars models list file!')
+        call edisp(iuout,' Not a exemplars models list file')
         ier=1
         return
       endif
@@ -1923,7 +1923,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups!')
+          call edisp(iuout,' Too many groups')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -2095,7 +2095,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Exemplars 1st line',IER)
       if (outstr(1:13).ne.'*EXEMPLARTEST') then
-        call edisp(iuout,' Not an exemplars models list file!')
+        call edisp(iuout,' Not an exemplars models list file')
         ier=1
         return
       endif

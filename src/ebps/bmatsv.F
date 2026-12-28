@@ -408,8 +408,8 @@ C multiyear and warn user.
       if(bSHOCCed) then
         if ( bMY_sim_enabled ) then
           call edisp(iuout,
-     &   ' SHOCC does not currently support multi-year simulation!')
-          STOP 'bmatsv.F: Fatal Error!'
+     &   ' SHOCC does not currently support multi-year simulation')
+          STOP 'bmatsv.F: Fatal Error'
         endif
 
 C Load SHOCC project library and zone data and check if

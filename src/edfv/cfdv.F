@@ -633,7 +633,7 @@ C Then in mocfd.F we go into local version of MAKS3DF.
             call pauses(2)
           endif
         else
-          call usrmsg('CFD performance data file not defined!',
+          call usrmsg('CFD performance data file not defined',
      &      'aborting.','W')
         endif
       ELSE

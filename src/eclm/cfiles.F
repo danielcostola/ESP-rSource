@@ -961,7 +961,7 @@ C Check we have all the required metrics.
           helptopic='not_enough_metrics'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(
-     &      'Not enough parameters for a usable weather file!',
+     &      'Not enough parameters for a usable weather file',
      &      'Continue?',ok,nbhelp)
 
           helptopic='clm_import_param'
@@ -2750,7 +2750,7 @@ C If there is some data, but not all, ask the user.
         if (itotskycovok.lt.itotskycovtot) then
           rtmp=real(itotskycovok)/real(itotskycovtot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of total cloud cover data is available!'
+     &      'Only ',rtmp,'% of total cloud cover data is available'
           helptopic='missing_cld_data'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(outs,'Use it?',close,nbhelp)
@@ -2782,7 +2782,7 @@ C If there is some data, but not all, ask the user.
         if (iopqskycovok.lt.iopqskycovtot) then
           rtmp=real(iopqskycovok)/real(iopqskycovtot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of oqaque cloud cover data is available!'
+     &      'Only ',rtmp,'% of oqaque cloud cover data is available'
           call EASKOK(outs,'Use it?',close,nbhelp)
           if (close) then
             NCM=NCM+1
@@ -2812,7 +2812,7 @@ C If there is some data, but not all, ask the user.
         if (iambpaok.lt.iambpatot) then
           rtmp=real(iambpaok)/real(iambpatot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of atmospheric pressure data is available!'
+     &      'Only ',rtmp,'% of atmospheric pressure data is available'
           helptopic='missing_prs_data'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(outs,'Use it?',close,nbhelp)

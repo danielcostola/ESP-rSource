@@ -110,7 +110,7 @@ C any flux  absorptions within the contiguous TMC.
      &        ') should be a TMC'
             call edisp(iuout,outs)
             call edisp(iuout,
-     &         ' but is not! The simulation will be stopped.')
+     &         ' but is not. The simulation will be stopped.')
             close(ieout)
             CALL ERPFREE(ieout,ISTAT)
             call epwait
@@ -1133,7 +1133,7 @@ C Glazing in controlled state so switch to alternative property.
                   IGLZ(IWC)=I
                 else
                   write (33,*)
-     &               'Too many controlled windows! Ignoring surface ',I
+     &               'Too many controlled windows. Ignoring surface ',I
                 endif
 
               endif
@@ -2487,7 +2487,7 @@ C flux to opaque surfaces on an area/absorptivity ratio basis.
         write(outs,'(A,I3,A,I4,A,I3)')' Zone', ICOMP,' Day',IDYF,
      &                                '  Hour (future)',IHRF
         call edisp(iuout,outs)
-        write(outs,'(A,F6.1,A)')'WARNING! - Remaining diffuse (',
+        write(outs,'(A,F6.1,A)')'WARNING - Remaining diffuse (',
      &                RDIFR,' W/m^2) distributed on area/abs. basis'
         call edisp(iuout,outs)
       ENDIF
@@ -2803,7 +2803,7 @@ C Output time and solar position.
         call edisp(itu,outs)
       else
         write(outs,'(A,F4.0,A,F5.2,A)')
-     &   ' Day ',DAY,' Mean time ',HOUR,' Sun not up !'
+     &   ' Day ',DAY,' Mean time ',HOUR,' Sun not up'
         call edisp(itu,outs)
       endif
       RETURN
@@ -4053,7 +4053,7 @@ C error if cannot be found.
       IF (.NOT.FOUND) THEN
         DO WHILE(.NOT.FOUND)
           WRITE(OUTS,'(A,A,A)') 'PPGREF: Snow depth file ',SNFNAM,
-     &                        ' not found!'
+     &                        ' not found'
           helptopic='snow_depth_file'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(OUTS,'Respecify?',OK,nbhelp)

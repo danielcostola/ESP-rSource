@@ -841,7 +841,7 @@ C Check that we have results to visualise.
           if (.not.SIMOK) then
             helptopic='dfs_flow_vectors'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            call EASKMBOX('There are no results to visualise!',
+            call EASKMBOX('There are no results to visualise',
      &        'Options:','Return to main menu',
      &        'Provide vectors file','Provide library file',
      &        ' ',' ',' ',' ',' ',IW,nbhelp)

@@ -497,7 +497,7 @@ C database gets its name corrupted requiring a re-scan).
 
 C Could not find Constructions db at this time, report to user.
           write(outs248,'(3a)') 'Constructions db ',
-     &       LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &       LFMUL(1:lnblnk(LFMUL)),' not found'
           call edisp248(iuout,outs248,100)
           call edisp(iuout,' ')
         endif
@@ -778,12 +778,12 @@ C when the model was initially created.
           if(XST)then
             CALL LISTAS(IUNIT,lmodellog,IER)
             IF(IER.ne.0)THEN
-              CALL EASKOK('Problem reading log file!',
+              CALL EASKOK('Problem reading log file',
      &                   'Retry?',OK,nbhelp)
               IF(OK)GOTO 54
             ENDIF
           else
-            CALL EASKOK('Problem opening log file!',
+            CALL EASKOK('Problem opening log file',
      &                 'Retry?',OK,nbhelp)
             IF(OK)GOTO 54
           endif
@@ -2637,7 +2637,7 @@ C duplicates are found.
             continue
           else
             write(outs,'(3a)') 'Surface ',SN(1:lnblnk(SN)),
-     &        ' has a duplicate name. Names must be unique!'
+     &        ' has a duplicate name. Names must be unique'
             call edisp(itu,outs)
           endif
  111    continue
@@ -3816,7 +3816,7 @@ C if the zones are fully attributed.
             Ufall = Ufleft * Ufright
             foundRextra = (1.0/Ufall) - (1.0/foundUv)
             write(outs,'(a,f6.3,a,f6.3,a,f6.3,a,f6.3,a,f6.3,a,f6.3)')
-     &        ' CIBSE ground beta!',betaprime,' dt',deltathick,
+     &        ' CIBSE ground beta',betaprime,' dt',deltathick,
      &        ' Ufleft',Ufleft,' Ufright',Ufright,' Uf',Ufall,
      &        ' R extra @ virtual layer',foundRextra
             call edisp(itu,outs)
@@ -4108,7 +4108,7 @@ C igupgrade was set to 2 in preferences also force an upgrade.
         call gethelptext(helpinsub,helptopic,nbhelp)
 
         call easkok(
-     &    'Model uses an out-of-date format for geometry files!',
+     &    'Model uses an out-of-date format for geometry files',
      &    'Update to latest format?',ok,
      &     nbhelp)
         if(ok)then
@@ -4582,7 +4582,7 @@ C Check to see if version of configuration file requires updating.
       if(icfgv.le.4)then
         helptopic='model_upgrade_v3'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        call easkok('Configuration file has out-of-date format!',
+        call easkok('Configuration file has out-of-date format',
      &     'Update to latest format?',ok,nbhelp)
         if(ok)then
 

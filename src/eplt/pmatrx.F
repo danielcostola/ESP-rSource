@@ -1842,7 +1842,7 @@ C Or solve {SSV} from matrix equation {ACOEFS} {SSV} = {RHS}
       ELSEIF(IPMSLV.EQ.3) THEN
          CALL JSOLVS(ACOEFS,NPNOD,MPNODE,SSV,RHS)
       else
-         STOP ' MZPMSV: unresolvable error !'
+         STOP ' MZPMSV: unresolvable error'
       END IF
 
 C Relocate matrix solution vector results in CSVF arrays
@@ -2111,7 +2111,7 @@ C NB LUDCMS is the single precision version of LUDCMP
       PARAMETER (NMAX=100)
       DIMENSION VV(NMAX)
 
-      IF(N.GT.NMAX) STOP ' LUDCMS: local array VV too small !'
+      IF(N.GT.NMAX) STOP ' LUDCMS: local array VV too small'
 
       D=1.0
 
@@ -2121,7 +2121,7 @@ C Loop over rows to get implicit scaling information
         DO J=1,N
           IF(ABS(A(I,J)).GT.AAMAX) AAMAX=ABS(A(I,J))
         ENDDO
-        IF(AAMAX.EQ.0.0) STOP ' LUDCMS: Singular matrix !'
+        IF(AAMAX.EQ.0.0) STOP ' LUDCMS: Singular matrix'
         VV(I)=1.0/AAMAX
    12 CONTINUE
 

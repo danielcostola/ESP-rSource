@@ -265,7 +265,7 @@ C position parameters may be on next line.
 
 C Check that ground ambient read.
       if (IGA.eq.0) then
-        call edisp(iuout,'Could not recover ground ambient value !')
+        call edisp(iuout,'Could not recover ground ambient value')
         call edisp(iuout,'Assuming value of 0.20')
         ga=0.2
       endif
@@ -455,9 +455,9 @@ C the ending characters of the file.
           if (tsc(1:2).eq.'  ') then
             if (RVB.ne.'s') then
               if (indxscn.eq.1) then
-                call edisp(iuout,'Sky file undefined!')
+                call edisp(iuout,'Sky file undefined')
               elseif (indxscn.eq.2) then
-                call edisp(iuout,'Glazing file undefined! ')
+                call edisp(iuout,'Glazing file undefined ')
               endif
             endif
           else
@@ -927,7 +927,7 @@ C << needs to be fixed to hold additional (say 10) scene files >>
       return
 
  102  CALL ERPFREE(ITA3,ISTAT)
-      call edisp(iuout,'Problem scanning the scene!')
+      call edisp(iuout,'Problem scanning the scene')
       ier=-1
       return
 

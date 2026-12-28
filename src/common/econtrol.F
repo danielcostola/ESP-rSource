@@ -785,7 +785,7 @@ C line and more likely NCOMP items.
             IF(KK.EQ.1)THEN
               call eclose(TBCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(TBCPS(II,JJ,KK-1).GE.TBCPS(II,JJ,KK))THEN
@@ -1111,7 +1111,7 @@ C ..........the controller's intialization has been done.
             IF(KK.EQ.1)THEN
               call eclose(TBCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tpcps(ii,jj,kk-1).GE.tpcps(ii,jj,kk))THEN
@@ -1428,7 +1428,7 @@ C Get date strings. For this test assume some values.
             IF(KK.EQ.1)THEN
               call eclose(TFCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tfcps(ii,jj,kk-1).GE.tfcps(ii,jj,kk))THEN
@@ -1685,7 +1685,7 @@ C Write out string describing the controller type.
             IF(KK.EQ.1)THEN
               call eclose(TECPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tecps(ii,jj,kk-1).GE.tecps(ii,jj,kk))THEN
@@ -1865,7 +1865,7 @@ C Reporting:
             IF(KK.EQ.1)THEN
               call eclose(TGCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tgcps(ii,jj,kk-1).GE.tgcps(ii,jj,kk))THEN
@@ -2087,7 +2087,7 @@ C Controller types for optical controls: tmc (0), bidirectional (1)
             IF(KK.EQ.1)THEN
               call eclose(TOCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(TOCPS(II,JJ,KK-1).GE.TOCPS(II,JJ,KK))THEN
@@ -2316,7 +2316,7 @@ C Reporting:
             IF(KK.EQ.1)THEN
               call eclose(CFCctlperiodstart(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0','W')
                 GOTO 2000
               ENDIF
             ELSEIF(CFCctlperiodstart(II,JJ,KK-1).GE.
@@ -2516,7 +2516,7 @@ C Low level I/O error. Close file before exiting.
 
 C Issue with the zone - loop links.
  109  continue
-      write(outs,'(2a)') 'Warning reading zone - control loop links! ',
+      write(outs,'(2a)') 'Warning reading zone - control loop links ',
      &  'Number of zones & control links differ.'
       call edisp(iuout,outs)
       ier=1
@@ -5604,7 +5604,7 @@ C               endif
    99 call edisp(iuout,' ')
       call edisp(iuout,'TSCDTA: Fatal error - time rewind')
       call edisp(iuout,'control specified more than once in')
-      call edisp(iuout,'System Control file!')
+      call edisp(iuout,'System Control file')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call pauses(3)   ! pause for 3 seconds then abort program.

@@ -149,7 +149,7 @@ C Test for illegal menu pick.
 C Network flow graphic output. Find and open the network flow description.
         if(iairn.eq.0)then
          call edisp(IUOUT,' ')
-         call edisp(iuout,'No network flow associated with model!')
+         call edisp(iuout,'No network flow associated with model')
          goto 2
         endif
         if(MMOD.LT.8.and.MMOD.ne.-6)then

@@ -265,7 +265,7 @@ C The simulator created record width is larger so close and reopen.
 C If the record widths still do not match then give up.
             write(outs,'(a,i3,a)') 
      &        'Unable to open library (record width',nreclx,
-     &        'to large). Stopping!'
+     &        'to large). Stopping'
             call usrmsg(outs,LTMP,'W')
             call to_session(outs)
             close(ieout)
@@ -303,11 +303,11 @@ C Establish if this database contains result-sets.
       IREC=1
       READ(IUNIT,REC=IREC,IOSTAT=ios,ERR=7)NSIM,nzrl,izver,IMET
       IF(NSIM.EQ.0)then
-        call easkmbox('Library is incomplete or corrupt!',
+        call easkmbox('Library is incomplete or corrupt',
      &    'Options:','continue','cancel',
      &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.2)then
-          call to_session('Library is incomplete or corrupt!')
+          call to_session('Library is incomplete or corrupt')
           close(ieout)
           CALL ERPFREE(ieout,ISTAT)
           CALL EPAGEND
@@ -318,11 +318,11 @@ C Establish if this database contains result-sets.
       elseif(NSIM.gt.MNRS) then
         helptopic='reslib_nb_sets_dialog'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        call easkmbox('Library has >30 result sets!',
+        call easkmbox('Library has >30 result sets',
      &    'Options:','continue',
      &    'cancel',' ',' ',' ',' ',' ',' ',IW,nbhelp)
         if(IW.eq.2)then
-          call to_session('Library has >30 result sets!')
+          call to_session('Library has >30 result sets')
           close(ieout)
           CALL ERPFREE(ieout,ISTAT)
           CALL EPAGEND
@@ -381,9 +381,9 @@ C Note: flow results are opened at call to mfoutp.
 
 C Error messages.
    13 if(IOS.eq.2)then
-        CALL USRMSG('No permission to read library header!',' ','W')
+        CALL USRMSG('No permission to read library header',' ','W')
       else
-        CALL USRMSG('File read error in library header!',' ','W')
+        CALL USRMSG('File read error in library header',' ','W')
       endif
       RETURN
       END
@@ -1754,7 +1754,7 @@ C carry on using the materials common blocks for subsequent access.
         goto 1000
       elseif(ier.eq.-1)then
         write(outs,'(3a)') ' Materials db ',
-     &    LFMAT(1:lnblnk(LFMAT)),' not found!'
+     &    LFMAT(1:lnblnk(LFMAT)),' not found'
         call edisp248(iuout,outs,100)
         call edisp(iuout,' ')
         MATDBOK=.FALSE.
@@ -1793,7 +1793,7 @@ C Check for ascii versions of the materials database.
             MATDBOK=.TRUE.
           else
             call usrmsg(
-     &        'No readable Materials database was found!',
+     &        'No readable Materials database was found',
      &        ' ','W')
             MATDBOK=.FALSE.
           endif
@@ -1847,7 +1847,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found'
         call edisp248(iuout,outs,100)
         call edisp(iuout,' ')
         MLDBOK=.FALSE.
@@ -1858,7 +1858,7 @@ C Open Ooptical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it','W')
         OPTKOK=.FALSE.
       else
         OPTKOK=.TRUE.

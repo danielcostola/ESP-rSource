@@ -71,7 +71,7 @@ c the sum is equal to one.
           ixxx=(i-fstsur+1)
           write(outs,22)ixxx
 22        format(' Surface number',i3,' of cube cannot SEE other',
-     &           ' Surfaces. TMRT incorrect !!')
+     &           ' Surfaces. TMRT incorrect')
           call edisp(iuout,outs)
           temperr=.true.
         endif

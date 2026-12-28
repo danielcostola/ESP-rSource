@@ -1332,7 +1332,7 @@ C Ground geometry.
       LOGICAL ISTOK,CLOSE
 
       if(ITDSP.le.5.and.nzg.lt.1)then
-        CALL USRMSG(' ',' No zones to bounds check! ','W')
+        CALL USRMSG(' ',' No zones to bounds check ','W')
         IER=1
         RETURN
       ENDIF

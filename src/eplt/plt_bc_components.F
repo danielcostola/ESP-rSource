@@ -133,7 +133,7 @@ C........Error message
 
          call edisp( iuout, cContext )
          call edisp( iuout, cMsg )
-         stop 'Fatal error!'
+         stop 'Fatal error'
 
       endif
 
@@ -428,7 +428,7 @@ C----------------------------------------------------------------------
          call edisp( iuout, cMsg(1) )
          call edisp( iuout, cMsg(2) )
          
-         stop 'Fatal error!'
+         stop 'Fatal error'
 
 
       endif 

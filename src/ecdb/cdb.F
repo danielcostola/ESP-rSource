@@ -303,7 +303,7 @@ C Read the full database into memory.
           CDBOPEN=.FALSE.
           helptopic='component_db_location'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem reading file!','Retry?',OK,nbhelp)
+          CALL EASKOK('Problem reading file','Retry?',OK,nbhelp)
           if(OK) THEN
             GOTO 100
           endif
@@ -317,7 +317,7 @@ C File doesn't exist.
         OK=.false.
         helptopic='component_db_missing'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('File not found!.','Retry?',OK,5)
+        CALL EASKOK('File not found.','Retry?',OK,5)
         IF(OK) GOTO 100
       ENDIF
 

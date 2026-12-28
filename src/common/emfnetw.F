@@ -255,18 +255,18 @@ C Start by checking if current node does not already exist.
 
 C Check node type
       IF(NDTYP(INOD).EQ.3.AND.NDFLD(INOD).NE.1)then
-        call edisp(iuout,' Cannot have water at this node!')
+        call edisp(iuout,' Cannot have water at this node')
         GOTO 999
       endif
 
 C Check node temperature index and/or temperature
       IF(ITND(INOD).LT.0.OR.ITND(INOD).GT.NNOD)then
-        call edisp(iuout,' Node temperature linked node doesn`t exist!')
+        call edisp(iuout,' Node temperature linked node doesn`t exist')
         GOTO 999
       endif
       IF(ITND(INOD).GT.0) THEN
         IF(TNOD(INOD).LT.-100..OR.TNOD(INOD).GT.1000.)then
-          call edisp(iuout,' Node temperature out of range!')
+          call edisp(iuout,' Node temperature out of range')
           GOTO 999
         endif
       END IF
@@ -274,7 +274,7 @@ C Check node temperature index and/or temperature
 C Check boundary node supplementary data items.
       if(NDTYP(INOD).eq.3)then
         IF(SUPNOD(INOD,2).LT.0..OR.SUPNOD(INOD,2).GT.360.)then
-          call edisp(iuout,' Orientation out of range!')
+          call edisp(iuout,' Orientation out of range')
           GOTO 999
         endif
       endif
@@ -314,7 +314,7 @@ C If not successful this is probably an early version mfs-file
         IF(IER.NE.0) THEN
           CALL EDISP(iuout,' ')
           CALL EDISP(iuout,
-     &    ' Probably an early version mass flow network file! ')
+     &    ' Probably an early version mass flow network file ')
           CALL EDISP(iuout,
      &    ' Number of connection level supplementary data items set to')
           CALL EDISP(iuout,
@@ -340,7 +340,7 @@ C Check component data, beginning with possible duplication.
       I=0
    32 I=I+1
       IF(I.GT.1.AND.CMNAM(I).EQ.CMNAM(ICMP))then
-        write(outs,'(a,i4,2a,i4,a)') 'Duplicate components! ',
+        write(outs,'(a,i4,2a,i4,a)') 'Duplicate components ',
      &    I,CMNAM(I),' & ',ICMP,CMNAM(ICMP)
         call edisp(iuout,outs)
         GOTO 999
@@ -352,7 +352,7 @@ C Check if this is a valid component type.
    33 IC=IC+1
       IF(ITPCMP(ICMP).EQ.IVALCM(IC)) GOTO 34
       IF(IC.LE.MCMV) GOTO 33
-      call edisp(iuout,' Invalid component type!')
+      call edisp(iuout,' Invalid component type')
       IF(ITPCMP(ICMP).EQ.450) GOTO 34
       GOTO 999
 
@@ -429,33 +429,33 @@ C Start by checking if current connection has valid nodes numbers.
       ICNN=0
    51 ICNN=ICNN+1
       IF(NODPS(ICNN).EQ.NODNE(ICNN))then
-        call edisp(iuout,' Connection cannot be to same node!')
+        call edisp(iuout,' Connection cannot be to same node')
         GOTO 999
       endif
       IF(NODPS(ICNN).LT.1.OR.NODPS(ICNN).GT.NNOD)then
-        call edisp(iuout,' First node in connection not known!')
+        call edisp(iuout,' First node in connection not known')
         GOTO 999
       endif
       IF(NODNE(ICNN).LT.1.OR.NODNE(ICNN).GT.NNOD)then
-        call edisp(iuout,' 2nd node in connection not known!')
+        call edisp(iuout,' 2nd node in connection not known')
         GOTO 999
       endif
 
 C Check if both nodes have identical fluid type.
       IF(NDFLD(NODPS(ICNN)).NE.NDFLD(NODNE(ICNN)))then
-        call edisp(iuout,' Cannot mix fluid types!')
+        call edisp(iuout,' Cannot mix fluid types')
         GOTO 999
       endif
 
 C Check if linking flow component is a known component.
       IF(ITPCON(ICNN).LT.1.OR.ITPCON(ICNN).GT.NCMP)then
-        call edisp(iuout,' Linking component unknown type!')
+        call edisp(iuout,' Linking component unknown type')
         GOTO 999
       endif
 
 C Check if fluid type identical to fluid type of node on 'one' side.
       IF(NDFLD(NODPS(ICNN)).NE.INT(SUPCMP(ITPCON(ICNN),1)))then
-        call edisp(iuout,' Linking component different fluid!')
+        call edisp(iuout,' Linking component different fluid')
         GOTO 999
       endif
       IF(ICNN.LT.NCNN) GOTO 51
@@ -514,7 +514,7 @@ C      write(6,*)  MAXITF,FERREL,FERMFL,PMAX,STEFFR,MFTRAC
 
 C Error trap on read error
   999 IER=1
-      CALL EDISP(iuout,'EMFREAD: error reading mass flow network file!')
+      CALL EDISP(iuout,'EMFREAD: error reading mass flow network file')
       WRITE(OUTS,9991) INOD,ICMP,ICNN
  9991 FORMAT(' in node:',I3,' component:',I3,' and connection:',I3)
       CALL EDISP(iuout,OUTS)
@@ -626,7 +626,7 @@ C Open the file with user defined or existing filename
         IF(LFIL(1:3).NE.'   '.AND.LFIL(1:3).NE.'UNK') THEN
           LAPROB=LFIL
         ELSE
-          CALL EASKOK('Illegal filename!','Retry?',OK,nbhelp)
+          CALL EASKOK('Illegal filename','Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 2
           ELSE
@@ -640,7 +640,7 @@ C Check file existence.
 C          WRITE(OUTS,'(3A)')'Reading 3D flow network.',
 C     &      LAPROB(1:LNBLNK(LAPROB)),'.'
         ELSE
-          CALL EDISP(IUOUT,'3D flow network filename was blank!')
+          CALL EDISP(IUOUT,'3D flow network filename was blank')
           CALL EDISP(IUOUT,'Network not defined.')
           RETURN
         ENDIF
@@ -899,18 +899,18 @@ C Start by checking if current node does not already exist.
 
 C Check node type
       IF(NDTYP(INOD).EQ.3.AND.NDFLD(INOD).NE.1)then
-        call edisp(iuout,' Cannot have water at this node!')
+        call edisp(iuout,' Cannot have water at this node')
         GOTO 999
       endif
 
 C Check node temperature index and/or temperature
       if(ITND(INOD).LT.0.OR.ITND(INOD).GT.NNOD)then
-        call edisp(iuout,'Node temperature linked node doesn`t exist!')
+        call edisp(iuout,'Node temperature linked node doesn`t exist')
         GOTO 999
       endif
       if(ITND(INOD).GT.0) then
         IF(TNOD(INOD).LT.-100..OR.TNOD(INOD).GT.1000.)then
-          call edisp(iuout,' Node temperature out of range!')
+          call edisp(iuout,' Node temperature out of range')
           GOTO 999
         endif
       endif
@@ -918,7 +918,7 @@ C Check node temperature index and/or temperature
 C Check boundary node supplementary data items.
       if(NDTYP(INOD).eq.3)then
         IF(SUPNOD(INOD,2).LT.0..OR.SUPNOD(INOD,2).GT.360.)then
-          call edisp(iuout,' Orientation out of range!')
+          call edisp(iuout,' Orientation out of range')
           GOTO 999
         endif
       endif
@@ -929,7 +929,7 @@ C Check component data, beginning with possible duplication.
       I=0
    32 I=I+1
       IF(I.GT.1.AND.CMNAM(I).EQ.CMNAM(ICMP))then
-        call edisp(iuout,' Duplicate component!')
+        call edisp(iuout,' Duplicate component')
         GOTO 999
       endif
       IF(I.LT.ICMP-1) GOTO 32
@@ -939,7 +939,7 @@ C Check if this is a valid component type.
    33 IC=IC+1
       IF(ITPCMP(ICMP).EQ.IVALCM(IC)) GOTO 34
       IF(IC.LE.MCMV) GOTO 33
-      call edisp(iuout,' Invalid component type!')
+      call edisp(iuout,' Invalid component type')
       IF(ITPCMP(ICMP).EQ.450) GOTO 34
       GOTO 999
 
@@ -953,33 +953,33 @@ C Start by checking if current connection has valid nodes numbers.
       ICNN=0
    51 ICNN=ICNN+1
       IF(NODPS(ICNN).EQ.NODNE(ICNN))then
-        call edisp(iuout,' Connection cannot be to same node!')
+        call edisp(iuout,' Connection cannot be to same node')
         GOTO 999
       endif
       IF(NODPS(ICNN).LT.1.OR.NODPS(ICNN).GT.NNOD)then
-        call edisp(iuout,' First node in connection not known!')
+        call edisp(iuout,' First node in connection not known')
         GOTO 999
       endif
       IF(NODNE(ICNN).LT.1.OR.NODNE(ICNN).GT.NNOD)then
-        call edisp(iuout,' 2nd node in connection not known!')
+        call edisp(iuout,' 2nd node in connection not known')
         GOTO 999
       endif
 
 C Check if both nodes have identical fluid type.
       IF(NDFLD(NODPS(ICNN)).NE.NDFLD(NODNE(ICNN)))then
-        call edisp(iuout,' Cannot mix fluid types!')
+        call edisp(iuout,' Cannot mix fluid types')
         GOTO 999
       endif
 
 C Check if linking flow component is a known component.
       IF(ITPCON(ICNN).LT.1.OR.ITPCON(ICNN).GT.NCMP)then
-        call edisp(iuout,' Linking component unknown type!')
+        call edisp(iuout,' Linking component unknown type')
         GOTO 999
       endif
 
 C Check if fluid type identical to fluid type of node on 'one' side.
       IF(NDFLD(NODPS(ICNN)).NE.INT(SUPCMP(ITPCON(ICNN),1)))then
-        call edisp(iuout,' Linking component different fluid!')
+        call edisp(iuout,' Linking component different fluid')
         GOTO 999
       endif
       IF(ICNN.LT.NCNN) GOTO 51
@@ -1042,7 +1042,7 @@ C      write(6,*)  MAXITF,FERREL,FERMFL,PMAX,STEFFR,MFTRAC
 
 C Error trap on read error
   999 IER=1
-      CALL EDISP(iuout,'EMF3DREAD: error reading mass flow file!')
+      CALL EDISP(iuout,'EMF3DREAD: error reading mass flow file')
       WRITE(OUTS,9991) INOD,ICMP,ICNN
  9991 FORMAT(' in node:',I3,' component:',I3,' and connection:',I3)
       CALL EDISP(iuout,OUTS)
@@ -1123,7 +1123,7 @@ C or closing-setpoint.
         if(SUPCMP(ICMP,4).LT.0.)
      &    call MFERR(ICMP,' Negative flow/dp setpnt not allowed.',IER)
         if((SUPCMP(ICMP,5).LT.0.).or.(SUPCMP(ICMP,5).GT.1.))
-     &    call MFERR(ICMP,' Switch 0 or 1!',IER)
+     &    call MFERR(ICMP,' Switch 0 or 1',IER)
 
       ELSE IF(ITPCMP(ICMP).EQ. 15) THEN
 
@@ -1326,7 +1326,7 @@ C Type 220 flow conduit ending in 3-leg junction.
         if(SUPCMP(ICMP,5).LT.0..OR.SUPCMP(ICMP,5).GE.SUPCMP(ICMP,2)/2.)
      &    call MFERR(ICMP,' Roughness factor out of range.',IER)
         if(SUPCMP(ICMP,7).LE.0.)
-     &    call MFERR(ICMP,' Negative X-sect area of junct common!',IER)
+     &    call MFERR(ICMP,' Negative X-sect area of junct common',IER)
       ELSE IF(ITPCMP(ICMP).EQ.230) THEN
 
 C Type 230 flow conduit starting in a diverging 3-leg junction.
@@ -1346,7 +1346,7 @@ C Type 230 flow conduit starting in a diverging 3-leg junction.
         if(SUPCMP(ICMP,5).LT.0..OR.SUPCMP(ICMP,5).GE.SUPCMP(ICMP,2)/2.)
      &    call MFERR(ICMP,' Roughness factor out of range.',IER)
         if(SUPCMP(ICMP,7).LE.0.)
-     &    call MFERR(ICMP,' Negative X-sect area of junct common!',IER)
+     &    call MFERR(ICMP,' Negative X-sect area of junct common',IER)
       ELSE IF(ITPCMP(ICMP).EQ.240) THEN
 
 C Type 240 flow conduit ending in a converging 4-leg junction.
@@ -1366,7 +1366,7 @@ C Type 240 flow conduit ending in a converging 4-leg junction.
         if(SUPCMP(ICMP,5).LT.0..OR.SUPCMP(ICMP,5).GE.SUPCMP(ICMP,2)/2.)
      &    call MFERR(ICMP,' Roughness factor out of range.',IER)
         if(SUPCMP(ICMP,7).LE.0.)
-     &    call MFERR(ICMP,' Negative X-sect area of junct common!',IER)
+     &    call MFERR(ICMP,' Negative X-sect area of junct common',IER)
       ELSE IF(ITPCMP(ICMP).EQ.250) THEN
 
 C Type 250 flow conduit starting in a converging 4-leg junction.
@@ -1386,7 +1386,7 @@ C Type 250 flow conduit starting in a converging 4-leg junction.
         if(SUPCMP(ICMP,5).LT.0..OR.SUPCMP(ICMP,5).GE.SUPCMP(ICMP,2)/2.)
      &    call MFERR(ICMP,' Roughness factor out of range.',IER)
         if(SUPCMP(ICMP,7).LE.0.)
-     &    call MFERR(ICMP,' Negative X-sect area of junct common!',IER)
+     &    call MFERR(ICMP,' Negative X-sect area of junct common',IER)
       ELSE IF(ITPCMP(ICMP).EQ.310) THEN
 
 C Type 310 general flow inducer.
@@ -1495,7 +1495,7 @@ C Type 500 multi configuration controller
 
 C Error trap on read error
   999 IER=1
-      CALL EDISP(iuout,'component check: error in network file!')
+      CALL EDISP(iuout,'component check: error in network file')
       WRITE(OUTS,9991) ICMP
  9991 FORMAT(' in component:',I3)
       CALL EDISP(iuout,OUTS)
@@ -2016,7 +2016,7 @@ C with the message msg if in verbose mode (ivbs=1).
       NODRI=NDNEG(1:12)
       CMPNM=CMPID(1:12)
       IF(NODLE.EQ.NODRI)then
-        call edisp(iuout,' Connection cannot be to same node!')
+        call edisp(iuout,' Connection cannot be to same node')
         return
       endif
       DO 10 ICNN=1,NCNN
@@ -2162,10 +2162,10 @@ C If simulation preferences were defined write tag:data at end of the file.
 C Error trap on write error
   999 if(IOS.eq.2)then
         CALL USRMSG(' ',
-     &  ' MFWRIT: no permission to write fluid flow file!','W')
+     &  ' MFWRIT: no permission to write fluid flow file','W')
       else
         CALL USRMSG(' ',
-     &  ' MFWRIT: error writing fluid flow file!','W')
+     &  ' MFWRIT: error writing fluid flow file','W')
       endif
       GOTO 100
 
@@ -2456,10 +2456,10 @@ C If simulation preferences were defined write tag:data at end of the file.
 C Error trap on write error
   999 if(IOS.eq.2)then
         CALL USRMSG(' ',
-     &  ' MFWRIT: no permission to write 3D fluid flow file!','W')
+     &  ' MFWRIT: no permission to write 3D fluid flow file','W')
       else
         CALL USRMSG(' ',
-     &  ' MFWRIT: error writing 3D fluid flow file!','W')
+     &  ' MFWRIT: error writing 3D fluid flow file','W')
       endif
       GOTO 100
 

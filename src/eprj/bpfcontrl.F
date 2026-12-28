@@ -736,7 +736,7 @@ C Local variable ireturn is non-zero to signal user wants to exit.
         IRETURN=0
         if(icfoc.eq.0)then
           if(.NOT.LINKED)then
-            CALL EASKOK('Control functions not associated with zones!',
+            CALL EASKOK('Control functions not associated with zones',
      &           'Exit anyway?',OK,nbhelp)
             IF(OK)then
               IRETURN=1
@@ -5445,7 +5445,7 @@ C Exit without a selection keeps the current one (accept current).
             isn4=IFSN(II,4)
           endif
         ELSEIF(.NOT.SELECT)then
-          call usrmsg(errmsg,'Please select a menu option!','W')
+          call usrmsg(errmsg,'Please select a menu option','W')
           IVERT=-2
           goto 92
         endif
@@ -6235,7 +6235,7 @@ C Exit without a selection keeps the current one (accept current).
             ian1=IFAN(II,1); ian2=IFAN(II,2); ian3=IFAN(II,3)
           endif
         ELSEIF(.NOT.SELECT)then
-          call usrmsg(errmsg,' Please select a menu option!','W')
+          call usrmsg(errmsg,' Please select a menu option','W')
           IVERT=-2
           goto 92
         endif
@@ -6524,7 +6524,7 @@ C At a flow component.
         call edisp(iuout,'component that is controlled on a sensed')
         call edisp(iuout,'condition at another node you will be asked')
         call edisp(iuout,'to nominate the node(s). ')
-        call edisp(iuout,'A node must be specified for each instance!')
+        call edisp(iuout,'A node must be specified for each instance')
         ian3=0
 
 C Loop through each of the connections and test for a matching
@@ -6900,7 +6900,7 @@ C Within the header so skip request.
       ELSEIF(IVERT.EQ.MVERT)THEN
         if(icfoc.eq.6)modval=.true.   !always save for complex fen. data
         if(modval)then
-          CALL EASKOK('Control period data has changed!',
+          CALL EASKOK('Control period data has changed',
      &          'Accept changes?',OK,nctlhelp)
           if(ok)then
             tcps=tcpst
@@ -6909,7 +6909,7 @@ C Within the header so skip request.
   13        continue
             call extrctl(icfoc,icloop,iday,iper)
             call edisp(iuout,
-     &        'Data accepted (but not yet saved to file)!')
+     &        'Data accepted (but not yet saved to file)')
             modval=.false.
           endif
         endif
@@ -7522,22 +7522,22 @@ C User altered the cooling capacity so check to see if cooling setpoint needs re
 C Warn user if stage capacities do not increment.
             cmlocal(1)=12.0
             if(cmlocal(5).lt.cmlocal(4))then
-              call edisp(iuout,'Heating stage 3 less than stage 2!')
+              call edisp(iuout,'Heating stage 3 less than stage 2')
             endif
             if(cmlocal(4).lt.cmlocal(3))then
-              call edisp(iuout,'Heating stage 2 less than stage 1!')
+              call edisp(iuout,'Heating stage 2 less than stage 1')
             endif
             if(cmlocal(3).lt.cmlocal(2))then
-              call edisp(iuout,'Heating stage 1 less than base!')
+              call edisp(iuout,'Heating stage 1 less than base')
             endif
             if(cmlocal(9).lt.cmlocal(8))then
-              call edisp(iuout,'Cooling stage 3 less than stage 2!')
+              call edisp(iuout,'Cooling stage 3 less than stage 2')
             endif
             if(cmlocal(8).lt.cmlocal(7))then
-              call edisp(iuout,'Cooling stage 2 less than stage 1!')
+              call edisp(iuout,'Cooling stage 2 less than stage 1')
             endif
             if(cmlocal(7).lt.cmlocal(6))then
-              call edisp(iuout,'Cooling stage 1 less than base!')
+              call edisp(iuout,'Cooling stage 1 less than base')
             endif
  
 C If no cooling capacity then set cooling set point to 100C.
@@ -7616,11 +7616,11 @@ C For master-slave ensure that sensor of this control is non-zero and that
 C it points to the same zone as is used by the master controller.
             imasctlindex= int(cmlocal(2))
             if(imasctlindex.eq.0)then
-              call usrmsg('You must select a master control loop!',
+              call usrmsg('You must select a master control loop',
      &          ' ','W')
             elseif(imasctlindex.gt.ncf)then
               call usrmsg('You must select a existing master',
-     &          'control loop!','W')
+     &          'control loop','W')
             endif
             if(ibsn(icloop,1).gt.0.and.imasctlindex.gt.0)then
               if(ibsn(icloop,1).eq.ibsn(imasctlindex,1))then
@@ -7628,18 +7628,18 @@ C it points to the same zone as is used by the master controller.
               else
                 call usrmsg(
      &           'Slave sensor must sense the same zone as the',
-     &           'master control loop!','W')
+     &           'master control loop','W')
               endif
             else
               call usrmsg(
      &          'Slave sensor must sense the same zone as the',
-     &          'master control loop!','W')
+     &          'master control loop','W')
             endif
             if(iban(icloop,1).gt.0)then
               modval=.true.
             else
               call usrmsg(
-     &          'Slave actuator must be in the slave zone!',
+     &          'Slave actuator must be in the slave zone',
      &          ' ','W')
             endif
           elseif(iclaw.eq.22)then

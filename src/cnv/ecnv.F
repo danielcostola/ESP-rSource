@@ -3821,7 +3821,7 @@ C Check existance of this file (should not overwrite an existing file).
         elseif(act(1:2).eq.'sw')then
           OK=.true.
         elseif(act(1:1).eq.'i')then
-          call easkok('An existing configuration has this name!',
+          call easkok('An existing configuration has this name',
      &                'Overwrite?',OK,nbhelp)
         endif
         if(.not.OK)goto 289
@@ -4168,7 +4168,7 @@ C information.
       if(XST)then
         CALL LISTAS(IUNIT,lmodellog,IER)
         IF(IER.ne.0)THEN
-          CALL EASKOK('Problem detected with log file!',
+          CALL EASKOK('Problem detected with log file',
      &                'Try again?',OK,nbhelp)
           IF(OK)GOTO 53
         ENDIF
@@ -4484,7 +4484,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs248,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found'
         call edisp248(iuout,outs248,100)
         call edisp(iuout,' ')
         MLDBOK=.FALSE.
@@ -4495,7 +4495,7 @@ C Open Ooptical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it','W')
         OPTKOK=.FALSE.
       else
         OPTKOK=.TRUE.

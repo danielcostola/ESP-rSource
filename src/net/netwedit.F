@@ -512,7 +512,7 @@ C attribute so check and update the Z value of the icon to match it.
               if(.NOT.close)then
                 XYZICON(ICN,3)=VAL
                 call edisp(iuout,
-     &  'Updating icon height (please double check connection data!).')
+     &  'Updating icon height (please double check connection data).')
               endif
             endif
 
@@ -923,7 +923,7 @@ C << not yet done >>
         if(.NOT.close)then
           XYZICON(ICN,3)=AVAL(4)
           call edisp(iuout,
-     &  'Updating icon height (please double check connection data!).')
+     &  'Updating icon height (please double check connection data).')
 
 C Report associated connections and update their delta heights.
           do 515 J=1,NICNN
@@ -1037,7 +1037,7 @@ C If height has changed then look for connection data to update.
         if(.NOT.close)then
           XYZICON(ICN,3)=AVAL(4)
           call edisp(iuout,
-     &  'Updating icon height (please double check connection data!).')
+     &  'Updating icon height (please double check connection data).')
 
 C Report associated connections and update their delta heights.
           do 515 J=1,NICNN
@@ -1195,7 +1195,7 @@ C if they match then scan for a matching domain (which will
 C indicate attributes of this connection which can be edited).
       call getutokens(NWICNHIS(ICNE(J)),':',IW,WORDSE)
       if(WORDSS(1)(1:4).ne.WORDSE(1)(1:4))then
-        call edisp(iuout,'WARNING: start and end fluids do not match!')
+        call edisp(iuout,'WARNING: start and end fluids do not match')
       endif
 
 C Clear the menu structures.
@@ -2252,7 +2252,7 @@ C indicate attributes of this connection which can be edited).
           call getutokens(NWICNHIS(ICNE(J)),':',IW,WORDSE)
           if(WORDSS(1)(1:4).ne.WORDSE(1)(1:4))then
             call edisp(iuout,
-     &        'WARNING: start and end fluids do not match!')
+     &        'WARNING: start and end fluids do not match')
           endif
 
 C Clear the menu structures.

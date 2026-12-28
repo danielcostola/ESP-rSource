@@ -32,7 +32,7 @@ C     ICHNG=4  toggle the trace facility
 
       helpinsub='mfmode' ! set for subroutine
 
-      IF(ICHNG.LT.1.OR.ICHNG.GT.4) STOP ' MFMODE: unresolvable error !'
+      IF(ICHNG.LT.1.OR.ICHNG.GT.4) STOP ' MFMODE: unresolvable error'
       IF(ICHNG.EQ.1) GOTO 10
       IF(ICHNG.EQ.2) GOTO 70
       IF(ICHNG.EQ.3) GOTO 80

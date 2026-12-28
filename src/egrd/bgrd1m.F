@@ -182,7 +182,7 @@ C Show the constructions menu.
           NCFF = iCountWords(TXT)
           IF(NCFF.NE.NE)THEN
             CALL USRMSG(' The number of data enetered should be',
-     &      ' equal to number of layers in the surface !','W')
+     &      ' equal to number of layers in the surface','W')
             GOTO 10
           ENDIF
           K=0
@@ -377,7 +377,7 @@ C Enter moisture permeability.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected !','W')
+     &    ' one index and three coefficents are expected','W')
           GOTO 10
         ENDIF
         K=0
@@ -395,7 +395,7 @@ C Enter moisture capacity.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected !','W')
+     &    ' one index and three coefficents are expected','W')
           GOTO 10
         ENDIF
         K=0
@@ -413,7 +413,7 @@ C Enter thermal vapour diffusion.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.2)THEN
           CALL USRMSG(' ',
-     &    ' one index and one coefficent are expected !','W')
+     &    ' one index and one coefficent are expected','W')
           GOTO 10
         ENDIF
         K=0

@@ -90,7 +90,7 @@ C Assign field dividers based on the call type.
         write(DIVR2,'(a)')'*CONCO'
         write(DIVR3,'(a)')'*ENDCO'
       ELSE
-        CALL EDISP(IUOUT,'Unknown miscellaneous component type!')
+        CALL EDISP(IUOUT,'Unknown miscellaneous component type')
         RETURN
       ENDIF
       IMCFIL=IFIL+1
@@ -108,7 +108,7 @@ C Open the miscellaneous components database based on value of ipathmsc.
       IF(IER.NE.0) THEN
         dok=.true.
         CALL EASKOK(
-     &    'Could not locate the miscellaneous components database!',
+     &    'Could not locate the miscellaneous components database',
      &    'Retry?',OK,nbhelp)
         IF(.NOT.OK) THEN 
           IER=1
@@ -124,7 +124,7 @@ C Check that the opened file is a special materials database.
   5   CALL STRIPC(IMCFIL,OUTSTR,99,ND,0,'check file',IER)
       IF(IER.NE.0) THEN
         CALL EDISP
-     &   (IUOUT,'Problem reading miscellaneous components database!')
+     &   (IUOUT,'Problem reading miscellaneous components database')
         IER=1
         CALL ERPFREE(IMCFIL,ISTAT)
         RETURN
@@ -238,7 +238,7 @@ C If the component is power only, read the rest of the string data.
             GOTO 30
           ENDIF
         ELSEIF(OUTSTR(1:6).EQ.DIVR3) THEN
-          CALL EDISP(IUOUT,'No data found!')
+          CALL EDISP(IUOUT,'No data found')
           IER=1
           CALL ERPFREE(IMCFIL,ISTAT)
           RETURN
@@ -293,7 +293,7 @@ C Write out text until end of field/entry or file marker found.
 
 C Get the text description for the component.
       ELSE
-        CALL EDISP(IUOUT,'Unknown mode for SPMDBSCAN!')
+        CALL EDISP(IUOUT,'Unknown mode for SPMDBSCAN')
         IER=1
         CALL ERPFREE(IMCFIL,ISTAT)
         RETURN

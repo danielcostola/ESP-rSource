@@ -117,7 +117,7 @@ C If no type has been selected then return to main SA menu.
       if (IEPIC.eq.0) then
         call edisp(iuout,' Returning to main menu. ')
         call edisp(iuout,
-     &            ' * No data saved from distribution specification! ')
+     &            ' * No data saved from distribution specification ')
         IER=101
         return
       endif
@@ -148,7 +148,7 @@ C If no type has been selected then return to main SA menu.
       if (IPPIC.eq.0) then
         call edisp(iuout,' Returning to main menu: ')
         call edisp(iuout,
-     &             ' * No data saved for distribution specification! ')
+     &             ' * No data saved for distribution specification ')
         IERR=101
         return
       endif
@@ -323,7 +323,7 @@ C If no type has been selected then return to main SA menu.
         if (INPIC.eq.0) then
           call edisp(iuout,' Returning to main menu. ')
           call edisp(iuout,
-     &            ' * No data saved from distribution specification! ')
+     &            ' * No data saved from distribution specification ')
           IER=101
           return
         endif
@@ -532,7 +532,7 @@ C Common blocks UA3 within uncertainty.h
 C Check for htc file - can use scaling on calculated coefficievts that way.
 
       call edisp(iuout,' Convection coefficient selection. ')
-      call EASKMBOX('Only Halcrow time invarient enabled ! ','  ',
+      call EASKMBOX('Only Halcrow time invarient enabled ','  ',
      &  'Continue and define distribution','Cancel',
      &  ' ',' ',' ',' ',' ',' ',IRT,0)
       if (IRT.eq.2) then

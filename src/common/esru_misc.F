@@ -2183,7 +2183,7 @@ C Based on the file name being passed to this subroutine.
       call stripc(iuj,outstr,0,nd,1,'header',ier)
       if(ier.ne.0)goto 1002
       if(outstr(1:24).ne.'* Shading and insolation')then
-         call usrmsg('Not an ascii zone shading & insolation file!',
+         call usrmsg('Not an ascii zone shading & insolation file',
      &               exportfile,'W')
          call erpfree(iuj,istat)
          ier=-1
@@ -2196,7 +2196,7 @@ C Based on the file name being passed to this subroutine.
       call egetwi(outstr,k,iret,0,0,'-','zone index',ier)
       if(ier.ne.0)goto 1002
       if(iret.ne.icomp)then
-        call usrmsg('These data are for a different zone!',
+        call usrmsg('These data are for a different zone',
      &                                     exportfile,'W')
         call erpfree(iuj,istat)
         ier=-4
@@ -2207,7 +2207,7 @@ C Based on the file name being passed to this subroutine.
       if(ier.ne.0)goto 1002
       if(iret.ne.nzsur(icomp))then
         call usrmsg(
-     &    'Number of surfaces in file does not match current model!',
+     &    'Number of surfaces in file does not match current model',
      &     exportfile,'W')
         call erpfree(iuj,istat)
         ier=-4
@@ -2289,7 +2289,7 @@ C      endif
   150    continue
       else
          if(mnth.gt.12) goto 18  ! have reached past december
-         call usrmsg('Data in file is not for the specified month!',
+         call usrmsg('Data in file is not for the specified month',
      &                               exportfile,'W')
          call erpfree(iuj,istat)
          ier=-3
@@ -2425,7 +2425,7 @@ C      call edisp(iuout,'Import file closed.')
 
 C Error handling.
  1000 write(outs,1001)
- 1001 format('SIFIMPORT: Zone shading & insolation ascii file error!')
+ 1001 format('SIFIMPORT: Zone shading & insolation ascii file error')
       call edisp(iuout,' ')
       call edisp(iuout,outs)
       call edisp(iuout,outstr)
@@ -2681,7 +2681,7 @@ C Clear return array and select all applicable surfaces.
      &           paction(1:16).eq.'useupdate_silent')then
                return
               else
-                call usrmsg('No insolation source surfaces found!',
+                call usrmsg('No insolation source surfaces found',
      &            ' ','W')
                 return
               endif
@@ -2764,7 +2764,7 @@ C nsurfinso nb of insolation sources, isurfinso() list of insolation sources.
 
       ier=0
       if(izone.gt.ncomp.or.izone.eq.0)then
-         call usrmsg(' ',' Zone number out of range! ','W')
+         call usrmsg(' ',' Zone number out of range ','W')
          ier=1
          return
       endif
@@ -2834,7 +2834,7 @@ C Process initial selection.
                endif
             enddo  ! if i
             if(np.eq.0)then
-               call usrmsg('No applicable surfaces found!',' ','W')
+               call usrmsg('No applicable surfaces found',' ','W')
                goto 43
             endif
             return
@@ -2849,7 +2849,7 @@ C Process initial selection.
                endif
             enddo  ! of i
             if(np.eq.0)then
-               call usrmsg('No applicable surfaces found!',' ','W')
+               call usrmsg('No applicable surfaces found',' ','W')
                goto 43
             endif
             return
@@ -5021,7 +5021,7 @@ C MOD = 'V' as 'M' but also include SUSE.
 
       IER=0
       IF(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-        CALL USRMSG(' ',' Zone number out of range!','W')
+        CALL USRMSG(' ',' Zone number out of range','W')
         IER=1
         RETURN
       ENDIF
@@ -5294,7 +5294,7 @@ C Designed to show attributes in list.
 
       IER=0
       IF(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-        CALL USRMSG(' ',' Zone number out of range!','W')
+        CALL USRMSG(' ',' Zone number out of range','W')
         IER=1
         RETURN
       ENDIF
@@ -5482,7 +5482,7 @@ C Check name of surface with construction name in MLC common.
       imatch=0
       call matchmlcdesc(SMLCN(icomp,is),imatch)
       if(imatch.eq.0) then
-         call edisp(iuout,'Error: probably no construction defined!')
+         call edisp(iuout,'Error: probably no construction defined')
          ier=1
          return
       endif

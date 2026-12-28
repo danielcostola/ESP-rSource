@@ -804,7 +804,7 @@ C Start with vertical surfaces
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -857,7 +857,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -901,7 +901,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domaine ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -922,7 +922,7 @@ C with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -933,7 +933,7 @@ C Check the slope of the roof in comparison with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the tilt of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -973,7 +973,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1000,7 +1000,7 @@ C with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1011,7 +1011,7 @@ C Check the slope of the roof in comparison with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the tilt of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1058,7 +1058,7 @@ C Check whether point 3 is within distance limit to point 1.
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif      
@@ -1218,7 +1218,7 @@ C Open file, if error return.
       IUM=IFIL+1
       CALL EFOPSEQ(IUM,FINA,4,IER)
       IF(IER.NE.0) then
-        CALL USRMSG('Error writing to pressure coefficients database!',
+        CALL USRMSG('Error writing to pressure coefficients database',
      &              ' ','W')
         IER=1
         RETURN

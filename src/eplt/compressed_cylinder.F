@@ -814,7 +814,7 @@ C...........Warn user.
               write (itu,'(A,I2,A)') ' Warning: Compressed cylinder'
      &          // ' model (plant component #', iComponent,'):'
               write (itu,'(A,g10.5,A)') '          Maximum pressure (',
-     &          fCyl_MAX_press, ' kPa) exceeded!'
+     &          fCyl_MAX_press, ' kPa) exceeded'
 
               if ( bVent_OK ) then
                 write (itu,'(A)') '          Hydrogen will be vented.'
@@ -1439,9 +1439,9 @@ C.....Cylinder volume: must be greater than zero
       call eclose( fCyl_Volume, 0.0, fSmall, bClose_To_Zero )
       if ( bClose_To_Zero .or. fCyl_Volume .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder volume must'
-     &                 // ' be greater than zero!'
+     &                 // ' be greater than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 1 in'
      &                 // ' plant component # ', iComponent
@@ -1453,9 +1453,9 @@ C.....Cylinder mass cannot be less than zero
       call eclose( fCyl_solid_mass, 0.0, fSmall, bClose_To_Zero )
       if ( .not. bClose_To_Zero .and. fCyl_solid_mass .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder mass cannot'
-     &                 // ' be less than zero!'
+     &                 // ' be less than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 2 in'
      &                 // ' plant component # ', iComponent
@@ -1467,9 +1467,9 @@ C.....Cylinder Cp cannot be less than zero
       call eclose( fCyl_solid_Cp, 0.0, fSmall, bClose_To_Zero )
       if ( .not. bClose_To_Zero .and. fCyl_solid_Cp  .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder specific heat'
-     &                 // ' cannot be less than zero!'
+     &                 // ' cannot be less than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 3 in'
      &                 // ' plant component # ', iComponent
@@ -1481,9 +1481,9 @@ C.....Cylinder UA cannot be less than zero
       call eclose( fCyl_UA_ambient, 0.0, fSmall, bClose_To_Zero )
       if ( .not. bClose_To_Zero .and. fCyl_UA_ambient .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder UA value'
-     &                 // ' cannot be less than zero!'
+     &                 // ' cannot be less than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 4 in'
      &                 // ' plant component # ', iComponent
@@ -1496,9 +1496,9 @@ C.....Cylinder minimum pressure cannot be less than zero
       call eclose( fCyl_MIN_press, 0.0, fSmall, bClose_To_Zero )
       if ( .not. bClose_To_Zero .and. fCyl_MIN_press .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder MIN pressure'
-     &                 // ' cannot be less than zero!'
+     &                 // ' cannot be less than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 5 in'
      &                 // ' plant component # ', iComponent
@@ -1512,9 +1512,9 @@ C.....Cylinder maxmimu pressure must be greater than minimum
 
       if ( fCyl_MIN_press .gt. fCyl_MAX_press ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder MIN pressure'
-     &                 // ' cannot be greater than max pressure!'
+     &                 // ' cannot be greater than max pressure'
          write (itu,'(A,I2)')
      &                 '                          Check inputs # 5'
      &                 // ' and # 6 in plant component # ',
@@ -1528,9 +1528,9 @@ C.....Cylinder initial pressure cannot be less than zero
       call eclose( fCyl_Init_press, 0.0, fSmall, bClose_To_Zero )
       if ( .not. bClose_To_Zero .and. fCyl_Init_press .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Fatal error!'
+         write (itu,*) 'Compressed gas cylinder: Fatal error'
          write (itu,*) '                         Cylinder initial'
-     &                 // ' pressure cannot be less than zero!'
+     &                 // ' pressure cannot be less than zero'
          write (itu,'(A,I2)')
      &                 '                          Check input # 7 in'
      &                 // ' plant component # ', iComponent
@@ -1545,7 +1545,7 @@ C.....will merely be vented.
 
       if (  fCyl_Init_press .gt. fCyl_MAX_press ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Warning!'
+         write (itu,*) 'Compressed gas cylinder: Warning'
          write (itu,*) '                         Cylinder initial'
      &                 // ' pressure is greater than maximum pressure.'
 
@@ -1563,7 +1563,7 @@ C.....(presently only the ideal gas model is supported)
       if ( iGAS_LAW .ne. 1) then
          iGas_LAW = 1
          write (itu,'(A)') ' '
-         write (itu,*) 'Compressed gas cylinder: Warning!'
+         write (itu,*) 'Compressed gas cylinder: Warning'
          write (itu,*) '                         Specified'
      &                 // ' gas law is unsupported. Using ideal gas'
      &                 // ' law instead.'
@@ -1577,7 +1577,7 @@ C.....(presently only the ideal gas model is supported)
       endif
 
       if ( bFatal_error ) then
-         write (itu,*) 'Compressed gas cylinder: Halting simulation!'
+         write (itu,*) 'Compressed gas cylinder: Halting simulation'
          stop
       endif
 

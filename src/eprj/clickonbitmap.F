@@ -1395,7 +1395,7 @@ C First check to see if there is a non-blank ZN.
         if(ZN(1:2).eq.'  ')then
           helptopic='click_option_mistake'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkok('No zone name found!','Proceed?',
+          call easkok('No zone name found','Proceed?',
      &      ok,nbhelp)
           if(.NOT.ok) goto 142
         endif

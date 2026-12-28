@@ -710,7 +710,7 @@ C           Surely not enough life left in battery (bad input parameters)
             WRITE(IUOUT,*) 'FATAL: Battery Model, troublesome ',
      &          'data for Lion battery (initial SOH too close to ',
      &          'battery life expectance).'
-            WRITE(IUOUT,*) '  => Check battery parameters #3 and #82!'
+            WRITE(IUOUT,*) '  => Check battery parameters #3 and #82'
             close(ieout)
             CALL ERPFREE(ieout,ISTAT)
             call epagend ! page and close window if open.
@@ -722,7 +722,7 @@ C           Surely not enough life left in battery (bad input parameters)
             WRITE(IUOUT,*) 'FATAL: Battery Model, troublesome ',
      &          'data for Lion battery (initial age too close to ',
      &          'nominal calendaric battery life expectance).'
-            WRITE(IUOUT,*) '  => Check battery parameters #83 and #88!'
+            WRITE(IUOUT,*) '  => Check battery parameters #83 and #88'
             close(ieout)
             CALL ERPFREE(ieout,ISTAT)
             call epagend ! page and close window if open.
@@ -765,7 +765,7 @@ C             Check resulting parameter a_cyc_0 (rudimentary check!)
                 WRITE(IUOUT,*)'FATAL: Battery Model, troublesome ',
      &               'age data for Lion battery.'
                 WRITE(IUOUT,*)
-     &               '  => Check battery parameters #82, #83 and #88!'
+     &               '  => Check battery parameters #82, #83 and #88'
                 close(ieout)
                 CALL ERPFREE(ieout,ISTAT)
                 call epagend ! page and close window if open.

@@ -78,19 +78,19 @@ C from the zone geometry file.
       if(icont.eq.0)then
          if(newgeo)then
             call edisp(iuout,
-     &      'No shading directives in zone geometry file, skipping!')
+     &      'No shading directives in zone geometry file, skipping')
             return
          else
             if(act.eq.'s')then
               call edisp(iuout,
-     &        'No shading directives in zone geometry file, skipping!')
+     &        'No shading directives in zone geometry file, skipping')
               return
             else
                call easkok(
-     &           'No shading directives in zone geometry file!',
+     &           'No shading directives in zone geometry file',
      &           'Re-specify?',ok,nbhelp)
                if(ok)goto 35
-               call edisp(iuout,'Shading computation abandoned!')
+               call edisp(iuout,'Shading computation abandoned')
                return
             endif
          endif
@@ -164,7 +164,7 @@ C Write the first record of the zone transitional shading file.
       call shadc(icomp)
       call ssave(icomp,ier)
       if(ier.ne.0)then
-         call usrmsg('Error condition detected during file save!',
+         call usrmsg('Error condition detected during file save',
      &               'Terminating calculation.','W')
          return
       endif
@@ -282,7 +282,7 @@ C Clear return array and select all applicable surfaces.
                endif
    13       continue
             if(np.eq.0)then
-               call usrmsg('No enternal surfaces found!',' ','W')
+               call usrmsg('No enternal surfaces found',' ','W')
                return
             endif
             iaplic(icomp,1)=1
@@ -956,7 +956,7 @@ C yt values have different sign.
       if((yt(ip1).gt.0.0.and.yt(ip2).gt.0.0).or.
      &  (yt(ip1).lt.0.0.and.yt(ip2).lt.0.0))then
          call edisp(iuout,
-     &      'INTERSECT ERROR: line does not cross yt=0 plane!')
+     &      'INTERSECT ERROR: line does not cross yt=0 plane')
 
 C Tell shdtst that shadow polygon should be abandoned.
          ishd=0

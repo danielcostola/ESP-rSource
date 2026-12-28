@@ -357,7 +357,7 @@ C import GSLedit data and store in cfc commons
           CALL EDISP(IUOUT,outs)
   
         else
-          CALL EASKMBOX('File not found! ','Options:',
+          CALL EASKMBOX('File not found ','Options:',
      &      'try again','cancel',' ',' ',' ',' ',' ',' ',
      &      IWA,nbhelp)
           if(IWA.eq.1)goto 12
@@ -2190,7 +2190,7 @@ C Error messages.
       IER=1
       goto 1000
  1002 write(outs,'(a,a)') ' Please check data in: ',LUA(1:lnblnk(LUA))
-      CALL USRMSG(outs,' and try the model again!','W')
+      CALL USRMSG(outs,' and try the model again','W')
       IER=1
       goto 1000
       end

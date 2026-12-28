@@ -1510,7 +1510,7 @@ C.....Is HX height close to zero?
      &             close )
       IF ( close ) THEN
          write (itu,*) 'NCHE Error: Specified '
-     &        // 'height is zero!  '
+     &        // 'height is zero  '
          write (itu,'(A,I2,A,I2)')
      &                 '                 Check misc data item',
      &                 5,' in Component # ', iComp_index
@@ -1520,7 +1520,7 @@ C.....Is HX height close to zero?
       ENDIF
 
       IF (bFatal_error)
-     &   stop 'NCHE_static_template (NCHE.F): Fatal error!'
+     &   stop 'NCHE_static_template (NCHE.F): Fatal error'
 
       RETURN
 

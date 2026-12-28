@@ -181,7 +181,7 @@ C     &      igl,igr,igt,igb,igw,igwh
           call usrmsg('  ','  ','-')
           goto 6
         else
-          call edisp(iuout,' Nothing to draw yet ! ')
+          call edisp(iuout,' Nothing to draw yet ')
         endif
       elseif(ino.eq.NITMS-4)then
 

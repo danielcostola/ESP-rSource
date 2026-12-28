@@ -235,7 +235,7 @@ C Record the name and then check and see if it is a duplicate.
                   write(outs,'(3a,i4,3a,i4,a)') 'Duplicate names ',
      &              nametocheck(1:iln),' (',matdbitems,') vs ',
      &              namelist(ih)(1:iln2),' (',ih,
-     &              '). Must be unique!'
+     &              '). Must be unique'
                   call edisp(iuout,outs)
                   dupfound = .true.  ! a duplicate name found
                 endif
@@ -709,7 +709,7 @@ C Record the name and then check and see if it is a duplicate.
                 write(outs,'(3a,i4,3a,i4,a)') 'Duplicate names ',
      &            nametocheck(1:iln),' (',matdbitems,') vs ',
      &            namelist(ih)(1:iln2),' (',ih,
-     &            '). Material names must be unique!'
+     &            '). Material names must be unique'
                 call edisp(iuout,outs)
                 dupfound = .true.  ! a duplicate name found
               endif
@@ -987,7 +987,7 @@ C the file is not binary there is no need to inform the user.
       IREC=601
       READ(IFMAT,REC=IREC,IOSTAT=ISTAT,ERR=999)NCLASS,(ICLN(K),K=1,30)
       IF(NCLASS.LE.0)THEN
-        CALL USRMSG('binary materials database empty!',
+        CALL USRMSG('binary materials database empty',
      &    'checking further...','-')
         CALL ERPFREE(IFMAT,ISTAT)  ! free unit if we failed
         IER=-2
@@ -1240,7 +1240,7 @@ C carry on using the materials common blocks for subsequent access.
       elseif(ier.eq.-1)then
         origmatwasbin=.false.  ! the material file was not binary
         write(outs,'(3a)') ' Materials db ',
-     &    LFMAT(1:lnblnk(LFMAT)),' not found!'
+     &    LFMAT(1:lnblnk(LFMAT)),' not found'
         call edisp248(iuout,outs,100)
         call edisp(iuout,' ')
         MATDBOK=.FALSE.
@@ -1280,7 +1280,7 @@ C Check for ascii versions of the materials database.
             MATDBOK=.TRUE.
           else
             call usrmsg(
-     &        'No readable Materials database was found!',
+     &        'No readable Materials database was found',
      &        ' ','W')
             MATDBOK=.FALSE.
           endif
@@ -1507,7 +1507,7 @@ C Record the name and then check and see if it is a duplicate.
                 write(outs,'(3a,i4,3a,i4,a)') 'Duplicate names ',
      &            nametocheck(1:iln),' (',cfcdbitems,') vs ',
      &            namelist(ih)(1:iln2),' (',ih,
-     &            '). CFC layer names must be unique!'
+     &            '). CFC layer names must be unique'
                 call edisp(iuout,outs)
                 dupfound = .true.  ! a duplicate name found
               endif

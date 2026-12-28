@@ -3893,7 +3893,7 @@ C Named constants & local variables
 C Store a new string
         iActive_index = iActive_index + 1
         if ( iActive_index .gt. iMaxH3KVars ) then
-          stop "H3K reports error! Too many variables"
+          stop "H3K reports error. Too many variables"
         endif
         iLength = lnblnk( cString )
 

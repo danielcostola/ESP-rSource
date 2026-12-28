@@ -105,7 +105,7 @@ C External boundary.
       ELSEIF(INO.EQ.3)THEN
         if(NLayer.lt.1)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Define construction first!')
+          call edisp(iuout,'Define construction first')
         else
           MsgT='External boundary options:'
           MsgC='cancel'
@@ -131,7 +131,7 @@ C Internal boundary.
       ELSEIF(INO.EQ.4)THEN
         if(NLayer.lt.1)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Define construction first!')
+          call edisp(iuout,'Define construction first')
         else
           MsgT='Internal boundary options:'
           MsgB='constant surface temp.'
@@ -213,13 +213,13 @@ C Perform calculation.
       ELSEIF(INO.EQ.MITEM-4)THEN
         if(NLayer.lt.1)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Define construction first!')
+          call edisp(iuout,'Define construction first')
         elseif(IndBO.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Define external boundary first!')
+          call edisp(iuout,'Define external boundary first')
         elseif(IndBI.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Define internal boundary first!')
+          call edisp(iuout,'Define internal boundary first')
         else
           AUTOVR=.true.
 
@@ -294,7 +294,7 @@ C Compare results.
           CALL ERPFREE(IOutA,ISTAT)
         else
           call edisp(iuout,' ')
-          call edisp(iuout,'Perform calculation first!')
+          call edisp(iuout,'Perform calculation first')
         endif
 
 C Help.
@@ -811,7 +811,7 @@ C Check if the root validation folder is available.
       IER=0
       INQUIRE (FILE=VlDirR,EXIST=XST)
       if(.NOT.XST)then
-        call usrmsg(' ','Validation folder unavailable!','W')
+        call usrmsg(' ','Validation folder unavailable','W')
         ier=-1
         return
       endif

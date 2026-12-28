@@ -2402,7 +2402,7 @@ C........PEMf_HCH4
          dH_FUEL = Temp_comp(2) 
      &        * (PEMf_HCH4(T_end) - PEMf_HCH4(T_start))
       ELSE
-         write (*,*) 'PEMFC: FATAL ERROR!'
+         write (*,*) 'PEMFC: FATAL ERROR'
          write (*,*) 'Note: octane and mehtanol fuel types are not'
          write (*,*) 'presently supported'
          stop

@@ -468,8 +468,8 @@ C                                      call the ascii export facility.
 C Warn user of missing ascii file for conversion.
            if(ascif(1:4).eq.'UNKN')then
              call edisp(iuout,' ')
-             call edisp(iuout,'ish: ascii file name is unknown!')
-             call to_session('ish: ascii file name is unknown!')
+             call edisp(iuout,'ish: ascii file name is unknown')
+             call to_session('ish: ascii file name is unknown')
              call ERPFREE(ieout,ISTAT)
              call pauses(1)
              call epagend
@@ -484,8 +484,8 @@ C Missing file name for conversion. Warn user, add message to error log
 C and exit ish.
            if(ascif(1:4).eq.'UNKN')then
              call edisp(iuout,' ')
-             call edisp(iuout,'ish: the ASCII file name is unknown!')
-             call to_session('ish: the ASCII file name is unknown!')
+             call edisp(iuout,'ish: the ASCII file name is unknown')
+             call to_session('ish: the ASCII file name is unknown')
              call ERPFREE(ieout,ISTAT)
              call pauses(1)
              call epagend
@@ -575,8 +575,8 @@ C data structures for obstructions.
 C Read model configuration file.
             call ersys_mmode(lcfgf,ifcfg,iairp,mode,0,ier,silent)
             if(ier.eq.3)then
-              call usrmsg(' ','Model too complex, exiting ish!','W')
-              call to_session('Model too complex, exiting ish!')
+              call usrmsg(' ','Model too complex, exiting ish','W')
+              call to_session('Model too complex, exiting ish')
               call ERPFREE(ieout,ISTAT)
               call epagend
               stop
@@ -886,7 +886,7 @@ C If in graphic mode, remind user, otherwise be silent.
             endif
          else
             call usrmsg('Unknown zone S/I file.',
-     &                  'Cannot recalculate!','W')
+     &                  'Cannot recalculate','W')
          endif
          if(paction(1:13).eq.'update_silent'.or.
      &      paction(1:16).eq.'useupdate_silent')then
@@ -1068,7 +1068,7 @@ C GTK version will return the name and full path.
 C Read geometry file.
       elseif(inos.eq.3)then
          if(.not.cfgok)then
-            call usrmsg(' ','Define the model first!','W')
+            call usrmsg(' ','Define the model first','W')
             goto 201
          endif
          ic=-1
@@ -1162,7 +1162,7 @@ C Generate a heading for the view.
                   goto 201
                endif
             else
-               call easkmbox('View point below horizon!','Options:',
+               call easkmbox('View point below horizon','Options:',
      &           'another time?','exit',' ',' ',' ',' ',' ',' ',
      &           iw,nbhelp)
                if(iw.eq.1)goto 67
@@ -1185,7 +1185,7 @@ C Sky type.
 C Calculate direct and diffuse shading on specified external surfaces.
       elseif(inos.eq.10)then
          if(zn(1:4).eq.'UNKN') then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          endif
          if(isi(icomp).eq.1)then
@@ -1202,7 +1202,7 @@ C If there is already data in the file, ask user what to do.
             if(existing)then
                helptopic='request_to_overwrite'
                call gethelptext(helpinsub,helptopic,nbhelp)
-               call easkmbox('Zone S/I file has data!',
+               call easkmbox('Zone S/I file has data',
      &           'Options:','update','new file','cancel',
      &           ' ',' ',' ',' ',' ',iw,nbhelp)
                if(iw.eq.1)then
@@ -1242,7 +1242,7 @@ C If there is already data in the file, ask user what to do.
             changed_existing=.true.  ! update ASCII on exit
          else
             call usrmsg(
-     &       'No zone S/I file!',
+     &       'No zone S/I file',
      &       'Specify one for this zone or choose another zone.','W')
          endif
       elseif(inos.eq.11)then
@@ -1250,7 +1250,7 @@ C If there is already data in the file, ask user what to do.
 C Synopsis of surface shading calculation results (uses information held
 C in the zone transitional shading file or from common blocks).
          if(zn(1:4).eq.'UNKN')then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          else
 
@@ -1336,7 +1336,7 @@ C Plot surface shading patterns using information in zone transitional
 C shading file.
       elseif(inos.eq.12)then
          if(zn(1:4).eq.'UNKN')then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          else
             helptopic='graph_period_options'
@@ -1361,7 +1361,7 @@ C file.
                call edisp(iuout,outs)
             else
                call usrmsg('A zone transitional shading file does',
-     &                     'not exist for this month!','W')
+     &                     'not exist for this month','W')
                goto 201
             endif
             call retrv1(icomp)
@@ -1380,7 +1380,7 @@ C Calculate insolation of internal surfaces due to specified external
 C source surfaces.
       elseif(inos.eq.14)then
          if(zn(1:4).eq.'UNKN')then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          endif
          if(isi(icomp).eq.1)then
@@ -1398,7 +1398,7 @@ C source surfaces.
                else
                  helptopic='request_to_overwrite'
                  call gethelptext(helpinsub,helptopic,nbhelp)
-                 call easkmbox('Zone S/I file has data!',
+                 call easkmbox('Zone S/I file has data',
      &             'Options:','update','new','cancel',
      &             ' ',' ',' ',' ',' ',iw,nbehlp)
                endif
@@ -1436,7 +1436,7 @@ C source surfaces.
             changed_existing=.true.  ! so we know to update ASCII on exit
          else
            call usrmsg(
-     &       'No zone S/I file!',
+     &       'No zone S/I file',
      &       'Specify one for this zone or choose another zone.','W')
          endif
 
@@ -1445,7 +1445,7 @@ C held in the zone S/I file.)
       elseif(inos.eq.15)then
          if(zn(1:4).eq.'UNKN')then
             call edisp(iuout,' ')
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          else
 
@@ -1505,7 +1505,7 @@ C as well as surfaces.
 C Edit/import/export/list.
       elseif(inos.eq.17)then
          if(zn(1:4).eq.'UNKN')then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          else
             call sifops(icomp)
@@ -1514,12 +1514,12 @@ C Edit/import/export/list.
 C Export or import ASCII (silent).
       elseif(inos.eq.18)then
          if(zn(1:4).eq.'UNKN')then
-            call edisp(iuout,'Select a zone first!')
+            call edisp(iuout,'Select a zone first')
             goto 201
          else
            helptopic='export_import_choice'
            call gethelptext(helpinsub,helptopic,nbhelp)
-           call easkmbox('Zone S/I file has data!',
+           call easkmbox('Zone S/I file has data',
      &       'Options:','export ascii','import ascii','cancel',
      &       ' ',' ',' ',' ',' ',iw,nbhelp)
            lnshd=lnblnk(lshad(icomp))
@@ -1768,7 +1768,7 @@ C If silent then only print this if running in graphic mode.
          else
             helptopic='obs_not_associated'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            call easkmbox('No Zone Obstructions file found!','Options:',
+            call easkmbox('No Zone Obstructions file found','Options:',
      &        'cancel','compute insolation only',
      &        ' ',' ',' ',' ',' ',' ',iw,nbhlep)
             if(iw.EQ.1)then
@@ -1831,7 +1831,7 @@ C or if the user requested a file conversion.
            call edisp(iuout,'Problem setting up new file.')
          endif
       elseif(isi(icomp).ne.1)then
-         call usrmsg('No zone shading/insolation file found!',
+         call usrmsg('No zone shading/insolation file found',
      &               'Establish one via the Project Manager.','W')
          call usrmsg('The shading & insolation module',
      &               'is now terminating.','-')
@@ -2071,7 +2071,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs248,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found'
         call edisp248(iuout,outs248,100)
         call edisp(iuout,' ')
         MLDBOK=.FALSE.
@@ -2082,7 +2082,7 @@ C Open optical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it','W')
         OPTKOK=.FALSE.
       else
         OPTKOK=.TRUE.
@@ -2253,7 +2253,7 @@ C        call edisp248(iuout,outs,100)
         return
       endif
 
-  2   write(iuout,*) 'Error parsing command line!'
+  2   write(iuout,*) 'Error parsing command line'
       if(IOS.eq.2)then
         write(iuout,'(a)')
      &    'Permission error getting command line parameters.'

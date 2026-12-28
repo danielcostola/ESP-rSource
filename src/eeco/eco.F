@@ -795,7 +795,7 @@ C Attempt to read in the BCF file.
             call usrmsg(outs,' ','P')
           ENDIF
         ELSE
-          CALL usrmsg('File does not exist!','Reselect','W')
+          CALL usrmsg('File does not exist','Reselect','W')
           GOTO 288
         ENDIF
         GOTO 10
@@ -817,7 +817,7 @@ C Display Zones list if project loaded and wait for INIPIC item selected.
 C << update zoneslist to also ask for surfaces >>
           CALL Zoneslist
           IF (izgfoc.EQ.0) THEN
-            CALL USRMSG('No zone selected!',' ','-')
+            CALL USRMSG('No zone selected',' ','-')
             GOTO 10
           ELSE
 
@@ -864,7 +864,7 @@ C Update menu text.
             WRITE(TxtLCA,'(a)')' of all zones'
           ENDIF          
         ELSE
-          CALL USRMSG(' ','No project has been loaded!','-')        
+          CALL USRMSG(' ','No project has been loaded','-')        
         ENDIF
         GOTO 10
  
@@ -877,7 +877,7 @@ C << needs to be converted to material.h >>
 
         CALL CompoList
         IF (NComPik .EQ. 0) THEN
-          CALL USRMSG(' ','No composite has been selected!','-')
+          CALL USRMSG(' ','No composite has been selected','-')
           GOTO 10
         ELSEIF (NComPik .EQ. MMLC) THEN
           CALL USRMSG(' ','All composites have been selected.','-')        

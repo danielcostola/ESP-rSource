@@ -46,7 +46,7 @@ C puropses.
       CALL EGETWI(HOLD,K,KDS,1,23,'F','start',IER)
       CALL EGETWI(HOLD,K,KDF,KDS,24,'F','end',IER)
       if(ier.ne.0)then
-        call usrmsg(' Problem getting the time!',
+        call usrmsg(' Problem getting the time',
      &              ' Please try again.','W')
         goto 10
       endif
@@ -679,7 +679,7 @@ C see if next period overlaps and correct.
 C If first season is not 1 Jan then warn user.
         if(is1wins.ne.1)then
           write(outs,'(3a)') 'First day of season (',descrfn,
-     &      ') is not the first day of the year!'
+     &      ') is not the first day of the year'
           call edisp(iuout,outs)
         endif 
         call edayr(is1wins,id1,im1)
@@ -1250,7 +1250,7 @@ C Now for the `all line'.
 C Remind the user about saving and editing.
           call usrmsg(
      &      'After generating text entry you should save it to file',
-     &      'prior to editing it!','W')
+     &      'prior to editing it','W')
         elseif(idw.eq.3)then
 
 C Edit the block of text.
@@ -1313,7 +1313,7 @@ C call mkitemclimatelist and then close file.
       elseif(INO.eq.22)then
 
 C Edit the climatelist file. First warn the user.
-        call usrmsg('WARNING: be careful when editing this file!',
+        call usrmsg('WARNING: be careful when editing this file',
      &    'The tag and data format should be maintained.','W')
         if(unixok)then
           call addpath(cdblfil,longtfile,concat)

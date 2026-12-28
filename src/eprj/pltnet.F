@@ -293,7 +293,7 @@ c connection.
           if(ipcomp.eq.ipc1(i).or.ipcomp.eq.ipc2(i))then
            write(message,'(a,i2,a,i2,a)') 
      &       'Please delete associated connection ',
-     &       ipc1(i),' or ',ipc2(i),' first!'
+     &       ipc1(i),' or ',ipc2(i),' first'
            call USRMSG(' ',message,'-')
            return
           endif         
@@ -617,7 +617,7 @@ C Needs to be if checked
               CALL EKPAGE(IPACT)
               GOTO 3
             else
-              call usrmsg(' ','Component list full!','W') 
+              call usrmsg(' ','Component list full','W') 
               IS=0
               GOTO 3
             endif
@@ -632,7 +632,7 @@ C Needs to be if checked
              IPACT=CREATE
              CALL EKPAGE(IPACT)
           ELSE
-             CALL EDISP(IUOUT,'Copying components not available!')
+             CALL EDISP(IUOUT,'Copying components not available')
           ENDIF
         ELSE
           IVERT=-1
@@ -862,7 +862,7 @@ C Code to allow deletion commented out until support code in place.
               IS=-1
               GOTO 3
             else
-              call usrmsg(' ','Component list full!','W') 
+              call usrmsg(' ','Component list full','W') 
               IS=0
               GOTO 3
             endif
@@ -1068,7 +1068,7 @@ C Code to allow deletion commented out until support code in place.
               CALL EKPAGE(IPACT)
               GOTO 92
             else
-              call usrmsg(' ',' Containment list full!','W') 
+              call usrmsg(' ',' Containment list full','W') 
               IS=0
               RETURN
             endif
@@ -1313,7 +1313,7 @@ C Attempt to open the file as a new format cdb (ASCII) file.
             scantype='open'
             CALL CDBScanDataBase(ipcdb,lltmp,scantype,IERcdb)
             IF(IERcdb.gt.0) THEN
-              CALL EASKOK('Error opening file!',
+              CALL EASKOK('Error opening file',
      &                    'Retry?',OK,nbhelp)
               if(ok) goto 100
             ELSE
@@ -1326,7 +1326,7 @@ C Set the components database flag to active.
 
 C File doesn't exist.
             ok=.false.
-            CALL EASKOK('Plant database not found!',
+            CALL EASKOK('Plant database not found',
      &                  'Retry?',OK,nbhelp)
             CALL USRMSG(' ',' ','-')
             if(ok) goto 100
@@ -1342,7 +1342,7 @@ C Attempt to open the file as a new format cdb (ASCII) file.
             CALL CDBScanDataBase(ipcdb,lltmp,scantype,IERcdb)
             IF(IERcdb.gt.0) THEN
               ok=.false.
-              CALL EASKOK('Not a plant database!',
+              CALL EASKOK('Not a plant database',
      &                    'Respecify?',OK,nbhelp)
               CALL USRMSG(' ',' ','-')
               if(ok) goto 100
@@ -1372,7 +1372,7 @@ C Recover item pointers.
       return
 
 C Error trap routine.
-99999 call usrmsg(' ','Error reading plant database!','W')
+99999 call usrmsg(' ','Error reading plant database','W')
       goto 100
 
       end

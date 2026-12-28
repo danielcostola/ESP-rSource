@@ -104,7 +104,7 @@ C List out an ASCII file.
         IUNIT=IFIL+1
         CALL LISTAS(IUNIT,LFIL,IER)
         IF(IER.LT.0)THEN
-          CALL EASKOK('Problem opening ASCII file!',
+          CALL EASKOK('Problem opening ASCII file',
      &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 6
         ENDIF

@@ -771,7 +771,7 @@ C=========
       IF (CLOSE) THEN
         battery_capacity         = 1.E-5
         WRITE(IUOUT,*)
-     &' SOFC_A42_static: battery capacity must not be zero!'
+     &' SOFC_A42_static: battery capacity must not be zero'
         WRITE(IUOUT,*)' It has been set to 1.E-5 J'
       ENDIF
       battery_max_charge_rate    = ADATA(IPCOMP,105)

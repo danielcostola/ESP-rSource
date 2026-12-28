@@ -1373,7 +1373,7 @@ C     the calculation of the right-hand side
       endif
       if (QLoss .GT. 0.) then
         write(6,*) 'Warning: stratified tank model'
-        write(6,*) 'Boiling temperature of fluid exceeded!'
+        write(6,*) 'Boiling temperature of fluid exceeded'
         write(6,*) 'Please check components leading to tank'
       endif
 

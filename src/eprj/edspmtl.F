@@ -584,7 +584,7 @@ C blank the temporary data description array
            DADESC(J)=' '
   23    CONTINUE
       elseif(ier.ne.0) then
-        call edisp(iuout,'Error occured when reading the data!')
+        call edisp(iuout,'Error occured when reading the data')
         call edisp(iuout,'Please re-enter.')
         goto 8
       endif
@@ -745,7 +745,7 @@ C Now display the menu.
         CALL EMENU('Pressure Coefficient Sets:',PCITM,NITMS,IVERT)
         IF(IVERT.EQ.NITMS)THEN
           CALL USRMSG(
-     &      'You must select one pressure coefficient set!',' ','W')
+     &      'You must select one pressure coefficient set',' ','W')
           GOTO 71
         ELSEIF(IVERT.EQ.NITMS-1)THEN
           helptopic='special_file_wind'
@@ -904,7 +904,7 @@ C Now display the menu.
         CALL EMENU('Pressure Coefficient Sets:',PCITM,NITMS,IVERT)
         IF(IVERT.EQ.NITMS)THEN
           CALL USRMSG(
-     &     'You must select one pressure coefficient set!',' ','W')
+     &     'You must select one pressure coefficient set',' ','W')
           GOTO 70
         ELSEIF(IVERT.EQ.NITMS-1)THEN
           helptopic='special_file_wind'
@@ -967,7 +967,7 @@ C Check composite name of surface with composite name in MLC common.
           endif
   5     continue
         if(imatch.eq.0) then
-          call edisp(iuout,'Error: probably no MLC defined!')
+          call edisp(iuout,'Error: probably no MLC defined')
           return
         endif
 
@@ -1016,7 +1016,7 @@ C Help text for this menu.
         if(ino.le.header.and.ino.gt.ndisp) ino=-1
         if(ino.gt.header.and.ino.le.ndisp) then
           if(pnam(ino-header)(1:7).eq.'Air gap') then 
-            call edisp(iuout,' Cannot put a solid node here!') 
+            call edisp(iuout,' Cannot put a solid node here') 
             goto 7
           endif
 
@@ -1040,7 +1040,7 @@ C Check if the node has an existing special component.
               if(iso.eq.ispmloc(k,2).and.iz.eq.ispmloc(k,1).and.nodloc
      &              .eq.ispmloc(k,3).and.k.ne.ispmn) then
                 call easkok(
-     &            'A special component is associated with this node!',
+     &            'A special component is associated with this node',
      &            'Add another?',OK,nbhelp)
                 if(.not.ok) then
                   ino=-4
@@ -1052,7 +1052,7 @@ C Check if the node has an existing special component.
                 ispmloc(ispmn,3)=nodloc
               endif
               if(nspmnod+1.gt.mspmnod) then 
-                call edisp(iuout,' Maximum number of nodes exceeded!')
+                call edisp(iuout,' Maximum number of nodes exceeded')
                 ino=-5
                 goto 7
               endif

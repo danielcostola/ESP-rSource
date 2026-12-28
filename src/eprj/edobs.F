@@ -522,7 +522,7 @@ C To delete the last obstruction, dereference the file and exit.
             endif
             call redraw(IER)
           ELSE
-            CALL USRMSG(' ',' Too many obstructions defined!','W')
+            CALL USRMSG(' ',' Too many obstructions defined','W')
             GOTO 92
           ENDIF
 
@@ -2747,7 +2747,7 @@ C deleted at one time.
               call geowrite2(IUF,LGEOM(ICOMP),ICOMP,iuout,3,IER)
               CALL redraw(IER)
             ELSE
-              CALL USRMSG(' ',' Too many visuals defined!','W')
+              CALL USRMSG(' ',' Too many visuals defined','W')
               GOTO 92
             ENDIF
 

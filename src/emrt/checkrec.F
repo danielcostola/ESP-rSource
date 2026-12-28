@@ -202,7 +202,7 @@ c  Parallel and same orientation of surfaces.
          iarect(j,i)=0
          if (ivis(i,j).ne.-1) then
          write(outs,'(A,I3,A,I3,A)')' Fault in visiblity matrix: surf',
-     &                              i,' to surf ',j,' should be -1!'
+     &                              i,' to surf ',j,' should be -1'
          call edisp(iuout,outs)
          endif
          goto 800

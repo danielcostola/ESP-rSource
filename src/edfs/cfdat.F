@@ -336,7 +336,7 @@ C Note: ntcze is a local variable representing total number of East cells.
   213   continue
         if(ntcze.ne.NTCZ)then
           call usrmsg('Total number of cells on East and West',
-     &      'face differ. Not allowed in curviliniear!','W')
+     &      'face differ. Not allowed in curviliniear','W')
         endif
       endif
 
@@ -1373,7 +1373,7 @@ C Error trapping.
       goto 999
 
 C Error trap on read error.
-  999 CALL edisp(IUOUT,'CFDDAT: error reading cfd file!')
+  999 CALL edisp(IUOUT,'CFDDAT: error reading cfd file')
       CALL EDISP(IUOUT,OUTSTR)
 
   100 RETURN
@@ -1407,7 +1407,7 @@ C IGETCN - Identify mass flow connection. (used for coupling purpose)
       
 C Error trap on read error.
       IER=1
-      CALL edisp(IUOUT,'GETCNN: error reading cfd file!')
+      CALL edisp(IUOUT,'GETCNN: error reading cfd file')
       CALL EDISP(IUOUT,OUTSTR)
 
   100 RETURN
@@ -1438,7 +1438,7 @@ C          (used for coupling purpose)
       
 C Error trap on read error
       IER=1
-      CALL edisp(IUOUT,'IGETND: error reading cfd file!')
+      CALL edisp(IUOUT,'IGETND: error reading cfd file')
       CALL EDISP(IUOUT,OUTSTR)
 
   100 RETURN

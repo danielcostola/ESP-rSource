@@ -228,7 +228,7 @@ c Explains sky & time menu.
         else
           helptopic='sky_file_not_generated'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Sky file not yet generated!',
+          CALL EASKOK('Sky file not yet generated',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
           goto 10
@@ -522,7 +522,7 @@ C Explains composition/geometry menu.
         else
           helptopic='e2r_outside_not_created'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Descriptions not yet generated!',
+          CALL EASKOK('Descriptions not yet generated',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
           goto 10

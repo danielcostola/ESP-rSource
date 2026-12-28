@@ -690,7 +690,7 @@ C DVDMSH allows dividing mesh widths.
           NCHCK=NDim+2*NAdd
           IF(NCHCK.GT.MaxLvl)THEN
             CALL USRMSG('Maximum number of mesh widths exceeded.',
-     &                  'Command ignored !','W')
+     &                  'Command ignored','W')
           ELSE
             NumDim=NumDim+NAdd
             DO 20 I=NumDim,ILvl+NDiv,-1
@@ -804,7 +804,7 @@ C Check if this width is referenced in the material or boundary geometries.
           CALL CHKREF(ILvl,IndDim,IER)
           IF(IER.EQ.-1)THEN
             CALL USRMSG('The selected width is referenced by',
-     &                 'a material geometry.     Command ignored!','W')
+     &                 'a material geometry.     Command ignored','W')
           ELSE
             IDim=ILvl*2+1
             NumDim=NumDim-1

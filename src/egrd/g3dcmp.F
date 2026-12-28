@@ -699,7 +699,7 @@ C *********************************************************************
           IF(DZ1.LT.1.E-2.AND.DZ2.LT.1.E-2.AND.
      &      (XVALU-XMN).GT.1.E-4.AND.(XMX-XVALU).GT.1.E-4)THEN
             CALL USRMSG('Selected gridding line is',
-     &                  'very near to existing one !','W')
+     &                  'very near to existing one','W')
             RETURN
           ENDIF
    10   CONTINUE
@@ -742,7 +742,7 @@ C *********************************************************************
           CALL ETPLOT(XMIN2,ZVALU,iupdown,isym)
         ENDIF
       ELSE
-        CALL USRMSG(' ','Selected point is not within the surface!','W')
+        CALL USRMSG(' ','Selected point is not within the surface','W')
       ENDIF
       call forceflush()
 
@@ -783,7 +783,7 @@ C *********************************************************************
           IF(DX1.LT.1.E-2.AND.DX2.LT.1.E-2.AND.
      &      (ZVALU-ZMN).GT.1.E-4.AND.(ZMX-ZVALU).GT.1.E-4)THEN
             CALL USRMSG('Selected gridding line is',
-     &                  'very near to existing one !','W')
+     &                  'very near to existing one','W')
             RETURN
           ENDIF
    10   CONTINUE
@@ -826,7 +826,7 @@ C *********************************************************************
           CALL ETPLOT(XVALU,ZMIN2,iupdown,isym)
         ENDIF
       ELSE
-        CALL USRMSG(' ','Selected point is not within the surface!','W')
+        CALL USRMSG(' ','Selected point is not within the surface','W')
       ENDIF
       RETURN
       END

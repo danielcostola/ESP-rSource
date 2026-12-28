@@ -575,7 +575,7 @@ C If all values are still 0.0 then not an actual material.
                     write(outs,'(A,I3,2A)') 
      &                ' Material array reference ',matarrayindex,
      &                ' has no data, or all zero...',NAM
-                    call usrmsg(outs,'Please check your selection!','W')
+                    call usrmsg(outs,'Please check your selection','W')
                     ier=1  ! set so that matmiss can be incremented
                   endif
                 endif
@@ -3314,7 +3314,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs248,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found'
         call edisp248(iuout,outs248,100)
         call edisp(iuout,' ')
         MLDBOK=.FALSE.
@@ -3325,7 +3325,7 @@ C Open Ooptical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it','W')
         OPTKOK=.FALSE.
         IER=0
       else

@@ -409,7 +409,7 @@ C This option only recommended for internal views.
           helptopic='ext_MRTview'
           call gethelptext(helpinsub,helptopic,nbhelp)
           write(outs,'(a)')
-     &      'This option not recommended for external views!'
+     &      'This option not recommended for external views'
           call EASKOK(outs,'Continue?',ok,nbhelp)
           if (.not.ok) goto 10
         endif
@@ -1138,7 +1138,7 @@ C Exit.
         else
           helptopic='e2r_remind_to_save'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('View information not saved!',
+          CALL EASKOK('View information not saved',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
         endif

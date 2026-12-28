@@ -268,7 +268,7 @@ C depending on component type.
             CALL MF460C(ICNN,DP,DFDDP)
           ELSE
             call edisp(IMFTU,' ')
-            call edisp(IMFTU,'MFSOLV: unresolvable flow error!')
+            call edisp(IMFTU,'MFSOLV: unresolvable flow error')
             close(ieout)
             CALL ERPFREE(ieout,ISTAT)
             call epwait
@@ -444,7 +444,7 @@ C Solve for {PRC} vector.
          PRC(INOD)=RHS(INOD)
    64    CONTINUE
       ELSE
-        call edisp(IMFTU,'MFSOLV: unresolvable solution error!')
+        call edisp(IMFTU,'MFSOLV: unresolvable solution error')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -2267,7 +2267,7 @@ C                    to m,max if DELP > dP @ m,max.
       ELSE IF(DELP.LE.DPFMAX) THEN
          MFL=FMAX
       ELSE
-        call edisp(iuout,' MF310C: error on root bracketing !')
+        call edisp(iuout,' MF310C: error on root bracketing')
          close(ieout)
           CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -2700,7 +2700,7 @@ C NMAX should be the same as MNOD in net_flow.h
         call edisp(iuout,msg)
         call epwait
         call epagend
-        STOP ' LUDCMP: local array VV too small!'
+        STOP ' LUDCMP: local array VV too small'
       ENDIF
 
       D=1.0
@@ -2713,7 +2713,7 @@ C Loop over rows to get implicit scaling information.
    11   CONTINUE
         call eclose(REAL(AAMAX),0.00,0.00001,close)
         IF(close)then
-          call edisp(iuout,'LUDCMP: Singular matrix !')
+          call edisp(iuout,'LUDCMP: Singular matrix')
           call epwait
           call epagend
           STOP

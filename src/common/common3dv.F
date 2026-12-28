@@ -149,7 +149,7 @@ C If viewpoint or bounds changed then recalculate viewing parameters.
           ELSE
             ier=1
             CALL USRMSG(' ',
-     &       ' The eye and viewed position are too close!','W')
+     &       ' The eye and viewed position are too close','W')
             RETURN
           ENDIF
           CALL LENS(IER)

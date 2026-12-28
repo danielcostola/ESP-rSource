@@ -1866,7 +1866,7 @@ C-------------------------------------------------------------------------
 C     Has a fatal error occured?
 C-------------------------------------------------------------------------
       if ( bFatal_error ) then
-         write (itu,*) 'Metal Hydride storage model: Fatal error!'
+         write (itu,*) 'Metal Hydride storage model: Fatal error'
          stop
       endif
 C-------------------------------------------------------------------------

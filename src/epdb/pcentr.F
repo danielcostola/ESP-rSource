@@ -79,7 +79,7 @@ C Read components data from file
           call usrmsg(' ',' File is obsolete.','-')
           goto 100
         ELSE IF(PZDESC(1:25).NE.' PLANT COMPONENT DATABASE') THEN
-          call usrmsg(' ',' Not a PLANT COMPONENT DATABASE!','-')
+          call usrmsg(' ',' Not a PLANT COMPONENT DATABASE','-')
           goto 100
         END IF
 

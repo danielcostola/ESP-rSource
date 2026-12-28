@@ -692,7 +692,7 @@ C     &        cfgroot(1:lnblnk(cfgroot)),'.mrt'
 
 C Read geometry file for either calculation purpose
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first','W')
           GOTO 10
         endif
         IC=-1
@@ -734,11 +734,11 @@ c Change npatch.
 
 c Calculate viewfactors for input geometry.
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first','W')
           GOTO 10
         endif
         if(ICOMP.eq.-1)then
-          CALL USRMSG(' ',' Please select a zone!','W')
+          CALL USRMSG(' ',' Please select a zone','W')
           GOTO 10
         endif
 
@@ -754,11 +754,11 @@ C Proceed with TMRT calculations after asking for the
 C temperatures of all surfaces, dimensions and coordinates
 C of rectangular body.
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first','W')
           GOTO 10
         endif
         if(ICOMP.eq.-1)then
-          CALL USRMSG(' ',' Please select a zone!','W')
+          CALL USRMSG(' ',' Please select a zone','W')
           GOTO 10
         endif
         if(NCUB(ICOMP).eq.0)then
@@ -853,7 +853,7 @@ C default (area weighted) viewfactors and no MRT sensors.
         if(ier.ne.0)then
           helptopic='problem_reading_existing'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKMBOX('Problem reading viewfactor file!',
+          CALL EASKMBOX('Problem reading viewfactor file',
      &      'Options:','reread','create new file','cancel',
      &      ' ',' ',' ',' ',' ',irt,nbhelp)
           if(irt.eq.1)then

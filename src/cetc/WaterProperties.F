@@ -381,7 +381,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       if (IsInLiquidPhase(Temp, Pressure)) THEN
          call UNWRAPDENL(Temp,Pressure,density,nit,limit)
       ELSE
-         write (*,*)' Water has boiled!! Temp = ', Temp, 'Pressure = '
+         write (*,*)' Water has boiled. Temp = ', Temp, 'Pressure = '
      &        ,Pressure
          STOP
       ENDIF
@@ -419,7 +419,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       if (.not.IsInLiquidPhase(Temp, Pressure)) THEN
          call UNWRAPDEN(Temp,Pressure,H20GasDensity,nit,limit)
       ELSE
-         write (*,*)' Steam has Condensed!'
+         write (*,*)' Steam has Condensed'
          STOP
       ENDIF
       RETURN
