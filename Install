@@ -590,16 +590,6 @@ else
   echo "The $compiler compiler set will be used."
 fi
 
-# The self tests (ASHRAE 140, CIBSE TM33) are python scripts.
-if [ "$platform" = "linux" ] || [ "$platform" = "mac" ]; then
-  if ! command -v python3 >/dev/null 2>&1; then
-    echo " "
-    echo "Error: python3 not found; please install it (e.g. sudo apt install python3) ... exiting."
-    echo " "
-    exit 1
-  fi
-fi
-
 # Prompt for inclusion of H3K reports (in xml output)
 # on supported platforms (presently linux, cygwin and mingw).
 if [ "$mode" = "interactive" ]; then

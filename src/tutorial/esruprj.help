@@ -14818,9 +14818,11 @@ Casual gains can be specified with various units:'
 '    results with those stored with the models.'
 ' e) ASHRAE 140-2023: building fabric, equipment and air-side tests.'
 ' f) CIBSE TM33: software tests.'
+' g) test suite: all the tests that check their own results, in one'
+'    report. The same tests are run before each release.'
 '  '
-'To check a new installation use e). Options c) and d) are for'
-'developers and need their list file to be edited first.'
+'To check a new installation use g). Options c) and d) are for'
+'developers.'
 *enditem
 
 *item mvalid ashrae140-2023
@@ -14828,19 +14830,40 @@ Casual gains can be specified with various units:'
 'the results with the acceptance ranges of the standard (Annex A3).'
 'The standard asks for 90% of the results of each group in range.'
 '  '
-'Fabric takes a few minutes and equipment about 10 minutes. Python 3'
-'is needed. The models, the reporting forms and the notes are in the'
-'validation folders ASHRAE140_fabric, _equipment, _airside, _report.'
+'Several cases run at the same time, one for each processor: all of'
+'them take from a few minutes to half an hour. The ranges are in the'
+'file validation/ASHRAE140_report/limits.txt, the reporting forms and'
+'the notes in the same folder.'
+*enditem
+
+*item mvalid test-suite
+'Runs tests on a copy of the models, compares the results with their'
+'limits and lists them, with a summary at the end (PASS or FAIL).'
+'  '
+' a) quick check: is this installation working? One or two minutes.'
+' b) CEN standards: ENISO 13791, summer room temperatures.'
+' c) ASHRAE 140-2023: building fabric, equipment and air-side cases.'
+' d) CIBSE TM33: software tests.'
+' e) exemplars: one day of each model; checks only that it runs.'
+'  '
+'All of them take from 15 minutes to one hour. "known" marks results'
+'out of range for a known reason; any other one out of range is a'
+'FAIL. The report is in the folder /tmp/esp-r_tests_<user>.'
+'  '
+'To change a limit edit the text file of the tests in the validation'
+'folder: stds_list (CEN), ASHRAE140_report/limits.txt or'
+'CIBSE_TM33/limits.txt.'
 *enditem
 
 *item mvalid cibse-tm33
 'Runs the CIBSE TM33 (2006) software tests on a copy of the models and'
-'compares the results with the TM33 reference values. Python 3 is'
-'needed. TM33 was withdrawn: the tests are kept for reference.'
+'compares the results with the TM33 reference values. TM33 was'
+'withdrawn: the tests are kept for reference.'
 '  '
 'G7, G8 and G10 have results outside the tolerance for known reasons,'
 'explained in validation/CIBSE_TM33/README.md. G9 is the only test of'
-'air flow networks in these suites.'
+'air flow networks in these suites. The reference values are in the'
+'file validation/CIBSE_TM33/limits.txt.'
 *enditem
 
 *item mvalid selftest-overview

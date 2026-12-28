@@ -16,6 +16,7 @@ cp -a "$ESP" "$OUT/opt/esp-r"
 
 # Tools used by ESP-r (system calls) and its scripts, plus the X server.
 TOOLS="sh bash tcsh csh mkdir rm cp mv chmod ls cat gzip gunzip tar sed awk gawk grep date env
+       timeout xargs nproc sleep tail dirname basename head
        XWin xkbcomp xterm import convert"
 for t in $TOOLS; do
   f=$(command -v "$t" 2>/dev/null) || { echo "warning: $t not found"; continue; }

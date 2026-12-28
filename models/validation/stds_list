@@ -1576,7 +1576,7 @@
 *metric
 # min, max, description, data key word, zone id, surf id, std_val
 38.2 39.2 Maximum_Oper_temp Max_value 1 0 39.0    
-33.6 34.6 Maximum_Oper_temp Max_value 2 0 33.9  
+33.6 34.6 Maximum_Oper_temp Max_value 2 0 33.9  known
 33.0 34.0 Maximum_Oper_temp Max_value 3 0 33.5    
 37.1 38.1 Maximum_Oper_temp Max_value 4 0 37.9  
 31.7 32.7 Maximum_Oper_temp Max_value 5 0 32.2    
@@ -1612,9 +1612,9 @@
 *disp B.dat
 *stdval ESP-r_version_11.2
 *metric
-35.4 36.4 Maximum_Oper_temp Max_value 1 0 35.9    
-29.4 30.4 Maximum_Oper_temp Max_value 2 0 29.6  
-27.6 28.6 Maximum_Oper_temp Max_value 3 0 28.2    
+35.4 36.4 Maximum_Oper_temp Max_value 1 0 35.9  known
+29.4 30.4 Maximum_Oper_temp Max_value 2 0 29.6  known
+27.6 28.6 Maximum_Oper_temp Max_value 3 0 28.2  known
 33.2 34.2 Maximum_Oper_temp Max_value 4 0 34.1  
 26.2 27.2 Maximum_Oper_temp Max_value 5 0 26.8    
 25.9 26.9 Maximum_Oper_temp Max_value 6 0 26.6  
