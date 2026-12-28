@@ -3349,10 +3349,6 @@ C Plot casual gains and set to fixed width menu font.
       if (MMOD.eq.8)then
 C        write(6,'(a,3i2)') 'EDCAS IFS,ITFS,IMFS',IFS,ITFS,IMFS
         lastmenufont=IMFS
-        if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=1
-        if(IMFS.eq.6) IMFS=2
-        if(IMFS.eq.7) IMFS=3
         lastbuttonfont=IFS
         lasttextfont=ITFS
         call userfonts(IFS,ITFS,IMFS)
@@ -3486,7 +3482,7 @@ C Now display the menu.
       else
         write(title,'(2a)') 'Gains: ',zname(ICOMP)(1:lnzname(ICOMP))
       endif
-      CALL EMENU(title,VERT,MVERT,IVERT)
+      CALL EMENUT(title,VERT,MVERT,IVERT)
       if (IVERT.EQ.1)THEN
 
 C Import profile.

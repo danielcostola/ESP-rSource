@@ -445,6 +445,7 @@ static int            _dircount = 0;
 static int            _pathparts = 0;
 static int            _placecnt = 0;
 
+static int            _pick_dir = 0;   /* 1: choose a folder */
 static FibButton     _btn_ok;
 static FibButton     _btn_cancel;
 static FibButton     _btn_filter;
@@ -952,7 +953,7 @@ static void fib_expose (Display *dpy, Window realwin) {
 
       uint8_t can_hover = 1; // special case
       if (_btns[i] == &_btn_ok) {
-        if (_fsel < 0 || _fsel >= _dircount) {
+        if (!_pick_dir && (_fsel < 0 || _fsel >= _dircount)) {
           can_hover = 0;
         }
       }
@@ -1176,6 +1177,7 @@ static int fib_dirlistadd (Display *dpy, const int i, const char* path, const ch
 /*   if (!_fib_hidden_fn && name[0] == '.') return -1; */
   if (!strcmp (name, ".")) return -1;
   if (!strcmp (name, "..")) return -1;
+  if (_pick_dir && name[0] == '.') return -1;   /* no hidden folders */
   strcpy (tp, path);
   strcat (tp, name);
   if (access (tp, R_OK)) {
@@ -1337,6 +1339,15 @@ static void cb_cancel (Display *dpy) {
 }
 
 static void cb_open (Display *dpy) {
+  if (_pick_dir) {   /* the selected folder, or the one shown */
+    strcpy (_rv_open, _cur_path);
+    if (_fsel >= 0 && _fsel < _dircount && (_dirlist[_fsel].flags & 4)) {
+      strcat (_rv_open, _dirlist[_fsel].name);
+      strcat (_rv_open, "/");
+    }
+    _status = 1;
+    return;
+  }
   if (_fsel >= 0 && _fsel < _dircount) {
     fib_open (dpy, _fsel);
   }
@@ -1988,7 +1999,7 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
 
   populate_places (dpy);
 
-  strcpy (_btn_ok.text,     "Open");
+  strcpy (_btn_ok.text,     _pick_dir ? "Select" : "Open");
   strcpy (_btn_cancel.text, "Cancel");
   strcpy (_btn_filter.text, "List All Files");
 /*   strcpy (_btn_places.text, "Show Places");
@@ -2240,14 +2251,15 @@ int x_fib_handle_events (Display *dpy, XEvent *event) {
             if (right_counter % 2 == 0) {  // Only move every second key press
               if (_fsel >= 0 && _fsel < _dircount) {
                 if (_dirlist[_fsel].flags & 4) {
-                  cb_open(dpy);
+                  fib_open(dpy, _fsel);
                 }
               }
             }
             right_counter++;
             break;
           case XK_Return:
-            cb_open (dpy);
+            if (_pick_dir && _fsel >= 0 && _fsel < _dircount) fib_open (dpy, _fsel);
+            else cb_open (dpy);
             break;
           default:
             if ((key >= XK_a && key <= XK_z) || (key >= XK_0 && key <= XK_9)) {
@@ -2396,30 +2408,43 @@ static char browse_ext[16] = "";
 extern char esp_browse_hint[16];   /* esru_util.c, setbrowseext_ */
 static int fib_filter_ext(const char *name) {
     const int len = strlen(name), le = strlen(browse_ext);
+    if (_pick_dir) return 0;     /* folders only */
     if (le == 0) return 1;
     return (len > le && !strcasecmp(&name[len - le], browse_ext));
 }
 
 /* xbrowsefile_: open the file browser from Fortran.
-   fret  returned file name (absolute path), blank padded to lfret
+   fret  current file name (if an absolute path the browser opens in its folder);
+         returned file name (absolute path), blank padded to lfret
    ext   extension to show, e.g. ".cfg" (blank = all files)
    ier   0 file selected, -3 cancelled or no display */
 void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
   Display *dpy;
   int i, n = 0, st = 0;
-  char title[48];
+  char title[48], dir[256];
+  struct stat fs;
   for (i = 0; i < lext && n < 15; i++) if (ext[i] != ' ') browse_ext[n++] = ext[i];
   browse_ext[n] = '\0';
   if (n == 0 && esp_browse_hint[0] != '\0') {   /* expected type set by the prompt */
     strncpy(browse_ext, esp_browse_hint, 15); browse_ext[15] = '\0'; n = (int) strlen(browse_ext);
   }
+  _pick_dir = (esp_browse_hint[0] == '/');   /* folder, returned with a / at its end */
+  if (_pick_dir) n = 0;
   *ier = -3;
   dpy = XOpenDisplay(0);
   if (!dpy) return;
   x_fib_cfg_filter_callback(fib_filter_ext);
-  if (n) snprintf(title, sizeof(title), "Select file (*%s)", browse_ext);
+  if (_pick_dir) snprintf(title, sizeof(title), "Select folder");
+  else if (n) snprintf(title, sizeof(title), "Select file (*%s)", browse_ext);
   else snprintf(title, sizeof(title), "Select file (all)");
   x_fib_configure(1, title);
+  dir[0] = '\0';
+  if (fret[0] == '/' && lfret < (int) sizeof(dir)) {
+    memcpy(dir, fret, lfret); dir[lfret] = '\0';
+    *(strrchr(dir, '/') + 1) = '\0';
+  }
+  if (dir[0] && !stat(dir, &fs) && S_ISDIR(fs.st_mode)) x_fib_configure(0, dir);
+  _fib_filter_fn = 1;
   x_fib_show(dpy, 0, 300, 300);
   while (st == 0) {
     XEvent event;
@@ -2440,6 +2465,7 @@ void xbrowsefile_(char *fret, char *ext, long int *ier, int lfret, int lext) {
     }
     if (fn != NULL) free(fn);
   }
+  _pick_dir = 0;
   XCloseDisplay(dpy);
 }
 

@@ -2796,6 +2796,14 @@ C If prj was started in a model folder prepend to path.
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',               
      &                dguess,lltmp,'models folder',IER,nbhelp)
 
+C Cancel: back to the list of exemplar groups.
+                    if(IER.eq.-3)then
+                      exemplar='UNKNOWN'
+                      REWIND(iexfil,ERR=92)
+                      useraction='continue'
+                      goto 41
+                    endif
+
                     write(doit,'(2a)') 'mkdir ',lltmp(1:lnblnk(lltmp))
                     call runit(doit,'-')
                     call pausems(100)
@@ -2860,6 +2868,14 @@ C there is a file browser returning folder name via lltmp.
                     call gethelptext(helpinsub,helptopic,nbhelp)
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',
      &                dguess,lltmp,'models folder',IER,0)
+
+C Cancel: back to the list of exemplar groups.
+                    if(IER.eq.-3)then
+                      exemplar='UNKNOWN'
+                      REWIND(iexfil,ERR=92)
+                      useraction='continue'
+                      goto 41
+                    endif
 
                     lnup=lnblnk(lltmp)
                     lnblankup=iprevblnk(lltmp,lnup)

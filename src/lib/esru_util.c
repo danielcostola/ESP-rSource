@@ -954,7 +954,7 @@ void esp_crash_init_(void) { }
 /* Expected file type for the next file browser (e.g. ".cfg"), used when the
    current or default file name has no extension. Set with
    call setbrowseext('.cfg') before a file prompt, clear with
-   call setbrowseext(' ') after it. */
+   call setbrowseext(' ') after it. '/' browses for a folder. */
 char esp_browse_hint[16] = "";
 void setbrowseext_(char *ext, int lext)
 {

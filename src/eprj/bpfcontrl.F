@@ -201,11 +201,6 @@ C blank, call ezctli to clear commons and save the configuration file.
         else
           call usrmsg('Cannot save control data while in browse',
      &                'mode, you must first `own` the model.','W')
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           goto 92
         endif
         return
@@ -266,10 +261,6 @@ C and ask user which control to focus on first.
 C Switch to fixed width menu font. If possible switch
 C to a smaller fixed width font because this is a wide menu.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       call userfonts(IFS,ITFS,IMFS)
@@ -571,7 +562,7 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
 C Now display the menu.
-      CALL EMENU('Controls',VERT,MVERT,IVERT)
+      CALL EMENUT('Controls',VERT,MVERT,IVERT)
 
       IF(IVERT.EQ.1)THEN
 
@@ -587,11 +578,6 @@ C Edit project level description.
      &    ISTRW,'Base case control','overall control desc',IER,nbhelp)
         if(t248(1:2).ne.'  '.and.t248(1:4).ne.'UNKN')ctldoc=t248
         if(ctldoc(1:5).EQ.'NONE ')then
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           GOTO 92
         endif
       ELSEIF(IVERT.EQ.3)THEN
@@ -653,11 +639,6 @@ c from the configuration file.
 c Match single zone with single control function.
           ICASCF(1)=1
           LINKED=.TRUE.
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           GOTO 92
 
 c Relate control function to associated zone.
@@ -668,11 +649,6 @@ c Remember zero implies no control.
      &               'for zone 1?',0,'F',MCOM,'F',0,
      &               'associated control',IERI,nbhelp)
             if(ieri.eq.-3)then
-              if(IMFS.eq.4) IMFS=0
-              if(IMFS.eq.5) IMFS=1
-              if(IMFS.eq.6) IMFS=2
-              if(IMFS.eq.7) IMFS=3
-              call userfonts(IFS,ITFS,IMFS)
               goto 92
             endif
             ICASCF(1)=ica
@@ -765,11 +741,6 @@ C Local variable ireturn is non-zero to signal user wants to exit.
             IF(OK)then
               IRETURN=1
             else
-              if(IMFS.eq.4) IMFS=0
-              if(IMFS.eq.5) IMFS=1
-              if(IMFS.eq.6) IMFS=2
-              if(IMFS.eq.7) IMFS=3
-              call userfonts(IFS,ITFS,IMFS)
               goto 92
             endif
           else
@@ -782,11 +753,6 @@ C Local variable ireturn is non-zero to signal user wants to exit.
           call check_CFC_control_validity(CFCcontrolOK)
           if(.not.CFCcontrolOK)then
             IVERT=-1
-            if(IMFS.eq.4) IMFS=0
-            if(IMFS.eq.5) IMFS=1
-            if(IMFS.eq.6) IMFS=2
-            if(IMFS.eq.7) IMFS=3
-            call userfonts(IFS,ITFS,IMFS)
             goto 92
           endif
         endif
@@ -829,11 +795,6 @@ C and save the system configuration file.
         else
           call usrmsg('Cannot save control data while in browse',
      &                'mode. You must first `own` the model.','W')
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           goto 92
         endif
       ELSEIF(IVERT.EQ.(MVERT-3))THEN
@@ -930,11 +891,6 @@ C Warn user to update any connections to plant loops.
         elseif(IW.eq.3)then
           call ADDCNTL(icfoc,'C')
         elseif(IW.eq.4)then
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           goto 92
         endif
         call edisp(iuout,
@@ -1085,11 +1041,6 @@ C selection.
         IMFS=imfstorestore
         call userfonts(IFS,ITFS,IMFS)
         if(ISW.eq.0)then
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           goto 92
         elseif(ISW.eq.1)then
 
@@ -1328,37 +1279,17 @@ C current day type data..
           if(idi.eq.1)then
             goto 64   ! jump back to sensor/actuator/period choice
           else
-            if(IMFS.eq.4) IMFS=0
-            if(IMFS.eq.5) IMFS=1
-            if(IMFS.eq.6) IMFS=2
-            if(IMFS.eq.7) IMFS=3
-            call userfonts(IFS,ITFS,IMFS)
             goto 92   ! jump to main menu
           endif
         elseif(ISW.eq.0)then
-          if(IMFS.eq.4) IMFS=0
-          if(IMFS.eq.5) IMFS=1
-          if(IMFS.eq.6) IMFS=2
-          if(IMFS.eq.7) IMFS=3
-          call userfonts(IFS,ITFS,IMFS)
           GOTO 92
         endif
       ELSE
         IVERT=-1
-        if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=1
-        if(IMFS.eq.6) IMFS=2
-        if(IMFS.eq.7) IMFS=3
-        call userfonts(IFS,ITFS,IMFS)
         GOTO 92
       ENDIF
       IVERT=-4
       call usrmsg(' ',' ','-')
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
-      call userfonts(IFS,ITFS,IMFS)
       GOTO 92
 
       END ! of CONTRL
@@ -1509,10 +1440,6 @@ C Building control day types.
 C Switch to slightly smaller fixed width font for menu. Base size on
 C current IMFS or ITFS sizes and remember so can restore.
       lastmenufont=istdimfs
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=istdifs
       lasttextfont=istditfs
       call userfonts(IFS,ITFS,IMFS)
@@ -1569,7 +1496,7 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
  
 C Now display the menu.
-      CALL EMENU('Control periods',VERT,MVERT,IVERT)
+      CALL EMENUT('Control periods',VERT,MVERT,IVERT)
       if(IVERT.EQ.mvert)then
         IMFS=lastmenufont    ! reset to std proportional font
         ITFS=lasttextfont

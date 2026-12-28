@@ -454,10 +454,6 @@ C Switch menu to fixed width font.
 C Switch to fixed width font for menu. Base size on current
 C IMFS or ITFS sizes and remember so can restore.
         lastmenufont=IMFS
-        if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=1
-        if(IMFS.eq.6) IMFS=2
-        if(IMFS.eq.7) IMFS=3
         lastbuttonfont=IFS
         lasttextfont=ITFS
         call userfonts(IFS,ITFS,IMFS)
@@ -501,7 +497,7 @@ C Help text for this menu.
         call gethelptext(helpinsub,helptopic,nbhelp)
 
 C Now display the menu.
-        CALL EMENU('Zone Boundary Conditions',VERT,MVERT,IVERT)
+        CALL EMENUT('Zone Boundary Conditions',VERT,MVERT,IVERT)
         IF(IVERT.LE.MHEAD)THEN
 
 C Within the header so skip request.

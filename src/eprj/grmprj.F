@@ -268,7 +268,7 @@ C Control options.
         NITEMS=m+MCTL
       endif
 
-      CALL EMENU('Random perturbations',ITEMS,NITEMS,IPICK)
+      CALL EMENUT('Random perturbations',ITEMS,NITEMS,IPICK)
 
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
@@ -422,17 +422,9 @@ C Set log file.
 C Edit a gremlin.
       elseif (IPICK.gt.MHEAD .and. IPICK.le.(NITEMS-MCTL)) then
 
-C Set variable font.
-        IMFS=IMFS+4
-        call userfonts(IFS,ITFS,IMFS) ! variable font
-
         CALL KEYIND(NITEMS,IPICK,ind,io)
         itmp=indgrm(ind)
         CALL GRM_ED(itmp,saved,IER)
-
-C Return to monospace menu font.
-        IMFS=IMFS-4
-        call userfonts(IFS,ITFS,IMFS)
 
 C If the menu is paged, make sure the menu returns to the current page.
         if (IPFLG.gt.0) then

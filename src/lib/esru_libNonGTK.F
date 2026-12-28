@@ -128,14 +128,6 @@ C Begin with prompts.
       IF(MMOD.EQ.8)THEN
 
 C If in graphic mode use graphic faciltiies to edit the number.
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iiwidth=10
@@ -159,20 +151,12 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           IVAL=IDEFLT
           call usrmsg(' ',' ','-')  ! clear lower display
-          IMFS=lastmenufont         ! reset font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         elseif(idef.eq.2)then
 
 C Cancel button was pressed, reset ival as ivalold and mark as cancel. 
           IVAL=ivalold
           ier=-3
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -182,10 +166,6 @@ C wishes to use prior/existing integer value.
           CALL INTSTR(IVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -366,15 +346,7 @@ C Begin with prompts.
       IF(MMOD.EQ.8)THEN
 
 C If in graphic mode use graphic faciltiies to edit the number
-C and switch to fixed width font for editing.
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
+C and edit it.
         idef=0
         iquery=0
         iwidth=16
@@ -396,10 +368,6 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           RVAL=DEFLT
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -409,10 +377,6 @@ C wishes to use existing real value.
           CALL REL16STR(RVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -584,16 +548,8 @@ C Generate help and default strings.
 
 C Begin with prompts.
 C If in terminal type 8 (dialogue box) use ww facilities to get the
-C string to convert and switch to fixed width font for editing.
+C string to convert and edit it.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iwidth=16
@@ -614,10 +570,6 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           RVAL=DEFLT
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -627,10 +579,6 @@ C wishes to use prior/existing real value.
           CALL EXPSTR(RVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -807,14 +755,6 @@ C Generate custom help text.
 C Get user input via a dialogue box (terminal type 8) or text window read.
 C The file name is limited to ISTRW characters.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         cncl='cancel'
@@ -841,10 +781,6 @@ C leading blanks.
           IF(OK)THEN
             FILEN=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -864,9 +800,17 @@ C (or default) name, all files if there is none. Cancel returns here.
           IDOT=index(WORD144(1:LN),'.',.true.)
           if(IDOT.gt.0.and.LN-IDOT.ge.1.and.LN-IDOT.le.5.and.
      &       index(WORD144(IDOT:LN),'/').eq.0)BEXT=WORD144(IDOT:LN)
-          WORD144=' '
           call xbrowsefile(WORD144,BEXT,IERB)
           IF(IERB.EQ.0)THEN
+            LN=lnblnk(WORD144)
+            if(WORD144(LN:LN).eq.'/'.and.LN.gt.1)then
+
+C A folder was chosen: put the current name in it and ask again.
+              IDOT=index(LASTS(1:last),'/',.true.)
+              WORD144=WORD144(1:LN)//LASTS(IDOT+1:last)
+              if(lnblnk(WORD144).le.int(ISTRW))FILEN=WORD144
+              if(lnblnk(WORD144).le.int(ISTRW))GOTO 20
+            endif
             if(lnblnk(WORD144).gt.int(ISTRW))then
               call usrmsg('Selected path is too long for this entry:',
      &          WORD144,'W')
@@ -874,20 +818,12 @@ C (or default) name, all files if there is none. Cancel returns here.
             endif
             FILEN=WORD144(1:lnblnk(WORD144))
             call usrmsg(' ',' ','-')  ! clear lower display
-            IMFS=lastmenufont         ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ENDIF
           GOTO 20
         ELSEIF(idef.EQ.2)THEN
           IER=-3
           call usrmsg(' ',' ','-')  ! clear lower display
-          IMFS=lastmenufont         ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD144.EQ.' ')THEN
@@ -901,10 +837,6 @@ C wishes to use prior/existing string.
             else
               write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:144)
             endif
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             CALL USRMSG('Current file name is blank!',
@@ -921,10 +853,6 @@ C Must have input a character string: check it is a usable file name.
         endif
         write(FILEN,'(a)',iostat=ios,err=3) WORD144(1:ISTRW)
         call usrmsg('  ','  ','-')
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -1098,16 +1026,8 @@ C Generate custom help text.
 C At this point get user input via dialogue box or Fortran read in
 C the text window. Note that the string read in is limited to
 C ISTRW characters wide. If in terminal type 8 use dialogue box
-C and switch to fixed width font to support editing.
+C and edit it there.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         CALL openaskbox(PROMP1,PROMP2,ISTRW)
@@ -1134,10 +1054,6 @@ C passed into the subroutine will fit within a 92 character WORD buffer.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1151,10 +1067,6 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55,iostat=ios,err=1)LASTS(1:last)
             STRVAL=LASTS(1:last)
             call usrmsg('  ','  ','-')
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             CALL USRMSG('Current string is blank!',
@@ -1173,10 +1085,6 @@ C Must have input a character string; for a file name prompt check it.
         endif
         STRVAL=WORD(1:ISTRW)
         call usrmsg('  ','  ','-')
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -1638,14 +1546,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8 use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         CALL openaskaltbox(PROMP1,PROMP2,CMD,ISTRW)
@@ -1667,10 +1567,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1685,10 +1581,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               CMDACT=.TRUE.
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -1696,10 +1588,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           CMDACT=.TRUE.
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -1710,10 +1598,6 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CMDACT=.FALSE.
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             CALL USRMSG('Current string is blank!',
@@ -1725,10 +1609,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         CMDACT=.FALSE.
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -1873,14 +1753,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8 use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iistrw=int(istrw)
@@ -1903,10 +1775,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1918,10 +1786,6 @@ C leading blanks from string returned.
           write(STRVAL,'(a)') LASTS(1:last)
           CNCLACT=.TRUE.
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -1932,10 +1796,6 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CNCLACT=.FALSE.
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             CALL USRMSG('Current string is blank!',
@@ -1947,10 +1807,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         CNCLACT=.FALSE.
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -2086,14 +1942,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8, use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iistrw=int(istrw)
@@ -2119,10 +1967,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -2137,10 +1981,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=1
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -2148,10 +1988,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           ICACT=1
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(idef.EQ.3)THEN
@@ -2163,10 +1999,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=2
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -2174,10 +2006,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           ICACT=2
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -2188,10 +2016,6 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             ICACT=0
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             CALL USRMSG(' The current string is blank!',
@@ -2203,10 +2027,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         ICACT=0
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -3056,6 +2876,11 @@ C Attributes of session keystroke file.
 
       CHARACTER ANS*2,MSG3*248
       integer lastfont,iuse,imaxwid
+#ifdef OSI
+      integer iw
+#else
+      integer*8 iw   ! written by openmultibox as a C long
+#endif
       dimension choices(10)
       character choices*42
       character itypes*10 
@@ -3191,8 +3016,10 @@ C Copy the choice strings into an array to pass to upd_box_choices.
         write(itypes,9)  ! For future options in upd_box_choices.
    9    format(10('-'))
 
-C Pass choices array into C data structures.
-   19   call upd_box_choices(choices,itypes,nopt,iw)
+C Pass choices array into C data structures (iw is the answer after a
+C request for help).
+   19   iw=imaxwid
+        call upd_box_choices(choices,itypes,nopt,iw)
 
 C Querry which one. Note: openmultibox returns a 9 if help selected.
         call openmultibox(MSG1,MSG2,IW)
@@ -3477,6 +3304,28 @@ C igfh. Then call opengdisp.
       goto 10
       END
 
+
+C ******************** EMENUT ********************
+C EMENU with the fixed width font, for a menu with columns. The current
+C menu font is restored once a choice is made.
+
+      SUBROUTINE EMENUT(NAME,ITEMS,NITMS,INO)
+      COMMON/GFONT/IFS,ITFS,IMFS
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
+      CHARACTER*(*) NAME,ITEMS(NITMS)
+
+      last=IMFS
+      if(MMOD.eq.8.and.IMFS.ge.4.and.IMFS.le.7)then
+        IMFS=IMFS-4
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      CALL EMENU(NAME,ITEMS,NITMS,INO)
+      if(IMFS.ne.last)then
+        IMFS=last
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      return
+      end
 
 C++++++++++ EMENU +++++++++++++++++++++++++++++++++++++++++++++
 C EMENU: Control menu display on various terminals.  Name is a character
@@ -4689,7 +4538,11 @@ C dh is duplicate help list.
       CHARACTER*(*) MSG,OTHER
       CHARACTER outs*73,dh*72,lh*72
       character IA*3
-      integer IBX1,IBY1
+#ifdef OSI
+      integer IBX1,IBY1,IPFLGE,ismore,iuresp
+#else
+      integer*8 IBX1,IBY1,IPFLGE,ismore,iuresp
+#endif
 
 C Set coordinates IBX and IBY to zero (so parameter not needed).
       IBX1=0; IBY1=0
@@ -4711,7 +4564,8 @@ C Set coordinates IBX and IBY to zero (so parameter not needed).
           call dupphelp(dh)
           call updhelp(dh,1,IHW)
           ipflg=0
-          CALL egphelp(IBX1,IBY1,IPFLG,0,iuresp)
+          IPFLGE=0; ismore=0
+          CALL egphelp(IBX1,IBY1,IPFLGE,ismore,iuresp)
         ELSE
           call edisp(iuout,' ')
           if(LNBLNK(MSG).le.50)then
@@ -4735,7 +4589,8 @@ C Set coordinates IBX and IBY to zero (so parameter not needed).
         CALL PHELPW(NHELP,IHW,IER)
         call dupphelp(dh)
         call updhelp(dh,NHELP,IHW)
-        CALL egphelp(IBX1,IBY1,IPFLG,0,iuresp)
+        IPFLGE=IPFLG; ismore=0
+        CALL egphelp(IBX1,IBY1,IPFLGE,ismore,iuresp)
       ELSE
 
 C Loop through the items until the page to be displayed. M is the

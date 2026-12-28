@@ -3497,6 +3497,28 @@ C Open the dialogue box and begin message.
       END
 
 
+C ******************** EMENUT ********************
+C EMENU with the fixed width font, for a menu with columns. The current
+C menu font is restored once a choice is made.
+
+      SUBROUTINE EMENUT(NAME,ITEMS,NITMS,INO)
+      COMMON/GFONT/IFS,ITFS,IMFS
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
+      CHARACTER*(*) NAME,ITEMS(NITMS)
+
+      last=IMFS
+      if(MMOD.eq.8.and.IMFS.ge.4.and.IMFS.le.7)then
+        IMFS=IMFS-4
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      CALL EMENU(NAME,ITEMS,NITMS,INO)
+      if(IMFS.ne.last)then
+        IMFS=last
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      return
+      end
+
 C++++++++++ EMENU +++++++++++++++++++++++++++++++++++++++++++++
 C EMENU: Control menu display on various terminals.  Name is a character
 C string to form the heading of menu, ITEMS is an array of character
