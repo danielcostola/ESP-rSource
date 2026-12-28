@@ -9,15 +9,16 @@ Build-Depends: debhelper-compat (= 13),
                libxrender-dev,
                libxml2-dev,
                libxslt1-dev,
-               libsqlite3-dev
+               libsqlite3-dev,
+               python3
 Standards-Version: 4.7.0
 Homepage: https://www.strath.ac.uk/research/energysystemsresearchunit/applications/esp-r/
 Rules-Requires-Root: no
 
 Package: esp-r
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm, csh, imagemagick
-Recommends: python3, fonts-ibm-plex, nedit
+Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm, csh, imagemagick, python3
+Recommends: nedit
 Description: integrated building performance simulation (ESP-r)
  ESP-r models the thermal, visual, acoustic and energy performance of
  buildings, with air flow networks, plant and control systems, CFD,
