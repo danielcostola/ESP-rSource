@@ -222,6 +222,10 @@ C Simulator parameter.
       LOGICAL spfileok,perok,cfdperok,tstepok,saveok,autook,exitok,
      &  startupok
       common/SPFLN/spsname
+      common/spfldes/spfdescr(MSPS)
+      common/spfldat/nsset,isset,isstup,isbnstep,ispnstep,issave,isavgh
+      INTEGER :: nsset,isset,isstup,isbnstep,ispnstep,issave,isavgh
+      CHARACTER spfdescr*30
       COMMON/Vld30/Tinitial
       REAL :: Tinitial
 
@@ -392,7 +396,15 @@ C Building and plant description now complete.
       endif
       CFGOK=.TRUE.
 
-C Use any simulation parameters in the configuration file.
+C Use any simulation parameters in the configuration file. If bps was
+C started without the name of a set (-p) then use the first one.
+      if(spsname(1:2).eq.'  '.and.nsset.gt.0)then
+        spsname=spfdescr(1)
+        write(outs,'(3a,i2,a)') 'Using simulation presets `',
+     &    spsname(1:lnblnk(spsname)),'` (first of ',nsset,').'
+        call edisp(iuout,' ')
+        call edisp(iuout,outs)
+      endif
       if(spsname(1:2).ne.'  '.and.spsname(1:4).ne.'UNKN')then
         call usesps(spsname,ier)
         if(ier.eq.2)then
