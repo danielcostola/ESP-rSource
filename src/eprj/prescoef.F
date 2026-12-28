@@ -1262,6 +1262,7 @@ C Display a pressure coefficient database and allow changes.
       character LAPROB*72
       character lworking*144,fs*1
       LOGICAL OK,moddb
+      logical ronly   ! true if the file cannot be written
       integer lndbp   ! for length of standard database path
       integer lnwkg   ! for length of working file name
       integer iw      ! for radio button
@@ -1279,6 +1280,7 @@ C Set folder separator (fs) to \ or / as required.
       endif
 
       moddb =.false.
+      call dbaccess(ipathapres,LAPRES,ronly)
 
 C Create a menu showing the available database items.  Allow user to
 C select one and then list details of this set based on info
@@ -1323,6 +1325,10 @@ C Adapt save dialog if a common data file.
       else
         PCITM(M+4)='> save to common file    '
       endif
+      if(ronly)then
+        PCITM(M+2)='  add/delete/copy: read only  '
+        PCITM(M+4)='  save: read only        '
+      endif
       PCITM(M+5)='? help                   '
       PCITM(M+6)='- exit menu'
       IVERT=-1
@@ -1336,6 +1342,13 @@ C Now display the menu.
         CALL EMENU('Pressure coeff. db',PCITM,NITMS,IVERT)
       else
         CALL EMENU('Pressure coeff.',PCITM,NITMS,IVERT)
+      endif
+      if(ronly)then
+        if(IVERT.EQ.NITMS-2.or.IVERT.EQ.NITMS-4)goto 3  ! not saved
+        if(IVERT.EQ.NITMS.and.moddb)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+        endif
       endif
       IF(IVERT.EQ.NITMS)THEN
 

@@ -330,6 +330,8 @@ static int tfb_limit,tfb_limtty,tfb_line;   /* as in spad common block */
 
 static char help_list[HELP_LIST_LEN][73];	/* character arrays to hold help to be displayed
 				   by functions which include help */
+static char edisp_bold[EDISP_LIST_LEN];	/* 1 if the line is shown in bold */
+static int bold_next = 0;		/* 1 the next line is in bold (egbold_) */
 static char edisp_list[EDISP_LIST_LEN][145];	/* character arrays for edisp buffer */
 static char edit_list[PROFMA_LEN][96];	/* character arrays to be edited in fprofma_ */
 static char display_list[PROFMA_LEN][125];	/* character arrays used within fprofma_ */
@@ -5989,6 +5991,7 @@ void disptext()
     }
     iy = disp.b_top + 1 + ((f_height+1) * (j + 1));
     XftDrawString8(draw, &xft_color,fst,disp.b_left+5,iy,(XftChar8 *) msg2,lm1);
+    if (edisp_bold[i]) XftDrawString8(draw, &xft_color,fst,disp.b_left+6,iy,(XftChar8 *) msg2,lm1);
     j = j + 1;
   }
 
@@ -5999,6 +6002,9 @@ void disptext()
   XftDrawDestroy(draw);
   return;
 } /* disptext */
+
+/* fortran: call egbold() shows the next line of text feedback in bold */
+void egbold_() { bold_next = 1; }
 
 /* *************** text display box *************** */
 /*
@@ -6032,9 +6038,11 @@ void egdisp_(msg,line,len)
   } else {
     for ( i = 0; i < EDISP_LIST_LEN-1; i++ ) {
       strncpy(edisp_list[i],edisp_list[i+1],144);	/* shift array up */
+      edisp_bold[i] = edisp_bold[i+1];
     }
     strncpy(edisp_list[EDISP_LIST_LEN-1],msg,len);   /* copy to static array */
   }
+  edisp_bold[edisp_index] = (char) bold_next;  bold_next = 0;
   scroll_index = edisp_index;		/* force scroll bar to bottom, so new line is visible */
   disptext();
   return;

@@ -5312,6 +5312,7 @@ C Local strings for user selections dependent on graphic library.
       character optf*28
       integer lndbp   ! for length of standard path
       logical unixok  ! to check for path file separators
+      logical ronly   ! true if the file cannot be written
       logical allowbrowse  ! future facility
       integer iglib  ! for detecting GTK or X11
 
@@ -5536,6 +5537,8 @@ C otherwise edit the contents.
         write(lltmp,'(3a)') standarddbpath(1:lndbp),fs,
      &    MCMPDBFL(1:lnblnk(MCMPDBFL))  ! prepend db folder path
       endif
+
+      call dbaccess(ipathmsc,MCMPDBFL,ronly)
 
 C Depending on whether Unix or DOS based setup paths. If DOS
 C then check for spaces in name and change / to \.

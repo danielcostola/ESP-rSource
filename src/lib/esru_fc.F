@@ -229,6 +229,10 @@ C Undo/redo of model files: X11 only (esru_x.c).
       return
       end
 
+      subroutine egbold()
+      return
+      end
+
       subroutine undotop(it)
       integer it
       return

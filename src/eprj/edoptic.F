@@ -58,6 +58,7 @@ C file to manage the reading and saving of this db.
       integer lndbp   ! for length of standard database path
       integer IOW     ! for radio button
       logical unixok  ! to check for database path file separators
+      logical ronly   ! true if the file cannot be written
       integer NITMS,INO ! max items and current menu item
 
       helpinsub='edoptic'  ! set for subroutine
@@ -72,6 +73,7 @@ C Set folder separator (fs) to \ or / as required.
 
       IER=0
       moddb = .false.
+      call dbaccess(ipathoptdb,LOPTDB,ronly)
 
 C Create a menu showing the available database items.  Allow user to
 C select one and then edit/list details.  Setup for multi-page menu.
@@ -82,7 +84,7 @@ C select one and then edit/list details.  Setup for multi-page menu.
       CALL EKPAGE(IPACT)
 
 C Remind the user if they are working with a common data file.
-      if(ipathoptdb.eq.0.or.ipathoptdb.eq.1)then
+      if(ipathoptdb.eq.0.or.ipathoptdb.eq.1.or.ronly)then
         continue
       else
         call usrmsg('You are currently working with a common optical',
@@ -115,6 +117,7 @@ C If a long list include page facility text.
    15   FORMAT     ('0 -----Page: ',I2,' of ',I2,' -------')
       ENDIF
       OPTITM(M+2)=  '* import/add/delete/copy element '
+      if(ronly)OPTITM(M+2)='  import/add/delete/copy: read only'
       OPTITM(M+3)=  '! list optical properties db.    '
       OPTITM(M+4)=  '? help                           '
       OPTITM(M+5)=  '- exit menu                      '
@@ -183,6 +186,7 @@ C Toggle the export file closed.
       ELSEIF(INO.EQ.NITMS-3)THEN
 
 C Import/Add/Del/Copy if not browsing....
+        if(ronly)goto 2
         if(browse)then
           call usrmsg('Modification facilities not available in',
      &                'browse mode. ','P')
@@ -372,7 +376,7 @@ C If there are enough items allow paging control via EKPAGE.
       ELSEIF(INO.GT.MHEAD.AND.INO.LT.(NITMS-MCTL+1))THEN
 
 C Edit item identified by KEYIND - get into common and then into edit common
-        if(.NOT.browse)call OPT2TMP(ier)
+        if(.NOT.browse.and..NOT.ronly)call OPT2TMP(ier)
         CALL KEYIND(NITMS,INO,IFOC,IO)
         write(DSOPT,'(A)')GS(IFOC)(1:12)
         write(SOPT,'(A)')GS(IFOC)(1:12)
@@ -387,6 +391,11 @@ C Edit item identified by KEYIND - get into common and then into edit common
         cpsopt=SOPT
         cpgdescr=GDESCR
         IOW=6
+        if(ronly)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+          goto 3
+        endif
         if(browse)then
           call usrmsg('In browse mode so no changes made to the',
      &                'optics db. ','P')
