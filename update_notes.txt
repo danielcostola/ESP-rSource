@@ -713,3 +713,29 @@ V13.3.17 of 6 March 2024
           - A file browser added to support the identification of an existing model for loading into prj.
           - Ongoing refinement of exemplar models.
           - Modish updated to align with changes in e2r and extend the help text.
+
+13.3.19-pre.1 of 28 Dec 2026
+    1. Bug fixes:
+          - Muneer sky model, weighting of the diffuse sky in ish, and plant cooling coil corrected
+            (found with ASHRAE 140).
+          - Economizer of the idealized AC corrected: outdoor air and enthalpy limit.
+          - Crashes and endless loops in text mode, menus and pickers.
+          - Menu keys match the online documentation again.
+    2. Interface:
+          - New look of the windows; the window follows the resolution of the screen; panels can be resized.
+          - Undo and redo of changes to model files.
+          - Text feedback: select, copy, scroll with the mouse. Image control with a right click.
+          - Line graphs in res: colours, styles and labels can be changed with the mouse.
+          - Models can be archived, opened from an archive and saved with another name.
+          - Standard databases are copied to the model before they are changed.
+          - Crash reports, which the user may send to the developers.
+    3. Validation:
+          - ASHRAE 140-2023 (113 of 114 results in range), with the forms to report it, and CIBSE TM33.
+          - CEN tests can be run in Prj. All tests are run before each release.
+    4. Simulation:
+          - Idealized AC: performance curves given by the user.
+          - Air flow network: heat recovery units and coils (pressure drop from two points).
+          - All simulation options can be set in the model .cfg file.
+    5. Installation:
+          - Packages for Debian and Ubuntu (20.04 to 26.04) and an installer for Windows.
+          - Weather files replaced by files that can be distributed freely (Climate.OneBuilding).
