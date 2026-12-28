@@ -218,7 +218,7 @@ C Error messages.
      & ' MFLWSU: Number of network connections out of range.'
 
    50 call edisp(iuout,outs)
-      write(outs,'(A)')' Terminating simulation'
+      write(outs,'(A)')' Terminating simulation.'
       call edisp(iuout,outs)
       IER1=1
       CALL ERPFREE(IUNIT,ISTAT)
@@ -472,7 +472,7 @@ C oscillation of mass flow rates.
      &      ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &      +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
         ELSE
-          write(outs,'(A)') ' MFLWCA: unresolvable error'
+          write(outs,'(A)') ' MFLWCA: unresolvable error.'
           call edisp(iuout,outs)
           goto 99
         END IF
@@ -580,7 +580,7 @@ C plant side.
 
       RETURN
 
-   99 write(outs,'(A)')' MFLWCA: simulation terminating'
+   99 write(outs,'(A)')' MFLWCA: simulation terminating.'
       call edisp(iuout,outs)
       stop
       END

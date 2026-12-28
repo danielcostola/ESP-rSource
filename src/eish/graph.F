@@ -94,7 +94,7 @@ C Make the right offset for the graphic box depending on the character
 C width of the menu.
       ier=0
       if(mmod.lt.8)then
-        call usrmsg(' ','Not in graphic mode','W')
+        call usrmsg(' ','Not in graphic mode.','W')
         return
       endif
 
@@ -337,7 +337,7 @@ C data structures.
 C Return if not in graphic mode.
       ier=0
       if(mmod.lt.8)then
-        call usrmsg(' ','Not in graphic mode','W')
+        call usrmsg(' ','Not in graphic mode.','W')
         return
       endif
 

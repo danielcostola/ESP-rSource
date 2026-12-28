@@ -342,7 +342,7 @@ C........other simulation types are created in the future.
      &    ' POWOC_nonHVACld(): Specified simulation type (', indcfg,')'
          write (itu,'(A)')
      &    '                    is unsupported. See powoc_calc.F.'
-         stop 'POWOC_nonHVACld(): Fatal error'
+         stop 'POWOC_nonHVACld(): Fatal error.'
 
       endif
 
@@ -1213,7 +1213,7 @@ C is connected.
           write(ITU,*) 'POWOC_PCU(powoc_calc.F):'
           write(ITU,*) 'PCUs must be last power-only components '
           write(ITU,*) 'to be defined.'
-          stop 'powoc_calc.F: Fatal error'
+          stop 'powoc_calc.F: Fatal error.'
       endif
 
 

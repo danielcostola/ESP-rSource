@@ -419,7 +419,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       if (.not.IsInLiquidPhase(Temp, Pressure)) THEN
          call UNWRAPDEN(Temp,Pressure,H20GasDensity,nit,limit)
       ELSE
-         write (*,*)' Steam has Condensed'
+         write (*,*)' Steam has Condensed.'
          STOP
       ENDIF
       RETURN

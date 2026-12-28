@@ -112,7 +112,7 @@ C Common blocks for blockages and small supply openings.
 C If there is no mass flow coming in the room (e.g. only natural 
 C convection), there is no reason to calculate LMA. 
       IF(FLWIN.lt.0.0000001) THEN 
-         call edisp(iuout,'There are no flows into the domain')
+         call edisp(iuout,'There are no flows into the domain.')
          call edisp(iuout,'Cannot proceed with calculation.')
          
 C <<Initialise LMA - subroutine INIT in cfcalc.F, add common there>> 
@@ -392,7 +392,7 @@ C Check for convergence, making sure that we have done at least 20 iterations.
 C Check maximum iterations.
       helptopic='dfs_convergence_accept'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Maximum iterations reached','Accept solution?',
+      CALL EASKOK('Maximum iterations reached.','Accept solution?',
      &   OK,nbhelp)
       if (.not.OK) goto 999
 

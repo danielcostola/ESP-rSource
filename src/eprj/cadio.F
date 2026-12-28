@@ -76,7 +76,7 @@ C Controls model export facilities.
 
       if(.NOT.cfgok)then
         call usrmsg('A model must be loaded before',
-     &              'it can be exported','W')
+     &              'it can be exported.','W')
          return
       endif
 
@@ -2347,7 +2347,7 @@ C Read the header and see if '*EXEMPLARS'
       CALL STRIPC(iexfil,OUTSTR,0,ND,0,'exemplars header',IER)
       if(outstr(1:10).ne.'*EXEMPLARS')then
         call edisp(iuout,' ')
-        call edisp(iuout,'This is not an exemplars file')
+        call edisp(iuout,'This is not an exemplars file.')
         ier=1
         return
       endif

@@ -206,7 +206,7 @@ C List ASCII file. Use file browser if in GTK mode.
         IF(IER.LT.0)THEN
           helptopic='list_ascii_error'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem opening file',
+          CALL EASKOK('Problem opening file.',
      &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 6
         ENDIF

@@ -1160,7 +1160,7 @@ C          write(6,*) '  '
 C 999    continue
 
         if (NMFGET.lt.1) then
-          call usrmsg('No data to list/ plot',
+          call usrmsg('No data to list/ plot.',
      &                'Please choose a metric.','W')
           INO=-3
         else

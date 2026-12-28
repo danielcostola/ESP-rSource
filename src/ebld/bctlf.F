@@ -150,7 +150,7 @@ C In silent mode or subsequent simulation of a set.
 C Read in the control file (close before returning from EZCTLR).
   42  CALL EZCTLR(IUNIT,ITRC,IUOUT,IER)
       IF(IER.NE.0)THEN
-        CALL EASKOK('Problem reading control file','Retry?',
+        CALL EASKOK('Problem reading control file.','Retry?',
      &    OK,nbhelp)
         IF(OK)THEN
 

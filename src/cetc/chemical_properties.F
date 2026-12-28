@@ -927,7 +927,7 @@ C.....Simulation timestep
       
       if ( bFatal ) then
       
-         write (itu, * ) 'Chemical_Properties.F: Fatal Error'
+         write (itu, * ) 'Chemical_Properties.F: Fatal Error.'
 
       else
 

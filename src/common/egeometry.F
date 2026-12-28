@@ -489,7 +489,7 @@ C IDPN defines the default plane numbers.
           IF(NDP(ICOMP).EQ.2.AND.I.LE.2)IX=1
           if(IDPN(ICOMP,I).NE.-1.AND.IDPN(ICOMP,I).NE.0)then
             if(IDPN(ICOMP,I).LT.IX.OR.IDPN(ICOMP,I).GT.NSUR)then
-              CALL USRMSG(' Nonexistent insolation plane',loutstr,'W')
+              CALL USRMSG(' Nonexistent insolation plane.',loutstr,'W')
             endif
           endif
    40   CONTINUE
@@ -1953,7 +1953,7 @@ C IDPN defines the default plane numbers.
               IF(NDP(ICOMP).EQ.2.AND.I.LE.2)IX=1
               if(IDPN(ICOMP,I).NE.-1.AND.IDPN(ICOMP,I).NE.0)then
                 if(IDPN(ICOMP,I).LT.IX.OR.IDPN(ICOMP,I).GT.NSUR)then
-                  CALL LUSRMSG(' Nonexistent insolation plane',
+                  CALL LUSRMSG(' Nonexistent insolation plane.',
      &              lkout,'W')
                 endif
               endif
@@ -5559,7 +5559,7 @@ C Check for -ve surface area: windows wrongly specified.
 C Suppress warning message if UK NCM notional model
         IF(SNA(ICOMP,I).LT.0.00001.AND.INOTI.NE.1)THEN
           write(outs,'(a,i3,a,i3,a)') ' Area of zone ',icomp,' surf ',
-     &      i,' is less than 0.00001m^2'
+     &      i,' is less than 0.00001m^2.'
           CALL USRMSG(outs,
      &      'Other geometric properties may be incorrect.','W')
           RETURN
@@ -5717,7 +5717,7 @@ C Suppress warning message if UK NCM notional model
         SNA(icomp,i)=ZAREA
         IF(SNA(icomp,i).LT.0.00001.AND.INOTI.NE.1)THEN
           write(outs,'(a,i3,a)') ' Area of surf connection ',icc,
-     &      ' is less than 0.00001m^2'
+     &      ' is less than 0.00001m^2.'
           CALL USRMSG(outs,
      &      'Other geometric properties may be incorrect.','W')
           ier=2
@@ -7065,7 +7065,7 @@ C using georead or egomin and pass across into the appropriate array.
         endif
         call georead(IFIL+1,LGEOM(ICOMP),ICOMP,1,iuout,ier)
         IF(IER.NE.0)THEN
-          CALL EASKOK('Problem found','Retry?',OK,nbhelp)
+          CALL EASKOK('Problem found.','Retry?',OK,nbhelp)
           IF(OK)goto 25
           goto 99
         ENDIF

@@ -460,7 +460,7 @@ C NETREAD figures out NBFNODES and NBFCOMP.
         CALL NETREAD(INUNIT,'S',IER)
         if(IER.NE.0)then
           CALL EDISP(IUOUT,' ')
-          CALL EDISP(IUOUT,'NWKLOAD: ERROR trying to read network')
+          CALL EDISP(IUOUT,'NWKLOAD: ERROR trying to read network.')
         endif
 
 C If a flow network also build standard flow common blocks. If there
@@ -808,7 +808,7 @@ C Option to read another icon file name (flow icons in the install folder).
         ICONFIL=IFIL+1
         CALL EFOPSEQ(ICONFIL,ICONDBFL,1,IER)
         IF(IER.NE.0) THEN
-          CALL EASKOK('Problem locating icons database',
+          CALL EASKOK('Problem locating icons database.',
      &      'Retry?',OK,8)
           IF(.NOT.OK) THEN 
             IER=1
@@ -1188,7 +1188,7 @@ C the screen.  << ?? do we need without fill common blocks ?? >>
           goto 5
         endif
         OK=.FALSE.
-        CALL EASKOK('Reading network file will clear current one',
+        CALL EASKOK('Reading network file will clear current one.',
      &    'OK to proceed?',OK,nbhelp)
         IF(.NOT.OK) GOTO 5
         CALL NWKINIT

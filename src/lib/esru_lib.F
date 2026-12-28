@@ -958,7 +958,7 @@ C cannot be deleted (e.g. read only folder): the file is left as it was.
           endif
         ENDIF
       ELSE
-        CALL USRMSG(' ',' Unable to delete error channel ','W')
+        CALL USRMSG(' ',' Unable to delete error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1577,7 +1577,7 @@ C File should exist, print message if IEXIST=1 and not found.
 
 C File should not exist, error=-300 if found.
         IF(XST)THEN
-          CALL LUSRMSG(longtfile,'already exists (and should not)',
+          CALL LUSRMSG(longtfile,'already exists (and should not).',
      &      'W')
           IER=-300
           RETURN
@@ -1725,7 +1725,7 @@ C File should exist, print message if IEXIST=1 and not found.
 C File should not exist, error=-300 if found.
         IF(XST)THEN
           CALL LUSRMSG(longtfile,
-     &      'already exists (and should not)','W')
+     &      'already exists (and should not).','W')
           IER=-300
           RETURN
         ELSE
@@ -8897,7 +8897,7 @@ C it directly.
           OPEN (IUNIT,FILE=LFIL(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('LISTAS: problem opening file',LFIL,'W')
+          call usrmsg('LISTAS: problem opening file.',LFIL,'W')
           return
         endif
       else
@@ -8923,9 +8923,9 @@ C Read ASCII file.
 
 C End of file encountered, close the file and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','LISTAS: end of file problem','-')
+        CALL USRMSG(' ','LISTAS: end of file problem.','-')
       else
-        CALL USRMSG(' ','LISTAS: end of file reached','-')
+        CALL USRMSG(' ','LISTAS: end of file reached.','-')
       endif
       CALL ERPFREE(IUNIT,ISTAT)
       return

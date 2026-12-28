@@ -624,19 +624,19 @@ C Rescan the first record to get number of columns used.
      &    NUWPR
         ITDFLG=3
       elseif(HDR(1:12).eq.'TDF database')THEN
-        CALL EDISP(IUOUT,' File is an unsupported version of temporal')
+        CALL EDISP(IUOUT,' File is an unsupported version of temporal.')
         IER=1
         RETURN
       elseif(HDR(1:9).eq.'ASCIITDF3')THEN
-        CALL EDISP(IUOUT,' File is an ASCII version of a temporal')
+        CALL EDISP(IUOUT,' File is an ASCII version of a temporal.')
         IER=1
         RETURN
       elseif(HDR(1:9).eq.'ASCIITDF2')THEN
-        CALL EDISP(IUOUT,' File is an ASCII version of a temporal')
+        CALL EDISP(IUOUT,' File is an ASCII version of a temporal.')
         IER=1
         RETURN
       else
-        CALL EDISP(IUOUT,' This is not a temporal file')
+        CALL EDISP(IUOUT,' This is not a temporal file.')
         IER=1
         RETURN
       ENDIF
@@ -1195,7 +1195,7 @@ C Check header of file.
         if(act.eq.'i')then
           call edisp(iuout,
      &      'If it is supposed to be an ASCII temporal file look for')
-          call edisp(iuout,'ASCIITDF3 or ASCIITDF2 on the first line')
+          call edisp(iuout,'ASCIITDF3 or ASCIITDF2 on the first line.')
           call edisp(iuout,
      &      'If it ia a binary temporal file it will be read now...')
         endif

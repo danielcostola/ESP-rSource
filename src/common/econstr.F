@@ -211,7 +211,7 @@ C Move across gap position and U value one item at a time.
             if(close)then
               write(outs,'(a,i3,a,i3,a,i3,a)')
      &          ' Air gap resistance too small in zone',icomp,
-     &          ' surface',i,' gap ',j,' please increase'
+     &          ' surface',i,' gap ',j,' please increase.'
               call usrmsg(' ',outs,'W')
               IER=1
               CALL ERPFREE(IUNIT,ios)
@@ -1094,7 +1094,7 @@ C Find matching MLC index in ii and assign to imatch array.
         call matchmlcdesc(SMLCN(icomp,i),ii)
         imatch(i)=ii          
         if(imatch(i).eq.0) then
-          call edisp(iuout,'Warning: no matching MLC defined')
+          call edisp(iuout,'Warning: no matching MLC defined.')
           OPT(i)='UNKNOWN'
           NELT=NE(I)
           DO 155, IL=1,NELT
@@ -1666,7 +1666,7 @@ C In this version, index will be zero; if not give error
 C If surface attributes have been changed, warn user.
       IF(MODGEO)THEN
         CALL USRMSG(' Remember to update the model description',
-     &  ' as one or more surface attributes have changed','W')
+     &  ' as one or more surface attributes have changed.','W')
       ENDIF
 
 c Free file.
@@ -1677,7 +1677,7 @@ C Error messages.
  1001 CALL USRMSG(' Problem reading data in:',OUTSTR,'W')
       goto 1000
  1002 write(outs,'(a,a)') ' Please check data in: ',LUA(1:lnblnk(LUA))
-      CALL USRMSG(outs,' and try the model again','W')
+      CALL USRMSG(outs,' and try the model again.','W')
       goto 1000
 
       END
@@ -1714,7 +1714,7 @@ C Open existing ASCII construction data file as unit IIN.
    10 CONTINUE
    92 FORMAT(2X,I1,2X,I1,2(1X,F7.2),1X,F10.4,4(1X,F9.6,1X,F6.2))
       IF(ITRC.NE.0)THEN
-       CALL EDISP(IUOUT,'Thermal configuration file successfuly saved')
+       CALL EDISP(IUOUT,'Thermal configuration file successfuly saved.')
       ENDIF
       CALL ERPFREE(IIN,ISTAT)
       RETURN
@@ -1811,7 +1811,7 @@ C Open existing ASCII construction data file as unit IIN.
    40   CONTINUE
    20 CONTINUE
       IF(ITRC.NE.0)THEN
-        CALL EDISP(IUOUT,'Thermal configuration file successfuly read')
+        CALL EDISP(IUOUT,'Thermal configuration file successfuly read.')
       ENDIF
       CALL ERPFREE(IIN,ISTAT)
       RETURN

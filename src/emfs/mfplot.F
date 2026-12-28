@@ -108,12 +108,12 @@ C Enable output from previous run; i.e. find IFYD,ILYD, and
 C number of simulation time steps per hour and day
       CALL MFDAYS(IFRES,NNOD,NCNN,IFYD,ILYD,IER)
       IF(IER.NE.0)then
-        call edisp(iuout,' Unable to get simulation period')
+        call edisp(iuout,' Unable to get simulation period.')
         GOTO 100
       endif
       CALL MFTSPH(IFRES,NNOD,NCNN,NTSPH,IER)
       IF(IER.NE.0)then
-        call edisp(iuout,' Unable to get time steps')
+        call edisp(iuout,' Unable to get time steps.')
         GOTO 100
       endif
       NTSPD=24*NTSPH
@@ -225,7 +225,7 @@ C Set number and name of coupled node.
         else
           CALL ASKRNOD(' other node','-',NDCNUM,IER)
           IF(NDCNUM.EQ.0.OR.(NDCNUM.EQ.NDONUM))then
-            call usrmsg(' ',' Pick another node','W')
+            call usrmsg(' ',' Pick another node.','W')
             GOTO 25
           endif
         endif
@@ -251,7 +251,7 @@ C Wrong menu pick.
 
 C Set up data for graph drawing.
    50 IF(NDONUM.EQ.0)then
-        call edisp(iuout,' Must have a node to plot')
+        call edisp(iuout,' Must have a node to plot.')
         GOTO 10
       endif
 
@@ -292,7 +292,7 @@ C Setup and pass in parameters to win3d.
 C Position read-pointer at first record of simulation day IDAYF.
       CALL MFSKIP(IFRES,NNOD,NCNN,IFYD,IDAYF,IER)
       IF(IER.NE.0)then
-        call edisp(iuout,' Problem positioning pointer in file')
+        call edisp(iuout,' Problem positioning pointer in file.')
         GOTO 100
       ENDIF
 

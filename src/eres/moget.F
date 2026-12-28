@@ -980,13 +980,13 @@ C Weather metric sub-menu.
         if(inoc.eq.0)goto 1
         if (inoc.le.MCM) then
           if (.not.CMXST(inoc)) then
-            call usrmsg(' ','Parameter not in weather file','P')
+            call usrmsg(' ','Parameter not in weather file.','P')
             goto 1
           endif
         endif
         call usrmsg('  ','  ','-')
         if((NGET+1).GT.MZS)then
-          call usrmsg(' ','Number of graph items exceeded','P')
+          call usrmsg(' ','Number of graph items exceeded.','P')
           goto 1
         endif
         NGET=NGET+1
@@ -3702,7 +3702,7 @@ C Set axis limits.
               CALL EGETWR(values,K,YM,0.,0.,'-','Y max',IER)
               if (YN.gt.YM) then
                 call usrmsg(' ',' ','-')
-                call usrmsg('Maximum value less than minimum value',
+                call usrmsg('Maximum value less than minimum value.',
      &                      'Respecify.','W')
                 goto 501
               endif
@@ -3845,7 +3845,7 @@ C as well.
 
       elseif(INO.eq.30.and.nl.ne.0) then
         if (NGET.lt.1) then
-          call usrmsg('No data to list/ plot',
+          call usrmsg('No data to list/ plot.',
      &                'Choose a metric.','W')
           INO=-3
         else
@@ -3909,7 +3909,7 @@ C If there are no labels or some label start at first, if more than 5 exit.
           ngrlbl=1
           igrl=1
         elseif(ngrlbl.gt.9)then
-          call usrmsg(' ','Labels array full','W')
+          call usrmsg(' ','Labels array full.','W')
           goto 1
         else
           igrl=igrl+1
@@ -3990,7 +3990,7 @@ C If sensitivity, allow only one zone.
 
 C Check at least one zone selected.
  99   if (NZ.lt.1) then
-        call usrmsg(' ','One or more zones must be selected','-')
+        call usrmsg(' ','One or more zones must be selected.','-')
         CALL MOZDFN
       endif
 
@@ -4113,7 +4113,7 @@ C to confirm.
      &            'CFD domains not detected in zone ',IZNOCFD(1),'!'
               elseif (NZNOCFD.eq.NCOMP) then
                 write(outs,'(a)')
-     &            'CFD domains not detected in any zone'
+     &            'CFD domains not detected in any zone.'
               else
                 write(outs,'(a,i2.2)')
      &            'CFD domains not detected in zones ',IZNOCFD(1)
@@ -4128,7 +4128,7 @@ C to confirm.
               helptopic='res_opT_noCFD'
               call gethelptext(helpinsub,helptopic,nbhelp)
               CALL EASKOK(
-     &          'Local values of air parameters not available',
+     &          'Local values of air parameters not available.',
      &          'Continue?',ok,nbhelp)
               if (.not.ok) IER=1
             endif
@@ -4158,7 +4158,7 @@ C Copy new data into IGETNO array if a selection has been made.
         if (NSEL.gt.0.AND.IER.eq.0) then
           do 650 IG=1,NSEL
             if((NGET+1).EQ.MZS)then
-              call usrmsg('Maximum number of selected items exceeded',
+              call usrmsg('Maximum number of selected items exceeded.',
      &          'List will be truncated. ','P')
             else
               IZ=IZNSEL(IG)

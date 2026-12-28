@@ -531,7 +531,7 @@ C       No air flow network defined. Use basic Alamdari and Hammond
 C       correlation and issue warning.
           HC=((1.50*((DT/HEIGHT)**0.25))**6.0
      &        +(1.23*((DT)**(1.0/3.0)))**6.0)**(1.0/6.0)
-          write(outs,'(A,A)')' WARNING: Gnielinski: No afn',
+          write(outs,'(A,A)')' WARNING: Gnielinski: No afn.',
      &            " Standard Alamdari and Hammond corr. used."
           call edisp(itu,outs)
         ENDIF ! afn available

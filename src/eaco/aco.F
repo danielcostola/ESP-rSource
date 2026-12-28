@@ -864,7 +864,7 @@ C Attempt to read in the BCF file.
           call scnzoneaco(TxtZone,1,IER)
 
           IF (IER .GT. 0) THEN 
-            CALL EDISP(iuout,'Loading constructions not completed')
+            CALL EDISP(iuout,'Loading constructions not completed.')
             BCFOK=.FALSE.
             BCFNAME='UNKNOWN'
             GOTO 10

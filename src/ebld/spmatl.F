@@ -277,7 +277,7 @@ C output voltage, vmpmod.
          elseif(iter.ge.101)then
             call edisp(iuout,' ')
             write(outs,*)
-     &           'SPMCMP1 fatal error: panel voltage solution failed'
+     &           'SPMCMP1 fatal error: panel voltage solution failed.'
             call edisp(iuout,outs)
             stop
          endif
@@ -313,7 +313,7 @@ C Fixed resistance load, use iteration to calculate panel current.
          elseif(iter.ge.101)then
            call edisp(iuout,' ')
            write(outs,*)
-     &           'SPMCMP1 fatal error: panel current solution failed'
+     &           'SPMCMP1 fatal error: panel current solution failed.'
            call edisp(iuout,outs)
            stop
          endif
@@ -693,7 +693,7 @@ C database, read coefficient sets and close.
          endif
          if(ier.gt.0)then
             call edisp(iuout,
-     &         'SPMCMP3 fatal error: when opening pressure coeff. db')
+     &         'SPMCMP3 fatal error: when opening pressure coeff. db.')
             stop
          endif
          read(iunit,*,iostat=istat)npre
@@ -1065,7 +1065,7 @@ C turbulent flow.
           else
              call edisp(iuout,' ')
              call edisp(iuout,
-     &              'SPMCMP4 fatal error: iteration limit exceeded')
+     &              'SPMCMP4 fatal error: iteration limit exceeded.')
              stop
           endif
        endif
@@ -1533,7 +1533,7 @@ C Check that surface associated with the PV module is transparent;
 C if not, issue an error message.
       if(iTMC_index.eq.0)then
         call edisp(iuout,' ')
-        write(outs,*)'SMCMP5 fatal error: PV surface must be a TMC ',
+        write(outs,*)'SMCMP5 fatal error: PV surface must be a TMC. ',
      &    '  Location: Zone ',ispmloc(ISPMNOD,1),', Surface ',
      &    ispmloc(ISPMNOD,2)
         call edisp(iuout,outs)
@@ -1547,7 +1547,7 @@ C Number of layers in PV module surface.
 C Node number ispmloc(ispmnod,3) is PV location
       if (mod(ispmloc(ispmnod,3),2).gt.0) then
         call edisp(iuout,' ')
-        write(outs,*)'SMCMP5 fatal error: PV node nr. must be even'
+        write(outs,*)'SMCMP5 fatal error: PV node nr. must be even.'
         call edisp(iuout,outs)
         stop
       endif
@@ -1586,7 +1586,7 @@ C calculate correction factor for transmission of cover glass
               fTransCorr(j)=1.0
               call edisp(iuout,' ')
               write(outs,'(a,i1,a)')
-     &           'SMCMP5 error: fTransCorr(',j,') not gt. 0.0'
+     &           'SMCMP5 error: fTransCorr(',j,') not gt. 0.0.'
               call edisp(iuout,outs)
             endif ! fAdsRef gt. 0?
           else
@@ -1594,7 +1594,7 @@ C calculate correction factor for transmission of cover glass
             call edisp(iuout,' ')
             write(outs,'(a,i2,a,i2,a,i2,a,i2,a)')
      &         'SMCMP5: tmca(',ispmloc(ispmnod,1),',',iTMC_index,
-     &         ',',iPV_layer,',',j,') not gt. 0.0'
+     &         ',',iPV_layer,',',j,') not gt. 0.0.'
             call edisp(iuout,outs)
           endif ! tmca gt. 0?
         enddo
@@ -1797,7 +1797,7 @@ C Check that the maximum number of iterations is not exceeded.
              if(iter.gt.maxit)then
                 call edisp(iuout,' ')
                 call edisp(iuout,
-     &              'SPMCMP5 fatal error: iteration limit exceeded')
+     &              'SPMCMP5 fatal error: iteration limit exceeded.')
                 stop
              endif
 
@@ -2273,7 +2273,7 @@ C Temperature at minimum transmission.
          call edisp(iuout,outs)
          write(outs,'(a)')'minimum transmission is lower than'
          call edisp(iuout,outs)
-         write(outs,'(a)')'at maximum transmission'
+         write(outs,'(a)')'at maximum transmission.'
          call edisp(iuout,outs)
          stop
       endif
@@ -2447,7 +2447,7 @@ C to be applied to a node; genflxp is updated in mzls5.
 
 C surface location.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT52 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT52 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif
@@ -2591,7 +2591,7 @@ C Phase change material.
 
 C PCM layer pointers.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT53 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT53 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif
@@ -3200,7 +3200,7 @@ C Phase change material.
 
 C PCM layer pointers.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT54 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT54 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif
@@ -3586,7 +3586,7 @@ C Phase change material.
 
 C PCM layer pointers.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT55 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT55 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif
@@ -4027,7 +4027,7 @@ C Data.
 
 C PCM location.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT56 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT56 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif
@@ -5186,7 +5186,7 @@ C Phase change material.
 
 C PCM layer pointers.
       if(icomp.ne.ispmloc(ispmnod,1))then
-         write(outs,*)'SPMAT57 fatal error: incorrect zone assignment'
+         write(outs,*)'SPMAT57 fatal error: incorrect zone assignment.'
          call edisp(iuout,outs)
          stop
       endif

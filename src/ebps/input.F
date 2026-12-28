@@ -380,13 +380,13 @@ C Building and plant description now complete.
           call gethelptext(helpinsub,helptopic,nbhelp)
           ! Don't ask to rescan model if running in HOT3000 mode
           if ( .not. bH3KExtentionsActive() )then
-            CALL EASKOK('Model load problem',
+            CALL EASKOK('Model load problem.',
      &        'rescan?',OK,nbhelp)
             if(OK)goto 42
           endif
         endif
       else
-        call usrmsg('Model configuration file does not exist',
+        call usrmsg('Model configuration file does not exist.',
      &    'Please retry. ','W')
         goto 42
       endif
@@ -571,7 +571,7 @@ C In interactive mode, prompt user for new database.
           else
 
 C In silent running mode, notify user and terminate simulation.
-            call UsrMsg('Materials database not found',
+            call UsrMsg('Materials database not found.',
      &                  ' ', 'F')
           endif ! <- matches 'if(ier.ne.0)then'
         else
@@ -612,7 +612,7 @@ C code from esruprj/eddb.F subroutine opendb.
 
             if(ier.ne.0)then
               call usrmsg('Materials database not',
-     &          'found or file was corrupt','W')
+     &          'found or file was corrupt.','W')
             else
               call eclose(matver,1.1,0.001,closemat1)
               call eclose(matver,1.2,0.001,closemat2)
@@ -661,7 +661,7 @@ C In interactive mode, prompt user for new database.
           else
 
 C In silent running mode, notify user and terminate simulation.
-            call UsrMsg('CFClayers database not found',
+            call UsrMsg('CFClayers database not found.',
      &                  ' ', 'F')
           endif ! <- matches 'if(ier.ne.0)then'
         else
@@ -718,7 +718,7 @@ C       critical error --- warn user and clear error flag
             ier = 0 
           endif
         ELSEIF(IER.EQ.1.or.IER.eq.2.or.IER.eq.3)THEN
-          outs='Problem reading construction database'
+          outs='Problem reading construction database.'
 
 C Note: the databases are not actually referenced by bps. This is a non-
 C       critical error --- warn user and clear error flag
@@ -735,7 +735,7 @@ C simulation and filling the TDFFLG2 commons.
       IF(ITDFLG.ne.0)THEN
         call supplyandcheck(ltdfa,'S',ier)
         if(IER.NE.0)then
-          outs='Problem opening temporal file, aborting'
+          outs='Problem opening temporal file, aborting.'
           call edisp(iuout,' ')
           call edisp(iuout,outs)
           ier=2
@@ -764,7 +764,7 @@ C Set weather definition flag to false .
 C Warn the user that the weather file definition has failed. 
              write(louts,'(A,A,A)')
      &         'Warning: specified weather file (',
-     &         LCLIM(1:LNBLNK(LCLIM)), ') not found'   
+     &         LCLIM(1:LNBLNK(LCLIM)), ') not found.'   
              call edisp248 (iuout,louts,100)
              if ( autook ) then
 
@@ -836,7 +836,7 @@ C This will be recalculated as needed at prevailing conditions.
 C Error.
   103 helptopic='problem_opening_climate'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Problem opening weather file',
+      CALL EASKOK('Problem opening weather file.',
      &            'retry?',OK,nbhelp)
       IF(OK)THEN
         goto 35
@@ -999,7 +999,7 @@ C If a non-sorted operations file has been read warn user and
 C translate the casual gains.
         if(ip3ver(iz).eq.0)then
           write(outs,'(a,i2,a)') 
-     &      'Operation file for zone ',IZ,' periods being sorted'
+     &      'Operation file for zone ',IZ,' periods being sorted.'
           call edisp(iuout,outs)
           call PROCESSOLDCAS(IZ,itrc,itu)
         endif
@@ -1466,7 +1466,7 @@ C Read zone casual gain control file.
       IF(ICGC(ICOMP).EQ.1)then
         CALL ercgcf(itrc,itu,LCGCIN(ICOMP),ICOMP,ier)
         if (ier.eq.-101) call usrmsg(' ',
-     &           'Daylight coefficients not yet calculated','F')
+     &           'Daylight coefficients not yet calculated.','F')
       endif
 
 C CFD domain.
@@ -1919,7 +1919,7 @@ C exists and what it points to.
                   first=.true.
                 endif
                 call edisp(iuout,' ')
-                call edisp(iuout,'One side is not linked')
+                call edisp(iuout,'One side is not linked.')
                 CALL CONXINFO(1,i,CXSTR)
                 CALL EDISP(iuout,CXSTR)
                 CALL CONXINFO(1,ioc,CXSTR)
@@ -1933,7 +1933,7 @@ C exists and what it points to.
                   first=.true.
                 endif
                 call edisp(iuout,' ')
-                call edisp(iuout,'Zone contiguity link incorrect')
+                call edisp(iuout,'Zone contiguity link incorrect.')
                 prob=.true.
                 IPROB=IPROB+1
                 CALL CONXINFO(1,i,CXSTR)
@@ -1948,7 +1948,7 @@ C exists and what it points to.
                 endif
                 call edisp(iuout,' ')
                 call edisp(iuout,
-     &              'Surface contiguity link incorrect')
+     &              'Surface contiguity link incorrect.')
                 prob=.true.
                 IPROB=IPROB+1
                 CALL CONXINFO(1,i,CXSTR)
@@ -1971,7 +1971,7 @@ C another zone connection in the list.
                       first=.true.
                     endif
                     call edisp(iuout,' ')
-                    call edisp(iuout,'Contiguity 2nd reference found')
+                    call edisp(iuout,'Contiguity 2nd reference found.')
                     CALL CONXINFO(1,i,CXSTR)
                     CALL EDISP(iuout,CXSTR)
                     CALL CONXINFO(1,ioc,CXSTR)
@@ -1991,7 +1991,7 @@ C another zone connection in the list.
             endif
             call edisp(iuout,' ')
             call edisp(iuout,
-     &          'Contiguity other side link out of range')
+     &          'Contiguity other side link out of range.')
             CALL CONXINFO(1,i,CXSTR)
             CALL EDISP(iuout,CXSTR)
             prob=.true.

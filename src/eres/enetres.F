@@ -96,7 +96,7 @@ C Open the electrical simulation results file
          IF(IER.LT.0) then
            helptopic='res_electrical_res_lib'
            call gethelptext(helpinsub,helptopic,nbhelp)
-           CALL EASKOK('Error opening electrical results library',
+           CALL EASKOK('Error opening electrical results library.',
      &        'Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 1
@@ -105,7 +105,7 @@ C Open the electrical simulation results file
           ENDIF
         ENDIF
       ELSE
-        CALL EASKOK('Cannot locate file','Retry?',OK,nbhelp)
+        CALL EASKOK('Cannot locate file.','Retry?',OK,nbhelp)
         IF(.NOT.OK)RETURN
         GOTO 1
       ENDIF

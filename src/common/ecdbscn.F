@@ -90,13 +90,13 @@ C Assign field dividers based on the call type.
         write(DIVR2,'(a)')'*CONCO'
         write(DIVR3,'(a)')'*ENDCO'
       ELSE
-        CALL EDISP(IUOUT,'Unknown electrical component type')
+        CALL EDISP(IUOUT,'Unknown electrical component type.')
         RETURN
       ENDIF
       IECFIL=IFIL+1
       CALL EFOPSEQ(IECFIL,ECMPDBFL,1,IER)
       IF(IER.NE.0) THEN
-        CALL EASKOK('Electrical components database not found',
+        CALL EASKOK('Electrical components database not found.',
      &    'Retry?',OK,nbhelp)
         IF(.NOT.OK) THEN 
           IER=1

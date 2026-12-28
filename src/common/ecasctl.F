@@ -144,7 +144,7 @@ C than in the model cfg file.
           if(ND.ne.NBDAYTYPE)then
             write(outs,'(a,i2,a,i2,a)') 'Model calendar day types ',
      &        NBDAYTYPE,' differ from the list found in the cgc file ',
-     &        ND,'. Please check'
+     &        ND,'. Please check.'
             call edisp(iuout,outs)
           endif
           ndayt=ND

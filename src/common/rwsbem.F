@@ -1277,7 +1277,7 @@ C Insurance section.
       ELSE
         WRITE(IUF,'(A,I3,1X,A)',IOSTAT=IOS,ERR=3)
      &  'Scottish building type, ',ISBT,
-     &  ' Scottish regulations not being followed '
+     &  ' Scottish regulations not being followed. '
         WRITE(IUF,'(A)',IOSTAT=IOS,ERR=3)
      &  'Accredited construction details (Scotland) followed?  N/A'
       ENDIF
@@ -1391,7 +1391,7 @@ C zones in the model.
      &     NCOMP,' # total number of zones'
       DO 102 IZ=1,NCOMP
         IF(IHLZ(IZ).EQ.0)THEN
-          TMPSTR=' No HVAC system for this zone'
+          TMPSTR=' No HVAC system for this zone.'
         ELSE
           lnb=lnblnk(HVACNAME(IHLZ(IZ)))
           WRITE(TMPSTR,'(2A)')' ',HVACNAME(IHLZ(IZ))(1:lnb)
@@ -1757,7 +1757,7 @@ C Write building zone to HVAC system linkage information
      &'# Tag, Zone, HVAC index, HVAC name'
       DO 102 IZ=1,NCOMP
         IF(IHLZ(IZ).EQ.0)THEN
-          TMPSTR='No HVAC system for this zone'
+          TMPSTR='No HVAC system for this zone.'
         ELSE
           lnb=lnblnk(HVACNAME(IHLZ(IZ)))
           WRITE(TMPSTR,'(A)') HVACNAME(IHLZ(IZ))(1:lnb)

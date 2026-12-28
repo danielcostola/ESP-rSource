@@ -96,7 +96,7 @@ C Open the validation models file.
 C Read the header and see if '*VALIDATION'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'validation header',IER)
       if(outstr(1:11).ne.'*VALIDATION')then
-        call edisp(iuout,' Not a validation models file')
+        call edisp(iuout,' Not a validation models file.')
         ier=1
         return
       endif
@@ -126,7 +126,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups')
+          call edisp(iuout,' Too many groups.')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -306,7 +306,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Standards 1st line',IER)
       if (outstr(1:11).ne.'*VALIDATION') then
-        call edisp(iuout,' Not a validation models file')
+        call edisp(iuout,' Not a validation models file.')
         ier=1
         return
       endif

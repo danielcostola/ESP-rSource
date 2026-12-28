@@ -256,7 +256,7 @@ C Set to draw only ground and then after figuring out triangles
 C swop back to previous.
           if(NGT.gt.1)then
             call easkok(
-     & 'Existing surfaces will be removed prior to auto triangulate',
+     & 'Existing surfaces will be removed prior to auto triangulate.',
      &       'Is this OK?',ok,nbhelp)
           else
             ok=.true.
@@ -2675,7 +2675,7 @@ C Add/insert a surface.
 C Get vertical rectangular surface orgin.
           IF((NGT+1.GT.MGRT).OR.(NGTV+4.GT.MGTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make ground too complex','W')
+     &        ' it will make ground too complex.','W')
             RETURN
           ENDIF
           HOLDS= ' 0.  0.  0. '
@@ -2731,7 +2731,7 @@ C Z adjusted.
 C Get horizontal rectangular surface orgin.
           IF((NGT+1.GT.MGRT).OR.(NGTV+4.GT.MGTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make the ground or surface too complex','W')
+     &        ' it will make the ground or surface too complex.','W')
             RETURN
           ENDIF
           HOLDS= ' 0.  0.  0. '
@@ -2972,7 +2972,7 @@ C Read an index, check if within range and if so add to JGVN().
           IF(IIER.NE.0)GOTO 93
           if(JV.eq.0.or.JV.gt.NGTV)then
             call edisp(iuout,
-     &        'At least one of the vertex indices was out of range')
+     &        'At least one of the vertex indices was out of range.')
             goto 43
           endif
           JGVN(IFOC,J)=JV

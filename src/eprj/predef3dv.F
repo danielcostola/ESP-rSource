@@ -138,7 +138,7 @@ C Initialise viewing parameters.
         YON=1300.0
       ELSE
         CALL USRMSG(' ',
-     &    ' The eye position and viewed position are too close','W')
+     &    ' The eye position and viewed position are too close.','W')
         RETURN
       ENDIF
       CALL LENS(IER)

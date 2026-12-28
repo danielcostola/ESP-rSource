@@ -2803,7 +2803,7 @@ C Output time and solar position.
         call edisp(itu,outs)
       else
         write(outs,'(A,F4.0,A,F5.2,A)')
-     &   ' Day ',DAY,' Mean time ',HOUR,' Sun not up'
+     &   ' Day ',DAY,' Mean time ',HOUR,' Sun not up.'
         call edisp(itu,outs)
       endif
       RETURN
@@ -4053,7 +4053,7 @@ C error if cannot be found.
       IF (.NOT.FOUND) THEN
         DO WHILE(.NOT.FOUND)
           WRITE(OUTS,'(A,A,A)') 'PPGREF: Snow depth file ',SNFNAM,
-     &                        ' not found'
+     &                        ' not found.'
           helptopic='snow_depth_file'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(OUTS,'Respecify?',OK,nbhelp)

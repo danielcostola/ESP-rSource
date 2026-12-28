@@ -30,7 +30,7 @@ C to the plant side of the overall problem configuration.
 
       WRITE(*,*) ' MFLW2P NOT supported in current configuration'
 
-      STOP ' MFLW2P: unresolvable error'
+      STOP ' MFLW2P: unresolvable error.'
 
       END
 
@@ -42,8 +42,8 @@ C the sensor location etc. in a plant control loop.
       SUBROUTINE MFCNTL(SVCTL)
 
       WRITE(*,*) ' MFCNTL: sensed property index 0 NOT supported',
-     &                   ' in stand-alone version of ESRUmfs'
+     &                   ' in stand-alone version of ESRUmfs.'
 
-      STOP ' MFCNTL: unresolvable error'
+      STOP ' MFCNTL: unresolvable error.'
 
       END

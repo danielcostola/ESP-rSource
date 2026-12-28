@@ -1264,7 +1264,7 @@ C File should exist, print message if IEXIST=1 and not found.
 
 C File should not exist, error=-300 if found.
         IF(XST)THEN
-          CALL LUSRMSG(longtfile,'already exists (and should not)',
+          CALL LUSRMSG(longtfile,'already exists (and should not).',
      &      'W')
           IER=-300
           RETURN
@@ -1355,7 +1355,7 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN)
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to free error channel ','W')
+        CALL USRMSG(' ',' Unable to free error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1372,7 +1372,7 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN,STATUS='DELETE')
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to delete error channel ','W')
+        CALL USRMSG(' ',' Unable to delete error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -2440,7 +2440,7 @@ C Querry yes or no.
         ELSEIF(DEFLT.and.(ANS(1:1).EQ.'D'.OR.ANS(1:1).EQ.'d'))THEN
           OK=DOK
         ELSE
-          CALL USRMSG(' ','You must make a choice','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2577,7 +2577,7 @@ C wishes to use prior/existing string.
             call usrmsg('  ','  ','-')
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2639,7 +2639,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2972,11 +2972,11 @@ C of help supplied and then provide the prompt again.
            CALL PHELPD('multi-choice dialog',newnbhelp,'-',0,0,IER)
            GOTO 21
         elseif(ANS(1:2).eq.'  ')then
-          call usrmsg('The current answer is blank',
+          call usrmsg('The current answer is blank.',
      &                'Please re-enter.','W')
           goto 21
         ELSE
-          CALL USRMSG(' ','You must make a choice','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN

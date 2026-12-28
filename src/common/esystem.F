@@ -1212,7 +1212,7 @@ C Mechanical ventilation, test and see if it exists.
          iMech=1
         else
           write(outs,'(3a)') 'Mechanical ventilation file ',
-     &      LMech(1:lnblnk(LMech)),' not found'
+     &      LMech(1:lnblnk(LMech)),' not found.'
           call edisp(iuout,outs)
         endif
       elseif(WORD(1:5).eq.'*gshp')then
@@ -1227,7 +1227,7 @@ C to one if it does.
         else
           write(outs,'(3a)') 'GSHP file ',
      &       gshpfile(1:lnblnk(gshpfile)),
-     &       ' referenced but not found'
+     &       ' referenced but not found.'
           call edisp(iuout,outs)
         endif
       elseif(WORD(1:5).eq.'*gcep')then
@@ -1241,7 +1241,7 @@ C igcep to one if it does.
          igcep=1
         else
           write(outs,'(3a)') 'GCEP file ',gcepfile(1:lnblnk(gcepfile)),
-     &      ' referenced but not found'
+     &      ' referenced but not found.'
           call edisp(iuout,outs)
         endif
       elseif(WORD(1:4).eq.'*wnd')then
@@ -1740,7 +1740,7 @@ C the h() arrays.
         h(3)='version of ESP-r. '
         h(4)=' '
         h(5)='Depending on the error, it might be possible to read'
-        h(6)='the rest of the file - exercise caution '
+        h(6)='the rest of the file - exercise caution. '
         nbhelp=6
         CALL EASKOK(' ','Continue reading configuration file?',OK,
      &     nbhelp)
@@ -2051,7 +2051,7 @@ C referenced in the cfg file is placed there.
         else
           write(outs,'(3a)') 'SHOCC zone file ',
      &      SHOCCshzFile(icomp)(1:lnblnk(SHOCCshzFile(icomp))),
-     &      ' not found'
+     &      ' not found.'
         endif
       elseif(WORD(1:4).eq.'*bsm')then  ! BASESIMP description
         LBSIMP(icomp)=text(1:72)
@@ -2061,7 +2061,7 @@ C referenced in the cfg file is placed there.
           iBSIMP(icomp)=1
         else
           write(outs,'(3a)') 'BASESIMP file ',
-     &      LBSIMP(icomp)(1:lnblnk(LBSIMP(icomp))),' not found'
+     &      LBSIMP(icomp)(1:lnblnk(LBSIMP(icomp))),' not found.'
             call edisp(iuout,outs)
           iBSIMP(icomp)=0
         endif
@@ -2071,7 +2071,7 @@ C referenced in the cfg file is placed there.
           LGrdSt=text(1:72)
         else
           msgl2='Only the 1st structured zone considered.'
-          CALL USRMSG('Multiple structured zones',msgl2,'W')
+          CALL USRMSG('Multiple structured zones.',msgl2,'W')
         endif
       elseif(WORD(1:5).eq.'*zend')then
         if(icomp.lt.ncomp)then  ! loop back for next zone
@@ -2301,7 +2301,7 @@ C if file-based check if the connections file exists and read header.
             if(NCOMP.eq.0)then
               goto 6     ! if there are no zones then no cnn file
             else
-              CALL USRMSG('Connections file not found',LCNN,'W')
+              CALL USRMSG('Connections file not found.',LCNN,'W')
               IER=1
               RETURN
             endif
@@ -2381,7 +2381,7 @@ C If ground connection IC2=0 then IE2 is the profile reference.
         IF(ICT(ICON).EQ.4)THEN
           IF(IC2(ICON).EQ.0.AND.IE2(ICON).GT.NGRDP)THEN
             CALL USRMSG(
-     &      'Ground connection referenced an unknown monthly profile',
+     &      'Ground connection referenced an unknown monthly profile.',
      &        LOUTSTR,'W')
           ENDIF
           IF(IC2(ICON).EQ.-3.AND..NOT.GRND3D)CALL USRMSG(
@@ -2619,7 +2619,7 @@ C is temporarily opened on IUF.
         write(currentfile,'(a)') LAPROB(1:lnblnk(LAPROB))
         CALL EFOPSEQ(IUF,LAPROB,1,IER)
         IF(IER.LT.0)then
-          outs='Problem opening flow network file, aborting cfg scan'
+          outs='Problem opening flow network file, aborting cfg scan.'
           call edisp(iuout,outs)
           goto 6
         endif
@@ -2641,7 +2641,7 @@ C If LOUTSTR is *Graphical_network, call netread; if LOUTSTR is
 C *Flow_network, call EMF3DREAD.
         CALL LSTRIPC(IUF,LOUTSTR,99,ND,0,'1st line of flow file',IER)
         if(IER.NE.0)then
-          outs='Problem scanning flow network file, aborting cfg scan'
+          outs='Problem scanning flow network file, aborting cfg scan.'
           call edisp(iuout,outs)
           goto 6
         endif
@@ -2670,7 +2670,7 @@ C Found legacy text fluid flow file.
           IAIRN = 1
         endif
         if(IER.NE.0)then
-          outs='Problem scanning flow network file, aborting cfg scan'
+          outs='Problem scanning flow network file, aborting cfg scan.'
           call edisp(iuout,outs)
           goto 6
         endif
@@ -2688,11 +2688,11 @@ C reading another line or two to get to list.
           endif
         endif
         IF(IER.NE.0)then
-          outs='Problem with zone to flow node links in cfg file'
+          outs='Problem with zone to flow node links in cfg file.'
           h(1)='The section of the system configuration file that'
           h(2)='defines the links between building zones and flow'
           h(3)='network nodes has an error.'
-          call easkok('Problem with flow node to zone linking',
+          call easkok('Problem with flow node to zone linking.',
      &      'Continue?',OK,3)
           if(.NOT.OK)RETURN
           ier=0
@@ -2764,7 +2764,7 @@ C subroutine to fill contaminant common block data.
       if(IAIRN.GT.0.AND.NOCNTM.EQ.1)then
         CALL CTREAD(iier)
         if(iier.ne.0)then
-          outs='Problem scanning contaminants file'
+          outs='Problem scanning contaminants file.'
           call edisp(iuout,' ')
           call edisp(iuout,outs)
         endif
@@ -2772,7 +2772,7 @@ C subroutine to fill contaminant common block data.
       if(ier.ne.0)then
         call edisp(iuout,' ')
         call edisp(iuout,
-     &      'System configuration file scanned - but has problems')
+     &      'System configuration file scanned - but has problems.')
       else
         IF(ITRC.GE.1)CALL edisp(iuout,
      &      'System configuration file scanned successfully.')
@@ -2848,7 +2848,7 @@ C Identify plant file; skip if this is a '* Plant' record.
           endif
           CALL LSTRIPC(IUC,LOUTSTR,0,ND,1,'plant network',IER)
           if(IER.NE.0)then
-            call edisp(iuout,'Problem reading plant network file')
+            call edisp(iuout,'Problem reading plant network file.')
             goto 1
           endif
           LPNF=LOUTSTR(1:72)
@@ -2946,7 +2946,7 @@ C Read boundary file name. If IIER returns end of file, fall through.
         ENDIF
         call pltcfg(ifpnf,iunit1,iuout,itrc)
         if(ier1.ne.0)then
-          CALL edisp(iuout,'Plant network scanned, but with problems')
+          CALL edisp(iuout,'Plant network scanned, but with problems.')
         else
           IF(ITRC.GE.1)CALL edisp(iuout,
      &        'Plant network file successfully scanned.')

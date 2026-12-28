@@ -1127,7 +1127,7 @@ C Recover previous view.
 C Scene parameter options.
         call RRSKY(ITA2,ga,IER)
         if(IER.LT.0)then 
-          CALL USRMSG(' ',' Please define the sky first','W')
+          CALL USRMSG(' ',' Please define the sky first.','W')
           GOTO 10
         endif
         call RIFFORM(ier)
@@ -1643,7 +1643,7 @@ C (need to test blind/ shuter control flags).
           else
             write (outs,'(a,a)') ' Could not find construction file: ',
      &        LTHRM(ICOMP)
-            call usrmsg(outs,'blind control tracking not possible','W')
+            call usrmsg(outs,'blind control tracking not possible.','W')
           endif
 
 C Check if tmc control found.

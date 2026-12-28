@@ -306,7 +306,7 @@ C Make up help text for the various dialogs.
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
           IF(MODDB.and.ACTION.eq.'M')THEN
-            CALL EASKOK('Changes made','Update database?',OK,nbhelp)
+            CALL EASKOK('Changes made.','Update database?',OK,nbhelp)
             IF(.NOT.OK)GOTO 4
             chgdb=.true.
             CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -556,7 +556,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 endif
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3
             ENDIF
           ELSEIF(IW.EQ.3)THEN
@@ -698,7 +698,7 @@ C Two zones cannot have the same number.
             J1=NZNOG(I)
             J2=NZNOG(J)
             IF(J1.EQ.J2)then
-              call edisp(iuout,'Two zones cannot have the same number')
+              call edisp(iuout,'Two zones cannot have the same number.')
               goto 7
             endif
  30       continue
@@ -892,7 +892,7 @@ C Now display the menu.
 C IF EXIT
       ELSEIF(IVERT.EQ.MVERT)THEN
         if (SelSurf(Icomp) .eqv. .FALSE.) then
-          CALL EDISP(iuout,'No selected surface(s)')
+          CALL EDISP(iuout,'No selected surface(s).')
         endif
         return
       ELSEIF(IVERT.EQ.(MVERT-1))THEN
@@ -995,7 +995,7 @@ C Read database if not already done.
         IF(IER.NE.0)THEN
           CALL USRMSG(
      &    ' Error in reading construction.',
-     &    ' Unable to create zone construction file','W')
+     &    ' Unable to create zone construction file.','W')
           RETURN
         ELSE
           MLDBOK=.TRUE.
@@ -1057,7 +1057,7 @@ C Two composites cannot have the same number.
           J2=LstComp(J)
           IF(J1.EQ.J2)then
             call edisp(iuout,
-     &        ' Two composites cannot have the same number')
+     &        ' Two composites cannot have the same number.')
             goto 7
           endif
  30     continue
@@ -2886,7 +2886,7 @@ C Display stage title
         ENDIF
         if ((ICalType.eq.1).AND.(NbZones.gt.1)) then
           CALL edisp(Ichanel,
-     &       ' Total for zone does not include contiguous surfaces')
+     &       ' Total for zone does not include contiguous surfaces.')
         endif
 C Display the column labels for stage and zone level
         IF (itrc .EQ. 1) THEN

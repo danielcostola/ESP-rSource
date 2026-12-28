@@ -136,7 +136,7 @@ C been calculated.
           call ercgcf(itrc,iuout,LCGCIN(ICOMP),ICOMP,ier)
           call edisp(iuout,'Opened existing casual gain control file.')
           if (ier.eq.-101) then
-            call usrmsg('Daylight coefficients not yet calculated',
+            call usrmsg('Daylight coefficients not yet calculated.',
      &        '  ','W')
             ldcoef=.true.
           else
@@ -214,7 +214,7 @@ C (need to test blind/ shuter control flags).
       else
         write(outs,'(A,I3,A)') 
      &    'WARNING: No zone construction file found in zone ',
-     &    ICOMP,' so blind control tracking not possible'
+     &    ICOMP,' so blind control tracking not possible.'
          call edisp(iuout,outs)
       endif
       if(ITW(ICOMP).eq.1)then
@@ -222,7 +222,7 @@ C (need to test blind/ shuter control flags).
       else
         write(outs,'(A,I3,A)') 
      &    'WARNING: No zone TMC file found for zone ',ICOMP,
-     &    ' so blind control tracking not possible'
+     &    ' so blind control tracking not possible.'
         call edisp(iuout,outs)
       endif         
       MODIFYVIEW=.TRUE.

@@ -161,7 +161,7 @@ C      threshold value ?? >>
           ! <<shouldn't be possible, i.e. should be caught during read of input file >>
 C         Give warning and exit this subroutine
           write(outstr,'(2A)') 'Renewable energy system (elec)',
-     &       ' undefined control mode was entered -- no control'
+     &       ' undefined control mode was entered -- no control.'
           call edisp(iuout,outstr)
         endif
 
@@ -689,7 +689,7 @@ C Local variables
 
 C This control mode has no functionality. Warn user.
         write(outstr,'(2A)') 'Renewable energy system (elec)',
-     &        ' control mode 3 was entered -- *no* functionality'
+     &        ' control mode 3 was entered -- *no* functionality.'
         call edisp(iuout,outstr)
 
       END ! thermal follow
@@ -1682,7 +1682,7 @@ C........Unsupported simulation type.
      &                                                 indcfg,')'
          write (itu,'(A)')
      &    '                    is unsupported. See powoc_calc.F.'
-         stop 'ReadBinaryDataFile(): Fatal error'
+         stop 'ReadBinaryDataFile(): Fatal error.'
       endif
 
       

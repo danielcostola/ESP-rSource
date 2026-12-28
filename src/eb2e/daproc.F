@@ -1163,7 +1163,7 @@ C Pass back the relevant data to the bems system.
 C Scan through the file 
   25    CALL STRIPC(IRFIL,OUTSTR,99,ND,0,'bems res strip',IER)
         IF(IER.EQ.2) THEN
-          CALL EDISP(IUOUT,'End of file - No control solution') 
+          CALL EDISP(IUOUT,'End of file - No control solution.') 
           RETURN
         ELSEIF(IER.EQ.1) THEN
           CALL EDISP(IUOUT,'Error opening results file ...abort') 
@@ -1508,7 +1508,7 @@ C Day three - one period required (free float)
 C Update the zone-control links 
   10    CONTINUE
       ELSE
-        CALL EDISP(IUOUT,'CTLUPDATE ERROR - unknown mode type')
+        CALL EDISP(IUOUT,'CTLUPDATE ERROR - unknown mode type.')
         STOP
       ENDIF
 

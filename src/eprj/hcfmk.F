@@ -138,7 +138,7 @@ C data.
               else
                 write(outs,'(2a)')
      &            LHCCO(icomp)(1:lnblnk(LHCCO(icomp))),
-     &            ' is not a HC control file'
+     &            ' is not a HC control file.'
                 helptopic='zone_htc_expected'
                 call gethelptext(helpinsub,helptopic,nbhelp)
                 CALL EASKOK(outs,
@@ -163,7 +163,7 @@ C Read a legacy or current convection file.
           if(ier.eq.-301)then
             helptopic='zone_htc_agree_save'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('HC file not found',
+            CALL EASKOK('HC file not found.',
      &         'Create one?',OK,nbhelp) 
             if(.NOT.OK)return
             IHC(ICOMP)=1 
@@ -2164,7 +2164,7 @@ C CVdata array.
           if(IS.ne.0)then
             CENLOC(id,I,1)=real(IS)
           else
-            call edisp(iuout,'No base surface selected')
+            call edisp(iuout,'No base surface selected.')
             goto 42
           endif
           IS=nint(CENLOC(id,I,2))
@@ -2174,7 +2174,7 @@ C CVdata array.
           if(IS.ne.0)then
             CENLOC(id,I,2)=real(IS)
           else
-            call edisp(iuout,'No upper surface selected')
+            call edisp(iuout,'No upper surface selected.')
             goto 42
           endif
         endif
@@ -2853,7 +2853,7 @@ C silently if base and top surfaces have been identified.
           ibase=nint(CENLOC(id,IN,1))
           itop=nint(CENLOC(id,IN,2))
           if(ibase.eq.0.and.itop.eq.0)then
-            CALL EASKOK('Base and top surfaces zone not yet defined',
+            CALL EASKOK('Base and top surfaces zone not yet defined.',
      &        'Exit?',OK,nbhelp)
             if(ok)then
               goto 19
@@ -2877,7 +2877,7 @@ C silently if base and top surfaces have been identified.
           if(IS.ne.0)then
             CENLOC(id,IN,1)=real(IS)
           else
-            call edisp(iuout,'No base surface selected')
+            call edisp(iuout,'No base surface selected.')
             goto 43
           endif
 
@@ -2889,7 +2889,7 @@ C silently if base and top surfaces have been identified.
           if(IS.ne.0)then
             CENLOC(id,IN,2)=real(IS)
           else
-            call edisp(iuout,'No upper surface selected')
+            call edisp(iuout,'No upper surface selected.')
             goto 44
           endif
 

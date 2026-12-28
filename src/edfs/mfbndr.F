@@ -168,7 +168,7 @@ C Calculate connections stack pressure based on previous flow direction.
      &      ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &      +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
         ELSE
-          STOP 'MFBNDR: unresolvable error'
+          STOP 'MFBNDR: unresolvable error.'
         END IF
  5011 CONTINUE
 
@@ -490,7 +490,7 @@ C flow direction.
      &      ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &      +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
         ELSE
-          STOP ' MFSCORR: unresolvable error'
+          STOP ' MFSCORR: unresolvable error.'
         END IF
    50 CONTINUE
 

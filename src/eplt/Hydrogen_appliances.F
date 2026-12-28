@@ -240,8 +240,8 @@ C-------------------------------------------------------------------------------
       else
          call edisp ( iUout, cMessage )
          call edisp ( iUout,
-     &                'Hydrogen appliance efficieny cannot be zero' )
-         stop 'H2_appliance_coeff_gen(): Fatal error'
+     &                'Hydrogen appliance efficieny cannot be zero.' )
+         stop 'H2_appliance_coeff_gen(): Fatal error.'
       endif
 
 C-------------------------------------------------------------------------------

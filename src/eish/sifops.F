@@ -126,7 +126,7 @@ C import from ascii file to fill it.
       if(ims.eq.0)then
         helptopic='respond_to_empty_shd'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        call easkmbox('Zone shading & insolation file is empty',
+        call easkmbox('Zone shading & insolation file is empty.',
      &    'Options:','import ascii','return & calculate','cancel',
      &    ' ',' ',' ',' ',' ',iw,nbhelp)
         if(iw.eq.1)then
@@ -430,7 +430,7 @@ C record offsets can be written on a single line.
            call sifrd(icomp,mnth,ier)
            if(ier.ne.0)then
               call edisp(iuout,' ')
-              write(outs,'(2a)') month(mnth),' has no data'
+              write(outs,'(2a)') month(mnth),' has no data.'
               call edisp(iuout,outs)
               goto 15
            endif
@@ -456,7 +456,7 @@ C value lastrec which is equivalent to irecx.
          call stripc(iuj,outstr,0,nd,1,'header',ier)
          if(ier.ne.0)goto 1002
          if(outstr(1:24).ne.'* Shading and insolation')then
-            call usrmsg('Not an ascii zone shading & insolation file',
+            call usrmsg('Not an ascii zone shading & insolation file.',
      &                  expfil,'W')
             call erpfree(iuj,istat)
             goto 17
@@ -469,7 +469,7 @@ C value lastrec which is equivalent to irecx.
          if(ier.ne.0)goto 1002
          if(iret.ne.icomp)then
            call usrmsg(
-     &      'Number of surfaces in file does not match current model',
+     &      'Number of surfaces in file does not match current model.',
      &      expfil,'W')
            call erpfree(iuj,istat)
            goto 17
@@ -478,7 +478,7 @@ C value lastrec which is equivalent to irecx.
          if(ier.ne.0)goto 1002
          if(iret.ne.nzsur(icomp))then
            call usrmsg(
-     &      'Number of surfaces in file does not match current model',
+     &      'Number of surfaces in file does not match current model.',
      &      expfil,'W')
            call erpfree(iuj,istat)
            goto 17
@@ -546,7 +546,7 @@ C the * month tag then we have only insolation.
   150       continue
          else
             if(mnth.gt.12) goto 18  ! have reached past december
-            call usrmsg('Data in file is not for the specified month',
+            call usrmsg('Data in file is not for the specified month.',
      &        expfil,'W')
             call erpfree(iuj,istat)
             goto 17
@@ -689,7 +689,7 @@ C Consider another month or output option?
 
 C Error handling.
  1000 write(outs,1001)
- 1001 format('SIOPT: zone shading & insolation text file error')
+ 1001 format('SIOPT: zone shading & insolation text file error.')
       call edisp(iuout,' ')
       call edisp(iuout,outs)
       call edisp(iuout,outstr)
@@ -981,7 +981,7 @@ C for the next month then jump back to the '* month' writing line.
       call sifrd(icomp,mnth,ier)
       if(ier.ne.0)then
          call edisp(iuout,' ')
-         write(outs,'(2a)') month(mnth),' has no data'
+         write(outs,'(2a)') month(mnth),' has no data.'
          call edisp(iuout,outs)
          goto 15  ! increment mnth to see if there is more data.
       endif
@@ -989,7 +989,7 @@ C for the next month then jump back to the '* month' writing line.
 
 C Error handling.
  1000 write(outs,1001)
- 1001 format('SIOPT: Zone Shading & Insolation text file error')
+ 1001 format('SIOPT: Zone Shading & Insolation text file error.')
       call edisp(iuout,' ')
       call edisp(iuout,outs)
       return

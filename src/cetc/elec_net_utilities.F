@@ -289,7 +289,7 @@ C     report net import/export
       elseif ( mode .eq. store_data ) then
 C     Do nothing  
       else
-         write (OUTS,'(A)') 'Fatal error'
+         write (OUTS,'(A)') 'Fatal error.'
          call edisp(iuout,outs)
          write (OUTS,'(A)') 'Function Elec_Net_Load_Calc in '
          call edisp(iuout,outs)
@@ -297,7 +297,7 @@ C     Do nothing
          call edisp(iuout,outs)
          write (OUTS,'(A,I1,A)') '(',mode,') is presently unsupported'
          call edisp(iuout,outs)
-         write (OUTS,'(A)') 'ABORTING SIMULATION'
+         write (OUTS,'(A)') 'ABORTING SIMULATION.'
          call edisp(iuout,outs)
          STOP
       endif

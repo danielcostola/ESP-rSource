@@ -89,7 +89,7 @@ C for warning if update_silent or useupdate_silent.
      &     paction(1:16).eq.'useupdate_silent')then
          return
         else
-          call usrmsg('No insolation source surfaces found',' ','W')
+          call usrmsg('No insolation source surfaces found.',' ','W')
           return
         endif
       endif
@@ -108,19 +108,19 @@ C from the zone geometry file.
          if(newgeo)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'No insolation sources noted in geometry file - skipping')
+     &      'No insolation sources noted in geometry file - skipping.')
             return
          else
             if(act.eq.'s')then
-               call edisp(iuout,'No insolation sources - skipping')
+               call edisp(iuout,'No insolation sources - skipping.')
                return
             else
-               call easkok('No surfaces specified','Re-specify?',
+               call easkok('No surfaces specified.','Re-specify?',
      &           ok,nbhelp)
      
 C Use a 2nd call to findtmc to allow the user to select different surfaces.
                if(ok)goto 4
-               call edisp(iuout,'Insolation computation abandoned')
+               call edisp(iuout,'Insolation computation abandoned.')
                return
             endif
          endif

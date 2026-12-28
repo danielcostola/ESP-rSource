@@ -181,7 +181,7 @@ c              write(*,*)'** found DSC file ',fnamDSCdat(I)
 
  999  write(outs,'(a)')'An error has occurred while reading the '
       call edisp(iuout,outs)
-      write(outs,'(a)')'special materials file - check file format'
+      write(outs,'(a)')'special materials file - check file format.'
       call edisp(iuout,outs)
       ispmxist=0
       goto 99

@@ -703,7 +703,7 @@ C Delete last result set.
 
 C Results file has zero result sets.
           call edisp(iuout,' ')
-          call edisp(iuout,'No result sets in library')
+          call edisp(iuout,'No result sets in library.')
           goto 92
         endif
         write(outs,23)ISIMLB
@@ -1108,7 +1108,7 @@ C This is over-ruled in case of plant fluid simulation
      &     'Plant fluid flow simulation active; fluid flow')
           call edisp(iuout,
      &     'simulation & zone time-step synchronisation')
-          call edisp(iuout,'cannot be reset')
+          call edisp(iuout,'cannot be reset.')
         ELSE
           CALL EASKMBOX(' ','Fluid flow simulation:',
      &      'per hour','per zone time-step',
@@ -1693,7 +1693,7 @@ C Single year simulation prompt.
 
 C Check start day before finish day.
       IF(ISDS.LE.ISDF)goto 16
-      CALL edisp(iuout,'Start/ finish dates out of order')
+      CALL edisp(iuout,'Start/ finish dates out of order.')
       if ( .not. autook ) goto 8
 
 C Define startup period.
@@ -1888,19 +1888,19 @@ C values have been set if ICFDYS & ICFDYF are still zero.
      &      ICFDYS,ICFDYF,IFDAY,IER)
           if (ICFDYF.lt.ICFDYS) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Start/ finish days out of order')
+            call edisp(iuout,'Start/ finish days out of order.')
             goto 40
           endif
           if (ICFDYS.lt.ISDS) then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &        'Start day is before simulation start day')
+     &        'Start day is before simulation start day.')
             goto 40
           endif
           if (ICFDYF.gt.ISDF) then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &        'Finish day is after simulation finish day')
+     &        'Finish day is after simulation finish day.')
             goto 40
           endif
 

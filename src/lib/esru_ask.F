@@ -566,7 +566,7 @@ C Check if there is an alternative help text file. If not give up.
         elseif(trywhich.eq.4)then
           continue
         endif
-        h(1)='No help found for this topic'
+        h(1)='No help found for this topic.'
         write(h(2),'(5a)') topic(1:lnt),' in ',sub(1:lns),
      &    ' of application ',app(1:lna)
         nbhelp=2

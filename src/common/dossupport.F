@@ -449,7 +449,7 @@ C and a double quote character available in case of spaces in name.
 C Check and see if it is gone.
       INQUIRE (FILE=longtfile,EXIST=XST)
       if(XST)then
-        call lusrmsg('file still exists ',longtfile,'-')
+        call lusrmsg('file still exists. ',longtfile,'-')
         ier=-1
       endif
 

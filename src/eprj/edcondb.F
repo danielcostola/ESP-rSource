@@ -656,7 +656,7 @@ C a new file via mkascimat. If it was an older file format
 C and the user has not made any changes confirm that the
 C file is to be updated.
           IF(.NOT.MODDB)THEN
-            CALL EASKOK('No changes detected',
+            CALL EASKOK('No changes detected.',
      &        'Update file anyway?',OK,nbhelp)
             if(.NOT.OK)then
               goto 3  ! jump back to inner menu without doing anything
@@ -822,7 +822,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 endif
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3   ! go back an recreate the inner menu
             ENDIF
           ELSEIF(IW.EQ.3)THEN
@@ -837,7 +837,7 @@ C state of the menu when doing this).
             if(imatarrayindex.gt.0)then
               IWHICH=imatarrayindex
             else
-              CALL USRMSG(' ','No first material selected','W')
+              CALL USRMSG(' ','No first material selected.','W')
               GOTO 3  ! recreate and display inner menu
             endif
           
@@ -867,7 +867,7 @@ C state of the menu when doing this).
             if(imatarrayindex.gt.0)then
               IWHICH2=imatarrayindex
             else
-              CALL USRMSG(' ','No second material selected','W')
+              CALL USRMSG(' ','No second material selected.','W')
               GOTO 3   ! recreate and display inner menu
             endif
           
@@ -1771,7 +1771,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 chgdb=.true.
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3
             ENDIF
 
@@ -3191,7 +3191,7 @@ C Check for changes or respond to user request to save.
           if(irpt.eq.1)then
 
 C Warn user.
-            CALL EASKOK('Writing a legacy db truncates names',
+            CALL EASKOK('Writing a legacy db truncates names.',
      &        'Are you sure?',OK,nbhelp)
             if(OK)then
               CALL EMKAMLD(iuout,IER)  ! write legacy version
@@ -4629,7 +4629,7 @@ C Save constructions db with all entities. First delete the
 C existing file via delfiledosorunix and then write
 C a new file via XXXX.
           if(.NOT.MODDB)then
-            CALL EASKOK('No changes detected',
+            CALL EASKOK('No changes detected.',
      &        'Update file anyway?',OK,nbhelp)
             if(.NOT.OK)then
               IMFS=lastmenufont      ! reset to original proportional font
@@ -6372,7 +6372,7 @@ C Not a gap so set DRAIR to something and set default thickness.
 cx << check CFC min layer thickness here?>>
 
           ELSE
-            CALL USRMSG(' ',' Exceeds layer limit','W')
+            CALL USRMSG(' ',' Exceeds layer limit.','W')
             ILED=-1
             GOTO 3
           ENDIF
@@ -6595,13 +6595,13 @@ C and reference for materials matches.
   777     CALL EDWINO(SOPT,IER)
           CALL EROPTDB(ITRC,iuout,SOPT,GDESCR,IER)
           IF(IER.EQ.2)THEN
-            CALL EASKOK('Not found','Retry?',OK,nbhelp)
+            CALL EASKOK('Not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 777
           ENDIF
           write(mlcoptical(ifoc),'(a)') SOPT(1:lnblnk(SOPT))
           IF(LAYERS(IFOC).NE.NTL) CALL USRMSG(
      &      ' The number of layers in the optical and ',
-     &      ' construction databases differ','W')
+     &      ' construction databases differ.','W')
         ENDIF
         moddb = .true.
 
@@ -6919,7 +6919,7 @@ C         Check rho cp s - value
      &                *cfcdbsht(cfcarrayindex)*VAL*0.001
           if (cfclaythrm.lt.1200.0) then
 C           Issue warning!
-            CALL USRMSG('*** WARNING : Layer very thin',
+            CALL USRMSG('*** WARNING : Layer very thin.',
      &         'Numerical issues likely','W')
           endif
         endif

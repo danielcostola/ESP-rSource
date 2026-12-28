@@ -1195,7 +1195,7 @@ C if they match then scan for a matching domain (which will
 C indicate attributes of this connection which can be edited).
       call getutokens(NWICNHIS(ICNE(J)),':',IW,WORDSE)
       if(WORDSS(1)(1:4).ne.WORDSE(1)(1:4))then
-        call edisp(iuout,'WARNING: start and end fluids do not match')
+        call edisp(iuout,'WARNING: start and end fluids do not match.')
       endif
 
 C Clear the menu structures.
@@ -2252,7 +2252,7 @@ C indicate attributes of this connection which can be edited).
           call getutokens(NWICNHIS(ICNE(J)),':',IW,WORDSE)
           if(WORDSS(1)(1:4).ne.WORDSE(1)(1:4))then
             call edisp(iuout,
-     &        'WARNING: start and end fluids do not match')
+     &        'WARNING: start and end fluids do not match.')
           endif
 
 C Clear the menu structures.

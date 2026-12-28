@@ -86,7 +86,7 @@ C (i.e. MN) give warning message.
         NNDS=NNDS+NNDZ(ICOMP)
    10 CONTINUE
       IF(ITRC.NE.0)CALL EDISP(IOUT,
-     & ' 1D node distribution configuration file read succesfuly')
+     & ' 1D node distribution configuration file read succesfuly.')
       CALL ERPFREE(IIN,ISTAT)
       RETURN
   777 NNDS=0

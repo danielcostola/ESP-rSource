@@ -617,7 +617,7 @@ int main(int argc, char *argv[])
 				gSettings.inputFile = fopen(argv[i], "rb");	// Read binary mode data (will fail out early with just r)
 				if(!gSettings.inputFile)
 				{
-					fprintf(stderr, "Could not open file %s for reading\n", argv[i]);
+					fprintf(stderr, "Could not open file %s for reading.\n", argv[i]);
 					return 1;
 				}
 			}
@@ -626,7 +626,7 @@ int main(int argc, char *argv[])
 				gSettings.outputFile = fopen(argv[i], "w");	// Next arg, output file
 				if(!gSettings.outputFile)
 				{
-					fprintf(stderr, "Could not open file %s for writing\n", argv[i]);
+					fprintf(stderr, "Could not open file %s for writing.\n", argv[i]);
 					return 1;
 				}
 			}

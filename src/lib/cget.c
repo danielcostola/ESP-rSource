@@ -179,20 +179,20 @@ cgetwi(instr,k,iv,mn,mx,act,msg,ier)
   if ( *iv < imn ) {	/* Check iv against minimum and respond based on act. */
     if ( act =='W') {
       fprintf(stderr," WARNING in: %s\n",instr); /* warning message  */
-      fprintf(stderr," the %s value %d < normal minimum %d\n",msg,iv,imn); 
+      fprintf(stderr," the %s value %d < normal minimum %d.\n",msg,iv,imn); 
     } else if ( act =='F') {
       fprintf(stderr," FAILURE in: %s\n",instr); /* warning message  */
-      fprintf(stderr," the %s value %d < allowable minimum %d\n",msg,iv,imn); 
+      fprintf(stderr," the %s value %d < allowable minimum %d.\n",msg,iv,imn); 
       *ier=1;
       return;
     }
   } else if ( *iv > imx) {	/* Check iv against max and respond based on act. */
     if ( act =='W') {
       fprintf(stderr," WARNING in: %s\n",instr); /* warning message  */
-      fprintf(stderr," the %s value %d > normal mamimum %d\n",msg,iv,imx); 
+      fprintf(stderr," the %s value %d > normal mamimum %d.\n",msg,iv,imx); 
     } else if ( act =='F') {
       fprintf(stderr," FAILURE in: %s\n",instr); /* warning message  */
-      fprintf(stderr," the %s value %d < allowable maximum %d\n",msg,iv,imx); 
+      fprintf(stderr," the %s value %d < allowable maximum %d.\n",msg,iv,imx); 
       *ier=1;
       return;
     }

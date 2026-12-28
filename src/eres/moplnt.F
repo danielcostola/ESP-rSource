@@ -388,7 +388,7 @@ C If selected component has more than one node, then get desired node.
 
 C Save selected component and node numbers.
         if((NPGET+1).GT.MNGET)then
-          call usrmsg(' ','Number of items exceeded','P')
+          call usrmsg(' ','Number of items exceeded.','P')
           goto 7
         endif
         NPGET=NPGET+1
@@ -1452,7 +1452,7 @@ C Check for error on opening.
          ok=.false.
          helptopic='res_plant_db_not'
          call gethelptext(helpinsub,helptopic,nbhelp)
-         CALL EASKOK('Error opening plant component database',
+         CALL EASKOK('Error opening plant component database.',
      &              'Retry?',OK,nbhelp)
          if(ok) goto 100
       elseif(ier.lt.0) then
@@ -1474,7 +1474,7 @@ C Old file, so check header.
 
 C Attempt to open the file as a new format cdb (ASCII) file. 
           ok=.false.
-          CALL EASKOK('Error opening plant component database',
+          CALL EASKOK('Error opening plant component database.',
      &              'Retry?',OK,nbhelp)
           if(ok) goto 100
       endif

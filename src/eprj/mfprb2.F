@@ -2583,7 +2583,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data.',IER)
         return
       endif
 
@@ -2662,7 +2662,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data.',IER)
         return
       endif
 
@@ -2744,7 +2744,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data.',IER)
         return
       endif
 
@@ -2826,7 +2826,7 @@ C Use MF210 to input the general data.
       ISDCNN(ICMP)=0
       CALL MF210I(ICMP,IER)
       IF(IER.NE.0)then
-        call MFERR(ICMP,' Problem with basic type 210 data',IER)
+        call MFERR(ICMP,' Problem with basic type 210 data.',IER)
         return
       endif
 

@@ -231,7 +231,7 @@ C One way conflation.
 
 C This code should never execute.
           CALL EDISP(IUOUT,
-     &      'CFMNGE: Error configuring mfs-cfd conflation')
+     &      'CFMNGE: Error configuring mfs-cfd conflation.')
           GOTO 258
         ENDIF
       ELSE

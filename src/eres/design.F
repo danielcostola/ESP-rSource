@@ -136,7 +136,7 @@ C Check upper temperature limit.
 
       IF(NZONES.EQ.0)THEN
         call edisp(icout,' ')
-        call edisp(icout,'Answer: no overheating occurs')
+        call edisp(icout,'Answer: no overheating occurs.')
       ELSE IF(NZONES.GT.0)THEN
         call edisp(icout,' ')
         call edisp(icout,'Answer: overheating occurs in zone(s):')
@@ -185,7 +185,7 @@ C Check upper limit.
 
       IF(NZONES.EQ.0)THEN
         call edisp(icout,' ')
-        call edisp(icout,'Answer: no underheating occurs')
+        call edisp(icout,'Answer: no underheating occurs.')
       ELSE IF(NZONES.GT.0)THEN
         call edisp(icout,' ')
         call edisp(icout,'Answer: underheating occurs in zone(s):')

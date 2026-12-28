@@ -168,14 +168,14 @@ C the connections list.
       call ckcurmatch(prob,iprob)
       if(prob)then
         if(IPROB.gt.10)then
-          write(outs,*) IPROB,' inconsistencies found'
+          write(outs,*) IPROB,' inconsistencies found.'
           call edisp(iuout,outs)
           call usrmsg(
-     &    'Topology list inconsistent',
+     &    'Topology list inconsistent.',
      &    'Clear the current topology.','W')
         else
           call usrmsg(
-     &    'Topology list inconsistent ',
+     &    'Topology list inconsistent. ',
      &    'Clear current and/or use the check topology option.','W')
         endif
       else
@@ -1261,7 +1261,7 @@ C profile has not been defined.
                     endif
                   else
                     call usrmsg(
-     &               'No user defined ground profiles found',
+     &               'No user defined ground profiles found.',
      &               ' ','W')
                   endif
                 elseif(iart.eq.6)then 

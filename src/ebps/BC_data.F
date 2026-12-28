@@ -284,7 +284,7 @@ C........YES! Do nothing.
 C........NO! Write warning message.
          write(cMsg,'(A,A,A)') ' File ',
      &      cBC_data_file_name(1:lnblnk(cBC_data_file_name)),
-     &      ' could not be read'
+     &      ' could not be read.'
 
 C........Set parse error flag.
          bFatal_Error = .true.
@@ -311,7 +311,7 @@ C.....Warn if I/O unit number is in use!
          close ( UNIT=iBC_TmpFile )
          write (cMsg,'(A,A,I2,A)')
      &     ' Warining: Unit number for temporary ',
-     &     ' BCD file (', iBC_TmpFile, ') was in use'
+     &     ' BCD file (', iBC_TmpFile, ') was in use.'
          if ( bAutoOK ) then
             call edisp(iuout, cMsg)
          else
@@ -341,7 +341,7 @@ C........Let user know!
      &     ' Temporary BCD file (',
      &        cBC_TmpFile_name
      &             (1:lnblnk(cBC_TmpFile_name)),
-     &     ') could not be opened for writing'
+     &     ') could not be opened for writing.'
 
          if ( bAutoOK ) then
             !call edisp(iuout, cContext)
@@ -391,7 +391,7 @@ C           File is not a valid BC data file.
 C----------------------------------------------------------------------
             write (cMsg,'(A,A)')
      &         cBC_data_file_name(1:lnblnk(cBC_data_file_name)),
-     &         ' is not a valid BC data file '
+     &         ' is not a valid BC data file. '
             if ( bAutoOK ) then
               !call edisp(iuout, cContext)
               call edisp(iuout, cMsg)
@@ -1788,7 +1788,7 @@ C........Yes. Warn user and delete temporary file.
 
          if ( bAutoOK ) then
 
-            stop 'Fatal Error'
+            stop 'Fatal Error.'
 
          endif
 
@@ -1917,7 +1917,7 @@ C     Check that boundary conditions exist
 C-------------------------------------------------------------------------
 
       if ( .not. bBC_data_defined ) then
-         write (cMsg,'(A)') 'Boundary conditions have not been defined'
+         write (cMsg,'(A)') 'Boundary conditions have not been defined.'
          bFatal_Error = .true.
       else
 
@@ -1941,7 +1941,7 @@ C        Check that column has been defined
 C----------------------------------------------------------------------
          if ( .not. bCol_Found ) then
             write (cMsg,'(A,A,A)') 'Boundary condition ',
-     &         cCol_name(1:lnblnk(cCol_name)), ' has not been defined'
+     &         cCol_name(1:lnblnk(cCol_name)), ' has not been defined.'
             bFatal_Error = .true.
          else
 
@@ -1959,7 +1959,7 @@ C----------------------------------------------------------------------
       if ( bFatal_Error ) then
          call edisp(iuout, cContext)
          call edisp(iuout, cMsg)
-         stop 'fGet_BC_data_by_col(): Fatal error'
+         stop 'fGet_BC_data_by_col(): Fatal error.'
       endif
 
       return
@@ -2096,7 +2096,7 @@ C     Check that BC file has been defined.
 C----------------------------------------------------------------------
       if ( .not. bBC_data_defined ) then
          write (cMsg,'(A)')
-     &      'Boundary conditions have not been defined'
+     &      'Boundary conditions have not been defined.'
          bFatal_Error = .true.
       endif
 C----------------------------------------------------------------------
@@ -2106,7 +2106,7 @@ C----------------------------------------------------------------------
      &     iCol_number .le. 0 ) then
          write (cMsg,'(A,I3,A)')
      &     'Specified column (', iCol_number,
-     &     ') must be greater than zero'
+     &     ') must be greater than zero.'
          bFatal_Error = .true.
       elseif ( bBC_data_defined .and.
      &     iCol_number .gt. iBC_col_count ) then
@@ -2124,7 +2124,7 @@ C----------------------------------------------------------------------
      &     iInterp_method .ne. iLinear_Interp       ) then
          write (cMsg,'(A,i2,A)')
      &     'Specified interpolation method (', iInterp_method,
-     &     ') is not supported'
+     &     ') is not supported.'
          bFatal_Error = .true.
       endif
 
@@ -2228,7 +2228,7 @@ C----------------------------------------------------------------------
             call UsrMsg (cContext, cMsg, 'W')
          endif
 
-         stop 'Fatal Error'
+         stop 'Fatal Error.'
 
       endif
 
@@ -2309,7 +2309,7 @@ C----------------------------------------------------------------------
       else
          write (cMsg, '(A,A,A)')
      &     'File ', cBC_TmpFile_name(1:lnblnk(cBC_TmpFile_name)),
-     &     ' has been closed by another procedure'
+     &     ' has been closed by another procedure.'
          iFile_read_err = 1
       endif
 
@@ -2324,7 +2324,7 @@ C----------------------------------------------------------------------
          else
             call UsrMsg (cContext, cMsg, 'W')
          endif
-         stop 'get_BC_row(): Fatal error'
+         stop 'get_BC_row(): Fatal error.'
       endif
 
 
@@ -2519,7 +2519,7 @@ C.....I/O
 
       if ( iFile_Close_Err .ne. 0 ) then
          write ( cMsg, '(A)' )
-     &     'File could not be closed'
+     &     'File could not be closed.'
          bError = .true.
       endif
 

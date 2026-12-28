@@ -3485,7 +3485,7 @@ C Compressor model (W) 1- fixed, 2- 1000.*(C0+(C1*Ta)+(C2*Td)), 3- exponential.
 C ****
       CompressPf=BDATA(IPCOMP,11)! Compressor pf (-)
       IF(CompressPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in ASHP: comp pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in ASHP: comp pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -3494,7 +3494,7 @@ C ****
       PumpPf=BDATA(IPCOMP,13)     ! Pump pf (-)
       RatedFlow=BDATA(IPCOMP,14)  ! Flowrate at rated pump power (l/s)
       IF(RatedFlow.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in ASHP: rated flow is close to zero'
+        WRITE(OUTS,'(a)')'Error in ASHP: rated flow is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -3502,7 +3502,7 @@ C ****
       FanRating=BDATA(IPCOMP,15)  ! Fan rating (W)
       FanPf=BDATA(IPCOMP,16)      ! Fan power factor (-)
       IF(FanPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in ASHP: fan pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in ASHP: fan pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -3510,7 +3510,7 @@ C ****
       CtlRating=BDATA(IPCOMP,17)  ! Controller power (W)
       CtlPf=BDATA(IPCOMP,18)      ! Controller power factor (W)
       IF(CtlPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in ASHP: ctl pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in ASHP: ctl pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -3825,7 +3825,7 @@ C ****
 C Compressor pf (-)
       CompressPf=BDATA(IPCOMP,11)
       IF(CompressPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in GSHP: comp pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in GSHP: comp pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       
@@ -3840,7 +3840,7 @@ C Pump pf (-)
 C Flowrate at rated pump power (l/s)
       RatedFlow=BDATA(IPCOMP,14)
       IF(RatedFlow.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in GSHP: rated flow is close to zero'
+        WRITE(OUTS,'(a)')'Error in GSHP: rated flow is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -3851,7 +3851,7 @@ C Controller power (W)
 C Controller power factor (W)
       CtlPf=BDATA(IPCOMP,16)
       IF(CtlPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in GSHP: ctl pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in GSHP: ctl pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4101,7 +4101,7 @@ C ****
 C Compressor pf (-)
       CompressPf=BDATA(IPCOMP,11)
       IF(CompressPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in 2n-GSHP: comp pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in 2n-GSHP: comp pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       
@@ -4116,7 +4116,7 @@ C Pump pf (-)
 C Flowrate at rated pump power (l/s)
       RatedFlow=BDATA(IPCOMP,14)
       IF(RatedFlow.LT.SMALL)THEN
-      WRITE(OUTS,'(a)')'Error in 2n-GSHP: rated flow is close to zero'
+      WRITE(OUTS,'(a)')'Error in 2n-GSHP: rated flow is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4127,7 +4127,7 @@ C Controller power (W)
 C Controller power factor (W)
       CtlPf=BDATA(IPCOMP,16)
       IF(CtlPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in 2n-GSHP: ctl pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in 2n-GSHP: ctl pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4530,7 +4530,7 @@ C Flowrate at rated pump power SH (l/s)
       RatedFlow=BDATA(IPCOMP,IDT)
       IF(RatedFlow.LT.SMALL)THEN
         WRITE(OUTS,'(a)')
-     &             'Error in icGSHP: rated flow is close to zero'
+     &             'Error in icGSHP: rated flow is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4540,7 +4540,7 @@ C Flowrate DHW (l/s)
       RatedFlowDHW=BDATA(IPCOMP,IDT)
       IF(RatedFlowDHW.LT.SMALL)THEN
         WRITE(OUTS,'(a)')
-     &             'Error in icGSHP: rated DHW flow is close to zero'
+     &             'Error in icGSHP: rated DHW flow is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4553,7 +4553,7 @@ C Controller power factor (W)
       IDT=IDT+1
       CtlPf=BDATA(IPCOMP,IDT)
       IF(CtlPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in icGSHP: ctl pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in icGSHP: ctl pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -4562,7 +4562,7 @@ C Compressor pf (-)
       IDT=IDT+1
       CompressPf=BDATA(IPCOMP,IDT)
       IF(CompressPf.LT.SMALL)THEN
-        WRITE(OUTS,'(a)')'Error in icGSHP: comp pf is close to zero'
+        WRITE(OUTS,'(a)')'Error in icGSHP: comp pf is close to zero.'
         CALL EDISP(IUOUT,OUTS)
         STOP
       ENDIF
@@ -5440,7 +5440,7 @@ C Trace output
 
       NomDraw=ADATA(IPCOMP,1)
       IF(NomDraw.LT.1E-6) 
-     &WRITE(IUOUT,*) 'CMP79S WARNING. DHW: nominal draw is zero'
+     &WRITE(IUOUT,*) 'CMP79S WARNING. DHW: nominal draw is zero.'
       SeasDrawFluc=ADATA(IPCOMP,2)
       SeasPhas=nint(ADATA(IPCOMP,3))
 
@@ -5464,14 +5464,14 @@ C Trace output
             if(DrawPerS(IDp).LE.DrawPerS(IDp-1))THEN
               WRITE(IUOUT,*) 'CMP79S ERROR. DHW: non-concurrent draw'
               WRITE(IUOUT,*) 'period starts defined.Check stochastic' 
-              WRITE(IUOUT,*) 'DHW draw component data' 
+              WRITE(IUOUT,*) 'DHW draw component data.' 
               STOP
             endif
           ELSE
             if(abs(DrawPerS(IDp)-0.0).GT.1.0E-6)then
               WRITE(IUOUT,*) 'CMP79S ERROR. DHW: draw start time'
               WRITE(IUOUT,*) 'should be 0.0. Check stochastic'
-              WRITE(IUOUT,*) 'DHW draw component data' 
+              WRITE(IUOUT,*) 'DHW draw component data.' 
             endif
           ENDIF
           IDT=IDT+1
@@ -5480,7 +5480,7 @@ C Trace output
  15     CONTINUE
       ELSE
          WRITE(IUOUT,*) 'CMP79S WARNING. DHW: no draw periods defined '
-         WRITE(IUOUT,*) 'check stochastic DHW draw component data' 
+         WRITE(IUOUT,*) 'check stochastic DHW draw component data.' 
       ENDIF   
    
       NDrawType=nint(ADATA(IPCOMP,IDT))
@@ -5505,7 +5505,7 @@ C Trace output
  20   CONTINUE
       ELSE
          WRITE(IUOUT,*) 'CMP79S WARNING. DHW: no draw types defined '
-         WRITE(IUOUT,*) 'check stochastic DHW draw component data'
+         WRITE(IUOUT,*) 'check stochastic DHW draw component data.'
       ENDIF
 
       DHWDrawSeed=NINT(ADATA(IPCOMP,IDT))

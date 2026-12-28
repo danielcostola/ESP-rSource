@@ -1301,11 +1301,11 @@ C check that the basement zone is not the same as the attic and crawlspace
             IF (IER.EQ.0) THEN
               IF (Zone.EQ.AIM2_CrawlSpace_zone) THEN
                 CALL USRMSG(' ',
-     &          'Basement & crawlspace zone numbers are the same','W')
+     &          'Basement & crawlspace zone numbers are the same.','W')
               END IF
               IF (Zone.EQ.AIM2_attic_zone) THEN
                 CALL USRMSG(' ',
-     &            'Basement & attic zone numbers are the same','W')
+     &            'Basement & attic zone numbers are the same.','W')
               END IF
               AIM2_basement_zone = Zone
               WRITE(DisplayString,'(A, I5)')
@@ -1328,11 +1328,11 @@ C Zone number of Crawl Space
 C check that the basement zone is not the same as the attic and crawlspace
             IF (Zone.EQ.AIM2_basement_zone) THEN
               CALL USRMSG(' ',
-     &        'Basement & crawlspace zone numbers are the same','W')
+     &        'Basement & crawlspace zone numbers are the same.','W')
             END IF
             IF (Zone.EQ.AIM2_attic_zone) THEN
               CALL USRMSG(' ',
-     &        'Crawlspace & attic zone numbers are the same','W')
+     &        'Crawlspace & attic zone numbers are the same.','W')
             END IF
             AIM2_CrawlSpace_zone = Zone
             WRITE(DisplayString,'(A, I5)')
@@ -1353,11 +1353,11 @@ C Zone number of attic.
 C check that the basement zone is not the same as the attic and crawlspace
             IF (Zone.EQ.AIM2_basement_zone) THEN
               CALL USRMSG(' ',
-     &         'Basement & attic zone numbers are the same','W')
+     &         'Basement & attic zone numbers are the same.','W')
             END IF
             IF (Zone.EQ.AIM2_CrawlSpace_zone) THEN
               CALL USRMSG(' ',
-     &         'Crawlspace & attic zone numbers are the same','W')
+     &         'Crawlspace & attic zone numbers are the same.','W')
             END IF
             AIM2_attic_zone = Zone
             WRITE(DisplayString,'(A, I5)')
@@ -1429,7 +1429,7 @@ CPrint out all the selected parameters
 C check that the current model is not one being browsed.
       IF (BROWSE) THEN
         CALL USRMSG('Cannot save the AIM2file while in browse',
-     &                'mode: you must own the model','W')
+     &                'mode: you must own the model.','W')
         RETURN
       END IF
 

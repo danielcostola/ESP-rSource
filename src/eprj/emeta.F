@@ -102,7 +102,7 @@ C If the action is `within` do not create new folders for the model.
       call edisp(iuout,'  ')
       if(action(1:3).eq.'new')then
         call edisp(iuout,'You will be asked a [YES RESTART] question.')
-        call edisp(iuout,'Click on the [CONTINUE] button instead')
+        call edisp(iuout,'Click on the [CONTINUE] button instead.')
         write(menu,'(a)') modeltitle(1:lnblnk(modeltitle))
         call pregist('sn',root,mpath,menu,ier)
       elseif(action(1:6).eq.'within')then
@@ -385,7 +385,7 @@ C Strings for surface attributes to pass to insrec.
 C If browsing then user cannot create a new zone.
       if(browse)then
         call usrmsg('Cannot update model while in browse',
-     &    'mode, you must `own` the model','W')
+     &    'mode, you must `own` the model.','W')
         return
       endif
 
@@ -611,7 +611,7 @@ C section of the construction attributes.
 C If we do not have a match it might be because we are referencing a local
 C database (which does not yet exist because it has not been copied from
 C the original model. In this case << ? >>
-            call edisp(iuout,'Warning: no matching MLC defined')
+            call edisp(iuout,'Warning: no matching MLC defined.')
             SOTF(icomp,icc)='UNKNOWN'
             anunknownmlc=.true.   ! mark that one MLC is unknown
           else
@@ -3742,7 +3742,7 @@ C Error messages.
       endif
       IER=1
       GOTO 99
-    2 CALL USRMSG(' ','Problem writing database names','W')
+    2 CALL USRMSG(' ','Problem writing database names.','W')
       ier=2             ! Return error code,
       goto 99
 
@@ -3769,7 +3769,7 @@ C it directly.
           LN=max(1,lnblnk(LFIL))
           CALL EFOPSEQ(IUNIT,LFIL,1,IER)
         else
-          call usrmsg('ascitometa: problem opening file',LFIL,'W')
+          call usrmsg('ascitometa: problem opening file.',LFIL,'W')
           return
         endif
       else
@@ -3794,7 +3794,7 @@ C Read ASCII file.
 
 C End of file encountered, close the file and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','ascitometa: end of file problem','-')
+        CALL USRMSG(' ','ascitometa: end of file problem.','-')
       else
 C        CALL USRMSG(' ','ascitometa: end of file reached!','-')
       endif
@@ -3823,7 +3823,7 @@ C Transcribe literal section of META file into ASCII file.
           LN=max(1,lnblnk(LFIL))
           CALL EFOPSEQ(IUNIT,LFIL,4,IER)
         else
-          call usrmsg('metatoasci: problem opening file',LFIL,'W')
+          call usrmsg('metatoasci: problem opening file.',LFIL,'W')
           return
         endif
       else

@@ -2296,7 +2296,7 @@ C Issue non-fatal warning if cooling coil in heating mode
             IF(TW.GT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP10C: component ',IPCOMP,
-     &            ' will heat',' air, based on cooling coil model'
+     &            ' will heat',' air, based on cooling coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -2570,7 +2570,7 @@ C Issue non-fatal warning if coil in cooling mode
             IF(TW.LT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP11C: component ',IPCOMP,' will cool',
-     &                        ' air, based on heating coil model'
+     &                        ' air, based on heating coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -3888,7 +3888,7 @@ C Issue non-fatal warning if cooling coil in heating mode
             IF(TW.GT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP40C: component ',IPCOMP,' will heat',
-     &                        ' air, based on cooling coil model'
+     &                        ' air, based on cooling coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -4248,7 +4248,7 @@ C Issue non-fatal warning if coil in cooling mode
             IF(TW.LT.TA.and.iwmoff.eq.0) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP41C: component ',IPCOMP,' will cool',
-     &                        ' air, based on heating coil model'
+     &                        ' air, based on heating coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)

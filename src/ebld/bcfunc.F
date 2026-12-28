@@ -447,7 +447,7 @@ C Compute weighted temperature.
     8 TMIX=CONV*TAI+RAD*TMRT
       GOTO 7
  1000 call edisp(iuout,
-     &  ' MZMIXT: zero area associated with the mrt sensor')
+     &  ' MZMIXT: zero area associated with the mrt sensor.')
       write(outs,'(A,2I3,2F8.2)')' Zone ',ICMP,' ic tmrt tmix ',
      &  ic,tmrt,tmix
       call edisp(iuout,outs)
@@ -1229,7 +1229,7 @@ C  Determine target temperature.
       INORP=INORP/10
       NDIV=NDIV+1
       GOTO 17
-   24 call edisp(iuout,'BCL00: iteration limit exceeded')
+   24 call edisp(iuout,'BCL00: iteration limit exceeded.')
       write(outs,'(A,F7.2,A,I4)')' Time ',BTIMEF,' Year Day ',IDYP
       call edisp(iuout,outs)
       close(ieout)
@@ -1238,7 +1238,7 @@ C  Determine target temperature.
       call epagend
       STOP
    25 call edisp(iuout,
-     &  'BCL00: +ve/-ve iteration limit exceeded')
+     &  'BCL00: +ve/-ve iteration limit exceeded.')
       write(outs,'(A,F7.2,A,I4)')' Time ',BTIMEF,' Year Day ',IDYP
       call edisp(iuout,outs)
       close(ieout)
@@ -1975,7 +1975,7 @@ C     &          UNMETHRS(IICOMP),' hours in zone ',IICOMP
       END IF
      
       RETURN
-   99 write(outs,'(a)')' BCL01: data incomplete'
+   99 write(outs,'(a)')' BCL01: data incomplete.'
       call edisp(iuout,outs)
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
@@ -6148,7 +6148,7 @@ C Trace output.
 
       return
 
-   99 call edisp(iuout,' BCL20: data incomplete, terminating')
+   99 call edisp(iuout,' BCL20: data incomplete, terminating.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait
@@ -9166,7 +9166,7 @@ c Check that a valid control law is calling this routine.
 c Inform user of problems.
       call edisp(iuout,
      &  ' Actuator and sensor not available with this')
-      call edisp(iuout,' release. Simulation terminated')
+      call edisp(iuout,' release. Simulation terminated.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait

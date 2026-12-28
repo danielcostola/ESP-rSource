@@ -103,7 +103,7 @@ C file unit number then reset it to something safe.
 C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
-        call edisp(iuout,'Not a list of weather files')
+        call edisp(iuout,'Not a list of weather files.')
         ier=1
         return
       endif
@@ -271,10 +271,10 @@ C actreturn 'u' to start clm module.
             elseif(actreturn.eq.'f')then
               if(parent.eq.'p')then
                 CALL ERPFREE(idblfil,ISTAT)
-                call to_session('Climate list scan failed')
+                call to_session('Climate list scan failed.')
               elseif(parent.eq.'c')then
                 CALL ERPFREE(idblfil,ISTAT)
-                call to_session('Climate list scan failed')
+                call to_session('Climate list scan failed.')
               endif
               call pauses(3)   ! pause for 3 seconds then abort program.
               CALL EPAGEND
@@ -323,7 +323,7 @@ C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
         call edisp(iuout,' ')
-        call edisp(iuout,' Not a list of weather files')
+        call edisp(iuout,' Not a list of weather files.')
         ier=1
         return
       endif
@@ -455,7 +455,7 @@ C If fail during file opening.
 C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
-        call edisp(iuout,' Not a list of weather files')
+        call edisp(iuout,' Not a list of weather files.')
         ier=1
         ok=.false.
         return
@@ -787,7 +787,7 @@ C for the line used in EASKOK.
           endif
           if(clmlavail(1:7).eq.'OFFLINE')then
             if(parent(1:1).eq.'c')then
-              call usrmsg('Weather file is offline',' ','W')
+              call usrmsg('Weather file is offline.',' ','W')
               CALL EASKMBOX(' ','Options:','Exit clm',
      &          'Select another from list',
      &          ' ',' ',' ',' ',' ',' ',IW,nbhelp)
@@ -801,7 +801,7 @@ C for the line used in EASKOK.
                 return
               endif
             elseif(parent(1:1).eq.'p')then
-              call usrmsg('Weather file offline',' ','W')
+              call usrmsg('Weather file offline.',' ','W')
               CALL EASKMBOX(' ','Options:','continue',
      &          'select another',
      &          ' ',' ',' ',' ',' ',' ',IW,nbhelp)
@@ -837,7 +837,7 @@ C No question is asked in prj, so use it (IW was not set here).
           endif
         elseif(act.eq.'s')then
           if(clmlavail(1:7).eq.'OFFLINE')then
-            call usrmsg('Weather file offline',' ','W')
+            call usrmsg('Weather file offline.',' ','W')
             clmdb='UNKNOWN'
             actreturn='m'
             return

@@ -534,7 +534,7 @@ C Also save mrt sensors to geometry file.
             call geowrite2(IUF,LGEOM(ICOMP),ICOMP,iuout,3,IER)
           endif
         ELSE
-          CALL USRMSG(' ',' Too many sensors defined','W')
+          CALL USRMSG(' ',' Too many sensors defined.','W')
         ENDIF
       ELSEIF(IVERT.EQ.(MVERT-5))THEN
 
@@ -574,7 +574,7 @@ C offer the user a chance to re-edit if not close to one.
         endif
         IF(ABS(A).LT.0.9.OR.ABS(A).GT.1.002)then
           write(outs,'(A,F8.5,A)')'The total is ',A,
-     &      ' and should be close to zero'
+     &      ' and should be close to zero.'
           call easkmbox(outs,'Options:','re-edit','cancel',
      &      ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           if(iw.eq.1)then

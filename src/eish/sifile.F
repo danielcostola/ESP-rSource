@@ -90,7 +90,7 @@ C Close any file already open then assign a new file.
       if(isi(icomp).eq.1)then
         fname=lshad(icomp)
       else
-        call usrmsg(' ','No zone S/I file in configuration file','W')
+        call usrmsg(' ','No zone S/I file in configuration file.','W')
         ifstat=2
         return
       endif
@@ -101,7 +101,7 @@ C Close any file already open then assign a new file.
         ier=0
         call efopran(ifilsi,fname,maxrec,1,ier)
         if(ier.ne.0)then
-          call edisp(iuout,'Error opening zone S/I file')
+          call edisp(iuout,'Error opening zone S/I file.')
           ifstat=3
           return
         endif
@@ -117,7 +117,7 @@ C try again at maxrec=24 and then at ms words wide.
           call efopran(ifilsi,fname,maxrec,1,ier)
           if(ier.ne.0)then
             call edisp(iuout,
-     &       'Error opening zone S/I file at 24 words')
+     &       'Error opening zone S/I file at 24 words.')
             ifstat=3
             return
           endif
@@ -129,7 +129,7 @@ C try again at maxrec=24 and then at ms words wide.
             call efopran(ifilsi,fname,maxrec,1,ier)
             if(ier.ne.0)then
               call edisp(iuout,
-     &       'Error opening zone S/I file at MS words')
+     &       'Error opening zone S/I file at MS words.')
               ifstat=3
               return
             endif
@@ -182,11 +182,11 @@ C Return after advising user.
 
  1000 if(ISIcalc.eq.1) goto 1  ! embedded S/I mode, create an empty S/I file
       call edisp(iuout,' ')
-      call edisp(iuout,'SIFILE: zone S/I file read error')
+      call edisp(iuout,'SIFILE: zone S/I file read error.')
       ifstat=4
       return
  1001 call edisp(iuout,' ')
-      call edisp(iuout,'SIFILE: zone S/I file write error')
+      call edisp(iuout,'SIFILE: zone S/I file write error.')
       ifstat=5
       return
  1003 call edisp(iuout,' ')
@@ -262,7 +262,7 @@ C Consistency check.
 C Confirm that there are shading data to be saved.
     2 if(ical.eq.0)then
          call edisp(iuout,' ')
-         call edisp(iuout,'No shading data to be saved')
+         call edisp(iuout,'No shading data to be saved.')
          return
       endif
 
@@ -399,7 +399,7 @@ C Consistency check.
 C Confirm that there are insolation data to be saved.
     2 if(ical.eq.0)then
          call edisp(iuout,' ')
-         call edisp(iuout,'No insolation data to be saved')
+         call edisp(iuout,'No insolation data to be saved.')
          return
       endif
 

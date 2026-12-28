@@ -960,7 +960,7 @@ C..............Pass dimensionless output to engine
 C..............Shouldn't happen - iStirling_Control_mode set above.
                write(ITU,*) 'DG_controller.F: Stirling Control',
      &               ' mode (', iStirling_Control_mode,
-     &               ' ) is unsupported'
+     &               ' ) is unsupported.'
                fatal_error = .true.
             endif
          else
@@ -1210,7 +1210,7 @@ C     Check to see if sufficient data (7 items) have been provided.
 C-------------------------------------------------------------------------------------
          if(int(pmiscd(icfp,idtypp,iperp,1)).lt.7)then
             write(iuout,*)
-     &           ' Cogeneration system controller: fatal error'
+     &           ' Cogeneration system controller: fatal error.'
             write(iuout,*)
      &           ' Incorrect number of control data specified.'
             write(iuout,*)

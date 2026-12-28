@@ -514,7 +514,7 @@ C.....Error trap -> is model type supported?
          write(ITU,*) ' -Passed model type (', iModel_Type,
      &                ' ) is unsupported.'
          write(ITU,*) '  Check call in MZPMSU (pmatrx.f) '
-         stop 'Hydrogen_PEMFC.F: Fatal error'
+         stop 'Hydrogen_PEMFC.F: Fatal error.'
       endif
 
 
@@ -2010,9 +2010,9 @@ C.....System nominal size - Must be > 0.
 
       if ( bClose_a .or. fNominal_Power_Output ( iComp ) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                System nominal output must'
-     &                   // ' be greater than zero'
+     &                   // ' be greater than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 1 in'
      &                 // ' plant component # ', iComp
@@ -2026,9 +2026,9 @@ C.....Number of cells in stack, must be > 0.
 
       if ( iNum_Cells_In_Stack ( iComp ) .le. 0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Stack cell count'
-     &                   // ' be greater than zero'
+     &                   // ' be greater than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 2 in'
      &                 // ' plant component # ', iComp
@@ -2046,9 +2046,9 @@ C.....be less than zero .
       if ( .not. bClose_a .and.
      &      fInitial_accum_time (icomp) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Stack initial accumulated'
-     &                   // 'operating time cannot be less than zero'
+     &                   // 'operating time cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 3 in'
      &                 // ' plant component # ', iComp
@@ -2061,9 +2061,9 @@ C.....Min fuel flow, cannot be less than zero.
       call eclose ( fFuel_Flow_MIN( iComp ) , 0.0, 1.0E-07 , bClose_a )
       if ( .not. bClose_a .and. fFuel_Flow_MIN ( iComp ) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                System nominal output cannot'
-     &                   // ' be less than zero'
+     &                   // ' be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 4 in'
      &                 // ' plant component # ', iComp
@@ -2107,9 +2107,9 @@ C.....Start-up period duration. Cannot be less than zero
       if ( .not. bClose_a .and.
      &     fPeriod_duration ( iComp, iOP_startup) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Startup period duration'
-     &                   // ' cannot be less than zero'
+     &                   // ' cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 9 in'
      &                 // ' plant component # ', iComp
@@ -2124,9 +2124,9 @@ C.....Start-up period fuel flow.
       if ( .not. bClose_a .and.
      &     fPeriod_Fuel_Flow(iComp,iOP_startup) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Start-up period fuel flow'
-     &                   // ' cannot be less than zero'
+     &                   // ' cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 10 in'
      &                 // ' plant component # ', iComp
@@ -2149,9 +2149,9 @@ C.....Cooldown period duration. Cannot be less than zero
       if ( .not. bClose_a .and.
      &     fPeriod_duration(iComp, iOP_shutdown) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Cooldown period duration'
-     &                   // ' cannot be less than zero'
+     &                   // ' cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 13 in'
      &                 // ' plant component # ', iComp
@@ -2166,9 +2166,9 @@ C.....Cooldown period fuel flow. (Cannot be less than zero)
       if ( .not. bClose_a .and.
      &     fPeriod_Fuel_Flow(iComp,iOP_shutdown) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Cooldown period fuel flow'
-     &                   // ' cannot be less than zero'
+     &                   // ' cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 14 in'
      &                 // ' plant component # ', iComp
@@ -2193,9 +2193,9 @@ C.....Standby period fuel flow.
       if ( .not. bClose_a .and.
      &      fPeriod_Fuel_Flow (iComp,iOP_inoperative) .lt. 0.0 ) then
          write (itu,'(A)') ' '
-         write (itu,*) 'H2 PEMFC model: Fatal error'
+         write (itu,*) 'H2 PEMFC model: Fatal error.'
          write (itu,*) '                Standby mode fuel flow'
-     &                   // ' cannot be less than zero'
+     &                   // ' cannot be less than zero.'
          write (itu,'(A,I2)')
      &                 '                 Check input # 17 in'
      &                 // ' plant component # ', iComp
@@ -2386,7 +2386,7 @@ C........Dump model configuration to buffer
 
       endif
 
-      if ( bFatal_error ) stop 'Hydrogen_PEMFC.F: unresolvable error'
+      if ( bFatal_error ) stop 'Hydrogen_PEMFC.F: unresolvable error.'
 
       return
       end

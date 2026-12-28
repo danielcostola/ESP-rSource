@@ -29,6 +29,6 @@ C of the overall problem configuration.
 
       WRITE(*,*) ' MFLW2B NOT supported in current configuration'
 
-      STOP ' MFLW2B: unresolvable error'
+      STOP ' MFLW2B: unresolvable error.'
 
       END

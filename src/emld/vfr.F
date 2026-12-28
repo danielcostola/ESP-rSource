@@ -94,7 +94,7 @@ C re-scan the first line.
 
       iz=0
       if(NAZ.eq.0)then
-        call usrmsg('No zone data available',' ','W')
+        call usrmsg('No zone data available.',' ','W')
         return
       elseif(NAZ.eq.1)then
         do 9 ichk=1,ncomp

@@ -64,7 +64,7 @@ C the type GTYPES(IFG) at position IFOC.
       FOUND=.FALSE.
       CALL GENDAT(GTYPES(IFG),IFOC,FOUND,IER)
       IF(.NOT.FOUND)THEN
-        msgl2=' No data found, pick another type'
+        msgl2=' No data found, pick another type.'
         CALL USRMSG(' ',msgl2,'W')
         GOTO 78
       ENDIF

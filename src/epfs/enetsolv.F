@@ -202,7 +202,7 @@ C iterations has been exceeded.
       ELSEIF(.NOT.CVGCHK.AND.IENTER.GT.ENETMAXI)THEN
         IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &ITRACE(2).GT.0)THEN
-          WRITE(ITU,*)' No solution in specified no of iterations '
+          WRITE(ITU,*)' No solution in specified no of iterations. '
         ENDIF
         WRITE(OUTS,'(A)')
      &  'WARNING: The electrical network solution has exceeded the '
@@ -274,7 +274,7 @@ C Set the timestep used with the electrical solver.
             ENETSTP=3600./FLOAT(NTSTEP)
           ELSE
             WRITE(OUTS,'(A)') 
-     &'Subroutine: ENETSINI, fatal error 0 building t-steps'
+     &'Subroutine: ENETSINI, fatal error 0 building t-steps.'
             CALL EDISP(IUOUT,OUTS)
             STOP
           ENDIF
@@ -283,7 +283,7 @@ C Set the timestep used with the electrical solver.
             ENETSTP=3600./FLOAT(NTSTPP)
           ELSE
             WRITE(OUTS,'(A)') 
-     &'Subroutine: ENETSINI, fatal error 0 plant tsteps'
+     &'Subroutine: ENETSINI, fatal error 0 plant tsteps.'
             CALL EDISP(IUOUT,OUTS)
             STOP
           ENDIF
@@ -292,7 +292,7 @@ C Set the timestep used with the electrical solver.
             ENETSTP=3600./FLOAT(NTSTPP*NTSTEP)
           ELSE
             WRITE(OUTS,'(A)') 
-     &'Subroutine: ENETSINI, fatal error 0 plant/building tsteps'
+     &'Subroutine: ENETSINI, fatal error 0 plant/building tsteps.'
             CALL EDISP(IUOUT,OUTS)
             STOP
           ENDIF

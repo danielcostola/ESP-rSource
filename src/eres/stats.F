@@ -3698,7 +3698,7 @@ C Prepare to recover information from results library.
           CALL EROPER(0,iuout,iunit,izone,IER)  ! for older results library
           if(ip3ver(izone).eq.0)then
             write(outs,'(a,i3,a)') 
-     &      'Operation file for zone ',izone,' periods being sorted'
+     &      'Operation file for zone ',izone,' periods being sorted.'
             call edisp(iuout,outs)
             call PROCESSOLDCAS(izone,0,iuout)
           endif

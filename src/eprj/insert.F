@@ -1893,7 +1893,7 @@ C user otherwise continue.
      &          ' is close (',dist,') to existing vertex',ixx,' @',
      &          X(ixx),Y(ixx),Z(ixx)
               call edisp(iuout,outs)
-              call easkok('Copied point close to an existing vertex',
+              call easkok('Copied point close to an existing vertex.',
      &          'Skip copy?',found,nbhelp)
               goto 245
             endif
@@ -2255,7 +2255,7 @@ C        write(6,*) 'edges per surface ',NVER
             call edisp248(iuout,louts,100)
             write(outs,'(3a)')
      &        'The edges of surface ',SNAME(icomp,is),
-     &        ' likely need to be inverted'
+     &        ' likely need to be inverted.'
             call easkok(outs,'Invert?',ok,nbhelp)
             if(ok)then
               adjusted=.true.  ! ensure option to save is given
@@ -2403,7 +2403,7 @@ C vertices in this surface +6 are < MV.
       IF((NZSUR(icomp)+1.GT.MS).OR.(NZTV(ICOMP)+4.GT.MTV).OR.
      &   (isznver(icomp,IS)+6.GT.MV).OR.(NCON+1.GT.MCON))THEN
         CALL USRMSG(' A new surface could not be added as it',
-     &    ' will make the model/zone/surface too complex','W')
+     &    ' will make the model/zone/surface too complex.','W')
         ier=1
         RETURN
       ENDIF
@@ -2547,11 +2547,11 @@ C Warn if offsets or size are small.
 C Test if the opening is going to be bigger than the bounding box.
         if((XW+XO1).ge.XYMAX)then
           call edisp(iuout,
-     &      'Width of new opening is bigger than bounding box')
+     &      'Width of new opening is bigger than bounding box.')
           goto 43
         elseif((ZH+ZO1).ge.ZMAX)then
           call edisp(iuout,
-     &      'Height of new opening is bigger than bounding box')
+     &      'Height of new opening is bigger than bounding box.')
           goto 43
         endif
 
@@ -2572,16 +2572,16 @@ C Warn if offsets or size are small.
 C Test if the opening is going to be bigger than the bounding box.
         if((XW+XO1).ge.XYMAX)then
           call edisp(iuout,
-     &      'Width of new opening is bigger than bounding box')
+     &      'Width of new opening is bigger than bounding box.')
           goto 43
         elseif(ZH.ge.ZMAX)then
           call edisp(iuout,
-     &      'Height of new opening is bigger than bounding box')
+     &      'Height of new opening is bigger than bounding box.')
           goto 43
         endif
         if((XO1).lt.0.05)then
           call edisp(iuout,
-     &      'Offset is to close to parent left vertical edge')
+     &      'Offset is to close to parent left vertical edge.')
           goto 43
         endif
 

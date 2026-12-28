@@ -194,7 +194,7 @@ C File found/opened successfully, therefore do nothing.
 C Error finding/opening file; write warning message.
          write(cMsg,'(A,A,A)') ' File ',
      &      cLookup_data_file_name(1:lnblnk(cLookup_data_file_name)),
-     &      ' could not be read'
+     &      ' could not be read.'
 
 C Set error flag.
          bFatal_Error = .true.
@@ -218,7 +218,7 @@ C Warn if I/O unit number is in use
          close ( UNIT=iLookup_TmpFile )
          write (cMsg,'(A,A,I2,A)')
      &     ' Warning: Unit number for temporary ',
-     &     ' Lookup data file (', iLookup_TmpFile, ') was in use'
+     &     ' Lookup data file (', iLookup_TmpFile, ') was in use.'
          if ( bAutoOK ) then
             call edisp(iuout, cMsg)
          else
@@ -248,7 +248,7 @@ C.Let user know
      &     ' Temporary Lookup table data file (',
      &        cLookup_TmpFile_name
      &             (1:lnblnk(cLookup_TmpFile_name)),
-     &     ') could not be opened'
+     &     ') could not be opened.'
 
          if ( bAutoOK ) then
             call edisp(iuout, cMsg)
@@ -301,7 +301,7 @@ C           File is not a valid lookup table data file.
 C----------------------------------------------------------------------
             write (cMsg,'(A,A)')
      &         cLookup_data_file_name(1:lnblnk(cLookup_data_file_name)),
-     &         ' is not a valid lookup table data file '
+     &         ' is not a valid lookup table data file. '
             if ( bAutoOK ) then
               call edisp(iuout, cMsg)
             else
@@ -609,7 +609,7 @@ C........Yes. Warn user and delete temporary file.
 
          if ( bAutoOK ) then
             
-            stop 'Fatal Error'
+            stop 'Fatal Error.'
              
          endif                
 
@@ -678,7 +678,7 @@ C Initialize
 C Check that a lookup table exists
 
       if ( .not. bLookup_data_defined ) then
-         write (cMsg,'(A)') 'Lookup table data have not been defined'
+         write (cMsg,'(A)') 'Lookup table data have not been defined.'
          bFatal_Error = .true.
       else 
 
@@ -700,7 +700,7 @@ C Check that column has been defined
          if ( .not. bCol_found ) then
 
             write (cMsg,'(A,A,A)') 'Lookup table column ',
-     &         cCol_name(1:lnblnk(cCol_name)), ' has not been defined'
+     &         cCol_name(1:lnblnk(cCol_name)), ' has not been defined.'
             bFatal_Error = .true.
 
          else
@@ -716,7 +716,7 @@ C----------------------------------------------------------------------
       if ( bFatal_Error ) then
          call edisp(iuout, cContext)
          call edisp(iuout, cMsg)
-         stop 'fGet_Lookup_col_num(): Fatal error'
+         stop 'fGet_Lookup_col_num(): Fatal error.'
       endif
 
       return
@@ -807,7 +807,7 @@ C Initialize
 C Check that lookup table data file has been defined
 
        if ( .not. bLookup_data_defined ) then
-         write (cMsg,'(A)') 'Lookup table data have not been defined'
+         write (cMsg,'(A)') 'Lookup table data have not been defined.'
          bFatal_Error = .true.
        endif 
 
@@ -818,7 +818,7 @@ C Check that supplied column numbers are within bounds and not equal
      &         ( iCol_value .le. 0 ) ) ) then 
             write (cMsg,'(A,I3,I3,A)')
      &      'Specified columns (', iCol_ref,iCol_value,
-     &      ') must be greater than zero'
+     &      ') must be greater than zero.'
             bFatal_Error = .true.
         elseif ( bLookup_data_defined .and.
      &       ( ( iCol_ref .gt. iLookup_col_count ) .or. 
@@ -833,7 +833,7 @@ C Check that supplied column numbers are within bounds and not equal
             write (cMsg, '(A,I2,A,I2,A)')
      &      'Reference column ', iCol_ref,
      &      'and value column ', iCol_value,
-     &      'cannot be equal'
+     &      'cannot be equal.'
             bFatal_Error = .true.
 
 C Check that interpolation scheme is supported
@@ -842,7 +842,7 @@ C Check that interpolation scheme is supported
      &             iInterp_method .ne. iLinear_Interp ) then
             write (cMsg,'(A,i2,A)')
      &     'Specified interpolation method (', iInterp_method,
-     &     ') is not supported'
+     &     ') is not supported.'
             bFatal_Error = .true.               
         endif 
 
@@ -890,7 +890,7 @@ C Read rows of data and save reference and value columns in arrays
               write (cMsg, '(A,A,A)')
      &        'File ',
      &        cLookup_TmpFile_name(1:lnblnk(cLookup_TmpFile_name)),
-     &        ' has been closed by another procedure'
+     &        ' has been closed by another procedure.'
 
               bFatal_error = .true.
 
@@ -914,7 +914,7 @@ C in ascending order.
 
                  write(cMsg, '(A,A)')
      &           'The reference value provided is not within the ',
-     &           'range of values provided in the lookup table'
+     &           'range of values provided in the lookup table.'
 
                  bFatal_error = .true.
 
@@ -971,7 +971,7 @@ C......................... Linear interpolation
         if ( .not. bValue_found ) then
 
             write(cMsg, '(A)')
-     &           'Could not find value in lookup table'
+     &           'Could not find value in lookup table.'
             bFatal_Error = .true.
 
         else 
@@ -993,7 +993,7 @@ C Verify if errors encountered
               call UsrMsg (cContext, cMsg, 'W')
            endif
 
-           stop 'fGet_Lookup_value_by_col_num(): Fatal Error'
+           stop 'fGet_Lookup_value_by_col_num(): Fatal Error.'
          
         endif
 
@@ -1139,7 +1139,7 @@ C Local variables
 
        if ( cFileName .ne. cLookup_TmpFile_name ) then
           write ( cMsg, '(A)' )
-     &      'Temporary file no longer exists'
+     &      'Temporary file no longer exists.'
           bError = .true. 
        elseif ( .not. bFile_Open ) then
 
@@ -1160,7 +1160,7 @@ C Local variables
 
        if ( iFile_Close_Err .ne. 0 ) then 
          write ( cMsg, '(A)' )      
-     &     'File could not be closed'
+     &     'File could not be closed.'
          bError = .true.   
        endif
 

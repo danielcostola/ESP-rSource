@@ -164,7 +164,7 @@ C     Recover equation data from mould.db1
         call usrmsg('Getting data for plot ..',' ','-')
   11    call stripc(imfil,outstr,0,ITEMS,0,'mdb read',IER)
         if(IER.eq.2) then
-          call edisp(iuout,'Error getting plot data')
+          call edisp(iuout,'Error getting plot data.')
         else
           if(outstr(1:6).eq.'*MOULD') then
             icount=icount+1      
@@ -189,7 +189,7 @@ C Get data for lookup table if needed
           call egetwi(outstr,k,ival,1,100,'F','nelin read',IER)
           nent(imld)=ival
           if(nent(imld).eq.0) then
-             call edisp(iuout,'Error reading lookup table')
+             call edisp(iuout,'Error reading lookup table.')
              return
           endif
           nline=ient(imld)/nent(imld)
@@ -227,7 +227,7 @@ C Get the database information for the mould species.
         icount=0
   21    call stripc(imfil,outstr,0,ITEMS,0,'mdb read',IER)
         if(IER.eq.2)  then
-          call edisp(iuout,' Error getting plot data ')
+          call edisp(iuout,' Error getting plot data. ')
           return
         endif
         if(outstr(1:6).eq.'*MOULD') then

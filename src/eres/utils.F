@@ -1180,7 +1180,7 @@ C with local string).
       CALL EPICKS(INPIC,IVALS,' ',' Which zone:',
      &  IMW,NCOMP,zn,' zone list',IER,nbhelp)
       if(INPIC.eq.0)then
-        call edisp(iuout,'You must choose one of the zones')
+        call edisp(iuout,'You must choose one of the zones.')
         goto 7
       endif
       IZONE=IVALS(1)
@@ -1200,7 +1200,7 @@ C interested in for surface balances etc.
      &        ' ',IER)
       if(IER.ne.0)then
         call usrmsg(' Unable to select a surface... ',
-     &              ' Assuming zone 1 surface 1','W')
+     &              ' Assuming zone 1 surface 1.','W')
         IZONE=1
         ISFN=1
       endif
@@ -1232,7 +1232,7 @@ C the user is interested in for stats/ graphs/ listings etc.
 C Check for illegal zone number.
       IER=0
       IF(IZ.GT.NCOMP.OR.IZ.EQ.0)THEN
-        CALL USRMSG(' ','Zone number out of range','W')
+        CALL USRMSG(' ','Zone number out of range.','W')
         IER=1
         RETURN
       ENDIF

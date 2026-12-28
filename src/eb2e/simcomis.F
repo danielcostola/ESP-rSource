@@ -105,7 +105,7 @@ C Analyse the results of the simulation based on the callling mode.
   10   CONTINUE
 
        ELSE
-         CALL EDISP(IUOUT,'RUNSIM: Unknown simulation mode')
+         CALL EDISP(IUOUT,'RUNSIM: Unknown simulation mode.')
          STOP
        ENDIF
 

@@ -120,7 +120,7 @@ C   if IPSMOD=2 average value of 'connected fluid densities.'
      &     ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &     +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
       ELSE
-         STOP ' MFRSET: IPSMOD not 1 or 2 unresolvable error'
+         STOP ' MFRSET: IPSMOD not 1 or 2 unresolvable error.'
       END IF
    42 CONTINUE
 
@@ -150,8 +150,8 @@ C Show simulation progress; but only once per RATIO indicator
 
 C Error trap on read error
   999 WRITE(IUOUT,9991)
- 9991 FORMAT(' MFRSET: climate file read error')
+ 9991 FORMAT(' MFRSET: climate file read error.')
       call pauses(2)
-      STOP ' MFRSET: climate file unresolvable error'
+      STOP ' MFRSET: climate file unresolvable error.'
       END
 

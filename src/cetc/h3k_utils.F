@@ -563,7 +563,7 @@ C-----------------------------------------------------------------------
          bValue_GE_Min = .false.
 
          if ( iAction .eq. iFatal ) then
-            cCharTemp = ': FATAL ERROR'
+            cCharTemp = ': FATAL ERROR.'
          else
             cCharTemp = ': warning '
          endif
@@ -678,7 +678,7 @@ C-----------------------------------------------------------------------
          bValue_GT_Min = .false.
 
          if ( iAction .eq. iFatal ) then
-            cCharTemp = ': FATAL ERROR'
+            cCharTemp = ': FATAL ERROR.'
          else
             cCharTemp = ': warning '
          endif
@@ -791,7 +791,7 @@ C-----------------------------------------------------------------------
          bValue_LE_Max = .false.
 
          if ( iAction .eq. iFatal ) then
-            cCharTemp = ': FATAL ERROR'
+            cCharTemp = ': FATAL ERROR.'
          else
             cCharTemp = ': warning '
          endif
@@ -904,7 +904,7 @@ C-----------------------------------------------------------------------
          bValue_LT_Max = .false.
 
          if ( iAction .eq. iFatal ) then
-            cCharTemp = ': FATAL ERROR'
+            cCharTemp = ': FATAL ERROR.'
          else
             cCharTemp = ': warning '
          endif

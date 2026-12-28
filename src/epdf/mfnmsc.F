@@ -280,7 +280,7 @@ C Ask user for related mass flow network files.
       IF (ISTAT .EQ. 0) THEN
          h(1)='The flow file will be overwritten unless you '
          h(2)='say no and nominate a different file name. '
-         CALL EASKOK('Network file exists',
+         CALL EASKOK('Network file exists.',
      &               'Overwrite?',OK,2)
       endif
       IF(.not.ok) goto 220

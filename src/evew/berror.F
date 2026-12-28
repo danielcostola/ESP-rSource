@@ -82,7 +82,7 @@ C CARRY ON
 C MAX NR OF BODIES
   15  WRITE(IUOUT,115)IB
  115  FORMAT(' MAX NUMBER of BODIES EXCEEDED in FILE:',/,
-     &       ' rest of FILE IGNORED')
+     &       ' rest of FILE IGNORED.')
       GO TO 501
 
 500       CONTINUE

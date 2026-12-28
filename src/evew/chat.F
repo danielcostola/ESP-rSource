@@ -206,7 +206,7 @@ C----------------------------------------------------
 C SCREEN, PLOT ON TEKTRONIX
 C IF NOT TEK ,NO PLOTTING ON SCREEN
   39  IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED')
+        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED.')
         INO=-1
         GOTO 21
       endif
@@ -218,7 +218,7 @@ C SET PLOT FILE  MODE,WHICH DOESNT PLOT
 C 399  CALL PLTFIL
  399  call ctlexp(xfile,ixopen,ixloc,ixunit,'G','hidden ln',IER)
       IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED')
+        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED.')
         INO=-1
         GOTO 21
       endif

@@ -1107,7 +1107,7 @@ C If no zones specified in model advise user and go back to menu
  401      CONTINUE
           DO 102 IZ=1,NCOMP
             IF(IHLZ(IZ).EQ.0)THEN
-              TMPSTR=' No HVAC system for this zone'
+              TMPSTR=' No HVAC system for this zone.'
             ELSE
               WRITE(TMPSTR,'(2A)')' ',HVACNAME(IHLZ(IZ))
             ENDIF
@@ -1973,7 +1973,7 @@ C Depending on the topic generate a string and display.
           else
             write(outs,'(A,I3,A)')
      &        'Scottish building type: ',ISBT,
-     &        ' Scottish regulations not being followed '
+     &        ' Scottish regulations not being followed. '
             call edisp(itu,outs)
             write(outs,'(A)')
      &      'Accredited construction details (Scotland) followed?  N/A'
@@ -2052,7 +2052,7 @@ C System information.
         call edisp(itu,outs)
         DO 102 IZ=1,NCOMP
           IF(IHLZ(IZ).EQ.0)THEN
-            TMPSTR=' No HVAC system for this zone'
+            TMPSTR=' No HVAC system for this zone.'
           ELSE
             lnb=lnblnk(HVACNAME(IHLZ(IZ)))
             WRITE(TMPSTR,'(2A)')' ',HVACNAME(IHLZ(IZ))(1:lnb)
@@ -7174,7 +7174,7 @@ C for all zones whether they are occupied and conditioned or not.
       DO 601 I=1,NZSUR(icomp)
         icc=izstocn(icomp,i)
         if(icc.eq.0)then
-          write(6,*) '601 zero icc ',icomp,i,' so skipping'
+          write(6,*) '601 zero icc ',icomp,i,' so skipping.'
           continue
         else
           USE=SUSE(icomp,i,1)
