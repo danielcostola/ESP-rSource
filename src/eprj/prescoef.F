@@ -1260,7 +1260,7 @@ C Display a pressure coefficient database and allow changes.
       character DEPRE*40,KEY*1,outwin*72,COMPS*40
       character*72 ITEMS(14)
       character LAPROB*72
-      character lworking*144,fs*1
+      character lworking*144,lltmp*144,fs*1
       LOGICAL OK,moddb
       logical ronly   ! true if the file cannot be written
       integer lndbp   ! for length of standard database path
@@ -1357,10 +1357,13 @@ C Check for changes/ask user to save.
           CALL EASKOK(' ',
      &      'Save changes to the pressure coefficients database?',
      &      OK,nbhelp)
+          if(OK)call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
           if(OK)then
-
-C << ipathapres >>
-            CALL EMKAPCDB(LAPRES,IER)
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
             moddb =.false.     
           endif      
         endif
@@ -1372,9 +1375,16 @@ C The block with the help messages.
       ELSEIF(IVERT.EQ.(NITMS-2)) THEN
 
 C Update pressure coefficient database. 
-C << ipathapres >>
-        CALL EMKAPCDB(LAPRES,IER)
-        moddb =.false. 
+        OK=.true.
+        call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
+        if(OK)then
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
+          moddb =.false.
+        endif
       ELSEIF(IVERT.EQ.(NITMS-3))THEN
 
 C List pressure coefficients. 

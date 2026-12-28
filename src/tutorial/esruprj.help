@@ -4809,6 +4809,18 @@ Please convert any bitmap file representing the buidling plan'
 'resistances in order to reach a desired U value.'
 *enditem
 
+*item edcondb std_db_to_model
+'Standard databases come with ESP-r and are used by many models, so a'
+'change in one of them can alter the results of other models.'
+'  '
+'Yes: your changes are saved in a copy in the dbs folder of your model'
+'and the model uses the copy from now on. Other models are not changed.'
+'No: the standard database is changed, for all models that use it.'
+'  '
+'The folders <std> (standard) and <mod> (model) are listed at the top'
+'of the Database management menu.'
+*enditem
+
 *item edcondb construction_opaque_trn
 'In order to make cross checking easier the user is asked'
 'to define the construction as either OPAQUE or TRANSPARENT.'

@@ -195,6 +195,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
           CALL EASKOK(' ',
      &      'Save materials changes?',OK,nbhelp)
+          if(OK)call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
           if(.NOT.OK)then
             IMFS=lastmenufont    ! reset to original proportional font
             ITFS=lasttextfont
@@ -584,6 +585,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
             CALL EASKOK(' ',
      &          'Save materials changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
             if(.NOT.OK)then
               CALL EPMENRC   ! recover initial menu state
               IMFS=lastmenufont    ! reset to original proportional font
@@ -662,6 +664,9 @@ C file is to be updated.
               goto 3  ! jump back to inner menu without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
+          if(.NOT.OK)goto 3
           chgdb=.true.
           call erpfree(ifmat,istat)  ! in case it is still open
           call erpfree(iaf,istat)  ! in case it is still open
@@ -1519,6 +1524,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
             CALL EASKOK(' ',
      &        'Save CFC layers changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.cfcdb.a',ipathcfc,LCFCDB,OK)
             IF(.NOT.OK)GOTO 4
             chgdb=.true.   ! pass back signal to update
             CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -1590,6 +1596,9 @@ C file is to be updated.
               goto 3  ! jump without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.cfcdb.a',ipathcfc,LCFCDB,OK)
+          if(.NOT.OK)goto 2
           chgdb=.true.
           call erpfree(icfcdb,istat)  ! in case it is still open
           call erpfree(iaf,istat)  ! in case it is still open
@@ -3188,6 +3197,11 @@ C Check for changes or respond to user request to save.
      &      'legacy MLC database','V1 MLC database',
      &      'V1 MLC database w/ categories','cancel save',
      &      ' ',' ',' ',' ',irpt,nbhelp)
+          if(irpt.ne.4)then
+            OK=.true.
+            call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
+            if(.NOT.OK)irpt=4
+          endif
           if(irpt.eq.1)then
 
 C Warn user.
@@ -4123,6 +4137,7 @@ C Changes were made so remove the existing file via delfiledosorunix
 C and write a new file based on current common blocks. << TO DO >>
           CALL EASKOK(' ',
      &      'Save constructions changes?',OK,nbhelp)
+          if(OK)call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
           IF(.NOT.OK) return
           chgdb=.true.   ! pass back signal to update
           CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -4200,7 +4215,7 @@ C If user cancelled the listing the reset unit to iuout and loop back.
         if(ipathmul.eq.0.or.ipathmul.eq.1)then
           call edisp(itu,'In the constructions database: ')
           call edisp(itu, LFMUL)
-        elseif(ipathmat.eq.2)then
+        elseif(ipathmul.eq.2)then
           call edisp(itu,'In the standard constructions database: ')
           call edisp(itu, LFMUL)
         endif
@@ -4575,6 +4590,7 @@ C Changes were made so remove the existing file via delfiledosorunix
 C and write a new file based on current common blocks.
             CALL EASKOK(' ',
      &        'Save constructions changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
             if(.NOT.OK)then
               CALL EPMENRC   ! recover initial menu state
               IMFS=lastmenufont  ! re-established fixed menu fonts
@@ -4590,12 +4606,12 @@ C Check the value of whichdbpath variable to see what to do with
 C this file. If local or absolute path then use lltmp directly. If in
 C the standard location then create lworking which has path
 C prepended.
-            if(ipathmat.eq.0.or.ipathmat.eq.1)then
+            if(ipathmul.eq.0.or.ipathmul.eq.1)then
               lltmp=' '
               write(lltmp,'(2a)') LFMUL(1:lnblnk(LFMUL)),'-'
               call delfiledosorunix(lltmp,ider)
               CALL EMKAMLD2(iuout,IER) ! write it out
-            elseif(ipathmat.eq.2)then
+            elseif(ipathmul.eq.2)then
               lndbp=lnblnk(standarddbpath)
               write(lworking,'(4a)') standarddbpath(1:lndbp),fs,
      &          LFMUL(1:lnblnk(LFMUL)),'-'
@@ -4638,6 +4654,9 @@ C a new file via XXXX.
               goto 3  ! jump back to inner menu without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
+          if(.NOT.OK)goto 2
           chgdb=.true.
           call erpfree(ifmul,istat)  ! in case it is still open
 
@@ -4646,7 +4665,7 @@ C a new file via XXXX.
             write(lltmp,'(2a)') LFMUL(1:lnblnk(LFMUL)),'-'
             call delfiledosorunix(lltmp,ider)
             CALL EMKAMLD2(iuout,IER) ! write it out
-          elseif(ipathmat.eq.2)then
+          elseif(ipathmul.eq.2)then
             lndbp=lnblnk(standarddbpath)
             write(lworking,'(4a)') standarddbpath(1:lndbp),fs,
      &        LFMUL(1:lnblnk(LFMUL)),'-'
@@ -7451,19 +7470,16 @@ C Not one of the legal menu choices.
 
       END 
 
-C ********** dbaccess
-C Can the current user save changes to a database? Ronly is returned
-C true, with a message, if the file or its folder cannot be written.
-C Ipath is as in esprdbfile.h (2 is the standard folder).
-      SUBROUTINE dbaccess(ipath,lfile,ronly)
+C ********** dbronly
+C Ronly is true if a database, or its folder, cannot be written by the
+C current user. Ipath is as in esprdbfile.h (2 is the standard folder).
+      SUBROUTINE dbronly(ipath,lfile,longtfile,ronly)
 #include "esprdbfile.h"
       integer lnblnk  ! function definition
       integer ipath
       character*(*) lfile
-      logical ronly
-      COMMON/OUTIN/IUOUT,IUIN,IEOUT
-      character longtfile*248,outs*248
-      logical concat,XST
+      character longtfile*248
+      logical ronly,concat,XST
 #ifdef OSI
       integer ifold,iaccess,icerr
 #else
@@ -7488,10 +7504,39 @@ C Saving replaces the file so its folder has to be writable as well.
       do 10 i=lnblnk(longtfile),2,-1
         if(longtfile(i:i).eq.'/'.or.longtfile(i:i).eq.char(92))goto 11
   10  continue
-      goto 12
+      return
   11  call ckaccess(ifold,iaccess,icerr,longtfile(1:i-1))
       if(iaccess.eq.1)ronly=.true.
-  12  if(ronly)then
+      return
+      end
+
+C ********** dbmodel
+C True if there is a model, owned by the user, to copy a database to.
+      LOGICAL FUNCTION dbmodel()
+#include "building.h"
+#include "model.h"
+      common/user/browse
+      logical browse
+      dbmodel=cfgroot(1:2).ne.'  '.and.cfgroot(1:4).ne.'UNKN'.and.
+     &  .NOT.browse
+      return
+      end
+
+C ********** dbaccess
+C Can the current user save changes to a database? Ronly is returned
+C true, with a message, if it cannot be written. A standard database can
+C still be edited if there is a model to copy it to (see dbsavewhere).
+      SUBROUTINE dbaccess(ipath,lfile,ronly)
+      integer lnblnk  ! function definition
+      integer ipath
+      character*(*) lfile
+      logical ronly,dbmodel
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character longtfile*248,outs*248
+
+      call dbronly(ipath,lfile,longtfile,ronly)
+      if(ipath.eq.2.and.dbmodel())ronly=.false.
+      if(ronly)then
         call edisp(iuout,' ')
         write(outs,'(2a)') 'Read only: ',longtfile(1:lnblnk(longtfile))
         call egbold()
@@ -7502,5 +7547,83 @@ C Saving replaces the file so its folder has to be writable as well.
         call egbold()
         call edisp(iuout,'the model (previous menu).')
       endif
+      return
+      end
+
+C ********** dbsavewhere
+C Called before a database is saved. If it is a standard one then offer
+C to save it in the model: ipath and lfile are changed to the new file
+C (name of the model with ending) and dbmoved tells EDDB to update the
+C model. Asked once for each standard database. OK is returned false if
+C the database is not to be saved.
+      SUBROUTINE dbsavewhere(ending,ipath,lfile,OK)
+#include "building.h"
+#include "model.h"
+#include "help.h"
+      integer lnblnk  ! function definition
+      character*(*) ending,lfile
+      integer ipath
+      logical OK,ronly,dbmodel,XST,concat
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      common/dbmove/dbmoved
+      logical dbmoved
+      character longtfile*248,fold*72,ltmp*144,keepstd*200
+      integer IW,iu
+      save keepstd
+      data keepstd/' '/
+
+      if(ipath.ne.2.or..NOT.dbmodel())return
+      if(index(keepstd,ending//' ').ne.0)return
+      call dbronly(ipath,lfile,longtfile,ronly)
+      helpinsub='edcondb'  ! set for subroutine
+      helptopic='std_db_to_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      IW=1
+      if(ronly)then
+        CALL EASKMBOX(
+     &'You cannot modify the standard database shared by ESP-r models.',
+     &'Copy the database to your model and apply modifications locally?'
+     &    ,'Yes (d)','cancel',' ',' ',' ',' ',' ',' ',IW,nbhelp)
+        if(IW.ne.1)then
+          OK=.false.
+          return
+        endif
+      else
+        CALL EASKMBOX('You are about to modify the standard database '//
+     &    'shared by many ESP-r models.',
+     &'Copy the database to your model and apply modifications locally?'
+     &    ,'Yes (d)','No, save to standard db',' ',' ',' ',' ',' ',' ',
+     &    IW,nbhelp)
+        if(IW.ne.1)then
+          keepstd=ending//' '//keepstd
+          return
+        endif
+      endif
+
+C Name of the copy, in the databases folder of the model.
+      fold='.'
+      if(dbspth(1:2).ne.'  ')fold=dbspth
+      call addpath(fold,longtfile,concat)
+      INQUIRE(FILE=longtfile(1:lnblnk(longtfile))//'/.',EXIST=XST)
+      if(.NOT.XST)call runit('mkdir '//longtfile(1:lnblnk(longtfile)),
+     &  '-')
+      do 10 iu=0,99
+        if(iu.eq.0)then
+          write(ltmp,'(4a)') fold(1:lnblnk(fold)),'/',
+     &      cfgroot(1:lnblnk(cfgroot)),ending
+        else
+          write(ltmp,'(4a,i0,a)') fold(1:lnblnk(fold)),'/',
+     &      cfgroot(1:lnblnk(cfgroot)),'_',iu,ending
+        endif
+        call addpath(ltmp,longtfile,concat)
+        INQUIRE(FILE=longtfile(1:lnblnk(longtfile)),EXIST=XST)
+        if(.NOT.XST)goto 11
+  10  continue
+  11  lfile=ltmp
+      ipath=1
+      dbmoved=.true.
+      call edisp(iuout,' ')
+      call edisp(iuout,'Your model now uses its own copy: '//
+     &  ltmp(1:lnblnk(ltmp)))
       return
       end

@@ -188,6 +188,8 @@ C can be filled in.
           lndbp=lnblnk(standarddbpath)
           asciupdate=.true.
           CALL EDPROF(NPDBITEMS,'N',asciupdate,IER)
+          if(asciupdate)call dbsavewhere('.eventdb.a',ipathprodb,
+     &      LPRFDB,asciupdate)
           if(asciupdate)then
 
 C If update needed write ascii file from commons and
@@ -238,6 +240,8 @@ C Edit profile identified by KEYIND.
         CALL EPMENSV
         asciupdate=.false.
         CALL EDPROF(IFOC,'E',asciupdate,IER)
+        if(asciupdate.and..NOT.ronly)call dbsavewhere('.eventdb.a',
+     &    ipathprodb,LPRFDB,asciupdate)
         if(asciupdate.and.ronly)then
           call edisp(iuout,'Changes were not saved (read only file).')
         elseif(asciupdate)then
@@ -320,6 +324,7 @@ C << as multiple casual gain types
       character fs*1       ! file separator
       logical asciupdate   ! signal if user edits data
       logical ronly        ! true if the file cannot be written
+      logical OK
       logical unixok    ! to check for database path file separators
       integer MVERT,INO ! max items and current menu item
 
@@ -489,6 +494,9 @@ C HELP information.
       ELSEIF(INO.EQ.(MVERT-2))THEN
 
 C Update the events file in all cases.
+        OK=.true.
+        call dbsavewhere('.eventdb.a',ipathprodb,LPRFDB,OK)
+        if(.NOT.OK)goto 92
         lndbp=lnblnk(standarddbpath)
         llt=lnblnk(LPRFDB)
         if(LPRFDB(llt-1:llt).eq.'.a')then
