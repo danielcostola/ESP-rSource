@@ -270,7 +270,7 @@ C Control options.
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
         if (.not.saved) then
-          CALL EASKMBOX('Modified data not saved!','Options:',
+          CALL EASKMBOX('Modified data not saved.','Options:',
      &      'save and exit','exit without saving','cancel',
      &      ' ',' ',' ',' ',' ',itmp,nbhelp)
           if (itmp.eq.1) then
@@ -316,7 +316,7 @@ C Add an agent at end of list. First check that it doesn't exceed the
 C maximum.
         if (itmp.eq.1) then
           if (NAGT+1.gt.MAGT) then
-            call USRMSG('cannot add another','maximum reached',
+            call USRMSG('Cannot add another','maximum reached',
      &        '-')
             goto 4
           endif
@@ -348,7 +348,7 @@ C after recalculating paging.
 C Delete an agent.
         elseif (itmp.eq.2) then
           if (nagtl.eq.0) then
-            CALL USRMSG('None to delete!',' ','-')
+            CALL USRMSG('None to delete.',' ','-')
             goto 4
           endif
           ind=nagtl
@@ -375,7 +375,7 @@ C Copy an agent.
             goto 4
           endif
           if (nagtl.eq.0) then
-            CALL USRMSG('None to copy!',' ','-')
+            CALL USRMSG('None to copy.',' ','-')
             goto 4
           endif
           ind=nagtl

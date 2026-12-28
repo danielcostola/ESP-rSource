@@ -126,7 +126,7 @@ C Generating grid for Z-axis on East side of domain.
 C Check for equal grid points on opposite faces.
         if (ICELw.ne.ICELe) then
           call usrmsg('The number of grid cells in the east and ',
-     &                    'west face are different. Please check! ','W')
+     &                    'west face are different. Please check. ','W')
           ier=1
           return
         endif
@@ -475,7 +475,7 @@ C Get the xyz of the current and the next point (ignore Z diferences here).
         if(xdist.gt.0.0)then
           xm = (z2-z1)/xdist
         else
-          call usrmsg('found a vertical step! yuck!',' ','W')
+          call usrmsg('Found a vertical step.',' ','W')
           ier=1
           return
         endif
@@ -513,7 +513,7 @@ C Get the xyz of the current and the next point (ignore Z diferences here).
         if(xdist.gt.0)then
           xm = (z2-z1)/xdist
         else
-          call usrmsg('found a vertical step! yuck!',' ','W')
+          call usrmsg('Found a vertical step.',' ','W')
           ier=1
           return
         endif

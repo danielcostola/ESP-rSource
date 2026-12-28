@@ -286,7 +286,7 @@ C If user request cancel then redisplay menu after resetting ixopen to zero.
 
 C !DRAW selected: plot paired variables over time.
    11 IF(NPICK.NE.2)THEN
-        call edisp(iuout,' Two variables required!')
+        call edisp(iuout,' Two variables required.')
         goto 51
       ENDIF
 

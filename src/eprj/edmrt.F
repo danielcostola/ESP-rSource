@@ -209,7 +209,7 @@ C an offset from prj start position.
      &        ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &        ' -zone ',ZN(1:lnblnk(ZN))
           endif
-          call usrmsg('starting mrt module via',doit,'-')
+          call usrmsg('Starting mrt module via',doit,'-')
           call runit(doit,tmode)
           call usrmsg(' Reading viewfactor file....',' ','-')
           call pauses(1)
@@ -218,7 +218,7 @@ C Test the error return from ermrt call.
           CALL ERMRT(ITRC,ITRU,IUF,LVIEW(ICOMP),ICOMP,IER)
           if(ier.eq.3)then
             call edisp(iuout,
-     &      'zone surface mrt surfs mismatch on return from mrt')
+     &      'Zone surface mrt surfs mismatch on return from mrt')
           endif
           return
         endif
@@ -239,10 +239,10 @@ C and no MRT sensors.
         if(clkok)then
           LVIEW(ICOMP)='UNKNOWN'
           IVF(ICOMP)=0
-          call usrmsg(' updating model to remove mrt...',' ','-')
+          call usrmsg(' Updating model to remove mrt...',' ','-')
           CALL EMKCFG('s',IER)
           cfgmod=.false.
-          call usrmsg(' updating model to remove mrt...done',' ','-')
+          call usrmsg(' Updating model to remove mrt...done',' ','-')
           return
         else
           IF(IER.NE.0)GOTO 46
@@ -288,10 +288,10 @@ C file is out of date.
           elseif(IW.eq.3)then
             LVIEW(ICOMP)='UNKNOWN'
             IVF(ICOMP)=0
-            call usrmsg(' updating model to remove mrt...',' ','-')
+            call usrmsg(' Updating model to remove mrt...',' ','-')
             CALL EMKCFG('s',IER)
             cfgmod=.false.
-            call usrmsg(' updating model to remove mrt...done',' ','-')
+            call usrmsg(' Updating model to remove mrt...done',' ','-')
           endif
         endif
       else
@@ -350,10 +350,10 @@ C            NCUB(ICOMP)=0
         endif
       endif
       if(cfgmod)then
-        call usrmsg(' updating model to include mrt...',' ','-')
+        call usrmsg(' Updating model to include mrt...',' ','-')
         CALL EMKCFG('s',IER)
         cfgmod=.false.
-        call usrmsg(' updating model to include mrt...done',' ','-')
+        call usrmsg(' Updating model to include mrt...done',' ','-')
       endif
 
 C On entry refresh geometry, determine its bounds, force it
@@ -534,7 +534,7 @@ C Also save mrt sensors to geometry file.
             call geowrite2(IUF,LGEOM(ICOMP),ICOMP,iuout,3,IER)
           endif
         ELSE
-          CALL USRMSG(' ',' Too many sensors defined!','W')
+          CALL USRMSG(' ',' Too many sensors defined.','W')
         ENDIF
       ELSEIF(IVERT.EQ.(MVERT-5))THEN
 
@@ -574,7 +574,7 @@ C offer the user a chance to re-edit if not close to one.
         endif
         IF(ABS(A).LT.0.9.OR.ABS(A).GT.1.002)then
           write(outs,'(A,F8.5,A)')'The total is ',A,
-     &      ' and should be close to zero!'
+     &      ' and should be close to zero.'
           call easkmbox(outs,'Options:','re-edit','cancel',
      &      ' ',' ',' ',' ',' ',' ',IW,nbhelp)
           if(iw.eq.1)then
@@ -641,7 +641,7 @@ C an offset from prj start position.
      &        ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &        ' -zone ',ZN(1:lnblnk(ZN)),' & '
           endif
-          call usrmsg('starting mrt module via',doit,'-')
+          call usrmsg('Starting mrt module via',doit,'-')
           call runit(doit,tmode)
 
           helptopic='pause_for_calcs'

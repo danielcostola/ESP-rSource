@@ -353,7 +353,7 @@ C impedance characteristics. Note: suppress 'no connections' warning if
 C network consists of only one node. 
       IF(NCONECOM.EQ.0 .AND. NENOD .GT. 1 ) THEN
         WRITE(OUTS,'(A)') 
-     &'Subroutine: ENETCBAZ, warning no connecting components detected!'
+     &'Subroutine: ENETCBAZ, warning no connecting components detected.'
         CALL EDISP(IUOUT,OUTS)
         RETURN
       ENDIF

@@ -280,7 +280,7 @@ C Attempt to open the file as a new format cdb (ASCII) file.
         scantype='open'
         CALL CDBScanDataBase(IUNIT1,lltmp,scantype,IERcdb)
         IF(IERcdb.ne.0)THEN        
-          call lusrmsg('May not be a plant db!',LPCDB,'W')
+          call lusrmsg('May not be a plant db.',LPCDB,'W')
         ELSE
 C Set the components database flag to active.
           icdbf=1
@@ -292,7 +292,7 @@ C Set the components database flag to active.
         READ(IUNIT1,REC=IREC,IOSTAT=ISTAT,ERR=950) NTPC,NXTREC
   
         if(NTPC.eq.0)then
-          call lusrmsg('Plant db has no entries!',LPCDB,'W')
+          call lusrmsg('Plant db has no entries.',LPCDB,'W')
         endif
   
 C Read the start address (NPSTA) for each component in the database.

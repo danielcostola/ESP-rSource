@@ -1976,7 +1976,7 @@ C the total number of connections is written).
           if(IE2(I).GT.NGRDP)then
             CALL edisp(iuout,' ')
             CALL edisp(iuout,
-     &      'Ground connection referenced an unknown monthly profile!')
+     &      'Ground connection referenced an unknown monthly profile.')
           endif
   930   CONTINUE
         CALL ERPFREE(IUF,IOS)   ! free the connections file
@@ -1994,7 +1994,7 @@ C Cancelled: do not leave an empty file if there was none.
       RETURN
 
 C Error messages.
-    2 CALL USRMSG(' ','Problem writing data!','W')
+    2 CALL USRMSG(' ','Problem writing data.','W')
       GOTO 9028
     3 if(IOS.eq.2)then
         CALL USRMSG(' ',
@@ -2263,7 +2263,7 @@ C 3D ground files.
         endif
       endif
       return
-    2 CALL USRMSG(' ','Problem writing ground data!','W')
+    2 CALL USRMSG(' ','Problem writing ground data.','W')
       return
       end
 
@@ -2392,7 +2392,7 @@ C Predefined objects database.
       endif
 
       return
-    2 CALL USRMSG(' ','Problem writing database names!','W')
+    2 CALL USRMSG(' ','Problem writing database names.','W')
       ier=2             ! Return error code,
       return
       end
@@ -2461,7 +2461,7 @@ C Calendar.
 C        write(IFC,'(a)',IOSTAT=IOS,ERR=2) '*day_types_end'
       endif
       return
-    2 CALL USRMSG(' ','Problem writing project calendar!','W')
+    2 CALL USRMSG(' ','Problem writing project calendar.','W')
       ier=2             ! Return error code,
       return
       end
@@ -2666,7 +2666,7 @@ C If no seasons have been defined write only the year in legacy files.
        endif
       return
 
-    2 CALL USRMSG(' ','Problem writing project seasons!','W')
+    2 CALL USRMSG(' ','Problem writing project seasons.','W')
       ier=2             ! Return error code,
       return
       end
@@ -2844,7 +2844,7 @@ C          write(IFC, '(A)') '*end_my_sets'
       endif
 
       return
-    2 CALL USRMSG(' ','Problem writing prameter sets!','W')
+    2 CALL USRMSG(' ','Problem writing prameter sets.','W')
       ier=2             ! Return error code,
       return
       end
@@ -2928,7 +2928,7 @@ C exists and what it points to.
                   first=.true.
                 endif
                 call edisp(iuout,
-     &            'One side of construction is not linked!')
+     &            'One side of construction is not linked.')
                 CALL CONXINF(1,i,CXSTR)
                 CALL EDISP(iuout,CXSTR)
                 CALL CONXINF(1,ioc,CXSTR)
@@ -2941,7 +2941,7 @@ C exists and what it points to.
                   CALL EDISP(iuout,CXSTR)
                   first=.true.
                 endif
-                call edisp(iuout,'Contiguous zone link is incorrect!')
+                call edisp(iuout,'Contiguous zone link is incorrect.')
                 prob=.true.
                 IPROB=IPROB+1
                 CALL CONXINF(1,i,CXSTR)
@@ -2955,7 +2955,7 @@ C exists and what it points to.
                   first=.true.
                 endif
                call edisp(iuout,
-     &            'Contiguous surface link is incorrect!')
+     &            'Contiguous surface link is incorrect.')
                 prob=.true.
                 IPROB=IPROB+1
                 CALL CONXINF(1,i,CXSTR)
@@ -2977,7 +2977,7 @@ C 'another zone' connection in the list.
                       CALL EDISP(iuout,CXSTR)
                       first=.true.
                     endif
-                    call edisp(iuout,'Contiguity 2nd reference found!')
+                    call edisp(iuout,'Contiguity 2nd reference found.')
                     CALL CONXINF(1,i,CXSTR)
                     CALL EDISP(iuout,CXSTR)
                     CALL CONXINF(1,ioc,CXSTR)
@@ -2997,7 +2997,7 @@ C 'another zone' connection in the list.
               first=.true.
             endif
             call edisp(iuout,
-     &          'Contiguity other side link out of range!')
+     &          'Contiguity other side link out of range.')
             CALL CONXINF(1,i,CXSTR)
             CALL EDISP(iuout,CXSTR)
             prob=.true.

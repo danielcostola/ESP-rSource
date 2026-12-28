@@ -653,7 +653,7 @@ C                  write(6,*) 'menu atr ',dmenuatr(id,ii)
 
 C Seems the selected points were not clearly identified. Warn user
           write(outs,'(a,i2,a,i2,a)') 'Attachement types for icons',
-     &      ICSTRT,' & ',ICEND,' do not match!'
+     &      ICSTRT,' & ',ICEND,' do not match.'
           call usrmsg(outs,
      &      'Marking as type zero. Probably best to delete it.','W')
           ICNNT(NICNN)=0

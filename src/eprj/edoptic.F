@@ -90,7 +90,7 @@ C Remind the user if they are working with a common data file.
         continue
       else
         call usrmsg('You are currently working with a common optical',
-     &    'data file. Take care if you make changes!','W')
+     &    'data file. Take care if you make changes.','W')
       endif
 
 C Initial menu entry setup.

@@ -77,7 +77,7 @@ C The right offset for the graphic box is the character width
 C of the menu. Also allow 2 text lines at the bottom for future
 C dialogue.
       if(mmod.lt.8)then
-        call usrmsg('Not in graphic mode!',' ','W')
+        call usrmsg('Not in graphic mode.',' ','W')
         return
       endif
 

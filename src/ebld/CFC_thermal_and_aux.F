@@ -3315,7 +3315,7 @@ C     &       ' for ctl loop ',icf
             else
 C            Error ... !!
              write(outs,'(a,a,i2,a,i2,a)')
-     &       'CFC_control: ICFCCTL does not point to a valid temporal',
+     &       'CFC_CONTROL: ICFCCTL does not point to a valid temporal',
      &       ' item for zone ',iact2,', CFC type',iact3,'.'
              call edisp(iuout,outs)
              close(ieout)

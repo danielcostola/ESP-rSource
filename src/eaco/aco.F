@@ -659,7 +659,7 @@ C coefficient m.
 C If file exists then open it.
              CALL EFOPSEQ(ICLMRF,CLMRF,1,IER)
              IF (IER.LT.0) then
-               WRITE (outs,'(2a)')'Error opening file!',
+               WRITE (outs,'(2a)')'Error opening file',
      &           CLMRF(:lnblnk(CLMRF))
                CALL EDISP(iuout,Outs)
                IER=1
@@ -868,7 +868,7 @@ C Attempt to read in the BCF file.
           call scnzoneaco(TxtZone,1,IER)
 
           IF (IER .GT. 0) THEN 
-            CALL EDISP(iuout,'Loading constructions not completed!')
+            CALL EDISP(iuout,'Loading constructions not completed.')
             BCFOK=.FALSE.
             BCFNAME='UNKNOWN'
             GOTO 10

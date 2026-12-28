@@ -231,7 +231,7 @@ C Toggle time format and day separators.
         if(IHFLAG.GT.2)IHFLAG=0
         if(IHFLAG.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'setting standard display time = 10h30')
+          call edisp(iuout,'Setting standard display time = 10h30')
         elseif(IHFLAG.eq.1)then
           call edisp(iuout,' ')
           call edisp(iuout,'setting time = day.fraction 10.5000')
@@ -250,14 +250,14 @@ C Toggle tabular listing label format.
         if(ILFLAG.GT.2)ILFLAG=0
         if(ILFLAG.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'column labels on multi-lines ')
+          call edisp(iuout,'Column labels on multi-lines ')
         elseif(ILFLAG.eq.1)then
           call edisp(iuout,' ')
-          call edisp(iuout,'column labels on one line (spreadsheets)')
+          call edisp(iuout,'Column labels on one line (spreadsheets)')
         elseif(ILFLAG.eq.2)then
           call edisp(iuout,' ')
           call edisp(iuout,
-     &      'column labels on one line & no # header lines in files')
+     &      'Column labels on one line & no # header lines in files')
         endif
       elseif(INO.EQ.13.AND.ISAVE.GE.1)then
 

@@ -394,7 +394,7 @@ C-----Trace output
 C-----Check user specified number of controlled variables
       NCITM = 0
       IF(NCI(IPCOMP).NE.NCITM)
-     &   WRITE(ITU,*) ' mains_temp_draw_profile_static warning:',
+     &   WRITE(ITU,*) ' MAINS_TEMP_DRAW_PROFILE_STATIC warning:',
      &                ' user specified wrong number of controlled',
      &                ' variables'
 
@@ -412,28 +412,28 @@ C-----In case there is no connection to component, then issue error
 C-----message
         IF(IPCON1.EQ.0) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_temp_draw_profile_static: connection error'
+      WRITE(IUOUT,*) ' MAINS_TEMP_DRAW_PROFILE_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_temp_draw_profile_static: unresolvable error'
+      STOP ' MAINS_TEMP_DRAW_PROFILE_STATIC: unresolvable error'
 C-----In the case that the connection fluid is not water then issue
 C-----error message
         ELSE IF(ICONTP(IPCON1).NE.20) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_temp_draw_profile_static: connection error'
+      WRITE(IUOUT,*) ' MAINS_TEMP_DRAW_PROFILE_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_temp_draw_profile_static: unresolvable error'
+      STOP ' MAINS_TEMP_DRAW_PROFILE_STATIC: unresolvable error'
         END IF
 
 C-----If there are more connections than allowed for component then
 C-----issue error message
       ELSE IF(IPCON1.NE.0) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_temp_draw_profile_static: connection error'
+      WRITE(IUOUT,*) ' MAINS_TEMP_DRAW_PROFILE_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_temp_draw_profile_static: unresolvable error'
+      STOP ' MAINS_TEMP_DRAW_PROFILE_STATIC: unresolvable error'
       END IF
 
    10 CONTINUE
@@ -521,7 +521,7 @@ C-----Check user specified number of controlled variables
       NCITM = 0
       IF(NCI(IPCOMP).NE.NCITM)
      &   WRITE(ITU,*)
-     &   ' mains_draw_daily_profile_static warning: user specified',
+     &   ' MAINS_DRAW_DAILY_PROFILE_STATIC warning: user specified',
      &   ' wrong number of controlled variables'
 
 C-----Check component has 1st connection to water
@@ -538,28 +538,28 @@ C-----In case there is no connection to component, then issue error
 C-----message
         IF(IPCON1.EQ.0) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_draw_daily_profile_static: connection '
+      WRITE(IUOUT,*) ' MAINS_DRAW_DAILY_PROFILE_STATIC: connection '
       WRITE(IUOUT,*) ' error for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_draw_daily_profile_static: unresolvable error'
+      STOP ' MAINS_DRAW_DAILY_PROFILE_STATIC: unresolvable error'
 C-----In the case that the connection fluid is not water then issue
 C-----error message
         ELSE IF(ICONTP(IPCON1).NE.20) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_draw_daily_profile_static: connection '
+      WRITE(IUOUT,*) ' MAINS_DRAW_DAILY_PROFILE_STATIC: connection '
       WRITE(IUOUT,*) ' error for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_draw_daily_profile_static: unresolvable error'
+      STOP ' MAINS_DRAW_DAILY_PROFILE_STATIC: unresolvable error'
         END IF
 
 C-----If there are more connections than allowed for component then
 C-----issue error message
       ELSE IF(IPCON1.NE.0) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' mains_draw_daily_profile_static: connection '
+      WRITE(IUOUT,*) ' MAINS_DRAW_DAILY_PROFILE_STATIC: connection '
       WRITE(IUOUT,*) ' error for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection to water'
-      STOP ' mains_draw_daily_profile_static: unresolvable error'
+      STOP ' MAINS_DRAW_DAILY_PROFILE_STATIC: unresolvable error'
       END IF
 
    10 CONTINUE

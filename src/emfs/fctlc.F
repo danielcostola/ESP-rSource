@@ -71,7 +71,7 @@ C Read in the control file (close before returning from EZCTLR).
       IF(IER.NE.0)THEN
         helptopic='error_in_flow_control'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Problem in control file!','Retry?',
+        CALL EASKOK('Problem in control file.','Retry?',
      &       OK,nbhelp)
         IF(OK)THEN
           GOTO 47

@@ -31,7 +31,7 @@ C variable.
 C Ideal combined heat and power model chp001
          CALL CHP001
       ELSE 
-         WRITE(*,*)' This component does not exist! '
+         WRITE(*,*)' This component does not exist. '
       ENDIF
 
 C Return to the calling module

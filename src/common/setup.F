@@ -108,7 +108,7 @@ C List out an ASCII file.
         IUNIT=IFIL+1
         CALL LISTAS(IUNIT,LFIL,IER)
         IF(IER.LT.0)THEN
-          CALL EASKOK('Problem opening ASCII file!',
+          CALL EASKOK('Problem opening ASCII file.',
      &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 6
         ENDIF
@@ -160,7 +160,7 @@ C Loop until end of file encountered and display stripped text.
         WRITE(ISUNIT,'(a)')OUTSTR(1:LNBLNK(OUTSTR))
         CALL edisp(iuout,OUTSTR)
         goto 73
-   72   CALL USRMSG(' ',' reached end of source file ','-')
+   72   CALL USRMSG(' ',' Reached end of source file ','-')
         CALL ERPFREE(ISUNIT,ISTAT)
         GOTO 33
       ELSEIF(INO1.EQ.9)THEN

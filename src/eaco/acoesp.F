@@ -98,7 +98,7 @@ C Two zones cannot have the same number.
             J1=NZNOG(I)
             J2=NZNOG(J)
             IF(J1.EQ.J2)then
-              call edisp(iuout,'Two zones cannot have the same number!')
+              call edisp(iuout,'Two zones cannot have the same number.')
               goto 7
             endif
  30       continue
@@ -260,7 +260,7 @@ C Read database if not already done.
         IF(IER.NE.0)THEN
           CALL USRMSG(
      &    ' Error in reading construction.',
-     &    ' Unable to create zone construction file!','W')
+     &    ' Unable to create zone construction file.','W')
           RETURN
         ELSE
           MLDBOK=.TRUE.
@@ -311,7 +311,7 @@ C Two composites cannot have the same number.
           J2=LstComp(J)
           IF(J1.EQ.J2)then
             call edisp(iuout,
-     &        ' Two composites cannot have the same number!')
+     &        ' Two composites cannot have the same number.')
             goto 7
           endif
  30     continue

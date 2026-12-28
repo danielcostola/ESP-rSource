@@ -178,7 +178,7 @@ C When furniture has been read, exit the file. The scan of the zone
 C public and furniture information is done in scnzoneaco.
           GOTO 777
         ELSE
-          call edisp(iuout,'unrecognised tag...')
+          call edisp(iuout,'Unrecognised tag...')
           call edisp(iuout,outstr)
           goto 666
         ENDIF

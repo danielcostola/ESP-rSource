@@ -229,7 +229,7 @@ C pmisc(?,?,?,1) defines total number of control data to be read
             if ( int(pmiscd(icfp,idtypp,iperp,1) ) .ne. 18 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &           'fatal error! Incorrect number of control data ',
+     &           'fatal error. Incorrect number of control data ',
      &           'specified. 18 items were expected, but ',
      &           pmiscd(icfp,idtypp,iperp,1), ' items were found.'
             endif
@@ -242,7 +242,7 @@ C generator routine for plant component i (also the plant db component code/10)
             if ( npcdat(iAds_stg_index,4) .ne.  115 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &           'fatal error! Incorrect plant index number specified ',
+     &           'fatal error. Incorrect plant index number specified ',
      &           'for adsorption storage unit in control data. ' 
             endif
 
@@ -250,7 +250,7 @@ C generator routine for plant component i (also the plant db component code/10)
             if ( iHold_node .ne. 1 ) then        ! adsorber is first node
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &           'fatal error! Incorrect node number specified ',
+     &           'fatal error. Incorrect node number specified ',
      &           'for adsorption storage unit in control data. '
             else
 C Get node number of adsorber (node 1 of adsorption storage unit).
@@ -266,7 +266,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
      &           (npcdat(iHW_tank_index,4) .ne. 114) ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &           'fatal error! Incorrect plant index number specified ',
+     &           'fatal error. Incorrect plant index number specified ',
      &           'for hot water tank in control data. '
             endif
 
@@ -274,7 +274,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( iHold_node .ne. 1 ) then        ! tank water represented by first node
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &           'fatal error! Incorrect node number specified ',
+     &           'fatal error. Incorrect node number specified ',
      &           'for water tank in control data. '
             else
                  iHW_tank_node = npcdat(iHW_tank_index,9) +
@@ -286,7 +286,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( npcdat(iFC_index,4) .ne. 112 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &          'fatal error! Incorrect plant index number specified ',
+     &          'fatal error. Incorrect plant index number specified ',
      &          'for fuel cell in control data. '
             endif
 
@@ -294,7 +294,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( iHold_node .ne. 3 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &          'fatal error! Incorrect node number specified ',
+     &          'fatal error. Incorrect node number specified ',
      &          'for fuel cell in control data. '
             else
                 iFC_node = npcdat(iFC_index,9) +
@@ -308,13 +308,13 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if (iHS_start .lt. 1 .or. iHS_start .gt. 366 ) then
                 bError = .true.
                 write(iuout,*) ' Adsorption storage unit controller: ',
-     &            'fatal error! Heating season start day is invalid. ',
+     &            'fatal error. Heating season start day is invalid. ',
      &            'Please specify a value between 1 and 366. ' 
             endif
             if (iHS_end .lt. 1 .or. iHS_end .gt. 366 ) then
                 bError = .true.
                 write(iuout,*) ' Adsorption storage unit controller: ',
-     &            'fatal error! Heating season end day is invalid. ',
+     &            'fatal error. Heating season end day is invalid. ',
      &            'Please specify a value between 1 and 366. ' 
             endif            
 
@@ -323,13 +323,13 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if (iCS_start .lt. 1 .or. iCS_start .gt. 366 ) then
                 bError = .true.
                 write(iuout,*) ' Adsorption storage unit controller: ',
-     &            'fatal error! Cooling season start day is invalid. ',
+     &            'fatal error. Cooling season start day is invalid. ',
      &            'Please specify a value between 1 and 366. ' 
             endif
             if (iCS_end .lt. 1 .or. iCS_end .gt. 366 ) then
                 bError = .true.
                 write(iuout,*) ' Adsorption storage unit controller: ',
-     &            'fatal error! Cooling season end day is invalid. ',
+     &            'fatal error. Cooling season end day is invalid. ',
      &            'Please specify a value between 1 and 366. ' 
             endif            
 
@@ -339,7 +339,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( fHS_HWT_T_su .lt. fHS_HWT_T_sl ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Hot water tank upper set point during ',
+     &            'fatal error. Hot water tank upper set point during ',
      &            'heating season is less than lower set point. '
             endif
 
@@ -348,7 +348,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( fCS_HWT_T_su .lt. fCS_HWT_T_sl ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Hot water tank upper set point during ',
+     &            'fatal error. Hot water tank upper set point during ',
      &            'cooling season is less than lower set point. '
             endif
 
@@ -357,7 +357,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( npcdat(iFC_Ads_pump_index,4) .ne. 117 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Incorrect plant index number specified',
+     &            'fatal error. Incorrect plant index number specified',
      &            ' for fuel cell - adsorber pump. '
             endif
 
@@ -365,7 +365,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( npcdat(iTank_Ads_pump_index,4) .ne. 117 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Incorrect plant index number specified',
+     &            'fatal error. Incorrect plant index number specified',
      &            ' for tank-adsorber pump. '
             endif
 
@@ -373,7 +373,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( npcdat(iFC_tank_pump_index,4) .ne. 117 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Incorrect plant index number specified',
+     &            'fatal error. Incorrect plant index number specified',
      &            ' for fuel cell - tank pump. '
             endif
 
@@ -381,7 +381,7 @@ C increment this counter by (node#-1) to get the appropriate node index.
             if ( npcdat(iFC_tank_pump_index,4) .ne. 117 ) then
                 bError = .true.
                 write(iuout,*) 'Adsorption storage unit controller: ',
-     &            'fatal error! Incorrect plant index number specified',
+     &            'fatal error. Incorrect plant index number specified',
      &            ' aux-tank/evap pump. '
             endif
 

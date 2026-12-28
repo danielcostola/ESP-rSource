@@ -1573,7 +1573,7 @@ C Set index for this entry.
   100 RETURN
 
 C EOF encountered.
-  900 call usrmsg(' ',' PCRDFgdb: End-Of-File encountered','-')
+  900 call usrmsg(' ',' PCRDFGDB: End-Of-File encountered','-')
       INDXPC=0
       GOTO 100
 

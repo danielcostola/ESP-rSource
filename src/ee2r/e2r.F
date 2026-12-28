@@ -882,7 +882,7 @@ C Select scene from all available, or edit scene list.
 
 C Sky type.
         call SKYFORM(IER)
-        call edisp(iuout,' updating RIF file to account for zones.')
+        call edisp(iuout,' Updating RIF file to account for zones.')
         IFC=3
         call mkrif(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
 
@@ -922,7 +922,7 @@ C updating rif file upon return.
         if(SCENEGSRC(ISCENE)(1:5).eq.'ESP-r'.or.
      &     SCENEGSRC(ISCENE)(1:7).eq.'UNKNOWN')then
           call E2RFORM('i',IER)
-          call edisp(iuout,' updating RIF file to account for zones.')
+          call edisp(iuout,' Updating RIF file to account for zones.')
           IFC=3
           call mkrif(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
           if (NBSRIF(ISCENE).eq.1) then
@@ -1082,7 +1082,7 @@ C Edit view points.  Save off current views.
           thang=HANG
           itbndt=ITBND
           call VEWFORM(IER)
-          call edisp(iuout,' updating RIF file to account for views.')
+          call edisp(iuout,' Updating RIF file to account for views.')
           IFC=3
           call MKRIF(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
 
@@ -1134,7 +1134,7 @@ C Recover previous view.
 C Scene parameter options.
         call RRSKY(ITA2,ga,IER)
         if(IER.LT.0)then 
-          CALL USRMSG(' ',' Please define the sky first!','W')
+          CALL USRMSG(' ',' Please define the sky first.','W')
           GOTO 10
         endif
         call RIFFORM(ier)
@@ -1650,7 +1650,7 @@ C (need to test blind/ shuter control flags).
           else
             write (outs,'(a,a)') ' Could not find construction file: ',
      &        LTHRM(ICOMP)
-            call usrmsg(outs,'blind control tracking not possible!','W')
+            call usrmsg(outs,'blind control tracking not possible.','W')
           endif
 
 C Check if tmc control found.

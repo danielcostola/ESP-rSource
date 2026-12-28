@@ -258,7 +258,7 @@ C string variables.
 
 C Error trap on write error
   99  CALL USRMSG(' ',
-     &  ' CTWRIT: error writing contaminant model file!','W')
+     &  ' CTWRIT: error writing contaminant model file.','W')
       CALL USRMSG(' ',' ','-')
       GOTO 100
       END
@@ -513,7 +513,7 @@ C Update the configuration file so that contmainant information is known
         CALL CTLIST(INDEX)   ! Display all information.
         GOTO 2000
       ELSEIF(INO.EQ.1) THEN
-        CALL EASKOK('This will overwrite existing data!',
+        CALL EASKOK('This will overwrite existing data.',
      &              'Proceed?',OK,nbhelp)
         IF(.NOT.OK)THEN
           GOTO 2000
@@ -1344,7 +1344,7 @@ C editing then also use this facility.
          IF((.NOT.EDIT.AND.(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12))).OR.
      &     (EDIT.AND.(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12)
      &     .AND.ISPMNO.NE.ISPMNU)))THEN
-            CALL EASKOK('Duplicate source/ sink name!',
+            CALL EASKOK('Duplicate source/ sink name.',
      &        'Retry?',OK,nbhelp)
             IF(.NOT.OK)RETURN
             GOTO 141
@@ -1865,7 +1865,7 @@ C Get source/sink name
           CALL ST2NAME(T12,SSID)
           DO 9 ISPMNO=1,NSPMNO
             IF(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12))THEN
-              CALL EASKOK('Suplicate source/ sink name!',
+              CALL EASKOK('Suplicate source/ sink name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 151
@@ -1961,7 +1961,7 @@ C Get Contaminant name and check to be unique
           DO 10 I=1,NCONTM
             IF(CNTMID(1:12).EQ.CONTMNAM(I)(1:12).AND.I.NE.
      &         MEDIT)THEN
-              CALL EASKOK('Duplicate containment name!',
+              CALL EASKOK('Duplicate containment name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 11
@@ -2179,7 +2179,7 @@ C Get Contaminant name and check to be unique
           CALL ST2NAME(T12,CNTMID)
           DO 43 ICONTM=1,NCONTM
             IF(CNTMID(1:12).EQ.CONTMNAM(ICONTM)(1:12))THEN
-              CALL EASKOK('Duplicate containment name!',
+              CALL EASKOK('Duplicate containment name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 121

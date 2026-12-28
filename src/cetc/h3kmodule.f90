@@ -1935,7 +1935,7 @@ CONTAINS
       rvCFCRgap%VariableName = 'building/*/cfc_*/*/cfc_R_gap'
       rvCFCRgap%MetaType = 'units'
       rvCFCRgap%VariableType = '(m2 K)/W'
-      rvCFCRgap%Description = 'CFC gap resistance (convective only!)'
+      rvCFCRgap%Description = 'CFC gap resistance (convective only)'
       Call AddVariable(rvCFCRgap)
 
       !Used by water_tanks.F

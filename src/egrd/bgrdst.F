@@ -96,9 +96,9 @@ C Draw the appropriate graph.
 
 C Trap un-accepted options.
       IF(.NOT.ZONOK.AND.INO.GE.3.AND.INO.LE.4)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.INO.GE.6.AND.INO.LE.8)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone.
@@ -690,7 +690,7 @@ C DVDMSH allows dividing mesh widths.
           NCHCK=NDim+2*NAdd
           IF(NCHCK.GT.MaxLvl)THEN
             CALL USRMSG('Maximum number of mesh widths exceeded.',
-     &                  'Command ignored !','W')
+     &                  'Command ignored.','W')
           ELSE
             NumDim=NumDim+NAdd
             DO 20 I=NumDim,ILvl+NDiv,-1
@@ -804,7 +804,7 @@ C Check if this width is referenced in the material or boundary geometries.
           CALL CHKREF(ILvl,IndDim,IER)
           IF(IER.EQ.-1)THEN
             CALL USRMSG('The selected width is referenced by',
-     &                 'a material geometry.     Command ignored!','W')
+     &                 'a material geometry.     Command ignored.','W')
           ELSE
             IDim=ILvl*2+1
             NumDim=NumDim-1
@@ -1539,27 +1539,27 @@ C Draw the cross section based on the required view dimension and level.
       IF(IsEven(LView))THEN
         IF(IView.EQ.1)THEN
           IF(LView.LT.4.OR.LView.GT.(NRow-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTR(LView)
         ELSEIF(IView.EQ.2)THEN
           IF(LView.LT.4.OR.LView.GT.(NCol-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTC(LView)
         ELSEIF(IView.EQ.3)THEN
           IF(LView.LT.4.OR.LView.GT.(NLay-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTL(LView)
         ELSE
-          CALL USRMSG(' ','view axis should be (1,2, or 3).','W')
+          CALL USRMSG(' ','View axis should be (1,2, or 3).','W')
         ENDIF
       ELSE
-        CALL USRMSG(' ','view level should be even.','W')
+        CALL USRMSG(' ','View level should be even.','W')
       ENDIF
       RETURN
       END

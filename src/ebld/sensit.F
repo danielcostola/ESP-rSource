@@ -281,21 +281,21 @@ C Depending on change type call editing routine.
       elseif (ichgtyp.eq.1001) then 
         call UAT01(IACT,DIR)  ! control data
       elseif (ichgtyp.eq.1002) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 C         write(6,*) 'WARNING UNDEFINED UNCERTAINTY'
 
 C        call UAT02(IACT,DIR)
       elseif (ichgtyp.eq.1004) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 C         write(6,*) 'WARNING UNDEFINED UNCERTAINTY'
 
 C        call UAT04(IACT,DIR)
       elseif (ichgtyp.eq.1005) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 C         write(6,*) 'WARNING UNDEFINED UNCERTAINTY'
@@ -488,19 +488,19 @@ C first zone.
           if (IZONE.eq.1) call UAT01(IACT,DIR)  ! control data
           iszonebased=.false.
         elseif (ichgtyp.eq.1002) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 c          write(6,*) 'WARNING UNDEFINED UNCERTAINTY'
 C          call UAT02(IACT,DIR)
         elseif (ichgtyp.eq.1004) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 C          write(6,*) 'WARNING UNDEFINED UNCERTAINTY'
 C          call UAT04(IACT,DIR)
         elseif (ichgtyp.eq.1005) then 
-         write (36,*) 'WARNING UNDEFINED UNCERTAINTY'
+         write (36,*) 'WARNING undefined uncertainty'
 
 C Debug.
 C          write(6,*) 'WARNING UNDEFINED UNCERTAINTY'

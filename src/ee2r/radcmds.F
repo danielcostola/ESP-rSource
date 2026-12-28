@@ -2754,7 +2754,7 @@ C Decrease value (last change had no effect) and increase ??.
 C Save RIF file and update options file.
       if (RECALC) then
         call edisp(iuout,'Recalculating with different resolution...')
-        call edisp(iuout,'feedback is displayed in xterm.')
+        call edisp(iuout,'Feedback is displayed in xterm.')
         IFC=3
         call MKRIF(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
         if(dowave)then

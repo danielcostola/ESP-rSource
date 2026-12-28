@@ -1596,7 +1596,7 @@ C used and there is no need to check the path.
               endif
             endif
           else
-            call edisp(iuout,'No exemplars list available!')
+            call edisp(iuout,'No exemplars list available.')
             call edisp(iuout,' ')
             goto 3
           endif
@@ -1697,7 +1697,7 @@ C Synopsis of the model.
           CALL EASKS(ltmp,' ','Model synopsis?',
      &      72,'base case simulation','model description',IER,nbhelp)
           if(ltmp(1:2).eq.'  '.or.ltmp(1:4).eq.'UNKN')then
-            call usrmsg('Blank entry not allowed!',' ','W')
+            call usrmsg('Blank entry not allowed.',' ','W')
             goto 246
           else
             modeltitle=ltmp
@@ -2025,7 +2025,7 @@ C constructions are known.
         endif
         if(.NOT.(geofok.AND.confok.AND.oprfok))then
           call edisp(iuout,' ')
-          call edisp(iuout,'Mandatory zone files do not exist!')
+          call edisp(iuout,'Mandatory zone files do not exist.')
         endif
       endif
 
@@ -2468,7 +2468,7 @@ C Scan the IPV description before asking user choice.
               INO=-4
               GOTO 3
             endif
-            CALL EASKOK('IPV description found!',
+            CALL EASKOK('IPV description found.',
      &        'Create matching parameter sets?',OK,nbhelp)
             if(.NOT.OK)then
               INO=-4
@@ -2488,7 +2488,7 @@ C There may be IPV data held in the configuration file.
             endif
             ID=1   ! remember new state
           else
-            CALL EASKOK('IPV description found!',
+            CALL EASKOK('IPV description found.',
      &        'Create matching parameter sets?',OK,nbhelp)
             if(.NOT.OK)then
               INO=-4
@@ -3467,7 +3467,7 @@ C At user's request re-display the menu.
             call edisp(iuout,'Base model is')
             call edisp(iuout,basefile)
           else
-            call edisp(iuout,'Problem with base case file!')
+            call edisp(iuout,'Problem with base case file.')
             goto 41
           endif
         endif
@@ -3507,7 +3507,7 @@ C At user's request re-display the menu.
             call edisp(iuout,'Variant model is')
             call edisp(iuout,variantfile)
           else
-            call edisp(iuout,'Problem with variant file!')
+            call edisp(iuout,'Problem with variant file.')
             goto 40
           endif
         endif
@@ -3767,10 +3767,10 @@ C Not one we are intrested in at the moment.
 
 C error state.
   1   call edisp(iuout,' ')
-      call edisp(ieout,'End of file when looking for report!')
+      call edisp(ieout,'End of file when looking for report.')
       goto 39
   2   call edisp(iuout,' ')
-      call edisp(ieout,'End of file when looking for summary!')
+      call edisp(ieout,'End of file when looking for summary.')
       goto 39
    
       end
@@ -3982,7 +3982,7 @@ C constructions known.
  40   continue
       if(.NOT.mlcok)then
         call easkok(
-     &    'Some surfaces not construction attributed!',
+     &    'Some surfaces not construction attributed.',
      &    'View surfaces?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('lacking construction attrib',nbhelp,'-',0,0,IER)
@@ -4006,7 +4006,7 @@ C constructions known.
  41   continue
       if(.NOT.bndryok)then
         call easkok(
-     &    'Some surfaces not boundary condition attributed!',
+     &    'Some surfaces not boundary condition attributed.',
      &    'View surfaces?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('questioned boundary attrib',nbhelp,'-',0,0,IER)
@@ -4176,7 +4176,7 @@ C HOT3000: BASESIMP.
 
       if(.NOT.bndrysxc)then
         call easkok(
-     &    'Some surface boundary conections may be incorrect!',
+     &    'Some surface boundary conections may be incorrect.',
      &    'View connections?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('questioned boundary attrib',nbhelp,'-',0,0,IER)
@@ -4253,7 +4253,7 @@ C Check to see if this connection only pointed to once in the whole list.
         endif
   290 continue
       if(prob)then
-        call usrmsg('Topology found to be inconsistent!',
+        call usrmsg('Topology found to be inconsistent.',
      &  'Resolved before starting a simulation.','W')
         CALL PHELPD('boundary checks',nbhelp,'-',0,0,IER)
       endif
@@ -5731,7 +5731,7 @@ C Update the titles.
         ELSE
           if(icfgv.lt.4)then
             CALL EDISP(IUOUT,
-     &        '* IPV file does not exist, creating one!')        
+     &        '* IPV file does not exist, creating one.')        
             WRITE(LIPVDATF,'(2A)')cfgroot(1:lnblnk(cfgroot)),'.ipv'
             CALL FNCNGR(LIPVDATF,APE,EXT,NNAME)
             write(LIPVDATF,'(a)') NNAME(1:lnblnk(NNAME))
@@ -5796,7 +5796,7 @@ C into network flow common blocks.
               CALL NETTOFLW(ier)
               call usrmsg(
      &        'This file is a graphic network file rather than a',
-     &        'flow network file!','W') 
+     &        'flow network file.','W') 
               haveglobal=.TRUE.  ! a graphic network file
               CALL MFWRIT(IUM)
             elseif(OUTSTR(1:13).EQ.'*Flow_network')then
@@ -5880,7 +5880,7 @@ C common block data.
         IUNIT=12
         call FINDFIL(LCTLF,XST)
         IF(.NOT.XST)THEN
-          CALL EDISP(IUOUT,'* Control file does not exist!')
+          CALL EDISP(IUOUT,'* Control file does not exist.')
           RETURN
         ENDIF
         CALL FNCNGR(LCTLF,APE,EXT,NNAME)

@@ -56,7 +56,7 @@ C Read the components data from file.
       IF(IER.LT.0) THEN
         h(1)='The file name given was not found. Check the '
         h(2)='file name and folder. '
-        CALL EASKOK('File does not exist!','Retry?',ok,2) 
+        CALL EASKOK('File does not exist.','Retry?',ok,2) 
         IF(OK) THEN  
           GOTO 11
         ELSE
@@ -159,7 +159,7 @@ C Read the connections data from file.
       IF(IER.LT.0) THEN
         h(1)='the file name given was not found. This is a chance'
         h(2)='to check and revise the file name. '
-        CALL EASKOK('File does not exist!','Retry?',ok,2) 
+        CALL EASKOK('File does not exist.','Retry?',ok,2) 
         IF(OK) THEN  
           GOTO 12
         ELSE

@@ -437,10 +437,10 @@ C ----Type of coil
 C ----Make sure that containment is specified for tank
       CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
       IF(CLOSE)THEN
-        WRITE(IUOUT,*) ' tank_intank_hx_coeff_gen: '
+        WRITE(IUOUT,*) ' TANK_INTANK_HX_COEFF_GEN: '
         WRITE(IUOUT,*) ' the storage tank must be contained within '
         WRITE(IUOUT,*) ' a room.'
-        STOP ' tank_intank_hx_coeff_gen: unresolvable error'
+        STOP ' TANK_INTANK_HX_COEFF_GEN: unresolvable error'
       ENDIF
 
 C ----Generate coefficients for energy balance equation
@@ -1146,29 +1146,29 @@ C-----In case there is no connection to component nodes, then issue error
 C-----message
         IF((IPCON1.EQ.0).OR.(IPCON2.EQ.0)) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' tank_intank_hx_static: connection error'
+      WRITE(IUOUT,*) ' TANK_INTANK_HX_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connections to water'
-      STOP ' tank_intank_hx_static: unresolvable error'
+      STOP ' TANK_INTANK_HX_STATIC: unresolvable error'
 C-----In the case that the connection fluid is not water then issue
 C-----error message
         ELSE IF((ICONTP(IPCON1).NE.20).OR.
      &                       (ICONTP(IPCON2).NE.20)) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' tank_intank_hx_static: connection error'
+      WRITE(IUOUT,*) ' TANK_INTANK_HX_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connections to water'
-      STOP ' tank_intank_hx_static: unresolvable error'
+      STOP ' TANK_INTANK_HX_STATIC: unresolvable error'
         END IF
 
 C-----If there are more connections than allowed for component then
 C-----issue error message
       ELSE IF((IPCON1.NE.0).OR.(IPCON2.NE.0)) THEN
 C-----Error handling
-      WRITE(IUOUT,*) ' tank_intank_hx_static: connection error'
+      WRITE(IUOUT,*) ' TANK_INTANK_HX_STATIC: connection error'
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connections to water'
-      STOP ' tank_intank_hx_static: unresolvable error'
+      STOP ' TANK_INTANK_HX_STATIC: unresolvable error'
       END IF
 
    10 CONTINUE

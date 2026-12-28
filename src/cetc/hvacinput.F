@@ -625,7 +625,7 @@ c c1+c2*twb+c3*twb**2+c4*tout+c5*tout**2+c6*twb*tout).
         if(isys_type(i).eq.5)then
           if(iunit_function(i).ne.2)then
             call edisp(iuout,
-     &        'hvac input: unit type 5 is for cooling only.')
+     &        'Hvac input: unit type 5 is for cooling only.')
             ier = 1
             return
           endif

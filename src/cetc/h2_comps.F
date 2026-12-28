@@ -191,9 +191,9 @@ C There should be one receiving connection to node 2 (the cooling water heat exc
 
         if ( bMistake ) then
 
-           WRITE(IUOUT,*) ' H2_electrolyser_static_temp: incorrect'
+           WRITE(IUOUT,*) ' H2_ELECTROLYSER_STATIC_TEMP: incorrect'
            WRITE(IUOUT,*) ' number of connections for component ',IPCOMP
-           STOP ' H2_electrolyser_static_temp: unresolvable error'
+           STOP ' H2_ELECTROLYSER_STATIC_TEMP: unresolvable error'
 
         endif
 
@@ -754,10 +754,10 @@ C component 'i'. It equals -99 if no containment is defined.
 
        if ( CLOSE ) then
 
-           WRITE(IUOUT,*) ' H2_electrolyser_coeff_gen: '
+           WRITE(IUOUT,*) ' H2_ELECTROLYSER_COEFF_GEN: '
            WRITE(IUOUT,*) ' the electrolyser must be contained '
            WRITE(IUOUT,*) ' within a room. '
-           STOP ' H2_electrolyser_coeff_gen: unresolvable error '
+           STOP ' H2_ELECTROLYSER_COEFF_GEN: unresolvable error '
 
        else
 

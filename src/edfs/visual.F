@@ -137,7 +137,7 @@ C Save imaging info.
 
 C List current.
         if (Nview(ICOMP).eq.0) then
-          write (outs,'(a)') 'No view definitions to list yet !'
+          write (outs,'(a)') 'No view definitions to list yet.'
         else
           write (outs,'(a)') 'Current view definitions:'
           call edisp(iuout,outs)
@@ -475,7 +475,7 @@ C Create image.
           call FTV(ICOMP,IM,ISUR,ilayer,name,IFRAME)
 
         else          
-          call edisp(iuout,' No images to create!')
+          call edisp(iuout,' No images to create.')
           return
         endif
       endif

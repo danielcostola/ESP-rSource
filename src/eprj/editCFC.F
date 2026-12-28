@@ -357,7 +357,7 @@ C import GSLedit data and store in cfc commons
           CALL EDISP(IUOUT,outs)
   
         else
-          CALL EASKMBOX('File not found! ','Options:',
+          CALL EASKMBOX('File not found. ','Options:',
      &      'try again','cancel',' ',' ',' ',' ',' ',' ',
      &      IWA,nbhelp)
           if(IWA.eq.1)goto 12
@@ -1171,7 +1171,7 @@ C                            \------------------- no. of expected items IEXP
 C check no. of non-gas gap layers mismatch between cfc and GSLedit file
       if(neimp.ne.nelts_nogas)then
         call edisp(iuout,' GSLedit import error: ')
-        call edisp(iuout,' mismatch in no. of layers ')
+        call edisp(iuout,' Mismatch in no. of layers ')
         IER=1
         goto 1111
       endif
@@ -1207,7 +1207,7 @@ C each layer assign a '0' in array icfltype for a gas gap.
             
               call edisp(iuout,' GSLedit import error: ')
               call edisp(iuout,
-     &          ' allowed layer types: GLZ, VBD, DRP, RLD, BUG')
+     &          ' Allowed layer types: GLZ, VBD, DRP, RLD, BUG')
 
               IER=1
               goto 1111
@@ -1560,7 +1560,7 @@ C count number of gas gaps and check that this equals NAIRG
       IF(IER.NE.0)GOTO 1001
       if(lgasgaps.ne.nairg(isur))then
             call edisp(iuout,' GSLedit import error: ')
-            call edisp(iuout,' mismatch in no. of gas gaps ')
+            call edisp(iuout,' Mismatch in no. of gas gaps ')
             IER=1
             goto 1111
       endif
@@ -2190,7 +2190,7 @@ C Error messages.
       IER=1
       goto 1000
  1002 write(outs,'(a,a)') ' Please check data in: ',LUA(1:lnblnk(LUA))
-      CALL USRMSG(outs,' and try the model again!','W')
+      CALL USRMSG(outs,' and try the model again.','W')
       IER=1
       goto 1000
       end

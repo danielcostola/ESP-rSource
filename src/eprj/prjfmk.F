@@ -894,7 +894,7 @@ C and rewrite the system configuration file.
           IF(IER.LT.0)THEN
             helptopic='operations_save_error'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem saving data!',
+            CALL EASKOK('Problem saving data.',
      &                  'Retry?',OK,nbhelp)
             IF(OK)THEN
               GOTO 11
@@ -908,7 +908,7 @@ C and rewrite the system configuration file.
           CALL EMKCFG('s',IER)
         else
           call usrmsg('Cannot save problem while in browse',
-     &                'mode. You must first `own` the model!','W')
+     &                'mode. You must first `own` the model.','W')
           goto 20
         endif
         MODOPR=.false.
@@ -1330,7 +1330,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -1704,7 +1704,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -2296,7 +2296,7 @@ C Delete items in IVERT array. Sort IVERT first.
 
 C Copy periods.
         IX=1
-        CALL EDISP(IUOUT,'choose daytype to copy periods from')
+        CALL EDISP(IUOUT,'Choose daytype to copy periods from')
         CALL EPICKS(IX,KSTR,' ','choose daytype to copy periods from',
      &    12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
         IDTY=KSTR(1)
@@ -4073,7 +4073,7 @@ C << and small power can be entered in terms of W/m2.
       SUM = RAD + CON
       IF (SUM .LT. 0.98 .OR. SUM .GT. 1.02)then
         call easkok(
-     &    'Sum of radiant and convective fractions not close to 1.0!',
+     &    'Sum of radiant and convective fractions not close to 1.0.',
      &    'Accept?',OK,nbhelp)
        if(.NOT.ok)goto 100
       ENDIF

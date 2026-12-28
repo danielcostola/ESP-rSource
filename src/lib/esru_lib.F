@@ -959,7 +959,7 @@ C cannot be deleted (e.g. read only folder): the file is left as it was.
           endif
         ENDIF
       ELSE
-        CALL USRMSG(' ',' Unable to delete error channel! ','W')
+        CALL USRMSG(' ',' Unable to delete error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1202,7 +1202,7 @@ C Double-extended precision
           case default
 
 C Perhaps a better error message could go here?
-            STOP "bSPEqual: System is not IEEE 754 conformant."
+            STOP "BSPEQUAL: System is not IEEE 754 conformant."
 
         end select
 
@@ -1445,11 +1445,11 @@ C the equivalent of where-i-am-now.
 
    1  if(IOS.eq.2)then
         call edisp(iuout,
-     &  'fdroot: permission error composing path or file from string.')
+     &  'FDROOT: permission error composing path or file from string.')
         call edisp(iuout,fstring)
       else
         call edisp(iuout,
-     &    'fdroot: error composing path or file from string.')
+     &    'FDROOT: error composing path or file from string.')
         call edisp(iuout,fstring)
       endif
       return
@@ -1578,7 +1578,7 @@ C File should exist, print message if IEXIST=1 and not found.
 
 C File should not exist, error=-300 if found.
         IF(XST)THEN
-          CALL LUSRMSG(longtfile,'already exists (and should not)!',
+          CALL LUSRMSG(longtfile,'already exists (and should not).',
      &      'W')
           IER=-300
           RETURN
@@ -1726,7 +1726,7 @@ C File should exist, print message if IEXIST=1 and not found.
 C File should not exist, error=-300 if found.
         IF(XST)THEN
           CALL LUSRMSG(longtfile,
-     &      'already exists (and should not)!','W')
+     &      'already exists (and should not).','W')
           IER=-300
           RETURN
         ELSE
@@ -1890,9 +1890,9 @@ C and change all \ to /.
             endif
  10       continue
           write(outs,*)
-     &      'addpath: warning found windows path changing to unix.'
+     &      'ADDPATH: warning found windows path changing to unix.'
           call edisp(iuout,outs)
-          write(outs,*) 'addpath: ',sfile
+          write(outs,*) 'ADDPATH: ',sfile
           call edisp(iuout,outs)
         endif
       else
@@ -1920,11 +1920,11 @@ C Limit feedback text length to fit within outs text buffer.
           write (tfile,'(2a)') 'C:',sfile(5:LNS)
           sfile=tfile
           write(outs,*)
-     &      'addpath: warning found unix path changing to windows.'
+     &      'ADDPATH: warning found unix path changing to windows.'
           call edisp(iuout,outs)
           LNS=lnblnk(sfile)
           if(LNS.gt.112) LNS=112
-          write(outs,*) 'addpath: ',sfile(1:LNS)
+          write(outs,*) 'ADDPATH: ',sfile(1:LNS)
           call edisp(iuout,outs)
         endif
         
@@ -1939,10 +1939,10 @@ C Limit feedback text length to fit within outs text buffer.
       endif
       return
    1  if(IOS.eq.2)then
-        call lusrmsg('addpath: permission error writing file name',
+        call lusrmsg('ADDPATH: permission error writing file name',
      &    tfile,'W')
       else
-        call lusrmsg('addpath: error writing file name',tfile,'W')
+        call lusrmsg('ADDPATH: error writing file name',tfile,'W')
       endif
       return
       end
@@ -7767,7 +7767,7 @@ C Ensure that string buffer does not overflow.
 
 C Normal return value is zero, otherwise provide warning.
       if(i.ne.0)then
-        call edisp(iuout,'usrdir: problem recovering current folder')
+        call edisp(iuout,'USRDIR: problem recovering current folder')
       endif
       return
       end
@@ -8015,10 +8015,10 @@ C Unix date function. If date_str blank assign a timestamp.
 
 C If an error detected assign a timestamp.
    1  if(IOS.eq.2)then
-        call edisp(iuout,'dstamp: permission error getting time.')
+        call edisp(iuout,'DSTAMP: permission error getting time.')
         date_str='Mon Feb 11 16:42:00 2013'
       else
-        call edisp(iuout,'dstamp: error getting time, using fixed date')
+        call edisp(iuout,'DSTAMP: error getting time, using fixed date')
         date_str='Mon Feb 11 16:42:00 2013'
       endif
       return
@@ -8135,23 +8135,23 @@ C Compare the second of the minute.
 
  1002 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting hour.')
+     &    'COMPAREDATE: permission error extracting hour.')
       else
-        call edisp(iuout,'comparedate: error extracting hour.')
+        call edisp(iuout,'COMPAREDATE: error extracting hour.')
       endif
       return
  1003 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting minute.')
+     &    'COMPAREDATE: permission error extracting minute.')
       else
-        call edisp(iuout,'comparedate: error extracting minute.')
+        call edisp(iuout,'COMPAREDATE: error extracting minute.')
       endif
       return
  1004 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting second.')
+     &    'COMPAREDATE: permission error extracting second.')
       else
-        call edisp(iuout,'comparedate: error extracting second.')
+        call edisp(iuout,'COMPAREDATE: error extracting second.')
       endif
       return
       end
@@ -8240,10 +8240,10 @@ C          i = system(tmp)
         if(i.gt.0.and.i.le.126)then
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp(ieout,'requested task returned an error state.')
+          call edisp(ieout,'Requested task returned an error state.')
           call edisp248(ieout,tmp,100)
         elseif(i.eq.127)then
-          call edisp(iuout,'command not found (program not installed?)')
+          call edisp(iuout,'Command not found (program not installed?)')
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,tmp,100)
@@ -8281,7 +8281,7 @@ C         call edisp(iuout,' task terminated with an error condition')
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
         elseif(i.eq.127)then
-          call edisp(iuout,'task requested was unknown.')
+          call edisp(iuout,'Task requested was unknown.')
           LN=lnblnk(cmd)
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
@@ -8338,7 +8338,7 @@ C          call edisp(iuout,' task terminated with an error condition')
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
 C          call edisp248(iuout,tmp,100)
         elseif(i.eq.127)then
-          call edisp(iuout,' task requested was unknown.')
+          call edisp(iuout,' Task requested was unknown.')
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,tmp,100)
@@ -8376,7 +8376,7 @@ C         call edisp(iuout,'task terminated with an error condition')
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
         elseif(i.eq.127)then
-          call edisp(iuout,'task requested was unknown.')
+          call edisp(iuout,'Task requested was unknown.')
           LN=lnblnk(cmd)
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
@@ -8855,7 +8855,7 @@ C the display and input of periods - 0 = year day, 1 or 2 = day of month.
 
 C Check range.
       IF(IDO.GT.ID(IMO))THEN
-        call edisp(iuout,'Day past end of month!. Reenter.')
+        call edisp(iuout,'Day past end of month. Reenter.')
         goto 281
       ENDIF
       CALL EDAY(IDO,IMO,IJDAY)
@@ -8900,7 +8900,7 @@ C it directly.
           OPEN (IUNIT,FILE=LFIL(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('LISTAS: problem opening file!',LFIL,'W')
+          call usrmsg('LISTAS: problem opening file.',LFIL,'W')
           return
         endif
       else
@@ -8926,9 +8926,9 @@ C Read ASCII file.
 
 C End of file encountered, close the file and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','LISTAS: end of file problem!','-')
+        CALL USRMSG(' ','LISTAS: end of file problem.','-')
       else
-        CALL USRMSG(' ','LISTAS: end of file reached!','-')
+        CALL USRMSG(' ','LISTAS: end of file reached.','-')
       endif
       CALL ERPFREE(IUNIT,ISTAT)
       return

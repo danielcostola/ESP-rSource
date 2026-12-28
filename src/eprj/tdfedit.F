@@ -300,7 +300,7 @@ C equates index of TMENU and INO position (m).
    10   CONTINUE
       ELSE
         msgl2='Or if no file opened select option 1.'
-        CALL USRMSG('No items yet, how about adding one!',msgl2,'W')
+        CALL USRMSG('No items yet, how about adding one.',msgl2,'W')
       endif
       ILEN=NITDF
 
@@ -366,7 +366,7 @@ C a scratch file). If it does not exist offer to create one.
           else
 
 C File not found so offer option to create a minimal file.
-            WRITE(OUTS,'(2X,A,A)') tfile(1:lnblnk(tfile)),' not found!'
+            WRITE(OUTS,'(2X,A,A)') tfile(1:lnblnk(tfile)),' not found.'
             CALL EASKOK(outs,'Create a new file?',OK,nbhelp)
             IF(.NOT.OK) goto 3
             call isunix(unixok)
@@ -408,7 +408,7 @@ C Write out an equivalent ascii file.
           endif
         endif
         if(NITDF.eq.0)then
-          CALL EASKMBOX('Empty file!','Options:',
+          CALL EASKMBOX('Empty file.','Options:',
      &     'setup initial data','cancel',
      &     ' ',' ',' ',' ',' ',' ',IRT,nbhelp)
           if(IRT.eq.1)then
@@ -1074,7 +1074,7 @@ C Define a standard import file name & format for use by other parts of TDF.
           CALL ERPFREE(IUIMP,ISTAT)
           call findfil(LIMP,XST)
           IF(XST)THEN
-            CALL USRMSG('This file exists!',' ','-')
+            CALL USRMSG('This file exists.',' ','-')
           ELSE
             CALL USRMSG('File will be created.',' ','-')
           ENDIF
@@ -1098,7 +1098,7 @@ C of TDF.  Ask for the type then see if it exists.
           CALL ERPFREE(IUEXP,ISTAT)
           call findfil(LEXP,XST)
           IF(XST)THEN
-            CALL USRMSG('Export file exists!',' ','-')
+            CALL USRMSG('Export file exists.',' ','-')
           ELSE
             CALL USRMSG('Export file will be opened.',' ','-')
           ENDIF

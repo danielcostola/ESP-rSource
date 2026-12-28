@@ -679,7 +679,7 @@ C Free file unit
 C Open the ASCII file for reading.
       CALL EFOPSEQ(IFA,LLASCI,1,IER)
       IF(IER.NE.0)THEN
-        CALL USRMSG(' ',' ASCII file does not exist!','W')
+        CALL USRMSG(' ',' ASCII file does not exist.','W')
         IER=1
         RETURN
       ENDIF
@@ -743,7 +743,7 @@ C << to pack the output.
       IER =0
 
       IF(NPDBITEMS.LE.0)THEN
-        CALL USRMSG(' ',' Events profiles db is empty !','W') 
+        CALL USRMSG(' ',' Events profiles db is empty.','W') 
         IER=1
         RETURN
       ENDIF
@@ -751,7 +751,7 @@ C << to pack the output.
 C Open or overwrite the ASCII file.
       CALL EFOPSEQ(IFA,LLASCI,4,IER)
       IF(IER.NE.0)THEN
-        CALL LUSRMSG(' Could not open ASCII file!',LLASCI,'W')
+        CALL LUSRMSG(' Could not open ASCII file.',LLASCI,'W')
         IER=1
         RETURN
       ENDIF

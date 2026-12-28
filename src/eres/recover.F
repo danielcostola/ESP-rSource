@@ -235,13 +235,13 @@ C Get averaging data.
 C Range check on start and finish days.
         recal=.FALSE.
         if (ITFM.lt.ITSM) then
-          call edisp(iuout,'Start/ finish months out of order!')
+          call edisp(iuout,'Start/ finish months out of order.')
         elseif (ITFM.eq.ITSM) then
           if (ITFD.lt.ITSD) then
-            call edisp(iuout,'Start/ finish days out of order!')
+            call edisp(iuout,'Start/ finish days out of order.')
           elseif (ITFD.eq.ITSD) then
             if (ITFH.le.ITSH) then
-              call edisp(iuout,'Start/ finish hours out of order!')
+              call edisp(iuout,'Start/ finish hours out of order.')
             endif
           endif
         endif

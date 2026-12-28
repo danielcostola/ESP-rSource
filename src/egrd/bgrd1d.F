@@ -166,8 +166,8 @@ C NB: the total number of nodes per a construction should not exceed (MN).
                 NNDZ(ICOMP)=NNDZ(ICOMP)+IDEL
                 NNDS=NNDS+IDEL
               ELSE
-                CALL USRMSG('required number of nodes is not',
-     &                  'acceptable,.. last command cancelled !','W')
+                CALL USRMSG('Required number of nodes is not',
+     &                  'acceptable,.. last command cancelled.','W')
               ENDIF
               GOTO 70
             ELSEIF(IVALSL(1).EQ.0)THEN
@@ -576,7 +576,7 @@ C Read the (hc) values from a file.
         IF(IER.LT.0)THEN
           helptopic='hc_distrib_not_found'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem with convection coefficients file!',
+          CALL EASKOK('Problem with convection coefficients file.',
      &      'Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 100
@@ -599,9 +599,9 @@ C Read the (hc) values from a file.
             IF(IER.NE.0)GOTO 1000
   120     CONTINUE
   110   CONTINUE
-        CALL EDISP(IUOUT,' (hc) distribution file read succesfuly !')
+        CALL EDISP(IUOUT,' (hc) distribution file read succesfuly.')
         GOTO 1001
- 1000   CALL USRMSG(' ',' Error in (hc) distribution file !','W')
+ 1000   CALL USRMSG(' ',' Error in (hc) distribution file.','W')
  1001   CALL ERPFREE(IUNIT,ISTAT)
       ELSEIF(INO.EQ.7)THEN
 
@@ -617,7 +617,7 @@ C Save the current (hc) values in a file.
         IF(IER.LT.0)THEN 
           helptopic='hc_distrib_not_found'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem with convection coefficient file!',
+          CALL EASKOK('Problem with convection coefficient file.',
      &         'Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 150
@@ -633,10 +633,10 @@ C Save the current (hc) values in a file.
      &        HCSRF(ICOMP,I,1),HCSRF(ICOMP,I,2)
           ENDDO
   160   CONTINUE
-        CALL EDISP(IUOUT,' (hc) distribution saved succesfuly !')
+        CALL EDISP(IUOUT,' (hc) distribution saved succesfuly.')
         GOTO 1101
- 1100   CALL USRMSG(' Error in (hc) distribution file !',
-     &                    ' last command ignored !','W')
+ 1100   CALL USRMSG(' Error in (hc) distribution file.',
+     &                    ' Last command ignored.','W')
  1101   CALL ERPFREE(IUNIT,ISTAT)
       ELSEIF(INO.EQ.9)THEN
 

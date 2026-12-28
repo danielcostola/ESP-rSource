@@ -211,7 +211,7 @@ C Select plant components that support moist air.
 
 C Display these components on a menu.
           if(k.eq.0) then
-            call usrmsg('No components found ! ',' ','W')
+            call usrmsg('No components found. ',' ','W')
             goto 2
           endif
           head='Components'
@@ -372,10 +372,10 @@ C Ignore nodes with an incompatible ISV number.
                PSY(MCOMP(1),NSND,1)=-99.
                PSY(MCOMP(1),NSND,2)=-99.
              ELSEIF(CSV2M(NSND).lt.SMALL)  THEN
-               call usrmsg('There is no flow at this timestep !',' ',
+               call usrmsg('There is no flow at this timestep.',' ',
      &           '-')
              ELSE
-              call usrmsg('PSYREAD: error getting component data!',
+              call usrmsg('PSYREAD: error getting component data.',
      &          ' ','-')
              ENDIF
   99      CONTINUE
@@ -494,10 +494,10 @@ C One for a fraction of a second.
                PSY(MCOMP(1),NSND,1)=-99.
                PSY(MCOMP(1),NSND,2)=-99.
              ELSEIF(CSV2M(NSND).lt.SMALL)  THEN
-               call usrmsg('There is no flow at this timestep !',' ',
+               call usrmsg('There is no flow at this timestep.',' ',
      &           '-')
              ELSE
-              call usrmsg('PSYREAD: error getting component data!',
+              call usrmsg('PSYREAD: error getting component data.',
      &          ' ','-')
              ENDIF
   98      CONTINUE
@@ -575,11 +575,11 @@ C#include "building.h"
       IF(X.GT.Xmax.OR.X.LT.Xmin) THEN
         if(x.gt.Xmax)x=Xmax
         if(x.lt.Xmin)x=Xmin
-        call usrmsg('X-value reset within bounds!',' ','-')
+        call usrmsg('X-value reset within bounds.',' ','-')
       ELSEIF(Y.GT.Ymax.OR.Y.LT.Ymin) THEN
         if(y.gt.ymax)y=ymax
         if(y.lt.ymin)y=ymin
-        call usrmsg('Y-value reset within bounds!',' ','-')
+        call usrmsg('Y-value reset within bounds.',' ','-')
       ELSE
         iupdown=0; isym=0; ibsize=0
         CALL ETPLOT(X,Y,iupdown,isym)

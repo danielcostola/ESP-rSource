@@ -177,17 +177,17 @@ C --------- Iterate through plant components
          END IF     
       END DO
       IF(iNum_DG_controller==0.AND.(NCI(IPCOMP) /= N_expect)) THEN
-         WRITE(IUOUT,*) ' FC_static_template: no control for ',
+         WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: no control for ',
      &        'TAC system has been specified. System must be ',
      &        'controlled using either control loops or ',
      &        'external controller.'
-         STOP ' FC_static_template: unresolvable error'              
+         STOP ' FC_STATIC_TEMPLATE: unresolvable error'              
       ELSEIF(iNum_DG_controller>1) THEN
-         WRITE(IUOUT,*) ' FC_static_template: Currently, only one ',
+         WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: Currently, only one ',
      &        'instance of external controller is supported, but ',
      &        iNum_DG_controller, ' instances were found in plant ',
      &        'configuration file.'
-         STOP ' FC_static_template: unresolvable error'  
+         STOP ' FC_STATIC_TEMPLATE: unresolvable error'  
       ENDIF
       
  
@@ -220,9 +220,9 @@ C-----There should be no connections to node 3.
       END DO
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' TAC_1_static_template: incorrect number of'
+        WRITE(IUOUT,*) ' TAC_1_STATIC_TEMPLATE: incorrect number of'
         WRITE(IUOUT,*) ' connection for component ',IPCOMP
-        STOP ' TAC_1_static_template: unresolvable error'
+        STOP ' TAC_1_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -243,15 +243,15 @@ C-------------------------------------------------------------------------------
       mistake = .false.
       IF( ICONTP( ICONDX(IPCOMP,1,1) ) /= 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' TAC_1_static_template: incorrect conn type'
+        WRITE(IUOUT,*) ' TAC_1_STATIC_TEMPLATE: incorrect conn type'
         WRITE(IUOUT,*) ' to node 1 for component ',IPCOMP
-        STOP ' TAC_1_static_template: unresolvable error'
+        STOP ' TAC_1_STATIC_TEMPLATE: unresolvable error'
       END IF
       IF( ICONTP( ICONDX(IPCOMP,2,1) ) /= 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' TAC_1_static_template: incorrect conn type'
+        WRITE(IUOUT,*) ' TAC_1_STATIC_TEMPLATE: incorrect conn type'
         WRITE(IUOUT,*) ' to node 2 for component ',IPCOMP
-        STOP ' TAC_1_static_template: unresolvable error'
+        STOP ' TAC_1_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -1412,10 +1412,10 @@ C               =-99 if no containment defined.
 C---------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' TAC_coldtank_coeff_gen: '
+          WRITE(IUOUT,*) ' TAC_COLDTANK_COEFF_GEN: '
           WRITE(IUOUT,*) ' the cold tank must be contained within '
           WRITE(IUOUT,*) ' a room.'
-          STOP ' TAC_coldtank_coeff_gen: unresolvable error'
+          STOP ' TAC_COLDTANK_COEFF_GEN: unresolvable error'
         ELSE
           Troom_present = PCNTMP(IPCOMP)
           Troom_future  = PCNTMF(IPCOMP)
@@ -1515,9 +1515,9 @@ C-------------------------------------------------------------------------------
         Rinv = tank_UA_future + mdotCp_1a_future + mdotCp_1b_future
         CALL ECLOSE(Rinv,0.,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' TAC_coldtank_coeff_gen: '
+          WRITE(IUOUT,*) ' TAC_COLDTANK_COEFF_GEN: '
           WRITE(IUOUT,*) ' impossible time constant. '
-          STOP ' TAC_coldtank_coeff_gen: unresolvable error'
+          STOP ' TAC_COLDTANK_COEFF_GEN: unresolvable error'
         END IF
         TC(IPCOMP) = TAC_coldtank_Mass*TAC_coldtank_Cp / Rinv
 

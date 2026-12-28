@@ -1301,7 +1301,7 @@ C contain spaces).
             BLOCKTYP(ICOMP,I)='obs '
           ENDIF
         ELSE
-          CALL USRMSG(' mismatch block descr in',OUTSTR,'W')
+          CALL USRMSG(' Mismatch block descr in',OUTSTR,'W')
         ENDIF
 
    10 CONTINUE
@@ -1905,7 +1905,7 @@ C sensor name then read the viewfactors and exit.
             CUBN(I)=WORD(1:6)
           ENDIF
         ELSE
-          CALL USRMSG(' mismatch sensor descr. in',OUTSTR,'W')
+          CALL USRMSG(' Mismatch sensor descr. in',OUTSTR,'W')
         ENDIF
 
 C If view factors have been previously defined the keyword *MRTVIEW
@@ -2183,7 +2183,7 @@ C Based on the file name being passed to this subroutine.
       call stripc(iuj,outstr,0,nd,1,'header',ier)
       if(ier.ne.0)goto 1002
       if(outstr(1:24).ne.'* Shading and insolation')then
-         call usrmsg('Not an ascii zone shading & insolation file!',
+         call usrmsg('Not an ascii zone shading & insolation file.',
      &               exportfile,'W')
          call erpfree(iuj,istat)
          ier=-1
@@ -2196,7 +2196,7 @@ C Based on the file name being passed to this subroutine.
       call egetwi(outstr,k,iret,0,0,'-','zone index',ier)
       if(ier.ne.0)goto 1002
       if(iret.ne.icomp)then
-        call usrmsg('These data are for a different zone!',
+        call usrmsg('These data are for a different zone.',
      &                                     exportfile,'W')
         call erpfree(iuj,istat)
         ier=-4
@@ -2207,7 +2207,7 @@ C Based on the file name being passed to this subroutine.
       if(ier.ne.0)goto 1002
       if(iret.ne.nzsur(icomp))then
         call usrmsg(
-     &    'Number of surfaces in file does not match current model!',
+     &    'Number of surfaces in file does not match current model.',
      &     exportfile,'W')
         call erpfree(iuj,istat)
         ier=-4
@@ -2289,7 +2289,7 @@ C      endif
   150    continue
       else
          if(mnth.gt.12) goto 18  ! have reached past december
-         call usrmsg('Data in file is not for the specified month!',
+         call usrmsg('Data in file is not for the specified month.',
      &                               exportfile,'W')
          call erpfree(iuj,istat)
          ier=-3
@@ -2425,7 +2425,7 @@ C      call edisp(iuout,'Import file closed.')
 
 C Error handling.
  1000 write(outs,1001)
- 1001 format('SIFIMPORT: Zone shading & insolation ascii file error!')
+ 1001 format('SIFIMPORT: Zone shading & insolation ascii file error.')
       call edisp(iuout,' ')
       call edisp(iuout,outs)
       call edisp(iuout,outstr)
@@ -2433,7 +2433,7 @@ C Error handling.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1002 write(louts,'(3a)') 'sifimport: zone shading & insolation ',
+ 1002 write(louts,'(3a)') 'SIFIMPORT: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp(iuout,outstr)
@@ -2441,7 +2441,7 @@ C type of data involved.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1004 write(louts,'(3a)') 'sifimport: zone shading & insolation ',
+ 1004 write(louts,'(3a)') 'SIFIMPORT: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp248(iuout,loutstr,90)
@@ -2681,7 +2681,7 @@ C Clear return array and select all applicable surfaces.
      &           paction(1:16).eq.'useupdate_silent')then
                return
               else
-                call usrmsg('No insolation source surfaces found!',
+                call usrmsg('No insolation source surfaces found.',
      &            ' ','W')
                 return
               endif
@@ -2764,7 +2764,7 @@ C nsurfinso nb of insolation sources, isurfinso() list of insolation sources.
 
       ier=0
       if(izone.gt.ncomp.or.izone.eq.0)then
-         call usrmsg(' ',' Zone number out of range! ','W')
+         call usrmsg(' ',' Zone number out of range. ','W')
          ier=1
          return
       endif
@@ -2834,7 +2834,7 @@ C Process initial selection.
                endif
             enddo  ! if i
             if(np.eq.0)then
-               call usrmsg('No applicable surfaces found!',' ','W')
+               call usrmsg('No applicable surfaces found.',' ','W')
                goto 43
             endif
             return
@@ -2849,7 +2849,7 @@ C Process initial selection.
                endif
             enddo  ! of i
             if(np.eq.0)then
-               call usrmsg('No applicable surfaces found!',' ','W')
+               call usrmsg('No applicable surfaces found.',' ','W')
                goto 43
             endif
             return
@@ -4933,7 +4933,7 @@ C Display a list of groups. Allow uset to select.
           do j=1,limit
             INPIC=INPIC+1
             IVALS(INPIC)=izglist(IGVAL(1),j)
-            write(outs,*) 'including ',zname(IVALS(INPIC))
+            write(outs,*) 'Including ',zname(IVALS(INPIC))
             call edisp(iuout,outs)
           enddo
           return
@@ -4959,19 +4959,19 @@ C so update IVALS and loop back for another.
             if (INPIC.lt.NCOMP) then
               INPIC=INPIC+1
               IVALS(INPIC)=IFOC
-              write(outs,*) 'added ',vert(ivert)(2:lnblnk(vert(ivert)))
+              write(outs,*) 'Added ',vert(ivert)(2:lnblnk(vert(ivert)))
               call edisp(iuout,outs)
             endif
           ELSE
             INPIC=INPIC-1
-            write(outs,*) 'removed ',
+            write(outs,*) 'Removed ',
      &        vert(ivert)(2:lnblnk(vert(ivert)))
             call edisp(iuout,outs)
           ENDIF
         ELSEIF(INPIC.EQ.0)THEN
           INPIC=1
           IVALS(INPIC)=IFOC
-          write(outs,*) 'added ',vert(ivert)(2:lnblnk(vert(ivert)))
+          write(outs,*) 'Added ',vert(ivert)(2:lnblnk(vert(ivert)))
           call edisp(iuout,outs)
         ENDIF
       endif
@@ -5026,7 +5026,7 @@ C MOD = 'V' as 'M' but also include SUSE.
 
       IER=0
       IF(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-        CALL USRMSG(' ',' Zone number out of range!','W')
+        CALL USRMSG(' ',' Zone number out of range.','W')
         IER=1
         RETURN
       ENDIF
@@ -5299,7 +5299,7 @@ C Designed to show attributes in list.
 
       IER=0
       IF(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-        CALL USRMSG(' ',' Zone number out of range!','W')
+        CALL USRMSG(' ',' Zone number out of range.','W')
         IER=1
         RETURN
       ENDIF
@@ -5487,7 +5487,7 @@ C Check name of surface with construction name in MLC common.
       imatch=0
       call matchmlcdesc(SMLCN(icomp,is),imatch)
       if(imatch.eq.0) then
-         call edisp(iuout,'Error: probably no construction defined!')
+         call edisp(iuout,'Error: probably no construction defined.')
          ier=1
          return
       endif
@@ -5606,7 +5606,7 @@ C Get match.
       I=IZSTOCN(IZONE,ISFN)
       if(I.eq.0)then
         write(msg,'(a,i3,a,i3)') 
-     &    'SuRADJ WARNING: returned connection 0 for zn',izone,
+     &    'SURADJ WARNING: returned connection 0 for zn',izone,
      &    ' surf ',isfn
         call edisp(iuout,msg)
         return
@@ -5868,7 +5868,7 @@ C Echo search criteria.
       if(MMOD.EQ.8)then
         continue
       else
-        write(outs,*,IOSTAT=ios,ERR=16) 'models in folder ',subpath
+        write(outs,*,IOSTAT=ios,ERR=16) 'Models in folder ',subpath
         call edisp(iuout,outs)
       endif
 
@@ -6070,11 +6070,11 @@ C << not sure >>
 
    1  if(IOS.eq.2)then
         call edisp(iuout,
-     &  'fdpwdtocfg: permission error composing path or file.')
+     &  'FDPWDTOCFG: permission error composing path or file.')
         call edisp(iuout,fstring)
       else
         call edisp(iuout,
-     &    'fdpwdtocfg: error composing path or file from string.')
+     &    'FDPWDTOCFG: error composing path or file from string.')
         call edisp(iuout,fstring)
       endif
       return

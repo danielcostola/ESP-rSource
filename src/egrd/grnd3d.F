@@ -129,12 +129,12 @@ C Define X - gridding.
         NDX = iCountWords(VALUES)
         IF(NDX.GT.6)THEN
           CALL USRMSG(' ',
-     &      ' only six intervals are allowed at a time.','W')
+     &      ' Only six intervals are allowed at a time.','W')
           GOTO 10
         ENDIF
         NDXT=NDXT+NDX-1
         IF(NDXT.GT.MGXYZ)THEN
-          CALL USRMSG(' ','maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ','Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -168,12 +168,12 @@ C Define Y - gridding.
         NDY = iCountWords(VALUES)
         IF(NDY.GT.6)THEN
           CALL USRMSG(' ',
-     &      ' only six intervals are allowed at a time.','W')
+     &      ' Only six intervals are allowed at a time.','W')
           GOTO 10
         ENDIF
         NDYT=NDYT+NDY-1
         IF(NDYT.GT.MGXYZ)THEN
-          CALL USRMSG(' ',' maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ',' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -207,12 +207,12 @@ C Define Z - gridding.
         NDZ = iCountWords(VALUES)
         IF(NDZ.GT.6)THEN
           CALL USRMSG(' ',
-     &      ' only six intervals are allowed at a time.','W')
+     &      ' Only six intervals are allowed at a time.','W')
           GOTO 10
         ENDIF
         NDZT=NDZT+NDZ-1
         IF(NDZT.GT.MGXYZ)THEN
-          CALL USRMSG(' ','maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ','Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -272,7 +272,7 @@ C reference. Use elistmat to select via materials array.
      &    IER,nbhelp)
         NUM = iCountWords(LMTS)
         IF(NUM.NE.4)THEN
-          CALL USRMSG(' ','four integers should be entered.','W')
+          CALL USRMSG(' ','Four integers should be entered.','W')
           GOTO 10
         ENDIF
         K=0
@@ -451,7 +451,7 @@ C Edit item identified by KEYIND.
      &    IER,nbhelp)
         NUM = iCountWords(VALUES)
         IF(NUM.NE.3)THEN
-          CALL USRMSG(' ','three integers should be entered.','W')
+          CALL USRMSG(' ','Three integers should be entered.','W')
           GOTO 10
         ENDIF
         K=0
@@ -475,7 +475,7 @@ C Add new boundary type.
      &    IER,nbhelp)
         NUM = iCountWords(VALUES)
         IF(NUM.NE.3)THEN
-          CALL USRMSG(' ','three integers should be entered.','W')
+          CALL USRMSG(' ','Three integers should be entered.','W')
           GOTO 10
         ENDIF
         K=0
@@ -553,7 +553,7 @@ C Update the boundary for all boundary surfaces.
 
 C Define a boundary surface.
         IF(NBOUND.LT.1)THEN
-          CALL USRMSG(' ','no boundary type is available.','W')
+          CALL USRMSG(' ','No boundary type is available.','W')
           GOTO 10
         ENDIF
         IF(IDRW1.NE.10)THEN
@@ -584,7 +584,7 @@ C Define a boundary surface.
      &      IER,nbhelp)
           NUM = iCountWords(VALUES)
           IF(NUM.NE.5)THEN
-            CALL USRMSG(' ','five integers should be entered.','W')
+            CALL USRMSG(' ','Five integers should be entered.','W')
             GOTO 10
           ENDIF
           K=0
@@ -1770,7 +1770,7 @@ C If viewpoint or bounds different then initialise viewing parameters.
           YON=1300.0
         ELSE
           CALL USRMSG(' ',
-     &     ' The eye position and viewed position are too close!','W')
+     &     ' The eye position and viewed position are too close.','W')
           RETURN
         ENDIF
         CALL LENS(IER)

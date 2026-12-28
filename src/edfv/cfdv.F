@@ -633,8 +633,8 @@ C Then in mocfd.F we go into local version of MAKS3DF.
             call pauses(2)
           endif
         else
-          call usrmsg('CFD performance data file not defined!',
-     &      'aborting.','W')
+          call usrmsg('CFD performance data file not defined.',
+     &      'Aborting.','W')
         endif
       ELSE
         INPOK=.FALSE.
@@ -952,7 +952,7 @@ C Read cells: get current index for K & J.
       goto 42
 
 C Errors for loutstr reads.
- 1002 write(outs,'(3a)') 'readcfd3dascii: conversion error in...',
+ 1002 write(outs,'(3a)') 'READCFD3DASCII: conversion error in...',
      &  LOUTSTR(1:50),'...'
       
       end

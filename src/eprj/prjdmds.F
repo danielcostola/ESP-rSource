@@ -380,7 +380,7 @@ C Set same as previous values (where possible) i.e.
 C   Saturday = Weekday or Sunday   = Saturday
 C   Weekday cannot be set by this method.
         IF(IWSS.EQ.1)THEN
-          call edisp(iuout,' Weekdays cannot be set by this method !')
+          call edisp(iuout,' Weekdays cannot be set by this method.')
         ELSEIF(IWSS.gt.1.and.IWSS.le.nbdaytype)THEN
           NBCAS(iwss)=NBCAS(iwss-1)
           IF(NBCAS(iwss).gt.0)then
@@ -428,7 +428,7 @@ C If older version check with user about upgrade.
           helptopic='demand_older_file'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL easkok(
-     &      'Older file format detected!',
+     &      'Older file format detected.',
      &      'Save changes with current format?',OK,nbhelp)
           if(ok) idmdver=1
         endif
@@ -438,7 +438,7 @@ C and save the system configuration file.
         if(cfgok)then
    11     CALL EMKBDMD(IUO,bdmds,IER)
           IF(IER.LT.0)THEN
-            CALL EASKOK('Problem saving data!','Retry?',OK,nbhelp)
+            CALL EASKOK('Problem saving data.','Retry?',OK,nbhelp)
             IF(OK)THEN
               GOTO 11
             ELSE
@@ -446,7 +446,7 @@ C and save the system configuration file.
               RETURN
             ENDIF
           endif
-          call edisp(IUOUT,' updating model configuration...')
+          call edisp(IUOUT,' Updating model configuration...')
           CALL EMKCFG('-',IER)
         else
           call usrmsg('Cannot save model configuration that was ',
@@ -770,7 +770,7 @@ C Depending on type set relevant included in the IPV idmdinc value.
         X(5)=BERADC(I)+BECONC(I)
         IF(X(5).LT..98.OR.X(5).GT.1.02)THEN
           call usrmsg(' Sum of radiant and convective',
-     &                      ' fractions not close to 1.0! ','W')
+     &                      ' fractions not close to 1.0. ','W')
           goto 100
         endif
 
@@ -1245,8 +1245,8 @@ C Write out the type labels and associated areas.
       CALL ERPFREE(IUO,ISTAT)
       RETURN
 
- 1    call usrmsg(' Project demands file transfer error !',
-     &            ' returning to menu...','W')
+ 1    call usrmsg(' Project demands file transfer error.',
+     &            ' Returning to menu...','W')
       RETURN
 
 C Error messages.
@@ -1450,7 +1450,7 @@ C logical problem set to true if daytype might not be sorted.
       character calename*32,calentag*12,calendayname*32
 
       if(idmdver.eq.0)then
-        call edisp(iuout,'older format dispersed demands file detected')
+        call edisp(iuout,'Older format dispersed demands file detected')
         problem = .true.
         return
       endif

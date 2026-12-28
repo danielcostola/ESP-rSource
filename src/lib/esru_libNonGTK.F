@@ -845,7 +845,7 @@ C wishes to use prior/existing string.
             endif
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -915,7 +915,7 @@ C wishes to use prior/existing file name.
             write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1075,7 +1075,7 @@ C wishes to use prior/existing string.
             call usrmsg('  ','  ','-')
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1147,7 +1147,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1606,7 +1606,7 @@ C wishes to use prior/existing string.
             CMDACT=.FALSE.
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1671,7 +1671,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1804,7 +1804,7 @@ C wishes to use prior/existing string.
             CNCLACT=.FALSE.
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1862,7 +1862,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2024,7 +2024,7 @@ C wishes to use prior/existing string.
             ICACT=0
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2094,7 +2094,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2686,7 +2686,7 @@ C Querry yes or no.
         ELSEIF(DEFLT.and.(ANS(1:1).EQ.'D'.OR.ANS(1:1).EQ.'d'))THEN
           OK=DOK
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2802,7 +2802,7 @@ C Querry yes or no.
         ELSEIF(ANS(1:1).EQ.'N'.OR.ANS(1:1).EQ.'n')THEN
           OK=.FALSE.
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2987,11 +2987,11 @@ C of help supplied and then provide the prompt again.
            CALL PHELPD('multi-choice dialog',newnbhelp,'-',0,0,IER)
            GOTO 21
         elseif(ANS(1:2).eq.'  ')then
-          call usrmsg('The current answer is blank!',
+          call usrmsg('The current answer is blank.',
      &                'Please re-enter.','W')
           goto 21
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3457,15 +3457,15 @@ C other key is reported and the menu is shown again.
         GOTO 10
       ENDIF
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing prompt.')
+        call edisp(IUOUT,'EMENU: permission error composing prompt.')
       else
-        call edisp(IUOUT,'emenu: error composing prompt.')
+        call edisp(IUOUT,'EMENU: error composing prompt.')
       endif
       return
    2  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing item.')
+        call edisp(IUOUT,'EMENU: permission error composing item.')
       else
-        call edisp(IUOUT,'emenu: error composing item.')
+        call edisp(IUOUT,'EMENU: error composing item.')
       endif
       return
       
@@ -3744,7 +3744,7 @@ C Single line prompt.
           WRITE(outs,'(A)',iostat=ios,err=1)MSG1(1:LN1)
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -3788,7 +3788,7 @@ C Place in text window since about to exit from program.
           WRITE(iuout,202,iostat=ios,err=1)MSG1(1:LN1)
           WRITE(iuout,'(A)',iostat=ios,err=1)MSG2(1:LN2)
         ELSE
-          CALL msgbox(' ',' Incorrect syntax in USRMSG!')
+          CALL msgbox(' ',' Incorrect syntax in USRMSG.')
           call pauses(1)
         ENDIF
 
@@ -3804,9 +3804,9 @@ C Place in text window since about to exit from program.
       ENDIF
 
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'USRMSG: permission error composing prompt!')
+        call edisp(IUOUT,'USRMSG: permission error composing prompt.')
       else
-        call edisp(IUOUT,'USRMSG: error composing prompt!')
+        call edisp(IUOUT,'USRMSG: error composing prompt.')
       endif
       return
       END
@@ -3882,7 +3882,7 @@ C Single line prompt.
           endif
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -4034,15 +4034,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! If DOS, return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4129,15 +4129,15 @@ c.......write console output (ITRU=6) to file
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: permission error writing blank/null!'
+          write(6,*) 'EDISPXTR: permission error writing blank/null.'
         else
-          write(6,*) 'edispxtr: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: error writing blank/null!'
+          write(6,*) 'EDISPXTR: error writing blank/null.'
         else
-          write(6,*) 'edispxtr: error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4226,15 +4226,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4768,7 +4768,7 @@ C that C code does not destroy it.
         WRITE(dh(i),'(A)',iostat=ios,err=1)h(I)(1:last)
    50 CONTINUE
       RETURN
-   1  write(outs,*) 'dupphelp: error copying help line. '
+   1  write(outs,*) 'DUPPHELP: error copying help line. '
       call edisp(iuout,outs)
       return
       END
@@ -5318,7 +5318,7 @@ C Test with groups as well via local version of ASKMULTIZON.
           MODLEN=.TRUE.
           MODIFYVIEW=.TRUE.
         ELSE
-          CALL USRMSG(' ','Model not yet defined!','W')
+          CALL USRMSG(' ','Model not yet defined.','W')
           call greymenuoff
           RETURN
         ENDIF
@@ -5372,7 +5372,7 @@ C Get file name.
         CALL EMKVIEW(IUO,CFGOK,IER)
         IF(IER.NE.0)THEN
           CALL USRMSG(' ',
-     &          'Problem creating model file!','W')
+     &          'Problem creating model file.','W')
           goto 92
         ENDIF
         h(1)='Be sure to tidy up any *.vew files that might'

@@ -457,7 +457,7 @@ C If not OK, or if not network data available, or if there is a
 C missmatch in the problem file and resuults file go back to menu.
       ELSEIF(INO.EQ.4)THEN
         IF(MMOD.LT.0.AND.MMOD.NE.-6)THEN
-          CALL USRMSG(' ','You must be in a graphic mode!','W')
+          CALL USRMSG(' ','You must be in a graphic mode.','W')
           GOTO 10
         ENDIF
         CALL MFLOAD(IFPRB,IER)
@@ -728,14 +728,14 @@ C Indicate start of simulation and show main calculation parameters
       RETURN
 
 C SUnrecoverable error.
-  100 STOP 'MFSETU: unresolvable error!'
+  100 STOP 'MFSETU: unresolvable error.'
 
 C Database read error.
-  999 CALL edisp(iuout,'MFSETU: pressure db read error!')
+  999 CALL edisp(iuout,'MFSETU: pressure db read error.')
       goto 100
 
 C Rewind error.
-  998 CALL edisp(iuout,'MFSETU: unable to rewind results file!')
+  998 CALL edisp(iuout,'MFSETU: unable to rewind results file.')
       goto 100
 
       END

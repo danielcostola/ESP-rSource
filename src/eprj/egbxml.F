@@ -736,7 +736,7 @@ C Use gversion 1.1.
       endif
       call geowrite(IFIL+2,LGEOM(ICOMP),ICOMP,iuout,3,IER)
       IF(IER.EQ.1)THEN
-        call usrmsg('Problem creating geometry file.','giving up','W')
+        call usrmsg('Problem creating geometry file.','Giving up','W')
         return
       ENDIF
 

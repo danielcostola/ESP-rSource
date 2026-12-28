@@ -335,7 +335,7 @@ C If a model has been loaded and there are possible changes ask
 C for confirmation.
         if(cfgok.and.moddb)then
           CALL EASKOK(
-     &      'Possible change in file names detected!',
+     &      'Possible change in file names detected.',
      &      'Update model to match?',OK,nbhelp)
           if(.NOT.OK)return
           CALL EMKCFG('-',IER)
@@ -392,14 +392,14 @@ C Material properties db.
           if(moddb)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file details may have changed!')
+     &      'The file details may have changed.')
             call edisp(iuout,
      &      'Perhaps use the `save model` option to record this.')
           endif
           if(modcon)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file name or details have changed!')
+     &      'The file name or details have changed.')
             call edisp(iuout,
      &      'Suggest updating zone files when the option is offered.')            
           endif
@@ -412,7 +412,7 @@ C Optical properties db.
           if(moddb)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file name or details have changed!')
+     &      'The file name or details have changed.')
             call edisp(iuout,
      &      'Perhaps use the `save model` option to record this.')
           endif
@@ -425,7 +425,7 @@ C Constructions db.
           if(modcon)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file name or details have changed!')
+     &      'The file name or details have changed.')
             call edisp(iuout,
      &      'Suggest updating zone files when the option is offered.') 
           endif
@@ -442,7 +442,7 @@ C Event profiles db.
           if(moddb)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file name or details have changed!')
+     &      'The file name or details have changed.')
             call edisp(iuout,
      &      'Perhaps use the `save model` option to record this.')
           endif
@@ -459,7 +459,7 @@ C Plant components db.
           if(moddb)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'The file name or details have changed!')
+     &      'The file name or details have changed.')
             call edisp(iuout,
      &      'Perhaps use the `save model` option to record this.')
           endif
@@ -721,7 +721,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs248,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found.'
         call edisp(iuout,' ')
         call edisp248(iuout,outs248,100)
         MLDBOK=.FALSE.
@@ -732,7 +732,7 @@ C Open Ooptical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it.','W')
         OPTKOK=.FALSE.
       else
         OPTKOK=.TRUE.
@@ -744,7 +744,7 @@ C a blank string to erprcdb).
       CALL ERPRCDB(t144,0,3,IER)
       if(ier.ne.0)then
         call usrmsg('Pressure Coefficients db not found',
-     &              'or there was a problem reading it!','W')
+     &              'or there was a problem reading it.','W')
       endif
 
       return
@@ -1102,7 +1102,7 @@ C Now scan the scratch file into material arrays.
         call rlegacymat(IAF,LLTMPFL,ier)
         if(ier.ne.0)then
           call usrmsg('The initial materials data could not',
-     &                'be scanned into memory!','W')
+     &                'be scanned into memory.','W')
         else
           call usrmsg('An initial set of material categories has been',
      &                'setup and you can modify as required.','-')
@@ -3011,7 +3011,7 @@ C Scan ASCII file (with full path) to fill common blocks.
      &    LPRFDB(1:lnblnk(LPRFDB))  ! prepend db folder path
       endif
       CALL ERPFREE(IPRODB,ISTAT)
-      CALL USRMSG('opened profiles db...',' ','-')
+      CALL USRMSG('Opened profiles db...',' ','-')
       ier=0   ! reset ier before TRIPROCOM call
       call TRIPROCOM(IPRODB,lltmp,IER)
       if(ier.ne.0)then
@@ -3021,7 +3021,7 @@ C Scan ASCII file (with full path) to fill common blocks.
         goto 60
       else
         CALL ERPFREE(IPRODB,ISTAT)
-        CALL USRMSG('opened profiles db...ok',' ','-')
+        CALL USRMSG('Opened profiles db...ok',' ','-')
 
 C Call casfmk for the editing/browsing interface.
         call casfmk(ier)
@@ -3306,7 +3306,7 @@ C << alternative to IPR needed >>
         moddb=.true.
         CALL EMKAMLD2(iuout,IER)
         IF(IER.NE.0)THEN
-          CALL USRMSG(' ',' Unable to create file!','W')
+          CALL USRMSG(' ',' Unable to create file.','W')
           RETURN
         ENDIF
         ISEL=1
@@ -4140,7 +4140,7 @@ C otherwise edit the contents.
       ier=0
       CALL EROPTDB(0,ITRU,SOPT,GDESCR,IER)
       if(ier.ne.0)then
-        call usrmsg('Problem encountered with Optical Properties db!',
+        call usrmsg('Problem encountered with Optical Properties db.',
      &              'Please check ddb location and content.','W')
         OPTKOK=.FALSE.
         LOPTDB=lprev
@@ -4478,7 +4478,7 @@ C enter editing facilitiy.
       t144='  '
       CALL ERPRCDB(t144,0,3,IER)
       if(ier.ne.0)then
-        call usrmsg('Problem encountered with pressure coef db!',
+        call usrmsg('Problem encountered with pressure coef db.',
      &              'Please check ddb location and content.','W')
         GOTO 60
       else
@@ -4707,7 +4707,7 @@ C Cast back to LCLIM.
               write(LCLIM,'(a)') llclmdb(1:llt)
               write(longtfile,'(a)') llclmdb(1:llt)
             elseif(longtfile.eq.'UNKNOWN'.or.longtfile(1:2).eq.'  ')then
-              call usrmsg('Nothing selected from the list!',' ','W')
+              call usrmsg('Nothing selected from the list.',' ','W')
               goto 552
             else
 
@@ -5139,7 +5139,7 @@ C Check if weather site and model site differ greatly.
         call edisp(iuout,' ')
         call edisp(iuout,
      &    'Advisory: The project site and weather data correspond')
-        call edisp(iuout,'to different locations!')
+        call edisp(iuout,'to different locations.')
       ENDIF
 
 C Update year (ignore an unset or invalid weather file year).
@@ -5262,7 +5262,7 @@ C checks its site data against the model.
         endif
         goto 43   ! check if site location or year has changed
       else
-         call usrmsg('Problem encountered with weather fil!',
+         call usrmsg('Problem encountered with weather fil.',
      &               'Please check location and content.','W')
          goto 552
       endif
@@ -6239,7 +6239,7 @@ C Standard dos copy logic.
           message='getting materials file from '
           call dblongdoscopy(sourcefile,lcopy,message,doit,ier)
         endif
-        call usrmsg('copying file via',doit,'-')
+        call usrmsg('Copying file via',doit,'-')
         call runit(doit,'-')
 
 C Depending on whether Unix or DOS based setup explicit path

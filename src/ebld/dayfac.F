@@ -141,7 +141,7 @@ C of total windows in zone with nt. Exclude skylights.
             IF(close.AND.(ITMCFL(ICOMP,J).GT.0))THEN
               IF (NVER(J).NE.4)THEN
                 WRITE(ITU,811) zname(icomp),J
-  811           format('Zone ',A,' TMC surf ',I3,' not 4 vertexes!')
+  811           format('Zone ',A,' TMC surf ',I3,' not 4 vertexes.')
 
 C This would be a good place to calculate an alternative bounding box
 C for use in width/height calculations.
@@ -180,7 +180,7 @@ C and high WIDTH, HIGH:
                 ENDIF
               ELSE
                 WRITE(ITU,812) zname(icomp),J
-  812           format('Zone ',A,'TMC',I3,' may not be rectangular!')
+  812           format('Zone ',A,'TMC',I3,' may not be rectangular.')
               ENDIF 
 
               XX1=XPL(1)

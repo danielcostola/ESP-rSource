@@ -391,38 +391,38 @@ C Close contaminant file.
       RETURN
 
 C Error Messages.
- 1009 CALL USRMSG(' error reading contaminant file',' ','W')
+ 1009 CALL USRMSG(' Error reading contaminant file',' ','W')
       ier=1
       RETURN
 c 1011 CALL USRMSG('The flow network file on which the contaminant',
 c     &  'model is based has been changed/derefernced','W')
 c      ier=1
 c      RETURN
- 1012 CALL USRMSG(' problem reading no. of contaminants',' ','W')
+ 1012 CALL USRMSG(' Problem reading no. of contaminants',' ','W')
       ier=1
       RETURN
- 1013 CALL USRMSG(' no contaminants defined',' ','W')
+ 1013 CALL USRMSG(' No contaminants defined',' ','W')
       ier=1
       RETURN
- 1014 CALL USRMSG(' problem reading ambient concentrations',' ','W')
+ 1014 CALL USRMSG(' Problem reading ambient concentrations',' ','W')
       ier=1
       RETURN
- 1015 CALL USRMSG(' problem reading chemical rate constants',' ','W')
+ 1015 CALL USRMSG(' Problem reading chemical rate constants',' ','W')
       ier=1
       RETURN
- 1016 CALL USRMSG(' problem reading node based information',' ','W')
+ 1016 CALL USRMSG(' Problem reading node based information',' ','W')
       ier=1
       RETURN
- 1017 CALL USRMSG(' prob reading source sink suppl data items',' ','W')
+ 1017 CALL USRMSG(' Prob reading source sink suppl data items',' ','W')
       ier=1
       RETURN
- 1019 CALL USRMSG(' problem reading filter efficiencies',' ','W')
+ 1019 CALL USRMSG(' Problem reading filter efficiencies',' ','W')
       ier=1
       RETURN
- 1020 CALL USRMSG(' problem reading source/sink models',' ','W')
+ 1020 CALL USRMSG(' Problem reading source/sink models',' ','W')
       ier=1
       RETURN
- 1021 CALL USRMSG(' problem reading source/sink - node links',' ','W')
+ 1021 CALL USRMSG(' Problem reading source/sink - node links',' ','W')
       ier=1
       RETURN
       END

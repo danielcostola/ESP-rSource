@@ -162,7 +162,7 @@ C Allow a node to be added deleted or copied.
               IS=-1
               GOTO 92  ! instead of 3?
             ELSE
-              call usrmsg(' ','Node list full!','W') 
+              call usrmsg(' ','Node list full.','W') 
               IS=0
               GOTO 3
             ENDIF
@@ -352,7 +352,7 @@ C Add a component
                IS=-1
                GOTO 3              
              ELSE
-               call usrmsg(' ','Component list full!','W') 
+               call usrmsg(' ','Component list full.','W') 
                IS=0
                GOTO 3
              ENDIF
@@ -549,7 +549,7 @@ C Allow a connection to be added deleted or copied.
               IVERT=-1
               GOTO 3
             ELSE
-              call usrmsg(' ','Connection list full!','W') 
+              call usrmsg(' ','Connection list full.','W') 
               IVERT=-1
               GOTO 3
             ENDIF

@@ -1842,7 +1842,7 @@ C Or solve {SSV} from matrix equation {ACOEFS} {SSV} = {RHS}
       ELSEIF(IPMSLV.EQ.3) THEN
          CALL JSOLVS(ACOEFS,NPNOD,MPNODE,SSV,RHS)
       else
-         STOP ' MZPMSV: unresolvable error !'
+         STOP ' MZPMSV: unresolvable error.'
       END IF
 
 C Relocate matrix solution vector results in CSVF arrays
@@ -2111,7 +2111,7 @@ C NB LUDCMS is the single precision version of LUDCMP
       PARAMETER (NMAX=100)
       DIMENSION VV(NMAX)
 
-      IF(N.GT.NMAX) STOP ' LUDCMS: local array VV too small !'
+      IF(N.GT.NMAX) STOP ' LUDCMS: local array VV too small.'
 
       D=1.0
 
@@ -2121,7 +2121,7 @@ C Loop over rows to get implicit scaling information
         DO J=1,N
           IF(ABS(A(I,J)).GT.AAMAX) AAMAX=ABS(A(I,J))
         ENDDO
-        IF(AAMAX.EQ.0.0) STOP ' LUDCMS: Singular matrix !'
+        IF(AAMAX.EQ.0.0) STOP ' LUDCMS: Singular matrix.'
         VV(I)=1.0/AAMAX
    12 CONTINUE
 
@@ -2323,7 +2323,7 @@ C a zero. Skip to next row if zero.
 
 C First check for zero diagonals.
                if(abs(a(iptrd(k))).lt.small) then
-                  write(*,*)'cmaslv:Forward reduction phase.'
+                  write(*,*)'CMASLV:Forward reduction phase.'
                   write(*,*)'       Fatal error :Zero diagonal in row',i
                   stop
                endif
@@ -2367,7 +2367,7 @@ C b is also the solution vector.
 C Check for zero diagonals which could have resulted
 C from the forward reduction phase.
         if(abs(a(iptrd(i))).lt.small) then
-          write(*,*)'cmaslv: Backsubstitution phase.'
+          write(*,*)'CMASLV: Backsubstitution phase.'
           write(*,*)'        Fatal error :Zero diagonal in row',i
           stop
         endif

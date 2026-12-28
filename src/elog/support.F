@@ -1264,7 +1264,7 @@ C File should exist, print message if IEXIST=1 and not found.
 
 C File should not exist, error=-300 if found.
         IF(XST)THEN
-          CALL LUSRMSG(longtfile,'already exists (and should not)!',
+          CALL LUSRMSG(longtfile,'already exists (and should not).',
      &      'W')
           IER=-300
           RETURN
@@ -1355,7 +1355,7 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN)
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to free error channel! ','W')
+        CALL USRMSG(' ',' Unable to free error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1372,7 +1372,7 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN,STATUS='DELETE')
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to delete error channel! ','W')
+        CALL USRMSG(' ',' Unable to delete error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1522,9 +1522,9 @@ C and change all \ to /.
             endif
  10       continue
           write(outs,*)
-     &      'addpath: warning found windows path changing to unix.'
+     &      'ADDPATH: warning found windows path changing to unix.'
           call edisp(iuout,outs)
-          write(outs,*) 'addpath: ',sfile
+          write(outs,*) 'ADDPATH: ',sfile
           call edisp(iuout,outs)
         endif
       else
@@ -1552,11 +1552,11 @@ C Limit feedback text length to fit within outs text buffer.
           write (tfile,'(2a)') 'C:',sfile(5:LNS)
           sfile=tfile
           write(outs,*)
-     &      'addpath: warning found unix path changing to windows.'
+     &      'ADDPATH: warning found unix path changing to windows.'
           call edisp(iuout,outs)
           LNS=lnblnk(sfile)
           if(LNS.gt.112) LNS=112
-          write(outs,*) 'addpath: ',sfile(1:LNS)
+          write(outs,*) 'ADDPATH: ',sfile(1:LNS)
           call edisp(iuout,outs)
         endif
         
@@ -1571,10 +1571,10 @@ C Limit feedback text length to fit within outs text buffer.
       endif
       return
    1  if(IOS.eq.2)then
-        call lusrmsg('addpath: permission error writing file name',
+        call lusrmsg('ADDPATH: permission error writing file name',
      &    tfile,'W')
       else
-        call lusrmsg('addpath: error writing file name',tfile,'W')
+        call lusrmsg('ADDPATH: error writing file name',tfile,'W')
       endif
       return
       end
@@ -1619,10 +1619,10 @@ C Unix date function. If date_str blank assign a timestamp.
 
 C If an error detected assign a timestamp.
    1  if(IOS.eq.2)then
-        call edisp(iuout,'dstamp: permission error getting time.')
+        call edisp(iuout,'DSTAMP: permission error getting time.')
         date_str='Mon Feb 11 16:42:00 2013'
       else
-        call edisp(iuout,'dstamp: error getting time, using fixed date')
+        call edisp(iuout,'DSTAMP: error getting time, using fixed date')
         date_str='Mon Feb 11 16:42:00 2013'
       endif
       return
@@ -2190,24 +2190,24 @@ C        endif
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null '
+          write(6,*) 'EDISP: permission error writing blank/null '
         else
-          write(6,*) 'edisp: permission error writing text: ',MSG
+          write(6,*) 'EDISP: permission error writing text: ',MSG
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null '
+          write(6,*) 'EDISP: error writing blank/null '
         else
-          write(6,*) 'edisp: error writing text: ',MSG
+          write(6,*) 'EDISP: error writing text: ',MSG
         endif
       endif
       return
    2  call isunix(unixok)
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
-        write(6,*) 'edisp: permission error writing text: ',WWMSG
+        write(6,*) 'EDISP: permission error writing text: ',WWMSG
       else
-        write(6,*) 'edisp: error writing text: ',WWMSG
+        write(6,*) 'EDISP: error writing text: ',WWMSG
       endif
       return
       END
@@ -2440,7 +2440,7 @@ C Querry yes or no.
         ELSEIF(DEFLT.and.(ANS(1:1).EQ.'D'.OR.ANS(1:1).EQ.'d'))THEN
           OK=DOK
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2577,7 +2577,7 @@ C wishes to use prior/existing string.
             call usrmsg('  ','  ','-')
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2639,7 +2639,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2687,7 +2687,7 @@ C C code does not destroy it.
         WRITE(dh(i),'(A)',iostat=ios,err=1)h(I)(1:last)
    50 CONTINUE
       RETURN
-   1  write(outs,*) 'dupphelp: error copying help line. '
+   1  write(outs,*) 'DUPPHELP: error copying help line. '
       call edisp(iuout,outs)
       return
       END
@@ -2972,11 +2972,11 @@ C of help supplied and then provide the prompt again.
            CALL PHELPD('multi-choice dialog',newnbhelp,'-',0,0,IER)
            GOTO 21
         elseif(ANS(1:2).eq.'  ')then
-          call usrmsg('The current answer is blank!',
+          call usrmsg('The current answer is blank.',
      &                'Please re-enter.','W')
           goto 21
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3126,11 +3126,11 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpwithblank: permission error composing help.'
+     &    'HELPWITHBLANK: permission error composing help.'
         call edisp(iuout,outs)
         ier=2
       else
-        write(outs,*) 'helpwithblank: error composing help.'
+        write(outs,*) 'HELPWITHBLANK: error composing help.'
         call edisp(iuout,outs)
         ier=1
       endif

@@ -3180,7 +3180,7 @@ C.....problems if ESP-r data structures change.
          write (IUOUT,'(A,A)')
      &        '           ',
      &        ' is out of range (1-3). Check calling routine.'
-         stop ' H3K_Connect_Property: unresolvable error '
+         stop ' H3K_CONNECT_PROPERTY: unresolvable error '
       endif
 
       if ( ( iConnection .le. 0 ) .or.
@@ -3193,7 +3193,7 @@ C.....problems if ESP-r data structures change.
          write (IUOUT,'(A,A,i2,A)')
      &        '           ',
      &        ' is out of range (1-',npcon,'). Check calling routine.'
-         stop ' H3K_Connect_Property: unresolvable error '
+         stop ' H3K_CONNECT_PROPERTY: unresolvable error '
       endif
 
 
@@ -3227,7 +3227,7 @@ C........Check connection type for validity
             write (IUOUT,'(A,I2,A)')
      &           ' is out of range (1-4) for connection ',
      &           iConnection,'. Check calling routine.'
-            stop ' H3K_Connect_Property: unresolvable error'
+            stop ' H3K_CONNECT_PROPERTY: unresolvable error'
          endif
 
 
@@ -3893,7 +3893,7 @@ C Named constants & local variables
 C Store a new string
         iActive_index = iActive_index + 1
         if ( iActive_index .gt. iMaxH3KVars ) then
-          stop "H3K reports error! Too many variables"
+          stop "H3K reports error. Too many variables"
         endif
         iLength = lnblnk( cString )
 

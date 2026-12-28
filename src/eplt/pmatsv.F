@@ -368,10 +368,10 @@ c Disable plant time-step controller.
 
 C Inform user that simulation complete before returning.
       call usrmsg(' Simulation now complete.',
-     &            ' Remember to SAVE your results!','-')
+     &            ' Remember to SAVE your results.','-')
       return
 
- 1000 write(outs,'(A,I3)') 'mznuma: weather file error @ rec ',irec
+ 1000 write(outs,'(A,I3)') 'MZNUMA: weather file error @ rec ',irec
       call edisp(iuout,outs)
       CALL EPWAIT
       GOTO 16

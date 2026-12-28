@@ -363,7 +363,7 @@ C Each call to putcoords incremented nbdxfcoords so make up the edge.
         else
 
 C Other output formats cannot deal with 2D stuff.     
-          call edisp(iuout, ' skipping single LINE ')
+          call edisp(iuout, ' Skipping single LINE ')
         endif
       else        
         xnorm = thickx; ynorm = thicky; znorm = thickz

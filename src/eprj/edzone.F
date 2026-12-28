@@ -78,7 +78,7 @@ C << common block data that was set prior to the cancel instruction.
 C If browsing then user cannot create a new zone.
       if(browse)then
         call usrmsg('Cannot update model while in browse',
-     &    'mode, you must `own` the model!','W')
+     &    'mode, you must `own` the model.','W')
         return
       endif
  
@@ -426,7 +426,7 @@ C Save this to file before passing into the geometry editing facility.
 
         helptopic='zone_initial_write'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Problem creating geometry file!','Retry?',
+        CALL EASKOK('Problem creating geometry file.','Retry?',
      &              OK,nbhelp)
         IF(OK)GOTO 42
       ENDIF
@@ -579,7 +579,7 @@ C Existing ESP-r geometry file.
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
-          CALL EASKOK('Geometry file not found!','Retry?',
+          CALL EASKOK('Geometry file not found.','Retry?',
      &         OK,nbhelp)
           if(OK)then
             GOTO 293 ! as for choice again
@@ -800,7 +800,7 @@ C                write(6,*) ltmp
           IF(LTMP(1:2).EQ.'  ')GOTO 295
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
-            CALL EASKOK('Operations file not found!','Retry?',OK,nbhelp)
+            CALL EASKOK('Operations file not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 295
           endif
  296      LPROJ(IC)=LTMP
@@ -861,7 +861,7 @@ C                write(6,*) ltmp
           IF(LTMP(1:2).EQ.'  ')GOTO 297
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
-            CALL EASKOK('Constructions file not found!','Retry?',
+            CALL EASKOK('Constructions file not found.','Retry?',
      &        OK,nbhelp)
             IF(OK)GOTO 297
           endif
@@ -914,15 +914,15 @@ C Existing zip geom file.
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
-          CALL EASKOK('Zip file not found!','Retry?',OK,nbhelp)
+          CALL EASKOK('Zip file not found.','Retry?',OK,nbhelp)
           IF(OK)GOTO 396
         ENDIF
 
 C Scan zip file and update control and connections.
         CALL EZIPIN(IFIL+1,ltmp,IC,1,ITRC,iuout,IER)
         IF(IER.NE.0)THEN
-          CALL EASKOK('Problem reading CAD file!',
-     &               'retry?',OK,nbhelp)
+          CALL EASKOK('Problem reading CAD file.',
+     &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 396
         ENDIF
 
@@ -1166,7 +1166,7 @@ C DELZONE systematicly removes a thermal zone.
 
       if(browse)then
         call usrmsg('Cannot remove a zone while in browse ',
-     &              'mode, you must `own` the model! ','W')
+     &              'mode, you must `own` the model. ','W')
         return
       endif
       IW=IWHICH
@@ -1225,7 +1225,7 @@ C Found legacy text mass flow file.
             IAIRN = 1
           endif
           if(ier.ne.0)then
-            CALL USRMSG(' ','Problem in flow network!','F')
+            CALL USRMSG(' ','Problem in flow network.','F')
             OKM=.false.
           else
 
@@ -1887,7 +1887,7 @@ C Zone casual gain control data.
 
       if(browse)then
         call usrmsg('Cannot copy zone(s) while in browse ',
-     &              'mode, you must `own` the model! ','W')
+     &              'mode, you must `own` the model. ','W')
         return
       endif
       newgeo=.false.          ! assume older format geometry.
@@ -2252,7 +2252,7 @@ C Now it is ok to write out the copied zone.
         IF(IER.EQ.1)THEN
           helptopic='problem_writing_file'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem creating geometry file!','Retry?',
+          CALL EASKOK('Problem creating geometry file.','Retry?',
      &      OK,nbhelp)
           IF(OK)GOTO 42
         ENDIF
@@ -3283,7 +3283,7 @@ C set ier=3 and return to calling code.
           write(doit,'(5a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act update_silent'
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3304,7 +3304,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act update_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3330,7 +3330,7 @@ C on to child with an offset from prj start position.
      &         ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &         ' -zone ',ZN(1:lnz),' -act recalculate'
           endif
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
           call runit(doit,tmode)
           write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &      ' has been recalculated.'
@@ -3355,7 +3355,7 @@ C pass this on to child with an offset from prj start position.
      &       ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &       ' -zone ',ZN(1:lnz),' -act recalculate'
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3375,7 +3375,7 @@ C Interactive shading calculation for a new shading database.
      &      ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &      ' -zone ',ZN(1:lnblnk(ZN))
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3390,7 +3390,7 @@ C found.
           write(doit,'(6a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act asci2bin ',shdafile(1:lnblnk(shdafile))
-          call usrmsg('starting shading conversion via',doit,'-')
+          call usrmsg('Starting shading conversion via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3409,7 +3409,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act useupdate_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.

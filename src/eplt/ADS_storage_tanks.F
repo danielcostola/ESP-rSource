@@ -203,12 +203,12 @@ C-------------------------------------------------------------------------------
       DO J=1,NPCOMP
         IF( (NPCDAT(J,4).eq.81) .OR. (NPCDAT(J,4).eq.114) .OR.
      &      (NPCDAT(J,4).eq.82) )THEN
-          WRITE(IUOUT,*) ' ADS_tank_fuel_static_temp: the gas'
+          WRITE(IUOUT,*) ' ADS_TANK_FUEL_STATIC_TEMP: the gas'
           WRITE(IUOUT,*) ' water tank with 3 connections cannot'
           WRITE(IUOUT,*) ' be used concurrently with the electric'
           WRITE(IUOUT,*) ' tank (3 or 2 connections) or with the'
           WRITE(IUOUT,*) ' gas-fired tank with 2 connections.'
-          STOP ' ADS_tank_fuel_static_temp: unresolvable error'
+          STOP ' ADS_TANK_FUEL_STATIC_TEMP: unresolvable error'
         END IF
       END DO
 
@@ -237,7 +237,7 @@ C as specified in the .pln file. There should be a single control variable.
 C---------------------------------------------------------------------------------
       N_expect = 1
       IF(NCI(IPCOMP) .ne. N_expect) THEN
-        WRITE(ITU,*) ' ADS_tank_fuel_static_temp warning: ',
+        WRITE(ITU,*) ' ADS_TANK_FUEL_STATIC_TEMP warning: ',
      &               ' incorrect num of ctl variables specified.'
       ENDIF
 
@@ -270,9 +270,9 @@ C-----There should be no connections to node 3.
       END DO
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' ADS_tank_fuel_static_temp: incorrect'
+        WRITE(IUOUT,*) ' ADS_TANK_FUEL_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' number of connections for component ',IPCOMP
-        STOP ' ADS_tank_fuel_static_temp: unresolvable error'
+        STOP ' ADS_TANK_FUEL_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -295,9 +295,9 @@ C-------------------------------------------------------------------------------
       IF( ICONTP( ICONDX(IPCOMP,1,2) ) .ne. 20 ) mistake=.true.
       IF( ICONTP( ICONDX(IPCOMP,1,3) ) .ne. 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' ADS_tank_fuel_static_temp: incorrect'
+        WRITE(IUOUT,*) ' ADS_TANK_FUEL_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' connection type to node 1 for comp ',IPCOMP
-        STOP ' ADS_tank_fuel_static_temp: unresolvable error'
+        STOP ' ADS_TANK_FUEL_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -400,10 +400,10 @@ C-------------------------------------------------------------------------------
      &                         + tank_fuel_molefrac_C3H8
       CALL ECLOSE(tank_fuel_molefrac_total,1.0,0.001,CLOSE)
       IF(.not.CLOSE)THEN
-        WRITE(IUOUT,*) ' ADS_tank_fuel_static_temp:'
+        WRITE(IUOUT,*) ' ADS_TANK_FUEL_STATIC_TEMP:'
         WRITE(IUOUT,*) ' molar fractions of fuel'
         WRITE(IUOUT,*) ' do not sum to unity.'
-        STOP ' ADS_tank_fuel_static_temp: unresolvable error'
+        STOP ' ADS_TANK_FUEL_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -783,10 +783,10 @@ C               =-99 if no containment defined.
 C---------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' ADS_tank_fuel_coeff_gen: '
+          WRITE(IUOUT,*) ' ADS_TANK_FUEL_COEFF_GEN: '
           WRITE(IUOUT,*) ' the storage tank must be contained within '
           WRITE(IUOUT,*) ' a room.'
-          STOP ' ADS_tank_fuel_coeff_gen: unresolvable error'
+          STOP ' ADS_TANK_FUEL_COEFF_GEN: unresolvable error'
         ELSE
           Troom_present = PCNTMP(IPCOMP)
           Troom_future  = PCNTMF(IPCOMP)
@@ -1258,9 +1258,9 @@ C-------------------------------------------------------------------------------
      &              mdotCp_1c_future
         CALL ECLOSE(Rinv,0.,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' ADS_tank_fuel_coeff_gen: '
+          WRITE(IUOUT,*) ' ADS_TANK_FUEL_COEFF_GEN: '
           WRITE(IUOUT,*) ' impossible time constant. '
-          STOP ' ADS_tank_fuel_coeff_gen: unresolvable error'
+          STOP ' ADS_TANK_FUEL_COEFF_GEN: unresolvable error'
         END IF
         TC(IPCOMP) = tank_mass*tank_Cp / Rinv
 
@@ -1295,7 +1295,7 @@ C-------General case: implicit/explicit with calculated weighting.
         ELSE IF( IMPEXP .eq. 3 ) THEN
           IF( TIMSEC.gt.0.63*TC(IPCOMP) ) THEN
             alpha = 1.
-            WRITE(IUOUT,*) ' ADS_tank_fuel_coeff_gen: '
+            WRITE(IUOUT,*) ' ADS_TANK_FUEL_COEFF_GEN: '
             WRITE(IUOUT,*) ' The time constant of the tank is too '
             WRITE(IUOUT,*) ' small compared to the current simulation '
             WRITE(IUOUT,*) ' time step.'
@@ -1733,12 +1733,12 @@ C-------------------------------------------------------------------------------
       DO I=1,NPCOMP
         IF( (NPCDAT(I,4) .eq. 81) .OR. (NPCDAT(I,4) .eq. 111) .OR.
      &      (NPCDAT(I,4) .eq. 82) )THEN
-          WRITE(IUOUT,*) ' ADS_tank_elec_static_temp: the elec'
+          WRITE(IUOUT,*) ' ADS_TANK_ELEC_STATIC_TEMP: the elec'
           WRITE(IUOUT,*) ' water tank with 3 connections cannot'
           WRITE(IUOUT,*) ' be used concurrently with the gas-fired'
           WRITE(IUOUT,*) ' tank (3 or 2 connections) or with the'
           WRITE(IUOUT,*) ' elec water tank with 2 connections.'
-          STOP ' ADS_tank_elec_static_temp: unresolvable error'
+          STOP ' ADS_TANK_ELEC_STATIC_TEMP: unresolvable error'
         END IF
       END DO
 
@@ -1766,7 +1766,7 @@ C as specified in the .pln file. There should be a single control variable.
 C---------------------------------------------------------------------------------
       N_expect = 1
       IF(NCI(IPCOMP) .ne. N_expect) THEN
-        WRITE(ITU,*) ' ADS_tank_elec_static_temp warning: ',
+        WRITE(ITU,*) ' ADS_TANK_ELEC_STATIC_TEMP warning: ',
      &               ' incorrect num of ctl variables specified.'
       ENDIF
 
@@ -1792,9 +1792,9 @@ C-----There should be three connections to node 1.
       END DO
 C-----Write error message if the number of connections to the node is incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' ADS_tank_elec_static_temp: incorrect'
+        WRITE(IUOUT,*) ' ADS_TANK_ELEC_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' number of connections for component ',IPCOMP
-        STOP ' ADS_tank_elec_static_temp: unresolvable error'
+        STOP ' ADS_TANK_ELEC_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -1817,9 +1817,9 @@ C-------------------------------------------------------------------------------
       IF( ICONTP( ICONDX(IPCOMP,1,2) ) .ne. 20 ) mistake=.true.
       IF( ICONTP( ICONDX(IPCOMP,1,3) ) .ne. 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' ADS_tank_elec_static_temp: incorrect'
+        WRITE(IUOUT,*) ' ADS_TANK_ELEC_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' connection type to node 1 for comp ',IPCOMP
-        STOP ' ADS_tank_elec_static_temp: unresolvable error'
+        STOP ' ADS_TANK_ELEC_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -2206,7 +2206,7 @@ C               =-99 if no containment defined.
 C---------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' ADS_tank_elec_coeff_gen: '
+          WRITE(IUOUT,*) ' ADS_TANK_ELEC_COEFF_GEN: '
           WRITE(IUOUT,*) ' the storage tank must be contained within '
           WRITE(IUOUT,*) ' a room.'
           STOP ' ADS_tank_tank_coeff_gen: unresolvable error'
@@ -2424,9 +2424,9 @@ C-------------------------------------------------------------------------------
      &         mdotCp_1c_future
         CALL ECLOSE(Rinv,0.,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' ADS_tank_elec_coeff_gen: '
+          WRITE(IUOUT,*) ' ADS_TANK_ELEC_COEFF_GEN: '
           WRITE(IUOUT,*) ' impossible time constant. '
-          STOP ' ADS_tank_elec_coeff_gen: unresolvable error'
+          STOP ' ADS_TANK_ELEC_COEFF_GEN: unresolvable error'
         END IF
         TC(IPCOMP) = tank_mass*tank_Cp / Rinv
 
@@ -2644,7 +2644,7 @@ C
 C Check user specified number of controlled variables
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
-     &   WRITE(ITU,*) ' Press_WCH_pipe_static_temp warning: ',
+     &   WRITE(ITU,*) ' PRESS_WCH_PIPE_STATIC_TEMP warning: ',
      &                ' user specified wrong number',
      &                ' of controlled variables'
 C
@@ -2667,10 +2667,10 @@ C
       RETURN
 C
 C Error handling
-  990 WRITE(IUOUT,*) ' Press_WCH_pipe_static_temp: ',
+  990 WRITE(IUOUT,*) ' PRESS_WCH_PIPE_STATIC_TEMP: ',
      &               ' connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' water connection(s)'
-      STOP ' Press_WCH_pipe_static_temp: unresolvable error'
+      STOP ' PRESS_WCH_PIPE_STATIC_TEMP: unresolvable error'
 C
       END
 
@@ -2933,7 +2933,7 @@ C
 C Check user specified number of controlled variables
       NCITM=1
       IF(NCI(IPCOMP).NE.NCITM)
-     &   WRITE(ITU,*) ' Press_WCH_pump_static_temp warning: ',
+     &   WRITE(ITU,*) ' PRESS_WCH_PUMP_STATIC_TEMP warning: ',
      &                ' user specified wrong number',
      &                ' of controlled variables'
 C
@@ -3060,11 +3060,11 @@ C Trace output
 C Check control data for relevant balance type
       IF(ISTATS.EQ.2.AND.CDATA(IPCOMP,1).LT.0.) THEN
          CALL DAYCLK(IDYP,PTIMEF,IUOUT)
-         WRITE(outs,*) ' Press_WCH_pump_coeff_gen: invalid control',
+         WRITE(outs,*) ' PRESS_WCH_PUMP_COEFF_GEN: invalid control',
      &                 ' data for component ',
      &                  IPCOMP,' : ',CDATA(IPCOMP,1)
          call edisp(iuout,outs)
-         call edisp(iuout,' Press_WCH_pump_coeff_gen: error.')
+         call edisp(iuout,' PRESS_WCH_PUMP_COEFF_GEN: error.')
          close(ieout)
          CALL ERPFREE(ieout,ISTAT)
          call epwait

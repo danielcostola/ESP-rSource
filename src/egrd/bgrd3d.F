@@ -110,9 +110,9 @@ C Draw the appropriate graph.
       IF(.NOT.ZONOK.AND.((INO.GE.3.AND.INO.LE.6).OR.INO.EQ.13))THEN
 
 C Trap unacceptable options.
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.INO.GE.8.AND.INO.LE.11)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone and update the wireframe.
@@ -193,7 +193,7 @@ C Check if there are unacceptable 3D gridding directives.
           IF(IWRNG.GT.0)THEN
             helptopic='grd_3d_conduc_warn'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Warnings issued!','Continue?',OK,nbhelp)
+            CALL EASKOK('Warnings issued.','Continue?',OK,nbhelp)
             IF(OK)THEN
 
 C Define the intersection points for all types of lines in surfaces.

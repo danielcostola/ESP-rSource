@@ -129,9 +129,9 @@ C redraw the problem image based on parameters passed into subroutine.
       CALL EMENU('     Surface Gridding',ITEM,MITEM,INO)
 
       IF(.NOT.SRFOK.AND.INO.GE.6.AND.INO.LE.10)THEN
-        CALL USRMSG(' ',' the surface should be selected first.','W')
+        CALL USRMSG(' ',' The surface should be selected first.','W')
       ELSEIF(SRFOK.AND.INDXS(IS).NE.3.AND.INO.GE.6.AND.INO.LE.8)THEN
-        CALL USRMSG(' ',' the current surface is lumped..','W')
+        CALL USRMSG(' ',' The current surface is lumped..','W')
       ELSEIF(INO.EQ.5)THEN
 
 C Select the surface.
@@ -192,7 +192,7 @@ C Add horrizontal gridding line.
           IF(IER.NE.0)GOTO 10
           CALL HRZGRD(IS,XVALU,ZVALU)
         ELSE
-          CALL USRMSG(' ',' two coordinates are required.','W')
+          CALL USRMSG(' ',' Two coordinates are required.','W')
         ENDIF
       ELSEIF(INO.EQ.7)THEN
 
@@ -211,7 +211,7 @@ C  Add vertical gridding line.
           IF(IER.NE.0)GOTO 10
           CALL VRTGRD(IS,XVALU,ZVALU)
         ELSE
-          CALL USRMSG(' ',' two coordinates are required.','W')
+          CALL USRMSG(' ',' Two coordinates are required.','W')
         ENDIF
       ELSEIF(INO.EQ.8)THEN
 
@@ -225,10 +225,10 @@ C Draw the elevation view for the selected surface.
             CALL GRAAPH(IDRW1,IDRW2)
           ELSE
             CALL USRMSG(' ',
-     &          ' no additional gridding lines are available.','W')
+     &          ' No additional gridding lines are available.','W')
           ENDIF
         ELSE
-          CALL USRMSG(' ',' the current surface is lumped.','W')
+          CALL USRMSG(' ',' The current surface is lumped.','W')
         ENDIF
       ELSEIF(INO.EQ.9)THEN
 
@@ -699,7 +699,7 @@ C *********************************************************************
           IF(DZ1.LT.1.E-2.AND.DZ2.LT.1.E-2.AND.
      &      (XVALU-XMN).GT.1.E-4.AND.(XMX-XVALU).GT.1.E-4)THEN
             CALL USRMSG('Selected gridding line is',
-     &                  'very near to existing one !','W')
+     &                  'very near to existing one.','W')
             RETURN
           ENDIF
    10   CONTINUE
@@ -742,7 +742,7 @@ C *********************************************************************
           CALL ETPLOT(XMIN2,ZVALU,iupdown,isym)
         ENDIF
       ELSE
-        CALL USRMSG(' ','Selected point is not within the surface!','W')
+        CALL USRMSG(' ','Selected point is not within the surface.','W')
       ENDIF
       call forceflush()
 
@@ -783,7 +783,7 @@ C *********************************************************************
           IF(DX1.LT.1.E-2.AND.DX2.LT.1.E-2.AND.
      &      (ZVALU-ZMN).GT.1.E-4.AND.(ZMX-ZVALU).GT.1.E-4)THEN
             CALL USRMSG('Selected gridding line is',
-     &                  'very near to existing one !','W')
+     &                  'very near to existing one.','W')
             RETURN
           ENDIF
    10   CONTINUE
@@ -826,7 +826,7 @@ C *********************************************************************
           CALL ETPLOT(XVALU,ZMIN2,iupdown,isym)
         ENDIF
       ELSE
-        CALL USRMSG(' ','Selected point is not within the surface!','W')
+        CALL USRMSG(' ','Selected point is not within the surface.','W')
       ENDIF
       RETURN
       END
@@ -1001,7 +1001,7 @@ C Draw the appropriate graph.
       IF(.NOT.EDGOK.AND.INO.GE.7.AND.INO.LE.9)THEN
 
 C trap un-acceptable selections.
-        CALL USRMSG(' ',' the edge should be defined first.','W')
+        CALL USRMSG(' ',' The edge should be defined first.','W')
       ELSEIF(INO.EQ.6)THEN
 
 C Define the zone.
@@ -1071,13 +1071,13 @@ C Define edge gridding in the local z-direction.
           DZE(IEG,I)=DZX
           TDZ=TDZ+DZX
           IF((TDZ-THK3).GT.1.E-3)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is heigher than the actual length','W')
             GOTO 10
           ENDIF
    50   CONTINUE
         IF((THK3-TDZ).GT.1.E-3)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           GOTO 10
         ENDIF
@@ -1422,7 +1422,7 @@ C Define X - gridding.
      &    ' ',72,' ',' gridding intervals ',IER,nbhelp)
         NDX = iCountWords(DISCR)
         IF(NDX.GT.MZE)THEN
-          CALL USRMSG(' ',' maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ',' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -1434,13 +1434,13 @@ C Define X - gridding.
           DXE(IEG,I)=DXX
           TDX=TDX+DXX
           IF((TDX-THK1).GT.1.E-4)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is heigher than the actual length','W')
             GOTO 10
           ENDIF
    30   CONTINUE
         IF((THK1-TDX).GT.1.E-4)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           GOTO 10
         ENDIF
@@ -1465,7 +1465,7 @@ C Define Y - gridding.
         NDY = iCountWords(DISCR)
         IF(NDY.GT.MZE)THEN
           CALL USRMSG(' ',
-     &              ' maximum allowable divisions exceeded.','W')
+     &              ' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -1477,13 +1477,13 @@ C Define Y - gridding.
           DYE(IEG,I)=DYX
           TDY=TDY+DYX
           IF((TDY-THK2).GT.1.E-4)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is heigher than the actual length','W')
             GOTO 10
           ENDIF
    50   CONTINUE
         IF((THK2-TDY).GT.1.E-4)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           GOTO 10
         ENDIF
@@ -2100,7 +2100,7 @@ C Define edge gridding in the local z-direction.
         CALL USRMSG(' ',' ','-')
         NDZ = iCountWords(DISCR)
         IF(NDZ.GT.MZE)THEN
-          CALL USRMSG(' ',' maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ',' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -2112,14 +2112,14 @@ C Define edge gridding in the local z-direction.
           DZCV(ICR,I)=DZX
           TDZ=TDZ+DZX
           IF((TDZ-THK3).GT.1.E-4)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is greater than the actual length','W')
             CALL USRMSG(' ',' ','-')
             GOTO 10
           ENDIF
   120   CONTINUE
         IF((THK3-TDZ).GT.1.E-4)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           CALL USRMSG(' ',' ','-')
           GOTO 10
@@ -2464,7 +2464,7 @@ C Define X - gridding.
         CALL USRMSG(' ',' ','-')
         NDX = iCountWords(DISCR)
         IF(NDX.GT.MZE)THEN
-          CALL USRMSG(' ',' maximum allowable divisions exceeded.','W')
+          CALL USRMSG(' ',' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -2476,14 +2476,14 @@ C Define X - gridding.
           DXCV(ICR,I)=DXX
           TDX=TDX+DXX
           IF((TDX-THK1).GT.1.E-4)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is heigher than the actual length','W')
             CALL USRMSG(' ',' ','-')
             GOTO 10
           ENDIF
    30   CONTINUE
         IF((THK1-TDX).GT.1.E-4)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           CALL USRMSG(' ',' ','-')
           GOTO 10
@@ -2510,7 +2510,7 @@ C Define Y - gridding.
         NDY = iCountWords(DISCR)
         IF(NDY.GT.MZE)THEN
           CALL USRMSG(' ',
-     &              ' maximum allowable divisions exceeded.','W')
+     &              ' Maximum allowable divisions exceeded.','W')
           GOTO 10
         ENDIF
         K=0
@@ -2522,14 +2522,14 @@ C Define Y - gridding.
           DYCV(ICR,I)=DYX
           TDY=TDY+DYX
           IF((TDY-THK2).GT.1.E-4)THEN
-            CALL USRMSG('the summation of entered intervals',
+            CALL USRMSG('The summation of entered intervals',
      &                  'is heigher than the actual length','W')
             CALL USRMSG(' ',' ','-')
             GOTO 10
           ENDIF
    50   CONTINUE
         IF((THK2-TDY).GT.1.E-4)THEN
-          CALL USRMSG('the summation of entered intervals',
+          CALL USRMSG('The summation of entered intervals',
      &                'is less than the actual length','W')
           CALL USRMSG(' ',' ','-')
           GOTO 10

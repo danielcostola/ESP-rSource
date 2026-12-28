@@ -2527,7 +2527,7 @@ C Set local file name.
       ICOMP=ifocz
       ier=0
       if (LCGCINT(1:2).eq.'  ') then
-        write(outs,'(a)')'Error: casual gain control file undefined!'
+        write(outs,'(a)')'Error: casual gain control file undefined.'
         call edisp (iuout,outs)
         return
       endif
@@ -2629,7 +2629,7 @@ C Update sensor information from cgc file.
 C If daylight coefficients and cmdact=create and model exists then issue warning.
               if(aim(1:8).eq.'Day_coef'.and.
      &           cmdact(1:6).eq.'Create')then
-                call usrmsg('Model already exists!',
+                call usrmsg('Model already exists.',
      &                      'Using existing model.','W')
                 cmdact='Calculate'
               endif
@@ -2734,7 +2734,7 @@ C Set local file name.
       ICOMP=ifocz
       ier=0
       if (LCGCINT(1:2).eq.'  ') then
-        write(outs,'(a)')'Error: casual gain control file undefined!'
+        write(outs,'(a)')'Error: casual gain control file undefined.'
         call edisp (iuout,outs)
         return
       endif

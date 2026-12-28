@@ -808,7 +808,7 @@ C Increment input flag if no input data errors detected.
             endif
             helptopic='model_cfg_scan_warning'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            call easkmbox('Problem scanning model!',
+            call easkmbox('Problem scanning model.',
      &        'Options:','read again','use it','abort',
      &        ' ',' ',' ',' ',' ',IW,nbhelp)
             if(iw.eq.1)then
@@ -1018,7 +1018,7 @@ C Cast expanded weather file name back to LCLIM.
 
           helptopic='not_have_errors_clm'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem reading weather file!',
+          CALL EASKOK('Problem reading weather file.',
      &                'Retry',OK,nbhelp)
           IF(OK)THEN
             goto 20
@@ -1239,7 +1239,7 @@ C Error.
       else
         helptopic='not_have_errors_clm'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Problem with weather file!',
+        CALL EASKOK('Problem with weather file.',
      &       'Retry?',OK,nbhelp)
       endif
       IF(OK)THEN
@@ -1392,9 +1392,9 @@ C Errors.
       if(unixok)then
         if(IOS.eq.2)then
           write(6,'(a)')
-     &      'bps: permission error getting parameters.'
+     &      'BPS: permission error getting parameters.'
         else
-          write(6,'(a)')'bps: error extracting parameters.'
+          write(6,'(a)')'BPS: error extracting parameters.'
         endif
         return
       endif

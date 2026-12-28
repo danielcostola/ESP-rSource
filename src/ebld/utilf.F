@@ -302,7 +302,7 @@ C Trace output ?
       write(outs,7)ICOMP
     7 format(' Zone',I3,' convective regime file error.')
       call edisp(iuout,outs)
-      CALL edisp(iuout,' run being terminated.')
+      CALL edisp(iuout,' Run being terminated.')
       goto 8
  1001 CALL edisp(iuout,' Convective regime file read error.')
       goto 1000
@@ -740,7 +740,7 @@ c Transfer VEWF array to CFB.
           CFB(ICOMP,I,J)=VEWF(I,J)
           if(CFB(ICOMP,I,J).LT.0..OR.CFB(ICOMP,I,J).GT.1.)then
             write(outs,'(A,I3,A,I3,A)')
-     &    'View factor between surfaces ',I,' &',J,' out of range!'
+     &    'View factor between surfaces ',I,' &',J,' out of range.'
             call edisp(iuout,' ')
             call edisp(iuout,outs)
             goto  1000

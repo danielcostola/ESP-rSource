@@ -385,12 +385,12 @@ C Define the beginning and ending dates for the TDF display.
           CALL EASKPER('Display period:',igbdoy,igedoy,IFDAY,IER)
           if(igbdoy.lt.itdbdoy)then
             msgl2=' please re-enter start date...'
-            call usrmsg(' display period is before db starts',msgl2,'W')
+            call usrmsg(' Display period is before db starts',msgl2,'W')
             goto 48
           endif
           if(igedoy.gt.itdedoy)then
             msgl2=' please re-enter end date...'
-            call usrmsg(' display period is after db ends',msgl2,'W')
+            call usrmsg(' Display period is after db ends',msgl2,'W')
             goto 48
           endif
           changed = .true.

@@ -542,7 +542,7 @@ C says no then exit the loop.
 
 C List current.
         if (Nview(ICOMP).eq.0) then
-          write (outs,'(a)') 'No view definitions to list yet !'
+          write (outs,'(a)') 'No view definitions to list yet.'
           call edisp(iuout,outs)
         else
           write (outs,'(a)') 'Current view definitions:'
@@ -739,7 +739,7 @@ C initialise CFD - building domain transformation matrices.
           CALL INIT_CFDTRANS(IER)
           if (IER.ne.0) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Problem reading CFD axis vertices!')
+            call edisp(iuout,'Problem reading CFD axis vertices.')
           else
 C Find CFD point closest to MRT sensor.              
             CALL GRIDGEO
@@ -754,7 +754,7 @@ C Find CFD point closest to MRT sensor.
             CALL FDCFDPT(1,XC,YC,ZC,IIX,IIY,IIZ,IER)
             if (IER.ne.0) then
               call edisp(iuout,' ')
-              call edisp(iuout,'Problem finding CFD point!')
+              call edisp(iuout,'Problem finding CFD point.')
             endif
           endif
          
@@ -810,7 +810,7 @@ C Add XY, XZ and YZ planes intersecting at the room centre of gravity.
           CALL BNDOBJ(0,IER)
           if (IER.ne.0) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Problem calculating zone COG!')
+            call edisp(iuout,'Problem calculating zone COG.')
             goto 3
           endif
 
@@ -822,7 +822,7 @@ C initialise CFD - building domain transformation matrices.
           CALL INIT_CFDTRANS(IER)
           if (IER.ne.0) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Problem reading CFD axis vertices!')
+            call edisp(iuout,'Problem reading CFD axis vertices.')
             goto 3
           else
 C Find CFD plane closest to selected Z height.
@@ -1264,7 +1264,7 @@ C Create vector information.
  200  continue
 
       RETURN
- 1000 call edisp(iuout,'CFD results file read error!')
+ 1000 call edisp(iuout,'CFD results file read error.')
 
       call erpfree(iunit,istat)
       return
@@ -1386,7 +1386,7 @@ C Check that its a CFD results library.
       is_open=.true.
  925  RETURN
 
- 924  write(outs,'(a)')'OPCFD: problem opening CFD results library!'
+ 924  write(outs,'(a)')'OPCFD: problem opening CFD results library.'
       call edisp(iuout,outs)
       IER=1
       goto 925
@@ -2139,7 +2139,7 @@ C Set axis limits for the current plot.
               CALL EGETWR(values,K,YN,0.,0.,'-','Y min',IER)
               CALL EGETWR(values,K,YM,0.,0.,'-','Y max',IER)
               if (YN.gt.YM) then
-                call usrmsg('Maximum value less than minimum!',
+                call usrmsg('Maximum value less than minimum.',
      &                    'Respecify.','W')
                 goto 501
               endif
@@ -2165,7 +2165,7 @@ C Toggle time format and day separators for all other display formats.
           if(IHFLAG.GT.1)IHFLAG=0
           if(IHFLAG.eq.0)then
             call edisp(iuout,' ')
-            call edisp(iuout,'standard display time = 10h30 set ')
+            call edisp(iuout,'Standard display time = 10h30 set ')
           elseif(IHFLAG.eq.1)then
             call edisp(iuout,' ')
             call edisp(iuout,'3rd party graphing time=day fraction set')
@@ -2301,18 +2301,18 @@ C Toggle tabular listing label format.
           if(ILFLAG.GT.2)ILFLAG=0
           if(ILFLAG.eq.0)then
             call edisp(iuout,' ')
-            call edisp(iuout,'column labels on multi-lines ')
+            call edisp(iuout,'Column labels on multi-lines ')
           elseif(ILFLAG.eq.1)then
             call edisp(iuout,' ')
-            call edisp(iuout,'one line column labels (spreadsheets)')
+            call edisp(iuout,'One line column labels (spreadsheets)')
           elseif(ILFLAG.eq.2)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'column labels on one line & no # header lines in files')
+     &      'Column labels on one line & no # header lines in files')
           endif
           goto 1   ! jump back to the menu
         else
-          call edisp(iuout,'selected item 26?? ')
+          call edisp(iuout,'Selected item 26?? ')
         endif
 
       elseif(INO.EQ.24.and.(MENUTYPE.eq.3.or.MENUTYPE.eq.4))then
@@ -2320,7 +2320,7 @@ C Toggle tabular listing label format.
 C List out data to text feedback or to file or to graphics.
 
         if (NMFGET.lt.1) then
-          call usrmsg('No data to list/plot!',
+          call usrmsg('No data to list/plot.',
      &                'Choose a metric.','W')
           INO=-3
         else
@@ -2418,7 +2418,7 @@ C Find CFD grid cell closest to an MRT sensor.
             klayer=klayer-1
             if (IER.ne.0) then
               call edisp(iuout,' ')
-              call edisp(iuout,'Problem finding CFD point!')
+              call edisp(iuout,'Problem finding CFD point.')
             else
             endif
           endif
@@ -2439,7 +2439,7 @@ C Find CFD grid cell closest to room COG.
           CALL BNDOBJ(0,IER)
           if (IER.ne.0) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Problem calculating zone COG!')
+            call edisp(iuout,'Problem calculating zone COG.')
           endif
           CALL INIT_CFDTRANS(IER)
           if (IER.eq.0) then
@@ -2456,7 +2456,7 @@ C Decrement ?layers, because FDCFDPT includes wall grid points.
             klayer=klayer-1
             if (IER.ne.0) then
               call edisp(iuout,' ')
-              call edisp(iuout,'Problem finding CFD point!')
+              call edisp(iuout,'Problem finding CFD point.')
             endif
           endif
           IMFLIST(NMFLST,1)=ilayer
@@ -2762,7 +2762,7 @@ C Ambient RH.
 
       RETURN
 
- 1000 call edisp(iuout,'GOCFDGET: Cannot read CFD results libary!')
+ 1000 call edisp(iuout,'GOCFDGET: Cannot read CFD results libary.')
       call erpfree(iunit,istat)
       return
 

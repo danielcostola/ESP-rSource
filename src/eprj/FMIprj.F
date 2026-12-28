@@ -181,7 +181,7 @@ C Set up menu.
 C Exit, offering user chance to save modified data.
       if (IPICK.eq.NITEMS) then
         if ((.not.saved).and.(.not.none)) then
-          CALL EASKMBOX(' Modified data not saved!','Options:',
+          CALL EASKMBOX(' Modified data not saved.','Options:',
      &      'save and exit','exit without saving','cancel',
      &      ' ',' ',' ',' ',' ',itmp,0)
           if (itmp.eq.1) then
@@ -190,7 +190,7 @@ C Exit, offering user chance to save modified data.
               if (FMUFIL(IFMU)(1:7).eq.'UNKNOWN') then
                 if (.not.xst) then
                   write(outs,'(a,i1)')
-     &            ' Warning! Files not specified for FMU numbers: ',itmp
+     &            ' Warning. Files not specified for FMU numbers: ',itmp
                   xst=.true.
                   K=48
                 else
@@ -201,7 +201,7 @@ C Exit, offering user chance to save modified data.
             enddo
             if (xst) then
               CALL edisp(iuout,outs)
-              CALL EASKMBOX(' Some FMU files not specified!',
+              CALL EASKMBOX(' Some FMU files not specified.',
      &          'Options:','save anyway','cancel',
      &          ' ',' ',' ',' ',' ',' ',itmp,0)
               if (itmp.eq.2) goto 4
@@ -242,7 +242,7 @@ C if not.
           if (FMUFIL(IFMU)(1:7).eq.'UNKNOWN') then
             if (.not.xst) then
               write(outs,'(a,i1)')
-     &          ' Warning! FMU files not specified for numbers: ',itmp
+     &          ' Warning. FMU files not specified for numbers: ',itmp
               xst=.true.
               K=48
             else
@@ -253,7 +253,7 @@ C if not.
         enddo
         if (xst) then
           CALL edisp(iuout,outs)
-          CALL EASKMBOX(' Some FMU files not specified!','Options:',
+          CALL EASKMBOX(' Some FMU files not specified.','Options:',
      &      'save anyway','cancel',
      &      ' ',' ',' ',' ',' ',' ',itmp,0)
           if (itmp.eq.2) goto 4
@@ -264,7 +264,7 @@ C if not.
 C List data.
       elseif (IPICK.eq.NITEMS-3) then
         if (none) then
-          CALL USRMSG(' No FMU specifications to list!',' ','-')
+          CALL USRMSG(' No FMU specifications to list.',' ','-')
           goto 4
         endif
         CALL FMI_LIST(IUOUT,IFMU,'A',IER)
@@ -295,7 +295,7 @@ C Need to shift all common data for subsequent sets down by an FMU
 C index, clear the last set, and decrement the number of FMUs.
         elseif (itmp.eq.2) then
           if (none) then
-            CALL USRMSG(' No FMU specifications to delete!',' ','-')
+            CALL USRMSG(' No FMU specifications to delete.',' ','-')
             goto 4
           endif
           itmp=IFMU
@@ -350,7 +350,7 @@ C to the last (new) one.
         elseif (itmp.eq.3) then
           if (none) then
             CALL USRMSG(
-     &        ' No FMU specifications to copy!',' ','-')
+     &        ' No FMU specifications to copy.',' ','-')
             goto 4
           endif
           if ((FMUNOF+1).gt.MFMU) then
@@ -422,7 +422,7 @@ C user if it does not.
           if (.not.xst) then
             helptopic='FMU_file_not_found'
             CALL gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKMBOX('Cannot find file!','Options:',
+            CALL EASKMBOX('Cannot find file.','Options:',
      &        'respectify','cancel',
      &        ' ',' ',' ',' ',' ',' ',itmp,nbhelp)
             if (itmp.eq.1) goto 6
@@ -639,7 +639,7 @@ C Need to shift input common data for subsequent sets down by an input
 C index, clear the last set, and decrement the number of inputs.
         elseif (itmp.eq.2) then
           if (FMUNUMI(IFMU).eq.0) then
-            CALL USRMSG(' No inputs to delete!',' ','-')
+            CALL USRMSG(' No inputs to delete.',' ','-')
             goto 4
           endif
           CALL FMI_LIST(IUOUT,IFMU,'I',IER)
@@ -679,7 +679,7 @@ C to the last (new) one.
             goto 4
           endif
           if (FMUNUMI(IFMU).eq.0) then
-            CALL USRMSG(' No inputs to copy!',' ','-')
+            CALL USRMSG(' No inputs to copy.',' ','-')
             goto 4
           endif
           CALL FMI_LIST(IUOUT,IFMU,'I',IER)
@@ -1070,7 +1070,7 @@ C Need to shift output common data for subsequent sets down by an output
 C index, clear the last set, and decrement the number of outputs.
         elseif (itmp.eq.2) then
           if (FMUNUMO(IFMU).eq.0) then
-            CALL USRMSG(' No outputs to delete!',' ','-')
+            CALL USRMSG(' No outputs to delete.',' ','-')
             goto 4
           endif
           CALL FMI_LIST(IUOUT,IFMU,'O',IER)
@@ -1110,7 +1110,7 @@ C to the last (new) one.
             goto 4
           endif
           if (FMUNUMO(IFMU).eq.0) then
-            CALL USRMSG(' No outputs to copy!',' ','-')
+            CALL USRMSG(' No outputs to copy.',' ','-')
             goto 4
           endif
           CALL FMI_LIST(IUOUT,IFMU,'O',IER)
