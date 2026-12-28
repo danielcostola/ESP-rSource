@@ -2162,12 +2162,12 @@ C Let the user select an icon to delete (all calls to netwmic have
 C had imode set to zero).
           if(iglib.eq.1)then
             if(INWKTYP.eq.1.or.INWKTYP.eq.3.or.INWKTYP.eq.6)then
-             CALL USRMSG(' click on the component to delete',' ','-')
+             CALL USRMSG(' Click on the component to delete',' ','-')
             elseif(INWKTYP.eq.2)then
-             CALL USRMSG(' click on the node/component to delete',' ',
+             CALL USRMSG(' Click on the node/component to delete',' ',
      &         '-')
             elseif(INWKTYP.eq.4)then
-             CALL USRMSG(' click on the control entity to delete',' ',
+             CALL USRMSG(' Click on the control entity to delete',' ',
      &         '-')
             endif
             CALL TRACKVIEW(iii,iix,iiy)
@@ -3070,7 +3070,7 @@ C Reset the line colour to standard.
 
       RETURN
 
-  99  call edisp(iuout,'error composing attribute for editing.')
+  99  call edisp(iuout,'Error composing attribute for editing.')
       return
       END
 

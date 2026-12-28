@@ -922,7 +922,7 @@ C Scan zip file and update control and connections.
         CALL EZIPIN(IFIL+1,ltmp,IC,1,ITRC,iuout,IER)
         IF(IER.NE.0)THEN
           CALL EASKOK('Problem reading CAD file.',
-     &               'retry?',OK,nbhelp)
+     &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 396
         ENDIF
 
@@ -3283,7 +3283,7 @@ C set ier=3 and return to calling code.
           write(doit,'(5a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act update_silent'
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3304,7 +3304,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act update_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3330,7 +3330,7 @@ C on to child with an offset from prj start position.
      &         ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &         ' -zone ',ZN(1:lnz),' -act recalculate'
           endif
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
           call runit(doit,tmode)
           write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &      ' has been recalculated.'
@@ -3355,7 +3355,7 @@ C pass this on to child with an offset from prj start position.
      &       ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &       ' -zone ',ZN(1:lnz),' -act recalculate'
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3375,7 +3375,7 @@ C Interactive shading calculation for a new shading database.
      &      ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &      ' -zone ',ZN(1:lnblnk(ZN))
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3390,7 +3390,7 @@ C found.
           write(doit,'(6a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act asci2bin ',shdafile(1:lnblnk(shdafile))
-          call usrmsg('starting shading conversion via',doit,'-')
+          call usrmsg('Starting shading conversion via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3409,7 +3409,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act useupdate_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.

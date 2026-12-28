@@ -129,19 +129,19 @@ C     only 50% glycol mixtures
       CALL ECLOSE(GLYCOL_MASS_FRACTION,0.,1.,CLOSEA)
       CALL ECLOSE(GLYCOL_MASS_FRACTION,50.,1.,CLOSEB)
       IF((.NOT.CLOSEA).AND.(.NOT.CLOSEB)) THEN
-      WRITE(IUOUT,*) ' simple_solar_coll_static: '
+      WRITE(IUOUT,*) ' SIMPLE_SOLAR_COLL_STATIC: '
       WRITE(IUOUT,*) ' Glycol fraction through the solar collector '
       WRITE(IUOUT,*) ' component ', IPCOMP, ' is not set to 0. or '
       WRITE(IUOUT,*) ' 50%. Model is only currently able to deal '
       WRITE(IUOUT,*) ' with these concentrations of glycol'
-      STOP ' simple_solar_coll_static: unresolvable error'
+      STOP ' SIMPLE_SOLAR_COLL_STATIC: unresolvable error'
       ENDIF
 
 C---- Check that containment exists
 
       CALL ECLOSE(PCNTMF(IPCOMP),-99.00,0.001,CLOSEA)
       IF(CLOSEA) THEN
-        WRITE(IUOUT,*) 'simple_solar_coll_static : A containment '
+        WRITE(IUOUT,*) 'SIMPLE_SOLAR_COLL_STATIC : A containment '
         WRITE(IUOUT,*) 'must be specified for component ',IPCOMP
         WRITE(IUOUT,*) ' and all components of the same type'
         ERROR_FLAG2 = .true.
@@ -151,7 +151,7 @@ C---- Check user specified number of controlled variables
 
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM)
-     &   WRITE(ITU,*) ' simple_solar_coll_static warning: user ',
+     &   WRITE(ITU,*) ' SIMPLE_SOLAR_COLL_STATIC warning: user ',
      &                ' specified wrong number of controlled ',
      &                ' variables '
 
@@ -174,11 +174,11 @@ C---- than the max of 10
 
       IF((IAM_CORR_METHOD.EQ.2).AND.
      &   (IAM_CORR_NUM_DATA_PAIRS.GT.10)) THEN
-      WRITE(IUOUT,*) ' simple_solar_coll_static: Number of data '
+      WRITE(IUOUT,*) ' SIMPLE_SOLAR_COLL_STATIC: Number of data '
       WRITE(IUOUT,*) ' pairs for incidence angle modifiers for '
       WRITE(IUOUT,*) ' component ', IPCOMP, ' can not be more '
       WRITE(IUOUT,*) ' than 10 '
-      STOP ' simple_solar_coll_coeff_gen: unresolvable error'
+      STOP ' SIMPLE_SOLAR_COLL_COEFF_GEN: unresolvable error'
       ENDIF ! Matches to IF((IAM_CORR_METHOD.EQ.2) ...
 
 C---- Check that pairs of data for incidence angle correction factors is
@@ -188,10 +188,10 @@ C---- given in accending order of incidence angle
         DO ICOUNTER = 2,IAM_CORR_NUM_DATA_PAIRS
           IF(IAM_CORR_DATA(2*ICOUNTER-1).LT.
      &       IAM_CORR_DATA(2*ICOUNTER-3)) THEN
-      WRITE(IUOUT,*) ' simple_solar_coll_static: incidence angle '
+      WRITE(IUOUT,*) ' SIMPLE_SOLAR_COLL_STATIC: incidence angle '
       WRITE(IUOUT,*) ' modifiers for component',IPCOMP, ' not entered '
       WRITE(IUOUT,*) ' in increasing order of incidence angles'
-      STOP ' simple_solar_coll_static: unresolvable error'
+      STOP ' SIMPLE_SOLAR_COLL_STATIC: unresolvable error'
           ENDIF ! Matches to IF(IAM_CORR_DATA(2*ICOUNTER-1) ...
         END DO
       ENDIF ! Matches to IF(closea)
@@ -205,11 +205,11 @@ C     in subroutine "simple_solar_coll_static"
           CALL ECLOSE(IAM_CORR_DATA(2*ICOUNTER-1),
      &         IAM_CORR_DATA(2*ICOUNTER-3),0.001,CLOSEA)
           IF(CLOSEA) THEN
-      WRITE(IUOUT,*) ' simple_solar_coll_static: incidence angle '
+      WRITE(IUOUT,*) ' SIMPLE_SOLAR_COLL_STATIC: incidence angle '
       WRITE(IUOUT,*) ' modifiers for component',IPCOMP, ' have '
       WRITE(IUOUT,*) ' two consecutive data pairs with the same '
       WRITE(IUOUT,*) ' angle of incidence '
-      STOP ' simple_solar_coll_static: unresolvable error'
+      STOP ' SIMPLE_SOLAR_COLL_STATIC: unresolvable error'
           ENDIF ! Matches to IF(CLOSEA)
        END DO
       ENDIF ! Matches to IF(IAM_CORR_METHOD.EQ.2)
@@ -217,10 +217,10 @@ C     in subroutine "simple_solar_coll_static"
 C---- Error handling
 
       IF(ERROR_FLAG) THEN
-      WRITE(IUOUT,*) ' simple_solar_coll_static: connection error '
+      WRITE(IUOUT,*) ' SIMPLE_SOLAR_COLL_STATIC: connection error '
       WRITE(IUOUT,*) ' for component ',IPCOMP,' should be ',NCONS
       WRITE(IUOUT,*) ' connection(s)'
-      STOP ' simple_solar_coll_static: unresolvable error'
+      STOP ' SIMPLE_SOLAR_COLL_STATIC: unresolvable error'
       ENDIF ! Matches IF(ERROR_FLAG)
 
       IF(ERROR_FLAG2) THEN

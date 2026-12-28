@@ -386,7 +386,7 @@ C Building and plant description now complete.
           ! Don't ask to rescan model if running in HOT3000 mode
           if ( .not. bH3KExtentionsActive() )then
             CALL EASKOK('Model load problem.',
-     &        'rescan?',OK,nbhelp)
+     &        'Rescan?',OK,nbhelp)
             if(OK)goto 42
           endif
         endif
@@ -850,7 +850,7 @@ C Error.
   103 helptopic='problem_opening_climate'
       call gethelptext(helpinsub,helptopic,nbhelp)
       CALL EASKOK('Problem opening weather file.',
-     &            'retry?',OK,nbhelp)
+     &            'Retry?',OK,nbhelp)
       IF(OK)THEN
         goto 35
       ELSE

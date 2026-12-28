@@ -166,7 +166,7 @@ C NB: the total number of nodes per a construction should not exceed (MN).
                 NNDZ(ICOMP)=NNDZ(ICOMP)+IDEL
                 NNDS=NNDS+IDEL
               ELSE
-                CALL USRMSG('required number of nodes is not',
+                CALL USRMSG('Required number of nodes is not',
      &                  'acceptable,.. last command cancelled.','W')
               ENDIF
               GOTO 70
@@ -636,7 +636,7 @@ C Save the current (hc) values in a file.
         CALL EDISP(IUOUT,' (hc) distribution saved succesfuly.')
         GOTO 1101
  1100   CALL USRMSG(' Error in (hc) distribution file.',
-     &                    ' last command ignored.','W')
+     &                    ' Last command ignored.','W')
  1101   CALL ERPFREE(IUNIT,ISTAT)
       ELSEIF(INO.EQ.9)THEN
 

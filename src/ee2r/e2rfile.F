@@ -275,7 +275,7 @@ C Convert month and day to year day.
 
 C Confirm.
       call edisp(iuout,' ')
-      call edisp(iuout,' interpretation of sky file header...')
+      call edisp(iuout,' Interpretation of sky file header...')
       write(outs,'(a,2i3,f6.2,a,a,f5.2,a,f7.1,a,f6.1,a)')
      &     ' gensky ',IMO,IDO,rtime,skopt,' -g ',rgrfl,
      &     ' -a ',sitelat,' -o ',-sitelongdif,' -m 0.0'

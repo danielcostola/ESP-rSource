@@ -591,7 +591,7 @@ C Returning to this menu re-establish proportional font.
       endif
       if(.not.bound)then
         iprb=MAX0(iub,inv)
-        WRITE(ITEMS(ITEMC),'(a,I3,A)')  'u ',iprb,' PROBLEM EDGES.'
+        WRITE(ITEMS(ITEMC),'(a,I3,A)')  'u ',iprb,' problem edges'
         ITEMC=ITEMC+1
       endif
 
@@ -1831,7 +1831,7 @@ C Test the error return from ermrt call.
             call edisp(iuout,' Viewfactors prior to transform.')
             CALL ERMRT(ITRC,iuout,IFIL+2,LVIEW(ICOMP),ICOMP,IER)
             if(ier.eq.3)then
-              call usrmsg('zone surface mrt surfs mismatch',' ','W')
+              call usrmsg('Zone surface mrt surfs mismatch',' ','W')
             endif
 
             if (NCUB(ICOMP).gt.0) then
@@ -2687,13 +2687,13 @@ C Fill with default for inside face.
      &              'coefficients at inside and outside face.','W')
                 else
                   call usrmsg('Problem reading conv regime for zone.',
-     &                        'returning with no action taken.','W')
+     &                        'Returning with no action taken.','W')
                   ier=0
                   goto 3
                 endif
               else
                 call usrmsg('Could not find conv regime for zone.',
-     &                      'returning with no action taken.','W')
+     &                      'Returning with no action taken.','W')
                 ier=0
                 goto 3
               endif
@@ -2736,13 +2736,13 @@ C Fill with high hc for inside face.
      &              'coefficients at inside face.','W')
                 else
                   call usrmsg('Problem reading conv regime for zone.',
-     &                        'returning with no action taken.','W')
+     &                        'Returning with no action taken.','W')
                   ier=0
                   goto 3
                 endif
               else
                 call usrmsg('Could not find conv regime for zone.',
-     &                      'returning with no action taken.','W')
+     &                      'Returning with no action taken.','W')
                 ier=0
                 goto 3
               endif
@@ -9035,9 +9035,9 @@ C Set menu header text.
         VERT(1)='  enclosure: properly bounded '
       else
         if(iub.gt.0.and.inv.eq.0)then
-          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',iub,' PROBLEM EDGES'
+          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',iub,' problem edges'
         elseif(iub.eq.0.and.inv.gt.0)then
-          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',inv,' REVERSED SURF'
+          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',inv,' reversed surf'
         elseif(iub.gt.0.and.inv.gt.0)then
           WRITE(VERT(1),'(A,2i3,a)') '  enclosure:',iub,inv,' PROB/REV'
         endif
@@ -9553,7 +9553,7 @@ C Update the image.
         call redraw(IER)
 
 C Show these points as small circles...
-        call edisp(iuout,' proposed points are shown as dots....')
+        call edisp(iuout,' Proposed points are shown as dots....')
         DO J = 1,N
           if(MMOD.lt.8)then
             continue
@@ -11164,7 +11164,7 @@ C Now proceed to read vertices on one or more lines.
             DO 12 KV=1,NVER(I)
               CALL EGETWI(OUTSTR,K,IVAL,0,MTV,'F','vertex',IERV)
               IF(IERV.NE.0) THEN
-                call edisp(ITRU,' reading continuation line...')
+                call edisp(ITRU,' Reading continuation line...')
                 CALL STRIPC(IUNIT,OUTSTR,0,ND,0,'vertex XYZ',IER)
                 IF(IER.NE.0)goto 1001
                 K=0

@@ -97,7 +97,7 @@ C plotted over the whole period or one timestep at a time.
           CALL ASKZON(ICOMP,23)
           CALL ASKSUR(ICOMP,ISUR)
           if(icomp.eq.0.or.isur.eq.0)then
-            call usrmsg('nothing selected...',' ','W')
+            call usrmsg('Nothing selected...',' ','W')
             goto 3
           endif
           helptopic='condensation_animation'

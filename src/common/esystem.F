@@ -2127,7 +2127,7 @@ C          call georead(iuf,LGEOM(ICOMP),ICOMP,1,itru,ier)
         ELSE
           ZNAME(ICOMP)='UNKNOWN'
           write(outs,'(a)')LGEOM(ICOMP)
-          CALL USRMSG(' geometry file not found ',outs,'W')
+          CALL USRMSG(' Geometry file not found ',outs,'W')
           NZSUR(ICOMP)=0
           NZTV(ICOMP)=0
           VOL(ICOMP)=0.0
@@ -2288,7 +2288,7 @@ C if file-based check if the connections file exists and read header.
             IF(IER.NE.0)goto 1
             CALL LSTRIPC(IUF,LOUTSTR,0,ND,1,'connex file header',IER)
             if(LOUTSTR(1:12).ne.'*connections')then
-              CALL USRMSG(' not a connections file ',LCNN,'W')
+              CALL USRMSG(' Not a connections file ',LCNN,'W')
               goto 1
             endif
             CALL LSTRIPC(IUF,LOUTSTR,0,ND,1,'connex file date',IER)
@@ -4091,7 +4091,7 @@ C Scan the first record of this file.
             CALL ERPFREE(IUTDF,ISTAT)
             goto 104
  103        msgl2='in the temporal file'
-            CALL USRMSG(' could not read header record 1',msgl2,'W')
+            CALL USRMSG(' Could not read header record 1',msgl2,'W')
             CALL ERPFREE(IUTDF,ISTAT)
             ITDFLG=0
           endif
@@ -4113,7 +4113,7 @@ C Scan the first record of this file.
           CALL ERPFREE(IUTDF,ISTAT)
           goto 104
  102      msgl2='in the temporal file'
-          CALL USRMSG(' could not read header record 1',msgl2,'W')
+          CALL USRMSG(' Could not read header record 1',msgl2,'W')
           CALL ERPFREE(IUTDF,ISTAT)
           ITDFLG=0
         endif

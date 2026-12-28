@@ -1993,7 +1993,7 @@ C return, otherwise process parameters.
 C Only give feedback if non-DOS.
           call isunix(unixok)
           if(unixok)then
-            call edisp(iuout,'command line is:')
+            call edisp(iuout,'Command line is:')
             call edisp(iuout,' [-act {L|i|2} ]')
             call edisp(iuout,'   i is iOpt log')
             call edisp(iuout,'   2 is BuildAX LRS 2 log')
@@ -2172,16 +2172,16 @@ C      write(6,*) totalsecs,' ',juliand,' ',julianfrac
 
  1002 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting hour.')
+     &    'COMPAREDATE: permission error extracting hour.')
       else
-        call edisp(iuout,'comparedate: error extracting hour.')
+        call edisp(iuout,'COMPAREDATE: error extracting hour.')
       endif
       return
  1003 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting minute.')
+     &    'COMPAREDATE: permission error extracting minute.')
       else
-        call edisp(iuout,'comparedate: error extracting minute.')
+        call edisp(iuout,'COMPAREDATE: error extracting minute.')
       endif
       return
       end

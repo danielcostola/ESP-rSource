@@ -3457,15 +3457,15 @@ C other key is reported and the menu is shown again.
         GOTO 10
       ENDIF
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing prompt.')
+        call edisp(IUOUT,'EMENU: permission error composing prompt.')
       else
-        call edisp(IUOUT,'emenu: error composing prompt.')
+        call edisp(IUOUT,'EMENU: error composing prompt.')
       endif
       return
    2  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing item.')
+        call edisp(IUOUT,'EMENU: permission error composing item.')
       else
-        call edisp(IUOUT,'emenu: error composing item.')
+        call edisp(IUOUT,'EMENU: error composing item.')
       endif
       return
       
@@ -4034,15 +4034,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! If DOS, return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null.'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null.'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4129,15 +4129,15 @@ c.......write console output (ITRU=6) to file
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: permission error writing blank/null.'
+          write(6,*) 'EDISPXTR: permission error writing blank/null.'
         else
-          write(6,*) 'edispxtr: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: error writing blank/null.'
+          write(6,*) 'EDISPXTR: error writing blank/null.'
         else
-          write(6,*) 'edispxtr: error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4226,15 +4226,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null.'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null.'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4768,7 +4768,7 @@ C that C code does not destroy it.
         WRITE(dh(i),'(A)',iostat=ios,err=1)h(I)(1:last)
    50 CONTINUE
       RETURN
-   1  write(outs,*) 'dupphelp: error copying help line. '
+   1  write(outs,*) 'DUPPHELP: error copying help line. '
       call edisp(iuout,outs)
       return
       END

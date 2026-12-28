@@ -475,7 +475,7 @@ C Exit. Warn user if changes were made.
   888 RETURN
 
 C Error handling
-   1  CALL usrmsg(' pdb:pcedit unable to write dummy rec',' ','W')
+   1  CALL usrmsg(' Pdb:pcedit unable to write dummy rec',' ','W')
       goto 888
       end
 

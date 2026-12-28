@@ -1805,11 +1805,11 @@ C Traverse characters.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       LNM=max(1,lnblnk(STRING))
       if(IOS.eq.2)then
-        write(outs,*) 'findspace: permission error writing warning re:'
+        write(outs,*) 'FINDSPACE: permission error writing warning re:'
         call edisp(iuout,outs)
         call edisp(iuout,STRING(1:LNM))
       else
-        write(outs,*) 'findspace: error writing warning re: '
+        write(outs,*) 'FINDSPACE: error writing warning re: '
         call edisp(iuout,outs)
         call edisp(iuout,STRING(1:LNM))
       endif

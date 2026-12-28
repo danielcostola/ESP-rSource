@@ -634,7 +634,7 @@ C If materials database not opened warn the user.
         continue
       else
         call usrmsg('No readable material database was found.',
-     &              'check other warnings for advise.','W')
+     &              'Check other warnings for advise.','W')
         MATDBOK=.FALSE.
         return
       endif

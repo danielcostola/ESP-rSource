@@ -1592,7 +1592,7 @@ C Highight the matching vertex.
 
 C If there were only two points to find, check if user clicked on edge.
             if(inpick.eq.2)then
-              call edisp(iuout,'code for edge check in progress')
+              call edisp(iuout,'Code for edge check in progress')
             endif
             goto 46
           endif

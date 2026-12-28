@@ -206,7 +206,7 @@ C----------------------------------------------------
 C SCREEN, PLOT ON TEKTRONIX
 C IF NOT TEK ,NO PLOTTING ON SCREEN
   39  IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED.')
+        call edisp(IUOUT,' Screen plot not allowed.')
         INO=-1
         GOTO 21
       endif
@@ -218,7 +218,7 @@ C SET PLOT FILE  MODE,WHICH DOESNT PLOT
 C 399  CALL PLTFIL
  399  call ctlexp(xfile,ixopen,ixloc,ixunit,'G','hidden ln',IER)
       IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED.')
+        call edisp(IUOUT,' Screen plot not allowed.')
         INO=-1
         GOTO 21
       endif
@@ -485,7 +485,7 @@ C CALL INPUT AND THEN REINITIALISE
 C ALLOW ADD OF MORE GEOMETRY DATA WITHOUT INITIALISE
  993  helptopic='vew_initialise_replace'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKMBOX('options:',' ','Initialise/replace',
+      CALL EASKMBOX('Options:',' ','Initialise/replace',
      &  'Add new file to','Subtract from existing data',
      &  ' ',' ',' ',' ',' ',IW,nbhelp)
       init=IW-1
@@ -561,7 +561,7 @@ C EYEPT ABOVE
 C WHICH QUADRANT
       helptopic='viewer_quadrant_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKMBOX('quadrant:',' ','+X+Y+Z',
+      CALL EASKMBOX('Quadrant:',' ','+X+Y+Z',
      &      '-X+Y+Z','-X-Y+Z','+X-Y+Z',
      &      ' ',' ',' ',' ',IQUAD,nbhelp)
       GOTO  (734,735,736,737),IQUAD
@@ -598,7 +598,7 @@ C FIND WHICH ELEVATION
       helptopic='viewer_standard_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
       ielev=3
-      CALL EASKMBOX('elevation:',' ','north',
+      CALL EASKMBOX('Elevation:',' ','north',
      &  'east','south','west',' ',' ',' ',' ',IELEV,nbhelp)
 
       GOTO  (744,745,746,747),IELEV
@@ -635,7 +635,7 @@ C WHICH QUADRANT
       helptopic='viewer_quadrant_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
       iquad=3
-      CALL EASKMBOX('quadrant:',' ','+X+Y+Z',
+      CALL EASKMBOX('Quadrant:',' ','+X+Y+Z',
      &  '-X+Y+Z','-X-Y+Z','+X-Y+Z',' ',' ',' ',' ',IQUAD,nbhelp)
 
       GOTO  (754,755,756,757),IQUAD

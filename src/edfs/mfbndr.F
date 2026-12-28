@@ -532,9 +532,9 @@ C Trace output.
      &      ' mass flow rate, current less previous = ',rtmp
           if (rtmp.gt.TOLM) then
             JCHK=1
-            write(ITRC,'(a)')'* NOT WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Not within tolerance'
           else
-            write(ITRC,'(a)')'* WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Within tolerance'
           endif
         else
           if(rtmp.gt.TOLM)JCHK=1
@@ -555,9 +555,9 @@ C Trace output.
      &      ' pressure, current less previous = ',rtmp
           if (rtmp.gt.TOLP) then
             JCHK=1
-            write(ITRC,'(a)')'* NOT WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Not within tolerance'
           else
-            write(ITRC,'(a)')'* WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Within tolerance'
           endif
         else
           if(rtmp.gt.TOLP)JCHK=1

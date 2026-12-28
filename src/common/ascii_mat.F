@@ -987,8 +987,8 @@ C the file is not binary there is no need to inform the user.
       IREC=601
       READ(IFMAT,REC=IREC,IOSTAT=ISTAT,ERR=999)NCLASS,(ICLN(K),K=1,30)
       IF(NCLASS.LE.0)THEN
-        CALL USRMSG('binary materials database empty.',
-     &    'checking further...','-')
+        CALL USRMSG('Binary materials database empty.',
+     &    'Checking further...','-')
         CALL ERPFREE(IFMAT,ISTAT)  ! free unit if we failed
         IER=-2
         RETURN

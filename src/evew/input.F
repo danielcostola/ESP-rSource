@@ -1143,7 +1143,7 @@ C  AT IS, IF NO CONCAVE EDGES WERE FOUND, WE HAVE MORE THAN ONE OBJECT.
 C  DONT CHECK EULER,WE DO IT DIFFERENTLY IN PERS1 NOW
 C600   IF ((NP+NF).NE.(NR+2))IES = 0
       if (NB.EQ.0)then
-        call edisp(iuout,' NO BODIES in DATA FILE ')
+        call edisp(iuout,' No bodies in data file ')
       endif
 
       write(outs,'(A,A)')' File name     : ',NAMDS

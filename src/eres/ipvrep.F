@@ -4045,7 +4045,7 @@ C Each call is a toggle.
         call edisp248(iuout,outs248,100)
         if(tg.eq.'X')then
           CALL ERPFREE(ixunit,ISTAT)
-          call usrmsg(' ','reporting >> to display ','-')
+          call usrmsg(' ','Reporting >> to display ','-')
         elseif(tg.eq.'T')then
           CALL ERPFREE(ixunit,ISTAT)
         endif

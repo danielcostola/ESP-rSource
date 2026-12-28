@@ -213,10 +213,10 @@ C        the input is linked to a specified connection
       END DO
 
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+        WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' input-linked connection unavailable',
      &              ' for component: ',IPCOMP, '; trnsys type: ',nTYPE
-        STOP ' trnsys_static_temp: unresolvable error'
+        STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
       END IF
 
 C Step 2: Input-unlinked connections must not exist.
@@ -233,10 +233,10 @@ C Step 2: Input-unlinked connections must not exist.
       END DO
 
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+        WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' input un-linked connection available',
      &              ' for component: ',IPCOMP, ';trnsys type: ',nTYPE
-        STOP ' trnsys_static_temp: unresolvable error'
+        STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -273,19 +273,19 @@ C          Check the first aspect
             END DO    ! match--> DO iNod=1, nnode
 
             IF( mistake) THEN
-              WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+              WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
               WRITE(IUOUT,*) ' input-linked additional output belongs',
      &             ' to a component not connected to trnsys',
      &             ' component: ',IPCOMP, '; trnsys type: ',nTYPE
-              STOP ' trnsys_static_temp: unresolvable error'
+              STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
             ELSE
 C           Check the second aspect
               if( iLnk2 .GT. NAPDAT(iLnk1)) THEN
                  mistake = .true.
-                 WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+                 WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
                  WRITE(IUOUT,*) ' input-linked additional output ',
      &             ' does not exist'
-                 STOP ' trnsys_static_temp: unresolvable error'
+                 STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
               end if
             END IF  ! match--> IF( mistake)
          END IF     ! match --> IF(iCat .EQ. 4)
@@ -322,10 +322,10 @@ C   The parameter is the additional output of another component.
 C   Check that additional output exists.
 C
            IF( iLnk2 .GT. NAPDAT(iLnk1)) THEN
-           WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+           WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
            WRITE(IUOUT,*) ' parameter-linked additional output ',
      &             ' does not exist'
-           STOP ' trnsys_static_temp: unresolvable error'
+           STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
            END IF
         ELSE IF(iCat .GE. 1 .AND. iCat .LE. 6) THEN
 C  The thermal physical parameter changes with a temperature.
@@ -347,10 +347,10 @@ C    Check that the linked additional output exist
 C     This check was not performed in TRNPMXT because parameters
 C     are read before additional outputs
             IF(iLnk2 .GT. NAPDAT(IPCOMP)) THEN
-            WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+            WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
             WRITE(IUOUT,*)  i, ' parameter linked additional output',
      &                         ' NOT exist'
-            STOP ' trnsys_static_temp: unresolvable error'
+            STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
             END IF
 
 C        Since there is no way to derive the node from additional output,
@@ -361,9 +361,9 @@ C        Potential source of error
             num_ISV = ISV(IPCOMP, 1)
 
           ELSE
-            WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+            WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
             WRITE(IUOUT,*)  i, ' parameter iLnk1 cannot be negative'
-            STOP ' trnsys_static_temp: unresolvable error'
+            STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
           END IF   ! --> IF(iLnk1 .NE. 0)
 
 C If a parameter corresponds to water properties, the sending
@@ -393,11 +393,11 @@ C         other situations to be considered
 
 
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+        WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) 'The type of connection ',iCon, ' with node '
         WRITE(IUOUT,*)  iNod, ' is incorrect for comp: ', IPCOMP
         WRITE(IUOUT,*) ' trnsys type: ', nTYPE
-        STOP ' trnsys_static_temp: unresolvable error'
+        STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -453,10 +453,10 @@ C a value of -99. is assumed by esp-r, causing error.
       END IF
 
       IF(mistake) THEN
-         WRITE(IUOUT,*) ' trnsys_static_temp: incorrect'
+         WRITE(IUOUT,*) ' TRNSYS_STATIC_TEMP: incorrect'
          WRITE(IUOUT,*) ' the comp ',IPCOMP, ' must be contained',
      &                 ' within a room.'
-         STOP ' trnsys_static_temp: unresolvable error'
+         STOP ' TRNSYS_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -901,7 +901,7 @@ C New category of time-dependent parameters inserted here
          ELSE
             WRITE(IUOUT,*) ' No mapping defined for parameter type ',
      &                     iCat
-            STOP ' trnsys_coeff_gen: unresolvable error on parameters'
+            STOP ' TRNSYS_COEFF_GEN: unresolvable error on parameters'
          END IF
 
 C        Unit conversion
@@ -967,7 +967,7 @@ C New input type inserted here
          ELSE
             WRITE(IUOUT,*) ' No mapping mechanism defined for ',
      &                     'input type ',iCat
-            STOP ' trnsys_coeff_gen: unresolvable error on input'
+            STOP ' TRNSYS_COEFF_GEN: unresolvable error on input'
          END IF    ! --> IF(iCat .EQ. 0)
 
 C        Unit conversion
@@ -1189,7 +1189,7 @@ C  Calling other trnsys type subroutines inserted here
         ELSE
           WRITE(IUOUT,*) ' No subroutine available for trnysys type '
      &        ,nTYPE
-          STOP ' trnsys_coeff_gen: unresolvable error on trnsys sub'
+          STOP ' TRNSYS_COEFF_GEN: unresolvable error on trnsys sub'
         END IF    !----> match  IF(nTYPE .EQ. 60)
 
         CALL edisp(IUOUT, ' Impossible to come here: general')

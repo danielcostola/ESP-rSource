@@ -1431,7 +1431,7 @@ C hit and then loop through each of the vertices for something close.
 
 C If there were only two points to find, check if user clicked on edge.
             if(inpick.eq.2)then
-              call edisp(iuout,'code for edge check in progress...')
+              call edisp(iuout,'Code for edge check in progress...')
             endif
             goto 46
           endif
@@ -2014,7 +2014,7 @@ C from another zone.
         CALL EPMENRC
         if(is.eq.0)then
           CALL usrmsg('No surface selected.',
-     &      'aborting surface copy.','P')
+     &      'Aborting surface copy.','P')
           return
         endif
 
@@ -2587,7 +2587,7 @@ C Update the image.
           call EGRNDR(IER)
 
 C Show these points as small circles...
-          call edisp(iuout,' proposed points are shown as dots....')
+          call edisp(iuout,' Proposed points are shown as dots....')
           DO 154 J = 1,N
             COG1(1)=XX(J)
             COG1(2)=YY(J)

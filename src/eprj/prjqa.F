@@ -2282,7 +2282,7 @@ C If there is a plant network, scan it and report.
             CALL EFOPSEQ(ifpnf,LPNF,1,IER)
             IF(IER.LT.0)THEN
               IER=1
-              CALL edisp(iuout,' problem opening plant network file...')
+              CALL edisp(iuout,' Problem opening plant network file...')
             ENDIF
             WRITE(outs,240)
             call edisp(itu,outs) ! write separation line
@@ -2307,7 +2307,7 @@ C Is a boundary data file (ESRU flavor) ...
               CALL EFOPSEQ(ifbpf,BPF,1,IER)
               IF(IER.LT.0)THEN
                 IER=1
-                CALL edisp(iuout,' problem opening bcd file...')
+                CALL edisp(iuout,' Problem opening bcd file...')
               ENDIF
               call edisp(itu,' ')
               call edisp(itu,'The plant includes a boundary data file.')
@@ -2331,7 +2331,7 @@ cx    only for qa report ... >>
 cx              call process_BC_data_file(IFIL,autook,bBC_data_err)
               IF(IER.lt.0)THEN
                 IER=1
-                CALL edisp(iuout,' problem opening BC_data file...')
+                CALL edisp(iuout,' Problem opening BC_data file...')
               ENDIF
               call edisp(itu,' ')
               call edisp(itu,'The plant includes a BC_data file.')

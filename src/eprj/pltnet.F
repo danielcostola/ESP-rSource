@@ -1609,7 +1609,7 @@ C Common for new format component database
    10 CONTINUE
       return
 
-99999 call edisp(iuout,'update: Error reading plant data base.')
+99999 call edisp(iuout,'Update: Error reading plant data base.')
       return
       end
 
@@ -1648,7 +1648,7 @@ C ***CDB affected.
    10 CONTINUE
       return
 
-99999 call edisp(iuout,'descpc: Error reading plant data base.')
+99999 call edisp(iuout,'DESCPC: Error reading plant data base.')
       return
       end
 

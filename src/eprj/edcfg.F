@@ -2895,10 +2895,10 @@ C << What does ignore mean here? >>
         if(SFIL(1:2).ne.'  ')then
           MSTRZN(IC)=.true.
           LMOIST(IC)=SFIL
-          call usrmsg('updating model for moisture transport ...',
+          call usrmsg('Updating model for moisture transport ...',
      &      ' ','-')
           CALL EMKCFG('s',IER)
-          call usrmsg('updating model for moisture transport ... done.',
+          call usrmsg('Updating model for moisture transport ... done.',
      &      ' ','-')
         endif
 
@@ -3014,7 +3014,7 @@ C Confirm file names.
      &        ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &        ' -zone ',ZN(1:lnblnk(ZN)),' & '
           endif
-          call usrmsg('starting gridding display via',doit,'-')
+          call usrmsg('Starting gridding display via',doit,'-')
           if(tmode(1:7).eq.'graphic')then ! use '-' to request execute_command_line
             call runit(doit,'-')
           else
@@ -4121,7 +4121,7 @@ C and change any / to \.
         write(doit,'(4a)') 'ecnv -obs -if esp -in ',
      &    longtfile(1:lnblnk(longtfile)),' -of viewer -out ',
      &    lltmp(1:lnblnk(lltmp))
-        call usrmsg('starting conversion via',doit,'-')
+        call usrmsg('Starting conversion via',doit,'-')
         call runit(doit,'-')
 
 C Tell user about the new file.
@@ -4148,7 +4148,7 @@ C string to drive VIEWER.
             write(doit,'(5a)') 'viewer -mode ',tmode,
      &        ' -s 0 0 0 -file ',lltmp(1:lnblnk(lltmp)),' & '
           endif
-          call usrmsg('starting hidden line viewer via',doit,'-')
+          call usrmsg('Starting hidden line viewer via',doit,'-')
           if(tmode(1:7).eq.'graphic')then ! tmode for runit is different from
                                           ! tmode ESP-r command line argument
              call runit(doit,'-')         ! use '-' to request execute_command_line
@@ -4270,7 +4270,7 @@ C an offset from prj start position.
           write(doit,'(6a)') 'e2r -mode ',tmode,
      &      ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),brw,' & '
         endif
-        call usrmsg('starting Radiance desktop via',doit,'-')
+        call usrmsg('Starting Radiance desktop via',doit,'-')
         if(tmode(1:7).eq.'graphic')then ! tmode for runit is different from
                                         ! tmode ESP-r command line argument
           call runit(doit,'-')          ! use '-' to request execute_command_line

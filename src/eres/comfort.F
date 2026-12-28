@@ -704,7 +704,7 @@ C Range testing.
      &      'zone(',izone,'), day(',iday,'), time step(',istep,').  ',
      &      'Assuming zone is occupied.'
         call usrmsg(
-     &      'getocup: out of range zone/day/step index in:',outs,'W')
+     &      'GETOCUP: out of range zone/day/step index in:',outs,'W')
         ioc=1
         ier=1
         return
@@ -764,7 +764,7 @@ C version 4.
           if(.not.close16) ioc=1
           if(.not.close17) ioc=1
         else
-          write(outs,'(2a)')"getocup: occupancy filtering not ",
+          write(outs,'(2a)')"GETOCUP: occupancy filtering not ",
      &      "available for results libraries before version 4."
           call edisp(iuout,' ')
           call edisp(iuout,outs)
@@ -1251,7 +1251,7 @@ C Find high and low CFD cells.
 
       if (IER.ne.0) then
         write(outs,'(a)')
-     &'VERTdT: Error finding head/foot vertical temperature difference.'
+     &'VERTDT: Error finding head/foot vertical temperature difference.'
         call edisp(iuout,' ')
         call edisp(iuout,outs)
         goto 999
@@ -1260,7 +1260,7 @@ C Find high and low CFD cells.
       if (IHI(1).eq.ILO(1).and.IHI(2).eq.ILO(2).and.IHI(3).eq.ILO(3))
      &  then
         write(outs,'(a,i2,a,i2,a)')
-     &    'VERTdT: The top surface of MRT sensor ',IMRT,
+     &    'VERTDT: The top surface of MRT sensor ',IMRT,
      &    ' is too close to the floor in zone ',IZONE,'.'
         call edisp(iuout,' ')
         call edisp(iuout,outs)

@@ -15561,7 +15561,7 @@ C information).
       menulogical=.false.
       do while (.not.menulogical)
         INO=-1
-        call edisp(iuout,'enter ductwork and ahu details')
+        call edisp(iuout,'Enter ductwork and ahu details')
         write(ITEMS(1),'(2A)') 'a ductwork class: ',
      &       ductwork(isystCurrent)(1:24)
         write(ITEMS(2),'(2A)') 'b AHU class: ',

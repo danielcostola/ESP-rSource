@@ -834,7 +834,7 @@ C Set flag.
               bMY_clm_file_open ( iMY_current_yr_index ) = .true.
             else
               write(6,*) 
-     &          'mznuma: multi-year failure to open weather file.'
+     &          'MZNUMA: multi-year failure to open weather file.'
               bMY_clm_file_open ( iMY_current_yr_index ) = .false.
             endif
 

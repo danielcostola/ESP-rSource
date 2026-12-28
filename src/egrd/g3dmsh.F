@@ -569,7 +569,7 @@ C If materials database not opened warn the user.
         continue
       else
         call usrmsg('No readable material database was found.',
-     &              'check other warnings for advise.','W')
+     &              'Check other warnings for advise.','W')
         ier=2
         return
       endif
@@ -861,7 +861,7 @@ C Discretized surface.
 
 C Lumped surface.
         ELSE
-          CALL USRMSG(' lumped surface connected by',
+          CALL USRMSG(' Lumped surface connected by',
      &                'a surface-surface connection surface.','F')
         ENDIF
 
@@ -899,7 +899,7 @@ C Discretized surface.
 
 C Lumped surface.
         ELSE
-          CALL USRMSG(' lumped surface connected by',
+          CALL USRMSG(' Lumped surface connected by',
      &                'a surface-surface connection surface.','F')
         ENDIF
 
@@ -992,7 +992,7 @@ C Discretized surface.
 
 C Lumped surface.
         ELSE
-          CALL USRMSG(' lumped surface connected by',
+          CALL USRMSG(' Lumped surface connected by',
      &                'a surface-edge connection surface.','F')
         ENDIF
 C Add the additional Y-intervals associated with the edge.
@@ -1012,12 +1012,12 @@ C Discretized edge.
   260       CONTINUE
           ELSE
             CALL USRMSG(' ',
-     &                'check edges and connection surfaces data.','F')
+     &                'Check edges and connection surfaces data.','F')
           ENDIF
 
 C Not defined edge.
         ELSEIF(INDXE(IEG).NE.1)THEN
-          CALL USRMSG(' un-defined edge connected by',
+          CALL USRMSG(' Un-defined edge connected by',
      &                'a surface-edge connection surface.','F')
         ENDIF
 C Add the additional Z-intervals associated with the edge.
@@ -1031,7 +1031,7 @@ C Discretized edge.
 
 C Not defined edge.
         ELSEIF(INDXE(IEG).NE.1)THEN
-          CALL USRMSG(' un-defined edge connected by',
+          CALL USRMSG(' Un-defined edge connected by',
      &                'a surface-edge connection surface.','F')
         ENDIF
 
@@ -1099,7 +1099,7 @@ C Discretized edge.
 
 C Not defined edge.
         ELSEIF(INDXE(IEG1).NE.1)THEN
-          CALL USRMSG(' un-defined edge connected by',
+          CALL USRMSG(' Un-defined edge connected by',
      &                'an edge-edge connection surface.','F')
         ENDIF
 
@@ -1130,7 +1130,7 @@ C Discretized edge.
 
 C Not defined edge.
         ELSEIF(INDXE(ABS(IEG2)).NE.1)THEN
-          CALL USRMSG(' un-defined edge connected by',
+          CALL USRMSG(' Un-defined edge connected by',
      &                'an edge-edge connection surface.','F')
         ENDIF
 
@@ -1199,7 +1199,7 @@ C Discretized edge.
 
 C Not defined edge.
         ELSEIF(INDXE(IEG).NE.1)THEN
-          CALL USRMSG(' un-defined edge connected by',
+          CALL USRMSG(' Un-defined edge connected by',
      &                'an edge-edge connection surface.','F')
         ENDIF
 
@@ -1246,7 +1246,7 @@ C Add the Y -intervals associated with the corner.
 
 C Not defined corner.
         ELSEIF(INDXC(ICN).EQ.0)THEN
-          CALL USRMSG(' un-defined corner connected by',
+          CALL USRMSG(' Un-defined corner connected by',
      &                'an edge-corner connection surface.','F')
         ENDIF
 

@@ -1714,7 +1714,7 @@ C Scan the first record of this file.
             endif
             goto 42
  103        msgl2='in the temporal file'
-            CALL USRMSG(' could not read header record 1',msgl2,'W')
+            CALL USRMSG(' Could not read header record 1',msgl2,'W')
             CALL ERPFREE(IUTDF,ISTAT)
             ITDFLG=0
           endif
@@ -1743,7 +1743,7 @@ C Scan the first record of this file.
           endif
           goto 42
  102      msgl2='in the temporal file'
-          CALL USRMSG(' could not read header record 1',msgl2,'W')
+          CALL USRMSG(' Could not read header record 1',msgl2,'W')
           CALL ERPFREE(IUTDF,ISTAT)
           ITDFLG=0
         endif
@@ -2976,7 +2976,7 @@ C For day-of-year ijd find month and day of month and day of week.
   42      continue
           return
         else
-          call usrmsg('day types exist, not initialised.',' ','W')
+          call usrmsg('Day types exist, not initialised.',' ','W')
         endif
       endif
 

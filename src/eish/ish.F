@@ -468,7 +468,7 @@ C                                      call the ascii export facility.
 C Warn user of missing ascii file for conversion.
            if(ascif(1:4).eq.'UNKN')then
              call edisp(iuout,' ')
-             call edisp(iuout,'ish: ascii file name is unknown.')
+             call edisp(iuout,'ISH: ascii file name is unknown.')
              call to_session('ish: ascii file name is unknown.')
              call ERPFREE(ieout,ISTAT)
              call pauses(1)
@@ -484,7 +484,7 @@ C Missing file name for conversion. Warn user, add message to error log
 C and exit ish.
            if(ascif(1:4).eq.'UNKN')then
              call edisp(iuout,' ')
-             call edisp(iuout,'ish: the ASCII file name is unknown.')
+             call edisp(iuout,'ISH: the ASCII file name is unknown.')
              call to_session('ish: the ASCII file name is unknown.')
              call ERPFREE(ieout,ISTAT)
              call pauses(1)

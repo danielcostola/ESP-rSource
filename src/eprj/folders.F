@@ -1743,11 +1743,11 @@ C Check existence of this zone's files.
         call FINDFIL(LMOIST(IZ),XST)
         L=LMOIST(IZ)
         if(.NOT.XST.and.MSTRZN(IZ))call usrmsg(
-     &    ' moisture transport file missing.',L,'W')
+     &    ' Moisture transport file missing.',L,'W')
         call FINDFIL(LGrdSt,XST)
         L=LGrdSt
         if(.NOT.XST.and.IZ.eq.IndxSt)call usrmsg(
-     &    ' structured mesh file missing.',L,'W')
+     &    ' Structured mesh file missing.',L,'W')
         call FINDFIL(lcfcin(IZ),XST)
         L=lcfcin(IZ)
         if(.NOT.XST.and.icfc(IZ).eq.1)call usrmsg(

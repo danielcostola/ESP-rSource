@@ -302,7 +302,7 @@ C Trace output ?
       write(outs,7)ICOMP
     7 format(' Zone',I3,' convective regime file error.')
       call edisp(iuout,outs)
-      CALL edisp(iuout,' run being terminated.')
+      CALL edisp(iuout,' Run being terminated.')
       goto 8
  1001 CALL edisp(iuout,' Convective regime file read error.')
       goto 1000

@@ -160,7 +160,7 @@ C Loop until end of file encountered and display stripped text.
         WRITE(ISUNIT,'(a)')OUTSTR(1:LNBLNK(OUTSTR))
         CALL edisp(iuout,OUTSTR)
         goto 73
-   72   CALL USRMSG(' ',' reached end of source file ','-')
+   72   CALL USRMSG(' ',' Reached end of source file ','-')
         CALL ERPFREE(ISUNIT,ISTAT)
         GOTO 33
       ELSEIF(INO1.EQ.9)THEN

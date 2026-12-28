@@ -5027,7 +5027,7 @@ C TRACE OUTPUT.
       endif
 
       return
-   99 call edisp(iuout,' BCL15: DATA INCOMPLETE.')
+   99 call edisp(iuout,' BCL15: data incomplete.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait
@@ -5310,7 +5310,7 @@ C TRACE OUTPUT.
       endif
 
       return
-   99 call edisp(iuout,' BCL16: DATA INCOMPLETE.')
+   99 call edisp(iuout,' BCL16: data incomplete.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait
@@ -7788,7 +7788,7 @@ C Trace output.
       END IF
 
       RETURN
-   99 call edisp(iuout,' bcl27: data incomplete.')
+   99 call edisp(iuout,' BCL27: data incomplete.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait
@@ -9100,7 +9100,7 @@ C Modify if computational time-step is less than one hour.
       endif
 
       return
-   99 call usrmsg(' ',' bcl99: data incomplete or in error.','W')
+   99 call usrmsg(' ',' BCL99: data incomplete or in error.','W')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait

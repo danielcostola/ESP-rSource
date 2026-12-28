@@ -67,7 +67,7 @@ C Strings for dos version of source and destination of db file.
 C If running unix this subroutine should not have been called.
       call isunix(unixok)
       if(unixok)then
-        call usrmsg('dbdoscopy is being called on a Unix/Linux/OSX',
+        call usrmsg('DBDOSCOPY is being called on a Unix/Linux/OSX',
      &    'computer environment - which could cause errors.','W')
       endif
 
@@ -172,7 +172,7 @@ C      character outs*124
 C Set folder separator (fs) to \ or / as required.
       call isunix(unixok)
       if(unixok)then
-        call usrmsg('dbdoscopy is being called on a Unix/Linux/OSX',
+        call usrmsg('DBDOSCOPY is being called on a Unix/Linux/OSX',
      &    'computer environment - which could cause errors.','W')
       endif
 
@@ -274,7 +274,7 @@ C Set folder separator (fs) to \ or / as required.
 C and a double quote character available in case of spaces in name.
       call isunix(unixok)
       if(unixok)then
-        call usrmsg('cmdfiledos is being called on a Unix/Linux/OSX',
+        call usrmsg('CMDFILEDOS is being called on a Unix/Linux/OSX',
      &    'computer environment - which could cause errors.','W')
       else
         dq = char(34)
@@ -348,7 +348,7 @@ C Set folder separator (fs) to \ or / as required.
 C and a double quote character available in case of spaces in name.
       call isunix(unixok)
       if(unixok)then
-        call usrmsg('cmdfiledos is being called on a Unix/Linux/OSX',
+        call usrmsg('CMDFILEDOS is being called on a Unix/Linux/OSX',
      &    'computer environment - which could cause errors.','W')
       else
         continue
@@ -424,7 +424,7 @@ C and a double quote character available in case of spaces in name.
         INQUIRE (FILE=longtfile,EXIST=XST)
         if(XST)then
           write(doit,'(2a)') 'rm -f ',longtfile(1:lnblnk(longtfile))
-          call lusrmsg('deleting file via',doit,'-')
+          call lusrmsg('Deleting file via',doit,'-')
           call runit(doit,'-')
         else
           ier=0
@@ -438,7 +438,7 @@ C and a double quote character available in case of spaces in name.
         INQUIRE (FILE=longtfile,EXIST=XST)
         if(XST)then
           write(doit,'(2a)') 'del ',longtfile(1:lnblnk(longtfile))
-          call lusrmsg('deleting file via',doit,'-')
+          call lusrmsg('Deleting file via',doit,'-')
           call runit(doit,'-')
         else
           ier=0
@@ -449,7 +449,7 @@ C and a double quote character available in case of spaces in name.
 C Check and see if it is gone.
       INQUIRE (FILE=longtfile,EXIST=XST)
       if(XST)then
-        call lusrmsg('file still exists. ',longtfile,'-')
+        call lusrmsg('File still exists. ',longtfile,'-')
         ier=-1
       endif
 

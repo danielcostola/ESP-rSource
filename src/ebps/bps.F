@@ -1392,9 +1392,9 @@ C Errors.
       if(unixok)then
         if(IOS.eq.2)then
           write(6,'(a)')
-     &      'bps: permission error getting parameters.'
+     &      'BPS: permission error getting parameters.'
         else
-          write(6,'(a)')'bps: error extracting parameters.'
+          write(6,'(a)')'BPS: error extracting parameters.'
         endif
         return
       endif

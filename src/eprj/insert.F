@@ -528,7 +528,7 @@ C If destimation is an older geo file update before copy.
         if(.NOT.same)then
           call eclose(gversion(icomp),1.1,0.01,newgeo)
           if(.NOT.newgeo)then
-            call edisp(iuout,' updating current zone before copy...')
+            call edisp(iuout,' Updating current zone before copy...')
             gversion(icomp) =1.1
             newgeo = .true.
             call geowrite2(IFIL+1,LGEOM(ICOMP),ICOMP,iuout,3,IER)
@@ -1012,7 +1012,7 @@ C copying the next surface.
             done=.true.
           endif
           if(.NOT.same)then
-            call edisp(iuout,' updating current zone...')
+            call edisp(iuout,' Updating current zone...')
             call eclose(gversion(ICOMP),1.1,0.01,newgeo)
             if(.NOT.newgeo)then
               gversion(icomp) =1.1
@@ -1324,7 +1324,7 @@ C boundary values for connection icon.
         MODIFYVIEW=.TRUE.
 
 C Save zone including the added surface.
-        call edisp(iuout,' updating current zone...')
+        call edisp(iuout,' Updating current zone...')
         call eclose(gversion(ICOMP),1.1,0.01,newgeo)
         if(.NOT.newgeo)then
           gversion(icomp) =1.1
@@ -3070,7 +3070,7 @@ C transform routine.
 C Logic from ETRANSW
 C Find transformation matrices that normalise face.
       call PLEQN(XX,YY,ZZ,N,VP,EQN,IER)
-      IF(IER.LT.0)CALL EDISP(iuout,'insvertinsurf plane equation error')
+      IF(IER.LT.0)CALL EDISP(iuout,'INSVERTINSURF plane equation error')
 
       DO 250 J = 1,3
         EP(J) = VP(J) + EQN(J)
@@ -3224,7 +3224,7 @@ C Now update the G7 common block to reflect additional surface.
         call zgupdate(itrc,icomp,ier)
       else
         write(outs,'(a,i4,a,i4,a,i2,a,i3)') 
-     &    'addedsurf: skip adding connect ',
+     &    'ADDEDSURF: skip adding connect ',
      &    NCON,' > ',MCON,' for zone',icomp,' connection',icon
         call edisp(iuout,outs)
         ier=1  ! pass back error state

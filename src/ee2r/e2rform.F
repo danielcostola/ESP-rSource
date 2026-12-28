@@ -656,7 +656,7 @@ C If Wavefront variant needed setup rifwave file name.
 
 C Create a glazing file, default type is 'glass' with user choice 
 C to treat as 'mkillum'.
-      call edisp(iuout,' creating glazing file. ')
+      call edisp(iuout,' Creating glazing file. ')
       CALL ERPFREE(iglzfil,ISTAT)
       CALL ERPFREE(iwglzfil,ISTAT)
       CALL ERPFREE(iwmatfil,ISTAT)
@@ -777,7 +777,7 @@ C Aternative glazing descriptions file.
 
 C Create an opaque materials file. Take all of the materials in
 C the existing mlc db and create a set of properties.
-      call edisp(iuout,' creating materials for opaque surfaces. ')
+      call edisp(iuout,' Creating materials for opaque surfaces. ')
       CALL ERPFREE(imatfil,ISTAT)
       if(ACT.eq.'i')then
  20     ltmp72=matfil
@@ -962,7 +962,7 @@ C Repeat for obj.mat.
       endif
 
 C Open the inside geometry/composition file.
-      call edisp(iuout,' creating inside composition. ')
+      call edisp(iuout,' Creating inside composition. ')
       CALL ERPFREE(irzfil,ISTAT)
       if(ACT.eq.'i')then
  22     ltmp72=rzfil
@@ -1305,7 +1305,7 @@ C Add materials based entries (i.e. Wavefront with separate layers).
 
 C Create a obj.rad file for use with Wavefront files. Use the
 C irofile unit temporarily.
-        call edisp(iuout,' creating site for Wavefront. ')
+        call edisp(iuout,' Creating site for Wavefront. ')
         CALL ERPFREE(irofil,ISTAT)
         if (SCENEPURP(ISCENE)(1:8).eq.'External')then
           write(tfile,'(a,a)') runpath(1:lnrp),'obj_ex.rad'
@@ -1521,7 +1521,7 @@ C mesh file depending on the status of both_esp_wave and focus_espg.
         WRITE(irofil,'(a)') '  '
 
 C Close obj.rad file, open the outsite geometry/composition file.
-        call edisp(iuout,' creating outside composition. ')
+        call edisp(iuout,' Creating outside composition. ')
         CALL ERPFREE(irofil,ISTAT)
       endif
 
@@ -2418,7 +2418,7 @@ C Debug.
 C        write(6,*) doit
 
         call runit(doit,'-')
-        call usrmsg('expanding obstructions...done.',' ','-')
+        call usrmsg('Expanding obstructions...done.',' ','-')
 
         CALL ERPFREE(irofil,ISTAT)
         CALL ERPFREE(ita1,ISTAT)
@@ -2429,7 +2429,7 @@ C original outside description file name.
         call FPOPEN(irofil,ISTAT,1,3,pfile)
         write(tfile,'(a,a)') runpath(1:lnrp),'exprofil'
         call FPOPEN(ita1,ISTAT,1,3,tfile)
-        call usrmsg('compacting file...',' ','-')
+        call usrmsg('Compacting file...',' ','-')
 
 C Make sure the first line of the exterior composition follows
 C e2r conventions.
@@ -2445,17 +2445,17 @@ C Remove temporary file and close.
  102    CALL EFDELET(ita1,ISTAT)
         call erpfree(ita1,istat)
         call erpfree(irofil,istat)
-        call usrmsg('compacting file...done.',' ','-')
+        call usrmsg('Compacting file...done.',' ','-')
       endif
 
       return
 
- 101  call edisp(iuout,'error reading temporary outside file.')
+ 101  call edisp(iuout,'Error reading temporary outside file.')
       call erpfree(ita1,istat)
       call erpfree(irofil,istat)
       return
 
- 103  call edisp(iuout,'error writing compact outside file.')
+ 103  call edisp(iuout,'Error writing compact outside file.')
       call erpfree(ita1,istat)
       call erpfree(irofil,istat)
       return

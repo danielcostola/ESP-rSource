@@ -6126,7 +6126,7 @@ C No longer getting closer so step back one and report.
               end do
             endif
           ELSEIF(IW.EQ.3)THEN
-            call edisp(iuout,'this option not yet working')
+            call edisp(iuout,'This option not yet working')
             goto 2  ! jump back to the menue.
           ELSEIF(IW.EQ.4)THEN
             goto 2  ! jump back to the menue.

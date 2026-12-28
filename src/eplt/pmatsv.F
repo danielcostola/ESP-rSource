@@ -371,7 +371,7 @@ C Inform user that simulation complete before returning.
      &            ' Remember to SAVE your results.','-')
       return
 
- 1000 write(outs,'(A,I3)') 'mznuma: weather file error @ rec ',irec
+ 1000 write(outs,'(A,I3)') 'MZNUMA: weather file error @ rec ',irec
       call edisp(iuout,outs)
       CALL EPWAIT
       GOTO 16

@@ -9499,7 +9499,7 @@ C Set coupling with contaminants network on/off.
      &    'on','cancel',' ',' ',' ',' ',' ',IHOWL,nbhelp)
         IF(IHOWL.EQ.1)THEN
           if (ICTDFAF(ICFD).eq.1) then
-            CALL EASKOK('All linkage data will be cleared.','continue?',
+            CALL EASKOK('All linkage data will be cleared.','Continue?',
      &        OK,nbhelp)
             IF(.NOT.OK)GOTO 144
           endif

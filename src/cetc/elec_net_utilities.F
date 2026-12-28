@@ -297,7 +297,7 @@ C     Do nothing
          call edisp(iuout,outs)
          write (OUTS,'(A,I1,A)') '(',mode,') is presently unsupported'
          call edisp(iuout,outs)
-         write (OUTS,'(A)') 'ABORTING SIMULATION.'
+         write (OUTS,'(A)') 'Aborting simulation.'
          call edisp(iuout,outs)
          STOP
       endif

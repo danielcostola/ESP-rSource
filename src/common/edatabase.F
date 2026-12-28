@@ -2543,12 +2543,12 @@ C Set folder separator (fs) to \ or / as required.
 
 C Assume that data on composites is in common MLC.
       IF(.NOT.MLDBOK)THEN
-        CALL LUSRMSG(' no information to put in ',LFMUL,'W')
+        CALL LUSRMSG(' No information to put in ',LFMUL,'W')
         IER=1
         RETURN
       ENDIF
       IF(NMLC.GT.MMLC)THEN
-        CALL LUSRMSG(' too many items to put in ',LFMUL,'W')
+        CALL LUSRMSG(' Too many items to put in ',LFMUL,'W')
         IER=1
         RETURN
       ENDIF
@@ -2757,12 +2757,12 @@ C Set folder separator (fs) to \ or / as required.
 
 C Assume that data on composites is in common MLC.
       IF(.NOT.MLDBOK)THEN
-        CALL LUSRMSG(' no information to put in ',LFMUL,'W')
+        CALL LUSRMSG(' No information to put in ',LFMUL,'W')
         IER=1
         RETURN
       ENDIF
       IF(NMLC.GT.MMLC)THEN
-        CALL LUSRMSG(' too many items to put in ',LFMUL,'W')
+        CALL LUSRMSG(' Too many items to put in ',LFMUL,'W')
         IER=1
         RETURN
       ENDIF

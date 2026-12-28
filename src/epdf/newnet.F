@@ -1523,7 +1523,7 @@ C Top level menu displaying component categories.
      &     'Components list',IER,nbhelp)
 
         if(ival(1).eq.0)then
-          call edisp(iuout,'nothing selected...')
+          call edisp(iuout,'Nothing selected...')
           goto 2
         else
 

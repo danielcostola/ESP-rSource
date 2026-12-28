@@ -697,7 +697,7 @@ C Error handling.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1002 write(louts,'(3a)') 'sifops: zone shading & insolation ',
+ 1002 write(louts,'(3a)') 'SIFOPS: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp(iuout,outstr)
@@ -705,7 +705,7 @@ C type of data involved.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1004 write(louts,'(3a)') 'sifops: zone shading & insolation ',
+ 1004 write(louts,'(3a)') 'SIFOPS: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp248(iuout,loutstr,90)

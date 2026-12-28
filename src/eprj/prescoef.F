@@ -1091,7 +1091,7 @@ C Create input file for CPCALC, if error return.
       nofi=1
       CALL EFOPSEQ(IUM,'ENVBUILD',3,IER)
       IF(IER.NE.0) THEN
-        CALL USRMSG('problems creating CpCalc input file',' ','W')
+        CALL USRMSG('Problems creating CpCalc input file',' ','W')
         IER=1
         RETURN
       ENDIF
@@ -1217,7 +1217,7 @@ C current pressure coefficients data held in common block.
 C Check the number of pressure coefficients and give a warning 
 C message if the number is too big.
       IF(NPRE.GT.MPRD)THEN
-        CALL LUSRMSG(' too many items to put in ',FINA,'W')
+        CALL LUSRMSG(' Too many items to put in ',FINA,'W')
         IER=1
         RETURN
       ENDIF
@@ -1688,7 +1688,7 @@ C prepended.
 
 C If problem return.
       IF(IER.NE.0) THEN
-        CALL USRMSG('problems reading press coef db',' ','W')
+        CALL USRMSG('Problems reading press coef db',' ','W')
         IER=1
         RETURN
       ENDIF

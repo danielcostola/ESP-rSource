@@ -929,9 +929,9 @@ C Check component has 1 connection only, to "moist air"
 C Return to calling module
       RETURN
 C Error handling
-  990 WRITE(IUOUT,*) ' cmp07s: connection error for component ',IPCOMP
+  990 WRITE(IUOUT,*) ' CMP07S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
-      STOP ' cmp07s: unresolvable error'
+      STOP ' CMP07S: unresolvable error'
       END
 
 C ******************** CMP08S ********************
@@ -991,9 +991,9 @@ C Check component has 1 connection only, to "moist air"
 C Return to calling module
       RETURN
 C Error handling
-  990 WRITE(IUOUT,*) ' cmp08s: connection error for component ',IPCOMP
+  990 WRITE(IUOUT,*) ' CMP08S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
-      STOP ' cmp08s: unresolvable error'
+      STOP ' CMP08S: unresolvable error'
       END
       
 C ******************** CMP09S ********************
@@ -2201,9 +2201,9 @@ C Check component has 1 connection only, to "water"
 C Return to calling module
       RETURN
 C Error handling
-  990 WRITE(IUOUT,*) ' cmp29s: connection error for component ',IPCOMP
+  990 WRITE(IUOUT,*) ' CMP29S: connection error for component ',IPCOMP
       WRITE(IUOUT,*) '         should be ',NCONS,' connection(s) to air'
-      STOP ' cmp29s: unresolvable error'
+      STOP ' CMP29S: unresolvable error'
       END
 
 C ******************** CMP30S ********************
@@ -6233,7 +6233,7 @@ C     ITERATION VARIABLES
       ! Determine the outlet relative humidity
       fRHOut = PCRH2(fTdbOut,fWOut,1013.25)
       If(fRHOut>100.) Then
-         WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+         WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: ',
      &                'Calculated outlet relative humidity above 100.'
          WRITE(IUOUT,*) ' Combination of rated flow rate, total ',
      &                'cooling, and SHR yields exit conditions '
@@ -6249,7 +6249,7 @@ C     ITERATION VARIABLES
      &               (fTdbOut*1.006))/(2501.+
      &               (1.805*fTdbOut))
             fHTinWout = ENTHP2(fTdbIn,fWOut)*1000.
-            WRITE(IUOUT,*) ' getBypassFactorCMP144: adjusting SHR: ', 
+            WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: adjusting SHR: ', 
      &                     fSHRrated
             fSHRrated = (fHTinWout-fEnthOut)/((fSpecVolIn*fQtotRated)/
      &                   fFlowRated)
@@ -6279,11 +6279,11 @@ C     ITERATION VARIABLES
          fTadp = fTOne-((fDelta*fTOne*fFuncOne)/(fFuncTwo-fFuncOne))
          ! Check to see if temperature is rational
          IF(fTadp <= -273) THEN
-            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+            WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: ',
      &                'Bypass iterated to below absolute zero.'
           STOP ' CMP135S: unresolvable error'
          ELSEIF(fTadp>50.) THEN
-            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+            WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: ',
      &                'Bypass iterated to above 50 oC.'
           STOP ' CMP135S: unresolvable error'
          ENDIF
@@ -6292,7 +6292,7 @@ C     ITERATION VARIABLES
          iIter = iIter+1
          fTOne = fTadp
          IF(iIter == iItermax) THEN
-            WRITE(IUOUT,*) ' getBypassFactorCMP144: ',
+            WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: ',
      &                'Max iterations exceed.'
             WRITE(IUOUT,*) ' The rated SHR:',fSHRrated, 
      &                ' may be causing this. The line defined by the ',
@@ -6314,7 +6314,7 @@ C     ITERATION VARIABLES
       ! Compute the bypass factor at rated conditions
       fBFrated = (fEnthOut-fEnthADP)/(fEnthIn-fEnthADP)
       IF(fBFrated<0) Then
-         WRITE(IUOUT,*) ' getBypassFactorCMP144: bypass factor ',
+         WRITE(IUOUT,*) ' GETBYPASSFACTORCMP144: bypass factor ',
      &         fBFrated, ' is less than zero.'
          fBFrated=0. 
          STOP ' CMP135S: unresolvable error'

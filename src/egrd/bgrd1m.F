@@ -99,9 +99,9 @@ C Draw the appropriate graph (as passed into the subroutine).
       IF(.NOT.ZONOK.AND.(INO.GE.3.AND.INO.LE.5))THEN
 
 C Trap un-accepted options.
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.(INO.GE.7.AND.INO.LE.9))THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone.
@@ -242,7 +242,7 @@ C Delete an existing 1D gridding file.
             CALL EFDELET(IUNIT,ISTAT)
             LMOIST(IZ)=' '
           ELSE
-            CALL USRMSG(' ',' moisture file does not exist.','W')
+            CALL USRMSG(' ',' Moisture file does not exist.','W')
           ENDIF
         ENDIF
       ELSEIF(INO.EQ.MITEM-2)THEN
@@ -377,7 +377,7 @@ C Enter moisture permeability.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected.','W')
+     &    ' One index and three coefficents are expected.','W')
           GOTO 10
         ENDIF
         K=0
@@ -395,7 +395,7 @@ C Enter moisture capacity.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected.','W')
+     &    ' One index and three coefficents are expected.','W')
           GOTO 10
         ENDIF
         K=0
@@ -413,7 +413,7 @@ C Enter thermal vapour diffusion.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.2)THEN
           CALL USRMSG(' ',
-     &    ' one index and one coefficent are expected.','W')
+     &    ' One index and one coefficent are expected.','W')
           GOTO 10
         ENDIF
         K=0

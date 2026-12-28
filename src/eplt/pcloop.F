@@ -975,7 +975,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCBDAT'
+         WRITE(ITU,*) ' Entering subroutine PCBDAT'
       ENDIF
 
       iunit=ifil+9
@@ -1567,7 +1567,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE CLACDL'
+         WRITE(ITU,*) ' Entering subroutine CLACDL'
       ENDIF
 
 C If iteration in operation, recover CDTSV1(?,?,?,?) values.
@@ -1645,7 +1645,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE CLSNDL'
+         WRITE(ITU,*) ' Entering subroutine CLSNDL'
       ENDIF
 
 C If iteration in operation, recover SVSAV1(?,?) values.
@@ -3048,7 +3048,7 @@ c Trace output
 c Fatal error tests
       if(int(pmiscd(icfp,idtypp,iperp,1)).ne.6)then
         call edisp(iuout,
-     &    ' pcl05: fatal error on number of control data items.')
+     &    ' PCL05: fatal error on number of control data items.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -3060,7 +3060,7 @@ c Fatal error tests
      &  iclctp.ne.21.and.iclctp.ne.22.and.iclctp.ne.23.and.
      &  iclctp.ne.40)then
          call edisp(iuout,
-     &     ' pcl05: fatal error on controller type control law.')
+     &     ' PCL05: fatal error on controller type control law.')
          close(ieout)
          CALL ERPFREE(ieout,ISTAT)
          call epwait
@@ -3104,7 +3104,7 @@ c is zero, calculate sum of mass diversion ratios.
 
 c Test for 'realistic' values.
       if(sgu.lt.sgl)then
-         call edisp(iuout, ' pcl05: fatal error on signal set point.')
+         call edisp(iuout, ' PCL05: fatal error on signal set point.')
          close(ieout)
          CALL ERPFREE(ieout,ISTAT)
          call epwait
@@ -3260,7 +3260,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE pcl07'
+         WRITE(ITU,*) ' Entering subroutine pcl07'
       ENDIF
 
 C Fatal error test.
@@ -3406,7 +3406,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCL08'
+         WRITE(ITU,*) ' Entering subroutine PCL08'
       ENDIF
 
 C Fatal error test.
@@ -3575,7 +3575,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCL09'
+         WRITE(ITU,*) ' Entering subroutine PCL09'
       ENDIF
 
 C Fatal error test.
@@ -4803,7 +4803,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PSYSPT'
+         WRITE(ITU,*) ' Entering subroutine PSYSPT'
       ENDIF
 
 C Establish supply enthalpy.

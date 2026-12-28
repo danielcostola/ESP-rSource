@@ -1985,7 +1985,7 @@ c If the system is a horizontal slinky,
 c In the case that igshp_type is not equal to 1,2,3,or 4, write an error to the 
 c screen
        else
-          WRITE(IUOUT,*) ' GSHP_pump_power: GSHP configuration '
+          WRITE(IUOUT,*) ' GSHP_PUMP_POWER: GSHP configuration '
           WRITE(IUOUT,*) ' number outside acceptable range ',igshp_type
           return
        endif

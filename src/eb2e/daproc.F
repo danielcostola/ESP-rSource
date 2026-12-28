@@ -871,7 +871,7 @@ C Read the header information.
         CALL EGETWI(OUTSTR,K,INTSPH,0,0,'-','NTSPH',IER)
         if(INTSPH.ne.NTSPH)then
           msgl2='that of the current file.'
-          call usrmsg('exchange file NTSPH is different from',msgl2,'W')
+          call usrmsg('Exchange file NTSPH is different from',msgl2,'W')
           ier=1
           return
         endif
@@ -1238,7 +1238,7 @@ C Check for global success in controlling all zones.
 
       ELSE
 
-        CALL EDISP(IUOUT,'Scanres: error, not a known mode')
+        CALL EDISP(IUOUT,'SCANRES: error, not a known mode')
         STOP
 
       ENDIF

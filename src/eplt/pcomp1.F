@@ -3403,7 +3403,7 @@ C Calculate the NTUr
           ELSE
             WRITE(outs,*) 'NTUr ',NTUR, ' NTUa ',NTUA, ' T ',TWEXI
             call edisp(iuout,outs)
-            call edisp(iuout,'maximum number of iterations exceeded.')
+            call edisp(iuout,'Maximum number of iterations exceeded.')
           ENDIF
 
 C Store the value of TWEX            

@@ -645,7 +645,7 @@ C from ebld/mstmsc.F, lines 541 ff.
       ENDIF
       IF(Psat01m.LT.SMALL)then
         write(outs,'(a,F12.6,a)')
-     &   'Psat01m: small saturation vapour pressure at ',TC,' C.'
+     &   'PSAT01M: small saturation vapour pressure at ',TC,' C.'
         call edisp(iuout,outs)
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)

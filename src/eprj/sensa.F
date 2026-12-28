@@ -863,7 +863,7 @@ C The location array is partly filled.
 
 C Scan all connections for outside facing surfaces.
           write(LLOC(icurrent),'(a)') 'all_facade'
-          call edisp(iuout,'scanning for outside connections.')
+          call edisp(iuout,'Scanning for outside connections.')
           do icc = 1, NCON
             if(ICT(icc).eq.0)then
 
@@ -4970,7 +4970,7 @@ C Clear MLC and material lists of what has been processed.
           pastmat(loop)=0
         enddo
 
-        call edisp(iuout,'thermophysical property test...')
+        call edisp(iuout,'Thermophysical property test...')
 
 C Loop through zones and if associated then preview or edit.
         do IZ=1,NCOMP
@@ -4980,7 +4980,7 @@ C Loop through zones and if associated then preview or edit.
             call UMATAE01(iz,itis,rv,'e')
           endif
         enddo
-        call edisp(iuout,'thermophysical property test...done.')
+        call edisp(iuout,'Thermophysical property test...done.')
       elseif(IDTYPU(itis).eq.2) then  ! if MLC focus
         write(outs,'(3a,i2)')' Composite construction: ',
      &    MATNAM(itis,1)(1:lnblnk(MATNAM(itis,1))),
@@ -5008,7 +5008,7 @@ C Next step is to update each of the zone construction files (if editing).
      &      'Updating zone construction files...done.')
         endif
       elseif(IDTYPU(itis).eq.3) then  ! if weather focus
-        call edisp(iuout,'weather change not yet done.')
+        call edisp(iuout,'Weather change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.4) then  ! if operation focus
 
@@ -5023,13 +5023,13 @@ C with an uncertainty action (itact) and if so preview or edit.
         enddo
 
       elseif(IDTYPU(itis).eq.5) then  ! if hc coefficients
-        call edisp(iuout,'zone hc change not yet done.')
+        call edisp(iuout,'Zone hc change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.6) then  ! if optical
-        call edisp(iuout,'zone optical change not yet done.')
+        call edisp(iuout,'Zone optical change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.101) then  ! if geometry focus
-        call edisp(iuout,'zone surf area change not yet done.')
+        call edisp(iuout,'Zone surf area change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.1001) then  ! if control focus
 
@@ -5734,7 +5734,7 @@ C Re-read the zone operation file.
             CALL EROPER(ITRC,ITRU,IUO,IZONE,IER)
             call edisp(iuout,'Scanning zone operation file...done.')
           ELSE
-            call usrmsg('Operation file not found.','returning','W')
+            call usrmsg('Operation file not found.','Returning','W')
             return
           ENDIF
 

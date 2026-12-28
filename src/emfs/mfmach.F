@@ -1818,7 +1818,7 @@ C Check flow directions and if invalid skip Ccp calculation.
          WRITE(outs,'(A,I2)') ' MF220C warning: connection ',ICNN
          call edisp(icout,outs)
          call edisp(icout,
-     &   ' reverse flow; Ccp for junction reset to zero')
+     &   ' Reverse flow; Ccp for junction reset to zero')
          GOTO 30
       END IF
 
@@ -1910,7 +1910,7 @@ C Check flow directions and if invalid skip Ccp calculation.
          WRITE(outs,'(A,I2)') ' MF230C warning: connection ',ICNN
          call edisp(icout,outs)
          call edisp(icout,
-     &   ' reverse flow; Ccp for junction reset to zero')
+     &   ' Reverse flow; Ccp for junction reset to zero')
          GOTO 30
       END IF
 
@@ -2013,7 +2013,7 @@ C Check flow directions and if invalid skip Ccp calculation.
          WRITE(outs,'(A,I2)') ' MF240C warning: connection ',ICNN
          call edisp(icout,outs)
          call edisp(icout,
-     &   ' reverse flow; Ccp for junction reset to zero')
+     &   ' Reverse flow; Ccp for junction reset to zero')
          GOTO 30
       END IF
 
@@ -2120,7 +2120,7 @@ C Check flow directions and if invalid skip Ccp calculation
          WRITE(outs,'(A,I2)') ' MF250C warning: connection ',ICNN
          call edisp(icout,outs)
          call edisp(icout,
-     &   ' reverse flow; Ccp for junction reset to zero')
+     &   ' Reverse flow; Ccp for junction reset to zero')
          GOTO 30
       END IF
 

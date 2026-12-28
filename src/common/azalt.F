@@ -124,7 +124,7 @@ C  in north or south hemispheres.
       RETURN
 
    14 call edisp(iuout,' Lat/Lon error in AZALT:')
-      call edisp(iuout,' default site Glasgow (55.9N, 4.15W)')
+      call edisp(iuout,' Default site Glasgow (55.9N, 4.15W)')
       CALL EASKOK('Lat. > +/- 90.0 deg. or Long. diff. > +/- 15 deg.',
      &  'Continue with default values?',OK,nbhelp)
       if(.NOT.OK)STOP

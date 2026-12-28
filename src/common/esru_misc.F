@@ -1301,7 +1301,7 @@ C contain spaces).
             BLOCKTYP(ICOMP,I)='obs '
           ENDIF
         ELSE
-          CALL USRMSG(' mismatch block descr in',OUTSTR,'W')
+          CALL USRMSG(' Mismatch block descr in',OUTSTR,'W')
         ENDIF
 
    10 CONTINUE
@@ -1905,7 +1905,7 @@ C sensor name then read the viewfactors and exit.
             CUBN(I)=WORD(1:6)
           ENDIF
         ELSE
-          CALL USRMSG(' mismatch sensor descr. in',OUTSTR,'W')
+          CALL USRMSG(' Mismatch sensor descr. in',OUTSTR,'W')
         ENDIF
 
 C If view factors have been previously defined the keyword *MRTVIEW
@@ -2433,7 +2433,7 @@ C Error handling.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1002 write(louts,'(3a)') 'sifimport: zone shading & insolation ',
+ 1002 write(louts,'(3a)') 'SIFIMPORT: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp(iuout,outstr)
@@ -2441,7 +2441,7 @@ C type of data involved.
 
 C Error written out in several lines with message identifying the
 C type of data involved.
- 1004 write(louts,'(3a)') 'sifimport: zone shading & insolation ',
+ 1004 write(louts,'(3a)') 'SIFIMPORT: zone shading & insolation ',
      &   message(1:lnblnk(message)),' in the line '
       call edisp248(iuout,louts,90)
       call edisp248(iuout,loutstr,90)
@@ -4933,7 +4933,7 @@ C Display a list of groups. Allow uset to select.
           do j=1,limit
             INPIC=INPIC+1
             IVALS(INPIC)=izglist(IGVAL(1),j)
-            write(outs,*) 'including ',zname(IVALS(INPIC))
+            write(outs,*) 'Including ',zname(IVALS(INPIC))
             call edisp(iuout,outs)
           enddo
           return
@@ -4959,19 +4959,19 @@ C so update IVALS and loop back for another.
             if (INPIC.lt.NCOMP) then
               INPIC=INPIC+1
               IVALS(INPIC)=IFOC
-              write(outs,*) 'added ',vert(ivert)(2:lnblnk(vert(ivert)))
+              write(outs,*) 'Added ',vert(ivert)(2:lnblnk(vert(ivert)))
               call edisp(iuout,outs)
             endif
           ELSE
             INPIC=INPIC-1
-            write(outs,*) 'removed ',
+            write(outs,*) 'Removed ',
      &        vert(ivert)(2:lnblnk(vert(ivert)))
             call edisp(iuout,outs)
           ENDIF
         ELSEIF(INPIC.EQ.0)THEN
           INPIC=1
           IVALS(INPIC)=IFOC
-          write(outs,*) 'added ',vert(ivert)(2:lnblnk(vert(ivert)))
+          write(outs,*) 'Added ',vert(ivert)(2:lnblnk(vert(ivert)))
           call edisp(iuout,outs)
         ENDIF
       endif
@@ -5606,7 +5606,7 @@ C Get match.
       I=IZSTOCN(IZONE,ISFN)
       if(I.eq.0)then
         write(msg,'(a,i3,a,i3)') 
-     &    'SuRADJ WARNING: returned connection 0 for zn',izone,
+     &    'SURADJ WARNING: returned connection 0 for zn',izone,
      &    ' surf ',isfn
         call edisp(iuout,msg)
         return
@@ -5868,7 +5868,7 @@ C Echo search criteria.
       if(MMOD.EQ.8)then
         continue
       else
-        write(outs,*,IOSTAT=ios,ERR=16) 'models in folder ',subpath
+        write(outs,*,IOSTAT=ios,ERR=16) 'Models in folder ',subpath
         call edisp(iuout,outs)
       endif
 
@@ -6070,11 +6070,11 @@ C << not sure >>
 
    1  if(IOS.eq.2)then
         call edisp(iuout,
-     &  'fdpwdtocfg: permission error composing path or file.')
+     &  'FDPWDTOCFG: permission error composing path or file.')
         call edisp(iuout,fstring)
       else
         call edisp(iuout,
-     &    'fdpwdtocfg: error composing path or file from string.')
+     &    'FDPWDTOCFG: error composing path or file from string.')
         call edisp(iuout,fstring)
       endif
       return

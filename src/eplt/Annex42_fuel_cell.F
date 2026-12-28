@@ -386,7 +386,7 @@ C electrical output and one to control the auxiliary burner.
 C---------------------------------------------------------------------------------
       N_expect = 2
       IF(NCI(IPCOMP) /= N_expect) THEN
-        WRITE(ITU,*) ' SOFC_A42_static: incorrect number',
+        WRITE(ITU,*) ' SOFC_A42_STATIC: incorrect number',
      &               ' of controlled variables specified.'
       ENDIF
 
@@ -426,9 +426,9 @@ C-----There should be one connection each to nodes 6 and 14.
       END DO
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: incorrect number of'
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: incorrect number of'
         WRITE(IUOUT,*) ' connection for component ',IPCOMP
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 
@@ -448,16 +448,16 @@ C-------------------------------------------------------------------------------
       mistake = .false.
       IF( ICONTP( ICONDX(IPCOMP, 6,1) ) /= 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: incorrect connection type'
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: incorrect connection type'
         WRITE(IUOUT,*) ' to node 6 for component ',IPCOMP
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
       mistake = .false.
       IF( ICONTP( ICONDX(IPCOMP,14,1) ) /= 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: incorrect connection type'
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: incorrect connection type'
         WRITE(IUOUT,*) ' to node 14 for component ',IPCOMP
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 
@@ -545,9 +545,9 @@ C-------------------------------------------------------------------------------
      &                      + chi_fuel_CO2 + chi_fuel_N2 + chi_fuel_O2
       CALL ECLOSE(fuel_molefrac_total,1.0,0.001,CLOSE)
       IF(.not.CLOSE)THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: molar fractions of fuel'
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: molar fractions of fuel'
         WRITE(IUOUT,*) ' do not sum to unity.'
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 C---------------------------------------------------------------------------------
@@ -575,9 +575,9 @@ C-------------------------------------------------------------------------------
       compressor_3           = ADATA(IPCOMP,36)
       Compressor_heat_loss   = ADATA(IPCOMP,37)
       IF( Compressor_heat_loss>1. )THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: heat loss ratio of fuel '
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: heat loss ratio of fuel '
         WRITE(IUOUT,*) ' compressor must be less than 1. '
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 
@@ -602,9 +602,9 @@ C-------------------------------------------------------------------------------
      &                     + chi_air_Ar + chi_air_CO2
       CALL ECLOSE(air_molefrac_total,1.0,0.001,CLOSE)
       IF(.not.CLOSE)THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: molar fractions of air'
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: molar fractions of air'
         WRITE(IUOUT,*) ' do not sum to unity.'
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 C---------------------------------------------------------------------------------
@@ -628,9 +628,9 @@ C-------------------------------------------------------------------------------
       blower_3          = ADATA(IPCOMP,52)
       Blower_heat_loss  = ADATA(IPCOMP,53)
       IF( Blower_heat_loss>1. )THEN
-        WRITE(IUOUT,*) ' SOFC_A42_static: heat loss ratio of air '
+        WRITE(IUOUT,*) ' SOFC_A42_STATIC: heat loss ratio of air '
         WRITE(IUOUT,*) ' supply blower must be less than 1. '
-        STOP ' SOFC_A42_static: unresolvable error'
+        STOP ' SOFC_A42_STATIC: unresolvable error'
       END IF
 
 
@@ -771,7 +771,7 @@ C=========
       IF (CLOSE) THEN
         battery_capacity         = 1.E-5
         WRITE(IUOUT,*)
-     &' SOFC_A42_static: battery capacity must not be zero.'
+     &' SOFC_A42_STATIC: battery capacity must not be zero.'
         WRITE(IUOUT,*)' It has been set to 1.E-5 J'
       ENDIF
       battery_max_charge_rate    = ADATA(IPCOMP,105)
@@ -1649,7 +1649,7 @@ C---------Unit is starting-up. Shutdown cannot be initiated until start-up compl
         ELSE
 C---------Error trap.
           WRITE(IUOUT,*) ' Impossible operating sequence [a]'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
         ENDIF
 
 C-----The external controller is requesting electrical power.
@@ -1686,7 +1686,7 @@ C---------procedure-has completed; otherwise continue start-up procedure.
         ELSE
 C---------Error trap.
           WRITE(IUOUT,*) ' Impossible operating sequence [b]'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
         ENDIF
 
       ENDIF
@@ -1869,7 +1869,7 @@ C above.  The following code is used to protect subsequent calculation for the
 C specific case of NSINC=1 and when FCPM_elec_min=0.
 C---------------------------------------------------------------------------------
         IF( NSINC==1 .and. Pel<1. ) THEN
-          WRITE(IUOUT,*) ' SOFC_A42_coeffgen: Resetting Pel'
+          WRITE(IUOUT,*) ' SOFC_A42_COEFFGEN: Resetting Pel'
           WRITE(IUOUT,*) ' to 100 W at NSINC=',NSINC
           Pel = 100.
         ENDIF
@@ -1885,9 +1885,9 @@ C-------------------------------------------------------------------------------
      &           ( 1. - MAX( OPER_TIME_HRS-FCPM_degrade_thresh , 0. )
      &                  *FCPM_degrade_optime )
         IF ( eta_el <= 0. .or. eta_el > 1. ) THEN
-          WRITE(IUOUT,*) ' SOFC_A42_coeffgen: FC elec eff =',eta_el
+          WRITE(IUOUT,*) ' SOFC_A42_COEFFGEN: FC elec eff =',eta_el
           WRITE(IUOUT,*) ' This is unrealistic. Adjust coeffs.'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
         ENDIF
 
 
@@ -1918,7 +1918,7 @@ C-------------------------------------------------------------------------------
             WRITE(IUOUT,*) ' No containment has been defined for the '
             WRITE(IUOUT,*) ' SOFC-cogen plant component. Therefore, '
             WRITE(IUOUT,*) ' the fuel cannot be drawn at room T. '
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           ELSE
             T_comp_in = PCNTMF(IPCOMP)
           END IF
@@ -1929,7 +1929,7 @@ C-------------------------------------------------------------------------------
         CASE DEFAULT
           WRITE(IUOUT,*) ' The fuel must be drawn either at room T '
           WRITE(IUOUT,*) ' or the outdoor T.'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -1970,7 +1970,7 @@ C Warn user if temperature rise of fuel through compressor is unrealistic.
 C---------------------------------------------------------------------------------
         IF( ( ( 1.-Compressor_heat_loss ) * comp_Pel
      &        / ( Ndot_FCPM_fuel*cphat_fuel ) ) > 100. ) THEN
-          WRITE(IUOUT,*) ' SOFC_A42_coeffgen: temp rise of fuel in',
+          WRITE(IUOUT,*) ' SOFC_A42_COEFFGEN: temp rise of fuel in',
      &                   ' compressor is > 100 oC.'
           WRITE(IUOUT,*) ' Examine validatity of input data.'
         END IF
@@ -2077,7 +2077,7 @@ C-------------------------------------------------------------------------------
             WRITE(IUOUT,*) ' No containment has been defined for the '
             WRITE(IUOUT,*) ' SOFC-cogen plant component. Therefore, '
             WRITE(IUOUT,*) ' the air cannot be drawn at room T. '
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           ELSE
             T_blower_in = PCNTMF(IPCOMP)
           END IF
@@ -2088,7 +2088,7 @@ C-------------------------------------------------------------------------------
         CASE DEFAULT
           WRITE(IUOUT,*) ' The air must be drawn either at room T '
           WRITE(IUOUT,*) ' or the outdoor T.'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -2163,7 +2163,7 @@ C-------------------------------------------------------------------------------
         IF(CLOSE)THEN
           IF( ( ( 1.-Blower_heat_loss ) * blower_Pel
      &          / ( Ndot_FCPM_air*cphat_air ) ) > 100. ) THEN
-            WRITE(IUOUT,*) ' SOFC_A42_coeffgen: temp rise of air in',
+            WRITE(IUOUT,*) ' SOFC_A42_COEFFGEN: temp rise of air in',
      &                     ' air supply blower is > 100 oC.'
             WRITE(IUOUT,*) ' Examine validatity of input data.'
           END IF
@@ -2227,7 +2227,7 @@ C-------------------------------------------------------------------------------
             WRITE(IUOUT,*) ' No containment has been defined for the '
             WRITE(IUOUT,*) ' SOFC-cogen plant component. Therefore, '
             WRITE(IUOUT,*) ' the water cannot be supplied at room T. '
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           ELSE
             T_pump_in = PCNTMF(IPCOMP)
           END IF
@@ -2239,7 +2239,7 @@ C-------------------------------------------------------------------------------
         CASE DEFAULT
           WRITE(IUOUT,*) ' The liq water must be supplied either at '
           WRITE(IUOUT,*) ' room T or water mains T.'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -2273,7 +2273,7 @@ C-------------------------------------------------------------------------------
         IF (.NOT.CLOSE) THEN
         IF( ( ( 1.-Pump_heat_loss ) * pump_Pel
      &        / ( Ndot_FCPM_liqwater*cphat_liqwater ) ) > 70. ) THEN
-          WRITE(IUOUT,*) ' SOFC_A42_coeffgen: temp rise of water in',
+          WRITE(IUOUT,*) ' SOFC_A42_COEFFGEN: temp rise of water in',
      &                   ' pump is > 70 oC.'
           WRITE(IUOUT,*) ' Examine validatity of input data.'
         END IF
@@ -2413,7 +2413,7 @@ C---------Air temperature of room containing SOFC-cogen device.
             WRITE(IUOUT,*) ' No containment has been defined for the '
             WRITE(IUOUT,*) ' SOFC-cogen plant component. Therefore, '
             WRITE(IUOUT,*) ' FCPM skin losses cannot be calc this way.'
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           ELSE
             T_room = PCNTMF(IPCOMP)
           END IF
@@ -2426,7 +2426,7 @@ C---------Skin losses (W).
         CASE DEFAULT
           WRITE(IUOUT,*) ' Invalid method for calculating skin ',
      &                   ' loss from FCPM.'
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -2487,7 +2487,7 @@ C-----------Calculate burner output.
           CASE DEFAULT
             WRITE(IUOUT,*) ' Auxiliary burner cap must be specified',
      &                     ' in terms of fuel input or heat output. '
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           END SELECT
 
 
@@ -2619,7 +2619,7 @@ C---------Air temperature of room containing SOFC-cogen device.
             WRITE(IUOUT,*) ' No containment has been defined for the '
             WRITE(IUOUT,*) ' SOFC-cogen plant component. This is '
             WRITE(IUOUT,*) ' required when modelling an aux burner.'
-            STOP ' SOFC_A42_coeffgen: unresolvable error'
+            STOP ' SOFC_A42_COEFFGEN: unresolvable error'
           ELSE
             T_room = PCNTMF(IPCOMP)
           END IF
@@ -2740,7 +2740,7 @@ C-------Error in input file.
         CASE DEFAULT
           WRITE(IUOUT,*) ' Invalid indication regarding existence of',
      &                   ' auxiliary burner. '
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -3108,7 +3108,7 @@ C-------Error in input file.
         CASE DEFAULT
           WRITE(IUOUT,*) ' Invalid indication regarding existence of',
      &                   ' dilution air system. '
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 
@@ -3167,7 +3167,7 @@ C-------Error in input file.
         CASE DEFAULT
           WRITE(IUOUT,*) ' Invalid indication regarding existence of',
      &                   ' HRV. '
-          STOP ' SOFC_A42_coeffgen: unresolvable error'
+          STOP ' SOFC_A42_COEFFGEN: unresolvable error'
 
         END SELECT
 

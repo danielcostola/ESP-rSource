@@ -110,9 +110,9 @@ C Draw the appropriate graph.
       IF(.NOT.ZONOK.AND.((INO.GE.3.AND.INO.LE.6).OR.INO.EQ.13))THEN
 
 C Trap unacceptable options.
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.INO.GE.8.AND.INO.LE.11)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone and update the wireframe.

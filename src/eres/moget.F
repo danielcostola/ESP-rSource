@@ -5809,10 +5809,10 @@ C << ?? do we need to pay attention to ireportunit ?? >>
 
   99  if(IOS.eq.2)then
         write(outs,'(a,4i6)') 
-     &    'getstats: no permission to scan data @ rec ',
+     &    'GETSTATS: no permission to scan data @ rec ',
      &    IREC,NZI,IZONE,ISIM
       else
-        write(outs,'(a,4i6)') 'getstats: scanning data @ rec ',
+        write(outs,'(a,4i6)') 'GETSTATS: scanning data @ rec ',
      &    IREC,NZI,IZONE,ISIM
       endif
       call usrmsg(outs,' cannot continue results recovery.','F')
@@ -5820,17 +5820,17 @@ C << ?? do we need to pay attention to ireportunit ?? >>
 
   98  if(IOS.eq.2)then
         write(outs,'(a,4i6)') 
-     &    'getstats: no permission to scan xd @ rec ',
+     &    'GETSTATS: no permission to scan xd @ rec ',
      &    IREC,NZI,IZONE,ISIM
       else
-        write(outs,'(a,4i6)') 'getstats: scanning xd @ rec ',
+        write(outs,'(a,4i6)') 'GETSTATS: scanning xd @ rec ',
      &    IREC,NZI,IZONE,ISIM
       endif
       call usrmsg(outs,' cannot continue results recovery.','F')
       return
 
  999  write(outs,'(a,4i6)') 
-     & 'getstats: record out of range (day? zone?) scanning xd @ rec ',
+     & 'GETSTATS: record out of range (day? zone?) scanning xd @ rec ',
      &  IREC,IDAY,IZONE,ISIM
       call usrmsg(outs,' cannot continue results recovery.','W')
       return

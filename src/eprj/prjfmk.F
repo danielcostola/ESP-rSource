@@ -1330,7 +1330,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -1704,7 +1704,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -2296,7 +2296,7 @@ C Delete items in IVERT array. Sort IVERT first.
 
 C Copy periods.
         IX=1
-        CALL EDISP(IUOUT,'choose daytype to copy periods from')
+        CALL EDISP(IUOUT,'Choose daytype to copy periods from')
         CALL EPICKS(IX,KSTR,' ','choose daytype to copy periods from',
      &    12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
         IDTY=KSTR(1)

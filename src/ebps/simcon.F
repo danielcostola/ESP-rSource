@@ -2580,7 +2580,7 @@ C Shift the menu index back to get trace index.
 
 C Trace output of library save.
         if(IZT.eq.0)then
-          call edisp(iuout,'no zones yet for library save trace...')
+          call edisp(iuout,'No zones yet for library save trace...')
           goto 4
         endif
         call edisp(iuout,'Selected zone & surface flux balance trace.')

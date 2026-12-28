@@ -200,7 +200,7 @@ C        6: -Z (bottom) - +Z (top)
 C Recover sensor vievfactors.
       IUF=IFIL+1
       if(LVIEW(IZONE)(1:7).eq.'UNKNOWN')then
-        call edisp(iuout,'skipping SENMRT (no viewfactors)')
+        call edisp(iuout,'Skipping SENMRT (no viewfactors)')
         return
       endif
       LMRT=LVIEW(IZONE)
@@ -229,7 +229,7 @@ C Check view factors sum to one (if not then scale).
             FFL(ISENS,I,J)=FFL(ISENS,I,J)/sum
  25       continue
         else
-          call edisp(iuout,'error in sensor view factors.')
+          call edisp(iuout,'Error in sensor view factors.')
         endif
  10   continue
 
@@ -287,7 +287,7 @@ C      write(6,*) (GVAL(I),I=1,NTS)
 
       return
 
- 99   call edisp(iuout,' reading error in SENMRT')
+ 99   call edisp(iuout,' Reading error in SENMRT')
 
       return
       end

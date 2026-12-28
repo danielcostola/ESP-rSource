@@ -315,7 +315,7 @@ C Add a gremlin at end of list. First check that it doesn't exceed the
 C maximum.
         if (itmp.eq.1) then
           if (NGRM+1.gt.MGRM) then
-            call USRMSG('cannot add another','maximum reached',
+            call USRMSG('Cannot add another','maximum reached',
      &        '-')
             goto 4
           endif

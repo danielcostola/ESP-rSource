@@ -446,7 +446,7 @@ C and save the system configuration file.
               RETURN
             ENDIF
           endif
-          call edisp(IUOUT,' updating model configuration...')
+          call edisp(IUOUT,' Updating model configuration...')
           CALL EMKCFG('-',IER)
         else
           call usrmsg('Cannot save model configuration that was ',
@@ -1246,7 +1246,7 @@ C Write out the type labels and associated areas.
       RETURN
 
  1    call usrmsg(' Project demands file transfer error.',
-     &            ' returning to menu...','W')
+     &            ' Returning to menu...','W')
       RETURN
 
 C Error messages.
@@ -1450,7 +1450,7 @@ C logical problem set to true if daytype might not be sorted.
       character calename*32,calentag*12,calendayname*32
 
       if(idmdver.eq.0)then
-        call edisp(iuout,'older format dispersed demands file detected')
+        call edisp(iuout,'Older format dispersed demands file detected')
         problem = .true.
         return
       endif

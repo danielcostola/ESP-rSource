@@ -686,7 +686,7 @@ C Use gversion 1.1.
       endif
       call geowrite2(IFIL+2,LGEOM(ICOMP),ICOMP,iuout,3,IER)
       IF(IER.EQ.1)THEN
-        call usrmsg('Problem creating geometry file.','giving up','W')
+        call usrmsg('Problem creating geometry file.','Giving up','W')
         return
       ENDIF
 
@@ -709,7 +709,7 @@ C control file then no need to adjust.
       NCCODE(ICOMP)=NCOMP
       if(OKC)then
         icascf(NCOMP)=0
-        call usrmsg(' updating control for additional zone...',' ','-')
+        call usrmsg(' Updating control for additional zone...',' ','-')
         call CTLWRT(ICTLF,IER)
         call usrmsg(' ',' ','-')
       endif
@@ -3769,7 +3769,7 @@ C it directly.
           LN=max(1,lnblnk(LFIL))
           CALL EFOPSEQ(IUNIT,LFIL,1,IER)
         else
-          call usrmsg('ascitometa: problem opening file.',LFIL,'W')
+          call usrmsg('ASCITOMETA: problem opening file.',LFIL,'W')
           return
         endif
       else
@@ -3794,7 +3794,7 @@ C Read ASCII file.
 
 C End of file encountered, close the file and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','ascitometa: end of file problem.','-')
+        CALL USRMSG(' ','ASCITOMETA: end of file problem.','-')
       else
 C        CALL USRMSG(' ','ascitometa: end of file reached!','-')
       endif
@@ -3823,7 +3823,7 @@ C Transcribe literal section of META file into ASCII file.
           LN=max(1,lnblnk(LFIL))
           CALL EFOPSEQ(IUNIT,LFIL,4,IER)
         else
-          call usrmsg('metatoasci: problem opening file.',LFIL,'W')
+          call usrmsg('METATOASCI: problem opening file.',LFIL,'W')
           return
         endif
       else

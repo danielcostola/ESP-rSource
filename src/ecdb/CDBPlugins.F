@@ -203,7 +203,7 @@ c        write(*,*) 'writing nmatx ',S_ATRIB(IDAT,1)
           READ(S_ATRIB(IDAT,1),'(I3)') s_NDPOS(K) 
 c          write(*,*) 'writing ndpos ',S_ATRIB(IDAT,1)
         ELSE
-          WRITE(OUTS,*) 'cdb2plant: error decoding matrix element', K
+          WRITE(OUTS,*) 'CDB2PLANT: error decoding matrix element', K
           CALL USRMSG(OUTS,' ','W')
         ENDIF
 
@@ -214,7 +214,7 @@ C Decode the external connections potential.
           READ(S_ATRIB(IDAT,1),'(I3)') NDCON(IPCOMP,J) 
 c          write(*,*) 'writing ndcon',S_ATRIB(IDAT,1)
         ELSE
-          WRITE(OUTS,*) 'cdb2plant: error decoding nodal connection', J
+          WRITE(OUTS,*) 'CDB2PLANT: error decoding nodal connection', J
           CALL USRMSG(OUTS,' ','W')
         ENDIF
 
@@ -225,7 +225,7 @@ C Read the ISV of each node.
           READ(S_ATRIB(IDAT,1),'(I3)')ISV(IPCOMP,L) 
 c          write(*,*) 'writing isv ',S_ATRIB(IDAT,1)
         ELSE
-          WRITE(OUTS,*) 'cdb2plant: error decoding nodal connection', J
+          WRITE(OUTS,*) 'CDB2PLANT: error decoding nodal connection', J
           CALL USRMSG(OUTS,' ','W')
         ENDIF
 

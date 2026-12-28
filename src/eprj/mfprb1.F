@@ -1728,7 +1728,7 @@ C If the volume of the internal node is not zero ask for temperature.
         ELSEIF(NDTYP(IFNOD).EQ.2)THEN
           helptopic='initail_node_temp'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKMBOX(' ','temperature flag indicating: ',
+          CALL EASKMBOX(' ','Temperature flag indicating: ',
      &    'temperature is a constant',
      &    'use outside air temperature',' ',' ',' ',' ',' ',' ',
      &    IW,nbhelp)

@@ -644,7 +644,7 @@ C pressure then update attributes.
 
       return
 
-  99  call edisp(iuout,'error composing attribute for editing.')
+  99  call edisp(iuout,'Error composing attribute for editing.')
       return
       end
 
@@ -2110,7 +2110,7 @@ C Restore category menu setup before returning to label 705.
 
       return
 
-  99  call edisp(iuout,'error composing attribute for editing.')
+  99  call edisp(iuout,'Error composing attribute for editing.')
       return
       end
 

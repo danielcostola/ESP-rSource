@@ -400,7 +400,7 @@ C Now proceed to read vertices on one or more lines.
             DO 12 KV=1,NVER(I)
               CALL EGETWI(lkoutstr,K,IVAL,0,MTV,'F','vertex',IERV)
               IF(IERV.NE.0) THEN
-                call edisp(ITRU,' reading continuation line...')
+                call edisp(ITRU,' Reading continuation line...')
                 call stripc1k(IUNIT,lkoutstr,0,ND,0,'vertex XYZ',IER)
                 IF(IER.NE.0)goto 1001
                 K=0
@@ -1604,7 +1604,7 @@ C Now proceed to read vertices on one or more lines.
             DO 12 KV=1,NVER(NEDGE)
               CALL EGETWI(lkout,K,IVAL,0,MTV,'F','vertex',IERV)
               IF(IERV.NE.0) THEN
-                call edisp(ITRU,' reading continuation line...')
+                call edisp(ITRU,' Reading continuation line...')
                 CALL STRIPC1K(IUNIT,lkout,0,ND,0,'vertex',IER)
                 IF(IER.NE.0)goto 1002
                 K=0
@@ -7485,7 +7485,7 @@ C See if the string is actually a number.
           index = indext
           return
         else
-          call USRMSG('index > number of zones...',STRING,'W')
+          call USRMSG('Index > number of zones...',STRING,'W')
           index = 0
           return
         endif
@@ -7831,7 +7831,7 @@ C Initialise geometry data file. and set currentfile.
 
 C Check that the zone index is within complexity limits.
       if(icomp.gt.MCOM)then
-        write(outs,'(a)') 'scan_zone_name: zone index beyond range...'
+        write(outs,'(a)') 'SCAN_ZONE_NAME: zone index beyond range...'
         lsn=MIN0(lnblnk(currentfile),110)
         write(outs2,'(2a)') 'in: ',currentfile(1:lsn)
         call edisp(iuout,outs)
@@ -7894,7 +7894,7 @@ C Check if it matches the syntax of older geometry file format.
       endif
 
 C Errors for LOUTSTR reads.
- 1002 write(outs,'(3a)') 'scan_zone_name: conversion error in...',
+ 1002 write(outs,'(3a)') 'SCAN_ZONE_NAME: conversion error in...',
      &  LOUTSTR(1:50),'...'
       lsn=MIN0(lnblnk(currentfile),110)
       write(outs2,'(2a)') 'in: ',currentfile(1:lsn)

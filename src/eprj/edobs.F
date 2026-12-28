@@ -113,10 +113,10 @@ C a name and or whether it should be ignored.
           CALL ECROBS(ITRC,ITRU,IUF,ICOMP,silent,IER)
           if(IOBS(ICOMP).eq.0)then
             modcfg=.true.
-            call usrmsg('updating model to remove obstructions...',
+            call usrmsg('Updating model to remove obstructions...',
      &        ' ','-')
             CALL EMKCFG('s',IER)
-            call usrmsg('updating model to remove obstructions...done.',
+            call usrmsg('Updating model to remove obstructions...done.',
      &        ' ','-')
             return
           endif

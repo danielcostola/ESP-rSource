@@ -1611,7 +1611,7 @@ C If this construction is lumped.
               IF(RMNDR.GT.1.0E-4)THEN
                 WRITE(MSG,'(1a,3(i3,a))')
      &          'heat node numbers at layer (',ICOMP,',',I,',',IL,').'
-                CALL USRMSG('unacceptable ratio of moisture to',MSG,'W')
+                CALL USRMSG('Unacceptable ratio of moisture to',MSG,'W')
                 IER=1
                 RETURN
               ENDIF

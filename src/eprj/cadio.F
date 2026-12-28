@@ -2053,7 +2053,7 @@ C is a DXF file.
           call edisp(iuout,' ')
           call edisp(iuout,'Based on 1st line of file:')
           call edisp(iuout,outstr)
-          call edisp(iuout,'this file is assumed to be a gbXML file.')
+          call edisp(iuout,'This file is assumed to be a gbXML file.')
           call edisp(iuout,'An example of [full path to model folder]:')
           call edisp(iuout,'/home/fred/Models/office')
           cadfmt='gbXML'
@@ -2073,7 +2073,7 @@ C Setup various file names needed.
           if(OUTSTR(1:7).eq.'SECTION')then
             call edisp(iuout,'Based on 2nd line of file:')
             call edisp(iuout,outstr)
-            call edisp(iuout,'this file is assumed to be a DXF file.')
+            call edisp(iuout,'This file is assumed to be a DXF file.')
             cadfmt='DXF '
           else
             call edisp(iuout,
@@ -2667,7 +2667,7 @@ C of either DOS or Unix type is reached.
                 ilexem = lnblnk(exemplar)  ! last character
                 ipos = ilexem
                 call edisp(iuout,'  ')
-                call edisp(iuout,'parsing:')  ! echo if gtk
+                call edisp(iuout,'Parsing:')  ! echo if gtk
                 call edisp(iuout,exemplar)
                 call pauses(1)
  344            continue
@@ -2756,9 +2756,9 @@ C word in the path to the exemplar root folder.
                   if(itrc.gt.0)then
                     call edisp(iuout,'rootp is:')
                     call edisp(iuout,rootp)
-                    call edisp(iuout,'cfg folder is:')
+                    call edisp(iuout,'Cfg folder is:')
                     call edisp(iuout,cfg_path)
-                    call edisp(iuout,'cfg root is:')
+                    call edisp(iuout,'Cfg root is:')
                     call edisp(iuout,cfg_root)
                   endif
                   call pauses(1)
@@ -2965,7 +2965,7 @@ C up the exemplar name (this assumes a standard layout of model).
      &                fs,'cfg',fs,thecfgis(1:lnblnk(thecfgis))
                     write(cfgpath,'(3a)')upathdos(1:lnblnk(upathdos)),
      &                fs,'cfg'
-                    call edisp(iuout,'after copy is:')
+                    call edisp(iuout,'After copy is:')
                     call edisp(iuout,exemplar)
                     call edisp(iuout,'cfgpath is:')
                     call edisp(iuout,cfgpath)

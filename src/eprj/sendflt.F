@@ -459,7 +459,7 @@ C Deal with surface area.
 
 C Deal with zone operations period start time.
         VALUE=DFLTRANGE(4,1); DVALUE=DFLTRANGE(4,1)
-        call EASKMBOX('zone operations period start time bounds',
+        call EASKMBOX('Zone operations period start time bounds',
      &    ' via:','percentage change','absolute change',
      &    ' ',' ',' ',' ',' ',' ',ICNG,nbhelp)
         IDFLTR(4,1)=ICNG
@@ -493,7 +493,7 @@ C Deal with casual gain sensible & latent W.
 
 C Deal with zone casual radiant convective split.
         VALUE=DFLTRANGE(4,4); DVALUE=DFLTRANGE(4,4)
-        call EASKmBOX('zone casual rad/convective split bounds','via:',
+        call EASKmBOX('Zone casual rad/convective split bounds','via:',
      &    'percentage change','absolute change',
      &    ' ',' ',' ',' ',' ',' ',ICNG,nbhelp)
         IDFLTR(4,4)=ICNG

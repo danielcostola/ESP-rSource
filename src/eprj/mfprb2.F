@@ -2318,7 +2318,7 @@ C diameter (.99 is used to avoid problems due to round off errors).
       IF(close) SUPCMP(ICMP,3)=PI*SUPCMP(ICMP,2)**2/4.
       if(SUPCMP(ICMP,3).LE.0..OR.
      &   SUPCMP(ICMP,3).LT.(.99*PI*SUPCMP(ICMP,2)**2/4.))then
-        call edisp(iuout,' area must be >= hydraulic diam area')
+        call edisp(iuout,' Area must be >= hydraulic diam area')
         GOTO 43
       endif
       SUPCMP(ICMP,4)=VAL4

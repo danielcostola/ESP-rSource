@@ -1021,7 +1021,7 @@ C surface attribute if it does not match and jump around. zso_ck is the
 C base surface boundary condition.
             zso_ck=zso(JS,1)
             if(M1SKP.and.(ICT(IC).eq.1))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1039,7 +1039,7 @@ C base surface boundary condition.
 C If user said skip confirmation of marked CONSTANT, check and update the
 C surface attribute if it does not match and jump around.
             if(M2SKP.and.(ICT(IC).eq.2))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1057,7 +1057,7 @@ C surface attribute if it does not match and jump around.
 C If user said skip confirmation of marked GROUND, check and update the
 C surface attribute if it does not match and jump around.
             if(M4SKP.and.(ICT(IC).eq.4))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1075,7 +1075,7 @@ C surface attribute if it does not match and jump around.
 C If user said skip confirmation of marked ADIABATIC, check and update the
 C surface attribute if it does not match and jump around.
             if(M5SKP.and.(ICT(IC).eq.5))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1093,7 +1093,7 @@ C surface attribute if it does not match and jump around.
 C If user said skip confirmation of marked BASESIMP, check and update the
 C surface attribute if it does not match and jump around. 
             if(M6SKP.and.(ICT(IC).eq.6))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1111,7 +1111,7 @@ C surface attribute if it does not match and jump around.
 C If user said skip confirmation of marked IDENT_CEN, check and update the
 C surface attribute if it does not match and jump around. 
             if(M7SKP.and.(ICT(IC).eq.7))then
-              call edisp(iuout,'known connection skipped.')
+              call edisp(iuout,'Known connection skipped.')
               if(MMOD.eq.8)then
                 if(longpause)then
                   call pauses(1)
@@ -1136,7 +1136,7 @@ C set connection to exterior and proceed.
                   zso(JS,1)=0; zso(JS,2)=IC2(ic); zso(JS,3)=IE2(ic)
                   UPDGEO=.TRUE.
                 endif
-                call edisp(iuout,'no match found setting to EXTERIOR.')
+                call edisp(iuout,'No match found setting to EXTERIOR.')
                 if(MMOD.eq.8)then
                   if(longpause)then
                     call pauses(1)
@@ -1799,53 +1799,53 @@ C Set connected zone name if one exists.
         WRITE(TMP,'(A,I3,A,A)')'Surface ',ISS,' attribute: ',SO
         WRITE(OUTSTR,'(A,A)')'Topology: ',CXSTR(1:lnblnk(CXSTR))
         IF(SO(1:8).EQ.'EXTERIOR'.AND.itICT(ICC).EQ.0)THEN
-          CALL EDISP(iuout,'   topology & attribute EXTERIOR matches.')
+          CALL EDISP(iuout,'   Topology & attribute EXTERIOR matches.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           goto  123
         ELSEIF(SO(1:7).EQ.'SIMILAR'.AND.itICT(ICC).EQ.1)THEN
-          CALL EDISP(iuout,'   topology & attribute SIMILAR matches.')
+          CALL EDISP(iuout,'   Topology & attribute SIMILAR matches.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:8).EQ.'CONSTANT'.AND.itICT(ICC).EQ.2)THEN
-          CALL EDISP(iuout,'   topology & attribute CONSTANT matches.')
+          CALL EDISP(iuout,'   Topology & attribute CONSTANT matches.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:6).EQ.'GROUND'.AND.itICT(ICC).EQ.4)THEN
-          CALL EDISP(iuout,'   topology & attribute GROUND match.')
+          CALL EDISP(iuout,'   Topology & attribute GROUND match.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:9).EQ.'ADIABATIC'.AND.itICT(ICC).EQ.5)THEN
-          CALL EDISP(iuout,'   topology & attribute ADIABATIC match.')
+          CALL EDISP(iuout,'   Topology & attribute ADIABATIC match.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:8).EQ.'BASESIMP'.AND.itICT(ICC).EQ.6)THEN
-          CALL EDISP(iuout,'   topology & attribute BASESIMP match.')
+          CALL EDISP(iuout,'   Topology & attribute BASESIMP match.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:9).EQ.'IDENT_CEN'.AND.itICT(ICC).EQ.7)THEN
-          CALL EDISP(iuout,'   topology & attribute IDENT_CEN match.')
+          CALL EDISP(iuout,'   Topology & attribute IDENT_CEN match.')
           ic1(icc)=itic1(icc); ie1(icc)=itIE1(icc)
           ICT(icc)=itICT(icc)
           IC2(icc)=itIC2(icc); IE2(Icc)=itIE2(icc)
           GOTO 123
         ELSEIF(SO(1:7).EQ.'UNKNOWN'.OR.SO(1:2).EQ.'  ')THEN
-          CALL EDISP(iuout,' surface attribute was UNKNOWN: skipping.')
+          CALL EDISP(iuout,' Surface attribute was UNKNOWN: skipping.')
           GOTO 123
         ELSEIF(SO(1:7).EQ.'ANOTHER'.and.itICT(ICC).EQ.3)THEN
           IF(SO(1:lnblnk(SO)).EQ.ZN(1:lnblnk(ZN)))then
-            CALL EDISP(iuout,'   connected zone names match.')
+            CALL EDISP(iuout,'   Connected zone names match.')
             MODIFYVIEW=.TRUE.
             if(MMOD.eq.8)CALL INLNST(1)
             LINSTY(ICC)=2

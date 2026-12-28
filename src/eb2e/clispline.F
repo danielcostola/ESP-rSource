@@ -69,7 +69,7 @@ C << other methods and act tags follow from here.... >>
       elseif(act(1:1).eq.'?')then
 
       else
-        call edisp(iuout,'unknown request to clspline')
+        call edisp(iuout,'Unknown request to clspline')
         ier = 1
         return
       endif

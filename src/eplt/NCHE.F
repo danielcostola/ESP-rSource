@@ -226,7 +226,7 @@ C as specified in the .pln file. The NCHE component has no control variables.
 C-----------------------------------------------------------------------------------
 
       IF( NCI(iComp_index) /= 0 ) THEN
-        WRITE(ITU,*) ' NCHE_static_template warning: incorrect number',
+        WRITE(ITU,*) ' NCHE_STATIC_TEMPLATE warning: incorrect number',
      &               ' of controlled variables specified.'
       ENDIF
 
@@ -257,9 +257,9 @@ C-----There should be one connection to node 2.
 
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' NCHE_static_template: incorrect number of'
+        WRITE(IUOUT,*) ' NCHE_STATIC_TEMPLATE: incorrect number of'
         WRITE(IUOUT,*) ' connection for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -281,16 +281,16 @@ C-------------------------------------------------------------------------------
 
       IF( ICONTP( ICONDX(iComp_index,1,1) ) /= 20 ) THEN
         WRITE( IUOUT,* ) 
-     &   ' NCHE_static_template: incorrect connection type'
+     &   ' NCHE_STATIC_TEMPLATE: incorrect connection type'
         WRITE( IUOUT,* ) ' to node 1 for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
 
       IF( ICONTP( ICONDX(iComp_index,2,1) ) /= 20 ) THEN
         WRITE( IUOUT,* ) 
-     &   ' NCHE_static_template: incorrect connection type'
+     &   ' NCHE_STATIC_TEMPLATE: incorrect connection type'
         WRITE( IUOUT,* ) ' to node 2 for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -346,10 +346,10 @@ C-----the same, then the heat exchanger is connected to only one component
 
       IF ( NPCDAT(iRecevCompIndex,4) /= NPCDAT (iSendCompIndex,4) ) THEN
 
-         WRITE( IUOUT,* ) ' NCHE_static_template: input and output of '
+         WRITE( IUOUT,* ) ' NCHE_STATIC_TEMPLATE: input and output of '
          WRITE( IUOUT,* ) ' side-arm heat exchanger must be connected '
          WRITE( IUOUT,*)  ' to the same tank component'
-         STOP ' NCHE_static_template: unresolvable error'
+         STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
 
       ENDIF
 
@@ -360,10 +360,10 @@ C-----the stratified tank model (iRecevCompIndex = 123)
 C......Stratified storage tank 
       IF ( NPCDAT(iRecevCompIndex,4) /= 123 ) THEN
 
-         WRITE( IUOUT,* ) ' NCHE_static_template: side-arm heat '
+         WRITE( IUOUT,* ) ' NCHE_STATIC_TEMPLATE: side-arm heat '
          WRITE( IUOUT,* ) ' exchanger must be connected to a '
          WRITE( IUOUT, *) ' stratified tank '
-         STOP ' NCHE_static_template: unresolvable error'
+         STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
 
       ENDIF
  
@@ -375,10 +375,10 @@ C-------------------------------------------------------------------------------
       N_NCHE = N_NCHE+1
       IF (N_NCHE .GT. MAX_NCHE) THEN
 
-        WRITE(IUOUT,*) ' NCHE_static_template: '
+        WRITE(IUOUT,*) ' NCHE_STATIC_TEMPLATE: '
         WRITE(IUOUT,*) ' too many NCHEs defined'
         WRITE(IUOUT,*) ' maximum should be ',MAX_NCHE
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
 
       ENDIF
       IPCOMP_NCHE(N_NCHE) = iComp_index
@@ -416,7 +416,7 @@ C.....Is HX height close to zero?
          write (itu,*) 'NCHE Error: Specified height is zero.  '
          write (itu,'(A,I2,A,I2)') 
      &     'Check misc data item 5 in Component # ', iComp_index
-         stop 'NCHE_static_template (NCHE.F): Fatal error.'
+         stop 'NCHE_STATIC_TEMPLATE (NCHE.F): Fatal error.'
 
       ENDIF 
 

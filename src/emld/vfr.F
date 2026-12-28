@@ -140,7 +140,7 @@ C re-scan the first line.
       IS=IS+2
       ITS=1
       if(IS.GT.ITEMS.OR.IS.GT.ITEMS2+1)then 
-        call edisp(iuout,'un-acceptable surface number.')
+        call edisp(iuout,'Un-acceptable surface number.')
         goto 12
       endif
       write(txt,'(a,i2,a,i2)') 'Zone (in list) ',iz,' Surface ',is-2
@@ -165,7 +165,7 @@ C Scan the moisture results file.
             return
           ELSE
             if(IS.GT.ITEMS.OR.IS.GT.ITEMS2+1)then 
-              call edisp(iuout,'un-acceptable surface number.')
+              call edisp(iuout,'Un-acceptable surface number.')
               close(23)
               return
             endif
@@ -219,7 +219,7 @@ C Check the point is within bounds
       GOTO 10
 
    92 continue
-      call edisp(iuout,'problem rewinding moisture results file.')
+      call edisp(iuout,'Problem rewinding moisture results file.')
       return
 
       END

@@ -2165,7 +2165,7 @@ C Toggle time format and day separators for all other display formats.
           if(IHFLAG.GT.1)IHFLAG=0
           if(IHFLAG.eq.0)then
             call edisp(iuout,' ')
-            call edisp(iuout,'standard display time = 10h30 set ')
+            call edisp(iuout,'Standard display time = 10h30 set ')
           elseif(IHFLAG.eq.1)then
             call edisp(iuout,' ')
             call edisp(iuout,'3rd party graphing time=day fraction set')
@@ -2301,18 +2301,18 @@ C Toggle tabular listing label format.
           if(ILFLAG.GT.2)ILFLAG=0
           if(ILFLAG.eq.0)then
             call edisp(iuout,' ')
-            call edisp(iuout,'column labels on multi-lines ')
+            call edisp(iuout,'Column labels on multi-lines ')
           elseif(ILFLAG.eq.1)then
             call edisp(iuout,' ')
-            call edisp(iuout,'one line column labels (spreadsheets)')
+            call edisp(iuout,'One line column labels (spreadsheets)')
           elseif(ILFLAG.eq.2)then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &      'column labels on one line & no # header lines in files')
+     &      'Column labels on one line & no # header lines in files')
           endif
           goto 1   ! jump back to the menu
         else
-          call edisp(iuout,'selected item 26?? ')
+          call edisp(iuout,'Selected item 26?? ')
         endif
 
       elseif(INO.EQ.24.and.(MENUTYPE.eq.3.or.MENUTYPE.eq.4))then

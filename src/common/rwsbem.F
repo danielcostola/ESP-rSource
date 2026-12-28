@@ -412,7 +412,7 @@ C data line for each corespinding building type which
 C holds the static data associated with the activity.
  16   CALL STRIPC(IUF,OUTSTR,99,ND,1,'Activity types',IER)
       IF(OUTSTR(1:23).NE.'*activities_by_building')then
-        call usrmsg('expecting *activities_by_building and got...',
+        call usrmsg('Expecting *activities_by_building and got...',
      &    outstr,'W')  
       endif
 

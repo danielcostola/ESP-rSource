@@ -936,7 +936,7 @@ C Last element.
       ELSE
         WRITE(IUOUT,*) ' Radiant_floor: Model Flag Error ',IPCOMP
         WRITE(IUOUT,*) '    ',ModelFlag,'     should be 1 or 2'
-        STOP ' RadFloor_CoeffGen: unresolvable error'
+        STOP ' RADFLOOR_COEFFGEN: unresolvable error'
       END IF        
 
  20            CONTINUE

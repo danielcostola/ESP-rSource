@@ -190,13 +190,13 @@ C GETPOL reads data from the polygon file (IFPOL).
 
   999 CONTINUE
       WRITE(outs,6000)  INRPOL,NTRPOL
- 6000 FORMAT(' ERROR IN GETPOL  -  INRPOL, NTRPOL  = ',2I4)
+ 6000 FORMAT(' ERROR in GETPOL  -  INRPOL, NTRPOL  = ',2I4)
       call edisp(iuout,outs)
       return
 
  1999 CONTINUE
       WRITE(outs,6100)  IREC
- 6100 FORMAT(' ERROR IN GETPOL  -  ACCESSING RECORD  = ',I4)
+ 6100 FORMAT(' ERROR in GETPOL  -  accessing record  = ',I4)
       call edisp(iuout,outs)
       return
 

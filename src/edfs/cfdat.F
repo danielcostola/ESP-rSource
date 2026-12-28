@@ -1403,7 +1403,7 @@ C IGETCN - Identify mass flow connection. (used for coupling purpose)
         ENDIF
    10 CONTINUE
       
-      call edisp(IUOUT,' could not find +ve node name...')
+      call edisp(IUOUT,' Could not find +ve node name...')
       
 C Error trap on read error.
       IER=1
@@ -1434,7 +1434,7 @@ C          (used for coupling purpose)
         ENDIF
    10 CONTINUE
       
-      call edisp(IUOUT,' could not find MF node name...')
+      call edisp(IUOUT,' Could not find MF node name...')
       
 C Error trap on read error
       IER=1

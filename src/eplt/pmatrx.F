@@ -2323,7 +2323,7 @@ C a zero. Skip to next row if zero.
 
 C First check for zero diagonals.
                if(abs(a(iptrd(k))).lt.small) then
-                  write(*,*)'cmaslv:Forward reduction phase.'
+                  write(*,*)'CMASLV:Forward reduction phase.'
                   write(*,*)'       Fatal error :Zero diagonal in row',i
                   stop
                endif
@@ -2367,7 +2367,7 @@ C b is also the solution vector.
 C Check for zero diagonals which could have resulted
 C from the forward reduction phase.
         if(abs(a(iptrd(i))).lt.small) then
-          write(*,*)'cmaslv: Backsubstitution phase.'
+          write(*,*)'CMASLV: Backsubstitution phase.'
           write(*,*)'        Fatal error :Zero diagonal in row',i
           stop
         endif

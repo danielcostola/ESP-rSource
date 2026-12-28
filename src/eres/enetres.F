@@ -753,7 +753,7 @@ C Toggle time format and day separators.
             IF(IHFLAG.GT.1)IHFLAG=0
             IF(IHFLAG.EQ.0)THEN
               CALL EDISP(IUOUT,' ')
-              CALL EDISP(IUOUT,'standard display time = 10h30 set ')
+              CALL EDISP(IUOUT,'Standard display time = 10h30 set ')
             ELSEIF(IHFLAG.EQ.1)THEN
               CALL EDISP(IUOUT,' ')
               CALL EDISP(IUOUT,

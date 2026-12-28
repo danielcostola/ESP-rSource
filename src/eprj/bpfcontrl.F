@@ -4021,7 +4021,7 @@ C Proportional Integral Room controller
           call gethelptext(helpinsub,helptopic,nbhelp)
           CM(1)=10.0
           call edisp(iuout,' ')
-          call edisp(iuout,' current control parameters are:')
+          call edisp(iuout,' Current control parameters are:')
           call edisp(iuout,
      &      ' nominal, max, min, prop band, BDATA, reset time')
  101      WRITE(HOLD,'(8(F5.2,1X))')CM(2),CM(3),CM(4),CM(5),CM(6),CM(7)
@@ -4057,7 +4057,7 @@ C Outside temperature compensation controller
           call gethelptext(helpinsub,helptopic,nbhelp)
           cm(1)=12.
           call edisp(iuout,' ')
-          call edisp(iuout,' current control parameters are:')
+          call edisp(iuout,' Current control parameters are:')
           call edisp(iuout,'alpha, beta, gamma')
   111     write(HOLD,'(3(F5.2,1X))')cm(2),cm(3),cm(4)
           CALL EDISP(IUOUT,HOLD)
@@ -4106,7 +4106,7 @@ C Idealised optimum start controller
      &      2,'-',4,'-',2,'no. of misc data items',IER,nbhelp)
           cm(1)=real(NCLP+3)
           call edisp(iuout,' ')
-          call edisp(iuout,'current control parameters are:')
+          call edisp(iuout,'Current control parameters are:')
           call edisp(iuout,' sensed control loop(s)')
           do 1115 iclp=1,nclp
             write(HOLD,'(a,i3)')' control loop number ',nint(cm(1+ICLP))
@@ -4152,7 +4152,7 @@ C Idealised optimum stop controller
      &      2,'-',4,'-',2,'no. of misc data items',IER,nbhelp)
           cm(1)=real(NCLP+3)
           call edisp(iuout,' ')
-          call edisp(iuout,'current control parameters are:')
+          call edisp(iuout,'Current control parameters are:')
           call edisp(iuout,' sensed control loop(s)')
           do 2115 iclp=1,nclp
             write(HOLD,'(a,i3)')' control loop number ',nint(cm(1+ICLP))
@@ -4678,7 +4678,7 @@ C PI controller
           ENDIF
           CM(1)=8.0
           call edisp(iuout,' ')
-          call edisp(iuout,' current control parameters are:')
+          call edisp(iuout,' Current control parameters are:')
           call edisp(iuout,
      &      ' nominal, max flow , min flow , prop band, reset time')
  101      WRITE(HOLD,'(5F8.3)')CM(2),CM(3),CM(4),CM(5),CM(6)

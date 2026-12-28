@@ -328,7 +328,7 @@ C Delete the thermal configuration file.
           SAVEOK=.TRUE.
         ELSE
           CALL USRMSG(' ',
-     &              ' thermal configuration file does not exist.','W')
+     &              ' Thermal configuration file does not exist.','W')
         ENDIF
 
 C List all defined thermal functions with their associated data

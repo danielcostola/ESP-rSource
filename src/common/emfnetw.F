@@ -190,7 +190,7 @@ C Read number of nodes, components, interconnections and wind reduction.
         CALL EGETWR(OUTSTR,K,WRED,0.,10.,'W','wind reduction',IER)
         IF(IER.NE.0) GOTO 1001
       ELSE
-        CALL USRMSG('looking for at least 4 items in',OUTSTR,'W')
+        CALL USRMSG('Looking for at least 4 items in',OUTSTR,'W')
       ENDIF
 
 C First skip node header.
@@ -383,7 +383,7 @@ C Read connections data, First skip header, then read line by line.
         CALL EGETWR(OUTSTR,K,HGTPS(ICNN),-100.,100.,'W',
      &    '+ve linkage pt',IER)
         IF(IER.NE.0)then 
-          call edisp(iuout,' could not convert +ve linkage point...')
+          call edisp(iuout,' Could not convert +ve linkage point...')
           GOTO 999
         endif
 
@@ -396,7 +396,7 @@ C Read connections data, First skip header, then read line by line.
         CALL EGETWR(OUTSTR,K,HGTNE(ICNN),-100.,100.,'W',
      &    '-ve linkage pt',IER)
         IF(IER.NE.0)then
-          call edisp(iuout,' could not convert -ve linkage point...')
+          call edisp(iuout,' Could not convert -ve linkage point...')
           GOTO 999
         endif
 
@@ -827,7 +827,7 @@ C have been obtained.
         CALL EGETWR(OUTSTR,K,HGTPS(NCNN),-100.,100.,'W',
      &    '+ve linkage pt',IER)
         IF(IER.NE.0)then 
-          call edisp(iuout,' could not convert +ve linkage point...')
+          call edisp(iuout,' Could not convert +ve linkage point...')
           GOTO 999
         endif
 
@@ -840,7 +840,7 @@ C have been obtained.
         CALL EGETWR(OUTSTR,K,HGTNE(NCNN),-100.,100.,'W',
      &    '-ve linkage pt',IER)
         IF(IER.NE.0)then
-          call edisp(iuout,' could not convert -ve linkage point...')
+          call edisp(iuout,' Could not convert -ve linkage point...')
           GOTO 999
         endif
 
@@ -1495,7 +1495,7 @@ C Type 500 multi configuration controller
 
 C Error trap on read error
   999 IER=1
-      CALL EDISP(iuout,'component check: error in network file.')
+      CALL EDISP(iuout,'Component check: error in network file.')
       WRITE(OUTS,9991) ICMP
  9991 FORMAT(' in component:',I3)
       CALL EDISP(iuout,OUTS)
@@ -1833,7 +1833,7 @@ C Attributes for each different component type.
      &  '   With flow when S < Ssp, flow when S > Ssp.')
           ELSE IF(ITPCMP(ICMP).EQ.500) THEN
             call edisp(itru,
-     &  '   multi configuration flow component ')
+     &  '   Multi configuration flow component ')
             ICSP=NINT(SUPCMP(ICMP,2))
             TMNAM=CMNAM(ICSP)
             write(outs,'(3A,F5.2)')
@@ -1918,7 +1918,7 @@ C<< Plant and air flow node mapping to be added
               call edisp(itru,'----------- --- ----------------- ')
             else
               call edisp(itru,' ')
-              CALL EDISP(ITRU,'thermal zone to air flow node mapping:')
+              CALL EDISP(ITRU,'Thermal zone to air flow node mapping:')
               CALL EDISP(ITRU,'thermal zone -> air flow node')
             endif
             IHEAD1=1

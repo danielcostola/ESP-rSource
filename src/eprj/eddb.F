@@ -3011,7 +3011,7 @@ C Scan ASCII file (with full path) to fill common blocks.
      &    LPRFDB(1:lnblnk(LPRFDB))  ! prepend db folder path
       endif
       CALL ERPFREE(IPRODB,ISTAT)
-      CALL USRMSG('opened profiles db...',' ','-')
+      CALL USRMSG('Opened profiles db...',' ','-')
       ier=0   ! reset ier before TRIPROCOM call
       call TRIPROCOM(IPRODB,lltmp,IER)
       if(ier.ne.0)then
@@ -3021,7 +3021,7 @@ C Scan ASCII file (with full path) to fill common blocks.
         goto 60
       else
         CALL ERPFREE(IPRODB,ISTAT)
-        CALL USRMSG('opened profiles db...ok',' ','-')
+        CALL USRMSG('Opened profiles db...ok',' ','-')
 
 C Call casfmk for the editing/browsing interface.
         call casfmk(ier)
@@ -6239,7 +6239,7 @@ C Standard dos copy logic.
           message='getting materials file from '
           call dblongdoscopy(sourcefile,lcopy,message,doit,ier)
         endif
-        call usrmsg('copying file via',doit,'-')
+        call usrmsg('Copying file via',doit,'-')
         call runit(doit,'-')
 
 C Depending on whether Unix or DOS based setup explicit path

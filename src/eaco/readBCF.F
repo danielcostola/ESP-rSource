@@ -1468,7 +1468,7 @@ C Next layer
         goto 44
       ELSE
         call edisp(iuout,' ')
-        call edisp(iuout,'unrecognised tag:')
+        call edisp(iuout,'Unrecognised tag:')
         call edisp(iuout,outstr)
         goto 666
       endif

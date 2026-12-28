@@ -679,10 +679,10 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpcurrentreal: permission error composing help.'
+     &    'HELPCURRENTREAL: permission error composing help.'
         call edisp(iuout,outs)
       else
-        write(outs,*) 'helpcurrentreal: error composing help.'
+        write(outs,*) 'HELPCURRENTREAL: error composing help.'
         call edisp(iuout,outs)
       endif
       return
@@ -726,11 +726,11 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpwithblank: permission error composing help.'
+     &    'HELPWITHBLANK: permission error composing help.'
         call edisp(iuout,outs)
         ier=2
       else
-        write(outs,*) 'helpwithblank: error composing help.'
+        write(outs,*) 'HELPWITHBLANK: error composing help.'
         call edisp(iuout,outs)
         ier=1
       endif

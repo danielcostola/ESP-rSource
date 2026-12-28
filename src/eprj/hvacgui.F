@@ -1621,7 +1621,7 @@ C Set flow rate at rating conditions.
       end if
 
 C Set circulation fan mode.
-      CALL EASKMBOX(' ','circulation fan mode', 'No Fan Associated', 
+      CALL EASKMBOX(' ','Circulation fan mode', 'No Fan Associated', 
      &  'Auto Mode', 'Continuous Mode','Cancel',' ',' ',' ',' ',
      &  ifan_operation(i),nbhelp)
       if(ifan_operation(i).eq.4) then ! cancel selected

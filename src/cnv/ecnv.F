@@ -995,7 +995,7 @@ C Debug.
       lineno = lineno + 2
       return
 
- 500  call edisp(iuout, 'readgc ABNORMAL END OF INPUT FILE')
+ 500  call edisp(iuout, 'READGC: abnormal end of input file')
       stop 'ecnv aborted.'
 
  600  write(outs,'(a,I4)') 'readgc ERROR reading dxf file at line : ',
@@ -4739,7 +4739,7 @@ C For day-of-year ijd find month and day of month and day of week.
   42      continue
           return
         else
-          call usrmsg('day types exist, not initialised.',' ','W')
+          call usrmsg('Day types exist, not initialised.',' ','W')
         endif
       endif
 

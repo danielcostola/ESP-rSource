@@ -128,57 +128,57 @@ C---- Check value of parameters
       NNODES = INT(ADATA(IPCOMP,10))   ! Number of nodes
 C---- Check that number of nodes is within acceptable range
       IF (NNodes .GT. MAX_NNODES .OR. NNodes .LT. 1) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: Number of nodes'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: Number of nodes'
         WRITE(IUOUT,*) ' not within range 1 - ', MAX_NNODES
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       endif
 C---- Check that parameters are properly defined
       IF (VOL .LE. 0.) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: Tank volume'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: Tank volume'
         WRITE(IUOUT,*) ' is less than or equal to 0'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       endif
       IF (HTANK .LE. 0.1) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: Tank height'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: Tank height'
         WRITE(IUOUT,*) ' is less than 0.1 m'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       endif
       IF (U .LT. 0.) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: Tank heat loss'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: Tank heat loss'
         WRITE(IUOUT,*) ' coefficient is negative'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       endif
       IF (K_DESTRAT .LT. 0.) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: destratification'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: destratification'
         WRITE(IUOUT,*) ' conductivity is negative'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       endif
 C---- Check that heights of flow inlets and outlets are within tank height
       IF (HIN1.GT.HTANK .OR. HOUT1.GT.HTANK .OR.
      &    HIN2.GT.HTANK .OR. HOUT2.GT.HTANK) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: Height of inlet'
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: Height of inlet'
         WRITE(IUOUT,*) ' or outlet greater than tank height'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       ENDIF
 
 C---- Check that containment exists
 
       CALL ECLOSE(PCNTMF(IPCOMP),-99.00,0.001,CLOSEA)
       IF(CLOSEA) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static : A containment '
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC : A containment '
         WRITE(IUOUT,*) ' must be specified for component ',IPCOMP
         WRITE(IUOUT,*) ' and all components of the same type'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       ENDIF ! Matches to IF(CLOSEA) THEN
 
 C---- Check user specified number of controlled variables
 
       NCITM=0
       IF(NCI(IPCOMP).NE.NCITM) THEN
-        WRITE(ITU,*) ' stratified_tank_static warning: user ',
+        WRITE(ITU,*) ' STRATIFIED_TANK_STATIC warning: user ',
      &               ' specified wrong number of controlled ',
      &               ' variables '
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       ENDIF
 
 C---- Check component has 2 connections only, to water
@@ -197,10 +197,10 @@ C---- Check component has 2 connections only, to water
       END IF
    10 CONTINUE
       IF (ERROR_FLAG) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: '
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: '
         WRITE(IUOUT,*) ' connection error for component ',IPCOMP
         WRITE(IUOUT,*) '   should be ',NCONS,' water connection(s)'
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       ENDIF
 
 C---- Component is well defined. Store IPCOMP in stratified tank common
@@ -208,10 +208,10 @@ C---- block, then set the node temperatures to their initial value
 
       N_STANK = N_STANK+1
       IF (N_STANK .GT. MAX_STANK) THEN
-        WRITE(IUOUT,*) ' stratified_tank_static: '
+        WRITE(IUOUT,*) ' STRATIFIED_TANK_STATIC: '
         WRITE(IUOUT,*) ' too many stratified tanks defined'
         WRITE(IUOUT,*) ' maximum should be ',MAX_STANK
-        STOP ' stratified_tank_static: unresolvable error'
+        STOP ' STRATIFIED_TANK_STATIC: unresolvable error'
       ENDIF
       IPCOMP_STANK(N_STANK) = IPCOMP
       NNODES = INT(ADATA(IPCOMP,10))

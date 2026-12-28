@@ -1522,9 +1522,9 @@ C and change all \ to /.
             endif
  10       continue
           write(outs,*)
-     &      'addpath: warning found windows path changing to unix.'
+     &      'ADDPATH: warning found windows path changing to unix.'
           call edisp(iuout,outs)
-          write(outs,*) 'addpath: ',sfile
+          write(outs,*) 'ADDPATH: ',sfile
           call edisp(iuout,outs)
         endif
       else
@@ -1552,11 +1552,11 @@ C Limit feedback text length to fit within outs text buffer.
           write (tfile,'(2a)') 'C:',sfile(5:LNS)
           sfile=tfile
           write(outs,*)
-     &      'addpath: warning found unix path changing to windows.'
+     &      'ADDPATH: warning found unix path changing to windows.'
           call edisp(iuout,outs)
           LNS=lnblnk(sfile)
           if(LNS.gt.112) LNS=112
-          write(outs,*) 'addpath: ',sfile(1:LNS)
+          write(outs,*) 'ADDPATH: ',sfile(1:LNS)
           call edisp(iuout,outs)
         endif
         
@@ -1571,10 +1571,10 @@ C Limit feedback text length to fit within outs text buffer.
       endif
       return
    1  if(IOS.eq.2)then
-        call lusrmsg('addpath: permission error writing file name',
+        call lusrmsg('ADDPATH: permission error writing file name',
      &    tfile,'W')
       else
-        call lusrmsg('addpath: error writing file name',tfile,'W')
+        call lusrmsg('ADDPATH: error writing file name',tfile,'W')
       endif
       return
       end
@@ -1619,10 +1619,10 @@ C Unix date function. If date_str blank assign a timestamp.
 
 C If an error detected assign a timestamp.
    1  if(IOS.eq.2)then
-        call edisp(iuout,'dstamp: permission error getting time.')
+        call edisp(iuout,'DSTAMP: permission error getting time.')
         date_str='Mon Feb 11 16:42:00 2013'
       else
-        call edisp(iuout,'dstamp: error getting time, using fixed date')
+        call edisp(iuout,'DSTAMP: error getting time, using fixed date')
         date_str='Mon Feb 11 16:42:00 2013'
       endif
       return
@@ -2190,24 +2190,24 @@ C        endif
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null '
+          write(6,*) 'EDISP: permission error writing blank/null '
         else
-          write(6,*) 'edisp: permission error writing text: ',MSG
+          write(6,*) 'EDISP: permission error writing text: ',MSG
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null '
+          write(6,*) 'EDISP: error writing blank/null '
         else
-          write(6,*) 'edisp: error writing text: ',MSG
+          write(6,*) 'EDISP: error writing text: ',MSG
         endif
       endif
       return
    2  call isunix(unixok)
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
-        write(6,*) 'edisp: permission error writing text: ',WWMSG
+        write(6,*) 'EDISP: permission error writing text: ',WWMSG
       else
-        write(6,*) 'edisp: error writing text: ',WWMSG
+        write(6,*) 'EDISP: error writing text: ',WWMSG
       endif
       return
       END
@@ -2687,7 +2687,7 @@ C C code does not destroy it.
         WRITE(dh(i),'(A)',iostat=ios,err=1)h(I)(1:last)
    50 CONTINUE
       RETURN
-   1  write(outs,*) 'dupphelp: error copying help line. '
+   1  write(outs,*) 'DUPPHELP: error copying help line. '
       call edisp(iuout,outs)
       return
       END
@@ -3126,11 +3126,11 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpwithblank: permission error composing help.'
+     &    'HELPWITHBLANK: permission error composing help.'
         call edisp(iuout,outs)
         ier=2
       else
-        write(outs,*) 'helpwithblank: error composing help.'
+        write(outs,*) 'HELPWITHBLANK: error composing help.'
         call edisp(iuout,outs)
         ier=1
       endif

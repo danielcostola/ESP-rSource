@@ -169,6 +169,6 @@ C   PROCEED WITH WHAT WE HAVE,IGNORE REST OF FILE
   902 FORMAT(' BAD POINT data in BODY',I4)
   903 FORMAT(' MAX NUMBER of BODIES EXCEEDED in FILE:',/,
      &       ' rest of FILE IGNORED.')
-  904 FORMAT(' WARNING: END-OF-FILE in BODY',I4,' ,IGNORED')
+  904 FORMAT(' WARNING: end-of-file in body',I4,' ,ignored')
 
       END
