@@ -460,13 +460,13 @@ C menu layout. Ensure that each logical exit point restores initial menu.
         CALL EKPAGE(IPACT)
 
 C Generate menu strings for materials in the class. If possible switch
-C to a smaller fixed width font because this is a wide menu. Remember
+C to a fixed width font because this is a wide menu. Remember
 C the fonts.
     3   continue
         if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=0
-        if(IMFS.eq.6) IMFS=1
-        if(IMFS.eq.7) IMFS=2
+        if(IMFS.eq.5) IMFS=1
+        if(IMFS.eq.6) IMFS=2
+        if(IMFS.eq.7) IMFS=3
         call userfonts(IFS,ITFS,IMFS)
         lastfixedmenufont=IMFS
         lastfixedtextfont=ITFS
