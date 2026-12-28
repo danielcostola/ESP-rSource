@@ -82,21 +82,21 @@ C General image option flags.
 
 C Display the menu.
    10 INO=-3
-      WRITE(ITEM(1),'(A,A)')'1 Zone: ',SZN
+      WRITE(ITEM(1),'(A,A)')'1 zone: ',SZN
       ITEM(2)='  ------------------------'
-      ITEM(3)='2 Define components       '
-      ITEM(4)='3 Define connections      '
-      ITEM(5)='4 Default 1D model        '
-      ITEM(6)='5 Default 3D model        '
+      ITEM(3)='2 define components       '
+      ITEM(4)='3 define connections      '
+      ITEM(5)='4 default 1D model        '
+      ITEM(6)='5 default 3D model        '
       ITEM(7)='  ------------------------'
-      ITEM(8)='6 Create 3D gridding files'
-      ITEM(9)='7 Delete 3D gridding files'
-      ITEM(10)='8 Save 3D conf. into file '
-      ITEM(11)='9 Read 3D conf. from file '
+      ITEM(8)='6 create 3D gridding files'
+      ITEM(9)='7 delete 3D gridding files'
+      ITEM(10)='8 save 3D conf. into file '
+      ITEM(11)='9 read 3D conf. from file '
       ITEM(12)='  ------------------------'
-      ITEM(13)='s Support facilities      '
-      ITEM(14)='? Help                    '
-      ITEM(15)='- Exit                    '
+      ITEM(13)='s support facilities      '
+      ITEM(14)='? help                    '
+      ITEM(15)='- exit                    '
       MITEM=15
 
 C Help text for this menu.
@@ -310,7 +310,7 @@ C Displays the components definition menu.
       ITEM(5)='3 grid corners            '
       ITEM(6)='  ------------------------'
       ITEM(7)='? help                    '
-      ITEM(8)='- Exit                    '
+      ITEM(8)='- exit                    '
       MITEM=8
       IF(IDRW1.NE.2.OR.MODIFYVIEW)THEN
         IDRW1=2; IDRW2=IZ  ! Focus on the zone.
@@ -369,7 +369,7 @@ C Displays the connections definition menu.
       ITEM(6)='4 edge-corner             '
       ITEM(7)='  ------------------------'
       ITEM(8)='? help                    '
-      ITEM(9)='- Exit                    '
+      ITEM(9)='- exit                    '
       MITEM=9
       IF(IDRW1.NE.2.OR.MODIFYVIEW)THEN
         IDRW1=2; IDRW2=ICOMP  ! Draw specific zone.
@@ -465,12 +465,12 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  _____________________________'
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 Page ------- Part: ',IPM,
+        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM,' ---'
       ENDIF
       VERT(M+2)  ='                             '
-      VERT(M+3)  ='? Help                       '
-      VERT(M+4)  ='- Exit                       '
+      VERT(M+3)  ='? help                       '
+      VERT(M+4)  ='- exit                       '
 
 C Help for this menu.
       helptopic='surf_to_surf_menu'
@@ -572,12 +572,12 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  _________________________________'
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 Page ------- Part: ',IPM,
+        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM,' -----'
       ENDIF
       VERT(M+2)  ='! list existing edges        '
-      VERT(M+3)  ='? Help                       '
-      VERT(M+4)  ='- Exit                       '
+      VERT(M+3)  ='? help                       '
+      VERT(M+4)  ='- exit                       '
 
 C Help text for this menu.
       helptopic='surf_to_edge_menu'
@@ -699,11 +699,11 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  _________________'
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 Page [',IPM,' of ',MPM,' ]'
+        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 page [',IPM,' of ',MPM,' ]'
       ENDIF
       VERT(M+2)  ='! list edges      '
-      VERT(M+3)  ='? Help            '
-      VERT(M+4)  ='- Exit            '
+      VERT(M+3)  ='? help            '
+      VERT(M+4)  ='- exit            '
 
 C Help for this menu.
       helptopic='edge_to_edge_menu'
@@ -827,13 +827,13 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  _______________________________'
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 Page ------- Part: ',IPM,
+        WRITE(VERT(M+1),'(A,I2,A,I2,A)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM,' -----'
       ENDIF
       VERT(M+2)  ='! list existing edges        '
       VERT(M+3)  ='* list existing corners      '
-      VERT(M+4)  ='? Help                       '
-      VERT(M+5)  ='- Exit                       '
+      VERT(M+4)  ='? help                       '
+      VERT(M+5)  ='- exit                       '
 
 C Help text for this menu.
       helptopic='edge_to_corner_menu'

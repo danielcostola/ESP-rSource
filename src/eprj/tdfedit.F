@@ -316,7 +316,7 @@ C and include page facility text as appropriate.
         ITEM(MITEM-6)='  _____________________________________'
       ELSE
         WRITE(ITEM(MITEM-6),15)IPM,MPM 
-   15   FORMAT       ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT       ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
 
 C Set the menu control text.

@@ -548,14 +548,14 @@ C Set simulation toggles.
         ENDIF
  62     INOt=-5
         if (ILISOL.eq.3) then
-          ITEM(1) ='a Solver>> default'
+          ITEM(1) ='a solver>> default'
         elseif (ILISOL.eq.4) then
-          ITEM(1) ='a Solver>> bi-c-grad'
+          ITEM(1) ='a solver>> bi-c-grad'
         endif
         if (.not.GGDH) then
-          ITEM(2) ='b Buoy/Turb>> SingleGDH'
+          ITEM(2) ='b buoy/Turb>> SingleGDH'
         else
-          ITEM(2) ='b Buoy/Turb>> GeneralGDH'
+          ITEM(2) ='b buoy/Turb>> GeneralGDH'
         endif
         ITEM(3) =' ___________________'
         ITEM(4) ='? help'
@@ -688,7 +688,7 @@ C Check for model (set bounds on domain for visualisation).
         ITEM(3) ='c MATLAB analysis   '
         ITEM(4) ='d ParaView format file'
         ITEM(5) ='e TECPLOT format file'
-        ITEM(6) ='f Flow visualisation '
+        ITEM(6) ='f flow visualisation '
         ITEM(7) ='- exit menu          '
         NITMS=7
 

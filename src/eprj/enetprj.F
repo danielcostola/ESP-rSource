@@ -156,14 +156,14 @@ C Read in any existing electrical file information.
       CALL USRMSG(' ',' ','-')      
 C Display a menu of options
   5   INO=-1
-      WRITE(ITEM(1),'(A,A)') 'a  Network name: ',ENTFLNAM(1:22)
-      WRITE(ITEM(2),'(A,A)') 'b  Network desciption: '
+      WRITE(ITEM(1),'(A,A)') 'a  network name: ',ENTFLNAM(1:22)
+      WRITE(ITEM(2),'(A,A)') 'b  network desciption: '
       WRITE(ITEM(3),'(2X,A)') ENDESC(1:38)
       ITEM(4)=' ---------------------------------------'
       IF(ENTYPE.EQ.0) THEN
-        WRITE(ITEM(5),'(A)') 'c  Network type: UNKNOWN'
+        WRITE(ITEM(5),'(A)') 'c  network type: UNKNOWN'
       ELSE
-        WRITE(ITEM(5),'(A,A)') 'c  Network type: ',
+        WRITE(ITEM(5),'(A,A)') 'c  network type: ',
      &  ENTYPESTR(ENTYPE)(1:12)
       ENDIF
       ITEM(6)=' ---------------------------------------'
@@ -171,35 +171,35 @@ C Display a menu of options
       ITEM(8)=' ---------------------------------------'
       WRITE(ITEM(9),'(A,3(1X,F4.0))')
      &'  Nom. phase angles :',(PHASEANG(I),I=1,MPHAS)
-      ITEM(10)='i  Set nominal phase angles    '
+      ITEM(10)='i  set nominal phase angles    '
       IF(BASEV) THEN
-        ITEM(11)='j  Base voltages >>        Calculated'
+        ITEM(11)='j  base voltages >>        Calculated'
       ELSE
-        ITEM(11)='k  Base voltages>>         UNKNOWN'
+        ITEM(11)='k  base voltages>>         UNKNOWN'
       ENDIF
       WRITE(ITEM(12),'(A,F10.1)') '  Power base value:      ',ENODBASEP
-      ITEM(13)='l  Set network power base               ' 
+      ITEM(13)='l  set network power base               ' 
       ITEM(14)=' ---------------------------------------'    
       WRITE(ITEM(15),'(A,I3,A)')'  No. of nodes ...               (',
      &NENOD,')'
-      ITEM(16)='d  Nodes                      '
+      ITEM(16)='d  nodes                      '
       WRITE(ITEM(17),'(A,I3,A)')'  No. of connected HVAC/PV/etc ..(',
      &NHYBCOM,')'
-      ITEM(18)='e  Connect HVAC/PV/Lights/etc.'
+      ITEM(18)='e  connect HVAC/PV/Lights/etc.'
       WRITE(ITEM(19),'(A,I3,A)')
      &'  No. of power only components ..(',NPOWCOM,')'
-      ITEM(20)='f  Power only components        '
+      ITEM(20)='f  power only components        '
       WRITE(ITEM(21),'(A,I3,A)')
      &'  No. of connecting components ..(',NCONECOM,')'
-      ITEM(22)='g  Connecting components      '
+      ITEM(22)='g  connecting components      '
       WRITE(ITEM(23),'(A,I3,A)')'  No. of connections ...         (',
      &NECON,')'
-      ITEM(24)='h  Network connections         '
+      ITEM(24)='h  network connections         '
       ITEM(25)=' ---------------------------------------'
-      ITEM(26)='>  Update network               '
-      ITEM(27)='@  Check network for errors     '
+      ITEM(26)='>  update network               '
+      ITEM(27)='@  check network for errors     '
       ITEM(28)='?  Help                         '
-      ITEM(29)='-  End network definition       '
+      ITEM(29)='-  end network definition       '
       NITEM=29     
       
 C Help text for this menu.
@@ -2383,7 +2383,7 @@ C Display a list of power only classes to add, and select the class
             WRITE(POWITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
           ENDIF
   7     CONTINUE
-        POWITEM(NIT+1)='* User defined           '
+        POWITEM(NIT+1)='* user defined           '
         POWITEM(NIT+2)=' ------------------------'
         POWITEM(NIT+3)='? help'
         POWITEM(NIT+4)='- exit menu'
@@ -2854,7 +2854,7 @@ C Display a list of connecting component classes to add, and select the class
             WRITE(CCITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
           ENDIF
   7     CONTINUE
-        CCITEM(NIT+1)='* User defined           '
+        CCITEM(NIT+1)='* user defined           '
         CCITEM(NIT+2)=' ------------------------'
         CCITEM(NIT+3)='? help'
         CCITEM(NIT+4)='- exit menu'

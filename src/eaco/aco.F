@@ -559,7 +559,7 @@ C Main Menu
       endif
       ITEM(18) =              ' --------------------------------- '
       ITEM(19) =              'l export results                   '
-      ITEM(20) =              'm Clear text feedback              '
+      ITEM(20) =              'm clear text feedback              '
       ITEM(21) =              '? help                             '
       ITEM(22) =              '- exit acoustic module             '
       NITEMS = 22

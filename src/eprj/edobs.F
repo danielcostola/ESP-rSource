@@ -181,7 +181,7 @@ C Present a list of the existing blocks and options. If we reached
 C this point with zero gridding then assign a default value.
       if(NOX(icomp).eq.0) NOX(icomp)=20
       if(NOZ(icomp).eq.0) NOZ(icomp)=20
-      WRITE(VERT(1),'(A,2I4)')  'a Surface X&Z grid:',NOX(icomp),
+      WRITE(VERT(1),'(A,2I4)')  'a surface X&Z grid:',NOX(icomp),
      &  NOZ(icomp)
       WRITE(VERT(2),'(A,I3)')   '  No. obstr blocks:',nbobs(icomp)
       VERT(3)    =              '  __________________________  '
@@ -195,7 +195,7 @@ C If a long list include page facility text.
         VERT(M+1)='  __________________________  '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='* add/delete/copy obstruction '
       VERT(M+3)  ='~ rotate/transfrm obstructions'
@@ -2244,7 +2244,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ____________________________  '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='* add/delete/copy             '
       if(focusobj)then

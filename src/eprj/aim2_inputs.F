@@ -515,26 +515,26 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       IF (airtight_type.EQ.1) THEN
-        ITEM(1)='a Blower door test (CGSB) ***'
+        ITEM(1)='a blower door test (CGSB) ***'
       ELSE
-        ITEM(1)='a Blower door test (CGSB)  '
+        ITEM(1)='a blower door test (CGSB)  '
       ENDIF
 
       IF (airtight_type.EQ.2) THEN
-        ITEM(2)='b Blower door test (operated) ***'
+        ITEM(2)='b blower door test (operated) ***'
       ELSE
-        ITEM(2)='b Blower door test (as operated)'
+        ITEM(2)='b blower door test (as operated)'
       ENDIF
 
       IF (airtight_type.GT.2) THEN
          WRITE(ITEM(3),'(A, I1, A)')
-     &          'c Air tightness type (',airtight_type,')'
+     &          'c air tightness type (',airtight_type,')'
       ELSE
-        ITEM(3)='c Air tightness type         '
+        ITEM(3)='c air tightness type         '
       END IF
 
-      ITEM(4)='? Help         '
-      ITEM(5)='- Exit         '
+      ITEM(4)='? help         '
+      ITEM(5)='- exit         '
       NITEMS=5
 
 C Selection needs to be set to -4 for the menu to be displayed in text mode
@@ -578,31 +578,31 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       IF (airtight_type-2.EQ.1) THEN
-        ITEM(1)='a Loose          ***'
+        ITEM(1)='a loose          ***'
       ELSE
-        ITEM(1)='a Loose             '
+        ITEM(1)='a loose             '
       END IF
 
       IF (airtight_type-2.EQ.2) THEN
-        ITEM(2)='b Average        ***'
+        ITEM(2)='b average        ***'
       ELSE
-        ITEM(2)='b Average           '
+        ITEM(2)='b average           '
       END IF
 
       IF (airtight_type-2.EQ.3) THEN
-        ITEM(3)='c Present        ***'
+        ITEM(3)='c present        ***'
       ELSE
-        ITEM(3)='c Present           '
+        ITEM(3)='c present           '
       END IF
 
       IF (airtight_type-2.EQ.4) THEN
-         ITEM(4)='d Energy Tight   ***'
+         ITEM(4)='d energy tight   ***'
       ELSE
-         ITEM(4)='d Energy Tight      '
+         ITEM(4)='d energy tight      '
       END IF
 
-      ITEM(5)='? Help              '
-      ITEM(6)='- Exit              '
+      ITEM(5)='? help              '
+      ITEM(6)='- exit              '
       NITEMS=6
 
 C INO needs to be set to -4 for the menu to be displayed in text mode
@@ -687,8 +687,8 @@ C << more help text would be useful! >>
       DisplayString = 'Blower Door Results'
       CALL EDISP(IUOUT,DisplayString)
 
-      ITEM(4)='? Help              '
-      ITEM(5)='- Exit              '
+      ITEM(4)='? help              '
+      ITEM(5)='- exit              '
       NITEMS=5
 
 C INO needs to be set to -4 for the menu to be displayed in text mode
@@ -903,17 +903,17 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       IF (AIM2_terrain_weather.NE.0) THEN
-        WRITE(ITEM(1),'(A, I1, A)')'a Terrain at weather station  (',
+        WRITE(ITEM(1),'(A, I1, A)')'a terrain at weather station  (',
      &                  AIM2_terrain_weather,')'
       ELSE
-        ITEM(1)='a Terrain at weather station   '
+        ITEM(1)='a terrain at weather station   '
       ENDIF
 
       IF (AIM2_terrain_building.NE.0) THEN
-        WRITE(ITEM(2),'(A, I1, A)')'b Terrain at building         (',
+        WRITE(ITEM(2),'(A, I1, A)')'b terrain at building         (',
      &                 AIM2_terrain_building,')'
       ELSE
-        ITEM(2)='b Terrain at building          '
+        ITEM(2)='b terrain at building          '
       ENDIF
 
       IF (AIM2_wall_shielding.NE.0) THEN
@@ -937,8 +937,8 @@ C Help text for this menu.
         ITEM(5)='e anemometer height     10m '
       ENDIF
 
-      ITEM(6)='? Help              '
-      ITEM(7)='- Exit         '
+      ITEM(6)='? help              '
+      ITEM(7)='- exit         '
       NITEMS=7
 
 
@@ -997,55 +997,55 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       IF (TerrainSelection.EQ.1) THEN
-        ITEM(1)='a Open sea,fetch > 5 km     ***'
+        ITEM(1)='a open sea,fetch > 5 km     ***'
       ELSE
-        ITEM(1)='a Open sea,fetch > 5 km        '
+        ITEM(1)='a open sea,fetch > 5 km        '
       END IF
 
       IF (TerrainSelection.EQ.2) THEN
-        ITEM(2)='b Mud flats,no vegetation   ***'
+        ITEM(2)='b mud flats,no vegetation   ***'
       ELSE
-        ITEM(2)='b Mud flats,no vegetation      '
+        ITEM(2)='b mud flats,no vegetation      '
       END IF
 
       IF (TerrainSelection.EQ.3) THEN
-        ITEM(3)='c Open flat terrain, grass  ***'
+        ITEM(3)='c open flat terrain, grass  ***'
       ELSE
-        ITEM(3)='c Open flat terrain, grass     '
+        ITEM(3)='c open flat terrain, grass     '
       END IF
 
       IF (TerrainSelection.EQ.4) THEN
-        ITEM(4)='d Low crops, x/H > 20       ***'
+        ITEM(4)='d low crops, x/H > 20       ***'
       ELSE
-        ITEM(4)='d Low crops, x/H > 20          '
+        ITEM(4)='d low crops, x/H > 20          '
       END IF
 
       IF (TerrainSelection.EQ.5) THEN
-        ITEM(5)='e High crops, scattered obst ***'
+        ITEM(5)='e high crops, scattered obst ***'
       ELSE
-        ITEM(5)='e High crops, scattered obst    '
+        ITEM(5)='e high crops, scattered obst    '
       END IF
 
       IF (TerrainSelection.EQ.6) THEN
-        ITEM(6)='f Parkland, bushes, x/H ~ 10 ***'
+        ITEM(6)='f parkland, bushes, x/H ~ 10 ***'
       ELSE
-        ITEM(6)='f Parkland, bushes, x/H ~ 10    '
+        ITEM(6)='f parkland, bushes, x/H ~ 10    '
       END IF
 
       IF (TerrainSelection.EQ.7) THEN
-        ITEM(7)='g Suburban, forest           ***'
+        ITEM(7)='g suburban, forest           ***'
       ELSE
-        ITEM(7)='g Suburban, forest              '
+        ITEM(7)='g suburban, forest              '
       END IF
 
       IF (TerrainSelection.EQ.8) THEN
-        ITEM(8)='h City centre                ***'
+        ITEM(8)='h city centre                ***'
       ELSE
-        ITEM(8)='h City centre                   '
+        ITEM(8)='h city centre                   '
       END IF
 
-      ITEM(9)='- Help         '
-      ITEM(10)='- Exit         '
+      ITEM(9)='- help         '
+      ITEM(10)='- exit         '
       NITEMS=10
 
 C Because the selection needs to be set to -4 for the menu to be displayed in text mode
@@ -1106,37 +1106,37 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       IF (ShieldingSelection.EQ.1) THEN
-        ITEM(1)='a None          ***'
+        ITEM(1)='a none          ***'
       ELSE
-        ITEM(1)='a None             '
+        ITEM(1)='a none             '
       END IF
 
       IF (ShieldingSelection.EQ.2) THEN
-        ITEM(2)='b Light        ***'
+        ITEM(2)='b light        ***'
       ELSE
-        ITEM(2)='b Light           '
+        ITEM(2)='b light           '
       END IF
 
       IF (ShieldingSelection.EQ.3) THEN
-        ITEM(3)='c Heavy       ***'
+        ITEM(3)='c heavy       ***'
       ELSE
-        ITEM(3)='c Heavy          '
+        ITEM(3)='c heavy          '
       END IF
 
       IF (ShieldingSelection.EQ.4) THEN
-        ITEM(4)='d Very Heavy            ***'
+        ITEM(4)='d very heavy            ***'
       ELSE
-        ITEM(4)='d Very Heavy               '
+        ITEM(4)='d very heavy               '
       END IF
 
       IF (ShieldingSelection.EQ.5) THEN
-        ITEM(5)='e Complete (large buildings) ***'
+        ITEM(5)='e complete (large buildings) ***'
       ELSE
-        ITEM(5)='e Complete (large buildings)    '
+        ITEM(5)='e complete (large buildings)    '
       END IF
 
-      ITEM(6)='- Help         '
-      ITEM(7)='- Exit         '
+      ITEM(6)='- help         '
+      ITEM(7)='- exit         '
       NITEMS=7
 
 C Because the selection needs to be set to -4 for the menu to be displayed in text mode
@@ -1211,13 +1211,13 @@ C Function definition
 
       InfilZones=0
 
-      ITEM(1)='a Reference zone         '
-      ITEM(2)='b Infiltration zones '
-      ITEM(3)='c Basement zone '
-      ITEM(4)='d Crawl space zone '
-      ITEM(5)='e Attic zone '
-      ITEM(6)='? Help              '
-      ITEM(7)='- Exit              '
+      ITEM(1)='a reference zone         '
+      ITEM(2)='b infiltration zones '
+      ITEM(3)='c basement zone '
+      ITEM(4)='d crawl space zone '
+      ITEM(5)='e attic zone '
+      ITEM(6)='? help              '
+      ITEM(7)='- exit              '
       NITEMS = 7
 
 C Help text for this menu.

@@ -9053,7 +9053,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _______________________________ '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' --')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' --')
       ENDIF
       VERT(M+2)  ='+ add/insert/copy/extrude_from    '
       VERT(M+3)  ='* delete surface(s)               '  ! ? problem in scripts

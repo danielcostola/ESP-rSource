@@ -126,10 +126,10 @@ C later recover names from the database......
 C Display menu of mould names ....
   2     head='Mould types:'        
         item(icount+1)='-----------------------'
-        item(icount+2)='1 Mould Information    '
+        item(icount+2)='1 mould information    '
         item(icount+3)='                       '
-        item(icount+4)='? Help '
-        item(icount+5)='- Exit'
+        item(icount+4)='? help '
+        item(icount+5)='- exit'
         nitem=icount+5
         ino=-1
 
@@ -412,12 +412,12 @@ C Draw on the selected points.
       call forceflush()
 
 C Setup menu text.
-      ITEM(1) ='1 Plot points on chart '
-      ITEM(2) ='2 Change Scales        '
-      ITEM(3) ='3 Re-draw Chart        '
+      ITEM(1) ='1 plot points on chart '
+      ITEM(2) ='2 change scales        '
+      ITEM(3) ='3 re-draw chart        '
       ITEM(4) ='  ____________________ '
-      ITEM(5) ='? Help                 '
-      ITEM(6) ='- Exit                 '
+      ITEM(5) ='? help                 '
+      ITEM(6) ='- exit                 '
 
 C Display menu.
  2    NITMS=6

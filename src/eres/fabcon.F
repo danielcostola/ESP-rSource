@@ -58,7 +58,7 @@ C Setup for menu.
       ITEM(2) ='3 define output period '
       ITEM(3) ='4 select zones         '
       ITEM(4) ='  ____________________ '
-      ITEM(5) ='a Xsection temperatures'
+      ITEM(5) ='a xsection temperatures'
       ITEM(6) ='b graph interstitial   '
       ITEM(7 )='  ____________________ '
       if(ixopen.eq.1)then

@@ -439,7 +439,7 @@ C If a long list include page facility text.
         ITEM(M+1)=           '  _______________________________'
       ELSE
         WRITE(ITEM(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       ITEM(M+2)  ='! list current profile          '
 

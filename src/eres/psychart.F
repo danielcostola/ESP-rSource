@@ -131,7 +131,7 @@ C << forces a re-draw.
           ITEM(3) ='3 comp. labels >> on'
         endif
       endif
-      ITEM(4) ='4 change Scales        '
+      ITEM(4) ='4 change scales        '
       ITEM(5) ='  ____________________ '
       ITEM(6) ='5 display one timestep '
       ITEM(7) ='6 display sequence     '
@@ -752,7 +752,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         SVERT(M+1)='  ________________ '
       ELSE
-        WRITE(SVERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(SVERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
       SVERT(M+2)  ='* all items        '
