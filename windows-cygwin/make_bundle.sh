@@ -16,7 +16,7 @@ cp -a "$ESP" "$OUT/opt/esp-r"
 
 # Tools used by ESP-r (system calls) and its scripts, plus the X server.
 TOOLS="sh bash tcsh csh mkdir rm cp mv chmod ls cat gzip gunzip tar sed awk gawk grep date env
-       XWin xkbcomp xterm"
+       XWin xkbcomp xterm import convert"
 for t in $TOOLS; do
   f=$(command -v "$t" 2>/dev/null) || { echo "warning: $t not found"; continue; }
   cp -aL "$f" "$OUT/bin/"
@@ -30,6 +30,11 @@ for f in "$OUT"/bin/*.exe "$OUT"/opt/esp-r/bin/*.exe; do
     case "$u" in /usr/bin/*|/bin/*) cp -n "$u" "$OUT/bin/" ;; esac   # skip Windows system DLLs
   done
 done
+
+# ImageMagick (image capture): its settings and file formats.
+mkdir -p "$OUT/lib"
+cp -a /usr/lib/ImageMagick* "$OUT/lib/" 2>/dev/null || true
+cp -a /etc/ImageMagick* "$OUT/etc/" 2>/dev/null || true
 
 # X server data and fonts (Xft/fontconfig).
 mkdir -p "$OUT/usr/share/X11" "$OUT/usr/share/fonts" "$OUT/etc/fonts"

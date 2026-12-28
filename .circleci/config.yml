@@ -115,7 +115,7 @@ jobs:
           no_output_timeout: 60m
           command: |
             Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile C:\setup-cygwin.exe
-            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
+            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,ImageMagick,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
             Start-Process -Wait -FilePath C:\setup-cygwin.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
       - run:
           name: Build ESP-r (Cygwin, X11) and the bundle
