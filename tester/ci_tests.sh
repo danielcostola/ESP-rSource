@@ -1,7 +1,12 @@
 #!/bin/bash
 # ESP-r homologation tests (used by .circleci/config.yml, also runnable by hand).
 # Usage: tester/ci_tests.sh [ESP-r install folder, default /opt/esp-r] [log folder]
-# 1. Validation: prj runs every item of validation/stds_list (BESTEST, CEN).
+#        tester/ci_tests.sh <group> [ESP-r install folder] [log folder]
+# The first form runs groups 1 to 4; the second one group only: validation,
+# exemplars, prj-menus, documentation or ashrae140 (in CI, one job each, in
+# parallel). ashrae140 (needs python3) replaces the 1995 BESTEST cases, which
+# stay available in prj.
+# 1. Validation: prj runs the CEN tests of validation/stds_list.
 #    Passes if the number of results inside their ranges is not below MIN_INSIDE.
 # 2. Exemplars: every model in training/exemplars is simulated for 1 day
 #    (first preset, end date set to the start date) on a copy of training/.
@@ -14,9 +19,12 @@
 #    tutorials in prj. Passes if every documented key and option is found.
 # Exit status 0 only if all pass.
 
-MIN_INSIDE=341    # results inside range on 2026-12-13 (dev); raise it when results improve
+MIN_INSIDE=60    # CEN results inside range on 2026-12-27 (dev); raise it when results improve
+MIN_ASHRAE=113    # same for ASHRAE 140-2023 (of 114; outside: 900-910 annual heating)
 TIMEOUT=600       # seconds per exemplar
 
+SET=main
+case "$1" in validation|exemplars|prj-menus|documentation|ashrae140) SET=$1; shift;; esac
 ESP=${1:-/opt/esp-r}
 LOG=${2:-$PWD/ci_logs}
 export PATH="$ESP/bin:$PATH"
@@ -24,13 +32,24 @@ unset DISPLAY
 mkdir -p "$LOG"
 LOG=$(cd "$LOG" && pwd)   # absolute: tests below write logs from other folders
 fail=0
+run() { [ $SET = main ] || [ $SET = "$1" ]; }   # is this group to be run?
 say() { echo "$1" | tee -a "$LOG/summary.txt"; }
 : > "$LOG/summary.txt"
 
-# ---- 1. validation standards (prj: self testing > BESTEST > all models > report to file)
+# ---- ASHRAE 140-2023 (on its own)
+if [ $SET = ashrae140 ]; then
+  python3 "$ESP/validation/ASHRAE140_report/scripts/run_tests.py" all -m $MIN_ASHRAE -o "$LOG/ashrae140_report.txt"
+  rc=$?
+  if [ -s "$LOG/ashrae140_report.txt" ]; then grep -E 'needed|FAIL|^PASS' "$LOG/ashrae140_report.txt" > "$LOG/summary.txt"
+  else say "FAIL ASHRAE 140-2023: the tests did not finish"; fi
+  exit $rc
+fi
+
+if run validation; then
+# ---- 1. validation standards (prj: self testing > BESTEST > CEN group > all its tests > report to file)
 echo "== Validation standards ($ESP/validation/stds_list)"
 rm -f /tmp/Stand_tests.txt
-printf 'c\nb\n*\na\n\n-\n-\n-\n' | prj -mode text > "$LOG/validation_prj.log" 2>&1
+printf 'c\nb\ng\n*\n-\na\n\n-\n-\n-\n-\n' | prj -mode text > "$LOG/validation_prj.log" 2>&1
 if [ -s /tmp/Stand_tests.txt ]; then
   cp /tmp/Stand_tests.txt "$LOG/validation_report.txt"
   inside=$(grep -c ' inside ' "$LOG/validation_report.txt")
@@ -42,10 +61,14 @@ if [ "$inside" -ge "$MIN_INSIDE" ] && [ "$inside" -gt 0 ]; then
   say "PASS validation: $inside results inside range, $outside outside (minimum $MIN_INSIDE inside)"
 else
   say "FAIL validation: $inside results inside range, $outside outside (minimum $MIN_INSIDE inside)"
+  # name each result out of range, with its test
+  awk '/^Test:/{sub(/^Test: */,""); t=$0} / outside /{print "FAIL " t ": " $0}' "$LOG/validation_report.txt" 2>/dev/null | tee -a "$LOG/summary.txt"
   say "     see validation_report.txt and validation_prj.log"
   fail=1
 fi
+fi
 
+if run exemplars; then
 # ---- 2. exemplars, 1 day each, on a copy of training/
 echo "== Exemplars ($ESP/training/exemplars), 1 day each"
 WORK=$(mktemp -d)
@@ -74,13 +97,18 @@ for cfg in $(awk '$1=="*cfg"{sub(".*/training/","",$2); print $2}' "$ESP/trainin
 done
 rm -rf "$WORK"
 grep -E '^FAIL' "$LOG/exemplars.txt" | tee -a "$LOG/summary.txt"
-if [ $nbad -eq 0 ]; then
+if [ $nok -eq 0 ] && [ $nbad -eq 0 ]; then
+  say "FAIL exemplars: none ran, $nskip skipped; check $ESP/training"
+  fail=1
+elif [ $nbad -eq 0 ]; then
   say "PASS exemplars: $nok ran 1 day with exit 0, $nskip skipped (no preset)"
 else
   say "FAIL exemplars: $nbad failed, $nok ran, $nskip skipped (no preset); see exemplars.txt, exemplar_*.log"
   fail=1
 fi
+fi
 
+if run prj-menus; then
 # ---- 3. prj menus: test_box chain, in order, on a scratch folder
 echo "== prj menus (validation/test_box_*.sh)"
 WORK=$(mktemp -d)
@@ -104,10 +132,11 @@ else
   say "FAIL prj menus: $nbad of $n scripts failed (later scripts depend on earlier ones)"
   fail=1
 fi
+fi
 
 # ---- 4. documentation tests (online tutorials followed in prj)
 D=$(dirname "$0")/doc_tests
-if [ -x "$D/run_doctests.sh" ]; then
+if run documentation && [ -x "$D/run_doctests.sh" ]; then
   echo "== Documentation tests ($D)"
   "$D/run_doctests.sh" "$ESP" "$D/doc_tests.txt" "$LOG/doc_tests" > "$LOG/doc_tests.txt" 2>&1
   rc=$?

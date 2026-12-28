@@ -31,6 +31,9 @@ difference 0.14 L/s (about 1 %), same as ESP-r 11.6 in 2009.
 
 ## How to run
 
+From prj: self testing > CIBSE TM33. Or `python3 scripts/tm33_run.py all` (or the names
+of the tests), with the ESP-r programs on PATH. The steps of each test are:
+
 | Test | Folder | How |
 |---|---|---|
 | G1A | G1A | `prj -file test_G1A.cfg -act QA`, `scripts/tm33_g1a.py ../doc/test_G1A.contents` |

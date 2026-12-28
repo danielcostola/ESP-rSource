@@ -1,4 +1,7 @@
-# ESP-r homologation: build on a clean Ubuntu and run tester/ci_tests.sh.
+# ESP-r homologation: build on a clean Ubuntu, then run each test group of
+# tester/ci_tests.sh in its own job, so that GitHub shows one line per group.
+# If a job fails and a GITHUB_TOKEN project variable is set, the tests that
+# failed are listed in a comment on the PR. Logs: "Artifacts" tab of the job.
 # Runs only for a pull request from "dev" into "homologation", before it is
 # merged (result shown on the PR).
 # Release: for a pull request from "homologation" into "master", build the
@@ -12,8 +15,36 @@ version: 2.1
 orbs:
   win: circleci/windows@5.0
 
+commands:
+  comment-if-failed:
+    steps:
+      - run:
+          name: Comment on the pull request (if failed; skipped without GITHUB_TOKEN)
+          when: on_fail
+          command: |
+            [ -n "$GITHUB_TOKEN" ] || { echo "No GITHUB_TOKEN project variable: skipped."; exit 0; }
+            command -v gh > /dev/null || apt-get install -y -qq gh > /dev/null
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            pr=$(gh api "repos/$repo/commits/$CIRCLE_SHA1/pulls" \
+              --jq '[.[] | select(.state == "open" and (.base.ref == "homologation" or .base.ref == "master"))][0].number // empty')
+            [ -n "$pr" ] || { echo "No open pull request for $CIRCLE_SHA1."; exit 0; }
+            { echo "CircleCI: **$CIRCLE_JOB** failed ([log and artifacts]($CIRCLE_BUILD_URL))."; echo; echo '```'
+              if [ -s ci_logs/summary.txt ]; then head -40 ci_logs/summary.txt
+              elif [ -f build.log ]; then echo "Build or packaging failed:"; grep -i -m10 'error' build.log || tail -10 build.log
+              else echo "Failed before the tests started (see the log)."; fi
+              echo '```'; } > comment.md
+            gh pr comment "$pr" --repo "$repo" --body-file comment.md
+  install-packages:
+    steps:
+      - run:
+          name: Install packages
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
+              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm python3 gh > /dev/null
+
 jobs:
-  homologation:
+  build:
     docker:
       - image: ubuntu:24.04
     resource_class: large
@@ -21,12 +52,7 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       TZ: Etc/UTC
     steps:
-      - run:
-          name: Install packages
-          command: |
-            apt-get update -qq
-            apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
-              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm > /dev/null
+      - install-packages
       - checkout
       - run:
           name: Build ESP-r
@@ -38,23 +64,45 @@ jobs:
           name: Build failed
           when: on_fail
           command: |
-            [ -f ci_logs/summary.txt ] && exit 0
             echo "Build FAILED. Last lines of build.log:"; tail -25 build.log
             echo "First compiler errors:"; grep -n -i -m10 'error' build.log || true
+      - comment-if-failed
+      - store_artifacts:
+          path: build.log
+      - persist_to_workspace:
+          root: /opt
+          paths:
+            - esp-r
+
+  tests:
+    parameters:
+      group:   # test group of tester/ci_tests.sh
+        type: string
+      rc:
+        type: string
+        default: medium
+    docker:
+      - image: ubuntu:24.04
+    resource_class: << parameters.rc >>
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - install-packages
+      - checkout
+      - attach_workspace:
+          at: /opt
       - run:
-          name: Tests (validation standards, exemplars 1 day)
+          name: "Tests: << parameters.group >>"
           no_output_timeout: 60m
-          command: tester/ci_tests.sh /opt/esp-r ci_logs
+          command: tester/ci_tests.sh << parameters.group >> /opt/esp-r ci_logs
       - run:
           name: Summary
           when: always
-          command: |
-            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
-            else echo "Tests did not run (see the build step)."; fi
+          command: cat ci_logs/summary.txt
+      - comment-if-failed
       - store_artifacts:
           path: ci_logs
-      - store_artifacts:
-          path: build.log
 
   windows-installer:
     executor:
@@ -140,6 +188,7 @@ jobs:
           command: |
             if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
             else echo "Tests did not run (see the steps above)."; fi
+      - comment-if-failed
       - store_artifacts:
           path: debs
       - store_artifacts:
@@ -185,7 +234,29 @@ workflows:
   homologation:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
-      - homologation
+      - build
+      - tests:
+          name: validation-cen
+          group: validation
+          requires: [build]
+      - tests:
+          name: exemplars
+          group: exemplars
+          rc: large
+          requires: [build]
+      - tests:
+          name: prj-menus
+          group: prj-menus
+          requires: [build]
+      - tests:
+          name: documentation
+          group: documentation
+          requires: [build]
+      - tests:
+          name: ashrae140-2023
+          group: ashrae140
+          rc: large
+          requires: [build]
   windows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
