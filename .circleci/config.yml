@@ -4,15 +4,17 @@
 # failed are listed in a comment on the PR. Logs: "Artifacts" tab of the job.
 # Runs only for a pull request from "dev" into "homologation", before it is
 # merged (result shown on the PR).
-# Release: for a pull request from "homologation" into "master", build the
+# Release: for a pull request from "homologation" into "pre-release", build the
 # Debian package (amd64, arm64) on Debian unstable, check it with lintian and
 # piuparts, install it and run the tests again. The package is also built,
-# installed and tried on each Ubuntu version. The .deb files are kept as
-# artifacts and, if a GITHUB_TOKEN project variable is set, attached with the
-# Windows installer to a GitHub pre-release. Needs the CircleCI GitHub App integration
-# and a GitHub trigger "PR opened or pushed to" in Project Settings.
-# Short check: for a pull request into "dev", build on Ubuntu 24.04 and run the
-# quick group of tester/ci_tests.sh. The full tests are run by the developer.
+# installed and tried on each Ubuntu version. The .deb files and the Windows
+# installer are kept as artifacts and, if a GITHUB_TOKEN project variable is
+# set, attached to a GitHub pre-release named after the file Version. A pull
+# request from "pre-release" into "master" runs nothing: it was all tested.
+# Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
+# pushed to" in Project Settings.
+# Short check: the job dev-check, for a pull request into "dev". Off for now, to
+# save credits: see "workflows" below.
 version: 2.1
 
 orbs:
@@ -29,13 +31,18 @@ commands:
             command -v gh > /dev/null || apt-get install -y -qq gh > /dev/null
             repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
             pr=$(gh api "repos/$repo/commits/$CIRCLE_SHA1/pulls" \
-              --jq '[.[] | select(.state == "open" and (.base.ref == "homologation" or .base.ref == "master"))][0].number // empty')
+              --jq '[.[] | select(.state == "open" and (.base.ref == "homologation" or .base.ref == "pre-release"))][0].number // empty')
             [ -n "$pr" ] || { echo "No open pull request for $CIRCLE_SHA1."; exit 0; }
             { echo "CircleCI: **$CIRCLE_JOB** failed ([log and artifacts]($CIRCLE_BUILD_URL))."; echo; echo '```'
               if [ -s ci_logs/summary.txt ]; then head -40 ci_logs/summary.txt
               elif [ -f build.log ]; then echo "Build or packaging failed:"; grep -i -m10 'error' build.log || tail -10 build.log
               else echo "Failed before the tests started (see the log)."; fi
-              echo '```'; } > comment.md
+              echo '```'
+              if [ -s ci_logs/failures.txt ]; then
+                echo; echo '<details><summary>Logs of the failed tests</summary>'; echo; echo '```'
+                head -c 50000 ci_logs/failures.txt | sed 's/```/---/g'
+                echo; echo '```'; echo '</details>'
+              fi; } > comment.md
             gh pr comment "$pr" --repo "$repo" --body-file comment.md
   install-packages:
     steps:
@@ -127,7 +134,9 @@ jobs:
       - run:
           name: Summary
           when: always
-          command: cat ci_logs/summary.txt
+          command: |
+            cat ci_logs/summary.txt
+            if [ -s ci_logs/failures.txt ]; then echo; cat ci_logs/failures.txt; fi
       - comment-if-failed
       - store_artifacts:
           path: ci_logs
@@ -137,6 +146,9 @@ jobs:
       name: win/server-2022
       size: large
     steps:
+      - run:
+          name: Keep the line ends of the repository
+          command: git config --global core.autocrlf false
       - checkout
       - run:
           name: Install Cygwin with the build and runtime packages
@@ -163,7 +175,9 @@ jobs:
           name: Installer (Inno Setup)
           command: |
             choco install innosetup -y --no-progress | Out-Null
-            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win /DAppVersion=dev /Ooutput windows-cygwin\esp-r.iss
+            $v = ((Get-Content Version -TotalCount 1) -split ' ')[1].TrimStart('V')
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win "/DAppVersion=$v" "/O$pwd\output" windows-cygwin\esp-r.iss
+            if ($LASTEXITCODE -ne 0) { exit 1 }
       - store_artifacts:
           path: output
       - store_artifacts:
@@ -172,6 +186,7 @@ jobs:
           root: .
           paths:
             - output
+            - Version
 
   debian-package:
     parameters:
@@ -219,7 +234,7 @@ jobs:
           name: Summary
           when: always
           command: |
-            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt
+            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt; cat ci_logs/failures.txt 2>/dev/null || true
             else echo "Tests did not run (see the steps above)."; fi
       - comment-if-failed
       - store_artifacts:
@@ -306,16 +321,21 @@ jobs:
           command: |
             if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are in the artifacts)."; exit 0; fi
             apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
-            tag="deb-${CIRCLE_SHA1:0:8}"
-            gh release create "$tag" debs/*/esp-r_*.deb output/*.exe --repo "$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" \
-              --target "$CIRCLE_SHA1" --prerelease --title "Packages $tag (PR to master)" \
-              --notes "Provisional packages built from homologation for the pull request into master."
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            tag=$(awk '{print tolower($2); exit}' Version | tr -d '\r')   # ESP-r V13.3.19-pre.1 of ...
+            pre=$(gh release view "$tag" --repo "$repo" --json isPrerelease --jq .isPrerelease 2>/dev/null || true)
+            if [ "$pre" = false ]; then echo "$tag is already released: raise the number in the file Version."; exit 1; fi
+            if [ "$pre" = true ]; then gh release delete "$tag" --repo "$repo" --cleanup-tag --yes; fi   # built again
+            gh release create "$tag" debs/*/esp-r_*.deb output/*.exe --repo "$repo" \
+              --target "$CIRCLE_SHA1" --prerelease --title "ESP-r $tag" \
+              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: Debian (amd64, arm64), Ubuntu (20.04, 22.04, 24.04, 26.04) and Windows."
 
 workflows:
-  dev:
-    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "dev"
-    jobs:
-      - dev-check
+  # Off for now, to save credits. To use it again, take the "#" out:
+  # dev:
+  #   when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "dev"
+  #   jobs:
+  #     - dev-check
   homologation:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
     jobs:
@@ -347,7 +367,7 @@ workflows:
           group: tm33
           requires: [build]
   release:
-    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master" and pipeline.event.github.pull_request.head.ref == "homologation"
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
       - windows-installer
       - debian-package:

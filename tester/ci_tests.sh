@@ -15,7 +15,8 @@
 #    longer match the menus) and leaves no stray files named after keys.
 # 4. Documentation: tester/doc_tests (see its README.md) follows the online
 #    tutorials in prj. Passes if every documented key and option is found.
-# Exit status 0 only if all pass.
+# Exit status 0 only if all pass. summary.txt in the log folder has the results
+# in short, failures.txt the end of the log of each test that failed.
 
 SET=main
 case "$1" in validation|exemplars|prj-menus|documentation|ashrae140|tm33|quick) SET=$1; shift;; esac
@@ -71,7 +72,7 @@ for s in register dbmanage dbmadd_sg dbmadd_ptn create_zone define_control flow 
   [ -z "$why" ] && grep -a -q 'EOF detected' "$lg" && why="out of sync with menus (EOF detected)"
   stray=$(ls "$WORK/test_box/cfg" 2>/dev/null | grep -E '^-$|#')
   [ -z "$why" ] && [ -n "$stray" ] && why="stray file '$stray' (a key was taken as a file name)"
-  if [ -n "$why" ]; then say "FAIL prj test_box_$s: $why; see prj_$s.log"; nbad=$((nbad+1)); fi
+  if [ -n "$why" ]; then say "FAIL prj test_box_$s: $why; see prj_$s.log"; nbad=$((nbad+1)); detail "prj test_box_$s ($why)" "$lg" 60; fi
 done
 rm -rf "$WORK"
 if [ $nbad -eq 0 ]; then
@@ -93,6 +94,9 @@ if run documentation && [ -x "$D/run_doctests.sh" ]; then
     say "PASS documentation: $r"
   else
     grep '^FAIL' "$LOG/doc_tests.txt" | tee -a "$LOG/summary.txt"
+    for l in "$LOG"/doc_tests/t*/m/cfg/prj_*.log; do
+      n=$(basename "$l" .log); grep -q "^FAIL ${n#prj_} " "$LOG/doc_tests.txt" && detail "documentation ${n#prj_}" "$l" 60
+    done
     say "FAIL documentation: $r; see doc_tests.txt, doc_tests/ (README: the page or the code changed)"
     fail=1
   fi
