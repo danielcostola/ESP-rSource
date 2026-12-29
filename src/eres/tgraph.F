@@ -20,6 +20,10 @@ C  MOGHED
 C  MOCOPT
 C  MOCDAT
 C  MOCGDW
+C  MOLSTY - line properties (colour, style, markers, label)
+C  LNPICK - menu to pick one of a list, marking the current one
+C  LBLDROP - keeps the position of a label that was dragged
+C  LBLSCALE - moves the user labels with the size of the graph
 
 C ******************** MOGRAF ********************
 C The main controlling routine for the graphical
@@ -789,6 +793,9 @@ C then reset to foreground colour.
 C Reset add profile.
         ADDLIN=0
  10   continue
+
+C Move the labels placed by the user if the graph has another size.
+      if(MMOD.eq.8)call LBLSCALE(igl,igr,igt,igb)
 
 C Label lines, matching zone line colour if used.
       do 200 I=1,NGET
@@ -1614,11 +1621,14 @@ C no horizontal plot.
 
 
 C ******************** MOLSTY ********************
-C Change colour, line style or markers of one line of the time-series
-C graph (graph settings button). The colour is kept in ILNCOL
-C (0 = automatic zone/surface colour), the style and markers in
-C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
-      SUBROUTINE MOLSTY(ichg)
+C Change colour, line style, markers or label of one line of the
+C time-series graph. act 's' starts, 'c' goes on with the menu left
+C open: after each choice this returns with ichg 1 so that the graph is
+C drawn again (preview) and is then called with 'c' to show the same
+C menu. ichg is 0 when there is nothing (else) to change.
+C The colour is kept in ILNCOL (0 = automatic zone/surface colour), the
+C style and markers in IGETNO(*,6) and IGETNO(*,7).
+      SUBROUTINE MOLSTY(act,ichg)
 #include "building.h"
 #include "help.h"
 
@@ -1631,73 +1641,201 @@ C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
 
-      integer ichg,IVALS(MZS),ipen(6)
+      character act*1
+      integer ichg,IVALS(MZS),ipen(6),imrk(4)
+      integer il                ! line being changed
+      integer level             ! menu open: 0 none, 1 properties,
+                                ! 2 colour, 3 style, 4 markers
+      save il,level
+      data il/0/,level/0/
       character t36*36
-      character ITEML(MZS)*24,ITEMC(12)*14,ITEMS(6)*14
+      character ITEML(MZS)*24,ITEMC(12)*14,ITEMS(6)*14,ITEMM(4)*14
+      character ITEMP(5)*20
+      data ITEMP/'colour','line style','markers','label text',
+     &  'reset label position'/
       data ITEMC/'automatic','red','blue','green','orange','magenta',
      &  'navy','brown','firebrick','dark cyan','grey','black'/
       data ITEMS/'solid','dashed','long dashed','dotted','chain',
      &  'thick'/
+      data ITEMM/'none','triangle','diamond','default'/
       data ipen/1,-3,-8,-203,-103,-302/
+      data imrk/0,1,3,6/
 
+      ichg=0
+      if(act.ne.'s'.and.level.eq.0) return
       helpinsub='tgraph'
       helptopic='res_line_style'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      ichg=0
-      if(NGET.lt.1) return
 
 C Which line.
-      il=1
-      if(NGET.gt.1)then
-        do i=1,NGET
-          ITEML(i)=GLABEL(i)
-        enddo
+      if(act.eq.'s')then
+        level=0
         il=1
-        CALL EPICKS(il,IVALS,' ','Line to change:',24,NGET,ITEML,
-     &    'line style',IER,nbhelp)
-        if(il.eq.0) return
-        il=IVALS(1)
+        if(NGET.gt.1)then
+          do i=1,NGET
+            ITEML(i)=GLABEL(i)
+          enddo
+          il=0
+          if(NGET.le.20)then
+            call LNPICK('Line properties',ITEML,NGET,il,ichg,nbhelp)
+          else
+            ix=1
+            CALL EPICKS(ix,IVALS,' ',' ',24,NGET,ITEML,
+     &        'Line properties',IER,nbhelp)
+            if(ix.gt.0) il=IVALS(1)
+          endif
+          if(il.eq.0) return
+          ichg=0
+        endif
+        level=1
       endif
-      if(il.lt.1.or.il.gt.NGET) return
+      if(il.lt.1.or.il.gt.NGET)then
+        level=0
+        return
+      endif
 
-      CALL EASKMBOX(GLABEL(il),'Change:','colour','line style',
-     &  'markers','label text','reset label position','cancel',' ',' ',
-     &  iopt,nbhelp)
-      if(iopt.eq.1)then
-        ip=1
-        CALL EPICKS(ip,IVALS,' ','Line colour:',14,12,ITEMC,
-     &    'line colour',IER,nbhelp)
-        if(ip.eq.0) return
-        ILNCOL(il)=IVALS(1)-1
-        ichg=1
-      elseif(iopt.eq.2)then
-        ip=1
-        CALL EPICKS(ip,IVALS,' ','Line style:',14,6,ITEMS,
-     &    'line style',IER,nbhelp)
-        if(ip.eq.0) return
-        IGETNO(il,6)=ipen(IVALS(1))
-        ichg=1
-      elseif(iopt.eq.3)then
-        CALL EASKMBOX(GLABEL(il),'Markers:','none','triangle',
-     &    'diamond','default','cancel',' ',' ',' ',iopt2,nbhelp)
-        if(iopt2.eq.1) IGETNO(il,7)=0
-        if(iopt2.eq.2) IGETNO(il,7)=1
-        if(iopt2.eq.3) IGETNO(il,7)=3
-        if(iopt2.eq.4) IGETNO(il,7)=6
-        if(iopt2.ge.1.and.iopt2.le.4) ichg=1
-      elseif(iopt.eq.4)then
-        t36=TABLABEL(il)
-        if(LNLTXT(il)(1:1).gt.' ') t36=LNLTXT(il)
-        CALL EASKS(t36,'Blank for the automatic label.',
-     &    'Line label?',36,' ','line label',IER,nbhelp)
-        if(IER.eq.0)then
+    5 if(level.eq.2)then
+        icur=ILNCOL(il)+1
+        call LNPICK('Line colour',ITEMC,12,icur,ichg,nbhelp)
+        if(ichg.eq.1) ILNCOL(il)=icur-1
+      elseif(level.eq.3)then
+        icur=0
+        do i=1,6
+          if(IGETNO(il,6).eq.ipen(i)) icur=i
+        enddo
+        call LNPICK('Line style',ITEMS,6,icur,ichg,nbhelp)
+        if(ichg.eq.1.and.icur.gt.0) IGETNO(il,6)=ipen(icur)
+      elseif(level.eq.4)then
+        icur=0
+        do i=1,4
+          if(IGETNO(il,7).eq.imrk(i)) icur=i
+        enddo
+        call LNPICK('Markers',ITEMM,4,icur,ichg,nbhelp)
+        if(ichg.eq.1.and.icur.gt.0) IGETNO(il,7)=imrk(icur)
+      else
+        iopt=0
+        call LNPICK(GLABEL(il),ITEMP,5,iopt,ichg,nbhelp)
+        if(ichg.eq.1.and.iopt.eq.0) return
+        ichg=0
+        if(iopt.ge.1.and.iopt.le.3)then
+          level=iopt+1
+          goto 5
+        elseif(iopt.eq.4)then
+          t36=TABLABEL(il)
+          if(LNLTXT(il)(1:1).gt.' ') t36=LNLTXT(il)
+          CALL EASKS(t36,'Blank for the automatic label.',
+     &      'Line label?',36,' ','line label',IER,nbhelp)
+          if(IER.ne.0) goto 5
           LNLTXT(il)=t36
           ichg=1
+        elseif(iopt.eq.5)then
+          LNLPX(il)=0; LNLPY(il)=0
+          ichg=1
+        else
+          level=0
         endif
-      elseif(iopt.eq.5)then
-        LNLPX(il)=0; LNLPY(il)=0
-        ichg=1
+        return
       endif
+
+C Exit from the colour, style or markers menu: back to the properties.
+      if(ichg.eq.0)then
+        level=1
+        goto 5
+      endif
+      return
+      end
+
+C ******************** LNPICK ********************
+C Menu to pick one of n strings, * marks the current one (icur, 0 none).
+C ichg is 1 if another is picked, or if the graph has to be drawn again
+C (window resized, label dragged; icur as before), 0 at exit.
+      SUBROUTINE LNPICK(title,STR,n,icur,ichg,nhelp)
+      character*(*) title,STR(*)
+      character ITEM(23)*26,KEY*1
+      integer n,icur,ichg,nhelp,INO
+
+    1 do i=1,n
+        call EMKEY(i,KEY,IER)
+        write(ITEM(i),'(3a)') KEY,' ',STR(i)
+        if(i.eq.icur) ITEM(i)(18:18)='*'
+      enddo
+      ITEM(n+1)='  ------------------'
+      ITEM(n+2)='? help'
+      ITEM(n+3)='- exit menu'
+      ichg=0
+      INO=-1
+      CALL EMENU(title,ITEM,n+3,INO)
+      if(INO.eq.n+3) return
+      if(INO.ge.1.and.INO.le.n)then
+        icur=INO
+        ichg=1
+      elseif(INO.le.-600000000)then
+        if(INO.gt.-700000000) call LBLDROP(INO)
+        ichg=1
+      elseif(INO.eq.n+2)then
+        CALL PHELPD(title,nhelp,'-',0,0,IER)
+        goto 1
+      else
+        goto 1
+      endif
+      return
+      end
+
+C ******************** LBLDROP ********************
+C A graph label was dragged: keep its new position. INO is what EMENU
+C returned.
+      SUBROUTINE LBLDROP(INO)
+#include "building.h"
+      character LNLTXT*36
+      integer LNLPX,LNLPY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
+      character graftitle*64,grlbl*24
+      common/grextras/graftitle,grlbl(10),ngrlbl,lblpx(10),lblpy(10)
+      integer INO,il
+
+      call lblmoved(il)
+      if(il.gt.1000)then
+        lblpx(il-1000)=mod(-INO,100000000)/10000
+        lblpy(il-1000)=mod(-INO,10000)
+      elseif(il.gt.0)then
+        LNLPX(il)=mod(-INO,100000000)/10000
+        LNLPY(il)=mod(-INO,10000)
+      endif
+      return
+      end
+
+C ******************** LBLSCALE ********************
+C Labels placed by the user are kept in pixels: when the size of the
+C graph changes move them with it. igl,igr,igt,igb are its limits.
+      SUBROUTINE LBLSCALE(igl,igr,igt,igb)
+#include "building.h"
+      COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      character LNLTXT*36
+      integer LNLPX,LNLPY
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
+      character graftitle*64,grlbl*24
+      common/grextras/graftitle,grlbl(10),ngrlbl,lblpx(10),lblpy(10)
+      integer igl,igr,igt,igb,lgl,lgr,lgt,lgb
+      save lgl,lgr,lgt,lgb
+      data lgl,lgr,lgt,lgb/4*0/
+      real fx,fy
+
+      if(lgr.gt.lgl.and.lgb.gt.lgt.and.(igl.ne.lgl.or.igr.ne.lgr.or.
+     &   igt.ne.lgt.or.igb.ne.lgb))then
+        fx=real(igr-igl)/real(lgr-lgl)
+        fy=real(igb-igt)/real(lgb-lgt)
+        do i=1,NGET
+          if(LNLPX(i).gt.0)then
+            LNLPX(i)=max(1,igl+nint(fx*real(LNLPX(i)-lgl)))
+            LNLPY(i)=max(1,igt+nint(fy*real(LNLPY(i)-lgt)))
+          endif
+        enddo
+        do i=1,ngrlbl
+          lblpx(i)=max(1,igl+nint(fx*real(lblpx(i)-lgl)))
+          lblpy(i)=max(1,igt+nint(fy*real(lblpy(i)-lgt)))
+        enddo
+      endif
+      lgl=igl; lgr=igr; lgt=igt; lgb=igb
       return
       end
 

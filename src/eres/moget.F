@@ -717,7 +717,12 @@ C copies data into IGETNO array for each zone.
       endif
 
 C Setup menu items.   
- 1    ITEM(1) ='2 result set           '
+C If a line of the graph is being changed go on with it.
+ 1    if(MENUTYPE.eq.3.and.NGET.gt.0)then
+        call MOLSTY('c',ichg)
+        if(ichg.eq.1) return
+      endif
+      ITEM(1) ='2 result set           '
       ITEM(2) ='3 display period       '
       ITEM(3) ='4 building zones       '
       ITEM(4) ='  ------------------   '
@@ -859,8 +864,9 @@ C to be normal units ??
 
       if(MENUTYPE.eq.3) then
         ITEM(30)='! draw graph    '
-        ITEM(31)='* labels        '
-        nl=2
+        ITEM(31)='@ plot line properties'
+        ITEM(32)='* labels        '
+        nl=3
       elseif(MENUTYPE.eq.4)then
         ITEM(30)='! list data    '
         nl=1
@@ -3856,6 +3862,17 @@ C replicated).
           return
         endif
 
+      elseif(INO.EQ.(NITMS-3).and.MENUTYPE.eq.3)then
+
+C Change colour, line style, markers or label of a line, then redraw.
+        if(NGET.lt.1)then
+          call usrmsg('No lines to change.','Choose a metric.','W')
+        else
+          call MOLSTY('s',ichg)
+          if(ichg.eq.1) return
+        endif
+        goto 1
+
       elseif(INO.EQ.(NITMS-2).and.MENUTYPE.eq.3)then
 
 C Add a title for this graph (64 char string graftitle).
@@ -3947,14 +3964,6 @@ C Show help message for the current menu type.
         MENUTYPE=-1
         return
 
-      elseif(INO.le.-700000000.and.INO.gt.-800000000.and.
-     &       MENUTYPE.eq.3.and.NGET.gt.0)then
-
-C Graph settings button: change line colour, style etc., then redraw.
-        call MOLSTY(ichg)
-        if(ichg.eq.1) return
-        goto 1
-
       elseif(INO.le.-800000000.and.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
@@ -3965,14 +3974,7 @@ C The window or menu was resized: redraw the graph.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
 C A label was dragged: keep its new position, then redraw.
-        call lblmoved(il)
-        if(il.gt.1000)then
-          lblpx(il-1000)=mod(-INO,100000000)/10000
-          lblpy(il-1000)=mod(-INO,10000)
-        elseif(il.gt.0)then
-          LNLPX(il)=mod(-INO,100000000)/10000
-          LNLPY(il)=mod(-INO,10000)
-        endif
+        call LBLDROP(INO)
         return
 
       else

@@ -72,11 +72,17 @@ C Simulator parameters.
       logical recovery_active
 
 C Selection menu for graphs and/or tables.
-      dimension item(8)
+      dimension item(9)
       character item*24
+      integer ibarcol     ! colour of the bars, 0 grey, else as MOLSTY
+      COMMON/FREQCOL/ibarcol
+      character ITEMB(10)*14
+      integer lastg       ! graph on the screen: 0 none, else IG of MODDRW
+      data ITEMB/'grey','red','blue','green','orange','magenta',
+     &  'navy','brown','firebrick','dark cyan'/
       character outs*124,outsn*124,outsd*124,xfile*144,tg*1
       character delim*1,act*1,tranged*20,sq*1,trangf*12,trangefd*12
-      character TLABEL*60,trange*20,tab*1
+      character trange*20,tab*1
       character prompt*124,prompte*124
 
       logical zlist,ok
@@ -88,15 +94,10 @@ C Selection menu for graphs and/or tables.
       real FNTS        ! real number of timesteps per hour
       real XONE        ! minimum of range if bin width one
 
-#ifdef OSI
-      integer iside,isize,ifont       ! passed to viewtext
-#else
-      integer*8 iside,isize,ifont     ! passed to viewtext
-#endif
-
       helpinsub='frqdis'  ! set for subroutine
       XDIFF=0.0           ! set initial value
       isone=.false.; ishalf=.false.; isother=.false.
+      lastg=0
 
 C For the case of IPV distributions the parameter MF (typically 100)
 C is not appropriate. A better limit would be 26-28 bins.
@@ -363,7 +364,7 @@ C use default bin setup.
         else
           helptopic='res_freq_default_bins'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkok(' ','Use default binsp?',OK,nbhelp)
+          call easkok(' ','Use default bins?',OK,nbhelp)
         endif
         if(ok)then
 
@@ -594,20 +595,37 @@ C << on 'none of the above'.
         item(3)='c summary table         '
         item(4)='d frequency graph+table '
         item(5)='e cumulative graph+table'
-        item(6)=' ______________________ '
-        item(7)='? help                  '
-        item(8)='- exit                  '
-        nitms=8
+        item(6)='f bar colour            '
+        item(7)=' ______________________ '
+        item(8)='? help                  '
+        item(9)='- exit                  '
+        nitms=9
         CALL EMENU(' Frequency analysis',ITEM,NITMS,IG)
-        if(IG.eq.8)then
+        if(IG.eq.9)then
           goto 1
-        elseif(IG.eq.7)then
+        elseif(IG.eq.6)then
+
+C Colour of the bars: the last graph is drawn again after each choice.
+          if(lastg.eq.0)then
+            call usrmsg(' ','Draw a graph first.','W')
+            goto 5
+          endif
+    6     icur=ibarcol+1
+          call LNPICK('Bar colour',ITEMB,10,icur,ichg,nbhelp)
+          if(ichg.eq.1)then
+            ibarcol=icur-1
+            CALL MODFRQ(lastg,zlist,order,hits)
+            goto 6
+          endif
+          goto 5
+        elseif(IG.eq.8)then
 
 C Help.
           helptopic='res_freq_menu_options'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL PHELPD('frequency help',nbhelp,'-',0,0,IER)
-        elseif(IG.eq.6)then
+          goto 5
+        elseif(IG.lt.1.or.IG.gt.5)then
           goto 5
         endif
       endif
@@ -616,12 +634,6 @@ C Help.
 C Invoke drawing routines.  If echoing graphics to file, close it
 C after image and advise user.
         if(MMOD.eq.8)then
-          CALL MODHED('g',zlist,iocupf,ialstused)
-          TLABEL='  '
-          write (TLABEL,'(a,a13,f5.1,a)')
-     &       SLABEL(NGET)(1:LNSLABEL(NGET)),', (Bin width =',DXBIN,')'
-          iside=5; isize=1; ifont=1
-          call viewtext(TLABEL,iside,isize,ifont)
           if(IG.eq.1.or.IG.eq.4)then
             order=0
             call easkmbox(' ','Scale options:','distribution (hits)',
@@ -629,7 +641,8 @@ C after image and advise user.
      &        ii,nbhelp)
             if(ii.eq.1) hits=0
             if(ii.eq.2) hits=1
-            CALL MODDRW(1,TLABEL,order,hits)
+            lastg=1
+            CALL MODFRQ(lastg,zlist,order,hits)
           endif
           if(IG.eq.2.or.IG.eq.5)then
 
@@ -643,7 +656,8 @@ C Cumulative graph ask if reverse order.
      &        ii,nbhelp)
             if(ii.eq.1) hits=0
             if(ii.eq.2) hits=1
-            CALL MODDRW(2,TLABEL,order,hits)
+            lastg=2
+            CALL MODFRQ(lastg,zlist,order,hits)
           endif
         else
           call edisp(iuout,' Sorry, not in graphic mode...')
@@ -1042,6 +1056,37 @@ C          endif
       RETURN
       END
 
+C ******************** MODFRQ ********************
+C MODFRQ clears the graphic area and draws the frequency histogram with
+C its header and title. Parameters as MODDRW, zlist as MODHED.
+      SUBROUTINE MODFRQ(IG,zlist,order,hits)
+#include "building.h"
+      COMMON/GETPIK/NGET,IGETNO(MZS,9)
+      COMMON/IGETFLG/IOCUPF,ialstused,IROC
+      character SLABEL*32,GLABEL*24,TABLABEL*36
+      COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
+      integer LNSLABEL,LNGLABEL,LNTABLABEL
+      COMMON/LNGETLABEL/LNSLABEL(MZS),LNGLABEL(MZS),LNTABLABEL(MZS)
+      COMMON/FREQS/NBINS,XBIN1,XBINN,DXBIN,IFREQ,IHITS,IMISS,INBIN(MF)
+      integer IG,order,hits
+      logical zlist
+      character TLABEL*60
+#ifdef OSI
+      integer iside,isize,ifont       ! passed to viewtext
+#else
+      integer*8 iside,isize,ifont     ! passed to viewtext
+#endif
+
+      CALL MODHED('g',zlist,iocupf,ialstused)
+      TLABEL='  '
+      write (TLABEL,'(a,a13,f5.1,a)')
+     &   SLABEL(NGET)(1:LNSLABEL(NGET)),', (Bin width =',DXBIN,')'
+      iside=5; isize=1; ifont=1
+      call viewtext(TLABEL,iside,isize,ifont)
+      CALL MODDRW(IG,TLABEL,order,hits)
+      return
+      end
+
 C ******************** MODDRW ********************
 C MODDRW draws a histogram of the frequency distribution.
 C If order=0 then cumulative in standard order order=1 
@@ -1068,17 +1113,22 @@ C Parameters
       COMMON/ZONPIK/NZ,NZNO(MCOM)
       character LABEL*12
       logical colok
+      integer ibarcol     ! colour of the bars, 0 grey, else as MOLSTY
+      COMMON/FREQCOL/ibarcol
+      integer LNCOLIX     ! function: zone colour index
 
 #ifdef OSI
       integer igwid,igheight  ! for use with axiscale
       integer iigl,iigr,iigt,iigb,iigw,iigwh
       integer iicol,ibsize,ipixw,ipixh
       integer iid1,iid2
+      integer igp
 #else
       integer*8 igwid,igheight  ! for use with axiscale
       integer*8 iigl,iigr,iigt,iigb,iigw,iigwh
       integer*8 iicol,ibsize,ipixw,ipixh
       integer*8 iid1,iid2
+      integer*8 igp
 #endif
 
 
@@ -1169,7 +1219,8 @@ C      PMAX=(YMAX/FLOAT(ITOTAL))*100.0
 
 C Plot histogram, draw grey box if YBIN > 0.
       XBIN = XMIN
-      igr=13
+      igp=13
+      if(ibarcol.gt.0) igp=1000+LNCOLIX(ibarcol)
       DO 200 I = 1, NBINS
         if(order.eq.0)then
           if(IG.EQ.2)then    ! If cumulative
@@ -1178,14 +1229,14 @@ C Plot histogram, draw grey box if YBIN > 0.
             else
               YBIN=FLOAT(ICBIN(I))/FLOAT(NTS)
             endif
-            if(ICBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igr)
+            if(ICBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igp)
           else
             if(hits.eq.0)then
               YBIN=FLOAT(INBIN(I))
             else
               YBIN=FLOAT(INBIN(I))/FLOAT(NTS)
             endif
-            if(INBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igr)
+            if(INBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igp)
           endif
           XBIN = XBIN + DXBIN
         else
@@ -1195,14 +1246,14 @@ C Plot histogram, draw grey box if YBIN > 0.
             else
               YBIN=FLOAT(IRCBIN(I))/FLOAT(NTS)
             endif
-            if(IRCBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igr)
+            if(IRCBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igp)
           else
             if(hits.eq.0)then
               YBIN=FLOAT(INBIN(I))
             else
               YBIN=FLOAT(INBIN(I))/FLOAT(NTS)
             endif
-            if(INBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igr)
+            if(INBIN(I).gt.0)call egrbox(XBIN,YMIN,DXBIN,YBIN,igp)
           endif
           XBIN = XBIN + DXBIN
         endif

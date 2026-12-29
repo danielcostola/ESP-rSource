@@ -285,10 +285,9 @@ static box	mouse,mouse1,mouse2,mouse3;	                        /* box for mouse 
 static char mseb1h[10],mseb2h[10],mseb3h[10];                           /* mouse help strings */
 static int aziplus_left,aziminus_left,azi_left,elevplus_left,elevminus_left,elev_left; /* left of azi&elev boxes */
 static int b_setup, l_setup, b_cpw, l_cpw;	                        /* ll of setup, copyright boxs */
-/* graph labels that can be dragged (lblbox_), the settings button of graphs with them */
+/* graph labels that can be dragged (lblbox_) */
 static struct { int id; box b; char s[40]; } glab[32];
 static int     nglab = 0, glab_moved = 0;
-static box     gsetbx;
 static box     kept_menubx;            /* menu left on the screen while the graph is redrawn */
 static int     kept_menu = 0;
 static int wire_left,capture_left,captext_left;	                        /* left of wire frame and capture control box */
@@ -3508,7 +3507,7 @@ int *ino;
 
 /* **************  Row of buttons under the graphic *************** */
 /*
- undo and redo at the left; azimuth, elevation, image control or graph settings,
+ undo and redo at the left; azimuth, elevation, image control,
  capture and fonts at the right. The names of the azimuth and elevation arrows are
  left out when the graphic is narrow.
 */
@@ -3576,7 +3575,6 @@ static void row_draw(void)
   if (setup_avail == 1) need += btn_wid("fonts",5) + U(6);
   if (capture_avail >= 1) need += btn_wid("capture",7) + U(6);
   if (wire_avail >= 1) need += btn_wid("image control",13) + U(6);
-  if (nglab > 0) need += btn_wid("graph settings",14) + U(6);
   if (azi_avail >= 1) need += 4*btn_h() + U(12) + txt_w("azimuthelevation",16) + U(16) + U(12);
   if (need > x - left) names = 0;
   arrows = azi_avail >= 1 && need - txt_w("azimuthelevation",16) - U(16) <= x - left;   /* no room: keys only */
@@ -3584,7 +3582,6 @@ static void row_draw(void)
   if (setup_avail == 1) row_btn(&setup,&x,"fonts",' ');
   if (capture_avail >= 1) row_btn(&capture,&x,"capture",gr_drawn ? ' ' : '-');
   if (wire_avail >= 1) row_btn(&wire,&x,"image control",' ');
-  if (nglab > 0) row_btn(&gsetbx,&x,"graph settings",' ');
   if (azi_avail >= 1 && !arrows) {
     aziminus.b_left = aziminus.b_right = aziplus.b_left = aziplus.b_right = -1;
     elevminus.b_left = elevminus.b_right = elevplus.b_left = elevplus.b_right = -1;
@@ -3630,10 +3627,8 @@ static void do_button(const char *topic)
     round_box(b,U(4),ui_accent,ui_accent,white);
     sym_tri(b,dir,white,ui_accent);
   } else {
-    box *b = !strcmp(topic,"wire") ? &wire : !strcmp(topic,"capture") ? &capture :
-             !strcmp(topic,"gset") ? &gsetbx : &setup;
-    const char *s = !strcmp(topic,"wire") ? "image control" : !strcmp(topic,"capture") ? "capture" :
-             !strcmp(topic,"gset") ? "graph settings" : "fonts";
+    box *b = !strcmp(topic,"wire") ? &wire : !strcmp(topic,"capture") ? &capture : &setup;
+    const char *s = !strcmp(topic,"wire") ? "image control" : !strcmp(topic,"capture") ? "capture" : "fonts";
     box_out = (dbx1_avail == 1) ? white : ui_bg;
     x = b->b_right;
     row_btn(b,&x,s,'!');
@@ -5906,8 +5901,8 @@ void erectan_(x,y,dx,dy,dt)
 
 /* *************** ESRU grey box drawing routine. *************** */
 /*
- This draws a grey filled rectangle based on the size and position in user units
- and transforms into pixel positions via static values passed into
+ This draws a grey (or coloured: gp is 1000 + zone colour) filled rectangle based on
+ the size and position in user units and transforms into pixel positions via static values passed into
  the C code via a previous call to linescale.
 */
 void egrbox_(x,y,dx,dy,gp)
@@ -5916,6 +5911,7 @@ void egrbox_(x,y,dx,dy,gp)
 {
   float xo,yo,x1,y1,dx1,dy1;
   int   gpo,ix,iy,ix1,iy1;
+  unsigned long col;
   box	gbox;
   long int   lix,liy;
   xo = *x;     /* origin x coord */
@@ -5936,15 +5932,24 @@ void egrbox_(x,y,dx,dy,gp)
   if((gbox.b_bottom-gbox.b_top)<=2)return; /* if no height return */
   gbox.b_left = ix; gbox.b_right = ix1;
   if((gbox.b_right-gbox.b_left)<=2)return; /* if no width return */
-  if (gpo >= 0 && gpo < ngscale) {
-    xbox(gbox,fg,gscale[gpo], BMCLEAR | BMNOT | BMEDGES);
+  gr_drawn = 1;
+/* square corners and a thin white outline (adjacent bars share it) */
+  if (gpo >= 1000 && gpo - 1000 < izc) {    /* zone colour gpo-1000 */
+    col = zscale[gpo-1000];
+  }else if (gpo >= 0 && gpo < ngscale) {
+    col = gscale[gpo];
   }else if(gpo >= 2 && gpo < 14) {
-    xbox(gbox,fg,gmodbg, BMCLEAR | BMNOT | BMEDGES);
+    col = gmodbg;
   }else if(gpo >= 14 && gpo < 36) {
-    xbox(gbox,fg,gfeedfr, BMCLEAR | BMNOT | BMEDGES);
+    col = gfeedfr;
   }else if(gpo >= 36) {
-    xbox(gbox,fg,black, BMCLEAR | BMNOT | BMEDGES);
-  }
+    col = black;
+  }else return;
+  flat_box(ix,iy1,ix1-ix,iy-iy1,col);
+  XSetForeground(theDisp,theGC,white);
+  XDrawRectangle(theDisp,win,theGC,ix,iy1,(unsigned int)(ix1-ix),(unsigned int)(iy-iy1));
+  XSetForeground(theDisp,theGC,fg);
+  XFlush(theDisp);
   return;
 }
 
@@ -6349,6 +6354,7 @@ void vrtaxisdd_(float* ymn,float* ymx,long int* offl,long int* offb,long int* of
 
  f_to_c_l(msg,&mlen,&ilen); strncpy(msg2,msg,(unsigned int)ilen); msg2[ilen] = '\0';
  saved_font = current_font;
+ gr_drawn = 1;
  af = (axis_fnt >= 0) ? axis_fnt : butn_fnt;
  if (saved_font != af) winfnt_(&af);
 
@@ -6958,7 +6964,7 @@ void lblbox_(int *id, int *ix, int *iy, char *t, int lt)
   XGlyphInfo info;
   int i, n = 0;
   if (*id == 0) {
-    if (nglab > 0) { nglab = 0; row_draw(); }
+    nglab = 0;
     return;
   }
   for (i = 0; i < nglab && glab[i].id != *id; i++);
@@ -6972,7 +6978,7 @@ void lblbox_(int *id, int *ix, int *iy, char *t, int lt)
   glab[i].b.b_left = *ix - 2;  glab[i].b.b_right = *ix + info.xOff + 2;
   glab[i].b.b_top = *iy - f_height;  glab[i].b.b_bottom = *iy + 4;
   winfnt_(&sf);
-  if (i == nglab && nglab++ == 0) row_draw();   /* first label: show the settings button */
+  if (i == nglab) nglab++;
 }
 
 /* fortran: call lblmoved(id) - the label that was dragged. */
@@ -7370,17 +7376,12 @@ int		len_title;
              *uresp = (long int) 0;
    	     break;
            }
-         } else if (nglab > 0 && butid == 1 && (xboxinside(gsetbx,x,y) || glab_at(x,y) >= 0)) {
+         } else if (nglab > 0 && butid == 1 && glab_at(x,y) >= 0) {
 
-/* graph settings button (uresp 7) or a graph label dragged to a new position (uresp 6) */
-           if (xboxinside(gsetbx,x,y)) {
-             do_button("gset");
-             *irpx = (long int) x;  *irpy = (long int) y;  *uresp = (long int) 7;
-           } else {
-             if (!glab_drag(glab_at(x,y),x,y,irpx,irpy)) break;
-             *uresp = (long int) 6;
-             kept_menu = 1; kept_menubx = gmenubx;
-           }
+/* a graph label dragged to a new position (uresp 6) */
+           if (!glab_drag(glab_at(x,y),x,y,irpx,irpy)) break;
+           *uresp = (long int) 6;
+           kept_menu = 1; kept_menubx = gmenubx;
            *ino = (long int) -1;
            no_valid_event = FALSE;
            break;
