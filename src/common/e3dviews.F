@@ -1150,7 +1150,8 @@ C ORIGESP uses arrows to indicate the site origin.  It should only be
 C called after the model bounds and viewpoint information has been 
 C defined. Draw arrows slightly off from the axis because of the method
 C used in subroutine arrow.  If the display supports colours then draw
-C the arrows in a medium grey.
+C the arrows in a medium grey and the one to the north (Y) in blue, as
+C its name next to the undo and redo buttons.
       SUBROUTINE ORIGESP
 #include "building.h"
 #include "prj3dv.h"
@@ -1197,12 +1198,22 @@ C Make up coordinates for arrow along X axis.
       call forceflush()
 
 C Make up coordinates for arrow along Y axis.
+      iicol=-1
+      call northlbl(iicol)
+      if(nzonec.gt.0.and.iicol.ge.0) call winscl('z',iicol)
       P(1)=-0.1; P(2)=0.1; P(3)=-0.1
       Q(1)=-0.1; Q(2)=shaft; Q(3)=-0.1
       call arrow(P,Q,al,aw,ipoints,'a',2)
       call forceflush()
 
 C Make up coordinate for arrow along Z axis.
+      if(greyok)then
+        iicol=nifgrey-3
+        call winscl('i',iicol)
+      else
+        iicol=0
+        call winscl('-',iicol)
+      endif
       P(1)=-0.1; P(2)=-0.1; P(3)=0.1
       Q(1)=-0.1; Q(2)=-0.1; Q(3)=shaft
       call arrow(P,Q,al,aw,ipoints,'a',2)
