@@ -125,7 +125,7 @@ C Read the complete building thermal and geometical data.
       ENDDO
       IF(INTHPS)CALL THERMR(LNLTHP,IUNIT,ITRC,IER)
       ITHF=1
-   10 CALL USRMSG(' ',' Select from the menu!','-')
+   10 CALL USRMSG(' ',' Select from the menu.','-')
       ino=-3
       WRITE(ITEM(1),'(A,I2)')' Total Thermal Functions :  ',NTHF
       ITEM(2)= '  _________________________________'
@@ -162,7 +162,7 @@ C Prevent actuation of commands associated with the availability of
 C at least on thermal function; when there is no function.
       IF(NTHF.EQ.0.AND.(INO.EQ.3.OR.INO.EQ.4.OR.INO.EQ.5.OR.INO.EQ.8
      &   .OR.INO.EQ.11.OR.INO.EQ.14))THEN
-         CALL USRMSG(' ',' No thermal functions defined yet !','W')
+         CALL USRMSG(' ',' No thermal functions defined yet.','W')
 
 C Create new thermal function and show it in the menu, and save
 C the total number of thermal functions defined so far.
@@ -328,7 +328,7 @@ C Delete the thermal configuration file.
           SAVEOK=.TRUE.
         ELSE
           CALL USRMSG(' ',
-     &              ' thermal configuration file does not exist.','W')
+     &              ' Thermal configuration file does not exist.','W')
         ENDIF
 
 C List all defined thermal functions with their associated data
@@ -365,12 +365,12 @@ C Return to simulator. Before that check thermal configuration legality.
         ICHCK=0
         CALL THERMC(ICHCK)
         IF(ICHCK.NE.0)THEN
-          CALL EASKOK('Warning messages issued!',
+          CALL EASKOK('Warning messages issued.',
      &                'Confirm exit? ',OK,nbhelp)
           IF(.NOT.OK)GOTO 10
         ENDIF
         IF(SAVEOK)THEN
-          CALL EASKOK('Unsaved changes detected!',
+          CALL EASKOK('Unsaved changes detected.',
      &      'Write system configuration file?',OK,nbhelp)
           IF(OK)CALL EMKCFG('-',IER)
         ENDIF
@@ -439,12 +439,12 @@ C prevent creating thermal equations, for a thermal function, more
 C than the maximum allowed number.
       IF(M.EQ.MTHEQ.AND.(INO.EQ.M+5.OR.INO.EQ.M+11))THEN
         CALL USRMSG(' ',
-     &    ' Maximum number of equations per function reached!','W')
+     &    ' Maximum number of equations per function reached.','W')
 
 C prevent actuating the commands which are not applicable when there
 C is no thermal equations for this thermal function
       ELSEIF(M.EQ.0.AND.(INO.EQ.M+6.OR.INO.EQ.M+7.OR.INO.EQ.M+12))THEN
-        CALL USRMSG(' ',' No thermal equations available!','W')
+        CALL USRMSG(' ',' No thermal equations available.','W')
 
 C Add a new equation manually; or modify existing one.
       ELSEIF(INO.EQ.M+5.OR.(INO.GT.3.AND.INO.LT.(M+4)))THEN
@@ -464,7 +464,7 @@ C Add a new equation manually
         NCFF = iCountWords(EQNTXT)
         IF(NCFF.NE.3)THEN
           CALL USRMSG(' ',
-     &    ' Please enter an integer and two real numbers!','W')
+     &    ' Please enter an integer and two real numbers.','W')
           GOTO 10
         ENDIF
         K=0
@@ -478,7 +478,7 @@ C Add a new equation manually
         CALL EASKS(EQNTXT,EQNMSG,' ',72,' ',' data ',IER,nbhelp)
         NCFF = iCountWords(EQNTXT)
         IF(NCFF.NE.9)THEN
-          CALL USRMSG(' ',' Please enter 9 values!','W')
+          CALL USRMSG(' ',' Please enter 9 values.','W')
           DO I12=1,12
             BTHDT(ITHF,N,I12)=0.0
           ENDDO
@@ -564,12 +564,12 @@ C already loaded.
           GOTO 57
    58     if(IOS.eq.2)then
             CALL USRMSG(' ',
-     &        'Permissions reading thermal equations data file!','W')
+     &        'Permissions reading thermal equations data file.','W')
           else
             continue
           endif
         ELSE
-          CALL USRMSG(' ',' No thermal file yet loaded!','W')
+          CALL USRMSG(' ',' No thermal file yet loaded.','W')
         ENDIF
 
 C Defining a new thermal equation by copy an existing equation from the
@@ -601,7 +601,7 @@ C thermal data file.
           ENDDO
           NTHEQ(ITHF)=NTHEQ(ITHF)+1
         ELSE
-          CALL USRMSG(' ',' No thermal file yet loaded!','W')
+          CALL USRMSG(' ',' No thermal file yet loaded.','W')
         ENDIF
 
 C The user wants to save an existing thermal equation ( defined 
@@ -631,7 +631,7 @@ C the loaded thermal data file.
             GOTO 80
          ENDIF
        ELSE
-         CALL USRMSG(' ',' No thermal file yet loaded!','W')
+         CALL USRMSG(' ',' No thermal file yet loaded.','W')
        ENDIF
 
 C Display the help message.
@@ -654,23 +654,23 @@ C thermal equations menu.
 C Error messages
   991 if(IOS.eq.2)then
         CALL USRMSG(' ',
-     &    'Permissions error in thermal equations data file!','W')
+     &    'Permissions error in thermal equations data file.','W')
       else
-        CALL USRMSG(' ','Error in thermal equations data file!','W')
+        CALL USRMSG(' ','Error in thermal equations data file.','W')
       endif
       GOTO 10
   999 if(IOS.eq.2)then
         CALL USRMSG(' ',
-     &    'Permissions error rewinding thermal data file!','W')
+     &    'Permissions error rewinding thermal data file.','W')
       else
-        CALL USRMSG(' ','Error rewinding thermal data file!','W')
+        CALL USRMSG(' ','Error rewinding thermal data file.','W')
       endif
       GOTO 10
  1000 if(IOS.eq.2)then
         CALL USRMSG(' ',
-     &    'Permissions error modifying thermal data file!','W')
+     &    'Permissions error modifying thermal data file.','W')
       else
-        CALL USRMSG(' ','Error modifying thermal data file!','W')
+        CALL USRMSG(' ','Error modifying thermal data file.','W')
       endif
       GOTO 10
       END

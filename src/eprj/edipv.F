@@ -3532,7 +3532,7 @@ C First check if climate datase exists: if so open.
         CALL ERPFREE(ICLIM,ISTAT)
         MY=.false.
         call CLMOPB(MY,1,IER)
-        call edisp(iuout,' opened climate file')
+        call edisp(iuout,' Opened climate file')
       endif
 
 C Scan the climate file for CLAT and CLONG details.

@@ -72,19 +72,19 @@ C *********************************************************************
       ELSE
         ZONENM=' '
       ENDIF
-      WRITE(ITEM(1),'(A,A)')'1 Selected zone: ',ZONENM
+      WRITE(ITEM(1),'(A,A)')'1 selected zone: ',ZONENM
       ITEM(2)='  --------------------------------'
-      ITEM(3)='a Assign n_nodes for all layers'
-      ITEM(4)='b Assign n_nodes for a layer'
-      ITEM(5)='c Assign hygric properties'
+      ITEM(3)='a assign n_nodes for all layers'
+      ITEM(4)='b assign n_nodes for a layer'
+      ITEM(5)='c assign hygric properties'
       ITEM(6)='  --------------------------------'
-      ITEM(7)='x Read 1D moisture file'
-      ITEM(8)='y Save 1D moisture file'
-      ITEM(9)='z Delete 1D moisture file'
+      ITEM(7)='x read 1D moisture file'
+      ITEM(8)='y save 1D moisture file'
+      ITEM(9)='z delete 1D moisture file'
       ITEM(10)='  --------------------------------'
-      ITEM(11)='! List nodes distribution'
-      ITEM(12)='? Help'
-      ITEM(13)='- Exit'
+      ITEM(11)='! list nodes distribution'
+      ITEM(12)='? help'
+      ITEM(13)='- exit'
       MITEM=13
 
 C Help for this menu.
@@ -99,9 +99,9 @@ C Draw the appropriate graph (as passed into the subroutine).
       IF(.NOT.ZONOK.AND.(INO.GE.3.AND.INO.LE.5))THEN
 
 C Trap un-accepted options.
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.(INO.GE.7.AND.INO.LE.9))THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone.
@@ -182,7 +182,7 @@ C Show the constructions menu.
           NCFF = iCountWords(TXT)
           IF(NCFF.NE.NE)THEN
             CALL USRMSG(' The number of data enetered should be',
-     &      ' equal to number of layers in the surface !','W')
+     &      ' equal to number of layers in the surface.','W')
             GOTO 10
           ENDIF
           K=0
@@ -242,7 +242,7 @@ C Delete an existing 1D gridding file.
             CALL EFDELET(IUNIT,ISTAT)
             LMOIST(IZ)=' '
           ELSE
-            CALL USRMSG(' ',' moisture file does not exist.','W')
+            CALL USRMSG(' ',' Moisture file does not exist.','W')
           ENDIF
         ENDIF
       ELSEIF(INO.EQ.MITEM-2)THEN
@@ -310,16 +310,16 @@ C *********************************************************************
       ELSE
         SURFNM=' '
       ENDIF
-      WRITE(ITEM(1),'(A,A)')'1 Selected surface: ',SURFNM
-      WRITE(ITEM(2),'(A,I5)')'2 Selected layer: ',IL
+      WRITE(ITEM(1),'(A,A)')'1 selected surface: ',SURFNM
+      WRITE(ITEM(2),'(A,I5)')'2 selected layer: ',IL
       ITEM(3)='  -----------------------------'
-      ITEM(4)='x Enter moisture permeability'
-      ITEM(5)='y Enter moisture capacity'
-      ITEM(6)='z Enter thermal vapour diffusion'
+      ITEM(4)='x enter moisture permeability'
+      ITEM(5)='y enter moisture capacity'
+      ITEM(6)='z enter thermal vapour diffusion'
       ITEM(7)='  -----------------------------'
-      ITEM(8)='! List hygric properties'
-      ITEM(9)='? Help'
-      ITEM(10)='- Exit'
+      ITEM(8)='! list hygric properties'
+      ITEM(9)='? help'
+      ITEM(10)='- exit'
       MITEM=10
 
 C Help text for this menu.
@@ -377,7 +377,7 @@ C Enter moisture permeability.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected !','W')
+     &    ' One index and three coefficents are expected.','W')
           GOTO 10
         ENDIF
         K=0
@@ -395,7 +395,7 @@ C Enter moisture capacity.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.4)THEN
           CALL USRMSG(' ',
-     &    ' one index and three coefficents are expected !','W')
+     &    ' One index and three coefficents are expected.','W')
           GOTO 10
         ENDIF
         K=0
@@ -413,7 +413,7 @@ C Enter thermal vapour diffusion.
         NCFF = iCountWords(TXT)
         IF(NCFF.NE.2)THEN
           CALL USRMSG(' ',
-     &    ' one index and one coefficent are expected !','W')
+     &    ' One index and one coefficent are expected.','W')
           GOTO 10
         ENDIF
         K=0

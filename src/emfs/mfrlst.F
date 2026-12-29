@@ -98,7 +98,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -110,10 +110,10 @@ C If MOD has been passed as a M then add an item at the end.
       if(MMOD.EQ.8)then
         VERT(M+3)  ='                   '
       else
-        VERT(M+3)  ='< Index select     '
+        VERT(M+3)  ='< index select     '
       endif
-      VERT(M+4)  ='? Help             '
-      VERT(M+5)  ='- Exit             '
+      VERT(M+4)  ='? help             '
+      VERT(M+5)  ='- exit             '
 
 C Help text for this menu.
       helptopic='mfs_node_selection_menu'
@@ -222,7 +222,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -234,10 +234,10 @@ C If MOD has been passed as a M then add an item at the end.
       if(MMOD.EQ.8)then
         VERT(M+3)  ='                   '
       else
-        VERT(M+3)  ='< Index select     '
+        VERT(M+3)  ='< index select     '
       endif
-      VERT(M+4)  ='? Help             '
-      VERT(M+5)  ='- Exit             '
+      VERT(M+4)  ='? help             '
+      VERT(M+5)  ='- exit             '
 
 C Help text for this menu.
       helptopic='component_selection_menu'
@@ -348,7 +348,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' of ',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' of ',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -357,9 +357,9 @@ C If MOD has been passed as a M then add an item at the end.
       ELSE
         VERT(M+2)='                   '
       ENDIF
-      VERT(M+3)  ='< Index select     '
-      VERT(M+4)  ='? Help             '
-      VERT(M+5)  ='- Exit             '
+      VERT(M+3)  ='< index select     '
+      VERT(M+4)  ='? help             '
+      VERT(M+5)  ='- exit             '
 
 C Help text for this menu.
       helptopic='connect_selection_menu'

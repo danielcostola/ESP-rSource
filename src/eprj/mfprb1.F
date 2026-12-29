@@ -293,13 +293,13 @@ C Check boundary node supplementary data items.
             IF(SUPNOD(INOD,1).LT.1..OR.SUPNOD(INOD,1).GT.NPRE)then
               write(outs,'(3a,i2,a)') 'For node ',NDNAM(INOD),
      &          ' the referenced pressure coef ',nint(SUPNOD(INOD,1)),
-     &          ' was not found!'
+     &          ' was not found.'
               call edisp(iuout,outs)
             endif
             IF(SUPNOD(INOD,2).LT.0..OR.SUPNOD(INOD,2).GT.360.)then
               write(outs,'(3a,i2,a)') 'For node ',NDNAM(INOD),
      &          ' the orientation ',nint(SUPNOD(INOD,2)),
-     &          ' is not in the range of 0 to 360!'
+     &          ' is not in the range of 0 to 360.'
               call edisp(iuout,outs)
             endif
           endif
@@ -412,7 +412,7 @@ C Display the name of the flow network file.
 
 C Display a description of the network
       if(IAIRN.eq.3)then
-        write(ITEM1(3),'(a,1x,a)') 'b Doc:',NWKDSC(1:24)
+        write(ITEM1(3),'(a,1x,a)') 'b doc:',NWKDSC(1:24)
       else
         write(ITEM1(3),'(a,1x,a)') 'b DOC:','<N/A>'
       endif
@@ -423,15 +423,15 @@ C Display a description of the network
 C Display model status.
       write(ITEM1(7),
      &'(a,i3,a)')' Number of nodes...      (',nnod,')'
-      ITEM1(8)    ='c Nodes                      '
+      ITEM1(8)    ='c nodes                      '
       ITEM1(9)    ='  __________________________ '
       write(ITEM1(10),
      &'(a,i3,a)')' Number of components... (',ncmp,')'
-      ITEM1(11)   ='d Components                 '
+      ITEM1(11)   ='d components                 '
       ITEM1(12)   ='  __________________________ '
       write(ITEM1(13),
      &'(a,i3,a)')' Number of connections...(',ncnn,')'
-      item1(14)   ='e Connections                '
+      item1(14)   ='e connections                '
       ITEM1(15)   ='  __________________________ '
 
 C Other definition functions.
@@ -443,7 +443,7 @@ C Other definition functions.
         write(ITEM1(16),'(a,F4.2,a)')
      &  ' Wind reduction factor (',wred,')'
       endif
-      ITEM1(17)   ='f Set wind reduction         '
+      ITEM1(17)   ='f set wind reduction         '
 
 C << place to add in simulation preferences >>
 C      if(IPSMOD.eq.1)then
@@ -478,14 +478,14 @@ C        ITEMG(12)=  'k Mass flow timestep >> 1 per zone_step '
 C      endif
 
       ITEM1(18)   ='  __________________________ '
-      ITEM1(19)   ='g Link nodes and zones       '
+      ITEM1(19)   ='g link nodes and zones       '
       ITEM1(20)   ='  __________________________ '
 
 C File handling functions.
-      ITEM1(21)   ='@ Browse network             '
-      ITEM1(22)   ='! Save network             '
+      ITEM1(21)   ='@ browse network             '
+      ITEM1(22)   ='! save network             '
       ITEM1(23)   ='? help                       '
-      ITEM1(24)   ='- Exit                       '
+      ITEM1(24)   ='- exit                       '
       NITMS1=24
 
 C Help text for this menu.
@@ -610,6 +610,10 @@ C attributes also setup name for the legacy file variant.
         ltmp=LAPROB
    83   CALL EASKF(ltmp,'Fluid flow network file ? ',
      &    ' ',72,' ','mass flow file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 12
+        ENDIF
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LAPROB=LTMP  ! save name for model cfg file
           if(IAIRN.eq.3)then
@@ -948,7 +952,7 @@ C set of dialogs to attribute a new flow node.
         call st2name(T12,NODID)
         DO 16 IN=1,NNOD
           IF(NODID(1:12).EQ.NDNAM(IN)(1:12).AND.IN.NE.IFNOD)THEN
-            call easkok('Duplicate name!','Retry?',OK,nbhelp)
+            call easkok('Duplicate name.','Retry?',OK,nbhelp)
             IF(.NOT.OK)RETURN
             goto 11
           endif
@@ -1450,7 +1454,7 @@ C Node name.
         call st2name(T12,NODID)
         DO 16 IN=1,NNOD
           IF(NODID(1:12).EQ.NDNAM(IN)(1:12).AND.IN.NE.IFNOD)THEN
-            call easkok('Duplicate name!','Retry?',OK,nbhelp)
+            call easkok('Duplicate name.','Retry?',OK,nbhelp)
             IF(.NOT.OK)RETURN
             goto 11
           endif
@@ -1724,7 +1728,7 @@ C If the volume of the internal node is not zero ask for temperature.
         ELSEIF(NDTYP(IFNOD).EQ.2)THEN
           helptopic='initail_node_temp'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKMBOX(' ','temperature flag indicating: ',
+          CALL EASKMBOX(' ','Temperature flag indicating: ',
      &    'temperature is a constant',
      &    'use outside air temperature',' ',' ',' ',' ',' ',' ',
      &    IW,nbhelp)
@@ -1837,7 +1841,7 @@ C Now display the menu.
           CALL EMENU('Pressure Coefficient Sets:',PCITM,NITMS,IVERT)
           IF(IVERT.EQ.NITMS)THEN
             CALL USRMSG(
-     &      'You must select one pressure coefficient set!',' ','W')
+     &      'You must select one pressure coefficient set.',' ','W')
             GOTO 70
           ELSEIF(IVERT.EQ.NITMS-1)THEN
             helptopic='overview_pressure_db'
@@ -1925,7 +1929,7 @@ C and extract the azimuth info (via SPAZI).
       ELSEIF(INO.EQ.M+3)THEN
         if(changed)then
           call edisp(iuout,' ')
-          call edisp(iuout,'Remember to save the flow network!')
+          call edisp(iuout,'Remember to save the flow network.')
         endif
         return
       ENDIF
@@ -2394,7 +2398,7 @@ C Generate prompt for positive node.
         if(IS.EQ.IE)then
           helptopic='flow_connect_to_self'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkok('Node cannot connect to itself!',
+          call easkok('Node cannot connect to itself.',
      &      'Retry?',OK,nbhelp)
           IF(.NOT.OK) RETURN
           goto 19
@@ -2402,7 +2406,7 @@ C Generate prompt for positive node.
         if(NDFLD(IS).NE.NDFLD(IE))then
           helptopic='flow_fluid_not_match'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkok('Fluid type mismatch!','Retry?',
+          call easkok('Fluid type mismatch.','Retry?',
      &        OK,nbhelp)
           IF(.NOT.OK) RETURN
           goto 19
@@ -2424,7 +2428,7 @@ C Confirm if a new connection is to be added.
                 helptopic='flow_additional_con'
                 call gethelptext(helpinsub,helptopic,nbhelp)
                 CALL EASKOK
-     &            ('Connection already exists between these nodes!',
+     &            ('Connection already exists between these nodes.',
      &             'Add another? ',OK,nbhelp)
                 IF(.NOT.OK) RETURN  
                   DMFCON=.TRUE. 
@@ -2438,7 +2442,7 @@ C Look for a component type 220, 230, 240 or 250.
                   helptopic='flow_not_allowed_con'
                   call gethelptext(helpinsub,helptopic,nbhelp)
                   CALL EASKOK('Duplicate connection for comp. types',
-     &            '220, 230, 240 & 250 not allowed! Retry?',OK,nbhelp)  
+     &            '220, 230, 240 & 250 not allowed. Retry?',OK,nbhelp)  
                 IF(.NOT.OK)THEN
                   RETURN
                 ELSE
@@ -2469,7 +2473,7 @@ C If 3D then ask / confirm component.
      &        '  Linking component: (now ',CMNAM(icmp),
      &        ') @ ',HCMP(icmp,1,3)
             else
-              WRITE(OUTS,'(A)') 'No component selected!'
+              WRITE(OUTS,'(A)') 'No component selected.'
             endif
             call edisp(iuout,outs)
           ELSE
@@ -2484,7 +2488,7 @@ C If 3D then ask / confirm component.
      &        '  Linking component: (now ',CMNAM(icmp),
      &        ') @ ',HCMP(icmp,1,3)
             else
-              WRITE(OUTS,'(A)') 'No component selected!'
+              WRITE(OUTS,'(A)') 'No component selected.'
             endif
             call edisp(iuout,outs)
           ENDIF
@@ -2519,7 +2523,7 @@ C Checks for component validity ...
 C Also check that a flow merge/split component is not being used in a
 C duplicate connection.
         if(ICMP.eq.0)then
-          WRITE(OUTS,'(A)') 'No component selected! Returning.'
+          WRITE(OUTS,'(A)') 'No component selected. Returning.'
           call edisp(iuout,outs)
           return
         endif
@@ -2539,7 +2543,7 @@ C duplicate connection.
             helptopic='flow_not_allowed_con'
             call gethelptext(helpinsub,helptopic,nbhelp)
             CALL EASKOK('Component types 220, 230, 240 and 250 cannot',
-     &       'be used twice between the same nodes! Retry?',OK,nbhelp)  
+     &       'be used twice between the same nodes. Retry?',OK,nbhelp)  
             IF(.NOT.OK)THEN
               RETURN
             ELSE
@@ -2551,11 +2555,11 @@ C duplicate connection.
 C This is a known component; check if fluid type ok (= identical to
 C fluid type of node on either side (actually 1 side is sufficient)).
         IF(NDFLD(NODPS(IFCN)).NE.INT(SUPCMP(ICMP,1)))then
-          call usrmsg(' ',' Fluid type does not match!','W')
+          call usrmsg(' ',' Fluid type does not match.','W')
           GOTO 80
         endif
         IF(NDFLD(NODNE(IFCN)).NE.INT(SUPCMP(ICMP,1)))then
-          call usrmsg(' ',' Fluid type does not match!','W')
+          call usrmsg(' ',' Fluid type does not match.','W')
           GOTO 80
         endif
 
@@ -2791,7 +2795,7 @@ C Warn if current wind reduction factor is zero
       helptopic='flow_wind_reduction'
       call gethelptext(helpinsub,helptopic,nbhelp)
       IF(WRED.LE.0.0)CALL usrmsg(' The current wind reduction factor ',
-     &  ' effectively suggests zero wind pressure !!','W')
+     &  ' effectively suggests zero wind pressure.','W')
       WRITE(outs,1010) WRED
  1010 FORMAT('Current wind speed reduction factor = ',F6.3,'.')
       CALL EASKOK(outs,'Edit?',OK,nbhelp)

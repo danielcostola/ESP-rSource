@@ -600,6 +600,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Model configuration file?',' ',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 289
         call st2file(L144,LCMDFL)
@@ -692,7 +696,7 @@ C     &        cfgroot(1:lnblnk(cfgroot)),'.mrt'
 
 C Read geometry file for either calculation purpose
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first.','W')
           GOTO 10
         endif
         IC=-1
@@ -734,11 +738,11 @@ c Change npatch.
 
 c Calculate viewfactors for input geometry.
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first.','W')
           GOTO 10
         endif
         if(ICOMP.eq.-1)then
-          CALL USRMSG(' ',' Please select a zone!','W')
+          CALL USRMSG(' ',' Please select a zone.','W')
           GOTO 10
         endif
 
@@ -754,11 +758,11 @@ C Proceed with TMRT calculations after asking for the
 C temperatures of all surfaces, dimensions and coordinates
 C of rectangular body.
         if(.NOT.CFGOK)then
-          CALL USRMSG(' ',' Please define the model first!','W')
+          CALL USRMSG(' ',' Please define the model first.','W')
           GOTO 10
         endif
         if(ICOMP.eq.-1)then
-          CALL USRMSG(' ',' Please select a zone!','W')
+          CALL USRMSG(' ',' Please select a zone.','W')
           GOTO 10
         endif
         if(NCUB(ICOMP).eq.0)then
@@ -853,7 +857,7 @@ C default (area weighted) viewfactors and no MRT sensors.
         if(ier.ne.0)then
           helptopic='problem_reading_existing'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKMBOX('Problem reading viewfactor file!',
+          CALL EASKMBOX('Problem reading viewfactor file.',
      &      'Options:','reread','create new file','cancel',
      &      ' ',' ',' ',' ',' ',irt,nbhelp)
           if(irt.eq.1)then
@@ -1588,7 +1592,7 @@ C Highight the matching vertex.
 
 C If there were only two points to find, check if user clicked on edge.
             if(inpick.eq.2)then
-              call edisp(iuout,'code for edge check in progress')
+              call edisp(iuout,'Code for edge check in progress')
             endif
             goto 46
           endif

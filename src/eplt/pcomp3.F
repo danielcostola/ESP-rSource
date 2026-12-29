@@ -1671,7 +1671,7 @@ C Return to the calling module
       RETURN
 
 C Error handling
-  999 STOP ' Fatal error for CMP71C - specify a containment !'
+  999 STOP ' Fatal error for CMP71C - specify a containment.'
 C
       END
 

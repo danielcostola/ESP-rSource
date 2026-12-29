@@ -149,7 +149,7 @@ C Test for illegal menu pick.
 C Network flow graphic output. Find and open the network flow description.
         if(iairn.eq.0)then
          call edisp(IUOUT,' ')
-         call edisp(iuout,'No network flow associated with model!')
+         call edisp(iuout,'No network flow associated with model.')
          goto 2
         endif
         if(MMOD.LT.8.and.MMOD.ne.-6)then
@@ -258,9 +258,8 @@ C output. if act='p' then iget parameters are already set.
       integer ILNCOL            ! user line colour (0 auto, see MOLSTY)
       COMMON/GETCOL/ILNCOL(MZS)
       character LNLTXT*36       ! user line label text and position
-      integer LNLPX,LNLPY,LNLDX,LNLDY  ! (0 = automatic), drawn position
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
+      integer LNLPX,LNLPY       ! (0 = automatic)
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
       common/getmenu/menutype,igetind(65),igetflux(65)
       COMMON/ZONPIK/NZ,NZNO(MCOM)
 
@@ -349,6 +348,7 @@ C First clear current selections.
       else
         itru = icout
       endif
+      if(MMOD.eq.8)call lblbox(0,0,0,' ')  ! forget labels drawn
       if (MENUTYPE.eq.-1) return
 
       lbthusfar=0   ! reset drawn labels
@@ -782,9 +782,9 @@ C then reset to foreground colour.
               iicol=0
               call winscl('-',iicol)
             endif
-            call forceflush()
  421      CONTINUE
  400    CONTINUE
+        call forceflush()
 
 C Reset add profile.
         ADDLIN=0
@@ -912,12 +912,12 @@ C variant positions to see if an un-obstructed Y can be found.
         endif
         ibsize=0
 
-C User label text and position (MOLSTY, MOLLBL); remember where drawn.
+C User label text and position (MOLSTY or dragged); it can be dragged.
         if(LNLTXT(I)(1:1).gt.' ') t36=LNLTXT(I)
         if(LNLPX(I).gt.0)then
           iid1=LNLPX(I); iid2=LNLPY(I)
         endif
-        LNLDX(I)=int(iid1); LNLDY(I)=int(iid2)
+        if(MMOD.eq.8)call lblbox(I,int(iid1),int(iid2),t36)
         if(ILNCOL(I).gt.0.and.LNCOLIX(ILNCOL(I)).lt.0)then
           call textsizeatxy(iid1,iid2,t36,ibsize,'-',iicol)
         else
@@ -938,6 +938,7 @@ C If there are optional user defined labels draw them.
           iid1=lblpx(ijj); iid2=lblpy(ijj);
           iicol=0; ibsize=0
           call textsizeatxy(iid1,iid2,t24,ibsize,'-',iicol)
+          if(MMOD.eq.8)call lblbox(1000+ijj,int(iid1),int(iid2),t24)
  201    continue
       endif
       goto 1
@@ -1614,7 +1615,7 @@ C no horizontal plot.
 
 C ******************** MOLSTY ********************
 C Change colour, line style or markers of one line of the time-series
-C graph (right-click on the graph). The colour is kept in ILNCOL
+C graph (graph settings button). The colour is kept in ILNCOL
 C (0 = automatic zone/surface colour), the style and markers in
 C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
       SUBROUTINE MOLSTY(ichg)
@@ -1625,9 +1626,8 @@ C IGETNO(*,6) and IGETNO(*,7). ichg returns 1 if something changed.
       integer ILNCOL
       COMMON/GETCOL/ILNCOL(MZS)
       character LNLTXT*36       ! user line label text and position
-      integer LNLPX,LNLPY,LNLDX,LNLDY  ! (0 = automatic), drawn position
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
+      integer LNLPX,LNLPY       ! (0 = automatic)
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
 
@@ -1661,7 +1661,7 @@ C Which line.
       if(il.lt.1.or.il.gt.NGET) return
 
       CALL EASKMBOX(GLABEL(il),'Change:','colour','line style',
-     &  'markers','label text','label position','cancel',' ',' ',
+     &  'markers','label text','reset label position','cancel',' ',' ',
      &  iopt,nbhelp)
       if(iopt.eq.1)then
         ip=1
@@ -1695,60 +1695,9 @@ C Which line.
           ichg=1
         endif
       elseif(iopt.eq.5)then
-        call MOLLBL(il,ichg)
+        LNLPX(il)=0; LNLPY(il)=0
+        ichg=1
       endif
-      return
-      end
-
-C ******************** MOLLBL ********************
-C Move the label of line il: the next click on the graph sets its
-C position (the click on a label in the graph, or right-click >
-C label position, starts this). ichg returns 1.
-      SUBROUTINE MOLLBL(il,ichg)
-#include "building.h"
-      character LNLTXT*36
-      integer LNLPX,LNLPY,LNLDX,LNLDY
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
-      integer il,ichg
-#ifdef OSI
-      integer iik,iixx,iiyy
-#else
-      integer*8 iik,iixx,iiyy
-#endif
-      call usrmsg('Click the new position of the label.',' ','-')
-      CALL trackview(iik,iixx,iiyy)
-      LNLPX(il)=int(iixx)
-      LNLPY(il)=int(iiyy)
-      ichg=1
-      call usrmsg(' ',' ','-')
-      return
-      end
-
-C ******************** MOLHIT ********************
-C Index of the line whose drawn label contains pixel ix,iy (0 if none).
-      integer function MOLHIT(ix,iy)
-#include "building.h"
-      COMMON/GETPIK/NGET,IGETNO(MZS,9)
-      character LNLTXT*36
-      integer LNLPX,LNLPY,LNLDX,LNLDY
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
-      character SLABEL*32,GLABEL*24,TABLABEL*36
-      COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
-      COMMON/GFONT/IFS,ITFS,IMFS
-      integer ix,iy,lnblnk
-      MOLHIT=0
-      do i=1,NGET
-        if(LNLTXT(i)(1:1).gt.' ')then
-          lt=lnblnk(LNLTXT(i))
-        else
-          lt=lnblnk(TABLABEL(i))
-        endif
-        iw=lt*9+6
-        if(ix.ge.LNLDX(i)-3.and.ix.le.LNLDX(i)+iw.and.
-     &     iy.ge.LNLDY(i)-20.and.iy.le.LNLDY(i)+6) MOLHIT=i
-      enddo
       return
       end
 

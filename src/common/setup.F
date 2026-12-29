@@ -100,11 +100,15 @@ C allow decimal day representation if day format is DOY
 C List out an ASCII file.
     6   CALL EASKF(LFIL,' ASCII file name?',
      &    ' ',72,' ','ASCII file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 33
+        ENDIF
 
         IUNIT=IFIL+1
         CALL LISTAS(IUNIT,LFIL,IER)
         IF(IER.LT.0)THEN
-          CALL EASKOK('Problem opening ASCII file!',
+          CALL EASKOK('Problem opening ASCII file.',
      &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 6
         ENDIF
@@ -125,6 +129,10 @@ C If vi then spawn a new window to do the editing in.
 C Ask for commented file name and open it, IER=-301 if not found.
     8   CALL EASKF(LFIL,' Commented file name?',
      &      ' ',72,' ','commented file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 33
+        ENDIF
 
         IUNIT=IFIL+1
         CALL EFOPSEQ(IUNIT,LFIL,1,IER)
@@ -133,6 +141,11 @@ C Ask for commented file name and open it, IER=-301 if not found.
 C Ask for name of file to put uncommented text into.
     9   CALL EASKF(SFILE,' Uncommented file name?',
      &    ' ',72,' ','Uncommented file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          CALL ERPFREE(IUNIT,ISTAT)
+          GOTO 33
+        ENDIF
 
 c Place output into IFIL+2, first close that unit, open any exiting
 C file with this name, delete it and create a new file.
@@ -147,7 +160,7 @@ C Loop until end of file encountered and display stripped text.
         WRITE(ISUNIT,'(a)')OUTSTR(1:LNBLNK(OUTSTR))
         CALL edisp(iuout,OUTSTR)
         goto 73
-   72   CALL USRMSG(' ',' reached end of source file ','-')
+   72   CALL USRMSG(' ',' Reached end of source file ','-')
         CALL ERPFREE(ISUNIT,ISTAT)
         GOTO 33
       ELSEIF(INO1.EQ.9)THEN

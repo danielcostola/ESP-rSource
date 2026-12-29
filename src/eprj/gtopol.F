@@ -62,6 +62,10 @@ C Read ground file, if not found use data.
       ltmp=gtgeom
  46   CALL EASKF(ltmp,' Ground topology/geometry file name ? ',
      &      ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
         gtgeom=ltmp
       else
@@ -256,7 +260,7 @@ C Set to draw only ground and then after figuring out triangles
 C swop back to previous.
           if(NGT.gt.1)then
             call easkok(
-     & 'Existing surfaces will be removed prior to auto triangulate!',
+     & 'Existing surfaces will be removed prior to auto triangulate.',
      &       'Is this OK?',ok,nbhelp)
           else
             ok=.true.
@@ -1427,7 +1431,7 @@ C hit and then loop through each of the vertices for something close.
 
 C If there were only two points to find, check if user clicked on edge.
             if(inpick.eq.2)then
-              call edisp(iuout,'code for edge check in progress...')
+              call edisp(iuout,'Code for edge check in progress...')
             endif
             goto 46
           endif
@@ -2010,7 +2014,7 @@ C from another zone.
         CALL EPMENRC
         if(is.eq.0)then
           CALL usrmsg('No surface selected.',
-     &      'aborting surface copy.','P')
+     &      'Aborting surface copy.','P')
           return
         endif
 
@@ -2414,7 +2418,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _______________________________ '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' --')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' --')
       ENDIF
       VERT(M+2)  ='+ add / insert / copy a surface   '
       VERT(M+3)  ='* delete a surface                '
@@ -2583,7 +2587,7 @@ C Update the image.
           call EGRNDR(IER)
 
 C Show these points as small circles...
-          call edisp(iuout,' proposed points are shown as dots....')
+          call edisp(iuout,' Proposed points are shown as dots....')
           DO 154 J = 1,N
             COG1(1)=XX(J)
             COG1(2)=YY(J)
@@ -2675,7 +2679,7 @@ C Add/insert a surface.
 C Get vertical rectangular surface orgin.
           IF((NGT+1.GT.MGRT).OR.(NGTV+4.GT.MGTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make ground too complex!','W')
+     &        ' it will make ground too complex.','W')
             RETURN
           ENDIF
           HOLDS= ' 0.  0.  0. '
@@ -2731,7 +2735,7 @@ C Z adjusted.
 C Get horizontal rectangular surface orgin.
           IF((NGT+1.GT.MGRT).OR.(NGTV+4.GT.MGTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make the ground or surface too complex!','W')
+     &        ' it will make the ground or surface too complex.','W')
             RETURN
           ENDIF
           HOLDS= ' 0.  0.  0. '
@@ -2972,7 +2976,7 @@ C Read an index, check if within range and if so add to JGVN().
           IF(IIER.NE.0)GOTO 93
           if(JV.eq.0.or.JV.gt.NGTV)then
             call edisp(iuout,
-     &        'At least one of the vertex indices was out of range!')
+     &        'At least one of the vertex indices was out of range.')
             goto 43
           endif
           JGVN(IFOC,J)=JV

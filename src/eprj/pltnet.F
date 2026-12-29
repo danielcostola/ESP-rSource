@@ -293,7 +293,7 @@ c connection.
           if(ipcomp.eq.ipc1(i).or.ipcomp.eq.ipc2(i))then
            write(message,'(a,i2,a,i2,a)') 
      &       'Please delete associated connection ',
-     &       ipc1(i),' or ',ipc2(i),' first!'
+     &       ipc1(i),' or ',ipc2(i),' first.'
            call USRMSG(' ',message,'-')
            return
           endif         
@@ -531,7 +531,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         cVERT(M+1)='  ________________ '
       ELSE
-        WRITE(cVERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(cVERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -617,7 +617,7 @@ C Needs to be if checked
               CALL EKPAGE(IPACT)
               GOTO 3
             else
-              call usrmsg(' ','Component list full!','W') 
+              call usrmsg(' ','Component list full.','W') 
               IS=0
               GOTO 3
             endif
@@ -632,7 +632,7 @@ C Needs to be if checked
              IPACT=CREATE
              CALL EKPAGE(IPACT)
           ELSE
-             CALL EDISP(IUOUT,'Copying components not available!')
+             CALL EDISP(IUOUT,'Copying components not available.')
           ENDIF
         ELSE
           IVERT=-1
@@ -790,7 +790,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -804,7 +804,7 @@ C If MOD has been passed as a M then add an item at the end.
       if(MMOD.EQ.8)then
         VERT(M+4)  ='                   '
       else
-        VERT(M+4)  ='< Index select     '
+        VERT(M+4)  ='< index select     '
       endif
       VERT(M+4)  =' '
       VERT(M+5)  ='? help'
@@ -862,7 +862,7 @@ C Code to allow deletion commented out until support code in place.
               IS=-1
               GOTO 3
             else
-              call usrmsg(' ','Component list full!','W') 
+              call usrmsg(' ','Component list full.','W') 
               IS=0
               GOTO 3
             endif
@@ -996,12 +996,12 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
       IF(MOD.EQ.'M'.OR.MOD.EQ.'m')THEN
-        VERT(M+2)='+ Add (see help for delete) '
+        VERT(M+2)='+ add (see help for delete) '
         VERT(M+3)=' '
       ELSE
         VERT(M+2)='                   '
@@ -1068,7 +1068,7 @@ C Code to allow deletion commented out until support code in place.
               CALL EKPAGE(IPACT)
               GOTO 92
             else
-              call usrmsg(' ',' Containment list full!','W') 
+              call usrmsg(' ',' Containment list full.','W') 
               IS=0
               RETURN
             endif
@@ -1286,6 +1286,10 @@ C Deal with local or standard db location when making up the selection string.
       endif
       CALL EASKF(lltmp,' ','Plant component database?',
      &  ISTRW,DPCDB,'Database name',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       
 C Figure out local or standard database folder.
       call findwhichdbpath('pdb',lltmp,ier)
@@ -1313,7 +1317,7 @@ C Attempt to open the file as a new format cdb (ASCII) file.
             scantype='open'
             CALL CDBScanDataBase(ipcdb,lltmp,scantype,IERcdb)
             IF(IERcdb.gt.0) THEN
-              CALL EASKOK('Error opening file!',
+              CALL EASKOK('Error opening file.',
      &                    'Retry?',OK,nbhelp)
               if(ok) goto 100
             ELSE
@@ -1326,7 +1330,7 @@ C Set the components database flag to active.
 
 C File doesn't exist.
             ok=.false.
-            CALL EASKOK('Plant database not found!',
+            CALL EASKOK('Plant database not found.',
      &                  'Retry?',OK,nbhelp)
             CALL USRMSG(' ',' ','-')
             if(ok) goto 100
@@ -1342,7 +1346,7 @@ C Attempt to open the file as a new format cdb (ASCII) file.
             CALL CDBScanDataBase(ipcdb,lltmp,scantype,IERcdb)
             IF(IERcdb.gt.0) THEN
               ok=.false.
-              CALL EASKOK('Not a plant database!',
+              CALL EASKOK('Not a plant database.',
      &                    'Respecify?',OK,nbhelp)
               CALL USRMSG(' ',' ','-')
               if(ok) goto 100
@@ -1372,7 +1376,7 @@ C Recover item pointers.
       return
 
 C Error trap routine.
-99999 call usrmsg(' ','Error reading plant database!','W')
+99999 call usrmsg(' ','Error reading plant database.','W')
       goto 100
 
       end
@@ -1605,7 +1609,7 @@ C Common for new format component database
    10 CONTINUE
       return
 
-99999 call edisp(iuout,'update: Error reading plant data base.')
+99999 call edisp(iuout,'Update: Error reading plant data base.')
       return
       end
 
@@ -1644,7 +1648,7 @@ C ***CDB affected.
    10 CONTINUE
       return
 
-99999 call edisp(iuout,'descpc: Error reading plant data base.')
+99999 call edisp(iuout,'DESCPC: Error reading plant data base.')
       return
       end
 

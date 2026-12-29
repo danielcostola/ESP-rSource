@@ -201,10 +201,9 @@ C Set default values for IGETNO array and associated plotting/ labeling arrays.
       COMMON/GETPIK/NGET,IGETNO(MZS,9)
       integer ILNCOL            ! user line colours (MOLSTY)
       COMMON/GETCOL/ILNCOL(MZS)
-      character LNLTXT*36       ! user line labels (MOLSTY, MOLLBL)
-      integer LNLPX,LNLPY,LNLDX,LNLDY
-      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS),LNLDX(MZS),
-     &  LNLDY(MZS)
+      character LNLTXT*36       ! user line labels (MOLSTY)
+      integer LNLPX,LNLPY       ! and positions if moved
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
       COMMON/GETLABEL/SLABEL(MZS),GLABEL(MZS),TABLABEL(MZS)
@@ -234,8 +233,6 @@ C Reset to no choices and current result set.
       LNLTXT=' '
       LNLPX=0
       LNLPY=0
-      LNLDX=0
-      LNLDY=0
       do 10 I=1,MZS
         IGETNO(I,1)=0
         IGETNO(I,2)=0
@@ -467,6 +464,9 @@ C ialstused is the anchor point used for selection (0 if unused)
       common/getmenu/menutype,igetind(65),igetflux(65)
 
 C Optional title for graph and up to 10 other labels and their positions.
+      character LNLTXT*36       ! user line labels (MOLSTY)
+      integer LNLPX,LNLPY       ! and positions if moved
+      COMMON/GETLBL/LNLTXT(MZS),LNLPX(MZS),LNLPY(MZS)
       common/grextras/graftitle,grlbl(10),ngrlbl,lblpx(10),lblpy(10)
 
       character SLABEL*32,GLABEL*24,TABLABEL*36
@@ -751,7 +751,7 @@ C Setup menu items.
           call usrmsg('Resetting maximum columns to 42',' ','-')
         endif
       elseif(ixopen.eq.0)then
-        ITEM(23)='> Display to >> screen'
+        ITEM(23)='> display to >> screen'
         if (MENUTYPE.eq.4) then
           MNGET=22  ! number of columns 11 char wide for 248 char buffer
           call usrmsg('Resetting maximum columns to 22',' ','-')
@@ -980,13 +980,13 @@ C Weather metric sub-menu.
         if(inoc.eq.0)goto 1
         if (inoc.le.MCM) then
           if (.not.CMXST(inoc)) then
-            call usrmsg(' ','Parameter not in weather file!','P')
+            call usrmsg(' ','Parameter not in weather file.','P')
             goto 1
           endif
         endif
         call usrmsg('  ','  ','-')
         if((NGET+1).GT.MZS)then
-          call usrmsg(' ','Number of graph items exceeded!','P')
+          call usrmsg(' ','Number of graph items exceeded.','P')
           goto 1
         endif
         NGET=NGET+1
@@ -2495,12 +2495,12 @@ C Report flux (/m^2).
         inoc=0
         idnoc=0
         call MENUATOL('Select an HVAC load metric',' Load choices:',
-     &    'a Sensible heating load','b Sensible cooling load',
-     &    'c Dehumidification load','d Humidification load',
-     &    'e Sensible H+C loads','f Latent H+C loads',
-     &    'g All Sensible + latent load',
-     &    'h Aggregate heating load','i Aggregate cooling load',
-     &    'j Aggregate dehumidification','k Aggregate humidification',
+     &    'a sensible heating load','b sensible cooling load',
+     &    'c dehumidification load','d humidification load',
+     &    'e sensible H+C loads','f latent H+C loads',
+     &    'g all sensible + latent load',
+     &    'h aggregate heating load','i aggregate cooling load',
+     &    'j aggregate dehumidification','k aggregate humidification',
      &    '  ',inoc,idnoc,nbhelp)
         if(inoc.eq.0)goto 1
         call usrmsg('  ','  ','-')
@@ -3702,7 +3702,7 @@ C Set axis limits.
               CALL EGETWR(values,K,YM,0.,0.,'-','Y max',IER)
               if (YN.gt.YM) then
                 call usrmsg(' ',' ','-')
-                call usrmsg('Maximum value less than minimum value!',
+                call usrmsg('Maximum value less than minimum value.',
      &                      'Respecify.','W')
                 goto 501
               endif
@@ -3845,7 +3845,7 @@ C as well.
 
       elseif(INO.eq.30.and.nl.ne.0) then
         if (NGET.lt.1) then
-          call usrmsg('No data to list/ plot!',
+          call usrmsg('No data to list/ plot.',
      &                'Choose a metric.','W')
           INO=-3
         else
@@ -3909,7 +3909,7 @@ C If there are no labels or some label start at first, if more than 5 exit.
           ngrlbl=1
           igrl=1
         elseif(ngrlbl.gt.9)then
-          call usrmsg(' ','Labels array full!','W')
+          call usrmsg(' ','Labels array full.','W')
           goto 1
         else
           igrl=igrl+1
@@ -3947,22 +3947,32 @@ C Show help message for the current menu type.
         MENUTYPE=-1
         return
 
-      elseif(INO.lt.-300000000.and.INO.gt.-400000000.and.
+      elseif(INO.le.-700000000.and.INO.gt.-800000000.and.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
-C Right-click on the graph: change line colour/style, then redraw.
+C Graph settings button: change line colour, style etc., then redraw.
         call MOLSTY(ichg)
         if(ichg.eq.1) return
         goto 1
 
-      elseif(INO.lt.-10000.and.INO.gt.-200000000.and.
+      elseif(INO.le.-800000000.and.
      &       MENUTYPE.eq.3.and.NGET.gt.0)then
 
-C Click (left button: code without or with button 1) on a line label
-C in the graph: move it, then redraw.
-        il=MOLHIT(mod(-INO,100000000)/10000,mod(-INO,10000))
-        if(il.eq.0) goto 1
-        call MOLLBL(il,ichg)
+C The window or menu was resized: redraw the graph.
+        return
+
+      elseif(INO.lt.-600000000.and.INO.gt.-700000000.and.
+     &       MENUTYPE.eq.3.and.NGET.gt.0)then
+
+C A label was dragged: keep its new position, then redraw.
+        call lblmoved(il)
+        if(il.gt.1000)then
+          lblpx(il-1000)=mod(-INO,100000000)/10000
+          lblpy(il-1000)=mod(-INO,10000)
+        elseif(il.gt.0)then
+          LNLPX(il)=mod(-INO,100000000)/10000
+          LNLPY(il)=mod(-INO,10000)
+        endif
         return
 
       else
@@ -3980,7 +3990,7 @@ C If sensitivity, allow only one zone.
 
 C Check at least one zone selected.
  99   if (NZ.lt.1) then
-        call usrmsg(' ','One or more zones must be selected!','-')
+        call usrmsg(' ','One or more zones must be selected.','-')
         CALL MOZDFN
       endif
 
@@ -4103,7 +4113,7 @@ C to confirm.
      &            'CFD domains not detected in zone ',IZNOCFD(1),'!'
               elseif (NZNOCFD.eq.NCOMP) then
                 write(outs,'(a)')
-     &            'CFD domains not detected in any zone!'
+     &            'CFD domains not detected in any zone.'
               else
                 write(outs,'(a,i2.2)')
      &            'CFD domains not detected in zones ',IZNOCFD(1)
@@ -4118,7 +4128,7 @@ C to confirm.
               helptopic='res_opT_noCFD'
               call gethelptext(helpinsub,helptopic,nbhelp)
               CALL EASKOK(
-     &          'Local values of air parameters not available!',
+     &          'Local values of air parameters not available.',
      &          'Continue?',ok,nbhelp)
               if (.not.ok) IER=1
             endif
@@ -4148,7 +4158,7 @@ C Copy new data into IGETNO array if a selection has been made.
         if (NSEL.gt.0.AND.IER.eq.0) then
           do 650 IG=1,NSEL
             if((NGET+1).EQ.MZS)then
-              call usrmsg('Maximum number of selected items exceeded!',
+              call usrmsg('Maximum number of selected items exceeded.',
      &          'List will be truncated. ','P')
             else
               IZ=IZNSEL(IG)
@@ -5799,10 +5809,10 @@ C << ?? do we need to pay attention to ireportunit ?? >>
 
   99  if(IOS.eq.2)then
         write(outs,'(a,4i6)') 
-     &    'getstats: no permission to scan data @ rec ',
+     &    'GETSTATS: no permission to scan data @ rec ',
      &    IREC,NZI,IZONE,ISIM
       else
-        write(outs,'(a,4i6)') 'getstats: scanning data @ rec ',
+        write(outs,'(a,4i6)') 'GETSTATS: scanning data @ rec ',
      &    IREC,NZI,IZONE,ISIM
       endif
       call usrmsg(outs,' cannot continue results recovery.','F')
@@ -5810,17 +5820,17 @@ C << ?? do we need to pay attention to ireportunit ?? >>
 
   98  if(IOS.eq.2)then
         write(outs,'(a,4i6)') 
-     &    'getstats: no permission to scan xd @ rec ',
+     &    'GETSTATS: no permission to scan xd @ rec ',
      &    IREC,NZI,IZONE,ISIM
       else
-        write(outs,'(a,4i6)') 'getstats: scanning xd @ rec ',
+        write(outs,'(a,4i6)') 'GETSTATS: scanning xd @ rec ',
      &    IREC,NZI,IZONE,ISIM
       endif
       call usrmsg(outs,' cannot continue results recovery.','F')
       return
 
  999  write(outs,'(a,4i6)') 
-     & 'getstats: record out of range (day? zone?) scanning xd @ rec ',
+     & 'GETSTATS: record out of range (day? zone?) scanning xd @ rec ',
      &  IREC,IDAY,IZONE,ISIM
       call usrmsg(outs,' cannot continue results recovery.','W')
       return

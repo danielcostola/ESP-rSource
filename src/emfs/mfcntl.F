@@ -1275,8 +1275,8 @@ C 1.0 is nominal rate or area, 1.5 would be 1.5 x nominal etc.).
       IF(BTIMES.GE.ACTI)THEN
         CALL EDISP(IUOUT,'PCL05 warning:')
         CALL EDISP(IUOUT,
-     &  'Building time step is of the order of the integral action!')
-        CALL EDISP(IUOUT,' control action may be compensated')
+     &  'Building time step is of the order of the integral action.')
+        CALL EDISP(IUOUT,' Control action may be compensated')
       ENDIF
 
 C Implement integral action (once per time step, this subroutine may be

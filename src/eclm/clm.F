@@ -643,7 +643,7 @@ C Setup and pass in parameters to win3d.
           ENDIF
           CALL CLMGRF
         else
-          call edisp(iuout,' Not in graphic window!')
+          call edisp(iuout,' Not in graphic window.')
         endif
 
 C Psychrometric analysis. Enlarge graphics area if small.
@@ -683,7 +683,7 @@ C Setup and pass in parameters to win3d.
           ENDIF
           CALL PSYCHART
         else
-          call edisp(iuout,' Not in graphic window!')
+          call edisp(iuout,' Not in graphic window.')
         endif
 
 C Tabular analysis. Switch to monospace small font in text feedback.
@@ -713,7 +713,7 @@ C Change radiation type.
         CALL EASKI(IANS,' ','Password? ',
      &    0,'-',0,'-',0,'password',IER,nbhelp)
         IF(IANS.NE.101)then
-          call usrmsg(' ','Password incorrect!','-')
+          call usrmsg(' ','Password incorrect.','-')
           goto 3
         endif
 
@@ -743,7 +743,7 @@ C Change radiation type.
           CALL CLMMDN2O
         endif
         goto 3
- 1000   call edisp(iuout,' CLM: weather file read/write error!')
+ 1000   call edisp(iuout,' CLM: weather file read/write error.')
         goto 3
 
 C Edit site attributes.
@@ -809,6 +809,10 @@ C name with the full path.
         endif
         CALL EASKF(LLASCI,' ','ASCII weather file?',
      &    ISTRW,DCLIM,'ASCII weather file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         IF(LLASCI(1:2).EQ.'  '.or.LLASCI(1:4).eq.'UNKN')GOTO 290
 
 C Cast back to 96 char name.

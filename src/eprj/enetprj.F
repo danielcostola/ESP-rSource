@@ -156,14 +156,14 @@ C Read in any existing electrical file information.
       CALL USRMSG(' ',' ','-')      
 C Display a menu of options
   5   INO=-1
-      WRITE(ITEM(1),'(A,A)') 'a  Network name: ',ENTFLNAM(1:22)
-      WRITE(ITEM(2),'(A,A)') 'b  Network desciption: '
+      WRITE(ITEM(1),'(A,A)') 'a  network name: ',ENTFLNAM(1:22)
+      WRITE(ITEM(2),'(A,A)') 'b  network desciption: '
       WRITE(ITEM(3),'(2X,A)') ENDESC(1:38)
       ITEM(4)=' ---------------------------------------'
       IF(ENTYPE.EQ.0) THEN
-        WRITE(ITEM(5),'(A)') 'c  Network type: UNKNOWN'
+        WRITE(ITEM(5),'(A)') 'c  network type: UNKNOWN'
       ELSE
-        WRITE(ITEM(5),'(A,A)') 'c  Network type: ',
+        WRITE(ITEM(5),'(A,A)') 'c  network type: ',
      &  ENTYPESTR(ENTYPE)(1:12)
       ENDIF
       ITEM(6)=' ---------------------------------------'
@@ -171,35 +171,35 @@ C Display a menu of options
       ITEM(8)=' ---------------------------------------'
       WRITE(ITEM(9),'(A,3(1X,F4.0))')
      &'  Nom. phase angles :',(PHASEANG(I),I=1,MPHAS)
-      ITEM(10)='i  Set nominal phase angles    '
+      ITEM(10)='i  set nominal phase angles    '
       IF(BASEV) THEN
-        ITEM(11)='j  Base voltages >>        Calculated'
+        ITEM(11)='j  base voltages >>        Calculated'
       ELSE
-        ITEM(11)='k  Base voltages>>         UNKNOWN'
+        ITEM(11)='k  base voltages>>         UNKNOWN'
       ENDIF
       WRITE(ITEM(12),'(A,F10.1)') '  Power base value:      ',ENODBASEP
-      ITEM(13)='l  Set network power base               ' 
+      ITEM(13)='l  set network power base               ' 
       ITEM(14)=' ---------------------------------------'    
       WRITE(ITEM(15),'(A,I3,A)')'  No. of nodes ...               (',
      &NENOD,')'
-      ITEM(16)='d  Nodes                      '
+      ITEM(16)='d  nodes                      '
       WRITE(ITEM(17),'(A,I3,A)')'  No. of connected HVAC/PV/etc ..(',
      &NHYBCOM,')'
-      ITEM(18)='e  Connect HVAC/PV/Lights/etc.'
+      ITEM(18)='e  connect HVAC/PV/Lights/etc.'
       WRITE(ITEM(19),'(A,I3,A)')
      &'  No. of power only components ..(',NPOWCOM,')'
-      ITEM(20)='f  Power only components        '
+      ITEM(20)='f  power only components        '
       WRITE(ITEM(21),'(A,I3,A)')
      &'  No. of connecting components ..(',NCONECOM,')'
-      ITEM(22)='g  Connecting components      '
+      ITEM(22)='g  connecting components      '
       WRITE(ITEM(23),'(A,I3,A)')'  No. of connections ...         (',
      &NECON,')'
-      ITEM(24)='h  Network connections         '
+      ITEM(24)='h  network connections         '
       ITEM(25)=' ---------------------------------------'
-      ITEM(26)='>  Update network               '
-      ITEM(27)='@  Check network for errors     '
+      ITEM(26)='>  update network               '
+      ITEM(27)='@  check network for errors     '
       ITEM(28)='?  Help                         '
-      ITEM(29)='-  End network definition       '
+      ITEM(29)='-  end network definition       '
       NITEM=29     
       
 C Help text for this menu.
@@ -307,7 +307,7 @@ C Display help menu.
         GOTO 5
       ELSEIF(INO.EQ.NITEM) then
         IF(.NOT.BASEV) THEN
-          CALL EDISP(IUOUT,'Warning: base voltages not set!')
+          CALL EDISP(IUOUT,'Warning: base voltages not set.')
           OK=.FALSE.
           helptopic='elec_net_base_volt'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -1328,7 +1328,7 @@ C voltage - i.e. of type 1 (ESP-r's original PV model)or type 5 (WATSUN-PV).
                     helptopic='elec_net_watsun'
                     call gethelptext(helpinsub,helptopic,nbhelp)
                     CALL EASKOK(
-     &                'Not a valid PV component!',
+     &                'Not a valid PV component.',
      &                'Retry?',ok,nbhelp)
                   else
                     iPV_calcV_LOC(IENOD) = ISPM
@@ -1337,7 +1337,7 @@ C voltage - i.e. of type 1 (ESP-r's original PV model)or type 5 (WATSUN-PV).
                 else
                   helptopic='elec_net_invalid'
                   call gethelptext(helpinsub,helptopic,nbhelp)
-                  CALL EASKOK('No special material component selected!',
+                  CALL EASKOK('No special material component selected.',
      &              'Retry?',ok,nbhelp)
                 endif
               end do          
@@ -1366,7 +1366,7 @@ C-------------Ensure that plant component has electrical data.
                     helptopic='elec_net_invalid'
                     call gethelptext(helpinsub,helptopic,nbhelp)
                     CALL EASKOK(
-     &      'No electrical data associated with this plant component!',
+     &      'No electrical data associated with this plant component.',
      &      'Select another component?',OK,nbhelp)
                   ENDIF
                 ENDIF
@@ -1690,7 +1690,7 @@ C voltage - i.e. of type 1 (ESP-r's original PV model)or type 5 (WATSUN-PV).
                   helptopic='elec_net_watsun'
                   call gethelptext(helpinsub,helptopic,nbhelp)
                   CALL EASKOK(
-     &              'Not a valid PV component!',
+     &              'Not a valid PV component.',
      &              'Retry?',ok,nbhelp)
                 else
                   iPV_calcV_LOC(IENOD) = ISPM
@@ -1699,7 +1699,7 @@ C voltage - i.e. of type 1 (ESP-r's original PV model)or type 5 (WATSUN-PV).
              else
                helptopic='elec_net_invalid'
                call gethelptext(helpinsub,helptopic,nbhelp)
-               CALL EASKOK('No special material component selected!',
+               CALL EASKOK('No special material component selected.',
      &           'Retry?',ok,nbhelp)
              endif
           end do          
@@ -1728,7 +1728,7 @@ C---------Ensure that plant component has electrical data.
                 helptopic='elec_net_invalid'
                 call gethelptext(helpinsub,helptopic,nbhelp)
                 CALL EASKOK(
-     &    'No electrical data associated with this plant component!',
+     &    'No electrical data associated with this plant component.',
      &    'Selects another component?',OK,nbhelp)
               ENDIF
             ENDIF
@@ -1969,7 +1969,7 @@ C Read in the selected zone's operations data ...
           IF(IELF(IZ).EQ.0) THEN
              helptopic='elec_net_opr_no_data'
              call gethelptext(helpinsub,helptopic,nbhelp)
-             CALL EASKOK('Zone has no electrical loads!',
+             CALL EASKOK('Zone has no electrical loads.',
      &         'Select another zone?',OK,nbhelp)
              IF(OK) THEN
                GOTO 10
@@ -2073,7 +2073,7 @@ C This feature is only supported for single phase types.
                helptopic='elec_net_select_again'
                call gethelptext(helpinsub,helptopic,nbhelp)
                CALL EASKOK(
-     &     'No electrical data associated with this plant component!',
+     &     'No electrical data associated with this plant component.',
      &     'Select another?',OK,nbhelp)
                IF(OK) THEN
                  GOTO 12
@@ -2216,7 +2216,7 @@ C Ensure that the AC node selected is not the same as the DC node
               helptopic='elec_net_select_ac_dc'
               call gethelptext(helpinsub,helptopic,nbhelp)
               call easkok(
-     &          'A node canot be AC and DC!',
+     &          'A node canot be AC and DC.',
      &          'Retry?',OK,nbhelp)
             endif
           enddo
@@ -2383,7 +2383,7 @@ C Display a list of power only classes to add, and select the class
             WRITE(POWITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
           ENDIF
   7     CONTINUE
-        POWITEM(NIT+1)='* User defined           '
+        POWITEM(NIT+1)='* user defined           '
         POWITEM(NIT+2)=' ------------------------'
         POWITEM(NIT+3)='? help'
         POWITEM(NIT+4)='- exit menu'
@@ -2638,7 +2638,7 @@ Check the same node hasn't been picked twice
             ELSE
               helptopic='elec_net_no_overwrite'
               call gethelptext(helpinsub,helptopic,nbhelp)
-              CALL EASKOK('Node already has this phase!',
+              CALL EASKOK('Node already has this phase.',
      &                    'Overwrite it?',OK,nbhelp)
               IF(.NOT.OK) GOTO 55
               POWCONEN(IEPOW,ENODPH(INOD))=INOD
@@ -2699,7 +2699,7 @@ C Set phase type to d.c. - variable not used in power-only component model
               helptopic='elec_net_send_receive'
               call gethelptext(helpinsub,helptopic,nbhelp)
               CALL EASKOK(
-     &         'PCU receiving node cannot be the same sending node!',
+     &         'PCU receiving node cannot be the same sending node.',
      &         'Retry?',OK,nbhelp)
             endif
           enddo
@@ -2854,7 +2854,7 @@ C Display a list of connecting component classes to add, and select the class
             WRITE(CCITEM(I),'(I2,1X,A)') I,SSTR(I)(1:28)
           ENDIF
   7     CONTINUE
-        CCITEM(NIT+1)='* User defined           '
+        CCITEM(NIT+1)='* user defined           '
         CCITEM(NIT+2)=' ------------------------'
         CCITEM(NIT+3)='? help'
         CCITEM(NIT+4)='- exit menu'
@@ -3151,7 +3151,7 @@ C Select the nodes to connect also note if connection is multi-phase.
         IF(INOD2.EQ.INOD1) THEN
           helptopic='elec_net_2nd_chance'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Node cannot connect to itself!',
+          CALL EASKOK('Node cannot connect to itself.',
      &                'Retry?',OK,nbhelp)
           IF(OK) THEN
             GOTO 10
@@ -3166,7 +3166,7 @@ C Exception for DC nodes
           ELSE
             helptopic='elec_net_2nd_chance'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Nodes of different phase canot connect!',
+            CALL EASKOK('Nodes of different phase canot connect.',
      &                 'Retry?',OK,nbhelp)
       
             IF(OK) THEN
@@ -3190,7 +3190,7 @@ C First balanced type components to balanced type nodes.
           helptopic='elec_net_2nd_chance'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(
-     &  'Balanced connector must connect to a balanced-type node!',
+     &  'Balanced connector must connect to a balanced-type node.',
      &           'Retry?',OK,nbhelp)
           IF(OK) THEN
             GOTO 20
@@ -3210,7 +3210,7 @@ C Exception for AC/DC of DC/AC conversion components
           ELSE
             helptopic='elec_net_2nd_chance'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('DC connector must connect to a DC-type node!',
+            CALL EASKOK('DC connector must connect to a DC-type node.',
      &                  'Retry?',OK,nbhelp)
             IF(OK) THEN
               GOTO 20
@@ -3223,7 +3223,7 @@ C Exception for AC/DC of DC/AC conversion components
           helptopic='elec_net_2nd_chance'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(
-     &      '2-phase connector cannot connext to a 1-phase node!',
+     &      '2-phase connector cannot connext to a 1-phase node.',
      &      'Retry?',OK,nbhelp)
           IF(OK) THEN
             GOTO 20
@@ -3235,7 +3235,7 @@ C Exception for AC/DC of DC/AC conversion components
           helptopic='elec_net_2nd_chance'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(
-     &  '3-phase connector cannot be connected to 1- or 2-phase node!',
+     &  '3-phase connector cannot be connected to 1- or 2-phase node.',
      &       'Retry?',OK,nbhelp)
           IF(OK) THEN
             GOTO 20
@@ -3317,7 +3317,7 @@ C Ask the user the other phase the component links
           ELSEIF(IPH.EQ.ENODPH(INOD1)) THEN
             helptopic='elec_net_2nd_chance'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Phase already filled!','Retry?',
+            CALL EASKOK('Phase already filled.','Retry?',
      &        OK,nbhelp)
             IF(OK) THEN
               GOTO 50
@@ -3455,7 +3455,7 @@ C Check the node type and issue a warning if it is not fixed.
       IF(ENODTYP(IENODPK).NE.2) THEN
         helptopic='elec_net_2nd_chance'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Node does not have a fixed voltage!',
+        CALL EASKOK('Node does not have a fixed voltage.',
      &              'Select another node?',OK,nbhelp)
         IF(OK) GOTO 3
       ENDIF

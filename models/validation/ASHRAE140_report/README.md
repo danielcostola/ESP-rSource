@@ -20,7 +20,14 @@ not run for the equipment sections; they are listed in block E of the notes.
 The forms are ASHRAE's own files from the Standard 140-2023 accompanying material,
 filled with ESP-r results.
 
-## Repeat
+## Run the tests
+
+From prj: self testing > ASHRAE 140-2023 (all, fabric, equipment or airside), or self
+testing > test suite. It runs the 82 cases on a copy of the models (src/evld/tstsuite.F)
+and compares them with the ranges in limits.txt, which leave out the hourly curves of
+Addendum a: 113 of 114 results inside. CI runs it on every pull request into homologation.
+
+## Repeat the package
 
 Run the models as described in their README files, then, from this folder
 (F, Q, A = run folders of ASHRAE140_fabric, _equipment, _airside):
@@ -35,4 +42,4 @@ Run the models as described in their README files, then, from this folder
     scripts/fill_forms.py BLANK_FORMS . tf.json ce.json ae.json VERSION DATE
     scripts/make_notes.py . VERSION 900-910=VALUE
 
-fill_forms.py needs LibreOffice with python3-uno.
+These scripts need python3; fill_forms.py needs LibreOffice with python3-uno.

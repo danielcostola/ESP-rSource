@@ -1344,7 +1344,7 @@ C 0 = Julian day, 1 or 2 = day of month.
 
 C Check range.
       if(ido.gt.id(imo))then
-         call edisp(iuout,'Day past end of month! Respecify.')
+         call edisp(iuout,'Day past end of month. Respecify.')
          goto 1
       endif
       call eday(ido,imo,ijday)

@@ -45,6 +45,7 @@ C allow choice.
 C Parameters.
       integer iwhich         ! is the legacy database record CLARIFY USE
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       integer imatarrayindex ! is the returned index in matdatarray
 
       common/FILEP/IFIL
@@ -99,6 +100,8 @@ C Assume no changes to db amd user has not entered password.
       chgdb=.false.
       t32 = ' '
       IAF=IFIL+1
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathmat,LFMAT,ronly)
       iwhich=1   ! initial material selections
       iwhich2=1
 
@@ -180,6 +183,10 @@ C Help text for this menu.
 C Now display the menu.
       CALL EMENU('Materials Classes',CLSDES,NCO,ICO)
       IF(ICO.EQ.NCO)THEN
+        if(ronly.and.MODDB)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          MODDB=.false.
+        endif
         IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -188,6 +195,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
           CALL EASKOK(' ',
      &      'Save materials changes?',OK,nbhelp)
+          if(OK)call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
           if(.NOT.OK)then
             IMFS=lastmenufont    ! reset to original proportional font
             ITFS=lasttextfont
@@ -452,13 +460,13 @@ C menu layout. Ensure that each logical exit point restores initial menu.
         CALL EKPAGE(IPACT)
 
 C Generate menu strings for materials in the class. If possible switch
-C to a smaller fixed width font because this is a wide menu. Remember
+C to a fixed width font because this is a wide menu. Remember
 C the fonts.
     3   continue
         if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=0
-        if(IMFS.eq.6) IMFS=1
-        if(IMFS.eq.7) IMFS=2
+        if(IMFS.eq.5) IMFS=1
+        if(IMFS.eq.6) IMFS=2
+        if(IMFS.eq.7) IMFS=3
         call userfonts(IFS,ITFS,IMFS)
         lastfixedmenufont=IMFS
         lastfixedtextfont=ITFS
@@ -545,6 +553,10 @@ C a common data file.
           PDBM(NC+2)='                                 '
           PDBM(NC+3)='                                 '
         endif
+        if(ronly)then
+          PDBM(NC+2)='  add/ delete/ copy: read only   '
+          PDBM(NC+3)='  save: read only                '
+        endif
         PDBM(NC+4)=  '? help                           '
         PDBM(NC+5)=  '- exit menu                      '
         NITMS=NC+5
@@ -561,6 +573,10 @@ C Help text for this menu.
         CALL EMENU(heading,PDBM,NITMS,INO)
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -569,6 +585,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
             CALL EASKOK(' ',
      &          'Save materials changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
             if(.NOT.OK)then
               CALL EPMENRC   ! recover initial menu state
               IMFS=lastmenufont    ! reset to original proportional font
@@ -627,6 +644,8 @@ C material database.
           GOTO 4         ! go back and rebuild initial menu
         ELSEIF(INO.EQ.1.AND.INO.LE.4)THEN
           GOTO 3         ! not a useful selection redo inner menu
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-3))THEN
+          GOTO 3         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='materials_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -639,12 +658,15 @@ C a new file via mkascimat. If it was an older file format
 C and the user has not made any changes confirm that the
 C file is to be updated.
           IF(.NOT.MODDB)THEN
-            CALL EASKOK('No changes detected!',
+            CALL EASKOK('No changes detected.',
      &        'Update file anyway?',OK,nbhelp)
             if(.NOT.OK)then
               goto 3  ! jump back to inner menu without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.materialdb',ipathmat,LFMAT,OK)
+          if(.NOT.OK)goto 3
           chgdb=.true.
           call erpfree(ifmat,istat)  ! in case it is still open
           call erpfree(iaf,istat)  ! in case it is still open
@@ -805,7 +827,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 endif
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit!','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3   ! go back an recreate the inner menu
             ENDIF
           ELSEIF(IW.EQ.3)THEN
@@ -820,7 +842,7 @@ C state of the menu when doing this).
             if(imatarrayindex.gt.0)then
               IWHICH=imatarrayindex
             else
-              CALL USRMSG(' ','No first material selected!','W')
+              CALL USRMSG(' ','No first material selected.','W')
               GOTO 3  ! recreate and display inner menu
             endif
           
@@ -850,7 +872,7 @@ C state of the menu when doing this).
             if(imatarrayindex.gt.0)then
               IWHICH2=imatarrayindex
             else
-              CALL USRMSG(' ','No second material selected!','W')
+              CALL USRMSG(' ','No second material selected.','W')
               GOTO 3   ! recreate and display inner menu
             endif
           
@@ -1127,6 +1149,7 @@ C allow choice.
 C Parameters
       integer iwhich         ! is the legacy database record CLARIFY USE
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       integer icfcarrayindex ! is the returned index in matdatarray
 
       common/FILEP/IFIL
@@ -1167,6 +1190,8 @@ C Set folder separator (fs) to \ or / as required.
 C Assume no changes to db amd user has not entered password.
       MODDB=.FALSE.
       chgdb=.false.
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathcfc,LCFCDB,ronly)
       t32 = ' '
       IAF=IFIL+1
       iwhich=1   ! initial material selections
@@ -1415,7 +1440,7 @@ C name if necessary in menu display.
         PDBM(1)= ' Units: Conductivity W/(m deg.C), Density kg/m**3'
         PDBM(2)= ' Specific Heat J/(kg deg.C)'
         lsn=MIN0(lnblnk(cfccatname(IC)),34)
-        WRITE(PDBM(3),'(3a,i3,a,i3,a)') '1 Classification: ',
+        WRITE(PDBM(3),'(3a,i3,a,i3,a)') '1 classification: ',
      &    cfccatname(IC)(1:lsn),' (',IC,') with ',
      &    cfccatitems(IC),' entries.'
         PDBM(4)=   '  ___________________________________'
@@ -1470,6 +1495,10 @@ C a common data file.
           PDBM(NC+2)='                                 '
           PDBM(NC+3)='                                 '
         endif
+        if(ronly)then
+          PDBM(NC+2)='  add/ delete/ copy: read only   '
+          PDBM(NC+3)='  save: read only                '
+        endif
         PDBM(NC+4)=  '? help                           '
         PDBM(NC+5)=  '- exit menu                      '
         NITMS=NC+5
@@ -1483,6 +1512,10 @@ C Help text for this menu.
         CALL EMENU('CFC Layers Database',PDBM,NITMS,INO)
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
@@ -1491,6 +1524,7 @@ C file was binary then alter the name of the saved file to add a '.a'
 C at the end.
             CALL EASKOK(' ',
      &        'Save CFC layers changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.cfcdb.a',ipathcfc,LCFCDB,OK)
             IF(.NOT.OK)GOTO 4
             chgdb=.true.   ! pass back signal to update
             CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -1542,6 +1576,8 @@ C Also edit classification documentation.
           endif
         ELSEIF(INO.GE.4.AND.INO.LE.6)THEN
           GOTO 2
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-3))THEN
+          GOTO 2         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='CFC_layers_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -1560,6 +1596,9 @@ C file is to be updated.
               goto 3  ! jump without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.cfcdb.a',ipathcfc,LCFCDB,OK)
+          if(.NOT.OK)goto 2
           chgdb=.true.
           call erpfree(icfcdb,istat)  ! in case it is still open
           call erpfree(iaf,istat)  ! in case it is still open
@@ -1741,7 +1780,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 chgdb=.true.
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit!','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3
             ENDIF
 
@@ -1923,7 +1962,7 @@ C Passed parameters.
       real IRTRAN,SOLDRTRN,soldrotrfl,soldrinrfl,vistran
       real visotrfl,visinrfl,render
       real airg1,airg2,airg3  ! for gap resistance
-      logical modify,ok
+      logical modify,ok,ronly
 
 C Local variables for gas materials.
       integer jsur   ! for radio button
@@ -1964,17 +2003,17 @@ C Work with local variables.
       airg3=matgapares(index,3)
 
    3  IW=-4
-      WRITE(PELM(1),'(A,1X,A)')    'a Name:',tnam(1:32)
-      WRITE(PELM(2),'(A,1X,A)')    'b Note:',tdoc(1:32)
-      WRITE(PELM(3),'(A,1X,F10.4)')'c Conductivity (W/(m-K)  :',DBCON
-      WRITE(PELM(4),'(A,1X,F8.2)') 'd Density (kg/m**3)      :',DBDEN
-      WRITE(PELM(5),'(A,1X,F8.2)') 'e Specific Heat (J/(kg-K):',DBSHT
-      WRITE(PELM(6),'(A,1X,F8.3)') 'f Emissivity out (-)     :',EOUT
-      WRITE(PELM(7),'(A,1X,F8.3)') 'g Emissivity in (-)      :',EIN
-      WRITE(PELM(8),'(A,1X,F8.3)') 'h Absorptivity out (-)   :',AOUT
-      WRITE(PELM(9),'(A,1X,F8.3)') 'i Absorptivity in (-)    :',AIN
-      WRITE(PELM(10),'(A,F9.2)')   'j Vapour res (MNs g^-1m^-1):',dbdrv
-      WRITE(PELM(11),'(A,F9.2)')   'k Default thickness (mm) :',THICK
+      WRITE(PELM(1),'(A,1X,A)')    'a name:',tnam(1:32)
+      WRITE(PELM(2),'(A,1X,A)')    'b note:',tdoc(1:32)
+      WRITE(PELM(3),'(A,1X,F10.4)')'c conductivity (W/(m-K)  :',DBCON
+      WRITE(PELM(4),'(A,1X,F8.2)') 'd density (kg/m**3)      :',DBDEN
+      WRITE(PELM(5),'(A,1X,F8.2)') 'e specific heat (J/(kg-K):',DBSHT
+      WRITE(PELM(6),'(A,1X,F8.3)') 'f emissivity out (-)     :',EOUT
+      WRITE(PELM(7),'(A,1X,F8.3)') 'g emissivity in (-)      :',EIN
+      WRITE(PELM(8),'(A,1X,F8.3)') 'h absorptivity out (-)   :',AOUT
+      WRITE(PELM(9),'(A,1X,F8.3)') 'i absorptivity in (-)    :',AIN
+      WRITE(PELM(10),'(A,F9.2)')   'j vapour res (MNs g^-1m^-1):',dbdrv
+      WRITE(PELM(11),'(A,F9.2)')   'k default thickness (mm) :',THICK
 
 C Depending on whether the item is legacy (-), opaque (o), transp (t),
 C or a gas (g), include additional items.
@@ -1986,14 +2025,14 @@ C or a gas (g), include additional items.
         m=12
       elseif(matopaq(index).eq.'t')then
        WRITE(PELM(12),'(A)')  'l type >>transparent  '
-       WRITE(PELM(13),'(A,F7.3)')'m Longwave tran (-)      :',IRTRAN
-       WRITE(PELM(14),'(A,F7.3)')'n Solar direct tran (-)  :',SOLDRTRN
-       WRITE(PELM(15),'(A,F7.3)')'o Solar reflec out (-)   :',soldrotrfl
-       WRITE(PELM(16),'(A,F7.3)')'p Solar refled in (-)    :',soldrinrfl
-       WRITE(PELM(17),'(A,F7.3)')'q Visable tran (-)       :',vistran
-       WRITE(PELM(18),'(A,F7.3)')'r Visable reflec out (-) :',visotrfl
-       WRITE(PELM(19),'(A,F7.3)')'s Visable reflec in (-)  :',visinrfl
-       WRITE(PELM(20),'(A,F7.2)')'t Colour rendering (-)   :',render
+       WRITE(PELM(13),'(A,F7.3)')'m longwave tran (-)      :',IRTRAN
+       WRITE(PELM(14),'(A,F7.3)')'n solar direct tran (-)  :',SOLDRTRN
+       WRITE(PELM(15),'(A,F7.3)')'o solar reflec out (-)   :',soldrotrfl
+       WRITE(PELM(16),'(A,F7.3)')'p solar refled in (-)    :',soldrinrfl
+       WRITE(PELM(17),'(A,F7.3)')'q visable tran (-)       :',vistran
+       WRITE(PELM(18),'(A,F7.3)')'r visable reflec out (-) :',visotrfl
+       WRITE(PELM(19),'(A,F7.3)')'s visable reflec in (-)  :',visinrfl
+       WRITE(PELM(20),'(A,F7.2)')'t colour rendering (-)   :',render
         m=20
       elseif(matopaq(index).eq.'g')then
         WRITE(PELM(12),'(A)')  'l type >>gap layer'
@@ -2004,8 +2043,8 @@ C or a gas (g), include additional items.
         m=15
       endif
       PELM(m+1) =' _____________________ '
-      PELM(m+2)='? Help                 '
-      PELM(m+3)='- Exit                 '
+      PELM(m+2)='? help                 '
+      PELM(m+3)='- exit                 '
       NELM=m+3   ! number of items to display
 
 C Help text for this menu.
@@ -2018,6 +2057,8 @@ C Help text for this menu.
 C If there has been a modification check with user prior to
 C updating the common blocks.
         if(modify)then
+          call dbaccess(ipathmat,LFMAT,ronly)   ! says so if read only
+          if(ronly)return
           CALL EASKOK(' ','Accept changes?',OK,nbhelp)
           if(OK)then
             write(matname(index),'(a)') tnam(1:lnblnk(tnam))
@@ -2268,7 +2309,7 @@ C Passed parameters.
       DIMENSION PELM(30)
       CHARACTER PELM*40,tnam*32,tdoc*248,message*32
       real DBCON,DBDEN,DBSHT,THICK
-      logical modify,ok
+      logical modify,ok,ronly
 
 C.....CFC shade or fill gas layer attributes
       real locCFCsolreflout
@@ -2364,12 +2405,12 @@ C Work with local variables.
       locCFCfillSF6 = CFCfillSF6(index)
 
    3  IW=-4
-      WRITE(PELM(1),'(A,1X,A)')    'a Name:',tnam(1:32)
-      WRITE(PELM(2),'(A,1X,A)')    'b Note:',tdoc(1:32)
-      WRITE(PELM(3),'(A,1X,F9.3)') 'c Conductivity (W/(m.K)  :',DBCON
-      WRITE(PELM(4),'(A,1X,F8.2)') 'd Density (kg/m^3)      :',DBDEN
-      WRITE(PELM(5),'(A,1X,F8.2)') 'e Specific Heat (J/(kg.K):',DBSHT
-      WRITE(PELM(6),'(A,F9.2)')    'k Default thickness (mm) :',THICK
+      WRITE(PELM(1),'(A,1X,A)')    'a name:',tnam(1:32)
+      WRITE(PELM(2),'(A,1X,A)')    'b note:',tdoc(1:32)
+      WRITE(PELM(3),'(A,1X,F9.3)') 'c conductivity (W/(m.K)  :',DBCON
+      WRITE(PELM(4),'(A,1X,F8.2)') 'd density (kg/m^3)      :',DBDEN
+      WRITE(PELM(5),'(A,1X,F8.2)') 'e specific heat (J/(kg.K):',DBSHT
+      WRITE(PELM(6),'(A,F9.2)')    'k default thickness (mm) :',THICK
 
 
 C.......Show shade layer attributes depending on type
@@ -2378,126 +2419,126 @@ C.......Show shade layer attributes depending on type
             WRITE(PELM(8),'(A)')
      &      'Glazing properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Emissivity out         :',locCFCemissout
+     &      'p emissivity out         :',locCFCemissout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Emissivity in          :',locCFCemissin
+     &      'q emissivity in          :',locCFCemissin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Longwave tran.         :',locCFClwtran
+     &      'r longwave tran.         :',locCFClwtran
             WRITE(PELM(15),'(A,A8)')
      &      's IGDB ID                : ',locCFC_IGDB_ID
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Visual refl out (-)    :',locCFCvisreflout
+     &      't visual refl out (-)    :',locCFCvisreflout
             WRITE(PELM(17),'(A,F7.3)')
-     &      'u Visual refl in (-)     :',locCFCvisreflin
+     &      'u visual refl in (-)     :',locCFCvisreflin
             WRITE(PELM(18),'(A,F7.3)')
-     &      'v Visual direct tran     :',locCFCvistrandir
+     &      'v visual direct tran     :',locCFCvistrandir
             m=18
       elseif(CFCshdtp(index).eq.iVenBlind)then
             WRITE(PELM(7),'(A)')  'l type >>Ven. blind'
             WRITE(PELM(8),'(A)')
      &      'Slat properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl top         :',locCFCsolreflout
+     &      'm solar refl top         :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl bottom      :',locCFCsolreflin
+     &      'n solar refl bottom      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar beam-diff tran   :',locCFCslattran
+     &      'o solar beam-diff tran   :',locCFCslattran
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Emissivity top         :',locCFCemissout
+     &      'p emissivity top         :',locCFCemissout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Emissivity bottom      :',locCFCemissin
+     &      'q emissivity bottom      :',locCFCemissin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Longwave tran.         :',locCFClwtran
+     &      'r longwave tran.         :',locCFClwtran
             WRITE(PELM(15),'(A,F7.3)')
-     &      's Slat width (mm)        :',locCFCslatwidth
+     &      's slat width (mm)        :',locCFCslatwidth
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Slat spacing (mm)      :',locCFCslatspacing
+     &      't slat spacing (mm)      :',locCFCslatspacing
             WRITE(PELM(17),'(A,F7.3)')
-     &      'u Slat angle (deg)       :',locCFCslatangle
+     &      'u slat angle (deg)       :',locCFCslatangle
             WRITE(PELM(18),'(A,A6)')
-     &      'v Slat orient (HORZ/VERT):',locCFCslatorient
+     &      'v slat orient (HORZ/VERT):',locCFCslatorient
             WRITE(PELM(19),'(A,F7.3)')
-     &      'w Slat crown (mm)        :',locCFCslatcrown
+     &      'w slat crown (mm)        :',locCFCslatcrown
             WRITE(PELM(20),'(A,F7.3)')
-     &      'x Slat width/rad. ratio  :',locCFCslatwr
+     &      'x slat width/rad. ratio  :',locCFCslatwr
             WRITE(PELM(21),'(A,F7.3)')
-     &      'y Slat thickness (mm)    :',locCFCslatthk
+     &      'y slat thickness (mm)    :',locCFCslatthk
             m=21
       elseif(CFCshdtp(index).eq.iPleatedDrape)then
             WRITE(PELM(7),'(A)')  'l type >>Pleated drape'
             WRITE(PELM(8),'(A)')
      &      'Fabric properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             WRITE(PELM(14),'(A)')
      &      'Pleat geometry:'
             WRITE(PELM(15),'(A,F7.3)')
-     &      'u Width (mm)             :',locCFCdrpwidth
+     &      'u width (mm)             :',locCFCdrpwidth
             WRITE(PELM(16),'(A,F7.3)')
-     &      'v Spacing (mm)           :',locCFCdrpspacing
+     &      'v spacing (mm)           :',locCFCdrpspacing
             m=16
       elseif(CFCshdtp(index).eq.iRollerBlind)then
             WRITE(PELM(7),'(A)')  'l type >>Roller blind'
             WRITE(PELM(8),'(A)')
      &      'Fabric properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             m=13
       elseif(CFCshdtp(index).eq.iInsectScreen)then
             WRITE(PELM(7),'(A)')  'l type >>Insect screen'
             WRITE(PELM(8),'(A)')
      &      'Mesh properties:'
             WRITE(PELM(9),'(A,F7.3)')
-     &      'm Solar refl out (-)     :',locCFCsolreflout
+     &      'm solar refl out (-)     :',locCFCsolreflout
             WRITE(PELM(10),'(A,F7.3)')
-     &      'n Solar refl in (-)      :',locCFCsolreflin
+     &      'n solar refl in (-)      :',locCFCsolreflin
             WRITE(PELM(11),'(A,F7.3)')
-     &      'o Solar direct tran      :',locCFCsoltrandir
+     &      'o solar direct tran      :',locCFCsoltrandir
             WRITE(PELM(12),'(A,F7.3)')
-     &      'p Sol. tot. tran out     :',locCFCsoltrantotout
+     &      'p sol. tot. tran out     :',locCFCsoltrantotout
             WRITE(PELM(13),'(A,F7.3)')
-     &      'q Sol. tot. tran in      :',locCFCsoltrantotin
+     &      'q sol. tot. tran in      :',locCFCsoltrantotin
             WRITE(PELM(14),'(A,F7.3)')
-     &      'r Wire emissivity        :',locCFCwireemiss
+     &      'r wire emissivity        :',locCFCwireemiss
             WRITE(PELM(15),'(A,F7.3)')
-     &      's Wire diameter (mm)     :',locCFCwirediam
+     &      's wire diameter (mm)     :',locCFCwirediam
             WRITE(PELM(16),'(A,F7.3)')
-     &      't Wire Spacing (mm)      :',locCFCwirespace
+     &      't wire spacing (mm)      :',locCFCwirespace
             m=16
       elseif(CFCshdtp(index).eq.iGasGap)then
             WRITE(PELM(7),'(A)')  'l type >>fill gas'
             WRITE(PELM(8),'(A)')
      &      'Fill gas mixture (% mole fraction):'
             WRITE(PELM(9),'(A,I4)')
-     &      'm Air (%)                :',locCFCfillAir
+     &      'm air (%)                :',locCFCfillAir
             WRITE(PELM(10),'(A,I4)')
-     &      'n Argon (%)              :',locCFCfillAr
+     &      'n argon (%)              :',locCFCfillAr
             WRITE(PELM(11),'(A,I4)')
-     &      'o Krypton (%)            :',locCFCfillKr
+     &      'o krypton (%)            :',locCFCfillKr
             WRITE(PELM(12),'(A,I4)')
-     &      'p Xenon (%)              :',locCFCfillXe
+     &      'p xenon (%)              :',locCFCfillXe
             WRITE(PELM(13),'(A,I4)')
      &      'q SF6-Sulfur hexafluoride (%) :',locCFCfillSF6
             WRITE(PELM(14),'(A,I4)')
@@ -2508,8 +2549,8 @@ C.......Show shade layer attributes depending on type
             m=14
       endif
       PELM(m+1) =' _____________________ '
-      PELM(m+2)='? Help                 '
-      PELM(m+3)='- Exit                 '
+      PELM(m+2)='? help                 '
+      PELM(m+3)='- exit                 '
       NELM=m+3   ! number of items to display
 
 C Help text for this menu.
@@ -2533,6 +2574,8 @@ C.......sum to 100%, alert user and goto 3
 C If there has been a modification check with user prior to
 C updating the common blocks.
         if(modify)then
+          call dbaccess(ipathcfc,LCFCDB,ronly)   ! says so if read only
+          if(ronly)return
           CALL EASKOK(' ','Accept changes in CFC layer?',
      &      OK,nbhelp)
           if(OK)then
@@ -2979,6 +3022,7 @@ C id string.
 C Passed parameters
       integer itrc    ! non-zero if trace active
       logical chgdb   ! if constructions altered
+      logical ronly   ! true if the file cannot be written
       integer ier     ! IER 0 OK IER 1 or 2 problem
       integer isel    ! returns zero is nothing edited otherwise the item
 
@@ -3032,6 +3076,7 @@ C Set folder separator (fs) to \ or / as required.
       ISEL=0  ! reset
       moddb = .false.
       chgdb=.false.
+      call dbaccess(ipathmul,LFMUL,ronly)
       matarrayindex=0
 
 C If the common block MLC has not yet been filled the read in the
@@ -3122,6 +3167,10 @@ C If a long list include page facility text.
       else
         MLCITM(M+5)='> save (to file outside model)'
       endif
+      if(ronly)then
+        MLCITM(M+3)='  add/delete/copy: read only '
+        MLCITM(M+5)='  save: read only '
+      endif
       MLCITM(M+6)='? help                          '
       MLCITM(M+7)='- exit menu                     '
       INO=-4
@@ -3132,6 +3181,13 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       CALL EMENU('Constuctions file',MLCITM,NITMS,INO)
+      if(ronly)then
+        if(INO.EQ.NITMS-2.or.INO.EQ.NITMS-4)goto 2  ! cannot be saved
+        if(INO.EQ.NITMS.and.moddb)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+        endif
+      endif
 
       IF(INO.EQ.NITMS.or.INO.EQ.NITMS-2)THEN
 
@@ -3141,10 +3197,15 @@ C Check for changes or respond to user request to save.
      &      'legacy MLC database','V1 MLC database',
      &      'V1 MLC database w/ categories','cancel save',
      &      ' ',' ',' ',' ',irpt,nbhelp)
+          if(irpt.ne.4)then
+            OK=.true.
+            call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
+            if(.NOT.OK)irpt=4
+          endif
           if(irpt.eq.1)then
 
 C Warn user.
-            CALL EASKOK('Writing a legacy db truncates names!',
+            CALL EASKOK('Writing a legacy db truncates names.',
      &        'Are you sure?',OK,nbhelp)
             if(OK)then
               CALL EMKAMLD(iuout,IER)  ! write legacy version
@@ -3306,7 +3367,7 @@ C Manage the list of constructions.
 C Add a construction. Update this to account for OPAQ/TRAN/CFC.
           if(NMLC.ge.MMLC)then
             CALL USRMSG('Adding not allowed as the new item',
-     &        'would exceed database space! Skipping request...','W')
+     &        'would exceed database space. Skipping request...','W')
             INO=-4
             GOTO 3
           endif
@@ -3422,7 +3483,7 @@ C Scan for matching MLC for surfaces.
 C Copy an existing construction to a new one at end of list.
           if(NMLC.ge.MMLC)then
             CALL USRMSG('Copy not allowed as the new item',
-     &        'would exceed database space! Skipping request...','W')
+     &        'would exceed database space. Skipping request...','W')
             INO=-4
             GOTO 3
           endif
@@ -3488,7 +3549,7 @@ C Invert an existing construction. Ask user to select original and if
 C there is room in the database copy data to a new item.
           if(NMLC.ge.MMLC)then
             CALL USRMSG('Copy & invert not allowed as the new item',
-     &        'would exceed database space! Skipping request...','W')
+     &        'would exceed database space. Skipping request...','W')
             INO=-4
             GOTO 3
           endif
@@ -3690,7 +3751,7 @@ C Invert an existing construction. Ask user to select original and if
 C there is room in the database copy data to a new item.
       if(NMLC+1.eq.MMLC)then
         CALL USRMSG('Copy & invert not allowed as the new item',
-     &   'would exceed database space! Skipping request...','W')
+     &   'would exceed database space. Skipping request...','W')
         ier=1
         return
       endif
@@ -3915,6 +3976,7 @@ C allow choice.
 
 C Parameters
       logical chgdb          ! flagged true if a mod made during session
+      logical ronly          ! true if the file cannot be written
       character ACTION*1
       integer isel ! is the returned index in mlcdatarray
       integer ier     ! IER 0 OK IER 1 or 2 problem
@@ -3980,6 +4042,8 @@ C Set folder separator (fs) to \ or / as required.
 C Assume no changes to db amd user has not entered password.
       MODDB=.FALSE.
       chgdb=.false.
+      ronly=.false.
+      if(ACTION.eq.'M')call dbaccess(ipathmul,LFMUL,ronly)
       t32 = ' '; t24 = ' '
       IAF=IFIL+1
       iwhich=1   ! initial construction selections
@@ -4063,12 +4127,17 @@ C Help text for this menu.
 C Now display the menu.
       CALL EMENU('Construction Classes',CLSDES,NCO,ICO)
       IF(ICO.EQ.NCO)THEN
+        if(ronly.and.MODDB)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          MODDB=.false.
+        endif
         IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
 C and write a new file based on current common blocks. << TO DO >>
           CALL EASKOK(' ',
      &      'Save constructions changes?',OK,nbhelp)
+          if(OK)call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
           IF(.NOT.OK) return
           chgdb=.true.   ! pass back signal to update
           CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -4146,7 +4215,7 @@ C If user cancelled the listing the reset unit to iuout and loop back.
         if(ipathmul.eq.0.or.ipathmul.eq.1)then
           call edisp(itu,'In the constructions database: ')
           call edisp(itu, LFMUL)
-        elseif(ipathmat.eq.2)then
+        elseif(ipathmul.eq.2)then
           call edisp(itu,'In the standard constructions database: ')
           call edisp(itu, LFMUL)
         endif
@@ -4493,6 +4562,10 @@ C If a long list include page facility text.
           MLCITM(NC+6)='? help                      '
           MLCITM(NC+7)='- exit menu                 '
         endif
+        if(ronly)then
+          MLCITM(NC+3)='  add/delete/copy: read only'
+          MLCITM(NC+5)='  save: read only           '
+        endif
         NITMS=NC+7
         INO=-4
 
@@ -4507,12 +4580,17 @@ C Help text for this menu.
 
         CALL EMENU(heading,MLCITM,NITMS,INO)
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
+          if(ronly.and.MODDB)then
+            call edisp(iuout,'Changes were not saved (read only file).')
+            MODDB=.false.
+          endif
           IF(MODDB.and.ACTION.eq.'M')THEN
 
 C Changes were made so remove the existing file via delfiledosorunix
 C and write a new file based on current common blocks.
             CALL EASKOK(' ',
      &        'Save constructions changes?',OK,nbhelp)
+            if(OK)call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
             if(.NOT.OK)then
               CALL EPMENRC   ! recover initial menu state
               IMFS=lastmenufont  ! re-established fixed menu fonts
@@ -4528,12 +4606,12 @@ C Check the value of whichdbpath variable to see what to do with
 C this file. If local or absolute path then use lltmp directly. If in
 C the standard location then create lworking which has path
 C prepended.
-            if(ipathmat.eq.0.or.ipathmat.eq.1)then
+            if(ipathmul.eq.0.or.ipathmul.eq.1)then
               lltmp=' '
               write(lltmp,'(2a)') LFMUL(1:lnblnk(LFMUL)),'-'
               call delfiledosorunix(lltmp,ider)
               CALL EMKAMLD2(iuout,IER) ! write it out
-            elseif(ipathmat.eq.2)then
+            elseif(ipathmul.eq.2)then
               lndbp=lnblnk(standarddbpath)
               write(lworking,'(4a)') standarddbpath(1:lndbp),fs,
      &          LFMUL(1:lnblnk(LFMUL)),'-'
@@ -4555,6 +4633,8 @@ C prepended.
           ITFS=lasttextfont
           call userfonts(IFS,ITFS,IMFS)
           GOTO 4         ! not a useful selection redo inner menu
+        ELSEIF(ronly.and.(INO.eq.NITMS-2.or.INO.eq.NITMS-4))THEN
+          GOTO 2         ! nothing can be saved
         ELSEIF(INO.EQ.NITMS-1)THEN
           helptopic='constr_db_overview'
           call gethelptext(helpinsub,helptopic,nbhelp)
@@ -4565,7 +4645,7 @@ C Save constructions db with all entities. First delete the
 C existing file via delfiledosorunix and then write
 C a new file via XXXX.
           if(.NOT.MODDB)then
-            CALL EASKOK('No changes detected!',
+            CALL EASKOK('No changes detected.',
      &        'Update file anyway?',OK,nbhelp)
             if(.NOT.OK)then
               IMFS=lastmenufont      ! reset to original proportional font
@@ -4574,6 +4654,9 @@ C a new file via XXXX.
               goto 3  ! jump back to inner menu without doing anything
             endif
           endif
+          OK=.true.
+          call dbsavewhere('.constrdb',ipathmul,LFMUL,OK)
+          if(.NOT.OK)goto 2
           chgdb=.true.
           call erpfree(ifmul,istat)  ! in case it is still open
 
@@ -4582,7 +4665,7 @@ C a new file via XXXX.
             write(lltmp,'(2a)') LFMUL(1:lnblnk(LFMUL)),'-'
             call delfiledosorunix(lltmp,ider)
             CALL EMKAMLD2(iuout,IER) ! write it out
-          elseif(ipathmat.eq.2)then
+          elseif(ipathmul.eq.2)then
             lndbp=lnblnk(standarddbpath)
             write(lworking,'(4a)') standarddbpath(1:lndbp),fs,
      &        LFMUL(1:lnblnk(LFMUL)),'-'
@@ -4666,7 +4749,7 @@ C Manage the list of constructions.
 C Add a construction. Update this to account for OPAQ/TRAN/CFC.
             if(NMLC.ge.MMLC)then
               CALL USRMSG('Adding not allowed as the new item',
-     &        'would exceed database space! Skipping request...','W')
+     &        'would exceed database space. Skipping request...','W')
               INO=-4
               IMFS=lastmenufont      ! reset to original proportional font
               IFS=lastbuttonfont
@@ -4835,7 +4918,7 @@ C Scan for matching MLC for surfaces.
 C Copy an existing construction to a new one at end of list.
             if(NMLC.ge.MMLC)then
               CALL USRMSG('Copy not allowed as the new item',
-     &        'would exceed database space! Skipping request...','W')
+     &        'would exceed database space. Skipping request...','W')
               INO=-4
               IMFS=lastmenufont      ! reset to original proportional font
               IFS=lastbuttonfont
@@ -4937,7 +5020,7 @@ C Invert an existing construction. Ask user to select original and if
 C there is room in the database copy data to a new item.
             if(NMLC.ge.MMLC)then
               CALL USRMSG('Copy & invert not allowed as the new item',
-     &          'would exceed database space! Skipping request...','W')
+     &          'would exceed database space. Skipping request...','W')
               INO=-4
               IMFS=lastmenufont      ! reset to original proportional font
               IFS=lastbuttonfont
@@ -5366,10 +5449,10 @@ C this in the menu.
 C Present editing menu and echo the construction documentation.
    2  lnm=lnblnk(mlcname(ifoc))
       if(lnm.gt.28) lnm=28
-      WRITE(MLED(1),'(A,1X,A)')'a Construction:',mlcname(ifoc)(1:lnm)
+      WRITE(MLED(1),'(A,1X,A)')'a construction:',mlcname(ifoc)(1:lnm)
       call edisp248(iuout,mlcdoc(ifoc),100)
       if(mlcver.eq.1)then
-        WRITE(MLED(2),'(A,1X,A12)')'b Category:',
+        WRITE(MLED(2),'(A,1X,A12)')'b category:',
      &    mlcincat(ifoc)(1:28)
       else
         MLED(2)='  Category: general'
@@ -5377,11 +5460,11 @@ C Present editing menu and echo the construction documentation.
       if(mlcver.eq.1)then
         lnm=lnblnk(mlcmenu(ifoc))
         if(lnm.gt.32) lnm=32
-        WRITE(MLED(3),'(A,1X,A)') 'c Menu:',
+        WRITE(MLED(3),'(A,1X,A)') 'c menu:',
      &    mlcmenu(ifoc)(1:lnm)
         lnm=lnblnk(mlcdoc(ifoc))
         if(lnm.gt.34) lnm=34
-        WRITE(MLED(4),'(A,1X,2A)')'d Doc:',
+        WRITE(MLED(4),'(A,1X,2A)')'d doc:',
      &    mlcdoc(ifoc)(1:lnm),'..'
       else
         WRITE(MLED(3),'(A,1X,A)') '  Menu:',
@@ -5391,15 +5474,15 @@ C Present editing menu and echo the construction documentation.
       endif
 
       IF(mlctype(ifoc)(1:4).EQ.'TRAN')THEN
-        MLED(5)='e General type: Transparent '
+        MLED(5)='e general type: Transparent '
       ELSEIF(mlctype(ifoc)(1:4).EQ.'CFC ')THEN
-        MLED(5)='e General type: Complex Fenestration'
+        MLED(5)='e general type: Complex Fenestration'
       ELSEIF(mlctype(ifoc)(1:4).EQ.'CFC2')THEN
-        MLED(5)='e General type: Complex Fenestration 2'
+        MLED(5)='e general type: Complex Fenestration 2'
       ELSE
-        MLED(5)='e General type: Opaque      '
+        MLED(5)='e general type: Opaque      '
       ENDIF
-      WRITE(MLED(6),'(A,1X,A)')'f Optical properties:',
+      WRITE(MLED(6),'(A,1X,A)')'f optical properties:',
      &  mlcoptical(ifoc)(1:22)
       WT=0.0   ! figure out the total thickness
       DO 22, IL=1,LAYERS(IFOC)
@@ -5408,10 +5491,10 @@ C Present editing menu and echo the construction documentation.
       WRITE(MLED(7),'(A,I2,a,F6.1,a)') '  Number of layers:',
      &  LAYERS(IFOC),' (',WT*1000.0,'mm thick)'
       if(showother)then
-        WRITE(MLED(8),'(2a)')  'g Linked with: ',
+        WRITE(MLED(8),'(2a)')  'g linked with: ',
      &    mlcsymetric(ifoc)(1:28)
       else
-        WRITE(MLED(8),'(2a)')  'g Layers are: ',
+        WRITE(MLED(8),'(2a)')  'g layers are: ',
      &    mlcsymetric(ifoc)(1:28)
       endif
       if(usedmlc(ifoc))then
@@ -6043,7 +6126,7 @@ C No longer getting closer so step back one and report.
               end do
             endif
           ELSEIF(IW.EQ.3)THEN
-            call edisp(iuout,'this option not yet working')
+            call edisp(iuout,'This option not yet working')
             goto 2  ! jump back to the menue.
           ELSEIF(IW.EQ.4)THEN
             goto 2  ! jump back to the menue.
@@ -6308,7 +6391,7 @@ C Not a gap so set DRAIR to something and set default thickness.
 cx << check CFC min layer thickness here?>>
 
           ELSE
-            CALL USRMSG(' ',' Exceeds layer limit!','W')
+            CALL USRMSG(' ',' Exceeds layer limit.','W')
             ILED=-1
             GOTO 3
           ENDIF
@@ -6531,13 +6614,13 @@ C and reference for materials matches.
   777     CALL EDWINO(SOPT,IER)
           CALL EROPTDB(ITRC,iuout,SOPT,GDESCR,IER)
           IF(IER.EQ.2)THEN
-            CALL EASKOK('Not found!','Retry?',OK,nbhelp)
+            CALL EASKOK('Not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 777
           ENDIF
           write(mlcoptical(ifoc),'(a)') SOPT(1:lnblnk(SOPT))
           IF(LAYERS(IFOC).NE.NTL) CALL USRMSG(
      &      ' The number of layers in the optical and ',
-     &      ' construction databases differ!','W')
+     &      ' construction databases differ.','W')
         ENDIF
         moddb = .true.
 
@@ -6855,7 +6938,7 @@ C         Check rho cp s - value
      &                *cfcdbsht(cfcarrayindex)*VAL*0.001
           if (cfclaythrm.lt.1200.0) then
 C           Issue warning!
-            CALL USRMSG('*** WARNING : Layer very thin!!',
+            CALL USRMSG('*** WARNING : Layer very thin.',
      &         'Numerical issues likely','W')
           endif
         endif
@@ -7387,3 +7470,160 @@ C Not one of the legal menu choices.
 
       END 
 
+C ********** dbronly
+C Ronly is true if a database, or its folder, cannot be written by the
+C current user. Ipath is as in esprdbfile.h (2 is the standard folder).
+      SUBROUTINE dbronly(ipath,lfile,longtfile,ronly)
+#include "esprdbfile.h"
+      integer lnblnk  ! function definition
+      integer ipath
+      character*(*) lfile
+      character longtfile*248
+      logical ronly,concat,XST
+#ifdef OSI
+      integer ifold,iaccess,icerr
+#else
+      integer*8 ifold,iaccess,icerr
+#endif
+
+      ronly=.false.
+      longtfile=' '
+      if(ipath.eq.2)then
+        lndbp=lnblnk(standarddbpath)
+        write(longtfile,'(3a)') standarddbpath(1:lndbp),'/',
+     &    lfile(1:lnblnk(lfile))
+      else
+        call addpath(lfile,longtfile,concat)
+      endif
+      INQUIRE(FILE=longtfile(1:max(1,lnblnk(longtfile))),EXIST=XST)
+      if(.NOT.XST)return
+      call ckaccess(ifold,iaccess,icerr,longtfile)
+      ronly=iaccess.eq.1
+
+C Saving replaces the file so its folder has to be writable as well.
+      do 10 i=lnblnk(longtfile),2,-1
+        if(longtfile(i:i).eq.'/'.or.longtfile(i:i).eq.char(92))goto 11
+  10  continue
+      return
+  11  call ckaccess(ifold,iaccess,icerr,longtfile(1:i-1))
+      if(iaccess.eq.1)ronly=.true.
+      return
+      end
+
+C ********** dbmodel
+C True if there is a model, owned by the user, to copy a database to.
+      LOGICAL FUNCTION dbmodel()
+#include "building.h"
+#include "model.h"
+      common/user/browse
+      logical browse
+      dbmodel=cfgroot(1:2).ne.'  '.and.cfgroot(1:4).ne.'UNKN'.and.
+     &  .NOT.browse
+      return
+      end
+
+C ********** dbaccess
+C Can the current user save changes to a database? Ronly is returned
+C true, with a message, if it cannot be written. A standard database can
+C still be edited if there is a model to copy it to (see dbsavewhere).
+      SUBROUTINE dbaccess(ipath,lfile,ronly)
+      integer lnblnk  ! function definition
+      integer ipath
+      character*(*) lfile
+      logical ronly,dbmodel
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character longtfile*248,outs*248
+
+      call dbronly(ipath,lfile,longtfile,ronly)
+      if(ipath.eq.2.and.dbmodel())ronly=.false.
+      if(ronly)then
+        call edisp(iuout,' ')
+        write(outs,'(2a)') 'Read only: ',longtfile(1:lnblnk(longtfile))
+        call egbold()
+        call edisp(iuout,outs)
+        call egbold()
+        call edisp(iuout,
+     &  'You can browse it but not save changes. To edit, copy it to')
+        call egbold()
+        call edisp(iuout,'the model (previous menu).')
+      endif
+      return
+      end
+
+C ********** dbsavewhere
+C Called before a database is saved. If it is a standard one then offer
+C to save it in the model: ipath and lfile are changed to the new file
+C (name of the model with ending) and dbmoved tells EDDB to update the
+C model. Asked once for each standard database. OK is returned false if
+C the database is not to be saved.
+      SUBROUTINE dbsavewhere(ending,ipath,lfile,OK)
+#include "building.h"
+#include "model.h"
+#include "help.h"
+      integer lnblnk  ! function definition
+      character*(*) ending,lfile
+      integer ipath
+      logical OK,ronly,dbmodel,XST,concat
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      common/dbmove/dbmoved
+      logical dbmoved
+      character longtfile*248,fold*72,ltmp*144,keepstd*200
+      integer IW,iu
+      save keepstd
+      data keepstd/' '/
+
+      if(ipath.ne.2.or..NOT.dbmodel())return
+      if(index(keepstd,ending//' ').ne.0)return
+      call dbronly(ipath,lfile,longtfile,ronly)
+      helpinsub='edcondb'  ! set for subroutine
+      helptopic='std_db_to_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      IW=1
+      if(ronly)then
+        CALL EASKMBOX(
+     &'You cannot modify the standard database shared by ESP-r models.',
+     &'Copy the database to your model and apply modifications locally?'
+     &    ,'Yes (d)','cancel',' ',' ',' ',' ',' ',' ',IW,nbhelp)
+        if(IW.ne.1)then
+          OK=.false.
+          return
+        endif
+      else
+        CALL EASKMBOX('You are about to modify the standard database '//
+     &    'shared by many ESP-r models.',
+     &'Copy the database to your model and apply modifications locally?'
+     &    ,'Yes (d)','No, save to standard db',' ',' ',' ',' ',' ',' ',
+     &    IW,nbhelp)
+        if(IW.ne.1)then
+          keepstd=ending//' '//keepstd
+          return
+        endif
+      endif
+
+C Name of the copy, in the databases folder of the model.
+      fold='.'
+      if(dbspth(1:2).ne.'  ')fold=dbspth
+      call addpath(fold,longtfile,concat)
+      INQUIRE(FILE=longtfile(1:lnblnk(longtfile))//'/.',EXIST=XST)
+      if(.NOT.XST)call runit('mkdir '//longtfile(1:lnblnk(longtfile)),
+     &  '-')
+      do 10 iu=0,99
+        if(iu.eq.0)then
+          write(ltmp,'(4a)') fold(1:lnblnk(fold)),'/',
+     &      cfgroot(1:lnblnk(cfgroot)),ending
+        else
+          write(ltmp,'(4a,i0,a)') fold(1:lnblnk(fold)),'/',
+     &      cfgroot(1:lnblnk(cfgroot)),'_',iu,ending
+        endif
+        call addpath(ltmp,longtfile,concat)
+        INQUIRE(FILE=longtfile(1:lnblnk(longtfile)),EXIST=XST)
+        if(.NOT.XST)goto 11
+  10  continue
+  11  lfile=ltmp
+      ipath=1
+      dbmoved=.true.
+      call edisp(iuout,' ')
+      call edisp(iuout,'Your model now uses its own copy: '//
+     &  ltmp(1:lnblnk(ltmp)))
+      return
+      end

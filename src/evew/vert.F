@@ -49,7 +49,7 @@ C  EXAMINATION OF EVERY COUPLE OF VERTICES
         ISIDOR(K1)=NP+NP-ISIDOR(K1)
         K1=LT
 10      IF(LIB2.GT.MB2)then
-          call edisp(iuout,'MAX EDGES PER BODY EXCEEDED... ')
+          call edisp(iuout,'Max edges per body exceeded... ')
           return
         endif
 

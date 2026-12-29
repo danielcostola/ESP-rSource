@@ -69,7 +69,7 @@ C the enthalpy in units of Btu/lbmol. Correct to common datum (1 atm/25oC).
      &                * tempR**(hcoef(3,igas)) - ho_datum(igas)
         CASE DEFAULT
           call edisp(IUOUT,' Error in H_gas: gas type not supported.')
-          STOP ' H_gas: unresolvable error'
+          STOP ' H_GAS: unresolvable error'
 
       END SELECT
 

@@ -45,7 +45,7 @@ OBJECTS = prj.o agtprj.o agtcom.o anlytc.o arrow.o ascii_mat.o basesimp.o \
 	  net2pdf.o newnet.o nwkrewr.o plelevvc.o pltcfg.o pltnet.o predefinedwr.o prescoef.o \
 	  predef3dv.o prjdmds.o prjfmk.o prjqa.o psychro.o rcdblist.o readTrnsys.o \
 	  rwipv.o rwroam.o rwsbem.o sendd.o sendflt.o senrwl.o sensa.o \
-	  setup.o sort.o spmisc.o stndrds.o tdfedit.o tdfile.o tdgraph.o \
+	  setup.o sort.o spmisc.o stndrds.o tstsuite.o tdfedit.o tdfile.o tdgraph.o \
 	  hvacinput.o matpol.o inside.o \
 	  PltDummy.o
 
@@ -217,6 +217,9 @@ MultiYear_climate.F:
 mvalid.F:
 	rm -f mvalid.F
 	ln -s $(VLDdir)/mvalid.F .
+tstsuite.F:
+	rm -f tstsuite.F
+	ln -s $(VLDdir)/tstsuite.F .
 net2pdf.F:
 	rm -f net2pdf.F
 	ln -s $(PDFdir)/net2pdf.F .
@@ -320,7 +323,7 @@ clean:
 	eroper.F esru_misc.F esystem.F filelist.F grmcom.F ground_temp_mains.F h3k_utils.F initalc.F \
 	hvacinput.F item.F mcdbscn.F mfcdat.F mfelst.F mfnmsc.F mfrlst.F MultiYear_climate.F mvalid.F \
 	net2pdf.F newnet.F nwkrewr.F plelevvc.F pltcfg.F psychro.F rcdblist.F rwipv.F rwroam.F \
-	rwsbem.F senrwl.F sort.F spmisc.F stndrds.F startup.F tdfile.F matpol.F inside.F \
+	rwsbem.F senrwl.F sort.F spmisc.F stndrds.F startup.F tstsuite.F tdfile.F matpol.F inside.F \
 	readTrnsys.F PltDummy.F h3kmodule.f90 FMIcom.F CFC_Module.f90 cfc_module.mod \
 	cadio_module.mod
 

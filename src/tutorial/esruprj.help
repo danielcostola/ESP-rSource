@@ -29,12 +29,44 @@
 'be lost.'
 *enditem
 
+*item prj save_whole_model
+'The whole model folder, with all its files and sub-folders, is'
+'copied to a new folder, which must not exist yet. The copy is then'
+'opened; the current model is left as it is.'
+' '
+'Give the full path of the new folder, or only a name to place it'
+'next to the current model. Browse selects the folder in which'
+'the new one is created.'
+' '
+'You can also rename the configuration file of the copy.'
+*enditem
+
+*item prj archive_model
+'The whole model folder, with all its files and sub-folders, is'
+'written to one compressed file (.tar.gz), e.g. to send it to'
+'someone or to keep it.'
+' '
+'Databases and weather files taken from outside the model folder'
+'are not in the archive unless they are first copied into the'
+'model. The model then refers to its own copies.'
+*enditem
+
+*item prj open_archived_model
+'Opens a model kept in a compressed file (.tar.gz) made by'
+'archive model.'
+' '
+'If the archive has several configuration files choose the one to'
+'open. Then give the folder for the model. If the folder exists you'
+'are asked whether its files may be overwritten; if not, a new name'
+'is suggested.'
+*enditem
+
 *item prj exemplar_or_other
 'Exemplar models are distributed with ESP-r and used for'
 'teaching & learning purposes or, perhaps, as a starting'
 'point for a new project.'
 ' '
-'The `other` option requires that you have access to a'
+'The other option requires that you have access to a'
 'previously constructed model and that you are able to'
 'specify the location of its configuration file.'
 *enditem
@@ -4775,6 +4807,18 @@ Please convert any bitmap file representing the buidling plan'
 '  '
 'There is an option to try different layer thicknesses or air gap'
 'resistances in order to reach a desired U value.'
+*enditem
+
+*item edcondb std_db_to_model
+'Standard databases come with ESP-r and are used by many models, so a'
+'change in one of them can alter the results of other models.'
+'  '
+'Yes: your changes are saved in a copy in the dbs folder of your model'
+'and the model uses the copy from now on. Other models are not changed.'
+'No: the standard database is changed, for all models that use it.'
+'  '
+'The folders <std> (standard) and <mod> (model) are listed at the top'
+'of the Database management menu.'
 *enditem
 
 *item edcondb construction_opaque_trn
@@ -14763,63 +14807,112 @@ Casual gains can be specified with various units:'
 *enditem
 
 *item mvalid validation-overview
-'There are a number of test suites that can be run:'
-' a) an analytical solution of transient conduction within'
-'    multi-layer constructions,'
-' b) BESTEST (ASHRAE 140 and CEN/ISO standards),
-' c) self test using two versions of ESP-r against a suite of'
-'    models (similar to the tester.pl script).'
-' d) exemplar-test checks exemplar models distributed with'
-'    ESP-r to see if they still support assessments and also'
-'    to check if changes in source code have an impact.'
+'These tests check that this installation of ESP-r gives the'
+'expected results:'
+' a) conduction: compared with an analytical solution for transient'
+'    conduction in a multi-layer construction.'
+' b) BESTEST: 1995 cases of ASHRAE 140, and CEN/ISO standards.'
+' c) self-test: compares two installations of ESP-r, for example'
+'    before and after a change in the source code.'
+' d) exemplar-test: runs the exemplar models and compares the'
+'    results with those stored with the models.'
+' e) ASHRAE 140-2023: building fabric, equipment and air-side tests.'
+' f) CIBSE TM33: software tests.'
+' g) test suite: all the tests that check their own results, in one'
+'    report. The same tests are run before each release.'
+'  '
+'To check a new installation use g). Options c) and d) are for'
+'developers.'
+*enditem
+
+*item mvalid ashrae140-2023
+'Runs the ASHRAE 140-2023 cases on a copy of the models and compares'
+'the results with the acceptance ranges of the standard (Annex A3).'
+'The standard asks for 90% of the results of each group in range.'
+'  '
+'Several cases run at the same time, one for each processor: all of'
+'them take from a few minutes to half an hour. The ranges are in the'
+'file validation/ASHRAE140_report/limits.txt, the reporting forms and'
+'the notes in the same folder.'
+*enditem
+
+*item mvalid test-suite
+'Runs tests on a copy of the models, compares the results with their'
+'limits and lists them, with a summary at the end (PASS or FAIL).'
+'  '
+' a) quick check: is this installation working? One or two minutes.'
+' b) CEN standards: ENISO 13791, summer room temperatures.'
+' c) ASHRAE 140-2023: building fabric, equipment and air-side cases.'
+' d) CIBSE TM33: software tests.'
+' e) exemplars: one day of each model; checks only that it runs.'
+'  '
+'All of them take from 15 minutes to one hour. "known" marks results'
+'out of range for a known reason; any other one out of range is a'
+'FAIL. The report is in the folder /tmp/esp-r_tests_<user>.'
+'  '
+'To change a limit edit the text file of the tests in the validation'
+'folder: stds_list (CEN), ASHRAE140_report/limits.txt or'
+'CIBSE_TM33/limits.txt.'
+*enditem
+
+*item mvalid cibse-tm33
+'Runs the CIBSE TM33 (2006) software tests on a copy of the models and'
+'compares the results with the TM33 reference values. TM33 was'
+'withdrawn: the tests are kept for reference.'
+'  '
+'G7, G8 and G10 have results outside the tolerance for known reasons,'
+'explained in validation/CIBSE_TM33/README.md. G9 is the only test of'
+'air flow networks in these suites. The reference values are in the'
+'file validation/CIBSE_TM33/limits.txt.'
 *enditem
 
 *item mvalid selftest-overview
-'A ESP-r evolves quick tests that predictions are consistent between'
-'a [standard] ESp-r and a [test] version are useful.'
+'Purpose: check that a set of small models runs with this ESP-r and,'
+'if there is another version of ESP-r on this computer, whether both'
+'give the same results.'
 '  '
-'The Project Manager scans a file [selftest_list] which holds a list'
-'of models to be tested as well as the attributes of the runs to be'
-'made and the data to be recovered.'
+'How to use: select a group of models, or all of them. The models are'
+'copied to /tmp/esp-r_tests_<user> and run there. You are asked for'
+'the folder with the programs of the other version, e.g.'
+'/home/me/esp-r_old/bin; without it the models are only run.'
 '  '
-'selftest_list NEEDS to be edited to point to the alternative ESP-r'
-'applications to be tested as well as name of the report file to be'
-'generated as the assessments progress. You can also adjust the'
-'tollerance used to define [close enough].'
-' '
-'You can choose to run [all] the models or one subset of the models.'
+'Results: differences larger than *tollerance (see the list file) are'
+'counted for each model, and the details are in the report file. No'
+'differences means that both versions agree; it does not show that'
+'the results are right. After a change in the code only the models'
+'affected by the change should differ.'
+'  '
+'With a list file of your own the models are run where the list says'
+'(*model_path, *report_path_std, *report_path_tst, *output).'
+*enditem
+
+*item mvalid selftest-reference
+'The models are run with this ESP-r and with the version given here,'
+'and the results are compared. Give the folder of its programs, e.g.'
+'/home/me/esp-r_old/bin. Without another version leave it blank:'
+'the models are run and only checked for results.'
 *enditem
 
 *item mvalid selftest-groups
-'Similar to the BESTEST facility you can choose to run all the models'
-'or select one of the groups of models.'
+'Select one or more models of this group. Each one is simulated and'
+'its results are compared.'
 *enditem
 
 *item mvalid exemplar-checks-overview
-'As ESP-r evolves this facility allows checking of the exemplar'
-'models that are distributed with it. Does the model still run'
-'a short test assessment and have the predictions changed?'
+'Purpose: check that the exemplar models still run and give the same'
+'results as those stored with them (*.dat files, [test] folders).'
 '  '
-'The Project Manager scans a file [exemplars_selftest_list] which'
-'holds a list of models to be tested. In the model folder is a'
-'[test] folder which holds *.dat files with previously run predictions'
-'as well as matching *.pif files with directives to recover the'
-'same data types for comparison.'
+'How to use: select a group of models, or all of them. The models are'
+'copied to /tmp/esp-r_tests_<user> and run there. With a list file of'
+'your own they are run where the list says (*bin_path, *model_path,'
+'*report_path, *output).'
 '  '
-'exemplars_selftest_list NEEDS to be edited to point to the location'
-'of the ESP-r applications, the path to the exemplar models (it is'
-'recommended to copy the distribution [training] folder to a' 
-'working folder which is under your control. You can also nominate'
-'a folder where to place the summary report which is generated.'
-' '
-'You can choose to run [all] the models or one subset of the models.'
-'The summary file will show the differences in the past and current'
-'predictions e.g.: '
-'Test: Focused models - Offices base case (no mixing boxes) '
-'A:  Convection @ opaque surf: ptn       84.924      -1.705 '
-'B:  Convection @ opaque surf: ptn       84.920      -1.705 '
-'A:  Convection @ transp surf: ext        3.144     -23.154 '
-'B:  Convection @ transp surf: ext        3.143     -23.153 '
+'Results: the lines that differ are in the report file: A are the'
+'stored results and B the new ones, for example:'
+'A:  Convection @ opaque surf: ptn       84.924      -1.705'
+'B:  Convection @ opaque surf: ptn       84.920      -1.705'
+'Small differences are normal between computers. Large ones mean that'
+'the model or a change in the code should be checked.'
 *enditem
 
 *item mvalid selftest-reporting

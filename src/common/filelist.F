@@ -415,11 +415,11 @@ C          write(sfile,'(a)')relative(1:lnblnk(relative))
 
 C Errors when creating string buffers.
    1  if(IOS.eq.2)then
-        write(outs,*)'browsefilelist: no permission to make subpath: ',
+        write(outs,*)'BROWSEFILELIST: no permission to make subpath: ',
      &    subpath
         call edisp(iuout,outs)
       else
-        write(outs,*)'browsefilelist: error creating subpath: ',subpath
+        write(outs,*)'BROWSEFILELIST: error creating subpath: ',subpath
         call edisp(iuout,outs)
       endif
       ier=2
@@ -427,11 +427,11 @@ C Errors when creating string buffers.
 
    2  if(IOS.eq.2)then
         write(outs,*)
-     &    'browsefilelist: no permission to create relative path: ',
+     &    'BROWSEFILELIST: no permission to create relative path: ',
      &    relative
         call edisp(iuout,outs)
       else
-        write(outs,*) 'browsefilelist: error creating relative path: ',
+        write(outs,*) 'BROWSEFILELIST: error creating relative path: ',
      &    relative
         call edisp(iuout,outs)
       endif
@@ -858,11 +858,11 @@ C (which is sorted the same way) to select up to nboflistf.
 
 C Errors when creating string buffers.
    1  if(IOS.eq.2)then
-        write(outs,*)'browsefilelist: no permission to make subpath: ',
+        write(outs,*)'BROWSEFILELIST: no permission to make subpath: ',
      &    subpath
         call edisp(iuout,outs)
       else
-        write(outs,*)'browsefilelist: error creating subpath: ',subpath
+        write(outs,*)'BROWSEFILELIST: error creating subpath: ',subpath
         call edisp(iuout,outs)
       endif
       ier=2
@@ -870,11 +870,11 @@ C Errors when creating string buffers.
 
    2  if(IOS.eq.2)then
         write(outs,*)
-     &    'browsefilelist: no permission to create relative path: ',
+     &    'BROWSEFILELIST: no permission to create relative path: ',
      &    relative
         call edisp(iuout,outs)
       else
-        write(outs,*) 'browsefilelist: error creating relative path: ',
+        write(outs,*) 'BROWSEFILELIST: error creating relative path: ',
      &    relative
         call edisp(iuout,outs)
       endif

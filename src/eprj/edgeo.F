@@ -232,7 +232,7 @@ C been created. Check to see if it has.
         NCCODE(ICOMP)=ICOMP
       ELSEIF(ICOMP.GT.MCOM)THEN
         CALL USRMSG('There is not sufficient space for another',
-     &    'zone within this model! ','W')
+     &    'zone within this model. ','W')
         ianother=0   ! signal no jump to previous or next.
         RETURN
       ENDIF
@@ -490,7 +490,7 @@ C Report on any duplicate surface names.
           continue
         else
           write(outs,'(3a)') 'Surface ',SN(1:lnblnk(SN)),
-     &      ' has a duplicate name. Names must be unique!'
+     &      ' has a duplicate name. Names must be unique.'
           call edisp(iuout,outs)
         endif
 
@@ -586,12 +586,12 @@ C Returning to this menu re-establish proportional font.
       ITEMC=2
       ITEMC=ITEMC+1
       if(.not.attribok)then
-        ITEMS(ITEMC)=                   '   attribution incomplete!'
+        ITEMS(ITEMC)=                   '   attribution incomplete.'
         ITEMC=ITEMC+1
       endif
       if(.not.bound)then
         iprb=MAX0(iub,inv)
-        WRITE(ITEMS(ITEMC),'(a,I3,A)')  'u ',iprb,' PROBLEM EDGES!'
+        WRITE(ITEMS(ITEMC),'(a,I3,A)')  'u ',iprb,' problem edges'
         ITEMC=ITEMC+1
       endif
 
@@ -1747,7 +1747,7 @@ C zone need to be dealt with.
           if(IAIRN.ge.1.and.ICAAS(ICOMP).ne.0)then
             call usrmsg(
      &      'Rotating a zone may require updating of flow network',
-     &      'connections to wind boundary nodes. Please check!','W')
+     &      'connections to wind boundary nodes. Please check.','W')
             goforit=.false.
             PI = 4.0 * ATAN(1.0)
             A=-VAL*PI/180.0; CA=COS(A); SA=SIN(A)
@@ -1821,7 +1821,7 @@ C zone rotation may require boundary nodes to be updated.
           if(IAIRN.ge.1.and.ICAAS(ICOMP).ne.0)then
             call usrmsg(
      &        'Rotating a zone may require updating of flow network ',
-     &        'connections to wind boundary nodes. Please check!','W')
+     &        'connections to wind boundary nodes. Please check.','W')
           endif
           call warnmod(ICOMP,'str')
 
@@ -1831,7 +1831,7 @@ C Test the error return from ermrt call.
             call edisp(iuout,' Viewfactors prior to transform.')
             CALL ERMRT(ITRC,iuout,IFIL+2,LVIEW(ICOMP),ICOMP,IER)
             if(ier.eq.3)then
-              call usrmsg('zone surface mrt surfs mismatch',' ','W')
+              call usrmsg('Zone surface mrt surfs mismatch',' ','W')
             endif
 
             if (NCUB(ICOMP).gt.0) then
@@ -2067,7 +2067,7 @@ C items associated in the network apply this transform to.
                 call doesflowrefsurface(icomp,ij,inod,icmp)
                 if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &          'Transforming a zone may require updating of flow',
-     &          'netork entities. Please check!','W')
+     &          'netork entities. Please check.','W')
                 if(inod.gt.0)then
                   HNOD(INOD,1)=HNOD(INOD,1)+VALX
                   HNOD(INOD,2)=HNOD(INOD,2)+VALY
@@ -2259,7 +2259,7 @@ C zone mirroring may require boundary nodes to be updated.
           if(IAIRN.ge.1.and.ICAAS(ICOMP).ne.0)then
             call usrmsg(
      &        'Mirroring a zone will require manual updating of flow',
-     &        'network items. Please remember to do this!','W')
+     &        'network items. Please remember to do this.','W')
           endif
           call warnmod(ICOMP,'str')
         elseif(INOR.eq.16)then
@@ -2687,13 +2687,13 @@ C Fill with default for inside face.
      &              'coefficients at inside and outside face.','W')
                 else
                   call usrmsg('Problem reading conv regime for zone.',
-     &                        'returning with no action taken.','W')
+     &                        'Returning with no action taken.','W')
                   ier=0
                   goto 3
                 endif
               else
                 call usrmsg('Could not find conv regime for zone.',
-     &                      'returning with no action taken.','W')
+     &                      'Returning with no action taken.','W')
                 ier=0
                 goto 3
               endif
@@ -2736,13 +2736,13 @@ C Fill with high hc for inside face.
      &              'coefficients at inside face.','W')
                 else
                   call usrmsg('Problem reading conv regime for zone.',
-     &                        'returning with no action taken.','W')
+     &                        'Returning with no action taken.','W')
                   ier=0
                   goto 3
                 endif
               else
                 call usrmsg('Could not find conv regime for zone.',
-     &                      'returning with no action taken.','W')
+     &                      'Returning with no action taken.','W')
                 ier=0
                 goto 3
               endif
@@ -3077,7 +3077,7 @@ C Ask for name of file to put updated information into.
         endif
         call geowrite2(IFIL+2,LTMP,ICOMP,iuout,4,IER)
         IF(IER.NE.0)THEN
-          CALL USRMSG(' ','Problem creating file!','W')
+          CALL USRMSG(' ','Problem creating file.','W')
           INO=-4
           GOTO 3
         ENDIF
@@ -3532,7 +3532,7 @@ C IVA array of selections is returned.
 
       IER=0
       IF(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-        CALL USRMSG(' ','Zone number out of range!','W')
+        CALL USRMSG(' ','Zone number out of range.','W')
         IER=1
         RETURN
       ENDIF
@@ -8194,7 +8194,7 @@ C Set initial offset values for rectangle within surface.
           nbstart=NZTV(icomp)  ! how many vertices did we have to start with
           IF(nbstart+1.GT.MTV)THEN
             CALL USRMSG('A new vertex could not be added as it',
-     &      'will make the zone too complex!','W')
+     &      'will make the zone too complex.','W')
             goto 3
           ENDIF
           CALL EPMENRC
@@ -8217,10 +8217,10 @@ C Report parent surface length and height (bounding box).
 
 C Test if the opening is going to be bigger than the bounding box.
           if((XO1).gt.XYMAX)then
-            call edisp(itru,'X offset beyond bounding box!')
+            call edisp(itru,'X offset beyond bounding box.')
             goto 46
           elseif((ZO1).gt.ZMAX)then
-            call edisp(itru,'Z offset beyond bounding box!')
+            call edisp(itru,'Z offset beyond bounding box.')
             goto 46
           endif
 
@@ -8976,10 +8976,6 @@ C Check if we have colour.
 C Switch to fixed width font for menu. Base size on current
 C IMFS or ITFS sizes and remember so can restore.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       if(ITFS.eq.4) ITFS=0
@@ -9039,9 +9035,9 @@ C Set menu header text.
         VERT(1)='  enclosure: properly bounded '
       else
         if(iub.gt.0.and.inv.eq.0)then
-          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',iub,' PROBLEM EDGES'
+          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',iub,' problem edges'
         elseif(iub.eq.0.and.inv.gt.0)then
-          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',inv,' REVERSED SURF'
+          WRITE(VERT(1),'(A,i3,a)')  '  enclosure:',inv,' reversed surf'
         elseif(iub.gt.0.and.inv.gt.0)then
           WRITE(VERT(1),'(A,2i3,a)') '  enclosure:',iub,inv,' PROB/REV'
         endif
@@ -9057,7 +9053,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _______________________________ '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' --')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' --')
       ENDIF
       VERT(M+2)  ='+ add/insert/copy/extrude_from    '
       VERT(M+3)  ='* delete surface(s)               '  ! ? problem in scripts
@@ -9082,7 +9078,7 @@ C Help text for this menu.
 
 C Now display the menu.
       write(head,'(A,A)')'Surface topology of ',zname(ICOMP)
-      CALL EMENU(head,VERT,MVERT,IVERT)
+      CALL EMENUT(head,VERT,MVERT,IVERT)
       IF(IVERT.LE.MHEAD)THEN
 
 C Within the header so skip request.
@@ -9285,7 +9281,7 @@ C Normal shift of any associated flow node will need a similar transform.
             call doesflowrefsurface(icomp,is,inod,icmp)
             if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &        'A normal shift may require updating of flow network',
-     &        'components. Please check!','W')
+     &        'components. Please check.','W')
             if(inod.gt.0)then
               HNOD(INOD,1)=HNOD(INOD,1)+DX
               HNOD(INOD,2)=HNOD(INOD,2)+DY
@@ -9324,7 +9320,7 @@ C If there is an associated flow component or node also translate.
             call doesflowrefsurface(icomp,is,inod,icmp)
             if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &        'Transforming a surface may require updating of flow',
-     &        'network components or nodes. Please check!','W')
+     &        'network components or nodes. Please check.','W')
             if(inod.gt.0)then
               HNOD(INOD,1)=HNOD(INOD,1)+VALX
               HNOD(INOD,2)=HNOD(INOD,2)+VALY
@@ -9373,7 +9369,7 @@ C If there is an associated flow component or node also rotate.
               call doesflowrefsurface(icomp,is,inod,icmp)
               if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &        'Transforming a surface may require updating of flow',
-     &        'network components or nodes. Please check!','W')
+     &        'network components or nodes. Please check.','W')
               if(inod.gt.0)then  ! relocate node and alter orientation
                 XXX=HNOD(INOD,1)-XX1
                 YYY=HNOD(INOD,2)-YY1
@@ -9557,7 +9553,7 @@ C Update the image.
         call redraw(IER)
 
 C Show these points as small circles...
-        call edisp(iuout,' proposed points are shown as dots....')
+        call edisp(iuout,' Proposed points are shown as dots....')
         DO J = 1,N
           if(MMOD.lt.8)then
             continue
@@ -9750,7 +9746,7 @@ C Copy surface(s) from another zone. Confirm tolerances.
 C Get vertical rectangular surface orgin.
           IF((NSUR+1.GT.MS).OR.(NTV+4.GT.MTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make the zone too complex!','W')
+     &        ' it will make the zone too complex.','W')
             RETURN
           ENDIF
 
@@ -9840,7 +9836,7 @@ C Get azimuth and length and height.
 C Get horizontal rectangular surface orgin.
           IF((NSUR+1.GT.MS).OR.(NTV+4.GT.MTV))THEN
             CALL USRMSG(' A new surface could not be added as',
-     &        ' it will make the zone or surface too complex!','W')
+     &        ' it will make the zone or surface too complex.','W')
             RETURN
           ENDIF
 
@@ -10090,7 +10086,7 @@ C where geometry and configuration is saved and re-display managed.
           else
             call usrmsg(
      &        'Note you must attribute the extruded surfaces and it',
-     &        'is recommended that you turn on surface normals!','W')
+     &        'is recommended that you turn on surface normals.','W')
             goto 77
           endif
         endif   ! of the new surface options (IRT)
@@ -10494,7 +10490,7 @@ C Read an index, check if within range and if so add to JVN().
         IF(IIER.NE.0)GOTO 93
         if(JV.eq.0.or.JV.gt.NTV)then
           write(outs,'(a,i3,a,i3,a)') 'Vertex index ',J,' value',JV,
-     &    'is out of range!'
+     &    'is out of range.'
           call edisp(iuout,outs)
         endif
         if(JV.ne.JVN(IFOC,J))then
@@ -10588,10 +10584,6 @@ C Also clear tagged items list (IVLST).
 C Switch to fixed width font for menu. Base size on current
 C IMFS or ITFS sizes and remember so can restore.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       IER=0
@@ -10654,7 +10646,7 @@ C If a long list include page facility text.
       item(M+4)  ='- exit                           '
 
 C Help text for this menu is passed from calling routine.
-      CALL EMENU(TITLE,item,MVERT,IVERT)
+      CALL EMENUT(TITLE,item,MVERT,IVERT)
       IF(IVERT.LE.MHEAD)THEN
 
 C Within the header so skip request.
@@ -11172,7 +11164,7 @@ C Now proceed to read vertices on one or more lines.
             DO 12 KV=1,NVER(I)
               CALL EGETWI(OUTSTR,K,IVAL,0,MTV,'F','vertex',IERV)
               IF(IERV.NE.0) THEN
-                call edisp(ITRU,' reading continuation line...')
+                call edisp(ITRU,' Reading continuation line...')
                 CALL STRIPC(IUNIT,OUTSTR,0,ND,0,'vertex XYZ',IER)
                 IF(IER.NE.0)goto 1001
                 K=0
@@ -11301,7 +11293,7 @@ C IDPN defines the default plane numbers.
           IF(NDP(ICOMP).EQ.2.AND.I.LE.2)IX=1
           if(IDPN(ICOMP,I).NE.-1.AND.IDPN(ICOMP,I).NE.0)then
             if(IDPN(ICOMP,I).LT.IX.OR.IDPN(ICOMP,I).GT.NSUR)then
-              CALL USRMSG(' Nonexistent insolation plane!',OUTSTR,'W')
+              CALL USRMSG(' Nonexistent insolation plane.',OUTSTR,'W')
             endif
           endif
    40   CONTINUE
@@ -12422,7 +12414,7 @@ C and recalculate the length for this bridge type.
               CALL EGETWI(t248,K,JV,1,NTV,'W','vertex list',IIER)
               if(JV.eq.0.or.JV.gt.NTV)then
                 write(outs,'(a,i3,a,i3,a)') 'Vertex index ',J,
-     &            ' value',JV,'is out of range!'
+     &            ' value',JV,'is out of range.'
                 call edisp(iuout,outs)
               endif
               bridgevlst(icomp,ibrdg(icomp,ibj),J)=JV
@@ -13143,7 +13135,7 @@ C Normal shift of any associated flow node will need a similar transform.
           call doesflowrefsurface(icomp,is,inod,icmp)
           if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &      'Surface shift may require updating of flow network',
-     &      'components. Please check!','W')
+     &      'components. Please check.','W')
           if(inod.gt.0)then
             HNOD(INOD,1)=HNOD(INOD,1)+DX
             HNOD(INOD,2)=HNOD(INOD,2)+DY
@@ -13169,7 +13161,7 @@ C Normal shift of any associated flow node will need a similar transform.
 
         call usrmsg(
      &    'Remember to attribute the reveal surfaces and it',
-     &    'is recommended that you turn on surface normals!','W')
+     &    'is recommended that you turn on surface normals.','W')
         return
       endif
 

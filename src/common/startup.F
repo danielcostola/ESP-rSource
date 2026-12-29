@@ -1219,10 +1219,10 @@ C Read '*ESPRC' tag.
       if(OUTSTR(1:6).ne.'*ESPRC')then
         if(localdot)then
           write(outs248,'(2a)')LFDEF(:lnblnk(LFDEF)),
-     &      ' not an .esprc file!'
+     &      ' not an .esprc file.'
         else
           write(outs248,'(2a)')altdot(:lnblnk(altdot)),
-     &      ' not a .esprc file!'
+     &      ' not a .esprc file.'
         endif
         if(itrc.ge.1)then
           call edisp(iuout,OUTSTR)

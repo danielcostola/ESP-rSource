@@ -5,13 +5,13 @@
 *help	It is possible to run individual tests or multiple selections.
 *help   Please ensure relevant model and report folders exist!
 *help   Edit entries to match ESP-r distribution locations.
-*bin_path_std /home/jon/esp-r_std/bin/
+*bin_path_std UNKNOWN
 *bin_path_tst /opt/esp-r/bin/
 *model_path  /opt/esp-r/validation/selftest/
 *report_path_std /opt/esp-r/validation/selftest/std_reports/
 *report_path_tst /opt/esp-r/validation/selftest/tst_reports/
 *tollerance 1.0
-*verbose YES
+*verbose NO
 *output FILE /opt/esp-r/validation/selftest/all_self.txt
 *label  -- standard tester models --
 *item	
@@ -1936,7 +1936,6 @@
 *res    results.bres
 *sum    cetc_CVS_None_s5.summary
 *h3k    cetc_CVS_None_s5.h3k
-
 #
 *item
 *group	Annex 42
@@ -2309,7 +2308,6 @@
 *res    results.bres
 *sum    plt_SDHW_system2_strat_tank_s5.summary
 *h3k    plt_SDHW_system2_strat_tank_s5.h3k
-
 *item
 *name	plt_SDHW_s2_50pgly_s4
 *cfg	system2_50_per_cent_glycol.cfg
@@ -2779,5 +2777,4 @@
 *res    results.bres
 *sum    plt_rad_floor_sum_sl5.summary
 *h3k    plt_rad_floor_sum_sl5.h3k
-
 *end

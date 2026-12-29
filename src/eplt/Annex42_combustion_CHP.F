@@ -550,7 +550,7 @@ C.............Warn user
               bWarning = .true.
 
               write (cMsg(1),'(A)')
-     &          'Calculated cooling water flow rate is less than zero!'
+     &          'Calculated cooling water flow rate is less than zero.'
               write (cMsg(2),'(A)')
      &          'Cooling water flow rate value reset to zero.'
               write (cMsg(3),'(A)')
@@ -2676,7 +2676,7 @@ C.....Is maximum power close to zero?
      &             bNums_are_close_a )
       if (bNums_are_close_a ) then
          write (itu,*) 'A42 CHP Error: Specified '
-     &        // 'maximum power output  is zero!  '
+     &        // 'maximum power output  is zero.  '
          write (itu,'(A,I2,A,I2)')
      &                 '                 Check misc data item',
      &                 iShift + 2,' in Component # ', iComp
@@ -2811,7 +2811,7 @@ C-----------------------------------------------------------------------
 C........IS LHV value greater than zero?
          if ( .not. bFlammable_Mixture ( fFuel_Composition ) ) then
             write(itu,*) 'A42 CHP Error: Fuel mixture is not '
-     &                // ' flammable! '
+     &                // ' flammable. '
             write(itu,'(A,I2)') '                     Check fuel '
      &                // ' constituent mol fractions in component # ',
      &                   iComp
@@ -3019,7 +3019,7 @@ C.....Additional parameters go here.
 
       if (bFatal_error)
      &   stop
-     &   'A42_CHP_Collect_Data (Annex42_combustion_CHP): Fatal error!'
+     &   'A42_CHP_Collect_Data (Annex42_combustion_CHP): Fatal error.'
 
       return
       end
@@ -3419,13 +3419,13 @@ C----------------------------------------------------------------------
       if ( fEfficiency_elec < 0.0 .and. .not. bClose_To_Zero_a ) then
 C.......Electrical efficiency is less than zero!
         bCorrelation_error(1) = .true.
-        cWarning_msg(1) = 'Electrical efficiency is less than zero!'
+        cWarning_msg(1) = 'Electrical efficiency is less than zero.'
       endif
 
       if ( fEfficiency_ther < 0.0 .and. .not. bClose_To_Zero_b ) then
 C.......Thermal efficiency is less than zero!
         bCorrelation_error(2) = .true.
-        cWarning_msg(2) = 'Thermal efficiency is less than zero!'
+        cWarning_msg(2) = 'Thermal efficiency is less than zero.'
       endif
 
 
@@ -3434,7 +3434,7 @@ C.......Combined electrical and thermal output exceeds fuel
 C.......higher heating value.
         bCorrelation_error(3) = .true.
         cWarning_msg(3) = 'Combined electric and thermal output '
-     &      // 'exceeeds fuel higher heating value!'
+     &      // 'exceeeds fuel higher heating value.'
       endif
 
 C----------------------------------------------------------------------

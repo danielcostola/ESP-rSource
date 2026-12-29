@@ -128,14 +128,6 @@ C Begin with prompts.
       IF(MMOD.EQ.8)THEN
 
 C If in graphic mode use graphic faciltiies to edit the number.
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iiwidth=10
@@ -159,20 +151,12 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           IVAL=IDEFLT
           call usrmsg(' ',' ','-')  ! clear lower display
-          IMFS=lastmenufont         ! reset font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         elseif(idef.eq.2)then
 
 C Cancel button was pressed, reset ival as ivalold and mark as cancel. 
           IVAL=ivalold
           ier=-3
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -182,10 +166,6 @@ C wishes to use prior/existing integer value.
           CALL INTSTR(IVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -366,15 +346,7 @@ C Begin with prompts.
       IF(MMOD.EQ.8)THEN
 
 C If in graphic mode use graphic faciltiies to edit the number
-C and switch to fixed width font for editing.
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
+C and edit it.
         idef=0
         iquery=0
         iwidth=16
@@ -396,10 +368,6 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           RVAL=DEFLT
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -409,10 +377,6 @@ C wishes to use existing real value.
           CALL REL16STR(RVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -584,16 +548,8 @@ C Generate help and default strings.
 
 C Begin with prompts.
 C If in terminal type 8 (dialogue box) use ww facilities to get the
-C string to convert and switch to fixed width font for editing.
+C string to convert and edit it.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iwidth=16
@@ -614,10 +570,6 @@ C A 'D' or 'd' detected, set to default value.
           call edisp(iuout,DSTR)
           RVAL=DEFLT
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD.EQ.' ')THEN
@@ -627,10 +579,6 @@ C wishes to use prior/existing real value.
           CALL EXPSTR(RVAL,STR2,IW2,IER)
           WRITE(OUTSTR,55,iostat=ios,err=1)STR2(1:IW2)
           CALL USRMSG(' ',OUTSTR,'-')
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
       ELSE
@@ -807,14 +755,6 @@ C Generate custom help text.
 C Get user input via a dialogue box (terminal type 8) or text window read.
 C The file name is limited to ISTRW characters.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         cncl='cancel'
@@ -841,10 +781,6 @@ C leading blanks.
           IF(OK)THEN
             FILEN=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -864,30 +800,36 @@ C (or default) name, all files if there is none. Cancel returns here.
           IDOT=index(WORD144(1:LN),'.',.true.)
           if(IDOT.gt.0.and.LN-IDOT.ge.1.and.LN-IDOT.le.5.and.
      &       index(WORD144(IDOT:LN),'/').eq.0)BEXT=WORD144(IDOT:LN)
-          WORD144=' '
           call xbrowsefile(WORD144,BEXT,IERB)
           IF(IERB.EQ.0)THEN
+            LN=lnblnk(WORD144)
+            if(WORD144(LN:LN).eq.'/'.and.LN.gt.1)then
+
+C A folder was chosen: put the current name in it and ask again.
+              IDOT=index(LASTS(1:last),'/',.true.)
+              WORD144=WORD144(1:LN)//LASTS(IDOT+1:last)
+              if(lnblnk(WORD144).le.int(ISTRW))FILEN=WORD144
+              if(lnblnk(WORD144).le.int(ISTRW))GOTO 20
+            endif
             if(lnblnk(WORD144).gt.int(ISTRW))then
               call usrmsg('Selected path is too long for this entry:',
      &          WORD144,'W')
               GOTO 20
             endif
+C The name may have been typed in the browser.
+            call chkfname(WORD144,fnmsg,fnok)
+            if(.not.fnok)then
+              call notifydismiss(fnmsg)
+              GOTO 20
+            endif
             FILEN=WORD144(1:lnblnk(WORD144))
             call usrmsg(' ',' ','-')  ! clear lower display
-            IMFS=lastmenufont         ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ENDIF
           GOTO 20
         ELSEIF(idef.EQ.2)THEN
           IER=-3
           call usrmsg(' ',' ','-')  ! clear lower display
-          IMFS=lastmenufont         ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         ENDIF
         IF(WORD144.EQ.' ')THEN
@@ -901,13 +843,9 @@ C wishes to use prior/existing string.
             else
               write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:144)
             endif
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -921,10 +859,6 @@ C Must have input a character string: check it is a usable file name.
         endif
         write(FILEN,'(a)',iostat=ios,err=3) WORD144(1:ISTRW)
         call usrmsg('  ','  ','-')
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -981,7 +915,7 @@ C wishes to use prior/existing file name.
             write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1098,16 +1032,8 @@ C Generate custom help text.
 C At this point get user input via dialogue box or Fortran read in
 C the text window. Note that the string read in is limited to
 C ISTRW characters wide. If in terminal type 8 use dialogue box
-C and switch to fixed width font to support editing.
+C and edit it there.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         CALL openaskbox(PROMP1,PROMP2,ISTRW)
@@ -1134,10 +1060,6 @@ C passed into the subroutine will fit within a 92 character WORD buffer.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1151,13 +1073,9 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55,iostat=ios,err=1)LASTS(1:last)
             STRVAL=LASTS(1:last)
             call usrmsg('  ','  ','-')
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1173,10 +1091,6 @@ C Must have input a character string; for a file name prompt check it.
         endif
         STRVAL=WORD(1:ISTRW)
         call usrmsg('  ','  ','-')
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -1233,7 +1147,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1638,14 +1552,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8 use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         CALL openaskaltbox(PROMP1,PROMP2,CMD,ISTRW)
@@ -1667,10 +1573,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1685,10 +1587,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               CMDACT=.TRUE.
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -1696,10 +1594,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           CMDACT=.TRUE.
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -1710,13 +1604,9 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CMDACT=.FALSE.
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1725,10 +1615,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         CMDACT=.FALSE.
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -1785,7 +1671,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1873,14 +1759,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8 use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iistrw=int(istrw)
@@ -1903,10 +1781,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -1918,10 +1792,6 @@ C leading blanks from string returned.
           write(STRVAL,'(a)') LASTS(1:last)
           CNCLACT=.TRUE.
           call usrmsg('  ','  ','-')  ! clear lower display
-          IMFS=lastmenufont           ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -1932,13 +1802,9 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CNCLACT=.FALSE.
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
-            CALL USRMSG('Current string is blank!',
+            CALL USRMSG('Current string is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1947,10 +1813,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         CNCLACT=.FALSE.
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -2000,7 +1862,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2086,14 +1948,6 @@ C the text window.
 C Note that the string read in is limited to ISTRW characters wide.
 C If in terminal type 8, use dialogue box.
       IF(MMOD.EQ.8)THEN
-        lastmenufont=IMFS
-        lastbuttonfont=IFS
-        lasttextfont=ITFS
-        if(IFS.eq.4) IFS=0
-        if(IFS.eq.5) IFS=1
-        if(IFS.eq.6) IFS=2
-        if(IFS.eq.7) IFS=3
-        call userfonts(IFS,ITFS,IMFS)
         idef=0
         iquery=0
         iistrw=int(istrw)
@@ -2119,10 +1973,6 @@ C leading blanks from string returned.
           IF(OK)THEN
             STRVAL=DSTR(1:LN)
             call usrmsg('  ','  ','-')  ! clear lower display
-            IMFS=lastmenufont           ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
             GOTO 20
@@ -2137,10 +1987,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=1
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -2148,10 +1994,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           ICACT=1
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(idef.EQ.3)THEN
@@ -2163,10 +2005,6 @@ C wishes to use prior/existing string.
               WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
               ICACT=2
-              IMFS=lastmenufont    ! reset to proportional font
-              ITFS=lasttextfont
-              IFS=lastbuttonfont
-              call userfonts(IFS,ITFS,IMFS)
               RETURN
             ENDIF
           ENDIF
@@ -2174,10 +2012,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
           STRVAL=WORD(1:ISTRW)
           ICACT=2
-          IMFS=lastmenufont    ! reset to proportional font
-          ITFS=lasttextfont
-          IFS=lastbuttonfont
-          call userfonts(IFS,ITFS,IMFS)
           RETURN
         endif
         IF(WORD.EQ.' ')THEN
@@ -2188,13 +2022,9 @@ C wishes to use prior/existing string.
             WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             ICACT=0
-            IMFS=lastmenufont    ! reset to proportional font
-            ITFS=lasttextfont
-            IFS=lastbuttonfont
-            call userfonts(IFS,ITFS,IMFS)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2203,10 +2033,6 @@ C wishes to use prior/existing string.
 C Must have input a character string.
         STRVAL=WORD(1:ISTRW)
         ICACT=0
-        IMFS=lastmenufont    ! reset to proportional font
-        ITFS=lasttextfont
-        IFS=lastbuttonfont
-        call userfonts(IFS,ITFS,IMFS)
         RETURN
       ELSE
 
@@ -2268,7 +2094,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2410,11 +2236,11 @@ C many items can be selected.
 
 C Include 'ALL' as the final item.
         IF(ISTRW.LE.8)THEN
-          LISTA(M+1) ='* All  '
+          LISTA(M+1) ='* all  '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.18)THEN
-          LISTA(M+1) ='* All items  '
+          LISTA(M+1) ='* all items  '
         ELSEIF(ISTRW.GT.18)THEN
-          LISTA(M+1) ='* All items in list    '
+          LISTA(M+1) ='* all items in list    '
         ENDIF
         ALL=.TRUE.
       ELSEIF(IALLOW.EQ.1)THEN
@@ -2444,16 +2270,16 @@ C If a long list include page facility text.
         LISTA(M+2)='  _____________________________________________ '
       ELSE
         IF(ISTRW.LE.8)THEN
-          LISTA(M+2)='0 Page '
+          LISTA(M+2)='0 page '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.16)THEN
           WRITE(LISTA(M+2),114)IPM,MPM
-  114     FORMAT   ('0 Page: ',I2,':',I2)
+  114     FORMAT   ('0 page: ',I2,':',I2)
         ELSEIF(ISTRW.GT.16.AND.ISTRW.LE.28)THEN
           WRITE(LISTA(M+2),115)IPM,MPM
-  115     FORMAT   ('0 Page part: ',I2,' of ',I2)
+  115     FORMAT   ('0 page part: ',I2,' of ',I2)
         ELSEIF(ISTRW.GT.28)THEN
           WRITE(LISTA(M+2),116)IPM,MPM
-  116     FORMAT   ('0 Page --- part: ',I2,' of ',I2,' ---')
+  116     FORMAT   ('0 page --- part: ',I2,' of ',I2,' ---')
         ENDIF
       ENDIF
       if(MMOD.EQ.8)then
@@ -2860,7 +2686,7 @@ C Querry yes or no.
         ELSEIF(DEFLT.and.(ANS(1:1).EQ.'D'.OR.ANS(1:1).EQ.'d'))THEN
           OK=DOK
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2976,7 +2802,7 @@ C Querry yes or no.
         ELSEIF(ANS(1:1).EQ.'N'.OR.ANS(1:1).EQ.'n')THEN
           OK=.FALSE.
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3056,6 +2882,11 @@ C Attributes of session keystroke file.
 
       CHARACTER ANS*2,MSG3*248
       integer lastfont,iuse,imaxwid
+#ifdef OSI
+      integer iw
+#else
+      integer*8 iw   ! written by openmultibox as a C long
+#endif
       dimension choices(10)
       character choices*42
       character itypes*10 
@@ -3156,11 +2987,11 @@ C of help supplied and then provide the prompt again.
            CALL PHELPD('multi-choice dialog',newnbhelp,'-',0,0,IER)
            GOTO 21
         elseif(ANS(1:2).eq.'  ')then
-          call usrmsg('The current answer is blank!',
+          call usrmsg('The current answer is blank.',
      &                'Please re-enter.','W')
           goto 21
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3191,8 +3022,10 @@ C Copy the choice strings into an array to pass to upd_box_choices.
         write(itypes,9)  ! For future options in upd_box_choices.
    9    format(10('-'))
 
-C Pass choices array into C data structures.
-   19   call upd_box_choices(choices,itypes,nopt,iw)
+C Pass choices array into C data structures (iw is the answer after a
+C request for help).
+   19   iw=imaxwid
+        call upd_box_choices(choices,itypes,nopt,iw)
 
 C Querry which one. Note: openmultibox returns a 9 if help selected.
         call openmultibox(MSG1,MSG2,IW)
@@ -3478,6 +3311,28 @@ C igfh. Then call opengdisp.
       END
 
 
+C ******************** EMENUT ********************
+C EMENU with the fixed width font, for a menu with columns. The current
+C menu font is restored once a choice is made.
+
+      SUBROUTINE EMENUT(NAME,ITEMS,NITMS,INO)
+      COMMON/GFONT/IFS,ITFS,IMFS
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
+      CHARACTER*(*) NAME,ITEMS(NITMS)
+
+      last=IMFS
+      if(MMOD.eq.8.and.IMFS.ge.4.and.IMFS.le.7)then
+        IMFS=IMFS-4
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      CALL EMENU(NAME,ITEMS,NITMS,INO)
+      if(IMFS.ne.last)then
+        IMFS=last
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      return
+      end
+
 C++++++++++ EMENU +++++++++++++++++++++++++++++++++++++++++++++
 C EMENU: Control menu display on various terminals.  Name is a character
 C string to form the heading of menu, ITEMS is an array of character
@@ -3602,15 +3457,15 @@ C other key is reported and the menu is shown again.
         GOTO 10
       ENDIF
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing prompt.')
+        call edisp(IUOUT,'EMENU: permission error composing prompt.')
       else
-        call edisp(IUOUT,'emenu: error composing prompt.')
+        call edisp(IUOUT,'EMENU: error composing prompt.')
       endif
       return
    2  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing item.')
+        call edisp(IUOUT,'EMENU: permission error composing item.')
       else
-        call edisp(IUOUT,'emenu: error composing item.')
+        call edisp(IUOUT,'EMENU: error composing item.')
       endif
       return
       
@@ -3889,7 +3744,7 @@ C Single line prompt.
           WRITE(outs,'(A)',iostat=ios,err=1)MSG1(1:LN1)
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -3933,7 +3788,7 @@ C Place in text window since about to exit from program.
           WRITE(iuout,202,iostat=ios,err=1)MSG1(1:LN1)
           WRITE(iuout,'(A)',iostat=ios,err=1)MSG2(1:LN2)
         ELSE
-          CALL msgbox(' ',' Incorrect syntax in USRMSG!')
+          CALL msgbox(' ',' Incorrect syntax in USRMSG.')
           call pauses(1)
         ENDIF
 
@@ -3949,9 +3804,9 @@ C Place in text window since about to exit from program.
       ENDIF
 
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'USRMSG: permission error composing prompt!')
+        call edisp(IUOUT,'USRMSG: permission error composing prompt.')
       else
-        call edisp(IUOUT,'USRMSG: error composing prompt!')
+        call edisp(IUOUT,'USRMSG: error composing prompt.')
       endif
       return
       END
@@ -4027,7 +3882,7 @@ C Single line prompt.
           endif
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -4179,15 +4034,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! If DOS, return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4274,15 +4129,15 @@ c.......write console output (ITRU=6) to file
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: permission error writing blank/null!'
+          write(6,*) 'EDISPXTR: permission error writing blank/null.'
         else
-          write(6,*) 'edispxtr: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: error writing blank/null!'
+          write(6,*) 'EDISPXTR: error writing blank/null.'
         else
-          write(6,*) 'edispxtr: error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4371,15 +4226,15 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
@@ -4548,7 +4403,13 @@ C Graphic capture, window dump: label, command.
       character path*72,uname*24,fs*1
       character sstr*144
       character lltmp*144,outs*124
-      character gcmd*144
+      character gcmd*248
+      logical okcap
+#ifdef OSI
+      integer idw,icx,icy,icw,ich
+#else
+      integer*8 idw,icx,icy,icw,ich
+#endif
       integer ltf  ! position of last character in string.
       integer iw   ! for user selection
 
@@ -4609,6 +4470,14 @@ C account whether we are browsing the model or own it.
         endif
       endif
 
+C Do not suggest a file that exists: name.gif, name_1.gif, name_2.gif ...
+      LN=lnblnk(sstr)-4
+      lltmp=sstr
+      do 12 i=1,999
+        INQUIRE(FILE=sstr,EXIST=okcap)
+        if(okcap)write(sstr,'(2a,i0,a)') lltmp(1:LN),'_',i,'.gif'
+   12 continue
+
 C The X11 version will be returning only the name of the
 C file, while the GTK version will be returning the
 C name with the full path. sstr is the suggested name and
@@ -4629,11 +4498,30 @@ C If user requested jump back, re-display the menu.
       LN=max(1,lnblnk(gprcmd))
       write(gcmd,'(3a)') gprcmd(1:LN),' ',lltmp(1:ltf)
 
+C `import` alone waits for the user to select an area while all other
+C windows are blocked: give it the graphics area instead.
+      if(gprcmd(1:6).eq.'import')then
+        call isinstalled('import                          ',okcap)
+        if(.not.okcap)then
+          call usrmsg('Image capture needs `import`:',
+     &      'please install ImageMagick.','W')
+          return
+        endif
+        call capwin(idw,icx,icy,icw,ich)
+        if(gprcmd(7:).eq.' '.and.icw.gt.0)then
+          write(gcmd,'(a,i0,4(a,i0),3a)') 'import -silent -window ',idw,
+     &      ' -crop ',icw,'x',ich,'+',icx,'+',icy,' +repage "',
+     &      lltmp(1:ltf),'"'
+        endif
+      endif
+
 C Invoke the application named in gprcmd with the file name.
-
-C << todo figure out how to determine if gprcmd is installed >>
-
       call runit(gcmd,'-')
+      INQUIRE(FILE=lltmp,EXIST=okcap)
+      if(okcap)then
+        write(outs,'(2a)') 'Image saved in ',lltmp(1:min(ltf,100))
+        call edisp(iuout,outs)
+      endif
 
       return
 
@@ -4664,7 +4552,11 @@ C dh is duplicate help list.
       CHARACTER*(*) MSG,OTHER
       CHARACTER outs*73,dh*72,lh*72
       character IA*3
-      integer IBX1,IBY1
+#ifdef OSI
+      integer IBX1,IBY1,IPFLGE,ismore,iuresp
+#else
+      integer*8 IBX1,IBY1,IPFLGE,ismore,iuresp
+#endif
 
 C Set coordinates IBX and IBY to zero (so parameter not needed).
       IBX1=0; IBY1=0
@@ -4686,7 +4578,8 @@ C Set coordinates IBX and IBY to zero (so parameter not needed).
           call dupphelp(dh)
           call updhelp(dh,1,IHW)
           ipflg=0
-          CALL egphelp(IBX1,IBY1,IPFLG,0,iuresp)
+          IPFLGE=0; ismore=0
+          CALL egphelp(IBX1,IBY1,IPFLGE,ismore,iuresp)
         ELSE
           call edisp(iuout,' ')
           if(LNBLNK(MSG).le.50)then
@@ -4710,7 +4603,8 @@ C Set coordinates IBX and IBY to zero (so parameter not needed).
         CALL PHELPW(NHELP,IHW,IER)
         call dupphelp(dh)
         call updhelp(dh,NHELP,IHW)
-        CALL egphelp(IBX1,IBY1,IPFLG,0,iuresp)
+        IPFLGE=IPFLG; ismore=0
+        CALL egphelp(IBX1,IBY1,IPFLGE,ismore,iuresp)
       ELSE
 
 C Loop through the items until the page to be displayed. M is the
@@ -4874,7 +4768,7 @@ C that C code does not destroy it.
         WRITE(dh(i),'(A)',iostat=ios,err=1)h(I)(1:last)
    50 CONTINUE
       RETURN
-   1  write(outs,*) 'dupphelp: error copying help line. '
+   1  write(outs,*) 'DUPPHELP: error copying help line. '
       call edisp(iuout,outs)
       return
       END
@@ -5424,7 +5318,7 @@ C Test with groups as well via local version of ASKMULTIZON.
           MODLEN=.TRUE.
           MODIFYVIEW=.TRUE.
         ELSE
-          CALL USRMSG(' ','Model not yet defined!','W')
+          CALL USRMSG(' ','Model not yet defined.','W')
           call greymenuoff
           RETURN
         ENDIF
@@ -5478,7 +5372,7 @@ C Get file name.
         CALL EMKVIEW(IUO,CFGOK,IER)
         IF(IER.NE.0)THEN
           CALL USRMSG(' ',
-     &          'Problem creating model file!','W')
+     &          'Problem creating model file.','W')
           goto 92
         ENDIF
         h(1)='Be sure to tidy up any *.vew files that might'
@@ -5704,7 +5598,7 @@ C If a long list include page facility text and info on portion seen.
 C If groups defined.
       if(nzgroup.gt.0)then
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif
@@ -5722,7 +5616,7 @@ C If groups defined.
         endif
       else
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif

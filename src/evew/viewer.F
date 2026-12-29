@@ -142,7 +142,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=5
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts

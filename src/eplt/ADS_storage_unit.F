@@ -1010,10 +1010,10 @@ C               =-99 if no containment defined.
 C-----------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         if ( CLOSE ) then
-          WRITE(IUOUT,*) ' ADS_stg_coeff_gen: '
+          WRITE(IUOUT,*) ' ADS_STG_COEFF_GEN: '
           WRITE(IUOUT,*) ' the adsorption storage unit  must be '
           WRITE(IUOUT,*) ' contained within a room.'
-          STOP ' ADS_stg_coeff_gen: unresolvable error'
+          STOP ' ADS_STG_COEFF_GEN: unresolvable error'
         else
           fTamb_present = PCNTMP(IPCOMP)
           fTamb_future  = PCNTMF(IPCOMP)

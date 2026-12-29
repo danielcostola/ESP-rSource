@@ -279,7 +279,7 @@ C If in quiet mode: the file should exist => error if we are here.
           RETURN
         ELSE
           write(outs,'(1x,A,A)')LTHRM(ICOMP)(:lnblnk(LTHRM(ICOMP))),
-     &        ' not found!'
+     &        ' not found.'
           CALL EASKMBOX(outs,'Options:','respecify',
      &      'create using this name',
      &      ' ',' ',' ',' ',' ',' ',IWB,nbhelp)
@@ -349,6 +349,11 @@ C construction file.
           ltmp=LTWIN(ICOMP)
           IF(.NOT.QUIET)CALL EASKF(ltmp,'TMC file name?',
      &      ' ',72,DFILE,'TMC file name',IER,nbehlp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            ITW(ICOMP)=0; LTWIN(ICOMP)='UNKNOWN'
+            RETURN
+          ENDIF
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LTWIN(ICOMP)=ltmp
           endif
@@ -522,7 +527,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ________________________________   '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM
-   15   FORMAT   ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT   ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
       VERT(1)    ='  Surface      Type  Composition   Optics'
       VERT(M+2)  ='1 list construction details              '
@@ -695,7 +700,7 @@ C the construction file is scanned izconstv is not known.
           helptopic='constr_write_error'
           call gethelptext(helpinsub,helptopic,nbhelp)
           CALL EASKOK(
-     &     'Problem detected while saving thermophysical properties!',
+     &     'Problem detected while saving thermophysical properties.',
      &     'Retry?',OK,nbhelp)
           IF(OK)then
             goto 88
@@ -723,7 +728,7 @@ C if a tmc file was found.
         CALL EMKCFG('s',IER)
       else
         call usrmsg('Cannot save model in browse mode,',
-     &              'you must own it!','W')
+     &              'you must own it.','W')
         goto 92
       endif
 
@@ -918,10 +923,6 @@ C with ier=1.
 
 C Switch to fixed width font for both the menu and text feedback.
       lastmenufont=IMFS
-      if(IMFS.eq.4) IMFS=0
-      if(IMFS.eq.5) IMFS=1
-      if(IMFS.eq.6) IMFS=2
-      if(IMFS.eq.7) IMFS=3
       lastbuttonfont=IFS
       lasttextfont=ITFS
       if(ITFS.eq.4) ITFS=0
@@ -1050,7 +1051,7 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
 C Menu control.
-      CALL EMENU('Surface construction attributes',ISD,ISDN,INODA)
+      CALL EMENUT('Surface construction attributes',ISD,ISDN,INODA)
       IF(INODA.EQ.ISDN)THEN
         IMFS=lastmenufont    ! reset to proportional font
         ITFS=lasttextfont
@@ -1371,7 +1372,7 @@ C composite and optical db as required.
       IF(.NOT.CFGOK)THEN
         CALL USRMSG(
      &  ' In order to carry out this operation it is essential that',
-     &  ' a model configuration be defined!','W')
+     &  ' a model configuration be defined.','W')
         RETURN
       ENDIF
 
@@ -1386,7 +1387,7 @@ C composite construction database.
           endif
         ELSEIF(IER.EQ.1.or.IER.eq.2.or.IER.eq.3)THEN
           CALL USRMSG(' Error in reading composite construction.',
-     &    ' Unable to create zone construction file!','W')
+     &    ' Unable to create zone construction file.','W')
           RETURN
         ELSE
           MLDBOK=.TRUE.
@@ -1921,7 +1922,7 @@ C optical properties then the user will have to supply this manually.
         helptopic='constr_attribute_checks'
         call gethelptext(helpinsub,helptopic,nbhelp)
         WRITE(outs,'(2A)') mlcname(ICF)(1:lnmlcname(ICF)),
-     &    ' is not transparent!'
+     &    ' is not transparent.'
         IF(mlctype(ICF)(1:4).EQ.'OPAQ')THEN
           CALL EASKMBOX(outs,' do you want to:','switch to opaque',
      &      'select a transparent material',
@@ -1972,7 +1973,7 @@ C Check to see if this new construction has a known set of opticals.
         IF(OPT(1:2).EQ.'  '.OR.OPT(1:7).EQ.'UNKNOWN'.OR.
      &     OPT(1:6).EQ.'OPAQUE')THEN
           WRITE(outs,'(1X,A,A)')SMLCN(icomp,is),
-     &      ' has unknown optical properties!'
+     &      ' has unknown optical properties.'
           CALL EASKMBOX(outs,' Do you want to: ',
      &      'supply optical properties','select another composite',
      &      'assign `opaque` to this one',
@@ -2518,7 +2519,7 @@ C Error messages.
       IER=1
       GOTO 200
 
-  94  CALL USRMSG(' ','To many TMC types for one zone!','W')
+  94  CALL USRMSG(' ','To many TMC types for one zone.','W')
       IER=1
       GOTO 200
 

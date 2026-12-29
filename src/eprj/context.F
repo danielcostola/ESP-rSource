@@ -277,7 +277,7 @@ C used so skip recalculation.
             endif
   42      continue
           CALL EASKMBOX(
-     &      'Site changes may require shading adjustments!',
+     &      'Site changes may require shading adjustments.',
      &      'Options:','recalculate (silent)',
      &      'recalculate (interactive)',
      &      'cancel',' ',' ',' ',' ',' ',IRT,nbhelp)
@@ -398,20 +398,20 @@ C Site exposure.
      &      0.0,'W',0.99,'W',0.33,'surroundings view factor',IER,nbhelp)
           IF(skyview.LT.0.0.or.groundview.LT.0.0.or.
      &       buildingview.LT.0.0)then
-            CALL USRMSG(' ','View factor cannot be negative!','W')
+            CALL USRMSG(' ','View factor cannot be negative.','W')
             GOTO 290
           ENDIF
           IF(skyview.GT.1.0.or.groundview.GT.1.0.or.
      &       buildingview.GT.1.0)then
-            CALL USRMSG(' ','View factor cannot be > 1.0!','W')
+            CALL USRMSG(' ','View factor cannot be > 1.0.','W')
             GOTO 290
           ENDIF
           IF((skyview+groundview+buildingview).GT.1.0)THEN
-            CALL USRMSG(' ','Total view factor cannot be > 1.0!','W')
+            CALL USRMSG(' ','Total view factor cannot be > 1.0.','W')
             GOTO 290
           ENDIF
           IF(ABS(skyview+groundview+buildingview-1.0).GT.0.001)THEN
-            CALL USRMSG(' ','Total view factor must = 1!','W')
+            CALL USRMSG(' ','Total view factor must = 1.','W')
             GOTO 290
           ENDIF
         ENDIF
@@ -515,7 +515,7 @@ C hourly snow depth.
      &        'Snow depth file?',72,' ','Snow depth file',IER,nbhelp)
             CALL FINDFIL(SNFNAM,FOUND)
             IF(.NOT.FOUND) THEN
-              CALL EASKOK('File not found!','Retry?',OK,nbhelp)
+              CALL EASKOK('File not found.','Retry?',OK,nbhelp)
               IF (.NOT.OK) GOTO 92
             ENDIF
           endif
@@ -704,7 +704,7 @@ C first, offer choices and then report on the temperatures.
             UGRDEPTH(ifoc)=depth
             goto 93    ! jump to edit
           else
-            call usrmsg('No profiles defined!','Choose add.','W')
+            call usrmsg('No profiles defined.','Choose add.','W')
             goto 3
           endif
         elseif(IRT.eq.3)then  ! Create a new set (initial values = 10C.)
@@ -725,7 +725,7 @@ C first, offer choices and then report on the temperatures.
             goto 93    ! jump to edit
           else
             call usrmsg('Additional ground temperature profiles',
-     &                  'not permitted in current model!','W')
+     &                  'not permitted in current model.','W')
             goto 3
           endif
         elseif(IRT.eq.4)then
@@ -752,7 +752,7 @@ C first, offer choices and then report on the temperatures.
             goto 3
           else
             call usrmsg('Additional ground temperature profiles',
-     &                  'not permitted in current model!','W')
+     &                  'not permitted in current model.','W')
             goto 3
           endif
         elseif(IRT.eq.5)then
@@ -782,7 +782,7 @@ C first, offer choices and then report on the temperatures.
               call edisp(iuout,outs)
             else
               call usrmsg('Additional ground temperature profiles',
-     &                    'not permitted in current model!','W')
+     &                    'not permitted in current model.','W')
               goto 3
             endif
           enddo
@@ -884,6 +884,10 @@ C Offer choice of a classic IPV or user define scheme.
           ipvaction='ipv'
  142      CALL EASKF(ltmp,' ','IPV description file?',
      &      72,'xxx.ipv','IPV file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 3
+          ENDIF
           if(ltmp(1:2).ne.'  ')then
             lipvdatf=ltmp
             call FINDFIL(lipvdatf,XST)
@@ -1487,7 +1491,7 @@ C Begin with high level menu.
       if(itdflg.eq.0)then
         if(browse)then
           call usrmsg(
-     &   'No temporal data associated with this model! Because you',
+     &   'No temporal data associated with this model. Because you',
      &   'are in browse mode no changes may be made.','W')
           return
         endif
@@ -1513,7 +1517,7 @@ C Begin with high level menu.
       elseif(iabs(itdflg).eq.1)then
         if(browse)then
           call usrmsg(
-     &    'Temporal data is held in an outdated format!.',
+     &    'Temporal data is held in an outdated format.',
      &    'Please update.','W')
           return
         endif
@@ -1710,7 +1714,7 @@ C Scan the first record of this file.
             endif
             goto 42
  103        msgl2='in the temporal file'
-            CALL USRMSG(' could not read header record 1',msgl2,'W')
+            CALL USRMSG(' Could not read header record 1',msgl2,'W')
             CALL ERPFREE(IUTDF,ISTAT)
             ITDFLG=0
           endif
@@ -1739,7 +1743,7 @@ C Scan the first record of this file.
           endif
           goto 42
  102      msgl2='in the temporal file'
-          CALL USRMSG(' could not read header record 1',msgl2,'W')
+          CALL USRMSG(' Could not read header record 1',msgl2,'W')
           CALL ERPFREE(IUTDF,ISTAT)
           ITDFLG=0
         endif
@@ -1790,7 +1794,7 @@ C List associations.
 C Use/manage entity associations.
         if(itdflg.eq.0)then
           call usrmsg(
-     &    'No temporal file! You can only create associations',
+     &    'No temporal file. You can only create associations',
      &    'with existing entities. ','W')
           goto 42
         endif
@@ -1823,7 +1827,7 @@ C Befor management option list current db items and then associations.
         call edisp(iuout,' |entity name  |type    |              ')
         M=0
         if(NITDF.eq.0)then
-          call edisp(iuout,' No temporal items to select!')
+          call edisp(iuout,' No temporal items to select.')
           return
         endif
         DO 10 L=1,NITDF
@@ -2972,7 +2976,7 @@ C For day-of-year ijd find month and day of month and day of week.
   42      continue
           return
         else
-          call usrmsg('day types exist, not initialised.',' ','W')
+          call usrmsg('Day types exist, not initialised.',' ','W')
         endif
       endif
 
@@ -4309,7 +4313,7 @@ C Setup which ground temperature profile to edit (ifoc).
             endif
             goto 93
           else
-            call usrmsg('No profiles known.','Choose add!','W')
+            call usrmsg('No profiles known.','Choose add.','W')
             RETURN
           endif
         elseif(IRT.eq.2)then
@@ -4319,19 +4323,19 @@ C Setup which ground temperature profile to edit (ifoc).
             goto 93
           else
             call usrmsg('Additional ground temperature profiles',
-     &                'not allowed in current model!','W')
+     &                'not allowed in current model.','W')
             RETURN
           endif
         endif
       ELSE
-        CALL EDISP(IUOUT,'No ground temperature profiles defined!')
+        CALL EDISP(IUOUT,'No ground temperature profiles defined.')
         if(NGRDP.lt.MGRDP)then
           NGRDP=NGRDP+1
           ifoc=NGRDP   ! set focus for later logic
           goto 93
         else
           call usrmsg('Additional ground temperature profiles',
-     &                'not allowed in current model!','W')
+     &                'not allowed in current model.','W')
           RETURN
         endif
       ENDIF

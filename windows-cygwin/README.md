@@ -16,6 +16,6 @@ server (XWin, multi-window mode) and its fonts.
 - `esp-r.iss` (Inno Setup) turns the bundle into `esp-r-<version>-setup.exe`
   with Start-menu (and optional desktop) shortcuts and an uninstaller.
 
-The CircleCI job `windows-installer` (pull requests homologation -> master)
+The CircleCI job `windows-installer` (pull requests homologation -> pre-release)
 installs Cygwin on a Windows runner, builds ESP-r, makes the bundle, runs a
 text-mode smoke test and builds the installer (artifact).

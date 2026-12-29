@@ -184,10 +184,6 @@ C If we've made it this far, we should have a valid file name.
 C Save this to common.
       AGTFIL=agtfil_tmp
 
-C Switch to monospace menu font.
-      if (IMFS.ge.4 .and. IMFS.le.7) IMFS=IMFS-4
-      call userfonts(IFS,ITFS,IMFS)
-
 C Set up (possibly) multi-page menu.
       get_pagstr=.false.
       saved=.true.
@@ -269,12 +265,12 @@ C Control options.
         NITEMS=m+MCTL
       endif
 
-      CALL EMENU('Agents',ITEMS,NITEMS,IPICK)
+      CALL EMENUT('Agents',ITEMS,NITEMS,IPICK)
 
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
         if (.not.saved) then
-          CALL EASKMBOX('Modified data not saved!','Options:',
+          CALL EASKMBOX('Modified data not saved.','Options:',
      &      'save and exit','exit without saving','cancel',
      &      ' ',' ',' ',' ',' ',itmp,nbhelp)
           if (itmp.eq.1) then
@@ -320,7 +316,7 @@ C Add an agent at end of list. First check that it doesn't exceed the
 C maximum.
         if (itmp.eq.1) then
           if (NAGT+1.gt.MAGT) then
-            call USRMSG('cannot add another','maximum reached',
+            call USRMSG('Cannot add another','maximum reached',
      &        '-')
             goto 4
           endif
@@ -352,7 +348,7 @@ C after recalculating paging.
 C Delete an agent.
         elseif (itmp.eq.2) then
           if (nagtl.eq.0) then
-            CALL USRMSG('None to delete!',' ','-')
+            CALL USRMSG('None to delete.',' ','-')
             goto 4
           endif
           ind=nagtl
@@ -379,7 +375,7 @@ C Copy an agent.
             goto 4
           endif
           if (nagtl.eq.0) then
-            CALL USRMSG('None to copy!',' ','-')
+            CALL USRMSG('None to copy.',' ','-')
             goto 4
           endif
           ind=nagtl
@@ -424,17 +420,9 @@ C Set log file.
 C Edit an agent.
       elseif (IPICK.gt.MHEAD .and. IPICK.le.(NITEMS-MCTL)) then
 
-C Set variable font.
-        IMFS=IMFS+4
-        call userfonts(IFS,ITFS,IMFS) ! variable font
-
         CALL KEYIND(NITEMS,IPICK,ind,io)
         itmp=indagt(ind)
         CALL AGT_ED(itmp,saved,IER)
-
-C Return to monospace menu font.
-        IMFS=IMFS-4
-        call userfonts(IFS,ITFS,IMFS)
 
 C If the menu is paged, make sure the menu returns to the current page.
         if (IPFLG.gt.0) then

@@ -138,7 +138,7 @@ C data.
               else
                 write(outs,'(2a)')
      &            LHCCO(icomp)(1:lnblnk(LHCCO(icomp))),
-     &            ' is not a HC control file!'
+     &            ' is not a HC control file.'
                 helptopic='zone_htc_expected'
                 call gethelptext(helpinsub,helptopic,nbhelp)
                 CALL EASKOK(outs,
@@ -163,7 +163,7 @@ C Read a legacy or current convection file.
           if(ier.eq.-301)then
             helptopic='zone_htc_agree_save'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('HC file not found!',
+            CALL EASKOK('HC file not found.',
      &         'Create one?',OK,nbhelp) 
             if(.NOT.OK)return
             IHC(ICOMP)=1 
@@ -524,11 +524,11 @@ C Make up the list of hctypes for user to select from.
       hctypes(12)='mixed flow VAV with CV heating'
       hctypes(13)='mixed flow VAV with VV heating'
       hctypes(14)='mixed flow CV with variable temp'
-      hctypes(15)='User defined hc coefficients'
-      hctypes(16)='User defined hc correlations'
-      hctypes(17)='User defined adaptive correlat.'
-      hctypes(18)='Default CEN values'
-      hctypes(19)='User edited CEN values'
+      hctypes(15)='user defined hc coefficients'
+      hctypes(16)='user defined hc correlations'
+      hctypes(17)='user defined adaptive correlat.'
+      hctypes(18)='default CEN values'
+      hctypes(19)='user edited CEN values'
 
 C Ask some high level questions prior to creating file.
 C Define number of day types, ask about which control regime.
@@ -1279,8 +1279,8 @@ C Establish how outdoor air is treated in the model.
       ITEM(1) ='a no outdoor air    '
       ITEM(2) ='b infiltration      '
       ITEM(3) ='c vent from another zone'
-      ITEM(4)='? Help         '
-      ITEM(5)='- Exit         '
+      ITEM(4)='? help         '
+      ITEM(5)='- exit         '
       NITEMS=5
 
 C Help text for this menu.
@@ -1316,8 +1316,8 @@ C Establish location of supply air diffusers (used to select the HC correlations
    21 Idiff = -2
       ITEM(1) ='a ceiling diffuser  '
       ITEM(2) ='b wall diffuser     '
-      ITEM(3)='? Help         '
-      ITEM(4)='- Exit         '
+      ITEM(3)='? help         '
+      ITEM(4)='- exit         '
       NITEMS=4
 
 C Help text for this menu.
@@ -1338,7 +1338,7 @@ C correlations. The choice applies to all surfaces in the room.
    22   Ifor = -2
         ITEM(1) ='a Fisher & Pedersen '
         ITEM(2) ='b Fisher thesis     '
-        ITEM(3)='? Help         '
+        ITEM(3)='? help         '
         NITEMS=3
         CALL EMENU(' Which correlations?',ITEM,NITEMS,Ifor)
         if(Ifor.eq.3)then
@@ -1732,8 +1732,8 @@ C Establish how outdoor air is treated in the model.
       ITEM(1) ='a no outdoor air    '
       ITEM(2) ='b infiltration      '
       ITEM(3) ='c vent from another zone'
-      ITEM(4)='? Help         '
-      ITEM(5)='- Exit         '
+      ITEM(4)='? help         '
+      ITEM(5)='- exit         '
       NITEMS=5
 
 C Help text for the menu.
@@ -1827,7 +1827,7 @@ C Short and long descriptions of correlations.
       helpinsub='hcfmk'  ! set for subroutine
 
    20 INO = -2
-      ITEM(1) ='a Initialise fixed hc values '
+      ITEM(1) ='a initialise fixed hc values '
       write(ITEM(2),'(a,a)')  '  Day: ',CALENTAG(id)
       write(ITEM(3),'(a,I2)') '  Periods: ',IHCFP(id)
       ITEM(4) =               '  ---- time ---  ---- type ----- '
@@ -1839,14 +1839,14 @@ C Short and long descriptions of correlations.
      &     EN(id,loop),' ',hcfpdescr(id,loop)(1:32)
       enddo
       ITEM(m+n+1) ='  _________________________  '
-      ITEM(m+n+2) ='1 Add a period               '
-      ITEM(m+n+3) ='3 Delete a period            '
-      ITEM(m+n+4) ='* Find hc (equivalent m/s)   '
-      ITEM(m+n+5) ='! List current data          '
+      ITEM(m+n+2) ='1 add a period               '
+      ITEM(m+n+3) ='3 delete a period            '
+      ITEM(m+n+4) ='* find hc (equivalent m/s)   '
+      ITEM(m+n+5) ='! list current data          '
       ITEM(m+n+6) =': List available correlations'
-      ITEM(m+n+7) ='> Save                       '
-      ITEM(m+n+8) ='? Help                       '
-      ITEM(m+n+9) ='- Exit                       '
+      ITEM(m+n+7) ='> save                       '
+      ITEM(m+n+8) ='? help                       '
+      ITEM(m+n+9) ='- exit                       '
       NITEMS=m+n+9
 
 C Help text for this menu.
@@ -1949,7 +1949,7 @@ C Given a velocity, give approx hc for flow || with face.
         IF(V1.GT.2.)V=.25*V1
         HCOFPER=2.8+3.0*V
         call edisp(iuout,' ')
-        write(outs,'(a,f8.4)') 'APPROXIMATE! Hc for an air velocity ',
+        write(outs,'(a,f8.4)') 'APPROXIMATE. Hc for an air velocity ',
      &    V1
         call edisp(iuout,outs)
         write(outs,'(a,f11.3)') 'Hc air flow parallel to surf ',HCOFPAR
@@ -2164,7 +2164,7 @@ C CVdata array.
           if(IS.ne.0)then
             CENLOC(id,I,1)=real(IS)
           else
-            call edisp(iuout,'No base surface selected!')
+            call edisp(iuout,'No base surface selected.')
             goto 42
           endif
           IS=nint(CENLOC(id,I,2))
@@ -2174,7 +2174,7 @@ C CVdata array.
           if(IS.ne.0)then
             CENLOC(id,I,2)=real(IS)
           else
-            call edisp(iuout,'No upper surface selected!')
+            call edisp(iuout,'No upper surface selected.')
             goto 42
           endif
         endif
@@ -2605,8 +2605,8 @@ C If a long list include page facility text.
           WRITE(ITEM(M+1),15)IPM,MPM
    15     FORMAT   ('0 page: ',I2,' of ',I2,' --------')
         ENDIF
-        ITEM(M+2) ='? Help                  '
-        ITEM(M+3) ='- Exit                  '
+        ITEM(M+2) ='? help                  '
+        ITEM(M+3) ='- exit                  '
 
 C Help text for this menu.
         helptopic='zone_htc_control_edit'
@@ -2853,7 +2853,7 @@ C silently if base and top surfaces have been identified.
           ibase=nint(CENLOC(id,IN,1))
           itop=nint(CENLOC(id,IN,2))
           if(ibase.eq.0.and.itop.eq.0)then
-            CALL EASKOK('Base and top surfaces zone not yet defined!',
+            CALL EASKOK('Base and top surfaces zone not yet defined.',
      &        'Exit?',OK,nbhelp)
             if(ok)then
               goto 19
@@ -2877,7 +2877,7 @@ C silently if base and top surfaces have been identified.
           if(IS.ne.0)then
             CENLOC(id,IN,1)=real(IS)
           else
-            call edisp(iuout,'No base surface selected!')
+            call edisp(iuout,'No base surface selected.')
             goto 43
           endif
 
@@ -2889,7 +2889,7 @@ C silently if base and top surfaces have been identified.
           if(IS.ne.0)then
             CENLOC(id,IN,2)=real(IS)
           else
-            call edisp(iuout,'No upper surface selected!')
+            call edisp(iuout,'No upper surface selected.')
             goto 44
           endif
 

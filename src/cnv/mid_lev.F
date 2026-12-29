@@ -263,7 +263,7 @@ C Knowing zones, create other zone files.
             do 44 k2=1,ncomp
               if(icfgv.lt.3)then
                 call usrmsg('Configuration file is an old format. ',
-     &            'skipping read... ','W')
+     &            'Skipping read... ','W')
                 stop 'ecnv aborted.'
               elseif(icfgv.ge.3)then
                 WRITE(ioout,'(A,I3,A,A)',IOSTAT=IOS,ERR=2)
@@ -320,7 +320,7 @@ C Take in 2D lines, if extruded then make into surfaces.
             elseif (gcode.eq.0.and.instring(1:3).eq.'ARC') then
               call genarc(itrc)
             elseif (gcode.eq.0.and.instring(1:5).eq.'POINT') then
-              if(itrc.gt.1)call edisp(iuout, ' skipping POINT ')
+              if(itrc.gt.1)call edisp(iuout, ' Skipping POINT ')
             elseif (instring(1:5).eq.'TRACE') then        
               if(itrc.gt.1)call edisp(iuout, ' skipping TRACE ')
             elseif (instring(1:5).eq.'SOLID') then        
@@ -967,11 +967,11 @@ C Make sure to rewind the file.
       ichartblk=0  ! reset array
       goto 22
 
- 600  call edisp(iuout,'error reading block file... ')
+ 600  call edisp(iuout,'Error reading block file... ')
       ier=1
       goto 22
 
- 999  call edisp(iuout,'error rewinding file ')
+ 999  call edisp(iuout,'Error rewinding file ')
       ier=1
       goto 22
       end
@@ -1386,7 +1386,7 @@ C This is a closed poly so copy first point to last.
 
 C This is a mesh surface.
           numd = numtod
-          call edisp(iuout,' skipping MESH ')
+          call edisp(iuout,' Skipping MESH ')
         elseif (close) then
 
 C << Polylines can probably be treated as surfaces >>

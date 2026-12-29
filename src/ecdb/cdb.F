@@ -190,7 +190,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts
@@ -277,6 +277,10 @@ C name with the full path.
       endif
       CALL EASKF(L144,'Open this database? ',' ',
      &  ISTRW,DICONDBFL,' Database name ',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        GOTO 205
+      ENDIF
 
       if(L144(1:2).ne.'  ')THEN
         LCMDFL=L144
@@ -303,7 +307,7 @@ C Read the full database into memory.
           CDBOPEN=.FALSE.
           helptopic='component_db_location'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem reading file!','Retry?',OK,nbhelp)
+          CALL EASKOK('Problem reading file.','Retry?',OK,nbhelp)
           if(OK) THEN
             GOTO 100
           endif
@@ -317,7 +321,7 @@ C File doesn't exist.
         OK=.false.
         helptopic='component_db_missing'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('File not found!.','Retry?',OK,5)
+        CALL EASKOK('File not found.','Retry?',OK,5)
         IF(OK) GOTO 100
       ENDIF
 

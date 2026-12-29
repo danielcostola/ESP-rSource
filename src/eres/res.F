@@ -915,7 +915,7 @@ C Iforce = 1 forces display.
       if(noimg.eq.0)return
       if(imgtyp.eq.0)then
         call edisp(iuout,' ')
-        call edisp(iuout,'Image display application not found!')
+        call edisp(iuout,'Image display application not found.')
         call edisp(iuout,'(Define one via the .esprc file.)')
         return
       endif

@@ -96,20 +96,17 @@ long int *folder;
 #include <unistd.h>
 #endif 
  int ilen,i,ok;
- int iaccessu,iaccessg,iaccesso,ifolder;
- int ist_uid,ist_gid,u_uid,u_euid,g_uid,g_euid;
- char name2[140];  /* allow sufficient buffer size for long file names */
+ int ifolder;
+ char name2[512];  /* allow sufficient buffer size for long file names */
  struct stat st;
 
 /* Work with copy of file name. */
   f_to_c_l(fname,&len,&ilen);
   if ( ilen > len ) ilen = len;  /* in case ilen is corrupt, set to len */
+  if ( ilen > 511 ) ilen = 511;
   strncpy(name2,fname,(unsigned int)ilen); name2[ilen] = '\0';
 /* debug fprintf(stderr,"file is %s %d %d \n",name2,ilen,len); */
   i = stat(name2, &st);
-  iaccessu = (st.st_mode&0200); /* returns 0 if u-w */
-  iaccessg = (st.st_mode&0020); /* returns 0 if g-w */
-  iaccesso = (st.st_mode&0002); /* returns 0 if o-w */
   ifolder = (st.st_mode&0x4000); /* returns nonzero if a folder */
   if (ifolder != 0) {
 /* fprintf(stderr,"stat says folder %s\n",name2); */ 
@@ -117,7 +114,6 @@ long int *folder;
   } else {
     *folder = 0;
   }
-  ist_uid = st.st_uid;  ist_gid = st.st_gid; /* the file or folders owner */
 
 #ifdef MINGW
   if (i != 0) {
@@ -125,16 +121,9 @@ long int *folder;
      *folder = 1;  /* name is probably a folder */
      ok=0; *laccess = ok; return; /* anyone can write anyway, set and return */
   }
-#else	/* something other than windows */   
-  u_uid = (long) getuid();  u_euid = (long) geteuid(); /* the user id and effective user id */
-  g_uid = (long) getgid();  g_euid = (long) getegid(); /* the group id and effective group id */
+#endif
 
-/*   fprintf(stderr,"access u g o data %d %d %d\n",iaccessu,iaccessg,iaccesso); */
-/*   fprintf(stderr,"id data %d %d %d %d %d %d \n",ist_uid,ist_gid,u_uid,u_euid,g_uid,g_euid); */
-/*   fprintf(stderr,"access data %d %d \n",st.st_mode,i);  */
-#endif    
-
-/* logic test for permissions */
+/* can this user (any of the user's groups, root) write to it? */
   ok = 1;   /* first assume that we can't write to it */
   if (i != 0) {
     fprintf(stderr,"unable to get stats on %s\n",name2);
@@ -145,24 +134,12 @@ long int *folder;
   } else {
     *lerr = 0;
   }
-  if ((iaccessu == 0) && (iaccessg == 0) && (iaccesso == 0)) {
-/* fprintf(stderr,"no one can write to it %d %d %d\n",iaccessu,iaccessg,iaccesso ); */
-    ok=1; *laccess = ok; return; /* no one can write to it */
-  }
-  if (iaccesso != 0 ) {
-/* fprintf(stderr,"any one can write to it %d\n",iaccesso ); */
-    ok=0; *laccess = ok; return; /* anyone can write anyway */
-  }
-  if ((ist_uid == u_uid) && iaccessu != 0 ) {
-/* fprintf(stderr,"user can write to it %d\n",iaccessu); */
-    ok=0; *laccess = ok;  return; /* ok same user and owner and can write */
-  }
-  if ((ist_uid != u_uid) && (ist_gid ==g_uid) && iaccessg != 0 ) {
-/* fprintf(stderr,"group can write to it %d\n",iaccessg); */
-    ok=0;  *laccess = ok;  return; /* ok same group and can write */
-  }
-  *laccess = ok;  /* fell through logic so return */
-/* fprintf(stderr,"fell through access logic %d\n",iaccessg); */
+#ifndef MINGW
+  ok = (access(name2,W_OK) == 0) ? 0 : 1;
+#else
+  ok = (st.st_mode&0200) ? 0 : 1;
+#endif
+  *laccess = ok;
   return;
 }
 
@@ -897,6 +874,31 @@ static void crash_handler(int sig)
   raise(sig);
 }
 
+/* An error that does not end the program: write the local report and say where it is. */
+void esp_error_report(const char *what)
+{
+  char path[700], buf[64];
+  int fd;
+  time_t now = time(NULL);
+  struct tm tmv;
+  fprintf(stderr, "\nESP-r continues after an error (%s).\n", what);
+  if (crash_dir[0] == '\0' || crash_mode == 2) return;
+  gmtime_r(&now, &tmv);
+  strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", &tmv);
+  snprintf(path, sizeof(path), "%s/error-%s-%d.txt", crash_dir, buf, (int) getpid());
+  fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+  if (fd < 0) return;
+  crash_put(fd, "ESP-r error report (local copy)\nerror: "); crash_put(fd, what);
+  crash_put(fd, "\ncommand: "); crash_put(fd, crash_cmd);
+  crash_put(fd, "\nsystem: "); crash_put(fd, crash_sys);
+#if defined(__GLIBC__)
+  crash_put(fd, "\nbacktrace:\n");
+  { void *bt[64]; backtrace_symbols_fd(bt, backtrace(bt, 64), fd); }
+#endif
+  close(fd);
+  fprintf(stderr, "A report was written to %s\nPlease send it to the ESP-r developers.\n", path);
+}
+
 void esp_crash_init_(void)
 {
   static int done = 0;
@@ -949,12 +951,13 @@ void esp_crash_init_(void)
 }
 #else
 void esp_crash_init_(void) { }
+void esp_error_report(const char *what) { fprintf(stderr, "%s\n", what); }
 #endif
 
 /* Expected file type for the next file browser (e.g. ".cfg"), used when the
    current or default file name has no extension. Set with
    call setbrowseext('.cfg') before a file prompt, clear with
-   call setbrowseext(' ') after it. */
+   call setbrowseext(' ') after it. '/' browses for a folder. */
 char esp_browse_hint[16] = "";
 void setbrowseext_(char *ext, int lext)
 {

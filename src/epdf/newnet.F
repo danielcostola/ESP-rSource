@@ -127,7 +127,7 @@ C If file exists then enter edit mode.
       if(MODE.eq.'G'.and.iedit.eq.1) then 
         helptopic='plant_graphic_edit'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        call easkok('Editing disabled in graphical mode!',
+        call easkok('Editing disabled in graphical mode.',
      &    'Switch to menu mode?',OK,nbhelp)
         if(.not.ok) return                
         MODE='-'
@@ -250,7 +250,7 @@ C Change plant network file.
 
         inquire(file=LPNF,exist=xst)
         if(.not.xst) then
-          CALL USRMSG('Cannot find file!',' ','W')
+          CALL USRMSG('Cannot find file.',' ','W')
           GOTO 10
         else
           iedit=1
@@ -337,7 +337,7 @@ C Flow network file is 3D.
 
           IF(IER.NE.0)THEN
             CALL EDISP(IUOUT,' ')
-            CALL EDISP(IUOUT,'Problem reading fluid flow file!')
+            CALL EDISP(IUOUT,'Problem reading fluid flow file.')
             CALL EDISP(IUOUT,'Check that one is defined')
             GOTO 10
           ENDIF
@@ -371,7 +371,7 @@ C List the fluid flow connections.
             ELSE
               helptopic='plant_net_no_con'
               call gethelptext(helpinsub,helptopic,nbhelp)
-              CALL EASKOK('No connection selected!',
+              CALL EASKOK('No connection selected.',
      &                    'Retry?',OK,nbhelp)
               IF(OK) THEN
                 GOTO 206
@@ -416,7 +416,7 @@ C Link plant to building.
             CLOSE(ICTLF)
           ELSE
             CALL EDISP(IUOUT,' ')
-            CALL EDISP(IUOUT,'Control file not updated! Check that one') 
+            CALL EDISP(IUOUT,'Control file not updated. Check that one') 
             CALL EDISP(IUOUT,'is referenced in the configuration file.') 
           ENDIF
         ENDIF
@@ -984,7 +984,7 @@ C containment specified.
             else
               if (ipcc(ichk).eq.ipcct) then
                 call edisp(iuout,' ')
-                call edisp(iuout,'Containment already defined!')
+                call edisp(iuout,'Containment already defined.')
                 call usrmsg(' ','Select component:','-')
                 head='Component?'
                 CALL ASKPCMP(head,'-',IPCOMP,IER)
@@ -1324,7 +1324,7 @@ C Build menu.
         if(icon+1.le.nconns) then
           icon=icon+1 
         else
-          call edisp(iuout,'Last connection!')
+          call edisp(iuout,'Last connection.')
         endif
         goto 115
       elseif(ino.eq.k+3) then
@@ -1523,7 +1523,7 @@ C Top level menu displaying component categories.
      &     'Components list',IER,nbhelp)
 
         if(ival(1).eq.0)then
-          call edisp(iuout,'nothing selected...')
+          call edisp(iuout,'Nothing selected...')
           goto 2
         else
 
@@ -1667,7 +1667,7 @@ C If a long list, include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as 'M' then add an item at the end.
@@ -1735,7 +1735,7 @@ C to specify power consumption details.
               CALL EKPAGE(IPACT)
               GOTO 92
             else
-              call usrmsg(' ','Component list full!','W') 
+              call usrmsg(' ','Component list full.','W') 
               IS=0
               RETURN
             endif
@@ -1759,7 +1759,7 @@ C to specify power consumption details.
             CALL EKPAGE(IPACT)
             GOTO 92
           ELSE
-            CALL EDISP(IUOUT,'Copy function not available!')
+            CALL EDISP(IUOUT,'Copy function not available.')
           ENDIF 
           GOTO 92             
         ELSE
@@ -2004,7 +2004,7 @@ C Check composite name of surface with composite name in MLC common.
       imatch=0
       call matchmlcdesc(SMLCN(IZ,is),imatch)
       if(imatch.eq.0) then
-         call edisp(iuout,'Error: probably no MLC defined!')
+         call edisp(iuout,'Error: probably no MLC defined.')
          return
       endif
         
@@ -2247,7 +2247,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         VERT(M+1)='  ________________ '
       ELSE
-        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 Page: ',IPM,' :',MPM 
+        WRITE(VERT(M+1),'(A,I2,A,I2)')'0 page: ',IPM,' :',MPM 
       ENDIF
 
 C If MOD has been passed as a M then add an item at the end.
@@ -2306,7 +2306,7 @@ C Allow a component to be added, checked for uniqueness and returned.
                  CALL EKPAGE(IPACT)     
                  GOTO 3
               else
-                call usrmsg(' ','Connection list full!','W') 
+                call usrmsg(' ','Connection list full.','W') 
                 IS=0
                 GOTO 3
               endif
@@ -2321,7 +2321,7 @@ C Allow a component to be added, checked for uniqueness and returned.
                IPACT=CREATE
                CALL EKPAGE(IPACT)               
             ELSE
-               CALL EDISP(IUOUT,'Components copying not available!')
+               CALL EDISP(IUOUT,'Components copying not available.')
             ENDIF
             GOTO 3
         ELSE

@@ -871,7 +871,7 @@ C Read the header information.
         CALL EGETWI(OUTSTR,K,INTSPH,0,0,'-','NTSPH',IER)
         if(INTSPH.ne.NTSPH)then
           msgl2='that of the current file.'
-          call usrmsg('exchange file NTSPH is different from',msgl2,'W')
+          call usrmsg('Exchange file NTSPH is different from',msgl2,'W')
           ier=1
           return
         endif
@@ -964,7 +964,7 @@ C Now write the maximum for each column and then the last file record.
          if(foundit)then
            call edisp(iuout,'Updating data finished.')
          else
-           call edisp(iuout,'Warning: no data imported!.')
+           call edisp(iuout,'Warning: no data imported.')
          endif 
          return
       else
@@ -1163,7 +1163,7 @@ C Pass back the relevant data to the bems system.
 C Scan through the file 
   25    CALL STRIPC(IRFIL,OUTSTR,99,ND,0,'bems res strip',IER)
         IF(IER.EQ.2) THEN
-          CALL EDISP(IUOUT,'End of file - No control solution!') 
+          CALL EDISP(IUOUT,'End of file - No control solution.') 
           RETURN
         ELSEIF(IER.EQ.1) THEN
           CALL EDISP(IUOUT,'Error opening results file ...abort') 
@@ -1238,14 +1238,14 @@ C Check for global success in controlling all zones.
 
       ELSE
 
-        CALL EDISP(IUOUT,'Scanres: error, not a known mode')
+        CALL EDISP(IUOUT,'SCANRES: error, not a known mode')
         STOP
 
       ENDIF
 
       RETURN
 
-1     call edisp(iuout,'Error opening BEMS file!.')
+1     call edisp(iuout,'Error opening BEMS file.')
       STOP
       END
 
@@ -1508,7 +1508,7 @@ C Day three - one period required (free float)
 C Update the zone-control links 
   10    CONTINUE
       ELSE
-        CALL EDISP(IUOUT,'CTLUPDATE ERROR - unknown mode type!')
+        CALL EDISP(IUOUT,'CTLUPDATE ERROR - unknown mode type.')
         STOP
       ENDIF
 

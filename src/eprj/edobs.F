@@ -113,10 +113,10 @@ C a name and or whether it should be ignored.
           CALL ECROBS(ITRC,ITRU,IUF,ICOMP,silent,IER)
           if(IOBS(ICOMP).eq.0)then
             modcfg=.true.
-            call usrmsg('updating model to remove obstructions...',
+            call usrmsg('Updating model to remove obstructions...',
      &        ' ','-')
             CALL EMKCFG('s',IER)
-            call usrmsg('updating model to remove obstructions...done.',
+            call usrmsg('Updating model to remove obstructions...done.',
      &        ' ','-')
             return
           endif
@@ -181,7 +181,7 @@ C Present a list of the existing blocks and options. If we reached
 C this point with zero gridding then assign a default value.
       if(NOX(icomp).eq.0) NOX(icomp)=20
       if(NOZ(icomp).eq.0) NOZ(icomp)=20
-      WRITE(VERT(1),'(A,2I4)')  'a Surface X&Z grid:',NOX(icomp),
+      WRITE(VERT(1),'(A,2I4)')  'a surface X&Z grid:',NOX(icomp),
      &  NOZ(icomp)
       WRITE(VERT(2),'(A,I3)')   '  No. obstr blocks:',nbobs(icomp)
       VERT(3)    =              '  __________________________  '
@@ -195,7 +195,7 @@ C If a long list include page facility text.
         VERT(M+1)='  __________________________  '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='* add/delete/copy obstruction '
       VERT(M+3)  ='~ rotate/transfrm obstructions'
@@ -522,7 +522,7 @@ C To delete the last obstruction, dereference the file and exit.
             endif
             call redraw(IER)
           ELSE
-            CALL USRMSG(' ',' Too many obstructions defined!','W')
+            CALL USRMSG(' ',' Too many obstructions defined.','W')
             GOTO 92
           ENDIF
 
@@ -2244,7 +2244,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ____________________________  '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='* add/delete/copy             '
       if(focusobj)then
@@ -2747,7 +2747,7 @@ C deleted at one time.
               call geowrite2(IUF,LGEOM(ICOMP),ICOMP,iuout,3,IER)
               CALL redraw(IER)
             ELSE
-              CALL USRMSG(' ',' Too many visuals defined!','W')
+              CALL USRMSG(' ',' Too many visuals defined.','W')
               GOTO 92
             ENDIF
 

@@ -226,12 +226,12 @@ C Set output channel
 
 C Error messages.
  1    if(IOS.eq.2)then
-        call usrmsg(' No permission to write roam file!',
-     &            ' returning to menu...','W')
+        call usrmsg(' No permission to write roam file.',
+     &            ' Returning to menu...','W')
         ier=1
       else
-        call usrmsg(' Roam file transfer error !',
-     &            ' returning to menu...','W')
+        call usrmsg(' Roam file transfer error.',
+     &            ' Returning to menu...','W')
         ier=1
       endif
       return

@@ -2003,6 +2003,10 @@ C Daylight factors output file.
  1221     CALL EASKF(ltmp,
      &      'Daylight factors results file name (modify slightly)?',
      &      ' ',72,'xx.df','df resfile name',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 1111
+          ENDIF
           if(ltmp.ne.'  '.and.ltmp.ne.df) then
             df = ltmp
           else
@@ -2585,6 +2589,10 @@ C Illuminance output file.
  1221     CALL EASKF(ltmp,
      &      'Illuminance results file name (modify slightly)?',
      &      ' ',72,'xx.lux','lux resfile name',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 1111
+          ENDIF
           if(ltmp.ne.'  '.and.ltmp.ne.df) then
             df = ltmp
           else
@@ -2746,7 +2754,7 @@ C Decrease value (last change had no effect) and increase ??.
 C Save RIF file and update options file.
       if (RECALC) then
         call edisp(iuout,'Recalculating with different resolution...')
-        call edisp(iuout,'feedback is displayed in xterm.')
+        call edisp(iuout,'Feedback is displayed in xterm.')
         IFC=3
         call MKRIF(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
         if(dowave)then

@@ -161,7 +161,7 @@ C        CALL MOMXMN(14)
         if(IHFLAG.GT.1)IHFLAG=0
         if(IHFLAG.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'standard display time = 10h30 set ')
+          call edisp(iuout,'Standard display time = 10h30 set ')
         elseif(IHFLAG.eq.1)then
           call edisp(iuout,' ')
           call edisp(iuout,'3rd party graphing time = day fraction set')

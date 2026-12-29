@@ -154,7 +154,7 @@ C Now proceed to read vertices on one or more lines.
             DO 12 KV=1,NGVER(I)
               CALL EGETWI(OUTSTR,K,IVAL,0,MGRT,'F','vertex',IERV)
               IF(IERV.NE.0) THEN
-                CALL EDISP(ITRU,' reading continuation line...')
+                CALL EDISP(ITRU,' Reading continuation line...')
                 CALL STRIPC(IUNIT,OUTSTR,0,ND,0,'vertex XYZ',IER)
                 IF(IER.NE.0)RETURN
                 K=0

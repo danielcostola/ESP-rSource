@@ -70,19 +70,19 @@ C General image option flags.
 
 C Display the menu.
    10 INO=-3
-      WRITE(ITEM(1),'(A,A)')'1 Zone : ',SZN
+      WRITE(ITEM(1),'(A,A)')'1 zone : ',SZN
       ITEM(2)='  ------------------------'
       ITEM(3)='2 user defined component  '
       ITEM(4)='3 imported component      '
       ITEM(5)='  ------------------------'
-      ITEM(6)='4 Save 3D conf. into file '
-      ITEM(7)='5 Read 3D conf. from file '
-      ITEM(8)='6 Delete 3D conf. file    '
+      ITEM(6)='4 save 3D conf. into file '
+      ITEM(7)='5 read 3D conf. from file '
+      ITEM(8)='6 delete 3D conf. file    '
       ITEM(9)='  ------------------------'
-      ITEM(10)='! Update model cfg. file'
+      ITEM(10)='! update model cfg. file'
       ITEM(11)='  ------------------------'
-      ITEM(12)='? Help                    '
-      ITEM(13)='- Exit                    '
+      ITEM(12)='? help                    '
+      ITEM(13)='- exit                    '
       MITEM=13
 
 C Help text for menu.
@@ -96,9 +96,9 @@ C Draw the appropriate graph.
 
 C Trap un-accepted options.
       IF(.NOT.ZONOK.AND.INO.GE.3.AND.INO.LE.4)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(.NOT.ZONOK.AND.INO.GE.6.AND.INO.LE.8)THEN
-        CALL USRMSG(' ','the zone should be defined first.','W')
+        CALL USRMSG(' ','The zone should be defined first.','W')
       ELSEIF(INO.EQ.1)THEN
 
 C Select the zone.
@@ -232,12 +232,12 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         ITEM(M+1)='  _____________________________'
       ELSE
-        WRITE(ITEM(M+1),'(A,I2,A,I2,A)')'0 Page ------- Part: ',IPM,
+        WRITE(ITEM(M+1),'(A,I2,A,I2,A)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM,' ---'
       ENDIF
       ITEM(M+2)  ='                             '
-      ITEM(M+3)  ='? Help                       '
-      ITEM(M+4)  ='- Exit                       '
+      ITEM(M+3)  ='? help                       '
+      ITEM(M+4)  ='- exit                       '
 
 C Help text for this menu.
       helptopic='grd_component_status'
@@ -303,7 +303,7 @@ C IMPCMP displays the menu for defining imported component.
       ITEM(5)='u update figure'
       ITEM(6)='  --------------------'
       ITEM(7)='? help                '
-      ITEM(8)='- Exit                '
+      ITEM(8)='- exit                '
       MITEM=8
 
 C Help text for menu.
@@ -378,7 +378,7 @@ C DFNGRD displays the grid data menu.
       ITEM(10)='u update figure   '
       ITEM(11)='! list mesh widths    '
       ITEM(12)='? help                '
-      ITEM(13)='- Exit                '
+      ITEM(13)='- exit                '
       MITEM=13
 
 C Hep text for this message.
@@ -690,7 +690,7 @@ C DVDMSH allows dividing mesh widths.
           NCHCK=NDim+2*NAdd
           IF(NCHCK.GT.MaxLvl)THEN
             CALL USRMSG('Maximum number of mesh widths exceeded.',
-     &                  'Command ignored !','W')
+     &                  'Command ignored.','W')
           ELSE
             NumDim=NumDim+NAdd
             DO 20 I=NumDim,ILvl+NDiv,-1
@@ -804,7 +804,7 @@ C Check if this width is referenced in the material or boundary geometries.
           CALL CHKREF(ILvl,IndDim,IER)
           IF(IER.EQ.-1)THEN
             CALL USRMSG('The selected width is referenced by',
-     &                 'a material geometry.     Command ignored!','W')
+     &                 'a material geometry.     Command ignored.','W')
           ELSE
             IDim=ILvl*2+1
             NumDim=NumDim-1
@@ -946,7 +946,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         ITEM(M+1)='  _________________________'
       ELSE
-        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 Page ------- Part: ',IPM,
+        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM
       ENDIF
       ITEM(M+2)  ='1 add material geometry'
@@ -954,8 +954,8 @@ C If a long list include page facility text.
       ITEM(M+4)  ='! list material geometries'
       ITEM(M+5)  ='  _________________________'
       ITEM(M+6)  ='u update figure           '
-      ITEM(M+7)  ='? Help                     '
-      ITEM(M+8)  ='- Exit                     '
+      ITEM(M+7)  ='? help                     '
+      ITEM(M+8)  ='- exit                     '
 
 C Help text for the menu.
       helptopic='grd_mesh_mat_geom'
@@ -1206,7 +1206,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN
         ITEM(M+1)='  ______________________________'
       ELSE
-        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 Page ------- Part: ',IPM,
+        WRITE(ITEM(M+1),'(A,I2,A,I2)')'0 page ------- Part: ',IPM,
      &                                  ' of ',MPM
       ENDIF
       ITEM(M+2)  ='1 add boundary box'
@@ -1214,8 +1214,8 @@ C If a long list include page facility text.
       ITEM(M+4)  ='! list boundary boxes'
       ITEM(M+5)  ='  ______________________________'
       ITEM(M+6)  ='u update figure           '
-      ITEM(M+7)  ='? Help                     '
-      ITEM(M+8)  ='- Exit                     '
+      ITEM(M+7)  ='? help                     '
+      ITEM(M+8)  ='- exit                     '
 
 C Help text for this menu.
       helptopic='grd_boundary_surf'
@@ -1539,27 +1539,27 @@ C Draw the cross section based on the required view dimension and level.
       IF(IsEven(LView))THEN
         IF(IView.EQ.1)THEN
           IF(LView.LT.4.OR.LView.GT.(NRow-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTR(LView)
         ELSEIF(IView.EQ.2)THEN
           IF(LView.LT.4.OR.LView.GT.(NCol-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTC(LView)
         ELSEIF(IView.EQ.3)THEN
           IF(LView.LT.4.OR.LView.GT.(NLay-3))CALL USRMSG(' ',
-     &           'view level out of range (level=4 assumed).','W')
+     &           'View level out of range (level=4 assumed).','W')
           IF(ICalc.EQ.1)CALL INTSTM
           ICalc=0
           CALL FHDSTL(LView)
         ELSE
-          CALL USRMSG(' ','view axis should be (1,2, or 3).','W')
+          CALL USRMSG(' ','View axis should be (1,2, or 3).','W')
         ENDIF
       ELSE
-        CALL USRMSG(' ','view level should be even.','W')
+        CALL USRMSG(' ','View level should be even.','W')
       ENDIF
       RETURN
       END

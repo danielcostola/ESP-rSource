@@ -198,17 +198,17 @@ C SUPORT displays the multi-D gridding support facilities menu.
       FLTMP=BFLNDC(1:65)
       WRITE(AFLNDC,'(A,A)')FLTMP(1:lnblnk(FLTMP)),'_ASCII'
    10 INO=-3
-      ITEM(1)='1 Binary --> ASCII  ( control volumes )  '
+      ITEM(1)='1 binary --> ASCII  ( control volumes )  '
       ITEM(2)='2 ASCII  --> Binary ( control volumes )  '
-      ITEM(3)='3 Binary --> ASCII  ( connection file )  '
+      ITEM(3)='3 binary --> ASCII  ( connection file )  '
       ITEM(4)='4 ASCII  --> Binary ( connection file )  '
-      ITEM(5)='5 Binary --> ASCII  (nodes temperature)  '
+      ITEM(5)='5 binary --> ASCII  (nodes temperature)  '
       ITEM(6)='6 ASCII  --> Binary (nodes temperature)  '
-      ITEM(7)='7 Binary --> ASCII  (nodes coordinates)  '
+      ITEM(7)='7 binary --> ASCII  (nodes coordinates)  '
       ITEM(8)='8 ASCII  --> Binary (nodes coordinates)  '
       ITEM(9)='  ---------------------------------------'
       ITEM(10)='? help                                   '
-      ITEM(11)='- Exit                                   '
+      ITEM(11)='- exit                                   '
       MITEM=11
 
 C Help text for this menu.

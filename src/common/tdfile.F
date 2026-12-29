@@ -554,7 +554,7 @@ C end of the file if it ends with 'tdf' otherwise append '.a'.
       return
 
 C Binary file read errors.
- 102  CALL USRMSG(' could not read header record 1',msgl2,'W')
+ 102  CALL USRMSG(' Could not read header record 1',msgl2,'W')
       IER=1
       return
 
@@ -624,19 +624,19 @@ C Rescan the first record to get number of columns used.
      &    NUWPR
         ITDFLG=3
       elseif(HDR(1:12).eq.'TDF database')THEN
-        CALL EDISP(IUOUT,' File is an unsupported version of temporal!')
+        CALL EDISP(IUOUT,' File is an unsupported version of temporal.')
         IER=1
         RETURN
       elseif(HDR(1:9).eq.'ASCIITDF3')THEN
-        CALL EDISP(IUOUT,' File is an ASCII version of a temporal!')
+        CALL EDISP(IUOUT,' File is an ASCII version of a temporal.')
         IER=1
         RETURN
       elseif(HDR(1:9).eq.'ASCIITDF2')THEN
-        CALL EDISP(IUOUT,' File is an ASCII version of a temporal!')
+        CALL EDISP(IUOUT,' File is an ASCII version of a temporal.')
         IER=1
         RETURN
       else
-        CALL EDISP(IUOUT,' This is not a temporal file!')
+        CALL EDISP(IUOUT,' This is not a temporal file.')
         IER=1
         RETURN
       ENDIF
@@ -781,15 +781,15 @@ C Strip data from FSTR (80 char).
   99  RETURN
 
 C Binary file read errors.
- 102  CALL USRMSG(' could not read header record 1',msgl2,'W')
+ 102  CALL USRMSG(' Could not read header record 1',msgl2,'W')
       IER=1
       goto 99
  103  msgl2='  '
-      CALL USRMSG(' could not read item record ',msgl2,'W')
+      CALL USRMSG(' Could not read item record ',msgl2,'W')
       IER=1
       goto 99
  104  msgl2='  '
-      CALL USRMSG(' could not read data ranges record ',msgl2,'W')
+      CALL USRMSG(' Could not read data ranges record ',msgl2,'W')
       IER=1
       goto 99
       END
@@ -930,10 +930,10 @@ C Now write the maximum for each column and then the last file record.
   99  RETURN
 
 C Binary file read errors.
- 102  CALL USRMSG(' could not write TDF header record 1',msgl2,'W')
+ 102  CALL USRMSG(' Could not write TDF header record 1',msgl2,'W')
       IER=1
       goto 99
- 103  CALL USRMSG(' could not write TDF instance record ',msgl2,'W')
+ 103  CALL USRMSG(' Could not write TDF instance record ',msgl2,'W')
       IER=1
       goto 99
 
@@ -1195,7 +1195,7 @@ C Check header of file.
         if(act.eq.'i')then
           call edisp(iuout,
      &      'If it is supposed to be an ASCII temporal file look for')
-          call edisp(iuout,'ASCIITDF3 or ASCIITDF2 on the first line!')
+          call edisp(iuout,'ASCIITDF3 or ASCIITDF2 on the first line.')
           call edisp(iuout,
      &      'If it ia a binary temporal file it will be read now...')
         endif
@@ -1679,7 +1679,7 @@ C Write tabular data for the given timestep.
 
 C Tabular write errors.
  103  msgl2='  '
-      CALL USRMSG(' could not write tabular data ',msgl2,'W')
+      CALL USRMSG(' Could not write tabular data ',msgl2,'W')
       IER=1
       goto 99
 
@@ -1739,7 +1739,7 @@ C as many lines as are required.
 
 C TAB file write errors.
   2   msgl2='  '
-      CALL USRMSG(' could not write tabular data ',msgl2,'W')
+      CALL USRMSG(' Could not write tabular data ',msgl2,'W')
       IER=1
       goto 99
 

@@ -132,7 +132,7 @@ C Yes, do nothing.
 C No, issue warning message.
         write(cMsg,'(A,A,A)') ' File ',
      &    cMY_climate_db_name(1:lnblnk(cMY_climate_db_name)),
-     &    ' could not be read!'
+     &    ' could not be read.'
 
 C Set parse error flag.
         bCriticalErr = .true.
@@ -254,7 +254,7 @@ C Weaher file cannot be read.
                      
                 if ( .not. bAutoOK ) then
 
-                  call UsrMsg(cContext, 'Parsing error!', 'W' )
+                  call UsrMsg(cContext, 'Parsing error.', 'W' )
                
                 endif                           
               endif 
@@ -344,7 +344,7 @@ C Were errors encountered?
      &    ' Multi-year climate db was not parsed correctly.')
 
         if ( bAutoOK ) then
-          stop 'Fatal Error!'     
+          stop 'Fatal Error.'     
         endif
 
       else 
@@ -511,7 +511,7 @@ C Were errors encountered?
      &         // ' correctly.')
 
          if ( bAutoOK ) then
-            stop 'Fatal Error!'         
+            stop 'Fatal Error.'         
          endif
 
       else
@@ -637,7 +637,7 @@ C File name.
             cTemp = 'None'
          endif
 
-         cMenu(1) = 'a Multi-year climate db: ' // cTemp(1:44)
+         cMenu(1) = 'a multi-year climate db: ' // cTemp(1:44)
          iMenu_count = 1
 
 C File statistics.                 
@@ -733,14 +733,14 @@ C Page index and nuber of pages.
 C Page navigation.
             if ( iStartDisp .gt. 1 ) then
                cMenu ( iMenu_count + 3 ) =
-     &               '< Previous page                   '
+     &               '< previous page                   '
             else
                cMenu ( iMenu_count + 3 ) = ' '
             endif
 
             if (iStopDisp .lt. iMY_clm_file_count ) then
                cMenu ( iMenu_count + 4 ) =
-     &               '> Next page                       '
+     &               '> next page                       '
             else
                cMenu ( iMenu_count + 4 ) = ' '
             endif
@@ -1282,7 +1282,7 @@ C File does not exist; what action should be taken?
 
                write (cMsg,'(3A)') 'File (',
      &            cMY_climate_db_name(1:lnblnk(cMY_climate_db_name)),
-     &            ') could not be found!'
+     &            ') could not be found.'
 
                bOptOut = .true.
                if ( cAction(1:4) .eq. 'none' ) then

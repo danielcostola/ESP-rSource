@@ -541,7 +541,7 @@ C If no type has been selected then return to main SA menu.
       if (INO.eq.NITMS) then
         call edisp(iuout,' Returning to main menu. ')
         call edisp(iuout,
-     &            ' * No data saved from distribution specification! ')
+     &            ' * No data saved from distribution specification. ')
         IERR=101
         return
       elseif (INO.eq.NITMS-1) then
@@ -596,7 +596,7 @@ C IDTYPU = 5 : Convection coefficients
 C Check for errors.
       if (IER.eq.101) then 
         call EDISP(IUOUT,'  ')
-        call EDISP(IUOUT,' No data recorded for this entry! ')
+        call EDISP(IUOUT,' No data recorded for this entry. ')
         IERR=101
         NICNG=NICNG-1
         return
@@ -863,7 +863,7 @@ C The location array is partly filled.
 
 C Scan all connections for outside facing surfaces.
           write(LLOC(icurrent),'(a)') 'all_facade'
-          call edisp(iuout,'scanning for outside connections.')
+          call edisp(iuout,'Scanning for outside connections.')
           do icc = 1, NCON
             if(ICT(icc).eq.0)then
 
@@ -928,7 +928,7 @@ C If no zone selected then return to main SA menu.
             if (INPIC.eq.0) then
               call edisp(iuout,' Returning to main menu....')
               call edisp(iuout,
-     &          ' * No data saved from location specification! ')
+     &          ' * No data saved from location specification. ')
               IERR=101
               if(icurrent.eq.NILOC) NILOC=NILOC-1
               return
@@ -1012,7 +1012,7 @@ C If no zones have been selected then return to main SA menu.
             if (INPIC.eq.0) then
               call edisp(iuout,' Returning to main menu....')
               call edisp(iuout,
-     &          ' * No data saved from location specification! ')
+     &          ' * No data saved from location specification. ')
               IERR=101
               if(icurrent.eq.niloc) NILOC=NILOC-1
               return
@@ -1030,7 +1030,7 @@ C are applicable.
             IZONE=NZNOGU(icurrent,IZ)
 
             if(IZONE.GT.NCOMP.OR.IZONE.EQ.0)THEN
-              call USRMSG('  ','Zone number out of range!','W')
+              call USRMSG('  ','Zone number out of range.','W')
               IER=IER+1
               if (IER.ge.5) goto 999
               call edisp(iuout,' Please reselect zones ')
@@ -1056,7 +1056,7 @@ C If no surfaces have been selected then return to main SA menu.
             if (INPIC.eq.0) then
               call edisp(iuout,' Returning to main menu....')
               call edisp(iuout,
-     &          ' * No data saved from location specification!')
+     &          ' * No data saved from location specification.')
               IERR=101
               if(icurrent.eq.niloc) NILOC=NILOC-1
               return
@@ -1133,7 +1133,7 @@ C Provide id string name.
       return
 
  999  call EDISP(IUOUT,'  ')
-      call EDISP(IUOUT,' Error in location specification! ')
+      call EDISP(IUOUT,' Error in location specification. ')
       call EDISP(IUOUT,' Please try again. ')
       IERR=101
       if(icurrent.eq.niloc) NILOC=NILOC-1
@@ -1177,7 +1177,7 @@ C If no type has been selected then return to main SA menu.
       if (INPIC.eq.0) then
         call edisp(iuout,' Returning to main menu.... ')
         call edisp(iuout,
-     &    ' * No data saved from location specification! ')
+     &    ' * No data saved from location specification. ')
         IERR=101
         return
       endif
@@ -1191,7 +1191,7 @@ C If no type has been selected then return to main SA menu.
       if (INPIC.eq.0) then
         call edisp(iuout,' Returning to main menu.... ')
         call edisp(iuout,
-     &    ' * No data saved from location specification! ')
+     &    ' * No data saved from location specification. ')
         IERR=101
         return
       endif
@@ -1720,7 +1720,7 @@ C Switch focus to the calibration variant and jump to 43.
             endif
             goto 44
           else
-            call usrmsg('Unable to scan calibration cfg file!',
+            call usrmsg('Unable to scan calibration cfg file.',
      &        'Reverting to last cfg file.','W')
             write(LCFGF,'(a)') OLDLCFGF(1:lnblnk(OLDLCFGF))
             MODE='ALL '
@@ -1869,7 +1869,7 @@ C of the file calibro_done.
           call FINDFIL(the_file,XST)
           if(XST)then
             call edisp(iuout,' ')
-            call edisp(iuout,'Detected Calibrino finished!')
+            call edisp(iuout,'Detected Calibrino finished.')
             CALL EFOPSEQ(iunit,the_file,1,IER)
             call EFDELET(iunit,ISTAT)
             goto 43  ! now get user opinion as to what to do
@@ -2719,7 +2719,7 @@ C If operations then call VER_OPR.
         IUNIT=12
         call FINDFIL(LCTLF,XST)
         IF(.NOT.XST)THEN
-          CALL EDISP(IUOUT,'* Control file does not exist!')
+          CALL EDISP(IUOUT,'* Control file does not exist.')
           RETURN
         ENDIF
         CALL FNCNGR(LCTLF,APE,EXT,NNAME)
@@ -2923,7 +2923,7 @@ c header of the ASCII temporal file to get this information.
       else
         call usrmsg(
      &  'The simulation timestep does not match timestep of temporal',
-     &  'observations so calibration tasks probably will not work!',
+     &  'observations so calibration tasks probably will not work.',
      &  'W')
       endif
 
@@ -3163,7 +3163,7 @@ C and or forward slashes.
      &    longtfile(1:lnblnk(longtfile))
         call runit(doit,tmode)
       else
-        call edisp(iuout,'Results file not found!')
+        call edisp(iuout,'Results file not found.')
       endif
 
 C Count the number of lines in the bc.csv file for later comparison
@@ -3350,7 +3350,7 @@ C and or forward slashes.
           call runit(doit,tmode)
           call pausems(1000)
         else
-          call edisp(iuout,'Results file not found!')
+          call edisp(iuout,'Results file not found.')
         endif
 
 C Scan the file of predictions counting the number of lines.
@@ -3369,15 +3369,15 @@ C Check if number of lines are the same for observations and predictions.
         if(iobscount.eq.0.or.isimcount.eq.0.or.ibccount.eq.0)then
           call usrmsg(
      &      'Either boundary or observations or prediction csv file',
-     &      'has ZERO lines! Data recovery failed.','W')
+     &      'has ZERO lines. Data recovery failed.','W')
         elseif(iobscount.ne.isimcount)then
           call usrmsg(
      &      'Number of observation lines does not match predictions',
-     &      'number of lines. Check that timesteps MATCH!','W')
+     &      'number of lines. Check that timesteps MATCH.','W')
         elseif(iobscount.ne.ibccount)then
           call usrmsg(
      &      'Number of observation lines does not match boundary',
-     &      'conditions number of lines. Check that timesteps MATCH!',
+     &      'conditions number of lines. Check that timesteps MATCH.',
      &      'W')
         endif
 
@@ -4112,7 +4112,7 @@ C Local Calibro. ASK USER WHAT TO DO.
           call edisp(iuout,
      &      'Executing calibrino command. This could take some')
           call edisp(iuout,
-     &      'time! You will need to wait until all requested runs')
+     &      'time. You will need to wait until all requested runs')
           call edisp(iuout,
      &      'have completed.')
 
@@ -4143,7 +4143,7 @@ C Clear tfcmdlistz.
                 call edisp(iuout,
      &          'Executing calibrino command. This could take some')
                 call edisp(iuout,
-     &          'time! You will need to wait until all requested runs')
+     &          'time. You will need to wait until all requested runs')
                 call edisp(iuout,
      &          'have completed.')
                 call pausems(500)
@@ -4184,7 +4184,7 @@ C it 5-9 times.
           call edisp(iuout,
      &      'Executing server calibrino command. This could take')
           call edisp(iuout,
-     &      'some time! Command windows will appear. When a run is')
+     &      'some time. Command windows will appear. When a run is')
           call edisp(iuout,
      &      'you must [press any key to continue]. When all requested')
           call edisp(iuout,
@@ -4210,7 +4210,7 @@ C calibration tasks.
           call edisp(iuout,
      &      'Executing server calibrino command. This could take')
           call edisp(iuout,
-     &      'some time! Command windows will appear. When a run is')
+     &      'some time. Command windows will appear. When a run is')
           call edisp(iuout,
      &      'you must [press any key to continue]. When all requested')
           call edisp(iuout,
@@ -4970,7 +4970,7 @@ C Clear MLC and material lists of what has been processed.
           pastmat(loop)=0
         enddo
 
-        call edisp(iuout,'thermophysical property test...')
+        call edisp(iuout,'Thermophysical property test...')
 
 C Loop through zones and if associated then preview or edit.
         do IZ=1,NCOMP
@@ -4980,7 +4980,7 @@ C Loop through zones and if associated then preview or edit.
             call UMATAE01(iz,itis,rv,'e')
           endif
         enddo
-        call edisp(iuout,'thermophysical property test...done.')
+        call edisp(iuout,'Thermophysical property test...done.')
       elseif(IDTYPU(itis).eq.2) then  ! if MLC focus
         write(outs,'(3a,i2)')' Composite construction: ',
      &    MATNAM(itis,1)(1:lnblnk(MATNAM(itis,1))),
@@ -5008,7 +5008,7 @@ C Next step is to update each of the zone construction files (if editing).
      &      'Updating zone construction files...done.')
         endif
       elseif(IDTYPU(itis).eq.3) then  ! if weather focus
-        call edisp(iuout,'weather change not yet done.')
+        call edisp(iuout,'Weather change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.4) then  ! if operation focus
 
@@ -5023,13 +5023,13 @@ C with an uncertainty action (itact) and if so preview or edit.
         enddo
 
       elseif(IDTYPU(itis).eq.5) then  ! if hc coefficients
-        call edisp(iuout,'zone hc change not yet done.')
+        call edisp(iuout,'Zone hc change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.6) then  ! if optical
-        call edisp(iuout,'zone optical change not yet done.')
+        call edisp(iuout,'Zone optical change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.101) then  ! if geometry focus
-        call edisp(iuout,'zone surf area change not yet done.')
+        call edisp(iuout,'Zone surf area change not yet done.')
         continue
       elseif(IDTYPU(itis).eq.1001) then  ! if control focus
 
@@ -5734,7 +5734,7 @@ C Re-read the zone operation file.
             CALL EROPER(ITRC,ITRU,IUO,IZONE,IER)
             call edisp(iuout,'Scanning zone operation file...done.')
           ELSE
-            call usrmsg('Operation file not found.','returning','W')
+            call usrmsg('Operation file not found.','Returning','W')
             return
           ENDIF
 

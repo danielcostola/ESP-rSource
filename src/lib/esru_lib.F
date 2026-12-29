@@ -927,7 +927,8 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
         IF(OPND)CLOSE(IUN)
         ISTAT=0
       ELSE
-        CALL USRMSG(' ',' Unable to free error channel! ','W')
+
+C Nothing was opened, e.g. the keystroke file of a session without one.
         ISTAT=1
       ENDIF
       RETURN
@@ -936,16 +937,29 @@ C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
 c ******************** EFDELET ********************
 C Delete file IUN and return ISTAT for compatibility.
 C IUN (integer) is the file unit number
-C ISTAT (integer) is its status 0=OK, 1=if IUN was zero.
+C ISTAT (integer) is its status 0=OK, 1=if IUN was zero, 2=if the file
+C cannot be deleted (e.g. read only folder): the file is left as it was.
 
       SUBROUTINE EFDELET(IUN,ISTAT)
       LOGICAL OPND
+      character lfil*144
+      ISTAT=0
       IF(IUN.NE.0)THEN
         INQUIRE(IUN,OPENED=OPND)
-        IF(OPND)CLOSE(IUN,STATUS='DELETE')
-        ISTAT=0
+        IF(OPND)THEN
+          lfil=' '
+          INQUIRE(IUN,NAME=lfil)
+          CLOSE(IUN,STATUS='DELETE',IOSTAT=ios)
+          if(ios.ne.0)then
+            ISTAT=2
+            INQUIRE(IUN,OPENED=OPND)
+            if(OPND)close(IUN,iostat=ios)
+            CALL LUSRMSG('Cannot update (no write permission):',
+     &        lfil,'W')
+          endif
+        ENDIF
       ELSE
-        CALL USRMSG(' ',' Unable to delete error channel! ','W')
+        CALL USRMSG(' ',' Unable to delete error channel. ','W')
         ISTAT=1
       ENDIF
       RETURN
@@ -1188,7 +1202,7 @@ C Double-extended precision
           case default
 
 C Perhaps a better error message could go here?
-            STOP "bSPEqual: System is not IEEE 754 conformant."
+            STOP "BSPEQUAL: System is not IEEE 754 conformant."
 
         end select
 
@@ -1431,11 +1445,11 @@ C the equivalent of where-i-am-now.
 
    1  if(IOS.eq.2)then
         call edisp(iuout,
-     &  'fdroot: permission error composing path or file from string.')
+     &  'FDROOT: permission error composing path or file from string.')
         call edisp(iuout,fstring)
       else
         call edisp(iuout,
-     &    'fdroot: error composing path or file from string.')
+     &    'FDROOT: error composing path or file from string.')
         call edisp(iuout,fstring)
       endif
       return
@@ -1564,7 +1578,7 @@ C File should exist, print message if IEXIST=1 and not found.
 
 C File should not exist, error=-300 if found.
         IF(XST)THEN
-          CALL LUSRMSG(longtfile,'already exists (and should not)!',
+          CALL LUSRMSG(longtfile,'already exists (and should not).',
      &      'W')
           IER=-300
           RETURN
@@ -1597,6 +1611,10 @@ C overwritten with a file by the same name.
           CALL EASKOK(longtfile,'Overwrite file?',OK,NHELP)
           IF(OK)THEN
             CALL EFDELET(IUN,ISTAT)
+            if(ISTAT.ne.0)then
+              IER=ISTAT
+              return
+            endif
             OPEN(IUN,FILE=longtfile,ACCESS='SEQUENTIAL',
      &           STATUS='NEW',IOSTAT=ISTAT)
           ELSE
@@ -1708,7 +1726,7 @@ C File should exist, print message if IEXIST=1 and not found.
 C File should not exist, error=-300 if found.
         IF(XST)THEN
           CALL LUSRMSG(longtfile,
-     &      'already exists (and should not)!','W')
+     &      'already exists (and should not).','W')
           IER=-300
           RETURN
         ELSE
@@ -1872,9 +1890,9 @@ C and change all \ to /.
             endif
  10       continue
           write(outs,*)
-     &      'addpath: warning found windows path changing to unix.'
+     &      'ADDPATH: warning found windows path changing to unix.'
           call edisp(iuout,outs)
-          write(outs,*) 'addpath: ',sfile
+          write(outs,*) 'ADDPATH: ',sfile
           call edisp(iuout,outs)
         endif
       else
@@ -1902,11 +1920,11 @@ C Limit feedback text length to fit within outs text buffer.
           write (tfile,'(2a)') 'C:',sfile(5:LNS)
           sfile=tfile
           write(outs,*)
-     &      'addpath: warning found unix path changing to windows.'
+     &      'ADDPATH: warning found unix path changing to windows.'
           call edisp(iuout,outs)
           LNS=lnblnk(sfile)
           if(LNS.gt.112) LNS=112
-          write(outs,*) 'addpath: ',sfile(1:LNS)
+          write(outs,*) 'ADDPATH: ',sfile(1:LNS)
           call edisp(iuout,outs)
         endif
         
@@ -1921,10 +1939,10 @@ C Limit feedback text length to fit within outs text buffer.
       endif
       return
    1  if(IOS.eq.2)then
-        call lusrmsg('addpath: permission error writing file name',
+        call lusrmsg('ADDPATH: permission error writing file name',
      &    tfile,'W')
       else
-        call lusrmsg('addpath: error writing file name',tfile,'W')
+        call lusrmsg('ADDPATH: error writing file name',tfile,'W')
       endif
       return
       end
@@ -7749,7 +7767,7 @@ C Ensure that string buffer does not overflow.
 
 C Normal return value is zero, otherwise provide warning.
       if(i.ne.0)then
-        call edisp(iuout,'usrdir: problem recovering current folder')
+        call edisp(iuout,'USRDIR: problem recovering current folder')
       endif
       return
       end
@@ -7997,10 +8015,10 @@ C Unix date function. If date_str blank assign a timestamp.
 
 C If an error detected assign a timestamp.
    1  if(IOS.eq.2)then
-        call edisp(iuout,'dstamp: permission error getting time.')
+        call edisp(iuout,'DSTAMP: permission error getting time.')
         date_str='Mon Feb 11 16:42:00 2013'
       else
-        call edisp(iuout,'dstamp: error getting time, using fixed date')
+        call edisp(iuout,'DSTAMP: error getting time, using fixed date')
         date_str='Mon Feb 11 16:42:00 2013'
       endif
       return
@@ -8117,23 +8135,23 @@ C Compare the second of the minute.
 
  1002 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting hour.')
+     &    'COMPAREDATE: permission error extracting hour.')
       else
-        call edisp(iuout,'comparedate: error extracting hour.')
+        call edisp(iuout,'COMPAREDATE: error extracting hour.')
       endif
       return
  1003 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting minute.')
+     &    'COMPAREDATE: permission error extracting minute.')
       else
-        call edisp(iuout,'comparedate: error extracting minute.')
+        call edisp(iuout,'COMPAREDATE: error extracting minute.')
       endif
       return
  1004 if(IOS.eq.2)then
         call edisp(iuout,
-     &    'comparedate: permission error extracting second.')
+     &    'COMPAREDATE: permission error extracting second.')
       else
-        call edisp(iuout,'comparedate: error extracting second.')
+        call edisp(iuout,'COMPAREDATE: error extracting second.')
       endif
       return
       end
@@ -8180,7 +8198,7 @@ C                   maximum 8 characters
       character dq*1
       integer system
       logical unixok
-      integer i
+      integer i,ic  ! ic stops a crash if cmd is not found
 
       dq = char(34)  ! double quote
 
@@ -8195,130 +8213,37 @@ C Find if Unix or NT.
           call getenv('DISPLAY',disp)
           if(found_xterm.and.disp(1:1).ne.' ')then  ! xterm needs X
             write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
-            call execute_command_line (tmp, exitstat=i)
+            call execute_command_line (tmp, exitstat=i,cmdstat=ic)
           else                        ! use fallback
             if(cmd(LN:LN).eq.'&')then   ! share the terminal: run it now
-              call execute_command_line (cmd(1:LN-1), exitstat=i)
+              call execute_command_line (cmd(1:LN-1),
+     &          exitstat=i,cmdstat=ic)
             else
-              call execute_command_line (cmd, exitstat=i)
+              call execute_command_line (cmd, exitstat=i,cmdstat=ic)
             endif
           endif
         elseif(tmode(1:6).eq.'silent')then  ! diverts chatter to /dev/null
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,a)') cmd(1:LN),' > /dev/null'
 C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         elseif(tmode(1:1).eq.'-')then  ! just make the system call
 C          i = system(cmd)
-          call execute_command_line (cmd, exitstat=i)
+          call execute_command_line (cmd, exitstat=i,cmdstat=ic)
         else          
           LN2=max(1,lnblnk(cmd))       ! record command to a file
           write(tmp,'(6a)') cmd(1:LN2),' >',tmode(1:LN),'.out 2>',
      &      tmode(1:LN),'.err'
 C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         endif
         if(i.gt.0.and.i.le.126)then
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp(ieout,'requested task returned an error state.')
+          call edisp(ieout,'Requested task returned an error state.')
           call edisp248(ieout,tmp,100)
         elseif(i.eq.127)then
-          LN=max(1,lnblnk(cmd))
-          write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp248(ieout,tmp,100)
-        endif
-        return
-      else
-
-C Non-linux only uses tg if passed as 'bg'. It then
-C attempts to mimic starting a background task.
-        write (tmode,'(a)') tg(1:lnblnk(tg))
-        LN=lnblnk(cmd)
-        if (cmd(LN:LN).eq."&") then
-          write (tmp,'(4a)') dq,'start ',cmd(1:LN-1),dq
-C          write (cmd,'(a)') tmp(1:lnblnk(tmp))
-          call edisp248(iuout,tmp,90)
-        else
-          if(tmode.eq.'bg')then  ! background
-            write (tmp,'(7a)') dq,'start /B ',dq,dq,' ',
-     &        cmd(1:LN),dq
-C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
-          else
-            write (tmp,'(3a)') dq,cmd(1:LN),dq
-C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
-          endif
-          call edisp248(iuout,tmp,90)
-          call edisp(iuout,' ')
-          call forceflush()
-        endif
-
-C        i = system(cmd)
-        call execute_command_line (tmp, exitstat=i)
-        if(i.gt.0.and.i.le.126)then
-C         call edisp(iuout,' task terminated with an error condition')
-          LN=lnblnk(cmd)
-          write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp248(iuout,ltmp,90)
-        elseif(i.eq.127)then
-          call edisp(iuout,'task requested was unknown.')
-          LN=lnblnk(cmd)
-          write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-          call edisp248(iuout,ltmp,90)
-        endif
-
-C An older method of asking OS to do some work.
-C        call cissue(cmd,ifail)
-        return
-      endif
-      end
-
-C ******************** runitv ********************
-C Execute a command string, in text (runs in a new xterm) or graphics
-C mode with a status indicator which is returned to the calling code.
-C  Assumes that command string terminates in a '&' if the
-C user wishes to run in background mode. For minGW xterm is not used.
-C As runit is sometimes called with verbose command strings ensure
-C the local buffer (tmp & ltmp) can handle 1K characters.
-C WARNING - possible OS dependency:
-C runit invokes the command. system() is a C function which
-C works well on MSYS and Linux while execute_command_line is
-C a gfortran facility which works on MSYS2. If runit is not 
-C working then try switching bweteen these options.
-
-      subroutine runitv(cmd,tg,i)
-      common/OUTIN/IUOUT,IUIN,IEOUT
-      character*(*) cmd,tg
-      integer i
-      character tmp*1200,ltmp*1200,tmode*8,message*248
-      character dq*1
-      integer system
-      logical unixok
-
-      dq = char(34)  ! double quote
-
-C Find if Unix or NT.
-      call isunix(unixok)
-      if(unixok)then
-        LN=max(1,lnblnk(tg))
-        LN=min0(LN,4)
-        write (tmode,'(a)') tg(1:LN)
-        if(tmode(1:4).eq.'text')then
-          LN=max(1,lnblnk(cmd))
-          write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
-C          i = system(tmp)
-         call execute_command_line (tmp, exitstat=i)
-        else
-C          i = system(cmd)
-          call execute_command_line (cmd, exitstat=i)
-        endif
-        if(i.gt.0.and.i.le.126)then
-C          call edisp(iuout,' task terminated with an error condition')
-          LN=max(1,lnblnk(cmd))
-          write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
-C          call edisp248(iuout,tmp,100)
-        elseif(i.eq.127)then
-          call edisp(iuout,' task requested was unknown.')
+          call edisp(iuout,'Command not found (program not installed?)')
           LN=max(1,lnblnk(cmd))
           write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,tmp,100)
@@ -8349,14 +8274,109 @@ C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
         endif
 
 C        i = system(cmd)
-        call execute_command_line (tmp, exitstat=i)
+        call execute_command_line (tmp, exitstat=i,cmdstat=ic)
+        if(i.gt.0.and.i.le.126)then
+C         call edisp(iuout,' task terminated with an error condition')
+          LN=lnblnk(cmd)
+          write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
+          call edisp248(iuout,ltmp,90)
+        elseif(i.eq.127)then
+          call edisp(iuout,'Task requested was unknown.')
+          LN=lnblnk(cmd)
+          write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
+          call edisp248(iuout,ltmp,90)
+        endif
+
+C An older method of asking OS to do some work.
+C        call cissue(cmd,ifail)
+        return
+      endif
+      end
+
+C ******************** runitv ********************
+C Execute a command string, in text (runs in a new xterm) or graphics
+C mode with a status indicator which is returned to the calling code.
+C  Assumes that command string terminates in a '&' if the
+C user wishes to run in background mode. For minGW xterm is not used.
+C As runit is sometimes called with verbose command strings ensure
+C the local buffer (tmp & ltmp) can handle 1K characters.
+C WARNING - possible OS dependency:
+C runit invokes the command. system() is a C function which
+C works well on MSYS and Linux while execute_command_line is
+C a gfortran facility which works on MSYS2. If runit is not 
+C working then try switching bweteen these options.
+
+      subroutine runitv(cmd,tg,i)
+      common/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) cmd,tg
+      integer i,ic  ! ic stops a crash if cmd is not found
+      character tmp*1200,ltmp*1200,tmode*8,message*248
+      character dq*1
+      integer system
+      logical unixok
+
+      dq = char(34)  ! double quote
+
+C Find if Unix or NT.
+      call isunix(unixok)
+      if(unixok)then
+        LN=max(1,lnblnk(tg))
+        LN=min0(LN,4)
+        write (tmode,'(a)') tg(1:LN)
+        if(tmode(1:4).eq.'text')then
+          LN=max(1,lnblnk(cmd))
+          write(tmp,'(a,a)') 'xterm -e ',cmd(1:LN)
+C          i = system(tmp)
+         call execute_command_line (tmp, exitstat=i,cmdstat=ic)
+        else
+C          i = system(cmd)
+          call execute_command_line (cmd, exitstat=i,cmdstat=ic)
+        endif
+        if(i.gt.0.and.i.le.126)then
+C          call edisp(iuout,' task terminated with an error condition')
+          LN=max(1,lnblnk(cmd))
+          write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
+C          call edisp248(iuout,tmp,100)
+        elseif(i.eq.127)then
+          call edisp(iuout,' Task requested was unknown.')
+          LN=max(1,lnblnk(cmd))
+          write(tmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
+          call edisp248(iuout,tmp,100)
+        endif
+        return
+      else
+
+C Non-linux only uses tg if passed as 'bg'. It then
+C attempts to mimic starting a background task.
+        write (tmode,'(a)') tg(1:lnblnk(tg))
+        LN=lnblnk(cmd)
+        if (cmd(LN:LN).eq."&") then
+          write (tmp,'(4a)') dq,'start ',cmd(1:LN-1),dq
+C          write (cmd,'(a)') tmp(1:lnblnk(tmp))
+          call edisp248(iuout,tmp,90)
+        else
+          if(tmode.eq.'bg')then  ! background
+            write (tmp,'(7a)') dq,'start /B ',dq,dq,' ',
+     &        cmd(1:LN),dq
+C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
+          else
+            write (tmp,'(3a)') dq,cmd(1:LN),dq
+C            write (cmd,'(a)') tmp(1:lnblnk(tmp))
+          endif
+          call edisp248(iuout,tmp,90)
+          call edisp(iuout,' ')
+          call forceflush()
+        endif
+
+C        i = system(cmd)
+        call execute_command_line (tmp, exitstat=i,cmdstat=ic)
         if(i.gt.0.and.i.le.126)then
 C         call edisp(iuout,'task terminated with an error condition')
           LN=lnblnk(cmd)
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
         elseif(i.eq.127)then
-          call edisp(iuout,'task requested was unknown.')
+          call edisp(iuout,'Task requested was unknown.')
           LN=lnblnk(cmd)
           write(ltmp,'(a,i3,2a)') 'status ',i,' ',cmd(1:LN)
           call edisp248(iuout,ltmp,90)
@@ -8835,7 +8855,7 @@ C the display and input of periods - 0 = year day, 1 or 2 = day of month.
 
 C Check range.
       IF(IDO.GT.ID(IMO))THEN
-        call edisp(iuout,'Day past end of month!. Reenter.')
+        call edisp(iuout,'Day past end of month. Reenter.')
         goto 281
       ENDIF
       CALL EDAY(IDO,IMO,IJDAY)
@@ -8880,7 +8900,7 @@ C it directly.
           OPEN (IUNIT,FILE=LFIL(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('LISTAS: problem opening file!',LFIL,'W')
+          call usrmsg('LISTAS: problem opening file.',LFIL,'W')
           return
         endif
       else
@@ -8906,9 +8926,9 @@ C Read ASCII file.
 
 C End of file encountered, close the file and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','LISTAS: end of file problem!','-')
+        CALL USRMSG(' ','LISTAS: end of file problem.','-')
       else
-        CALL USRMSG(' ','LISTAS: end of file reached!','-')
+        CALL USRMSG(' ','LISTAS: end of file reached.','-')
       endif
       CALL ERPFREE(IUNIT,ISTAT)
       return

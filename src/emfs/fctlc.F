@@ -51,6 +51,10 @@ C flow network throughout the simulation.
       LTMP=LCTLF
    47 CALL EASKF(LTMP,' Zone/flow/plant control file: ',
      &   ' ',72,DFILE,'control file name',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        LTMP=' '  ! no control
+      ENDIF
       IF(LTMP(1:2).NE.'  ')THEN
         LCTLF=LTMP
       ELSE
@@ -67,7 +71,7 @@ C Read in the control file (close before returning from EZCTLR).
       IF(IER.NE.0)THEN
         helptopic='error_in_flow_control'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Problem in control file!','Retry?',
+        CALL EASKOK('Problem in control file.','Retry?',
      &       OK,nbhelp)
         IF(OK)THEN
           GOTO 47

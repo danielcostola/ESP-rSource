@@ -877,6 +877,10 @@ C Edit or browse for operations file name.
 
     8   CALL EASKF(LTMP,' ','Zone operations file name?',
      &        72,GFILE,'operations file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
         IF(LTMP(1:2).NE.'  ')THEN
           LPROJ(ICOMP)=LTMP
         ELSE
@@ -890,7 +894,7 @@ C and rewrite the system configuration file.
           IF(IER.LT.0)THEN
             helptopic='operations_save_error'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem saving data!',
+            CALL EASKOK('Problem saving data.',
      &                  'Retry?',OK,nbhelp)
             IF(OK)THEN
               GOTO 11
@@ -904,7 +908,7 @@ C and rewrite the system configuration file.
           CALL EMKCFG('s',IER)
         else
           call usrmsg('Cannot save problem while in browse',
-     &                'mode. You must first `own` the model!','W')
+     &                'mode. You must first `own` the model.','W')
           goto 20
         endif
         MODOPR=.false.
@@ -1276,7 +1280,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1326,7 +1330,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -1652,7 +1656,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1700,7 +1704,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -2292,7 +2296,7 @@ C Delete items in IVERT array. Sort IVERT first.
 
 C Copy periods.
         IX=1
-        CALL EDISP(IUOUT,'choose daytype to copy periods from')
+        CALL EDISP(IUOUT,'Choose daytype to copy periods from')
         CALL EPICKS(IX,KSTR,' ','choose daytype to copy periods from',
      &    12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
         IDTY=KSTR(1)
@@ -3349,10 +3353,6 @@ C Plot casual gains and set to fixed width menu font.
       if (MMOD.eq.8)then
 C        write(6,'(a,3i2)') 'EDCAS IFS,ITFS,IMFS',IFS,ITFS,IMFS
         lastmenufont=IMFS
-        if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=1
-        if(IMFS.eq.6) IMFS=2
-        if(IMFS.eq.7) IMFS=3
         lastbuttonfont=IFS
         lasttextfont=ITFS
         call userfonts(IFS,ITFS,IMFS)
@@ -3461,7 +3461,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ----------------------------- '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='@ edit casual gain labels:types'
       VERT(M+3)  ='+ add/delete/copy/import gains '
@@ -3486,7 +3486,7 @@ C Now display the menu.
       else
         write(title,'(2a)') 'Gains: ',zname(ICOMP)(1:lnzname(ICOMP))
       endif
-      CALL EMENU(title,VERT,MVERT,IVERT)
+      CALL EMENUT(title,VERT,MVERT,IVERT)
       if (IVERT.EQ.1)THEN
 
 C Import profile.
@@ -4073,7 +4073,7 @@ C << and small power can be entered in terms of W/m2.
       SUM = RAD + CON
       IF (SUM .LT. 0.98 .OR. SUM .GT. 1.02)then
         call easkok(
-     &    'Sum of radiant and convective fractions not close to 1.0!',
+     &    'Sum of radiant and convective fractions not close to 1.0.',
      &    'Accept?',OK,nbhelp)
        if(.NOT.ok)goto 100
       ENDIF

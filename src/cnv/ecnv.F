@@ -995,7 +995,7 @@ C Debug.
       lineno = lineno + 2
       return
 
- 500  call edisp(iuout, 'readgc ABNORMAL END OF INPUT FILE')
+ 500  call edisp(iuout, 'READGC: abnormal end of input file')
       stop 'ecnv aborted.'
 
  600  write(outs,'(a,I4)') 'readgc ERROR reading dxf file at line : ',
@@ -3821,7 +3821,7 @@ C Check existance of this file (should not overwrite an existing file).
         elseif(act(1:2).eq.'sw')then
           OK=.true.
         elseif(act(1:1).eq.'i')then
-          call easkok('An existing configuration has this name!',
+          call easkok('An existing configuration has this name.',
      &                'Overwrite?',OK,nbhelp)
         endif
         if(.not.OK)goto 289
@@ -4168,7 +4168,7 @@ C information.
       if(XST)then
         CALL LISTAS(IUNIT,lmodellog,IER)
         IF(IER.ne.0)THEN
-          CALL EASKOK('Problem detected with log file!',
+          CALL EASKOK('Problem detected with log file.',
      &                'Try again?',OK,nbhelp)
           IF(OK)GOTO 53
         ENDIF
@@ -4484,7 +4484,7 @@ C Scan was ok so set mldbok to true.
 
 C Could not find Constructions db at this time, report to user.
         write(outs248,'(3a)') 'Constructions db ',
-     &     LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &     LFMUL(1:lnblnk(LFMUL)),' not found.'
         call edisp248(iuout,outs248,100)
         call edisp(iuout,' ')
         MLDBOK=.FALSE.
@@ -4495,7 +4495,7 @@ C Open Ooptical Properties db and read into common.
       CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
       if(ier.ne.0)then
         call usrmsg('Optical Properties db not found or',
-     &              'there was a problem reading it!','W')
+     &              'there was a problem reading it.','W')
         OPTKOK=.FALSE.
       else
         OPTKOK=.TRUE.
@@ -4739,7 +4739,7 @@ C For day-of-year ijd find month and day of month and day of week.
   42      continue
           return
         else
-          call usrmsg('day types exist, not initialised.',' ','W')
+          call usrmsg('Day types exist, not initialised.',' ','W')
         endif
       endif
 

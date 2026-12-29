@@ -253,7 +253,7 @@ C de-referencing the file.
           else
 
 C If no files are present in the hvac folder, display a warning
-            call edisp(iuout,'No hvac file present in folder!')
+            call edisp(iuout,'No hvac file present in folder.')
             CALL HVAC_ZERO
             hvacfile='  '        ! Clear hvac file path
             def_hvacfile='  '    ! Clear temporary hvac file path
@@ -344,7 +344,7 @@ C for each system within the hvac file
             CLOSE(hvacunit)
             ihvacflag=1
             CALL EMKCFG('-',IER)
-            call USRMSG('File Saved!',' ','-')
+            call USRMSG('File Saved.',' ','-')
 
 C     If user chooses to edit a specific system, set the variable 'i' to 
 C     the system number to be edited and continue to the definition stage
@@ -1621,7 +1621,7 @@ C Set flow rate at rating conditions.
       end if
 
 C Set circulation fan mode.
-      CALL EASKMBOX(' ','circulation fan mode', 'No Fan Associated', 
+      CALL EASKMBOX(' ','Circulation fan mode', 'No Fan Associated', 
      &  'Auto Mode', 'Continuous Mode','Cancel',' ',' ',' ',' ',
      &  ifan_operation(i),nbhelp)
       if(ifan_operation(i).eq.4) then ! cancel selected

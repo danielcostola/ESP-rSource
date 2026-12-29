@@ -345,6 +345,10 @@ C Save coordinates.
         LTMP=FICOCP
  878    CALL EASKF(LTMP,' ','Facade coordinates file?',
      &      72,' ','facade coordinates file',IER,5)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         call usrmsg(' ',' ','-')
         IF(LTMP(1:2).NE.'  ')FICOCP=LTMP
         CALL EFOPSEQ(IUM,FICOCP,4,IER)
@@ -804,7 +808,7 @@ C Start with vertical surfaces
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first.' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -857,7 +861,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -901,7 +905,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domaine ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -922,7 +926,7 @@ C with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first.' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -933,7 +937,7 @@ C Check the slope of the roof in comparison with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the tilt of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first.' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -973,7 +977,7 @@ C Check whether point 3 is within distance limit to point 1
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1000,7 +1004,7 @@ C with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the orientation of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first.' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1011,7 +1015,7 @@ C Check the slope of the roof in comparison with the thermal surface.
           Write (msga,'(a,a)') 'Problem encountered with ',
      &          'the tilt of the zone surface from which' 
           Write (msgb,'(a,I2,a)') 'coordinate set ',nuco,
-     &          ' is derived. Please resolve this first!' 
+     &          ' is derived. Please resolve this first.' 
           CALL USRMSG(msga,msgb,'W')
           return
         endif
@@ -1058,7 +1062,7 @@ C Check whether point 3 is within distance limit to point 1.
           Write (msga,'(a,a,I3)') 'Problem encountered with ',
      &          'the distance of coordinate definition number',JC
           Write (msgb,'(a,a,f4.2,a)') 'from the CPCALC domain ',
-     &          '(Distance more than ',ditol,'m!).'
+     &          '(Distance more than ',ditol,'m).'
           CALL USRMSG(msga,msgb,'W')
           return
         endif      
@@ -1087,7 +1091,7 @@ C Create input file for CPCALC, if error return.
       nofi=1
       CALL EFOPSEQ(IUM,'ENVBUILD',3,IER)
       IF(IER.NE.0) THEN
-        CALL USRMSG('problems creating CpCalc input file',' ','W')
+        CALL USRMSG('Problems creating CpCalc input file',' ','W')
         IER=1
         RETURN
       ENDIF
@@ -1154,6 +1158,10 @@ C Read in pc from file c2e.cpdb rather than the standard pressure db.
           endif
           CALL EASKF(lltmp,' ','Pressure coefficients file?',
      &      ISTRW,DAPRES,'pressure coef database',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            RETURN
+          ENDIF
 
 C Write data to new file. 
 C 777      LAPRES=' '
@@ -1209,7 +1217,7 @@ C current pressure coefficients data held in common block.
 C Check the number of pressure coefficients and give a warning 
 C message if the number is too big.
       IF(NPRE.GT.MPRD)THEN
-        CALL LUSRMSG(' too many items to put in ',FINA,'W')
+        CALL LUSRMSG(' Too many items to put in ',FINA,'W')
         IER=1
         RETURN
       ENDIF
@@ -1218,7 +1226,7 @@ C Open file, if error return.
       IUM=IFIL+1
       CALL EFOPSEQ(IUM,FINA,4,IER)
       IF(IER.NE.0) then
-        CALL USRMSG('Error writing to pressure coefficients database!',
+        CALL USRMSG('Error writing to pressure coefficients database.',
      &              ' ','W')
         IER=1
         RETURN
@@ -1260,8 +1268,9 @@ C Display a pressure coefficient database and allow changes.
       character DEPRE*40,KEY*1,outwin*72,COMPS*40
       character*72 ITEMS(14)
       character LAPROB*72
-      character lworking*144,fs*1
+      character lworking*144,lltmp*144,fs*1
       LOGICAL OK,moddb
+      logical ronly   ! true if the file cannot be written
       integer lndbp   ! for length of standard database path
       integer lnwkg   ! for length of working file name
       integer iw      ! for radio button
@@ -1279,6 +1288,7 @@ C Set folder separator (fs) to \ or / as required.
       endif
 
       moddb =.false.
+      call dbaccess(ipathapres,LAPRES,ronly)
 
 C Create a menu showing the available database items.  Allow user to
 C select one and then list details of this set based on info
@@ -1323,6 +1333,10 @@ C Adapt save dialog if a common data file.
       else
         PCITM(M+4)='> save to common file    '
       endif
+      if(ronly)then
+        PCITM(M+2)='  add/delete/copy: read only  '
+        PCITM(M+4)='  save: read only        '
+      endif
       PCITM(M+5)='? help                   '
       PCITM(M+6)='- exit menu'
       IVERT=-1
@@ -1337,6 +1351,13 @@ C Now display the menu.
       else
         CALL EMENU('Pressure coeff.',PCITM,NITMS,IVERT)
       endif
+      if(ronly)then
+        if(IVERT.EQ.NITMS-2.or.IVERT.EQ.NITMS-4)goto 3  ! not saved
+        if(IVERT.EQ.NITMS.and.moddb)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+        endif
+      endif
       IF(IVERT.EQ.NITMS)THEN
 
 C Check for changes/ask user to save.
@@ -1344,10 +1365,13 @@ C Check for changes/ask user to save.
           CALL EASKOK(' ',
      &      'Save changes to the pressure coefficients database?',
      &      OK,nbhelp)
+          if(OK)call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
           if(OK)then
-
-C << ipathapres >>
-            CALL EMKAPCDB(LAPRES,IER)
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
             moddb =.false.     
           endif      
         endif
@@ -1359,9 +1383,16 @@ C The block with the help messages.
       ELSEIF(IVERT.EQ.(NITMS-2)) THEN
 
 C Update pressure coefficient database. 
-C << ipathapres >>
-        CALL EMKAPCDB(LAPRES,IER)
-        moddb =.false. 
+        OK=.true.
+        call dbsavewhere('.pressuredb',ipathapres,LAPRES,OK)
+        if(OK)then
+            lltmp=LAPRES
+            if(ipathapres.eq.2)write(lltmp,'(3a)')
+     &        standarddbpath(1:lnblnk(standarddbpath)),fs,
+     &        LAPRES(1:lnblnk(LAPRES))
+            CALL EMKAPCDB(lltmp,IER)
+          moddb =.false.
+        endif
       ELSEIF(IVERT.EQ.(NITMS-3))THEN
 
 C List pressure coefficients. 
@@ -1657,7 +1688,7 @@ C prepended.
 
 C If problem return.
       IF(IER.NE.0) THEN
-        CALL USRMSG('problems reading press coef db',' ','W')
+        CALL USRMSG('Problems reading press coef db',' ','W')
         IER=1
         RETURN
       ENDIF

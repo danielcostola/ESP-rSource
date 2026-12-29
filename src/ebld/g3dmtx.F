@@ -532,7 +532,7 @@ C Present term.
       RETURN
       
     5 call edisp(iuout,
-     & 'error reading ND1 VOLM DNHC IS  or IL in control volumes file')
+     & 'Error reading ND1 VOLM DNHC IS  or IL in control volumes file')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait
@@ -579,7 +579,7 @@ C Present term.
       GOTO 10
 
     5 call edisp(iuout,
-     &  'error reading nd1 volm or dnhc in the control volumes file')
+     &  'Error reading nd1 volm or dnhc in the control volumes file')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call epwait

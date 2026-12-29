@@ -53,33 +53,33 @@ C Get date strings.
       WRITE(SETUPM(1),'(A,A44)')  '  ',PERST3
 
       IF(IFDAY.EQ.0)THEN
-        SETUPM(2)='a Display format for date>> DOY  10             '
+        SETUPM(2)='a display format for date>> DOY  10             '
       ELSEIF(IFDAY.EQ.1)THEN
-        SETUPM(2)='a Display format for date>> 10 Jan              '
+        SETUPM(2)='a display format for date>> 10 Jan              '
       ELSEIF(IFDAY.EQ.2)THEN
-        SETUPM(2)='a Display format for date>> Fri 10 Jan          '
+        SETUPM(2)='a display format for date>> Fri 10 Jan          '
       ELSEIF(IFDAY.EQ.3)THEN
-        SETUPM(2)='a Display format for date>> 10/01/21            '
+        SETUPM(2)='a display format for date>> 10/01/21            '
       ENDIF
 
 C Display of time of day.
       IF(IFTIME.EQ.0)THEN
-        SETUPM(3)='b Display format for time>> 10h30               '
+        SETUPM(3)='b display format for time>> 10h30               '
       ELSEIF(IFTIME.EQ.1)THEN
-        SETUPM(3)='b Display format for time>> 10.50               '
+        SETUPM(3)='b display format for time>> 10.50               '
       ELSEIF(IFTIME.EQ.2)THEN
-        SETUPM(3)='b Display format for time>> 0.4166 (day frac)   '
+        SETUPM(3)='b display format for time>> 0.4166 (day frac)   '
       ELSEIF(IFTIME.EQ.3)THEN
-        SETUPM(3)='b Display format for time>> 10:30               '
+        SETUPM(3)='b display format for time>> 10:30               '
       ENDIF
       SETUPM(4)=' ______________________________________           '
       SETUPM(5)='              '
 
 C Menu-pick (performance information requested) data.
       if(pifltog(1:3).eq.'OFF')then
-        WRITE(SETUPM(6),'(A)')  'd Recording-of-picks OFF '
+        WRITE(SETUPM(6),'(A)')  'd recording-of-picks OFF '
       else
-        WRITE(SETUPM(6),'(A)')  'd Recording-of-picks ON '
+        WRITE(SETUPM(6),'(A)')  'd recording-of-picks ON '
       endif
       SETUPM(7)=  ' ______________________________________         '
 

@@ -78,7 +78,7 @@ C << common block data that was set prior to the cancel instruction.
 C If browsing then user cannot create a new zone.
       if(browse)then
         call usrmsg('Cannot update model while in browse',
-     &    'mode, you must `own` the model!','W')
+     &    'mode, you must `own` the model.','W')
         return
       endif
  
@@ -426,7 +426,7 @@ C Save this to file before passing into the geometry editing facility.
 
         helptopic='zone_initial_write'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK('Problem creating geometry file!','Retry?',
+        CALL EASKOK('Problem creating geometry file.','Retry?',
      &              OK,nbhelp)
         IF(OK)GOTO 42
       ENDIF
@@ -579,7 +579,7 @@ C Existing ESP-r geometry file.
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
-          CALL EASKOK('Geometry file not found!','Retry?',
+          CALL EASKOK('Geometry file not found.','Retry?',
      &         OK,nbhelp)
           if(OK)then
             GOTO 293 ! as for choice again
@@ -792,13 +792,18 @@ C                write(6,*) ltmp
           WRITE(OUTSTR,'(a,i3,3a)')' For zone ',IC,' ',
      &      zname(IC)(1:lnzname(IC)),' the operations are defined in:'
  295      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'opr file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            LTMP='UNKNOWN'  ! as if there was no existing file
+            GOTO 296
+          ENDIF
           IF(LTMP(1:2).EQ.'  ')GOTO 295
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
-            CALL EASKOK('Operations file not found!','Retry?',OK,nbhelp)
+            CALL EASKOK('Operations file not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 295
           endif
-          LPROJ(IC)=LTMP
+ 296      LPROJ(IC)=LTMP
         else
           LPROJ(IC)='UNKNOWN'
         endif
@@ -848,14 +853,19 @@ C                write(6,*) ltmp
      &      zname(IC)(1:lnzname(IC)),
      &      ' the constructions are defined in:'
  297      CALL EASKF(LTMP,OUTSTR,' ',72,DFILE,'constr file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            LTMP=DFILE      ! as if there was no existing file
+            GOTO 298
+          ENDIF
           IF(LTMP(1:2).EQ.'  ')GOTO 297
           call FINDFIL(LTMP,XST)
           IF(.NOT.XST)THEN
-            CALL EASKOK('Constructions file not found!','Retry?',
+            CALL EASKOK('Constructions file not found.','Retry?',
      &        OK,nbhelp)
             IF(OK)GOTO 297
           endif
-          LTHRM(IC)=LTMP
+ 298      LTHRM(IC)=LTMP
         else
           LTHRM(IC)=DFILE
         endif
@@ -897,18 +907,22 @@ C Existing zip geom file.
         WRITE(OUTSTR,'(a,i3,a)')'For zone ',IC,
      &    ' the geometry is to be scanned from:'
  396    CALL EASKF(LTMP,' ',OUTSTR,72,DFILE,'zip file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 293
+        ENDIF
         IF(LTMP(1:2).EQ.'  ')GOTO 293
         call FINDFIL(LTMP,XST)
         IF(.NOT.XST)THEN
-          CALL EASKOK('Zip file not found!','Retry?',OK,nbhelp)
+          CALL EASKOK('Zip file not found.','Retry?',OK,nbhelp)
           IF(OK)GOTO 396
         ENDIF
 
 C Scan zip file and update control and connections.
         CALL EZIPIN(IFIL+1,ltmp,IC,1,ITRC,iuout,IER)
         IF(IER.NE.0)THEN
-          CALL EASKOK('Problem reading CAD file!',
-     &               'retry?',OK,nbhelp)
+          CALL EASKOK('Problem reading CAD file.',
+     &               'Retry?',OK,nbhelp)
           IF(OK)GOTO 396
         ENDIF
 
@@ -1152,7 +1166,7 @@ C DELZONE systematicly removes a thermal zone.
 
       if(browse)then
         call usrmsg('Cannot remove a zone while in browse ',
-     &              'mode, you must `own` the model! ','W')
+     &              'mode, you must `own` the model. ','W')
         return
       endif
       IW=IWHICH
@@ -1211,7 +1225,7 @@ C Found legacy text mass flow file.
             IAIRN = 1
           endif
           if(ier.ne.0)then
-            CALL USRMSG(' ','Problem in flow network!','F')
+            CALL USRMSG(' ','Problem in flow network.','F')
             OKM=.false.
           else
 
@@ -1873,7 +1887,7 @@ C Zone casual gain control data.
 
       if(browse)then
         call usrmsg('Cannot copy zone(s) while in browse ',
-     &              'mode, you must `own` the model! ','W')
+     &              'mode, you must `own` the model. ','W')
         return
       endif
       newgeo=.false.          ! assume older format geometry.
@@ -2238,7 +2252,7 @@ C Now it is ok to write out the copied zone.
         IF(IER.EQ.1)THEN
           helptopic='problem_writing_file'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem creating geometry file!','Retry?',
+          CALL EASKOK('Problem creating geometry file.','Retry?',
      &      OK,nbhelp)
           IF(OK)GOTO 42
         ENDIF
@@ -2493,7 +2507,9 @@ C is greater or equal 21 then additional data structures should be copied.
           CALL EROPER(0,iuout,IUF,IC,IER)
    91     CALL EASKF(DFILE,' New zone operations file name:',
      &       ' ',72,'new.opr','operations file',IER,nbhelp)
-          IF(DFILE.NE.' ')THEN
+          IF(IER.EQ.-3)THEN
+            IER=0
+          ELSEIF(DFILE.NE.' ')THEN
             LPROJ(NCOMP)=DFILE
             ip3ver(ncomp)=ip3ver(ic)      ! set copied to same version
             oprdesc(ncomp)=oprdesc(ic)    ! use same description
@@ -2597,7 +2613,9 @@ C associated zone geometry file.
             CALL ERMRT(0,itru,IUF,LVIEW(IC),IC,IER)
    92       CALL EASKF(DFILE,' ','New view factor file name?',
      &         72,'new.vwf','viewfactor file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
               LVIEW(NCOMP)=DFILE
               IVF(NCOMP)=1
               CALL ERPFREE(IUF,ISTAT)
@@ -2663,7 +2681,9 @@ C See if the source zone has a casual gain control file.
 
    93       CALL EASKF(DFILE,' ','Zone CG file name?',
      &        72,'new.cgc','casual gain control file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
 
 C Copy across the common block variables to the new zone.
               LCGCIN(NCOMP)=DFILE
@@ -2766,7 +2786,9 @@ C See if the source zone has a convection regime file.
             call ehtcff(LHCCO(IC),IUF,IER)
    94       CALL EASKF(DFILE,' ','Zone CC file name?',
      &        72,'new.vwf','convection regime file',IER,nbhelp)
-            IF(DFILE.NE.' ')THEN
+            IF(IER.EQ.-3)THEN
+              IER=0
+            ELSEIF(DFILE.NE.' ')THEN
               LHCCO(NCOMP)=DFILE
               IHC(NCOMP)=1
               CALL ERPFREE(IUF,ISTAT)
@@ -3261,7 +3283,7 @@ C set ier=3 and return to calling code.
           write(doit,'(5a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act update_silent'
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3282,7 +3304,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act update_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3308,7 +3330,7 @@ C on to child with an offset from prj start position.
      &         ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &         ' -zone ',ZN(1:lnz),' -act recalculate'
           endif
-          call usrmsg('starting shading analysis via',doit,'-')
+          call usrmsg('Starting shading analysis via',doit,'-')
           call runit(doit,tmode)
           write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &      ' has been recalculated.'
@@ -3333,7 +3355,7 @@ C pass this on to child with an offset from prj start position.
      &       ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),
      &       ' -zone ',ZN(1:lnz),' -act recalculate'
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3353,7 +3375,7 @@ C Interactive shading calculation for a new shading database.
      &      ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &      ' -zone ',ZN(1:lnblnk(ZN))
         endif
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
         call runit(doit,tmode)
         write(outs,'(3a)') 'Shading for ',ZN(1:lnz),
      &    ' has been recalculated.'
@@ -3368,7 +3390,7 @@ C found.
           write(doit,'(6a)') 'ish -mode text -file ',
      &      longtfile(1:lnblnk(longtfile)),' -zone ',
      &      ZN(1:lnz),' -act asci2bin ',shdafile(1:lnblnk(shdafile))
-          call usrmsg('starting shading conversion via',doit,'-')
+          call usrmsg('Starting shading conversion via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.
@@ -3387,7 +3409,7 @@ C file.
         write(doit,'(5a)') 'ish -mode text -file ',
      &    longtfile(1:lnblnk(longtfile)),' -zone ',
      &    ZN(1:lnz),' -act useupdate_silent'
-        call usrmsg('starting shading analysis via',doit,'-')
+        call usrmsg('Starting shading analysis via',doit,'-')
 
 C Since silent, tell runit to use the current command window
 C rather than starting up a new xterm.

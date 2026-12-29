@@ -381,7 +381,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       if (IsInLiquidPhase(Temp, Pressure)) THEN
          call UNWRAPDENL(Temp,Pressure,density,nit,limit)
       ELSE
-         write (*,*)' Water has boiled!! Temp = ', Temp, 'Pressure = '
+         write (*,*)' Water has boiled. Temp = ', Temp, 'Pressure = '
      &        ,Pressure
          STOP
       ENDIF
@@ -419,7 +419,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       if (.not.IsInLiquidPhase(Temp, Pressure)) THEN
          call UNWRAPDEN(Temp,Pressure,H20GasDensity,nit,limit)
       ELSE
-         write (*,*)' Steam has Condensed!'
+         write (*,*)' Steam has Condensed.'
          STOP
       ENDIF
       RETURN
@@ -1553,7 +1553,7 @@ C     ANOTHER MORE RELIABLE METHOD.
 cReal         dt=ABS(dt/t)
          IF(dt.lt.lim)goto 10
       ENDDO
-      WRITE(*,*)'*** UNWRAPING ENERGY PROBLEM ***'
+      WRITE(*,*)'*** Unwrapping energy problem ***'
  10   continue
 
       RETURN
@@ -1587,7 +1587,7 @@ c         p2=IAPWSPRESS(rho,T)
 cReal         dt=ABS(dt/t)
          IF(dt.lt.lim)goto 10
       ENDDO
-      WRITE(*,*)'*** UNWRAPING PRESSURE PROBLEM ***'
+      WRITE(*,*)'*** Unwrapping pressure problem ***'
  10   continue
 
       RETURN
@@ -1626,7 +1626,7 @@ c         write(70,*)dt,s,s2,t
 cReal         dt=ABS(dt/t)
          IF(dt.lt.lim)goto 10
       ENDDO
-      WRITE(*,*)'*** UNWRAPING ENTROPY PROBLEM ***'
+      WRITE(*,*)'*** Unwrapping entropy problem ***'
  10   continue
 
 c      write(70,*)
@@ -1888,7 +1888,7 @@ c         write(69,*)funtsat,p,terror
 
          IF(ABS(terror*100/FUNTSAT).LT.LIM2)GOTO 10
       ENDDO
-      write(*,*)'** ERROR FINDING TSAT**'
+      write(*,*)'** ERROR finding TSAT **'
 
  10   CONTINUE
 
@@ -2508,7 +2508,7 @@ c         write(69,*)funtsat,p,terror
 
          IF(ABS(terror*100/DFUNTSAT).LT.LIM2)GOTO 10
       ENDDO
-      write(*,*)'** ERROR FINDING TSAT*',P/1D5,ABS(terror*100/DFUNTSAT)
+      write(*,*)'** ERROR finding TSAT *',P/1D5,ABS(terror*100/DFUNTSAT)
 
  10   CONTINUE
 

@@ -241,7 +241,7 @@ C and construction node CNTDAT(ICONT,3) counted from outside
           ELSE IF(IZ.GT.0.AND.IS.GT.0.AND.IN.GT.0) THEN
             PCNTMF(IPC)=TFC(IZ,IS,IN)
           ELSE
-          write(*,*)'!!!!!!!!!!!!!!!! invalid connection',INDCP(ICONT)
+          write(*,*)' invalid connection',INDCP(ICONT)
             STOP ' MZPADJ: unresolvable error: invalid containment data'
           END IF
 

@@ -353,7 +353,7 @@ C impedance characteristics. Note: suppress 'no connections' warning if
 C network consists of only one node. 
       IF(NCONECOM.EQ.0 .AND. NENOD .GT. 1 ) THEN
         WRITE(OUTS,'(A)') 
-     &'Subroutine: ENETCBAZ, warning no connecting components detected!'
+     &'Subroutine: ENETCBAZ, warning no connecting components detected.'
         CALL EDISP(IUOUT,OUTS)
         RETURN
       ENDIF
@@ -1388,7 +1388,7 @@ C Build up a menu allowing the user to edit the simulation parameters
       WRITE(ITEM(6),'(A,F8.3)')'d voltage change limit (V): ',ENETVLIM
       WRITE(ITEM(7),'(A,F8.3)')'e power flow converge (VA): ',ENETACVG
       WRITE(ITEM(8),'(A)')' ----------------------    '
-      WRITE(ITEM(9),'(A)')' ? Help                    '
+      WRITE(ITEM(9),'(A)')' ? help                    '
       WRITE(ITEM(10),'(A)')' - Exit                   '
       INO=-1
       NITMS=10

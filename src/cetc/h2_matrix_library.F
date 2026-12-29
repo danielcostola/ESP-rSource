@@ -270,7 +270,7 @@ C-------------------------------------------------------------------------
 C---------------------------------------------------------------------------
 C     Kill simulation, if nesessary.
 C---------------------------------------------------------------------------
-      if (bFatalError) STOP 'HVAC_model_static_temp: Fatal ERROR!'
+      if (bFatalError) STOP 'HVAC_MODEL_STATIC_TEMP: Fatal ERROR.'
 
 
       return
@@ -711,7 +711,7 @@ C-------------------------------------------------------------------------------
             write (itu,'(a,i2,a)') 'Error: Plant component ',
      &           iComponent,':'
             write (itu,'(a,e10.3,a)') ' Maximum hydrogen mass flow ',
-     &           fH2massFlowMAX, ' (kg/s) must be greater than zero!.'
+     &           fH2massFlowMAX, ' (kg/s) must be greater than zero.'
 
             bFatalError = .true.
 
@@ -725,7 +725,7 @@ C-------------------------------------------------------------------------------
      &           iComponent,':'
             write (itu,'(a,e10.3,a,a)') ' Mimimum hydrogen mass flow ',
      &           fH2massFlowMIN, ' (kg/s) must be greater or',
-     &           ' equal to zero!'
+     &           ' equal to zero.'
 
             bFatalError = .true.
 
@@ -1967,7 +1967,7 @@ C..........-> Note: Only 'ideal' intercooling is supported at present.
      &           'At present, only the ideal gas model (type 1) is'
              write (itu,'(A)') 'supported.'
 
-             STOP 'H2_compressor_model: Fatal error!'
+             STOP 'H2_COMPRESSOR_MODEL: Fatal error.'
 
            endif
 
@@ -1991,7 +1991,7 @@ C..........-> Electrical motor efficiency coefficients.
          else
 C...........->Can't happen - iType used as basis to call H2_compressor_model
 
-            STOP "H2_compressor_model: Fatal error --- invalid type!"
+            STOP "H2_COMPRESSOR_MODEL: Fatal error --- invalid type."
 
          endif
 
@@ -2049,10 +2049,10 @@ C...........First, check that inlet pressure is not zero!
 
             if ( bClose_to_zero .or. fPressureInlet < 0.0 ) then
 
-              write (itu,*) "H2_compressor_model: plant component ",
+              write (itu,*) "H2_COMPRESSOR_MODEL: plant component ",
      &          iComponent, ":"
-              write (itu,*) "Inlet pressure must be greater than zero!"
-              STOP "H2_compressor_model: fatal error"
+              write (itu,*) "Inlet pressure must be greater than zero."
+              STOP "H2_COMPRESSOR_MODEL: fatal error"
 
             endif
 

@@ -6,6 +6,7 @@ Build-Depends: debhelper-compat (= 13),
                gfortran,
                libx11-dev,
                libxft-dev,
+               libxrender-dev,
                libxml2-dev,
                libxslt1-dev,
                libsqlite3-dev
@@ -15,7 +16,8 @@ Rules-Requires-Root: no
 
 Package: esp-r
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm, csh
+Depends: ${shlibs:Depends}, ${misc:Depends}, perl, xterm, csh, imagemagick
+Recommends: nedit
 Description: integrated building performance simulation (ESP-r)
  ESP-r models the thermal, visual, acoustic and energy performance of
  buildings, with air flow networks, plant and control systems, CFD,

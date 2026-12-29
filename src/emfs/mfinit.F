@@ -83,7 +83,7 @@ C exist, confirm with user that this is to hold a new description.
       CALL ERPFREE(IFPRB,ISTAT)
       call FINDFIL(LAPROB,XST)
       IF(.NOT.XST)THEN
-        CALL EASKMBOX('File does not exist!',' ',
+        CALL EASKMBOX('File does not exist.',' ',
      &    'Create?','Re-specify?',
      &    ' ',' ',' ',' ',' ',' ',IW,nbhelp)
         IF(IW.EQ.2)GOTO 289
@@ -145,7 +145,7 @@ C Read in the pressure coefficients database and check contents.
       K=0
       CALL EGETWI(OUTSTR,K,NPRE,1,MPRD,'W','Number of entries',IER)
       IF(NPRE.LT.1.OR.NPRE.GT.MPRD)THEN
-        CALL USRMSG('Database is not of the correct type!',
+        CALL USRMSG('Database is not of the correct type.',
      &              'Respecify.','W')
         GOTO 288
       ENDIF
@@ -192,7 +192,7 @@ C Assign results file; make sure this is not the problem file.
       CALL EASKS(LTMP,' ','Flow simulation results file?',
      &      72,DFILE,'flow results file',IER,nbhelp)
       IF(LTMP(1:lnblnk(LTMP)).EQ.LAPROB(1:lnblnk(LAPROB)))THEN
-        CALL USRMSG('Same as the network flow file!',
+        CALL USRMSG('Same as the network flow file.',
      &  'Please enter another file name.','W')
         GOTO 50
       ENDIF
@@ -205,7 +205,7 @@ C Assign results file; make sure this is not the problem file.
 C File error trap.
   999 helptopic='mfs_file_error_trap'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Error reading weather data!','Continue?',
+      CALL EASKOK('Error reading weather data.','Continue?',
      &           OK,nbhelp)
       IF(OK)THEN
         goto 40

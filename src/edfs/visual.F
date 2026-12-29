@@ -74,13 +74,13 @@ C  imgtyp = 1 : 2d slice in Xbitmap format to file.
 C  imgtyp = 2 : 2d slice in Xpixmap format to file.
 C  imgtyp = 3 : 3d image drawn on screen.
       if (imgtyp.eq.0) then
-        ITEM(1)='a Image format >>screen2d'
+        ITEM(1)='a image format >>screen2d'
       elseif (imgtyp.eq.1) then
-        ITEM(1)='a Image format >> Xbitmap'
+        ITEM(1)='a image format >> Xbitmap'
       elseif (imgtyp.eq.2) then
-        ITEM(1)='a Image format >> XPM    '
+        ITEM(1)='a image format >> XPM    '
       elseif (imgtyp.eq.3) then
-        ITEM(1)='a Image format >>screen3d'
+        ITEM(1)='a image format >>screen3d'
       endif
       ITEM(2)=' ----------------------- '
 
@@ -137,7 +137,7 @@ C Save imaging info.
 
 C List current.
         if (Nview(ICOMP).eq.0) then
-          write (outs,'(a)') 'No view definitions to list yet !'
+          write (outs,'(a)') 'No view definitions to list yet.'
         else
           write (outs,'(a)') 'Current view definitions:'
           call edisp(iuout,outs)
@@ -475,7 +475,7 @@ C Create image.
           call FTV(ICOMP,IM,ISUR,ilayer,name,IFRAME)
 
         else          
-          call edisp(iuout,' No images to create!')
+          call edisp(iuout,' No images to create.')
           return
         endif
       endif

@@ -233,7 +233,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=5
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts
@@ -493,6 +493,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Model configuration file?',' ',ISTRW,' ',
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 289
         call st2file(L144,LCMDFL)
@@ -630,7 +634,7 @@ C If materials database not opened warn the user.
         continue
       else
         call usrmsg('No readable material database was found.',
-     &              'check other warnings for advise.','W')
+     &              'Check other warnings for advise.','W')
         MATDBOK=.FALSE.
         return
       endif

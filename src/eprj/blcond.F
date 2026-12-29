@@ -181,7 +181,7 @@ C Exit.  Check the legality of the thermal configuration statements.
         KERR=0
         CALL KCHECK(ICOMP,KERR)
         IF(KERR.NE.0)THEN
-          CALL EASKOK('Warning messages detected!',
+          CALL EASKOK('Warning messages detected.',
      &                'Exit application?',OK,nbhelp)
           IF(.NOT.OK)GOTO 10
         ENDIF
@@ -502,7 +502,7 @@ C *********************************************************************
 
       helptopic='surf_cond_warning'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Possible problem!',
+      CALL EASKOK('Possible problem.',
      &            'Terminate last command?',OK,nbhelp)
       IF(OK)THEN
         ICNTM=-1

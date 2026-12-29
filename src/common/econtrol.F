@@ -785,11 +785,11 @@ C line and more likely NCOMP items.
             IF(KK.EQ.1)THEN
               call eclose(TBCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(TBCPS(II,JJ,KK-1).GE.TBCPS(II,JJ,KK))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
 
@@ -879,7 +879,7 @@ C Reporting:
  350    FORMAT(' Within the current project',I2,' control loops',
      &         ' have been specified. ')
         CALL EDISP(ITRU,OUTSTR)
-        call edisp(itru,' plant control is ')
+        call edisp(itru,' Plant control is ')
         CALL EDISP248(ITRU,plctldoc,72)
         CALL EDISP(ITRU,' ')
       ENDIF
@@ -1111,11 +1111,11 @@ C ..........the controller's intialization has been done.
             IF(KK.EQ.1)THEN
               call eclose(TBCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tpcps(ii,jj,kk-1).GE.tpcps(ii,jj,kk))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
             if(ND.eq.4)then
@@ -1428,11 +1428,11 @@ C Get date strings. For this test assume some values.
             IF(KK.EQ.1)THEN
               call eclose(TFCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tfcps(ii,jj,kk-1).GE.tfcps(ii,jj,kk))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
             if(ND.eq.4)then
@@ -1539,7 +1539,7 @@ C Reporting:
  550    FORMAT(' Within the current project',I2,' power control loops',
      &         ' have been specified. ')
         CALL EDISP(ITRU,OUTSTR)
-        CALL EDISP(ITRU,' power control is')
+        CALL EDISP(ITRU,' Power control is')
         CALL EDISP248(ITRU,elctldoc,72)
         CALL EDISP(ITRU,' ')
       ENDIF
@@ -1685,11 +1685,11 @@ C Write out string describing the controller type.
             IF(KK.EQ.1)THEN
               call eclose(TECPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tecps(ii,jj,kk-1).GE.tecps(ii,jj,kk))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
 
@@ -1741,7 +1741,7 @@ C Reporting:
  460    FORMAT(' Within the current project',I2,' global control',
      &         ' functions have been specified. ')
         CALL EDISP(ITRU,OUTSTR)
-        CALL EDISP(ITRU,' global control is')
+        CALL EDISP(ITRU,' Global control is')
         CALL EDISP248(ITRU,glctldoc,72)
         CALL EDISP(ITRU,' ')
       ENDIF
@@ -1865,11 +1865,11 @@ C Reporting:
             IF(KK.EQ.1)THEN
               call eclose(TGCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(tgcps(ii,jj,kk-1).GE.tgcps(ii,jj,kk))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
 
@@ -2087,11 +2087,11 @@ C Controller types for optical controls: tmc (0), bidirectional (1)
             IF(KK.EQ.1)THEN
               call eclose(TOCPS(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(TOCPS(II,JJ,KK-1).GE.TOCPS(II,JJ,KK))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
 
@@ -2316,12 +2316,12 @@ C Reporting:
             IF(KK.EQ.1)THEN
               call eclose(CFCctlperiodstart(II,JJ,KK),0.0,0.001,close)
               IF(.NOT.close)THEN
-                CALL USRMSG(' ',' 1st period must begin @ 0!','W')
+                CALL USRMSG(' ',' 1st period must begin @ 0.','W')
                 GOTO 2000
               ENDIF
             ELSEIF(CFCctlperiodstart(II,JJ,KK-1).GE.
      &             CFCctlperiodstart(II,JJ,KK))THEN
-              CALL USRMSG(' ',' periods out of order','W')
+              CALL USRMSG(' ',' Periods out of order','W')
               GOTO 2000
             ENDIF
             if(ND.eq.4)then
@@ -2516,7 +2516,7 @@ C Low level I/O error. Close file before exiting.
 
 C Issue with the zone - loop links.
  109  continue
-      write(outs,'(2a)') 'Warning reading zone - control loop links! ',
+      write(outs,'(2a)') 'Warning reading zone - control loop links. ',
      &  'Number of zones & control links differ.'
       call edisp(iuout,outs)
       ier=1
@@ -2759,7 +2759,7 @@ C Control type.
 
 C Ideal Control law.
         SSTR='undefined law '
-        call usrmsg('should have called EVCNTRLAW',' ','W')
+        call usrmsg('Should have called EVCNTRLAW',' ','W')
       ENDIF
       return
 
@@ -2829,7 +2829,7 @@ C Plant control type.
 
 C Plant Control law.
         SSTR='undefined law '
-        call usrmsg('should have called EVCNTRLAW',' ','W')
+        call usrmsg('Should have called EVCNTRLAW',' ','W')
       ENDIF
       return
 
@@ -2897,7 +2897,7 @@ C Flow control type.
 
 C Control law.
         SSTR='undefined law '
-        call usrmsg('should have called EVCNTRLAW',' ','W')
+        call usrmsg('Should have called EVCNTRLAW',' ','W')
       endif
       RETURN
 
@@ -2992,7 +2992,7 @@ C Control type.
 
 C Ideal Control law.
         SSTR='undefined control        '
-        call usrmsg('should have called EVCNTRLAW',' ','W')
+        call usrmsg('Should have called EVCNTRLAW',' ','W')
       ENDIF
       RETURN
 
@@ -3062,7 +3062,7 @@ C Complex fenestration control type.
 
 C Complex fenestration control law.
         SSTR='undefined law '
-        call usrmsg('should have called EVCNTRLAW',' ','W')        
+        call usrmsg('Should have called EVCNTRLAW',' ','W')        
       ENDIF
       return
       
@@ -5604,7 +5604,7 @@ C               endif
    99 call edisp(iuout,' ')
       call edisp(iuout,'TSCDTA: Fatal error - time rewind')
       call edisp(iuout,'control specified more than once in')
-      call edisp(iuout,'System Control file!')
+      call edisp(iuout,'System Control file.')
       close(ieout)
       CALL ERPFREE(ieout,ISTAT)
       call pauses(3)   ! pause for 3 seconds then abort program.
