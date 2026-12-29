@@ -1298,7 +1298,7 @@ if [ ! -d $DESTdir ]; then
   fi
   if [ "$create_espr_dir" = "yes" ]; then
     # Attempt to create directory
-    mkdir ${DESTdir}
+    mkdir -p ${DESTdir}
     if [ ! -d ${DESTdir} ]; then
       # User may not have write permissions, warn and exit.
       echo " "
