@@ -18,4 +18,5 @@ server (XWin, multi-window mode) and its fonts.
 
 The CircleCI job `windows-installer` (pull requests homologation -> pre-release)
 installs Cygwin on a Windows runner, builds ESP-r, makes the bundle, runs a
-text-mode smoke test and builds the installer (artifact).
+text-mode smoke test and builds the installer (attached to the GitHub
+pre-release when all jobs pass).

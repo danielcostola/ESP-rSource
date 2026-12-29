@@ -8,8 +8,10 @@
 # Debian package (amd64, arm64) on Debian unstable, check it with lintian and
 # piuparts, install it and run the tests again. The package is also built,
 # installed and tried on each Ubuntu version (amd64, arm64), with the version in
-# its number (~ubuntu24.04.1). The .deb files and the Windows installer are kept as artifacts and, if a GITHUB_TOKEN project variable is
-# set, attached to a GitHub pre-release named after the file Version. A pull
+# its number (~ubuntu24.04.1). If all jobs pass and a GITHUB_TOKEN project
+# variable is set, the .deb files and the Windows installer are attached to a
+# GitHub pre-release named after the file Version. They are not kept as
+# artifacts, to save storage credits. A pull
 # request from "pre-release" into "master" runs nothing: it was all tested.
 # Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
 # pushed to" in Project Settings.
@@ -182,8 +184,6 @@ jobs:
             & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win "/DAppVersion=$v" "/O$pwd\output" windows-cygwin\esp-r.iss
             if ($LASTEXITCODE -ne 0) { exit 1 }
       - store_artifacts:
-          path: output
-      - store_artifacts:
           path: build.log
       - persist_to_workspace:
           root: .
@@ -245,8 +245,6 @@ jobs:
             else echo "Tests did not run (see the steps above)."; fi
       - comment-if-failed
       - store_artifacts:
-          path: debs
-      - store_artifacts:
           path: ci_logs
       - persist_to_workspace:
           root: .
@@ -295,8 +293,6 @@ jobs:
             tester/ci_tests.sh quick /usr/share/esp-r ci_logs
       - comment-if-failed
       - store_artifacts:
-          path: debs
-      - store_artifacts:
           path: ci_logs
       - persist_to_workspace:
           root: .
@@ -329,7 +325,7 @@ jobs:
       - run:
           name: GitHub pre-release with the .deb files and the Windows installer (skipped without GITHUB_TOKEN)
           command: |
-            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are in the artifacts)."; exit 0; fi
+            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are not published)."; exit 0; fi
             apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
             repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
             tag=$(awk '{print tolower($2); exit}' Version | tr -d '\r')   # ESP-r V13.3.19-pre.1 of ...
