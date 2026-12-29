@@ -17,6 +17,10 @@ control systems, CFD and electrical networks.
 The executables are installed in \fI/usr/lib/esp-r/bin\fR; databases,
 climate files, training and validation models are in
 \fI/usr/share/esp-r\fR.
+.PP
+Each module is also a command: \fBbps\fR is the same as \fBesp-r bps\fR.
+If another package has a command with the same name (e.g. \fBcdb\fR,
+\fBclm\fR or \fBpdb\fR), that one is kept: use \fBesp-r\fR \fImodule\fR.
 .SH MODULES
 .TP
 .B prj
@@ -48,8 +52,8 @@ text (terminal) or graphic (X11) interface
 .nf
 esp-r
 esp-r \-file mymodel/cfg/mymodel.cfg
-esp-r bps \-file mymodel.cfg \-mode text \-p annual silent
-esp-r res \-file mymodel.res \-mode text
+bps \-file mymodel.cfg \-mode text \-p annual silent
+res \-file mymodel.res \-mode text
 .fi
 .SH FILES
 .TP
