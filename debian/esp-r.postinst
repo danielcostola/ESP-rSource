@@ -1,0 +1,11 @@
+#!/bin/sh
+# Commands prj, bps, res, ...: links to /usr/bin/esp-r. A name that another
+# package uses (e.g. clm of mcl) is left alone: "esp-r clm" always works.
+set -e
+if [ "$1" = configure ]; then
+  for f in /usr/lib/esp-r/bin/*; do
+    c="/usr/bin/${f##*/}"
+    if [ ! -e "$c" ] && [ ! -L "$c" ]; then ln -s esp-r "$c"; fi
+  done
+fi
+#DEBHELPER#

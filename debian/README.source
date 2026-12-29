@@ -35,6 +35,6 @@ Install / upgrade / remove test (needs root):
 
   sudo piuparts ../esp-r_*.deb
 
-No maintainer scripts (preinst/postinst/prerm/postrm) are needed: the
-package installs files only (no services, users or configuration to
-migrate).
+Maintainer scripts: esp-r.postinst links prj, bps, res, ... in /usr/bin to
+the wrapper, without touching a command of another package (cdb of tinycdb,
+clm of mcl, pdb of python-dev-is-python3); esp-r.prerm removes the links.
