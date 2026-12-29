@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ESP-r
+GenericName=Building performance simulation
+Comment=Thermal, visual, acoustic and energy performance of buildings
+Exec=esp-r
+Icon=esp-r
+Terminal=false
+Categories=Science;Engineering;
+StartupWMClass=ESP-r

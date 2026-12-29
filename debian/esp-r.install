@@ -1,0 +1,2 @@
+debian/esp-r.desktop usr/share/applications
+src/bitmaps/hicolor usr/share/icons

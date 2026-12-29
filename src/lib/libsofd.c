@@ -351,6 +351,7 @@ const char *x_fib_recent_file(const char *appname) {
 
 /* style of the interface (esru_x.c) */
 int ui_px(int n);
+void esp_icon(Display *d, Window w);
 unsigned long ui_colour(int k);
 const char *ui_font(void);
 void ui_round(Display *d, Drawable w, GC g, int x, int y, int wd, int h, int r,
@@ -1924,6 +1925,7 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
     XSetTransientForHint (dpy, _fib_win, parent);
 
   XStoreName (dpy, _fib_win, "Select File");
+  esp_icon (dpy, _fib_win);
 
   Atom wmDelete = XInternAtom (dpy, "WM_DELETE_WINDOW", True);
   XSetWMProtocols (dpy, _fib_win, &wmDelete, 1);
