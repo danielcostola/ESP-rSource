@@ -141,6 +141,7 @@ intialisation and graphics, using ww. The routines are :-
 #include <stdlib.h>
 #include <ctype.h>
 #include "wwcut.h"
+#include "esp_icon.h"
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <time.h>
@@ -459,6 +460,18 @@ static int xrt_width, xrt_height;  /* same as xsh.width and xsh.height */
 #define MIN_HEIGHT 520
 extern void esp_error_report(const char *what);   /* esru_util.c */
 static int gui_scale_env = 0;   /* 1: fonts get an explicit dpi (scale not from Xft.dpi) */
+
+/* icon and class of a window (the class ties it to esp-r.desktop) */
+void esp_icon(Display *d, Window w) {
+  unsigned long a[sizeof(esp_icon_data)/sizeof(esp_icon_data[0])];
+  int i, n = sizeof(a)/sizeof(a[0]);
+  XClassHint ch;
+  for (i = 0; i < n; i++) a[i] = esp_icon_data[i];
+  XChangeProperty(d, w, XInternAtom(d, "_NET_WM_ICON", False), XA_CARDINAL, 32,
+                  PropModeReplace, (unsigned char *) a, n);
+  ch.res_name = "esp-r";  ch.res_class = "ESP-r";
+  XSetClassHint(d, w, &ch);
+}
 
 /* ESP-r local settings file: $XDG_CONFIG_HOME/esp-r/settings, else
    $HOME/.config/esp-r/settings. Lines "key value"; used for gui_scale. */
@@ -1330,6 +1343,8 @@ if (xsh.y < 0) xsh.y = 0;
   round_window();
   atexit(layout_save);
   XSetErrorHandler(esp_x_error);
+
+  esp_icon(theDisp,win);
 
 /* standard properties for the window manager */
   argv = NULL; argc = 0;
@@ -9692,6 +9707,7 @@ void notifydismiss_(char *msg, int len)
   x += (wa.width - ww) / 2; y += (wa.height - wh) / 2;
   nw = XCreateSimpleWindow(theDisp, wa.root, x, y, (unsigned) ww, (unsigned) wh, 1, ui_thumb, white);
   XStoreName(theDisp, nw, "File name");
+  esp_icon(theDisp, nw);
   XSetTransientForHint(theDisp, nw, win);
   hints.flags = PPosition | PMinSize | PMaxSize; hints.x = x; hints.y = y;
   hints.min_width = hints.max_width = ww; hints.min_height = hints.max_height = wh;

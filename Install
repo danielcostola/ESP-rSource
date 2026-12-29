@@ -57,6 +57,9 @@ third_party="no"           # Suggest installation of third party tools at end of
 # Determine computer architecture and availability of stat.
 architecture=`uname -s`	   # Kernel name.
 machine=`uname -m`	   # Hardware name.
+case "$architecture" in   # Windows build number, e.g. CYGWIN_NT-10.0-20348.
+   *_NT-10.0-*) architecture=${architecture%%_NT-*}_NT-10.0;;
+esac
 case $machine in
   x86_64) echo "Detected Intel chipset";;
   arm64)  echo "Detected M1 chipset";;
