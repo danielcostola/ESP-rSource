@@ -3,4 +3,4 @@ esp-r (13.3.19~pre.1-1) UNRELEASED; urgency=medium
   * Initial packaging (data in /usr/share/esp-r, executables in
     /usr/lib/esp-r/bin, /usr/bin/esp-r wrapper).
 
- -- ESP-r packaging (to be set) <TODO@example.org>  Mon, 28 Dec 2026 12:00:00 +0000
+ -- Daniel Costola <mae-isbem-software@strath.ac.uk>  Mon, 28 Dec 2026 12:00:00 +0000
