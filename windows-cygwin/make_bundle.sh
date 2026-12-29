@@ -11,13 +11,14 @@ ESP=${1:-/opt/esp-r}; OUT=${2:-$PWD/esp-r-win}
 [ -x "$ESP/bin/prj.exe" ] || { echo "No ESP-r installation in $ESP"; exit 1; }
 rm -rf "$OUT"; mkdir -p "$OUT"/{bin,opt,tmp,etc,usr/share,home}
 
-# ESP-r itself.
-cp -a "$ESP" "$OUT/opt/esp-r"
+# ESP-r itself. Links are copied as files (-L): Windows programs, the installer
+# included, cannot read Cygwin links.
+cp -aL "$ESP" "$OUT/opt/esp-r"
 
 # Tools used by ESP-r (system calls) and its scripts, plus the X server.
 TOOLS="sh bash tcsh csh mkdir rm cp mv chmod ls cat gzip gunzip tar sed awk gawk grep date env
        timeout xargs nproc sleep tail dirname basename head
-       XWin xkbcomp xterm import convert"
+       XWin xkbcomp xterm magick import convert"
 for t in $TOOLS; do
   f=$(command -v "$t" 2>/dev/null) || { echo "warning: $t not found"; continue; }
   cp -aL "$f" "$OUT/bin/"
@@ -34,15 +35,15 @@ done
 
 # ImageMagick (image capture): its settings and file formats.
 mkdir -p "$OUT/lib"
-cp -a /usr/lib/ImageMagick* "$OUT/lib/" 2>/dev/null || true
-cp -a /etc/ImageMagick* "$OUT/etc/" 2>/dev/null || true
+cp -aL /usr/lib/ImageMagick* "$OUT/lib/" 2>/dev/null || true
+cp -aL /etc/ImageMagick* "$OUT/etc/" 2>/dev/null || true
 
 # X server data and fonts (Xft/fontconfig).
 mkdir -p "$OUT/usr/share/X11" "$OUT/usr/share/fonts" "$OUT/etc/fonts"
-cp -a /usr/share/X11/xkb "$OUT/usr/share/X11/" 2>/dev/null || true
-cp -a /usr/share/X11/locale "$OUT/usr/share/X11/" 2>/dev/null || true
-cp -a /etc/fonts/. "$OUT/etc/fonts/"
-for d in dejavu TTF misc; do [ -d /usr/share/fonts/$d ] && cp -a /usr/share/fonts/$d "$OUT/usr/share/fonts/"; done
+cp -aL /usr/share/X11/xkb "$OUT/usr/share/X11/" 2>/dev/null || true
+cp -aL /usr/share/X11/locale "$OUT/usr/share/X11/" 2>/dev/null || true
+cp -aL /etc/fonts/. "$OUT/etc/fonts/"
+for d in dejavu TTF misc; do [ -d /usr/share/fonts/$d ] && cp -aL /usr/share/fonts/$d "$OUT/usr/share/fonts/"; done
 
 # Minimal /etc so cygwin1.dll and the shells start quietly.
 printf 'none /cygdrive cygdrive binary,posix=0,user,noacl 0 0\n' > "$OUT/etc/fstab"
