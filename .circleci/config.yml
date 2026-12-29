@@ -7,8 +7,8 @@
 # Release: for a pull request from "homologation" into "pre-release", build the
 # Debian package (amd64, arm64) on Debian unstable, check it with lintian and
 # piuparts, install it and run the tests again. The package is also built,
-# installed and tried on each Ubuntu version. The .deb files and the Windows
-# installer are kept as artifacts and, if a GITHUB_TOKEN project variable is
+# installed and tried on each Ubuntu version (amd64, arm64), with the version in
+# its number (~ubuntu24.04.1). The .deb files and the Windows installer are kept as artifacts and, if a GITHUB_TOKEN project variable is
 # set, attached to a GitHub pre-release named after the file Version. A pull
 # request from "pre-release" into "master" runs nothing: it was all tested.
 # Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
@@ -253,9 +253,11 @@ jobs:
     parameters:
       version:
         type: string
+      rc:
+        type: string
     docker:
       - image: ubuntu:<< parameters.version >>
-    resource_class: large
+    resource_class: << parameters.rc >>
     environment:
       DEBIAN_FRONTEND: noninteractive
       TZ: Etc/UTC
@@ -266,8 +268,7 @@ jobs:
             apt-get update -qq
             apt-get install -y -qq git openssh-client ca-certificates build-essential devscripts equivs > /dev/null
             if [ << parameters.version >> = 20.04 ]; then   # debhelper 13 is in the backports
-              echo "deb http://archive.ubuntu.com/ubuntu focal-backports main universe" >> /etc/apt/sources.list
-              apt-get update -qq; apt-get install -y -qq -t focal-backports debhelper > /dev/null
+              apt-get install -y -qq -t focal-backports debhelper > /dev/null
             fi
       - checkout
       - run:
@@ -277,9 +278,10 @@ jobs:
           name: Build package
           no_output_timeout: 60m
           command: |
+            sed -i '1s/)/~ubuntu<< parameters.version >>.1)/' debian/changelog   # one version number per Ubuntu
             dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
-            mkdir -p debs/ubuntu<< parameters.version >>
-            for f in ../esp-r_*.deb; do n=$(basename $f .deb); cp $f debs/ubuntu<< parameters.version >>/${n%_*}_ubuntu<< parameters.version >>_${n##*_}.deb; done
+            mkdir -p debs/<< parameters.rc >>-ubuntu<< parameters.version >>
+            cp ../esp-r_*.deb debs/<< parameters.rc >>-ubuntu<< parameters.version >>/
             ls -l debs/*
       - run:
           name: Install package and run the quick tests
@@ -295,7 +297,7 @@ jobs:
       - persist_to_workspace:
           root: .
           paths:
-            - debs/ubuntu<< parameters.version >>
+            - debs/<< parameters.rc >>-ubuntu<< parameters.version >>
 
   piuparts:
     machine:
@@ -331,7 +333,7 @@ jobs:
             if [ "$pre" = true ]; then gh release delete "$tag" --repo "$repo" --cleanup-tag --yes; fi   # built again
             gh release create "$tag" debs/*/esp-r_*.deb output/*.exe --repo "$repo" \
               --target "$CIRCLE_SHA1" --prerelease --title "ESP-r $tag" \
-              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: Debian (amd64, arm64), Ubuntu (20.04, 22.04, 24.04, 26.04) and Windows."
+              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: Debian (amd64, arm64), Ubuntu (20.04, 22.04, 24.04, 26.04; amd64, arm64) and Windows."
 
 workflows:
   # Off for now, to save credits. To use it again, take the "#" out:
@@ -382,10 +384,11 @@ workflows:
           arch: arm64
           rc: arm.large
       - ubuntu-package:
-          name: ubuntu-<< matrix.version >>
+          name: ubuntu-<< matrix.version >>-<< matrix.rc >>
           matrix:
             alias: ubuntu
             parameters:
+              rc: [large, arm.large]   # amd64, arm64
               version: ["20.04", "22.04", "24.04", "26.04"]
       - piuparts:
           requires: [debian-amd64]
