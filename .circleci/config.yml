@@ -154,9 +154,12 @@ jobs:
           name: Install Cygwin with the build and runtime packages
           no_output_timeout: 60m
           command: |
-            Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile C:\setup-cygwin.exe
+            $ErrorActionPreference = "Stop"
+            # cygwin.com refuses downloads from CircleCI: take its setup program from the Chocolatey package
+            Invoke-WebRequest -UseBasicParsing https://community.chocolatey.org/api/v2/package/cygwin/3.6.12 -OutFile C:\cygwin.zip
+            Expand-Archive C:\cygwin.zip C:\cygwin-setup
             $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,ImageMagick,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
-            Start-Process -Wait -FilePath C:\setup-cygwin.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
+            Start-Process -Wait -FilePath C:\cygwin-setup\tools\setup-x86_64.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
       - run:
           name: Build ESP-r (Cygwin, X11) and the bundle
           no_output_timeout: 90m

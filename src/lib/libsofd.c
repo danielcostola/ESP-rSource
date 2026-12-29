@@ -1900,7 +1900,8 @@ int x_fib_show (Display *dpy, Window parent, int x, int y) {
   { XColor *c[7] = {&_c_gray0, &_c_gray1, &_c_gray2, &_c_gray3, &_c_gray4, &_c_gray5, &_c_gray6};
     unsigned long p[7] = {ui_colour (3), ui_colour (0), WhitePixel (dpy, DefaultScreen (dpy)), ui_colour (1),
       ui_colour (5), ui_colour (1), ui_colour (4)};   /* hover, background, list, header, grey text, border, sort */
-    for (int k = 0; k < 7; k++) { c[k]->pixel = p[k]; XQueryColor (dpy, colormap, c[k]); } }
+    int k;
+    for (k = 0; k < 7; k++) { c[k]->pixel = p[k]; XQueryColor (dpy, colormap, c[k]); } }
 
   XSetWindowAttributes attr;
   memset (&attr, 0, sizeof(XSetWindowAttributes));
