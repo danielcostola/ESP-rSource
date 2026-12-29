@@ -5266,10 +5266,8 @@ C Site origin, see if w/in bounds to flag bounds and lens...
         IF(1.1.GT.XMX.OR.1.1.LT.XMN) MODBND=.TRUE.
         IF(1.1.GT.YMX.OR.1.1.LT.YMN) MODBND=.TRUE.
         IF(0.0.GT.ZMX.OR.0.0.LT.ZMN) MODBND=.TRUE.
-        if(MODBND)then
-          MODLEN=.TRUE.
-          MODIFYVIEW=.TRUE.
-        endif
+        if(MODBND) MODLEN=.TRUE.
+        MODIFYVIEW=.TRUE.
       ELSEIF(IVERT.EQ.14)THEN
         ITGRD=ITGRD+1
         IF(ITGRD.GT.1)ITGRD=0
@@ -5322,7 +5320,7 @@ C Test with groups as well via local version of ASKMULTIZON.
           call greymenuoff
           RETURN
         ENDIF
-      ELSEIF(IVERT.EQ.19.AND.INPIC.GE.1)THEN
+      ELSEIF(IVERT.EQ.19.AND.nzg.GE.1)THEN
 
 C Refresh the image.
         MODLEN=.TRUE.

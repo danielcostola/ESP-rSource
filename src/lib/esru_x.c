@@ -321,6 +321,9 @@ static int capture_avail = 0;   /* capture button box existence */
 static int azi_avail = 0;	/* azimuth button box existence */
 static int gr_drawn = 0;	/* 1 if something is drawn in the graphic area */
 static int row_drawn = 0;	/* gr_drawn when the buttons under it were drawn */
+#define NORTH_COL 13	/* zone colour (blue) of the arrow to the north and its name */
+static int north_on = 0;	/* 1 if the arrow to the north is in the graphic area */
+static int north_drawn = 0;	/* north_on when the buttons were drawn */
 static char capt_wf_exe[73];	/* command to execute for capture wire frame */
 static char capt_tf_file[73];	/* file for text feedback buffer dump */
 static char capt_all_exe[73];	/* command for capture all of display */
@@ -1705,7 +1708,7 @@ void winfin_()
 void winclr_()
 {
   XClearWindow(theDisp,win);
-  gr_drawn = 0;
+  gr_drawn = 0;  north_on = 0;
   return;
 }
 
@@ -2629,7 +2632,7 @@ void win3d_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
 
  saved_font = current_font;
  dbx1_avail = 1;        /* tell world that graphic box exists */
- gr_drawn = 0;
+ gr_drawn = 0;  north_on = 0;
  c3dcl = (int) *cl; c3dcr = (int) *cr;   /* remember character offsets    */
  c3dct = (int) *ct; c3dcb = (int) *cb;
  panel_sides((int) *menu_char);
@@ -2677,7 +2680,7 @@ void win3d_(menu_char,cl,cr,ct,cb,vl,vr,vt,vb,gw,gwht)
 void win3dclr_()
 {
   xbox(dbx1,fg,white,BMCLEAR);            /* clear graphic display box */
-  gr_drawn = 0;
+  gr_drawn = 0;  north_on = 0;
   dbx1_title_strip();
 
 /* re draw on the vertical and horizontal scroll bars */
@@ -3566,7 +3569,7 @@ static void row_draw(void)
   long int sf = current_font;
   int x, left, need, names = 1, arrows;
   if (!disp_opened) return;
-  row_drawn = gr_drawn;
+  row_drawn = gr_drawn;  north_drawn = north_on;
   winfnt_(&butn_fnt);
   if (dbx1_avail != 1) row_base = ptext.b_top - U(5);
   box_out = (dbx1_avail == 1) ? white : ui_bg;
@@ -3590,10 +3593,20 @@ static void row_draw(void)
     row_arrows(&azibx,&aziminus,&aziplus,&x,names ? "azimuth" : "","lr");
   }
   undo_buttons();
+  if (north_on) {   /* name of the blue arrow of the site origin, after the place of redo, if there is room */
+    int xn = left + btn_wid("undo",4) + btn_wid("redo",4) + U(24);
+    winfnt_(&butn_fnt);
+    if (xn + txt_w("North",5) <= x)
+      put_text(fst,&xft_zscale[NORTH_COL],xn,mid_base(row_base-btn_h(),row_base),"North",5);
+  }
   box_out = ui_bg;
   winfnt_(&sf);
   XFlush(theDisp);
 }
+
+/* fortran: call northlbl(icol) - the arrow to the north is drawn: show its name with the
+   buttons; returns the zone colour to draw it with. */
+void northlbl_(long int *icol) { *icol = NORTH_COL;  north_on = 1;  if (!north_drawn) row_draw(); }
 
 /* The button that copies the text feedback, at its top right corner. */
 static void captext_draw(char style)
@@ -7322,7 +7335,7 @@ int		len_title;
 
 /* display lines of text.  */
   for ( i = 0; i < geo.n; i++ ) mi_draw(&geo,i,' ');
-  if (dbx1_avail == 1 && row_drawn != gr_drawn) row_draw();
+  if (dbx1_avail == 1 && (row_drawn != gr_drawn || north_drawn != north_on)) row_draw();
   undo_snapshot();   /* store model file changes made since the last menu */
   XFlush(theDisp); /* force drawing of menu text */
 

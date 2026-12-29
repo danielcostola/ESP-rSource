@@ -258,6 +258,15 @@ C Undo/redo of model files: X11 only (esru_x.c).
       return
       end
 
+      subroutine northlbl(icol)
+#ifdef OSI
+      integer icol
+#else
+      integer*8 icol
+#endif
+      return
+      end
+
       subroutine lblmoved(id)
       integer id
       id=0
