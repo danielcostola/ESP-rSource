@@ -506,7 +506,7 @@ C blank binary and import the ASCII data as done in prj.F ~4023.
      &      (ishd(ij),ij=1,12),(isadd(ij),ij=1,12)
           irec=4
           write(IUNIT,rec=irec,iostat=istat,err=1001)
-     &      (idum(ij),ij=1,nzsur(i))
+     &      (idum(ij),ij=1,nzsur(icomp))
           ifstat=1  ! signal new file
 
           write(outs,'(3a)') 

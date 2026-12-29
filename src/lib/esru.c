@@ -49,6 +49,9 @@ static int ndata = 0;	/* if 1 allow data editing */
 static long int isnap=1;
 static long int igrid=1;
 
+/* X11 only: name of the arrow to the north. */
+void northlbl_(long int *icol) { }
+
 /* ************ Select a font **************** */
 /* select one of the 8 fonts by its index, load it and update the graphic context.
  * for some reason font_0 has been cleared after initial jwinint call and so

@@ -2763,6 +2763,14 @@ C box of the zone.
      &       ZZMX(icomp).gt.(999.))then
         ilft=6
       endif
+C The zone bounds are not known yet for a zone that has just been
+C created, so also check the coordinates to be written.
+      DO 959 I = 1,NZTV(ICOMP)
+        vmax=MAX(ABS(X(I)),ABS(Y(I)),ABS(Z(I)))
+        if(vmax.gt.9.)ilft=MAX(ilft,4)
+        if(vmax.gt.99.)ilft=MAX(ilft,5)
+        if(vmax.gt.999.)ilft=MAX(ilft,6)
+959   CONTINUE
       ilftd=ilft+6
       if(ilft.eq.3)then
         write(ifilg,'(a)',IOSTAT=IOS,ERR=13)
@@ -3561,6 +3569,15 @@ C box of the zone.
      &       ZZMX(icomp).gt.(999.))then
         ilft=6
       endif
+C The zone bounds are not known yet for a zone that has just been
+C created, so also check the coordinates to be written.
+      DO 959 I = 1,NZTV(ICOMP)
+        vmax=MAX(ABS(szcoords(ICOMP,I,1)),ABS(szcoords(ICOMP,I,2)),
+     &    ABS(szcoords(ICOMP,I,3)))
+        if(vmax.gt.9.)ilft=MAX(ilft,4)
+        if(vmax.gt.99.)ilft=MAX(ilft,5)
+        if(vmax.gt.999.)ilft=MAX(ilft,6)
+959   CONTINUE
       ilftd=ilft+6
       if(ilft.eq.3)then
         write(ifilg,'(a)',IOSTAT=IOS,ERR=13)
