@@ -21,9 +21,9 @@ LicenseFile=..\src\GPL.txt
 [Files]
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 [Icons]
-Name: "{group}\ESP-r Project Manager"; Filename: "{app}\esp-r.bat"; WorkingDir: "{userdocs}"; Flags: runminimized
+Name: "{group}\ESP-r Project Manager"; Filename: "{app}\esp-r.bat"; WorkingDir: "{userdocs}"; IconFilename: "{app}\esp-r.ico"; Flags: runminimized
 Name: "{group}\Uninstall ESP-r"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\ESP-r"; Filename: "{app}\esp-r.bat"; WorkingDir: "{userdocs}"; Flags: runminimized; Tasks: desktopicon
+Name: "{autodesktop}\ESP-r"; Filename: "{app}\esp-r.bat"; WorkingDir: "{userdocs}"; IconFilename: "{app}\esp-r.ico"; Flags: runminimized; Tasks: desktopicon
 [Tasks]
 Name: desktopicon; Description: "Desktop shortcut"; Flags: unchecked
 [UninstallRun]

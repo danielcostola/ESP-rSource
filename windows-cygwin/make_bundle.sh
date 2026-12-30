@@ -51,4 +51,5 @@ for d in dejavu TTF misc; do [ -d /usr/share/fonts/$d ] && cp -aL /usr/share/fon
 printf 'none /cygdrive cygdrive binary,posix=0,user,noacl 0 0\nnone /tmp usertemp binary,posix=0 0 0\n' > "$OUT/etc/fstab"
 echo "ESP-r bundle from $(uname -a)" > "$OUT/etc/esp-r-bundle.txt"
 cp "$(dirname "$0")/esp-r.bat" "$OUT/"
+magick "$(dirname "$0")/../src/bitmaps/hicolor/192x192/apps/esp-r.png" -define icon:auto-resize=192,64,48,32,16 "$OUT/esp-r.ico"
 du -sh "$OUT"
