@@ -26,6 +26,17 @@ Format: one heading per online page; one line per change:
 ### Changing climate data and HVAC controls
 - (PR #60, #61) image of the weather list: shows the old list; new entries are TMYx (e.g. `q USA, Chicago IL, TMYx 2009-2023`).
 
+### Introduction to ESP-r / Tips for new Linux users
+- New section at the end, "More than one ESP-r on the same computer":
+  If ESP-r was compiled from the source code before, and is now installed with the Ubuntu
+  package, the commands prj, bps, res, ... may still start the old version: its links in
+  /usr/local/bin come first. To see which one a command starts: `type -a prj` (the first line
+  is the one used). To start the version of the package: `/usr/bin/esp-r prj`,
+  `/usr/bin/esp-r bps`, ... (`esp-r prj` is enough if there is no old esp-r command). To use it
+  always, remove the old links, e.g. `sudo rm /usr/local/bin/prj`; the end of the package
+  installation lists them all. Then open a new terminal. If the first line of `type -a prj` is
+  /opt/esp-r/bin/prj, remove that folder from the PATH in ~/.bashrc instead.
+
 ## Released
 
 - (PR #69) Changing climate data and HVAC controls: "select u Chicago" -> "select q USA, Chicago IL, TMYx 2009-2023" (applied 18 Dec 2026, revision 36).

@@ -38,3 +38,5 @@ Install / upgrade / remove test (needs root):
 Maintainer scripts: esp-r.postinst links prj, bps, res, ... in /usr/bin to
 the wrapper, without touching a command of another package (cdb of tinycdb,
 clm of mcl, pdb of python-dev-is-python3); esp-r.prerm removes the links.
+It also warns about links in /usr/local/bin to an ESP-r built from the source,
+which come first in the PATH; they are not removed.
