@@ -26,7 +26,7 @@ if ($src -match '\s') { throw "The path of the source has a space: $src" }
 if ([IO.File]::ReadAllText("$PSScriptRoot\make_bundle.sh").Contains("`r")) { throw 'Windows line ends: clone again with git -c core.autocrlf=false clone ...' }
 
 function Get-Checked($url, $file, $sha256) {  # download; stop if it is not the expected file
-  Invoke-WebRequest -UseBasicParsing $url -OutFile $file
+  for ($i = 1; ; $i++) { try { Invoke-WebRequest -UseBasicParsing $url -OutFile $file; break } catch { if ($i -ge 5) { throw }; Start-Sleep (10 * $i) } }
   $h = (Get-FileHash $file -Algorithm SHA256).Hash
   if ($h -ne $sha256) { Remove-Item $file; throw "$url is not the expected file (SHA256 $h)" }
 }
