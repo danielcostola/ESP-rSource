@@ -2,14 +2,14 @@
 # Build a minimal, self-contained Cygwin root with ESP-r and an X server,
 # ready for the Windows installer (esp-r.iss). Run inside Cygwin after
 #   ./Install --silent -d /opt/esp-r
-# Usage: windows-cygwin/make_bundle.sh [/opt/esp-r] [output folder]
+# Usage: windows-cygwin/make_bundle.sh [/opt/esp-r] [output folder] [folder with the Cygwin packages]
 # Layout:
 #   esp-r.bat, esp-r.ico, texts   (build_installer.ps1 adds the launcher ESP-r.exe)
 #   cygwin/   cygwin1.dll takes the folder above its bin as its root "/":
 #     bin/  (Cygwin also maps /usr/bin to it) cygwin1.dll, the DLLs ESP-r and XWin need, sh/bash, a few tools, XWin
 #     opt/esp-r/  the ESP-r installation       etc/, usr/share/  settings, fonts and X data
 set -e
-ESP=${1:-/opt/esp-r}; TOP=${2:-$PWD/esp-r-win}; OUT=$TOP/cygwin; HERE=$(cd "$(dirname "$0")" && pwd)
+ESP=${1:-/opt/esp-r}; TOP=${2:-$PWD/esp-r-win}; CACHE=$3; OUT=$TOP/cygwin; HERE=$(cd "$(dirname "$0")" && pwd)
 [ -x "$ESP/bin/prj.exe" ] || { echo "No ESP-r installation in $ESP"; exit 1; }
 rm -rf "$TOP"; mkdir -p "$OUT"/{bin,opt,tmp,etc/esp-r,usr/share,home}
 
@@ -38,6 +38,28 @@ done
 mkdir -p "$OUT/lib"
 cp -aL /usr/lib/ImageMagick* "$OUT/lib/" 2>/dev/null || true
 cp -aL /etc/ImageMagick* "$OUT/etc/" 2>/dev/null || true
+
+# The setup program of Cygwin moves the DLLs to other addresses (rebase), which changes the
+# files. Deliver them as they were published, so that anyone can compare them with the packages of
+# Cygwin before they are signed. They come from the downloaded packages, which setup has checked.
+if [ -n "$CACHE" ]; then
+  P=$(mktemp -d); n=0; e=
+  while read -r f; do
+    o=/usr/${f#"$OUT"/}; [ -e "$o" ] || o=$o.exe; printf '%s\t%s\n' "$f" "$(realpath "$o")"
+  done < <(find "$OUT/bin" "$OUT/lib" -type f \( -iname '*.dll' -o -iname '*.exe' -o -iname '*.so' \)) > "$P/files"
+  find "$CACHE" -name '*.tar.*' > "$P/cache"
+  for k in $(cut -f2 "$P/files" | sed 'p;s,^/usr/,/,' | xargs cygcheck -f | sort -u); do   # listed in /usr/bin or /bin
+    t=$(grep -E "/$(printf %s "$k" | sed 's/[.+]/\\&/g')(-x86_64|-noarch)?\.tar\.[a-z0-9]+$" "$P/cache" | head -1)
+    [ -n "$t" ] || { echo "error: package $k is not in $CACHE"; exit 1; }
+    tar -xf "$t" -C "$P" --transform 's,^bin/,usr/bin/,;s,^lib/,usr/lib/,'   # /bin is /usr/bin
+  done
+  while IFS=$'\t' read -r f o; do
+    [ -f "$P$o" ] || { echo "error: no package has $o"; e=1; continue; }
+    cmp -s "$P$o" "$f" || { cp "$P$o" "$f"; n=$((n+1)); }
+  done < "$P/files"
+  rm -rf "$P"; [ -z "$e" ] || exit 1
+  echo "$n files changed by the setup of Cygwin: replaced by the published ones"
+fi
 
 # X server data and fonts (Xft/fontconfig); terminal descriptions.
 mkdir -p "$OUT/usr/share/X11" "$OUT/usr/share/fonts" "$OUT/etc/fonts"

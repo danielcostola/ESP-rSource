@@ -69,7 +69,7 @@ foreach ($step in $Steps) {
       Invoke-Cygwin 'ls /opt/esp-r/bin/*.exe | wc -l; test -x /opt/esp-r/bin/prj.exe -a -x /opt/esp-r/bin/bps.exe -a -x /opt/esp-r/bin/res.exe'
     }
     'bundle' {
-      Invoke-Cygwin "cd '$u' && windows-cygwin/make_bundle.sh /opt/esp-r $(Get-CygPath $Bundle)"
+      Invoke-Cygwin "cd '$u' && windows-cygwin/make_bundle.sh /opt/esp-r $(Get-CygPath $Bundle) $(Get-CygPath $Cache)"
       # The launcher, with the C# compiler that is part of Windows (.NET Framework 4)
       $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
       & $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32icon:$Bundle\esp-r.ico" "/out:$Bundle\ESP-r.exe" "$PSScriptRoot\launcher.cs"
