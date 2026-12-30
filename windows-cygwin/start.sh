@@ -14,7 +14,7 @@ unset LD_PRELOAD LD_LIBRARY_PATH BASH_ENV ENV
 HOME=/home/$(printf %s "${USERNAME:-user}" | LC_ALL=C tr -c 'A-Za-z0-9._-' '_')
 mount -f -o binary,user,noacl,posix=0 "$(cygpath -m "$USERPROFILE")" "$HOME" 2>/dev/null
 [ -d "$HOME" ] || HOME=$(cygpath -u "$USERPROFILE")
-export HOME
+export HOME USER="${HOME##*/}"
 
 if [ "$1" = --here ]; then shift
 else mkdir -p "$HOME/ESP-r"; cd "$HOME/ESP-r" || cd "$HOME"; fi
