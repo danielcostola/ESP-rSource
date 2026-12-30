@@ -36,6 +36,7 @@ Exit code 0 means success; with any other code, the log gives the reason. Setup 
 
 ## Known limits
 
+- **Smart App Control.** ESP-r and Cygwin are not digitally signed, and this function of Windows 11 blocks unsigned programs that Microsoft does not know ("Bad Image", error 0xc0e90002). ESP-r then installs but does not start. See its state in Windows Security > App & browser control. Other rules that only allow signed programs (App Control for Business, AppLocker) need an exception for the ESP-r folder, which users cannot change.
 - **Shared memory of Cygwin.** While a Cygwin program runs, Cygwin keeps a small area of memory that other users of the same computer can open. If two users have sessions open at the same time (Remote Desktop servers, "Switch user"), a malicious one might disturb the ESP-r of the other. ESP-r stops all its programs when its last window is closed, and logging off also stops them. Windows then deletes this memory. With one user at a time, nothing is left for the next one.
 - **Network.** When it starts, ESP-r asks `www.esru.strath.ac.uk` for the notes of the current version. It works without a connection.
 - **Administrators** can read all files, as with any Windows program.
