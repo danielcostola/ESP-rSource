@@ -19,12 +19,13 @@ if (-not $Throwaway) { 'This changes the machine: add -Throwaway if it is a CI r
 New-Item -ItemType Directory -Force $Log | Out-Null; $Log = (Resolve-Path $Log).Path
 . "$PSScriptRoot\test_common.ps1"
 '' | Set-Content "$Log\failures.txt"; Remove-Item "$Log\summary.txt" -ErrorAction SilentlyContinue
-$Setup = (Resolve-Path $Setup).Path; $Parts = $Parts -split ','; $app = "$env:ProgramFiles\ESP-r"; $cyg = "$app\cygwin"
+$Setup = (Resolve-Path $Setup).Path; $todo = $Parts -split ','; $app = "$env:ProgramFiles\ESP-r"; $cyg = "$app\cygwin"
 $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ESP-r"
 $key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ESP-r_is1'
 $silent = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
 function Invoke-Setup($options, $name) { (Start-Process -Wait -PassThru $Setup "$silent /LOG=`"$Log\$name.log`" $options").ExitCode }
 
+foreach ($p in $todo) { if ($p -notin 'suite','security','upgrade','uninstall') { throw "Unknown part: $p" } }
 # ---- Install
 if (Test-Path $app) { throw "$app already exists" }
 $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"  # no Cygwin of the machine
@@ -41,7 +42,7 @@ Check (-not (Get-ChildItem "$env:PUBLIC\Desktop", "$env:USERPROFILE\Desktop" -Fi
 Check ($i.Publisher -eq 'ESRU' -and (Test-Path $i.DisplayIcon) -and $i.UninstallString -match '/SILENT') "Installed apps: $($i.DisplayName), $($i.Publisher), $([int]($i.EstimatedSize / 1024)) MB, with icon"
 
 # ---- ESP-r test suite, one ordinary account per group
-if ($Parts -contains 'suite') {
+if ($todo -contains 'suite') {
   $Shared = "$env:ProgramData\esp-r-test"; New-Item -ItemType Directory -Force $Shared | Out-Null
   Copy-Item -Recurse -Force (Join-Path (Split-Path $PSScriptRoot) 'tester') "$Shared\tester"
   $wait = [Collections.Queue]@($Groups -split ','); $on = @(); $done = @(); $k = 0; $end = (Get-Date).AddMinutes($Minutes)
@@ -68,18 +69,18 @@ if ($Parts -contains 'suite') {
 }
 
 # ---- Security, with two users and the window of ESP-r
-if ($Parts -contains 'security') {
+if ($todo -contains 'security') {
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\test_security.ps1" -TwoUsers -Log $Log
   $script:Failed += $LASTEXITCODE
 }
 
 # ---- Install again while ESP-r is open, then uninstall while it is open
-if ($Parts -contains 'upgrade') {
+if ($todo -contains 'upgrade') {
   Start-Process "$app\ESP-r.exe"; Start-Sleep 8
   $x = Invoke-Setup '' 'setup_again'
   Check ($x -eq 0 -and (Test-Path "$cyg\opt\esp-r\bin\prj.exe") -and -not (Get-Process prj, XWin -ErrorAction SilentlyContinue)) "install again while ESP-r is open: exit $x"
 }
-if ($Parts -contains 'uninstall') {
+if ($todo -contains 'uninstall') {
   Start-Process "$app\ESP-r.exe"; Start-Sleep 8; $model = "$env:USERPROFILE\ESP-r"
   Set-Content "$model\keep.txt" 'model of the user'
   $s = (Get-ItemProperty $key).UninstallString; $q = $s.IndexOf('"', 1)
