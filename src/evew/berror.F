@@ -1,3 +1,17 @@
+C This file is part of the ESP-r system.
+C Viewer code originally written at the ABACUS unit, University of
+C Strathclyde (R. P. Parkins, 1977-78; HS 1981-87), distributed with
+C ESP-r under the same licence:
+C ESP-r is free software.  You can redistribute it and/or
+C modify it under the terms of the GNU General Public
+C License as published by the Free Software Foundation
+C (version 2 or later).
+C ESP-r is distributed in the hope that it will be useful
+C but WITHOUT ANY WARRANTY; without even the implied
+C warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+C PURPOSE. See the GNU General Public License for more
+C details.
+
       SUBROUTINE BERROR(IE,IB)
 
 #include "viewer.h2"
@@ -31,7 +45,7 @@ C------------------------------------------------------------------
 6     GO TO 500
 
    7  WRITE(IUOUT,107)IB
- 107  FORMAT(' MAX SURFACES PER BODY EXCEEDED IN BODY',I4)
+ 107  FORMAT(' Max surfaces per body exceeded in body',I4)
       GO TO 500
 
    8  WRITE(IUOUT,108)IB
@@ -43,12 +57,12 @@ C------------------------------------------------------------------
       GO TO 500
 
   10  WRITE(IUOUT,110)IB
- 110  FORMAT(' WARNING:BAD COMMAND after BODY',I4)
+ 110  FORMAT(' WARNING: bad command after body',I4)
 C***4.0  IGNORE BAD COMMAND,AND SUBSEQUENT,DONT SET ERROR
       RETURN
 
   11  WRITE(IUOUT,111)IB
- 111  FORMAT(' MAX EDGES PER BODY EXCEEDED IN BODY',I4)
+ 111  FORMAT(' Max edges per body exceeded in body',I4)
       GO TO 500
 
 C-------------------------------------------------------------
@@ -57,18 +71,18 @@ C-------------------------------------------------------------
         GOTO 500
 
 13        WRITE(IUOUT,113)IB
-113       FORMAT(' WARNING: END-OF-FILE in BODY',I4,' ,IGNORED')
+113       FORMAT(' WARNING: end-of-file in body',I4,' ,ignored')
 C CARRY ON
       RETURN
 
 14    WRITE(IUOUT,114)
-114   FORMAT(' NO BODIES in DATA FILE')
+114   FORMAT(' No bodies in data file')
       GOTO 600
 
 C MAX NR OF BODIES
   15  WRITE(IUOUT,115)IB
  115  FORMAT(' MAX NUMBER of BODIES EXCEEDED in FILE:',/,
-     &       ' rest of FILE IGNORED!')
+     &       ' rest of FILE IGNORED.')
       GO TO 501
 
 500       CONTINUE

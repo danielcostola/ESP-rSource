@@ -1,3 +1,17 @@
+C This file is part of the ESP-r system.
+C Viewer code originally written at the ABACUS unit, University of
+C Strathclyde (R. P. Parkins, 1977-78; HS 1981-87), distributed with
+C ESP-r under the same licence:
+C ESP-r is free software.  You can redistribute it and/or
+C modify it under the terms of the GNU General Public
+C License as published by the Free Software Foundation
+C (version 2 or later).
+C ESP-r is distributed in the hope that it will be useful
+C but WITHOUT ANY WARRANTY; without even the implied
+C warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+C PURPOSE. See the GNU General Public License for more
+C details.
+
 C VIEWER MAIN PROGRAM
 
       program viewer
@@ -128,7 +142,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=5
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts

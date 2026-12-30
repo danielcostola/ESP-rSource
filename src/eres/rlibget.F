@@ -1696,17 +1696,17 @@ C     &    perocupl,perlightl,perequipl,perotherl,theonectld
 
       ELSE
          call edisp(iuout,
-     & 'getallcas: Save option does not allow access to casual gains.')
+     & 'GETALLCAS: Save option does not allow access to casual gains.')
       ENDIF
 
     8 RETURN
  1000 if(IOS.eq.2)then
         write(outs,'(a,i7,a)')
-     &    'getallcas: no permission to read casual gains at record',
+     &    'GETALLCAS: no permission to read casual gains at record',
      &     IREC,'.'
       else
         write(outs,'(a,i7,a)')
-     &    'getallcas: error reading casual gains at record',IREC,'.'
+     &    'GETALLCAS: error reading casual gains at record',IREC,'.'
       endif
       call edisp(iuout,outs)
       CALL EPWAIT

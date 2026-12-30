@@ -1,0 +1,5 @@
+AE301 it 5 | preheat 3.100 | cool tot 0.000 sen 0.000 lat 0.000 | reheat1 7.648 reheat2 8.308 kW | Tmix 3.18 Tpre 7.22 Tcc 7.22 Tsf 7.789 Tz 21.110 22.221 ms 0.7606 roa 0.3700 fr 162
+AE305 it 6 | preheat 0.000 | cool tot 9.324 sen 9.324 lat 0.000 | reheat1 2.236 reheat2 2.430 kW | Tmix 24.47 Tpre 24.47 Tcc 12.20 Tsf 12.778 Tz 23.334 24.445 ms 0.7473 roa 0.3712 fr 159
+AE306 it 8 | preheat 0.000 | cool tot 14.487 sen 8.886 lat 5.601 | reheat1 2.257 reheat2 2.457 kW | Tmix 23.77 Tpre 23.77 Tcc 12.21 Tsf 12.777 Tz 23.332 24.443 ms 0.7473 roa 0.3694 fr 163
+AE326 it 9 | preheat 0.000 | cool tot 21.042 sen 8.349 lat 12.693 | reheat1 2.257 reheat2 2.457 kW | Tmix 23.00 Tpre 23.00 Tcc 12.21 Tsf 12.779 Tz 23.334 24.445 ms 0.7473 roa 0.9990 fr 0
+AE345 it 6 | preheat 0.000 | cool tot 9.624 sen 9.624 lat 0.000 | reheat1 2.228 reheat2 2.418 kW | Tmix 24.90 Tpre 24.90 Tcc 12.20 Tsf 12.778 Tz 23.334 24.445 ms 0.7473 roa 0.9990 fr 0

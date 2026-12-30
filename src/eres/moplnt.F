@@ -280,7 +280,7 @@ C Display hours.
         if(IHFLAG.GT.1)IHFLAG=0
         if(IHFLAG.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'standard display time = 10h30 set ')
+          call edisp(iuout,'Standard display time = 10h30 set ')
         elseif(IHFLAG.eq.1)then
           call edisp(iuout,' ')
           call edisp(iuout,'3rd party graphing time = day fraction set')
@@ -388,7 +388,7 @@ C If selected component has more than one node, then get desired node.
 
 C Save selected component and node numbers.
         if((NPGET+1).GT.MNGET)then
-          call usrmsg(' ','Number of items exceeded!','P')
+          call usrmsg(' ','Number of items exceeded.','P')
           goto 7
         endif
         NPGET=NPGET+1
@@ -1171,8 +1171,10 @@ C but if using GTK then we need the full length to avoid truncation.
           else
             ISTRW=96
           endif
+          call setbrowseext('.cfg')  ! browser shows *.cfg files
           CALL EASKF(longtmp,'Model configuration file?',' ',ISTRW,
      &      DFCFG,'config file name',IER,nbhelp)
+          call setbrowseext(' ')
           if(ier.eq.-3) return  ! cancel detected pass back -3 in ier.
 
           if (longtmp(1:2).ne.'  ') GOTO 289
@@ -1342,7 +1344,7 @@ C to allow match with building library for results recovery.
 C Check that IREC=IRCPLP, stop if not equal.
       if(irec.ne.ircplp) then
         write(outs,'(a,i4,a,i4,a)') ' End of header ',irec,
-     &   ' & pointer to results set ',ircplp,' dont match.!'
+     &   ' & pointer to results set ',ircplp,' dont match.'
         call edisp(iuout,outs)
       endif
 
@@ -1450,7 +1452,7 @@ C Check for error on opening.
          ok=.false.
          helptopic='res_plant_db_not'
          call gethelptext(helpinsub,helptopic,nbhelp)
-         CALL EASKOK('Error opening plant component database!',
+         CALL EASKOK('Error opening plant component database.',
      &              'Retry?',OK,nbhelp)
          if(ok) goto 100
       elseif(ier.lt.0) then
@@ -1472,7 +1474,7 @@ C Old file, so check header.
 
 C Attempt to open the file as a new format cdb (ASCII) file. 
           ok=.false.
-          CALL EASKOK('Error opening plant component database!',
+          CALL EASKOK('Error opening plant component database.',
      &              'Retry?',OK,nbhelp)
           if(ok) goto 100
       endif

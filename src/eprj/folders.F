@@ -235,7 +235,7 @@ C Check file existence (to avoid overwriting an existing file).
         elseif(act(1:2).eq.'sw')then
           OK=.true.
         elseif(act(1:1).eq.'i')then
-          call easkok('Configuration file exists!',
+          call easkok('Configuration file exists.',
      &                'Overwrite?',OK,nbhelp)
         endif
         if(.not.OK)goto 289
@@ -512,7 +512,7 @@ C General description of the model.
       if(ltmp(1:2).ne.'  '.or.lnblnk(ltmp).gt.3)then
         modeltitle=ltmp
       else
-        call usrmsg('Blank line not acceptable!',
+        call usrmsg('Blank line not acceptable.',
      &    'Enter a synopsis','W')
         goto 52
       endif
@@ -573,7 +573,7 @@ C Determine if file exists; if not, create and write basic information.
       if(XST)then
         CALL LISTAS(IUNIT,lmodellog,IER)
         IF(IER.ne.0)THEN
-          CALL EASKOK('Problem with log file!',
+          CALL EASKOK('Problem with log file.',
      &                'Retry?',OK,nbhelp)
           IF(OK)GOTO 53
         ENDIF
@@ -942,6 +942,8 @@ C Maintain model folders.
 #include "espriou.h"
 #include "help.h"
       
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
       integer lnblnk  ! function definition
 
       common/FILEP/IFIL
@@ -1020,10 +1022,11 @@ C      call edisp(iuout,outs)
 
 #ifdef OSX
 C In OSX slightly different logic. If path ls ./ then standard logic
-C works. If path begins with /opt/esp-r then no need to prepend odir.
+C works. If path begins with the install folder then no need to prepend odir.
       if(path(1:2).eq.'./')then
         continue
-      elseif(path(1:10).eq.'/opt/esp-r')then
+      elseif(path(1:lnblnk(dinstpath)).eq.
+     &       dinstpath(1:lnblnk(dinstpath)))then
 
         subpath=' '
         write(subpath,'(a)') path(1:lnblnk(path))
@@ -1297,13 +1300,17 @@ C Loop back and see if another zone is requested.
 
       elseif(ino.eq.15)then
 C List out an ASCII file.
-    6   CALL EASKS(LFIL,' ','ASCII file name?',
+    6   CALL EASKF(LFIL,' ','ASCII file name?',
      &    72,' ','ASCII file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 42
+        ENDIF
 
         IUNIT=IFIL+1
         CALL LISTAS(IUNIT,LFIL,IER)
         IF(IER.LT.0)THEN
-          CALL EASKOK('Problem opening ASCII file!',
+          CALL EASKOK('Problem opening ASCII file.',
      &                'Retry?',OK,nbhelp)
           IF(OK)GOTO 6
         ENDIF
@@ -1338,7 +1345,7 @@ C List files in databases folder.
         call browsefilelist('p','dbm','fil',sfile,snpfile,nli,iier)
         if(nli.gt.MFFOLD) then
           call usrmsg('The folder includes more files than the list',
-     &      'can handle - please be careful!','W')
+     &      'can handle - please be careful.','W')
         endif
 
 C List files in weather file folder.
@@ -1390,7 +1397,7 @@ C      call edisp(iuout,outs)
       XST=.false.
       call findfil(limg,XST)
       if(.NOT.XST)then
-        CALL EASKOK('Image file not located!','Retry?',
+        CALL EASKOK('Image file not located.','Retry?',
      &              OK,nbhelp)
         if(OK)then
           goto 242
@@ -1702,55 +1709,55 @@ C Check existence of this zone's files.
         IUF=IFIL+1
         call FINDFIL(LPROJ(IZ),XST)
         L=LPROJ(IZ)
-        if(.NOT.XST)call usrmsg(' Operations file missing!',L,'W')
+        if(.NOT.XST)call usrmsg(' Operations file missing.',L,'W')
         call FINDFIL(LGEOM(IZ),XST)
         L=LGEOM(IZ)
-        if(.NOT.XST)call usrmsg(' Geometry file missing!',L,'W')
+        if(.NOT.XST)call usrmsg(' Geometry file missing.',L,'W')
         call FINDFIL(LTHRM(IZ),XST)
         L=LTHRM(IZ)
-        if(.NOT.XST)call usrmsg(' Construct. file missing!',L,'W')
+        if(.NOT.XST)call usrmsg(' Construct. file missing.',L,'W')
         call FINDFIL(LVIEW(IZ),XST)
         L=LVIEW(IZ)
         if(.NOT.XST.and.IVF(IZ).eq.1)call usrmsg(
-     &     ' View factors file missing!',L,'W')
+     &     ' View factors file missing.',L,'W')
         call FINDFIL(ZOBS(IZ),XST)
         L=ZOBS(IZ)
         if(.NOT.XST.and.IOBS(IZ).eq.1)call usrmsg(
-     &    ' Obstructions file missing!',L,'W')
+     &    ' Obstructions file missing.',L,'W')
         call FINDFIL(LHCCO(IZ),XST)
         L=LHCCO(IZ)
         if(.NOT.XST.and.IHC(IZ).eq.1)call usrmsg(
-     &     ' Heat Transfer coefficients file missing!',L,'W')
+     &     ' Heat Transfer coefficients file missing.',L,'W')
         call FINDFIL(LTWIN(IZ),XST)
         L=LTWIN(IZ)
         if(.NOT.XST.and.ITW(IZ).eq.1)call usrmsg(
-     &     ' TMC file missing!',L,'W')
+     &     ' TMC file missing.',L,'W')
         call FINDFIL(LCGCIN(IZ),XST)
         L=LCGCIN(IZ)
         if(.NOT.XST.and.ICGC(IZ).eq.1)call usrmsg(
-     &    ' Casual gain control file missing!',L,'W')
+     &    ' Casual gain control file missing.',L,'W')
         call FINDFIL(LSHAD(IZ),XST)
         L=LSHAD(IZ)
         if(.NOT.XST.and.ISI(IZ).eq.1)call usrmsg(
-     &    ' Shading/ insolation file missing!',L,'W')
+     &    ' Shading/ insolation file missing.',L,'W')
         call FINDFIL(LMOIST(IZ),XST)
         L=LMOIST(IZ)
         if(.NOT.XST.and.MSTRZN(IZ))call usrmsg(
-     &    ' moisture transport file missing!',L,'W')
+     &    ' Moisture transport file missing.',L,'W')
         call FINDFIL(LGrdSt,XST)
         L=LGrdSt
         if(.NOT.XST.and.IZ.eq.IndxSt)call usrmsg(
-     &    ' structured mesh file missing!',L,'W')
+     &    ' Structured mesh file missing.',L,'W')
         call FINDFIL(lcfcin(IZ),XST)
         L=lcfcin(IZ)
         if(.NOT.XST.and.icfc(IZ).eq.1)call usrmsg(
-     &     ' CFC file missing!',L,'W')
+     &     ' CFC file missing.',L,'W')
       ELSEIF(INO.EQ.2)THEN
 
 C Edit zone name - read and then write the geometry file.
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         call georead(IUF,LGEOM(IZ),IZ,1,iuout,IER)
@@ -1778,7 +1785,7 @@ C Edit zone name - read and then write the geometry file.
       ELSEIF(INO.EQ.5)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_geo_file_name'
@@ -1798,7 +1805,7 @@ C Edit zone name - read and then write the geometry file.
       ELSEIF(INO.EQ.6)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_con_file_name'
@@ -1844,7 +1851,7 @@ C Edit zone name - read and then write the geometry file.
       ELSEIF(INO.EQ.7)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_opr_file_name'
@@ -1892,7 +1899,7 @@ C If older model then offer browsing. If v1.1 geometry then there
 C is no need for obstruction file.
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         call eclose(gversion(IZ),1.1,0.01,newgeo)
@@ -1984,7 +1991,7 @@ C There is no zone obstructions file so offer restricted choice.
       ELSEIF(INO.EQ.11)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_tmc_file_name'
@@ -2060,7 +2067,7 @@ C There is no zone optic file so offer restricted choice.
      &      ZN(1:lnblnk(ZN)),'.tmc'
         endif
         write(outs,'(3a)')'TMC file for ',ZN(1:lnblnk(ZN)),'?'
-   51   CALL EASKS(L,outs,'Confirm:',72,D,'tmc file',IER,nbhelp)
+   51   CALL EASKF(L,outs,'Confirm:',72,D,'tmc file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 51
         LTWIN(IZ)=L
         ITW(IZ)=1
@@ -2068,7 +2075,7 @@ C There is no zone optic file so offer restricted choice.
       ELSEIF(INO.EQ.12)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_vwf_file_name'
@@ -2152,7 +2159,7 @@ C There is no zone viewfactor file so offer restricted choice.
       ELSEIF(INO.EQ.13)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_cgc_file_name'
@@ -2230,7 +2237,7 @@ C There is no zone casual gain control file so offer restricted choice.
         L=' '
         write(outs,'(3a)')'Casual gain control file for ',
      &    ZN(1:lnblnk(ZN)),'?'
-   52   CALL EASKS(L,outs,'Confirm:',72,D,'casual gain control file',
+   52   CALL EASKF(L,outs,'Confirm:',72,D,'casual gain control file',
      &    IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 52
         LCGCIN(IZ)=L
@@ -2239,7 +2246,7 @@ C There is no zone casual gain control file so offer restricted choice.
       ELSEIF(INO.EQ.14)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_shd_file_name'
@@ -2325,7 +2332,7 @@ C There is no zone shading file so offer restricted choice.
       ELSEIF(INO.EQ.15)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_htc_file_name'
@@ -2411,7 +2418,7 @@ C There is no zone view factor file so offer restricted choice.
       ELSEIF(INO.EQ.16)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_cfd_file_name'
@@ -2442,7 +2449,7 @@ C There is no zone view factor file so offer restricted choice.
         endif
         L=LCFD(IZ)
         write(outs,'(3a)')'Domain flow file for ',ZN(1:lnblnk(ZN)),'?'
-   53   CALL EASKS(L,outs,'Confirm:',72,D,
+   53   CALL EASKF(L,outs,'Confirm:',72,D,
      &    'Domain flow model file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 53
         LCFD(IZ)=L
@@ -2450,7 +2457,7 @@ C There is no zone view factor file so offer restricted choice.
       ELSEIF(INO.EQ.17)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_grd_file_name'
@@ -2500,7 +2507,7 @@ C There is no zone view factor file so offer restricted choice.
       ELSEIF(INO.EQ.18)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must first `own` the model!','W')
+     &                'mode, you must first `own` the model.','W')
           goto 3
         endif
         helptopic='moist_transp_file_name'
@@ -2529,7 +2536,7 @@ C There is no zone view factor file so offer restricted choice.
       ELSEIF(INO.EQ.19)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='struc_mesh_file_name'
@@ -2558,7 +2565,7 @@ C There is no zone view factor file so offer restricted choice.
       ELSEIF(INO.EQ.20)THEN
         if(browse)then
           call usrmsg('Cannot update model while in browse ',
-     &                'mode, you must `own` the model!','W')
+     &                'mode, you must `own` the model.','W')
           goto 3
         endif
         helptopic='cfg_cfc_file_name'
@@ -2634,7 +2641,7 @@ C There is no zone cfc file so offer restricted choice.
      &      ZN(1:lnblnk(ZN)),'.cfc'
         endif
         write(outs,'(3a)')'CFC file for ',ZN(1:lnblnk(ZN)),'?'
-  511   CALL EASKS(L,outs,'Confirm:',72,D,'cfc file',IER,nbhelp)
+  511   CALL EASKF(L,outs,'Confirm:',72,D,'cfc file',IER,nbhelp)
         IF(L.eq.' '.or.IER.NE.0)GOTO 511
         lcfcin(IZ)=L
         icfc(IZ)=1

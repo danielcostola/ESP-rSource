@@ -297,9 +297,10 @@
 *enditem
 
 *item frqdis res_freq_menu_options
-'Frequency distribution opions allow you to look at '
-'graphs or tables or both. When you want to do something'
-'select the exit choice.'
+'Frequency distribution options allow you to look at '
+'graphs or tables or both. `bar colour` changes the colour of'
+'the bars of the graph on the screen. When you want to do'
+'something else select the exit choice.'
 *enditem
 
 *item iaq res_iaq_menu
@@ -1039,6 +1040,23 @@
 *item moget res_graph_title_edit
 'A title (up to 64 characters) can be included. Use this to clarify'
 'your graphs (especially if you have many model variants).'
+*enditem
+
+*item moget res_graph_axis_font
+'Font for the numbers and titles of the graph axes:'
+'as dialogs (the dialogs font, see the fonts button), or a'
+'proportional (sans) or fixed width (mono) font of a given size.'
+'Redraw the graph to see the change.'
+*enditem
+
+*item tgraph res_line_style
+'Use `@ plot line properties` to change one line of the graph:'
+'its colour (automatic = by zone or surface), its line style'
+'(solid, dashed, dotted, chain, thick), its markers, or its'
+'label text (blank = automatic label). Drag a label with the'
+'mouse to move it; `reset label position` puts it back.'
+'The graph is redrawn as soon as an option is picked, and the'
+'menu stays open to try others: * marks the current one.'
 *enditem
 
 *item moget res_graph_label_manage

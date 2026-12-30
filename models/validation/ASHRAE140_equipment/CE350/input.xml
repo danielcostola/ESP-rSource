@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <hierarchy>tree</hierarchy>
+  <time_step_averaging>false</time_step_averaging>
+  <enable_xml_wildcards>true</enable_xml_wildcards>
+  <output_dictionary>false</output_dictionary>
+  <dump_all_data>false</dump_all_data>
+  <report_startup_period_data>false</report_startup_period_data>
+  <save_to_disk every="1">true</save_to_disk>
+  <summary_variable>plant/ideal_hvac_models/*</summary_variable>
+  <step_variable>plant/ideal_hvac_models/*</step_variable>
+  <step_variable>climate/*</step_variable>
+  <step_variable>building/zone_01/air_point/*</step_variable>
+</configuration>

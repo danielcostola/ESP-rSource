@@ -1,0 +1,55 @@
+preheat           AE301           3.100  [  2.80,   4.20]  PASS
+preheat           AE401          10.245  [  9.75,  10.77]  PASS
+preheat           AE301-AE401    -7.145  [ -7.67,  -6.16]  PASS
+heating coil      AE201           8.362  [  7.94,   8.78]  PASS
+cooling total     AE205           1.914  [  1.82,   2.01]  PASS
+cooling total     AE245-AE205     0.288  [  0.20,   0.39]  PASS
+cooling total     AE206           2.706  [  2.54,   2.85]  PASS
+cooling total     AE226-AE206     0.711  [  0.55,   0.82]  PASS
+cooling total     AE305           9.324  [  8.77,   9.85]  PASS
+cooling total     AE305-AE405     5.221  [  4.55,   5.75]  PASS
+cooling total     AE345-AE305     0.300  [ -0.15,   0.79]  PASS
+cooling total     AE345-AE445     5.466  [  4.76,   6.01]  PASS
+cooling total     AE306          14.487  [ 13.65,  15.08]  PASS
+cooling total     AE306-AE406     6.143  [  5.42,   6.86]  PASS
+cooling total     AE326-AE306     6.555  [  5.68,   7.12]  PASS
+cooling total     AE326-AE426    12.076  [ 11.21,  12.65]  PASS
+cooling total     AE405           4.103  [  3.90,   4.31]  PASS
+cooling total     AE445-AE405     0.055  [ -0.15,   0.26]  PASS
+cooling total     AE406           8.344  [  7.81,   8.82]  PASS
+cooling total     AE426-AE406     0.622  [  0.20,   1.02]  PASS
+cooling sensible  AE205           1.914  [  1.82,   2.01]  PASS
+cooling sensible  AE245-AE205     0.288  [  0.20,   0.39]  PASS
+cooling sensible  AE206           1.706  [  1.62,   1.79]  PASS
+cooling sensible  AE226-AE206    -0.150  [ -0.23,  -0.06]  PASS
+cooling sensible  AE305           9.324  [  8.77,   9.85]  PASS
+cooling sensible  AE305-AE405     5.221  [  4.55,   5.75]  PASS
+cooling sensible  AE345-AE305     0.300  [ -0.15,   0.79]  PASS
+cooling sensible  AE345-AE445     5.466  [  4.76,   6.01]  PASS
+cooling sensible  AE306           8.886  [  8.30,   9.37]  PASS
+cooling sensible  AE306-AE406     5.283  [  4.64,   5.73]  PASS
+cooling sensible  AE326-AE306    -0.537  [ -0.91,  -0.01]  PASS
+cooling sensible  AE326-AE426     4.796  [  4.27,   5.31]  PASS
+cooling sensible  AE405           4.103  [  3.90,   4.31]  PASS
+cooling sensible  AE445-AE405     0.055  [ -0.15,   0.26]  PASS
+cooling sensible  AE406           3.603  [  3.45,   3.82]  PASS
+cooling sensible  AE426-AE406    -0.050  [ -0.22,   0.14]  PASS
+zone 1 reheat     AE301           7.648  [  7.23,   8.10]  PASS
+zone 1 reheat     AE401           4.499  [  4.27,   4.72]  PASS
+zone 1 reheat     AE301-AE401     3.149  [  2.70,   3.60]  PASS
+zone 1 reheat     AE305           2.236  [  1.92,   2.46]  PASS
+zone 1 reheat     AE345-AE305    -0.008  [ -0.11,   0.11]  PASS
+zone 1 reheat     AE306           2.257  [  1.92,   2.48]  PASS
+zone 1 reheat     AE326-AE306     0.000  [ -0.11,   0.11]  PASS
+zone 1 reheat     AE405           0.000  [  0.00,   0.00]  PASS
+zone 1 reheat     AE406           0.000  [  0.00,   0.00]  PASS
+zone 2 reheat     AE301           8.308  [  7.77,   8.81]  PASS
+zone 2 reheat     AE401           4.876  [  4.63,   5.12]  PASS
+zone 2 reheat     AE301-AE401     3.432  [  2.87,   3.93]  PASS
+zone 2 reheat     AE305           2.430  [  2.02,   2.71]  PASS
+zone 2 reheat     AE345-AE305    -0.012  [ -0.12,   0.12]  PASS
+zone 2 reheat     AE306           2.457  [  2.02,   2.74]  PASS
+zone 2 reheat     AE326-AE306     0.000  [ -0.12,   0.12]  PASS
+zone 2 reheat     AE405           0.000  [  0.00,   0.00]  PASS
+zone 2 reheat     AE406           0.000  [  0.00,   0.00]  PASS
+AE 54/54 (need 48)

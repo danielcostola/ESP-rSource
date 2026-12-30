@@ -1010,7 +1010,7 @@ C Check consitency for disposal rate
          lnmatn=lnblnk(MatNameco(IRdMat))
          WRITE(outs,'(a,a)')'For material:', MatNameco(IRdMat)(1:lnmatn)
          CALL edisp(iuout,outs)
-         CALL EDISP(iuout,' The sum of dispoal rates is not = 1 !')
+         CALL EDISP(iuout,' The sum of dispoal rates is not = 1.')
          WRITE(outs,'(a,F6.2)')' Recycling rate    = ', RecyRate(IRdMat)
          CALL edisp(iuout,outs)
          WRITE(outs,'(a,F6.2)')' Incineration rate = ', BurnRate(IRdMat)
@@ -1498,7 +1498,7 @@ C Next layer
         goto 44
       ELSE
         call edisp(iuout,' ')
-        call edisp(iuout,'unrecognised tag:')
+        call edisp(iuout,'Unrecognised tag:')
         call edisp(iuout,outstr)
         goto 666
       endif

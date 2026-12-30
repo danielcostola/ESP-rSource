@@ -412,8 +412,12 @@ C are any utility files. If found, ask if the user wants to save in
 C the older format.
         DFILE=' '
         ltmp=LCFGF
-   89   CALL EASKS(ltmp,' ','Update system configuration file?',
+   89   CALL EASKF(ltmp,' ','Update system configuration file?',
      &    72,DFILE,'update configuration file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
           LCFGF=ltmp
         else
@@ -1047,7 +1051,7 @@ C Check if there is a control file....
 C Build flow network from zone and surface attributes.
                 call scan_flow_use()
                 IAIRN=3
-                write(outs,'(2a)') '!!In next dialog use:',
+                write(outs,'(2a)') 'In next dialog use:',
      &            NWKNAM(1:lnblnk(NWKNAM))
                 call edisp(iuout,outs)
                 write(LAPROB,'(a)') NWKNAM(1:lnblnk(NWKNAM))  ! update LAPROB.
@@ -1160,7 +1164,7 @@ C Ask user preferences for flow component attributes. Set global defaults.
 C Build flow network from zone and surface attributes.
             call scan_flow_use()
             IAIRN=3
-            write(outs,'(2a)') '!!In next dialog use:',
+            write(outs,'(2a)') 'In next dialog use:',
      &        NWKNAM(1:lnblnk(NWKNAM))
             call edisp(iuout,outs)
             write(LAPROB,'(a)') NWKNAM(1:lnblnk(NWKNAM))  ! update LAPROB
@@ -1226,7 +1230,7 @@ C for `enet` to use.
         CALL ERPRCDB(t144,0,3,IER)
         if (ier.ne.0) THEN
           CALL EDISP(IUOUT,
-     &      'Error opening pressure coefficients db!.')
+     &      'Error opening pressure coefficients db.')
           call edisp(iuout,' ')
           goto 3
         endif
@@ -1481,7 +1485,7 @@ C Select visualisation option.
             goto 3
           endif
         ELSE
-          CALL USRMSG(' ','Please define your model first!','W')
+          CALL USRMSG(' ','Please define your model first.','W')
         ENDIF
         goto 3
 
@@ -2099,7 +2103,7 @@ C Define a new zone and update nzg in case multiple zones have been read in.
         ELSEIF(IC.EQ.NCOMP+1)THEN
           if(NCOMP.gt.MCOM-1)then
             call usrmsg(' ',
-     &      'Adding a zone will exceed the maximum allowed!','W')
+     &      'Adding a zone will exceed the maximum allowed.','W')
             goto 3
           endif
           call NEWZONE(ITRC,IC,IER)
@@ -2113,7 +2117,7 @@ C Copy a zone and get index by decrementing 100.
         ELSEIF(IC.gt.100.and.IC.lt.200)THEN
           if(NCOMP.gt.MCOM-1)then
             call usrmsg(' ',
-     &      'Copying a zone will exceed the maximum allowed!','W')
+     &      'Copying a zone will exceed the maximum allowed.','W')
             goto 3
           endif
           IC = IC - 100
@@ -2244,7 +2248,7 @@ C Scan the geometry file and refresh common blocks.
           if(IER.NE.0)then
             helptopic='problem_scanning_file'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem reading geometry file!',
+            CALL EASKOK('Problem reading geometry file.',
      &            'Retry?',OK,nbhelp)
             IF(OK)GOTO 248
           else
@@ -2282,7 +2286,7 @@ C common blocks.
           if(IER.NE.0)then
             helptopic='problem_scanning_file'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem reading geometry file!',
+            CALL EASKOK('Problem reading geometry file.',
      &            'Retry?',OK,nbhelp)
             IF(OK)GOTO 248
           else
@@ -2309,7 +2313,7 @@ C common blocks.
           if(IER.NE.0)then
             helptopic='problem_scanning_file'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem reading geometry file!',
+            CALL EASKOK('Problem reading geometry file.',
      &            'Retry?',OK,nbhelp)
             IF(OK)GOTO 248
           else
@@ -2355,7 +2359,7 @@ C the construction database.
 
 C Constructions db problem.
           write(outs248,'(3a)') 'Constructions db ',
-     &       LFMUL(1:lnblnk(LFMUL)),' not found!'
+     &       LFMUL(1:lnblnk(LFMUL)),' not found.'
           call edisp(iuout,' ')
           call edisp248(iuout,outs248,100)
         endif
@@ -2383,6 +2387,16 @@ C error occurs.
         ELSE
           imc=ic
           CALL EDCON(ITRC,ITRU,IMC,QUIET,IER)
+
+C Draw all the zones again.
+          nzg=NCOMP
+          DO 2492 I=1,nzg
+            nznog(I)=I
+ 2492     CONTINUE
+          CALL INLNST(1)
+          izgfoc=0
+          MODIFYVIEW=.TRUE.; MODBND=.TRUE.; MODLEN=.TRUE.
+          CALL redraw(IER)
         ENDIF
 
 C Loop back and see if another zone is requested.
@@ -2515,7 +2529,7 @@ C Global tasks: only available for pre-constructed S/I file case.
         if(IC.eq.99)then
           if(ISIcalc.ne.2)then
             call edisp(iuout,
-     &       'Option requires a pre-constructed S/I file!')
+     &       'Option requires a pre-constructed S/I file.')
             goto 253
           endif
           helptopic='global_shading_tasks'
@@ -2650,6 +2664,13 @@ C to include the path and create a string to drive ish.
               call edisp(iuout,' ')
               call edisp(iuout,
      &          'Possible error in shading/insolation calculations.')
+C If no file was created do not keep it in the model (bps stops).
+              call FINDFIL(LSHAD(IC),XST)
+              if(.NOT.XST)then
+                LSHAD(IC)='UNKNOWN'
+                ISI(IC)=0
+                CALL EMKCFG('s',IER)
+              endif
             endif
           endif
 
@@ -2884,10 +2905,10 @@ C << What does ignore mean here? >>
         if(SFIL(1:2).ne.'  ')then
           MSTRZN(IC)=.true.
           LMOIST(IC)=SFIL
-          call usrmsg('updating model for moisture transport ...',
+          call usrmsg('Updating model for moisture transport ...',
      &      ' ','-')
           CALL EMKCFG('s',IER)
-          call usrmsg('updating model for moisture transport ... done.',
+          call usrmsg('Updating model for moisture transport ... done.',
      &      ' ','-')
         endif
 
@@ -2933,6 +2954,7 @@ C Confirm file names.
         CALL EASKS(SFIL,'3D control volumes file?',
      &    ' ',72,DSFIL,'control volumes file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DCVS(IC)=SFIL
+        if(L3DCVS(IC)(1:7).eq.'UNKNOWN') L3DCVS(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.cnc'
@@ -2945,6 +2967,7 @@ C Confirm file names.
      &    ' ',72,DSFIL,'control volumes connections file',
      &    IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DCNC(IC)=SFIL
+        if(L3DCNC(IC)(1:7).eq.'UNKNOWN') L3DCNC(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.ndc'
@@ -2956,6 +2979,7 @@ C Confirm file names.
         CALL EASKS(SFIL,' 3D nodes coordinates file',
      &    ' ',72,DSFIL,'3D nodes coordinates file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DNDC(IC)=SFIL
+        if(L3DNDC(IC)(1:7).eq.'UNKNOWN') L3DNDC(IC)=DSFIL
 
         if(zonepth(1:2).eq.'  '.or.zonepth(1:2).eq.'./')then
           WRITE(DSFIL,'(A,A4)')zname(IC)(1:lnzname(IC)),'.3dt'
@@ -2967,6 +2991,7 @@ C Confirm file names.
         CALL EASKS(SFIL,' 3D nodes temperatures file',
      &    ' ',72,DSFIL,'3D nodes temperatures file',IER,nbhelp)
         if(SFIL(1:2).ne.'  ') L3DTAQ(IC)=SFIL
+        if(L3DTAQ(IC)(1:7).eq.'UNKNOWN') L3DTAQ(IC)=DSFIL
         ZONE3D(IC)=.true.
         call usrmsg('Including addaptive gridding...',' ','-')
         CALL EMKCFG('s',IER)
@@ -2974,6 +2999,12 @@ C Confirm file names.
 
         CALL EASKOK(' ','Proceed with adaptive gridding?',
      &    OK,nbhelp)
+        IF(.NOT.OK)then
+          call FINDFIL(L3DCVS(IC),XST)
+          if(.NOT.XST)call usrmsg(
+     &      'Gridding files are created by grd: run it before',
+     &      'simulating this model.','W')
+        ENDIF
         IF(OK)then
           doit=' '
           call terminalmode(childterminal,tmode)
@@ -2993,7 +3024,7 @@ C Confirm file names.
      &        ' -s 0 0 0 -file ',longtfile(:lnblnk(longtfile)),
      &        ' -zone ',ZN(1:lnblnk(ZN)),' & '
           endif
-          call usrmsg('starting gridding display via',doit,'-')
+          call usrmsg('Starting gridding display via',doit,'-')
           if(tmode(1:7).eq.'graphic')then ! use '-' to request execute_command_line
             call runit(doit,'-')
           else
@@ -3149,6 +3180,7 @@ C Also scan utility files if they exist.
 
         LTMP=' '    ! reset return string
         call edisp(iuout,'  ')  ! echo a blank line
+        call setbrowseext('.cfg')  ! browser shows *.cfg files
 #ifdef OSX
         CALL EASKXORGTKF(LCMDFL,
      &    ' ','Configuration file?',
@@ -3158,6 +3190,7 @@ C Also scan utility files if they exist.
      &    ' ','Configuration file?',
      &    DFCFG,LTMP,'model config file name',IER,nbhelp)
 #endif
+        call setbrowseext(' ')
 
 C Cancel request, return and ensure that the calling
 C routine deals with the -3 ier passed back.
@@ -3226,7 +3259,7 @@ C A .\ indicates that fdroot found no file separators. Must be in cfg folder.
 C The path is to the installed esp-r training folder so we must be
 C browsing the model.  Users should not work here. Warn them.
           call usrmsg('Opening a model inside the ESP-r distribution',
-     &      'folder is discouraged!','W')
+     &      'folder is discouraged.','W')
           browse=.true.
         else
 
@@ -3242,7 +3275,7 @@ C          call edisp(iuout,t144)
 C If iaccedss is non-zero then we do not have permission to write there
 C and so we treat that model as if browsing.
             browse=.true.
-            call edisp(iuout,'Folder permission prevents modificaton!')
+            call edisp(iuout,'Folder permission prevents modificaton.')
           else
             browse=.false.
           endif
@@ -3790,7 +3823,7 @@ C copy # of plant component nodes from bps to prj commons
         IF(IER.NE.0)THEN
           helptopic='unspecified_prob_found'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem reading system configuration file!',
+          CALL EASKOK('Problem reading system configuration file.',
      &                'Retry?',OK,nbhelp)
           if(OK)then
             confirm=.true.
@@ -3830,7 +3863,7 @@ C Open core databases associated with the exemplar or new model.
           if(ier.ne.0)then
             call usrmsg(
      &        'Possible problems with one or more of the construction',
-     &        'and optical databases, please check!','W')
+     &        'and optical databases, please check.','W')
             ier = 0
           endif
         endif
@@ -3866,7 +3899,7 @@ C Scan control file (silently) if one exists.
           if(IER.NE.0)then
             helptopic='control_problem_found'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem reading control file!',
+            CALL EASKOK('Problem reading control file.',
      &        'Retry?',OK,nbhelp)
             if(OK)then
               confirm=.true.
@@ -3886,7 +3919,7 @@ C Set flag so that bounds are checked.
         IF(IER.NE.0)THEN
           helptopic='unspecified_prob_found'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Problem reading system configuration file!',
+          CALL EASKOK('Problem reading system configuration file.',
      &                'Retry?',OK,nbhelp)
           if(OK)then
             confirm=.true.
@@ -3898,7 +3931,7 @@ C Scan the model topology and report on any problems encountered.
         call ckcurmatch(prob,iprob)
         if(prob)then
           if(IPROB.gt.10)then
-            write(outs,*) IPROB,' inconsistencies found!'
+            write(outs,*) IPROB,' inconsistencies found.'
             call edisp(iuout,outs)
             call usrmsg(
      &        'Model topology (surface connections) is inconsistent.',
@@ -3957,7 +3990,7 @@ C Open default databases (user can alter later).
         if(ier.ne.0)then
           call usrmsg(
      &      'Possible problems with one or more of the construction',
-     &      'and optical databases, please check!','W')
+     &      'and optical databases, please check.','W')
           ier = 0
         endif
       ENDIF
@@ -4098,7 +4131,7 @@ C and change any / to \.
         write(doit,'(4a)') 'ecnv -obs -if esp -in ',
      &    longtfile(1:lnblnk(longtfile)),' -of viewer -out ',
      &    lltmp(1:lnblnk(lltmp))
-        call usrmsg('starting conversion via',doit,'-')
+        call usrmsg('Starting conversion via',doit,'-')
         call runit(doit,'-')
 
 C Tell user about the new file.
@@ -4125,7 +4158,7 @@ C string to drive VIEWER.
             write(doit,'(5a)') 'viewer -mode ',tmode,
      &        ' -s 0 0 0 -file ',lltmp(1:lnblnk(lltmp)),' & '
           endif
-          call usrmsg('starting hidden line viewer via',doit,'-')
+          call usrmsg('Starting hidden line viewer via',doit,'-')
           if(tmode(1:7).eq.'graphic')then ! tmode for runit is different from
                                           ! tmode ESP-r command line argument
              call runit(doit,'-')         ! use '-' to request execute_command_line
@@ -4144,7 +4177,7 @@ C Check if Radiance has been installed. If not do not start e2r.
           if(.NOT.found_ximage)then
             call usrmsg(
      &      'You have not yet installed Radiance so the ESP-r module',
-     &      'e2r will fail to produce correct Radiance files!','W')
+     &      'e2r will fail to produce correct Radiance files.','W')
             return
           endif
         else
@@ -4247,7 +4280,7 @@ C an offset from prj start position.
           write(doit,'(6a)') 'e2r -mode ',tmode,
      &      ' -s 0 0 0 -file ',longtfile(1:lnblnk(longtfile)),brw,' & '
         endif
-        call usrmsg('starting Radiance desktop via',doit,'-')
+        call usrmsg('Starting Radiance desktop via',doit,'-')
         if(tmode(1:7).eq.'graphic')then ! tmode for runit is different from
                                         ! tmode ESP-r command line argument
           call runit(doit,'-')          ! use '-' to request execute_command_line
@@ -4446,7 +4479,7 @@ C items associated in the network apply this transform to.
               call doesflowrefsurface(iicomp,ij,inod,icmp)
               if(inod.gt.0.or.icmp.gt.0)call usrmsg(
      &          'Updating associated network entities.',
-     &          'Please double check!','-')
+     &          'Please double check.','-')
               if(inod.gt.0)then
                 HNOD(INOD,1)=HNOD(INOD,1)+VALX
                 HNOD(INOD,2)=HNOD(INOD,2)+VALY
@@ -4690,7 +4723,7 @@ C zone need to be dealt with.
           if(IAIRN.ge.1.and.ICAAS(IICOMP).ne.0)then
             call usrmsg(
      &      'Updating associated flow entities.',
-     &      'Please check!','-')
+     &      'Please check.','-')
             goforit=.false.
             PI = 4.0 * ATAN(1.0)
             A=-VAL*PI/180.0; CA=COS(A); SA=SIN(A)

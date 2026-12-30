@@ -265,7 +265,7 @@ C position parameters may be on next line.
 
 C Check that ground ambient read.
       if (IGA.eq.0) then
-        call edisp(iuout,'Could not recover ground ambient value !')
+        call edisp(iuout,'Could not recover ground ambient value.')
         call edisp(iuout,'Assuming value of 0.20')
         ga=0.2
       endif
@@ -275,7 +275,7 @@ C Convert month and day to year day.
 
 C Confirm.
       call edisp(iuout,' ')
-      call edisp(iuout,' interpretation of sky file header...')
+      call edisp(iuout,' Interpretation of sky file header...')
       write(outs,'(a,2i3,f6.2,a,a,f5.2,a,f7.1,a,f6.1,a)')
      &     ' gensky ',IMO,IDO,rtime,skopt,' -g ',rgrfl,
      &     ' -a ',sitelat,' -o ',-sitelongdif,' -m 0.0'
@@ -455,9 +455,9 @@ C the ending characters of the file.
           if (tsc(1:2).eq.'  ') then
             if (RVB.ne.'s') then
               if (indxscn.eq.1) then
-                call edisp(iuout,'Sky file undefined!')
+                call edisp(iuout,'Sky file undefined.')
               elseif (indxscn.eq.2) then
-                call edisp(iuout,'Glazing file undefined! ')
+                call edisp(iuout,'Glazing file undefined. ')
               endif
             endif
           else
@@ -504,6 +504,9 @@ C IGL>0 blind control. act='-' standard ='w' wavefront variant.
 #include "e2r_common.h"
 #include "help.h"
 
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
+      character perlcmd*124
       integer lnblnk  ! function definition
       character file*72,tfile*72
       character act*1
@@ -692,8 +695,10 @@ C Materials files for ESP-r and possibly Wavefront variants.
         endif
       endif
 
-C Shell command for modish.pl.
-      call system("perl /opt/esp-r/bin/modish/perlfix.pl")
+C Shell command for modish.pl (in the install folder).
+      write(perlcmd,'(3a)') 'perl ',dinstpath(1:lnblnk(dinstpath)),
+     &  '/bin/modish/perlfix.pl'
+      call system(perlcmd)
 
 C If creating wavefront variant the scene is obj??.rad
       if(act(1:1).eq.'w'.or.act(1:1).eq.'W')then
@@ -922,7 +927,7 @@ C << needs to be fixed to hold additional (say 10) scene files >>
       return
 
  102  CALL ERPFREE(ITA3,ISTAT)
-      call edisp(iuout,'Problem scanning the scene!')
+      call edisp(iuout,'Problem scanning the scene.')
       ier=-1
       return
 

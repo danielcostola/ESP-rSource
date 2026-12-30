@@ -109,7 +109,7 @@ C Attributes of the session log file.
       dimension ICLM(24,MCM)
 
       CHARACTER CLMLOC*42
-      CHARACTER LASCI*96,outs*124,OUTSTR*124,a*2
+      CHARACTER LASCI*(*),outs*124,OUTSTR*124,a*2
       integer IREAD  ! set to 1 if day demarcation lines
 
       integer CFIND(MCM) ! Metric indices of each column in the file
@@ -165,7 +165,7 @@ C Set version number and number of metrics.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'weather head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'weather head 2',IER)
@@ -228,7 +228,7 @@ C no version number it's version 1.
 
 C Header line 1: location          
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
 C Header line 2: year, latitude, longitude difference
           CALL STRIPC(IUNIT,OUTSTR,3,ND,1,'clm head 2',IER)
@@ -280,7 +280,7 @@ C Header line 4: period
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 3',IER)
         elseif(ICDESC.eq.1)then
           CALL STRIPC(IUNIT,OUTSTR,0,ND,1,'clm head 1',IER)
-          write(CFLOC,'(a)') OUTSTR(1:lnblnk(OUTSTR))
+          CFLOC=OUTSTR(1:lnblnk(OUTSTR))  ! truncates long names
 
           CALL STRIPC(IUNIT,OUTSTR,99,ND,1,'clm head 2',IER)
           K=0
@@ -356,6 +356,20 @@ C Define the year if not already done.
         do k=8,MCM
           CMCOL(k)=0
         enddo
+      endif
+
+C In silent mode do not assume day demarcation lines: look at the
+C first data line (demarcation lines start with '*').
+      if(silent)then
+   15   READ(IUNIT,'(a)',IOSTAT=ISTAT)OUTSTR
+        if(ISTAT.eq.0.and.(OUTSTR(1:1).eq.'#'.or.
+     &    lnblnk(OUTSTR).eq.0))goto 15
+        if(ISTAT.eq.0)then
+          outs=ADJUSTL(OUTSTR)
+          IREAD=0
+          if(outs(1:1).eq.'*')IREAD=1
+          BACKSPACE(IUNIT)
+        endif
       endif
 
 C Loop through days.
@@ -520,7 +534,7 @@ C elsewhere.
 
       CHARACTER CLMLOC*42
       CHARACTER DFILE*96
-      CHARACTER LASCI*96,outs*124,OUTSTR*124,msgl2*48
+      CHARACTER LASCI*(*),outs*124,OUTSTR*124,msgl2*48
       CHARACTER IMPT*50,KEY*1,units*20
       DIMENSION IMPT(35),IMSTC(MCM),ITUNITS(MCM),MITUNITS(MCM)
       character word*32  ! for skipped column data
@@ -579,14 +593,14 @@ C End of file encountered, close the file and return to menu.
 
 C Page this menu if needed.
       MHEAD=5
- 28   WRITE(IMPT(1),'(A,A)') '1 Import file: ',LASCI(1:26)
-      WRITE(IMPT(2),'(A,I3)') '2 Begin reading @ line: ',IMSTL
+ 28   WRITE(IMPT(1),'(A,A)') '1 import file: ',LASCI(1:26)
+      WRITE(IMPT(2),'(A,I3)') '2 begin reading @ line: ',IMSTL
       if(IREAD.eq.0)then
-        WRITE(IMPT(3),'(A)') '3 Demarcation lines: none'
+        WRITE(IMPT(3),'(A)') '3 demarcation lines: none'
       else
-        WRITE(IMPT(3),'(A)') '3 Demarcation lines: yes skip'
+        WRITE(IMPT(3),'(A)') '3 demarcation lines: yes skip'
       endif
-      write(IMPT(4),'(A,A)') '4 Enter site data'
+      write(IMPT(4),'(A,A)') '4 enter site data'
       IMPT(5) =      '  - - Column associations & units: - - - '
 
       ILEN=MCM*2
@@ -743,10 +757,10 @@ C If a long list include page facility text.
       else
         write(IMPT(M+1),'(a,i2,a,i2)')'0 page --- part: ',IPM,' of ',MPM
       endif
-      IMPT(M+2) = '! View start of import file            '
-      IMPT(M+3) = '< Import data                          '
-      IMPT(M+4) = '? Help                                 '
-      IMPT(M+5) = '- Exit                                 '
+      IMPT(M+2) = '! view start of import file            '
+      IMPT(M+3) = '< import data                          '
+      IMPT(M+4) = '? help                                 '
+      IMPT(M+5) = '- exit                                 '
 
 C Help text for this menu.
       helptopic='clm_import_param'
@@ -947,7 +961,7 @@ C Check we have all the required metrics.
           helptopic='not_enough_metrics'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(
-     &      'Not enough parameters for a usable weather file!',
+     &      'Not enough parameters for a usable weather file.',
      &      'Continue?',ok,nbhelp)
 
           helptopic='clm_import_param'
@@ -1260,7 +1274,7 @@ C See comments for subroutine MKBCLM above for a detailed explaination.
       COMMON/CLMDT1/CLMLOC
       DIMENSION ICLM(24,MCM),RCLM(MCM),iclmcolarr(MCM),iclmarr(24,MCM)
       logical hasarr
-      CHARACTER LASCI*96,outs*124,CLMLOC*42,outsd*124
+      CHARACTER LASCI*(*),outs*124,CLMLOC*42,outsd*124
       character act*1,tab*1,msg*19
 
       tab = CHAR(9)
@@ -2016,6 +2030,14 @@ C name with the full path.
      &         96,DCLIM,'new weather file',IER,nbhelp)
             endif
 
+            IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+              if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+                LCMDFL=LCLIM; IER=0
+                RETURN
+              endif
+              write(LCMDFL,'(a)') DCLIM(1:lnblnk(DCLIM))
+            ENDIF
             IF(LCMDFL.EQ.' ')GOTO 291
             IER=0
             rescan=.false.
@@ -2046,6 +2068,14 @@ C name with the full path.
             CALL EASKF(LCMDFL,' ','Weather file name?',
      &        96,DCLIM,'weather file',IER,nbhelp)
           endif
+          IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+            if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+              LCMDFL=LCLIM; IER=0
+              RETURN
+            endif
+            write(LCMDFL,'(a)') DCLIM(1:lnblnk(DCLIM))
+          ENDIF
           IF(LCMDFL.EQ.' ')GOTO 289
           IER=0
           rescan=.true.
@@ -2081,6 +2111,14 @@ C name with the full path.
             CALL EASKF(L144,' ','Weather file name?',
      &        96,DCLIM,'weather file name',IER,nbhelp)
           endif
+          IF(IER.EQ.-3)THEN
+C Cancelled: keep the current weather file or use the default.
+            if(LCLIM(1:2).ne.'  '.and.LCLIM(1:4).ne.'UNKN')then
+              LCMDFL=LCLIM; IER=0
+              RETURN
+            endif
+            write(L144,'(a)') DCLIM(1:lnblnk(DCLIM))
+          ENDIF
           IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 290
           call st2file(L144,LCMDFL)
           IER=0
@@ -2406,12 +2444,12 @@ C Comment lines.
       integer cfind(MCM)
 
       CHARACTER CLMLOC*42,WORD*24,uncert*50
-      CHARACTER LASCI*96,outs*124,OUTSTR*248
+      CHARACTER LASCI*(*),outs*124,OUTSTR*248
       character dcline*248
       logical close
 
 C Initial guess on string sizes.
-      character city*32,provence*24,country*24,source*24
+      character city*48,provence*24,country*24,source*24
       character dayname*8,clmcomment*72,dpdescr*24
 
       helpinsub='cfiles'
@@ -2501,7 +2539,7 @@ C actual longitude to get esp-r CLONG
 C Concatenate city state country to CFLOC.
         write(outs,'(5a)') city(1:lnblnk(city)),' ',
      &    provence(1:lnblnk(provence)),' ',country(1:lnblnk(country))
-        write(CFLOC,'(a)') OUTS(1:lnblnk(OUTS))
+        CFLOC=OUTS(1:lnblnk(OUTS))  ! truncates long names
 
 C Set radiation flag to direct normal.
         IDNGH=0
@@ -2736,7 +2774,7 @@ C If there is some data, but not all, ask the user.
         if (itotskycovok.lt.itotskycovtot) then
           rtmp=real(itotskycovok)/real(itotskycovtot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of total cloud cover data is available!'
+     &      'Only ',rtmp,'% of total cloud cover data is available.'
           helptopic='missing_cld_data'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(outs,'Use it?',close,nbhelp)
@@ -2768,7 +2806,7 @@ C If there is some data, but not all, ask the user.
         if (iopqskycovok.lt.iopqskycovtot) then
           rtmp=real(iopqskycovok)/real(iopqskycovtot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of oqaque cloud cover data is available!'
+     &      'Only ',rtmp,'% of oqaque cloud cover data is available.'
           call EASKOK(outs,'Use it?',close,nbhelp)
           if (close) then
             NCM=NCM+1
@@ -2798,7 +2836,7 @@ C If there is some data, but not all, ask the user.
         if (iambpaok.lt.iambpatot) then
           rtmp=real(iambpaok)/real(iambpatot)*100.
           write(outs,'(a,f5.1,a)')
-     &      'Only ',rtmp,'% of atmospheric pressure data is available!'
+     &      'Only ',rtmp,'% of atmospheric pressure data is available.'
           helptopic='missing_prs_data'
           call gethelptext(helpinsub,helptopic,nbhelp)
           call EASKOK(outs,'Use it?',close,nbhelp)

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Commands prj, bps, res, ...: links to /usr/bin/esp-r. A name that another
+# package uses (e.g. clm of mcl) is left alone: "esp-r clm" always works.
+set -e
+if [ "$1" = configure ]; then
+  for f in /usr/lib/esp-r/bin/*; do
+    c="/usr/bin/${f##*/}"
+    if [ ! -e "$c" ] && [ ! -L "$c" ]; then ln -s esp-r "$c"; fi
+  done
+# Links of an ESP-r installed from the source come first in the PATH: warn.
+  old=""; e=esp-r
+  for f in /usr/lib/esp-r/bin/* esp-r; do
+    c="/usr/local/bin/${f##*/}"
+    [ -L "$c" ] || continue
+    t=$(readlink -f "$c") || continue
+    case "$t" in /usr/bin/*|/usr/lib/esp-r/*) continue ;; esac
+    if [ -x "$t" ] && [ -x "${t%/*}/prj" ] && [ -x "${t%/*}/bps" ]; then
+      old="$old $c"
+      if [ "$f" = esp-r ]; then e=/usr/bin/esp-r; fi
+    fi
+  done
+  if [ -n "$old" ]; then
+    b=""; n=""
+    if [ -t 1 ]; then b=$(printf '\033[1m'); n=$(printf '\033[0m'); fi
+    cat <<T
+
+${b}WARNING: another ESP-r is installed on this computer, and its commands come first.
+prj, bps, ... still start the other one, not the version just installed.${n}
+To start this version: $e prj, $e bps, ...
+To use it always, remove the old links, then open a new terminal:
+  sudo rm$old
+
+T
+  fi
+fi
+#DEBHELPER#

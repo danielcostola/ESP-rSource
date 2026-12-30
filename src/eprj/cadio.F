@@ -76,7 +76,7 @@ C Controls model export facilities.
 
       if(.NOT.cfgok)then
         call usrmsg('A model must be loaded before',
-     &              'it can be exported!','W')
+     &              'it can be exported.','W')
          return
       endif
 
@@ -1925,8 +1925,12 @@ C Clear arrays.
 
 C Attempt to scan ESP-r META file.
         LFIL='  '
-  29    CALL EASKS(LFIL,' ','ESP-r META file to import?',
+  29    CALL EASKF(LFIL,' ','ESP-r META file to import?',
      &    72,' ','META file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          RETURN
+        ENDIF
 
 C Read the first couple of lines of the import file to see if it
 C is a DXF file.
@@ -2049,7 +2053,7 @@ C is a DXF file.
           call edisp(iuout,' ')
           call edisp(iuout,'Based on 1st line of file:')
           call edisp(iuout,outstr)
-          call edisp(iuout,'this file is assumed to be a gbXML file.')
+          call edisp(iuout,'This file is assumed to be a gbXML file.')
           call edisp(iuout,'An example of [full path to model folder]:')
           call edisp(iuout,'/home/fred/Models/office')
           cadfmt='gbXML'
@@ -2069,7 +2073,7 @@ C Setup various file names needed.
           if(OUTSTR(1:7).eq.'SECTION')then
             call edisp(iuout,'Based on 2nd line of file:')
             call edisp(iuout,outstr)
-            call edisp(iuout,'this file is assumed to be a DXF file.')
+            call edisp(iuout,'This file is assumed to be a DXF file.')
             cadfmt='DXF '
           else
             call edisp(iuout,
@@ -2284,7 +2288,7 @@ C Passed parameters.
       character outs*124,rootp*84,separ*42
       character doit*248
       character exdescr*81,doc*72,head*50
-      character cfg*144,cfg_path*84,cfg_root*72,doc_file*96
+      character cfg*144,cfg_path*84,cfg_root*72,doc_file*144
       character ilog*144
       character tmode*12
 
@@ -2347,7 +2351,7 @@ C Read the header and see if '*EXEMPLARS'
       CALL STRIPC(iexfil,OUTSTR,0,ND,0,'exemplars header',IER)
       if(outstr(1:10).ne.'*EXEMPLARS')then
         call edisp(iuout,' ')
-        call edisp(iuout,'This is not an exemplars file!')
+        call edisp(iuout,'This is not an exemplars file.')
         ier=1
         return
       endif
@@ -2663,7 +2667,7 @@ C of either DOS or Unix type is reached.
                 ilexem = lnblnk(exemplar)  ! last character
                 ipos = ilexem
                 call edisp(iuout,'  ')
-                call edisp(iuout,'parsing:')  ! echo if gtk
+                call edisp(iuout,'Parsing:')  ! echo if gtk
                 call edisp(iuout,exemplar)
                 call pauses(1)
  344            continue
@@ -2752,9 +2756,9 @@ C word in the path to the exemplar root folder.
                   if(itrc.gt.0)then
                     call edisp(iuout,'rootp is:')
                     call edisp(iuout,rootp)
-                    call edisp(iuout,'cfg folder is:')
+                    call edisp(iuout,'Cfg folder is:')
                     call edisp(iuout,cfg_path)
-                    call edisp(iuout,'cfg root is:')
+                    call edisp(iuout,'Cfg root is:')
                     call edisp(iuout,cfg_root)
                   endif
                   call pauses(1)
@@ -2793,8 +2797,18 @@ C If prj was started in a model folder prepend to path.
      &                cfg_root(1:lcfgr)
                     helptopic='exemplar_copy_to'
                     call gethelptext(helpinsub,helptopic,nbhelp)
+                    call setbrowseext('/')
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',               
      &                dguess,lltmp,'models folder',IER,nbhelp)
+                    call setbrowseext(' ')
+
+C Cancel: back to the list of exemplar groups.
+                    if(IER.eq.-3)then
+                      exemplar='UNKNOWN'
+                      REWIND(iexfil,ERR=92)
+                      useraction='continue'
+                      goto 41
+                    endif
 
                     write(doit,'(2a)') 'mkdir ',lltmp(1:lnblnk(lltmp))
                     call runit(doit,'-')
@@ -2858,8 +2872,18 @@ C there is a file browser returning folder name via lltmp.
      &                modelroot(1:lcfgr)
                     helptopic='exemplar_copy_to'
                     call gethelptext(helpinsub,helptopic,nbhelp)
+                    call setbrowseext('/')
                     CALL EASKXORGTKF(lguess,' ','Copy model to:',
      &                dguess,lltmp,'models folder',IER,0)
+                    call setbrowseext(' ')
+
+C Cancel: back to the list of exemplar groups.
+                    if(IER.eq.-3)then
+                      exemplar='UNKNOWN'
+                      REWIND(iexfil,ERR=92)
+                      useraction='continue'
+                      goto 41
+                    endif
 
                     lnup=lnblnk(lltmp)
                     lnblankup=iprevblnk(lltmp,lnup)
@@ -2941,7 +2965,7 @@ C up the exemplar name (this assumes a standard layout of model).
      &                fs,'cfg',fs,thecfgis(1:lnblnk(thecfgis))
                     write(cfgpath,'(3a)')upathdos(1:lnblnk(upathdos)),
      &                fs,'cfg'
-                    call edisp(iuout,'after copy is:')
+                    call edisp(iuout,'After copy is:')
                     call edisp(iuout,exemplar)
                     call edisp(iuout,'cfgpath is:')
                     call edisp(iuout,cfgpath)

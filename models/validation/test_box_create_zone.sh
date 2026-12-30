@@ -28,6 +28,7 @@ a # rectangular plan
 4.0 3.0 2.7
 0.0
 0.0
+b # save with separate cnn file
 f # surface attrib
 * # attribute many
 a # name
@@ -122,8 +123,9 @@ y
 b # constructions
 a
 b # create using
-
+b # current format with optical data
 > # save
+
 -
 -
 c # operations

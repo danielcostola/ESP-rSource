@@ -107,32 +107,32 @@ C If daylight factors then set sky to CIE overcast.
       if (SCENEPURP(ISCENE)(1:8).eq.'Day_fact') isky=1
 
 10    INO = -4
-      write(ITEM(1),'(A,F6.1)') 'a Site Latitude: ',sitelat
-      write(ITEM(2),'(A,F6.1)') 'b Longitude diff: ',sitelongdif
+      write(ITEM(1),'(A,F6.1)') 'a site latitude: ',sitelat
+      write(ITEM(2),'(A,F6.1)') 'b longitude diff: ',sitelongdif
 
-      write(ITEM(3),'(A,I6)')   'c Year: ',iryear
+      write(ITEM(3),'(A,I6)')   'c year: ',iryear
       call STDATE(IRYEAR,irdoy,DESCR,DESCR1,DESCR2)
       call EDTIME(rtime,DESCRH,DESCRD,DESCRJ,TIMER)
-      write(ITEM(4),'(A,A,A,A)') 'd Date: ',DESCR1,' @ ',DESCRH
-      write(ITEM(5),'(A,F6.1)')  'e Ground refl: ',rgrfl
+      write(ITEM(4),'(A,A,A,A)') 'd date: ',DESCR1,' @ ',DESCRH
+      write(ITEM(5),'(A,F6.1)')  'e ground refl: ',rgrfl
       if(isky.eq.1)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE std overcast   '
+        write(ITEM(6),'(A)')    'f sky >> CIE std overcast   '
         skopt= ' -c'  
       elseif(isky.eq.2)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE clear (no sun) '
+        write(ITEM(6),'(A)')    'f sky >> CIE clear (no sun) '
         skopt= ' -s'  
       elseif(isky.eq.3)then
-        write(ITEM(6),'(A)')    'f Sky >> CIE clear sunny    '
+        write(ITEM(6),'(A)')    'f sky >> CIE clear sunny    '
         skopt= ' +s' 
       elseif(isky.eq.4)then
-        write(ITEM(6),'(A)')    'f Sky >> Uniform cloudy     '
+        write(ITEM(6),'(A)')    'f sky >> Uniform cloudy     '
         skopt= ' -u'  
       endif
       ITEM(7) =                 '  ------------------------  '
-      ITEM(8) =                 'g Generate sky description  '
-      ITEM(9)=                  '! Browse/edit sky info file '
+      ITEM(8) =                 'g generate sky description  '
+      ITEM(9)=                  '! browse/edit sky info file '
       ITEM(10)=                 '  ------------------------  '
-      ITEM(11)=                 '? Help                      '
+      ITEM(11)=                 '? help                      '
       ITEM(12)=                 '- exit                      '
       NITEMS = 12
 
@@ -228,7 +228,7 @@ c Explains sky & time menu.
         else
           helptopic='sky_file_not_generated'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Sky file not yet generated!',
+          CALL EASKOK('Sky file not yet generated.',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
           goto 10
@@ -367,28 +367,28 @@ C Fictitious transmission threshhold.
 10    INO = -4
       ITEM(1) =       ' Toggles ...                   '
       if(iscope.eq.1)then
-        ITEM(2) =     'a  Filter >> all surfaces      '
+        ITEM(2) =     'a  filter >> all surfaces      '
       elseif(iscope.eq.2)then
-        ITEM(2) =     'a  Filter >> all surfs & obstr '
+        ITEM(2) =     'a  filter >> all surfs & obstr '
       endif
       if(fict)then
-        ITEM(3) =     'b  Fictitious surf >> included '
+        ITEM(3) =     'b  fictitious surf >> included '
       else
-        ITEM(3) =     'b  Fictitious surf >> omitted  '
+        ITEM(3) =     'b  fictitious surf >> omitted  '
       endif
-      ITEM(4) =       'c  Ground topology             '
+      ITEM(4) =       'c  ground topology             '
 
       ITEM(5) =       '  ________________________     '
-      ITEM(6) =       'd Generate description         '
+      ITEM(6) =       'd generate description         '
       ITEM(7) =       '  Browse/edit:                 '
-      ITEM(8) =       'e  Glazing properties& compos. '
-      ITEM(9) =       'f  Opaque surface properites   '
-      ITEM(10) =      'g  Outside composition         '
-      ITEM(11) =      'h  Inside composition          '
+      ITEM(8) =       'e  glazing properties& compos. '
+      ITEM(9) =       'f  opaque surface properites   '
+      ITEM(10) =      'g  outside composition         '
+      ITEM(11) =      'h  inside composition          '
       ITEM(12) =      'i  IES entity xforms           '
       ITEM(13) =      '  ______________________       '
-      ITEM(14)=       '? Help                         '
-      ITEM(15)=       '- Exit                         '
+      ITEM(14)=       '? help                         '
+      ITEM(15)=       '- exit                         '
       NITEMS = 15
 
 C Help text for this menu.
@@ -522,7 +522,7 @@ C Explains composition/geometry menu.
         else
           helptopic='e2r_outside_not_created'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('Descriptions not yet generated!',
+          CALL EASKOK('Descriptions not yet generated.',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
           goto 10
@@ -656,7 +656,7 @@ C If Wavefront variant needed setup rifwave file name.
 
 C Create a glazing file, default type is 'glass' with user choice 
 C to treat as 'mkillum'.
-      call edisp(iuout,' creating glazing file. ')
+      call edisp(iuout,' Creating glazing file. ')
       CALL ERPFREE(iglzfil,ISTAT)
       CALL ERPFREE(iwglzfil,ISTAT)
       CALL ERPFREE(iwmatfil,ISTAT)
@@ -777,7 +777,7 @@ C Aternative glazing descriptions file.
 
 C Create an opaque materials file. Take all of the materials in
 C the existing mlc db and create a set of properties.
-      call edisp(iuout,' creating materials for opaque surfaces. ')
+      call edisp(iuout,' Creating materials for opaque surfaces. ')
       CALL ERPFREE(imatfil,ISTAT)
       if(ACT.eq.'i')then
  20     ltmp72=matfil
@@ -962,7 +962,7 @@ C Repeat for obj.mat.
       endif
 
 C Open the inside geometry/composition file.
-      call edisp(iuout,' creating inside composition. ')
+      call edisp(iuout,' Creating inside composition. ')
       CALL ERPFREE(irzfil,ISTAT)
       if(ACT.eq.'i')then
  22     ltmp72=rzfil
@@ -1305,7 +1305,7 @@ C Add materials based entries (i.e. Wavefront with separate layers).
 
 C Create a obj.rad file for use with Wavefront files. Use the
 C irofile unit temporarily.
-        call edisp(iuout,' creating site for Wavefront. ')
+        call edisp(iuout,' Creating site for Wavefront. ')
         CALL ERPFREE(irofil,ISTAT)
         if (SCENEPURP(ISCENE)(1:8).eq.'External')then
           write(tfile,'(a,a)') runpath(1:lnrp),'obj_ex.rad'
@@ -1521,7 +1521,7 @@ C mesh file depending on the status of both_esp_wave and focus_espg.
         WRITE(irofil,'(a)') '  '
 
 C Close obj.rad file, open the outsite geometry/composition file.
-        call edisp(iuout,' creating outside composition. ')
+        call edisp(iuout,' Creating outside composition. ')
         CALL ERPFREE(irofil,ISTAT)
       endif
 
@@ -2418,7 +2418,7 @@ C Debug.
 C        write(6,*) doit
 
         call runit(doit,'-')
-        call usrmsg('expanding obstructions...done.',' ','-')
+        call usrmsg('Expanding obstructions...done.',' ','-')
 
         CALL ERPFREE(irofil,ISTAT)
         CALL ERPFREE(ita1,ISTAT)
@@ -2429,7 +2429,7 @@ C original outside description file name.
         call FPOPEN(irofil,ISTAT,1,3,pfile)
         write(tfile,'(a,a)') runpath(1:lnrp),'exprofil'
         call FPOPEN(ita1,ISTAT,1,3,tfile)
-        call usrmsg('compacting file...',' ','-')
+        call usrmsg('Compacting file...',' ','-')
 
 C Make sure the first line of the exterior composition follows
 C e2r conventions.
@@ -2445,17 +2445,17 @@ C Remove temporary file and close.
  102    CALL EFDELET(ita1,ISTAT)
         call erpfree(ita1,istat)
         call erpfree(irofil,istat)
-        call usrmsg('compacting file...done.',' ','-')
+        call usrmsg('Compacting file...done.',' ','-')
       endif
 
       return
 
- 101  call edisp(iuout,'error reading temporary outside file.')
+ 101  call edisp(iuout,'Error reading temporary outside file.')
       call erpfree(ita1,istat)
       call erpfree(irofil,istat)
       return
 
- 103  call edisp(iuout,'error writing compact outside file.')
+ 103  call edisp(iuout,'Error writing compact outside file.')
       call erpfree(ita1,istat)
       call erpfree(irofil,istat)
       return

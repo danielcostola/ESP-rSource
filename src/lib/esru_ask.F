@@ -234,6 +234,15 @@ C Recover previous help via dh array.
       return
       end
 
+C ******************** instdir ********************
+C Folder where ESP-r is installed (for the C library).
+      subroutine instdir(dir)
+      character dir*60
+#include "espinstalldir.h"
+      dir=instpath
+      return
+      end
+
 C test subroutinhe to capture help text from external file (to be
 C found in the ESP-r distribution lib folder) with file ending
 C of *.help
@@ -566,7 +575,7 @@ C Check if there is an alternative help text file. If not give up.
         elseif(trywhich.eq.4)then
           continue
         endif
-        h(1)='No help found for this topic!'
+        h(1)='No help found for this topic.'
         write(h(2),'(5a)') topic(1:lnt),' in ',sub(1:lns),
      &    ' of application ',app(1:lna)
         nbhelp=2
@@ -679,10 +688,10 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpcurrentreal: permission error composing help.'
+     &    'HELPCURRENTREAL: permission error composing help.'
         call edisp(iuout,outs)
       else
-        write(outs,*) 'helpcurrentreal: error composing help.'
+        write(outs,*) 'HELPCURRENTREAL: error composing help.'
         call edisp(iuout,outs)
       endif
       return
@@ -726,11 +735,11 @@ C Get to work.
 
    1  if(IOS.eq.2)then
         write(outs,*) 
-     &    'helpwithblank: permission error composing help.'
+     &    'HELPWITHBLANK: permission error composing help.'
         call edisp(iuout,outs)
         ier=2
       else
-        write(outs,*) 'helpwithblank: error composing help.'
+        write(outs,*) 'HELPWITHBLANK: error composing help.'
         call edisp(iuout,outs)
         ier=1
       endif

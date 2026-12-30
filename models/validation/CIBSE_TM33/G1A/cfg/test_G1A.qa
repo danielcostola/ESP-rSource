@@ -1,0 +1,89 @@
+Synopsis
+ 
+This is a synopsis of the model G1A materials are used in the constructions
+(QA gives the results)l defined in test_G1A.cfg generated on Wed May 24
+21:48:49 2006. Notes associated with the model are in test_G1A.log
+ 
+ 
+The model is located at latitude   50.00 with a longitude difference of   0.00
+from the local time meridian. The year used in simulations is 2000 and
+weekends occur on Saturday and Sunday.
+ 
+The site exposure is typical city centre and the ground reflectance is 0.20.
+ 
+The climate used is: ESP test climate and is held in:
+/usr/esru/esp-r/climate/clm67.
+ 
+Databases associated with the model:
+ pressure distributions : /usr/esru/esp-r/databases/pressc.db1
+ materials              : ../dbs/TM33.pdb
+ constructions          : ../dbs/TM33.mlc
+ plant components       : /usr/esru/esp-r/databases/plantc.db1
+ event profiles         : /usr/esru/esp-r/databases/profiles.db1
+ optical properties     : /usr/esru/esp-r/databases/optics.db2
+ 
+ ____________________________________________________________
+ Multi-layer constructions used:
+ 
+ Details of opaque construction: test_G1A_1st
+ 
+ Layer|Prim|Thick |Conduc-|Density|Specif|IR  |Solr|Diffu| R    |Descr
+      |db  |(mm)  |tivity |       |heat  |emis|abs |resis|m^2K/W
+ Ext     1   10.0     1.130  2000.  1000. 0.01 0.01    10.  0.01 cast_concrete_CIBSE_GuideA
+    2    2   10.0     0.840  1700.   800. 0.01 0.01    10.  0.01 Outer_brick_CIBSE_GuideA
+    3    3   10.0     1.150  1800.  1000. 0.01 0.01    10.  0.01 Medium_weight_concrete_BS_EN17
+    4    4   10.0     1.650  2000.  1000. 0.01 0.01    10.  0.01 Medium_no2_weight_concrete_BS_
+    5    5   10.0     0.035    30.  1000. 0.01 0.01    10.  0.29 Mineral_fibre_CIBSE_GuideA
+    6    6   10.0     0.035    25.  1400. 0.01 0.01    10.  0.29 Expanded_polysterene_CIBSE_Gui
+    7    7   10.0     0.140   530.  1800. 0.01 0.01    10.  0.07 Plywood_sheathing_CIBSE_GuideA
+ Int     8   10.0     0.090   300.  1600. 0.01 0.01    10.  0.11 Timber_board_BS_EN1745
+ Standardised U value =    1.03
+ Total area of test_G1A_1st is     12.00
+ 
+ Details of opaque construction: test_G1A_2nd
+ 
+ Layer|Prim|Thick |Conduc-|Density|Specif|IR  |Solr|Diffu| R    |Descr
+      |db  |(mm)  |tivity |       |heat  |emis|abs |resis|m^2K/W
+ Ext     9   10.0     0.240  1000.  1600. 0.01 0.01    10.  0.04 Timber_no2_board_BS_EN1745
+    2   10   10.0     0.360   700.  1000. 0.01 0.01    10.  0.03 Asbestos_cement_iSBEM
+    3   11   10.0     0.560  1700.  1000. 0.01 0.01    10.  0.02 Brick_inner_leaf_iSBEM
+    4   12   10.0     0.058    20.  1000. 0.01 0.01    10.  0.17 Carpet_iSBEM
+    5   13   50.0     0.040    15.  1300. 0.01 0.01    10.  1.25 EPS_insul_50mm_iSBEM
+    6   14   10.0     2.300  2600.  1000. 0.01 0.01    10.  0.00 Sandstone_iSBEM
+    7   21   10.0     0.990  1800.   850. 0.90 0.80    10.  0.01 Brick
+ Int    22   10.0     0.040    30.   850. 0.01 0.60    10.  0.25 Insulation 1
+ Standardised U value =    0.51
+ Total area of test_G1A_2nd is     12.00
+ 
+ Details of opaque construction: test_G1A_3rd
+ 
+ Layer|Prim|Thick |Conduc-|Density|Specif|IR  |Solr|Diffu| R    |Descr
+      |db  |(mm)  |tivity |       |heat  |emis|abs |resis|m^2K/W
+ Ext    23   10.0     0.790  1600.   850. 0.01 0.60    10.  0.01 Masonry
+    2   24   10.0     0.700  1400.   850. 0.90 0.30    10.  0.01 Plaster 1
+    3   25   10.0     0.210   900.   850. 0.90 0.30    10.  0.05 Plaster 2
+    4   26   10.0     0.230  1500.  1500. 0.90 0.80    10.  0.04 Covering
+    5   27   10.0     1.400  2000.   850. 0.01 0.60    10.  0.01 Cement screed
+    6   28   10.0     0.060   400.   840. 0.90 0.30    10.  0.17 Acoustic tile
+    7   29   10.0     0.230  1500.  1300. 0.00 0.90    10.  0.04 Tiles (0e)
+ Int    30   10.0     0.040    50.   850. 0.90 0.80    10.  0.25 Insulation 2
+ Standardised U value =    1.31
+ Total area of test_G1A_3rd is     10.80
+ 
+ Details of opaque construction: test_G1A_4th
+ 
+ Layer|Prim|Thick |Conduc-|Density|Specif|IR  |Solr|Diffu| R    |Descr
+      |db  |(mm)  |tivity |       |heat  |emis|abs |resis|m^2K/W
+ Ext    31   10.0     2.100  2400.   850. 0.90 0.80    10.  0.00 Concrete
+    2   37   10.0     0.150   650.  1600. 0.90 0.80    10.  0.07 Timber
+ Int    34   10.0     0.990  1800.   850. 0.00 0.80    10.  0.01 Brick (zero ext ir)
+ Standardised U value =    3.85
+ Total area of test_G1A_4th is     18.90
+ 
+ Details of opaque construction: test_G1A_5th
+ 
+ Layer|Prim|Thick |Conduc-|Density|Specif|IR  |Solr|Diffu| R    |Descr
+      |db  |(mm)  |tivity |       |heat  |emis|abs |resis|m^2K/W
+    1   33   18.0     1.060  2500.  1000. 0.84 0.60    10.  0.02 6mm glass
+ Standardised U value =    5.13
+ Total area of test_G1A_5th is      8.10

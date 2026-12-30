@@ -610,8 +610,12 @@ C Clear and start new zone or ground topology or obstruction.
           else
             ltmp=gtgeom
           endif
- 56       CALL EASKS(ltmp,'Ground topology/geometry file name ? ',
+ 56       CALL EASKF(ltmp,'Ground topology/geometry file name ? ',
      &      ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 142
+          ENDIF
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             gtgeom=ltmp
           else
@@ -684,7 +688,7 @@ C << Unix vs NT needs to be updated >>
      &      IER,nbhelp)
           IF(zd.eq.' '.or.ier.ne.0)goto 43
         endif
-        call edisp(iuout,'BEGIN ENTERING POINTS NOW...')
+        call edisp(iuout,'Begin entering points now...')
         INO=14+m+n
         goto 29
 
@@ -1294,8 +1298,12 @@ C << TODO clear doors and windows as well >>
             else
               ltmp=gtgeom
             endif
- 46         CALL EASKS(ltmp,' Ground topology/geometry file name ? ',
+ 46         CALL EASKF(ltmp,' Ground topology/geometry file name ? ',
      &        ' ',72,'grnd.geo','ground geom file',IER,nbhelp)
+            IF(IER.EQ.-3)THEN
+              IER=0
+              GOTO 142
+            ENDIF
             if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
               gtgeom=ltmp
             else
@@ -1395,7 +1403,7 @@ C First check to see if there is a non-blank ZN.
         if(ZN(1:2).eq.'  ')then
           helptopic='click_option_mistake'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          call easkok('No zone name found!','Proceed?',
+          call easkok('No zone name found.','Proceed?',
      &      ok,nbhelp)
           if(.NOT.ok) goto 142
         endif
@@ -1409,12 +1417,12 @@ C points at fixed Z or ground vertices.
 C Adding vertices to the zone, if colour monitor use green colour.
           call edisp(iuout,
      &      'Select vertices via cursor...type `e` to finish.')
-          call edisp(iuout,'type `d` to delete the latest vertex.')
+          call edisp(iuout,'Type `d` to delete the latest vertex.')
           if(xbmgrid)then
             if(xbmsnap)then
-              call edisp(iuout,'type `s` to turn off snap-to grid.')
+              call edisp(iuout,'Type `s` to turn off snap-to grid.')
             else
-              call edisp(iuout,'type `s` to turn on snap-to grid.')
+              call edisp(iuout,'Type `s` to turn on snap-to grid.')
             endif
           endif
           if(trimmed)call edisp(iuout,'and type `p` to pan bitmap.')
@@ -1446,13 +1454,13 @@ C Toggle on/off the snap-to grid.
             if(xbmgrid)then
               if(xbmsnap)then
                 xbmsnap=.false.
-                call edisp(iuout,'snap-to grid is off...')
+                call edisp(iuout,'Snap-to grid is off...')
               else
                 xbmsnap=.true.
-                call edisp(iuout,'snap-to grid is on...')
+                call edisp(iuout,'Snap-to grid is on...')
               endif
             else
-              call edisp(iuout,'no grid so ingnore `s` keypress...')
+              call edisp(iuout,'No grid so ingnore `s` keypress...')
             endif
             goto 146
           endif
@@ -1571,7 +1579,7 @@ C vertices might be used.
               if(CLOSEX.and.CLOSEY)unique=.false.
   76        continue
             if(.NOT.unique)then
-              call edisp(iuout,'duplicate vertex...try again.')
+              call edisp(iuout,'Duplicate vertex...try again.')
               goto 146
             endif
           endif
@@ -1770,7 +1778,7 @@ C Refresh the bitmap.
      &         ixo,iyo,completed,other,lastwalllist)
 
 C Reset to enter the clicking.
-              call edisp(iuout,'BEGIN RE-ENTERING POINTS NOW...')
+              call edisp(iuout,'Begin re-entering points now...')
               INO=14+m+n
               goto 29
             endif
@@ -1891,13 +1899,13 @@ C lastly, update the configuration file.
               NCCODE(ICOMP)=NCOMP
               if(OKC)then
                 icascf(NCOMP)=0
-                call usrmsg(' updating control for additional zone...',
+                call usrmsg(' Updating control for additional zone...',
      &            ' ','P')
                 call CTLWRT(ICTLF,IER)
                 call usrmsg(' ',' ','-')
               endif
               CALL EMKCFG('-',IER)
-              call usrmsg(' updating model for additional zone...done.',
+              call usrmsg(' Updating model for additional zone...done.',
      &          ' ','P')
 
 C Save the extrusion points to the history list. Set iphisznst
@@ -1935,18 +1943,18 @@ C bitmap to be panned if necessary during the process.
           call edisp(iuout,
      & 'top, preferably start near the lower left corner and...')
           call edisp(iuout,
-     & 'type `d` to delete last point, `e` to finish. If you mess')
+     & 'Type `d` to delete last point, `e` to finish. If you mess')
           call edisp(iuout,
      & 'up type `e` and then select option to re-start the zone.')
           if(xbmgrid)then
             if(xbmsnap)then
-              call edisp(iuout,'type `s` to turn off snap-to grid.')
+              call edisp(iuout,'Type `s` to turn off snap-to grid.')
             else
-              call edisp(iuout,'type `s` to turn on snap-to grid.')
+              call edisp(iuout,'Type `s` to turn on snap-to grid.')
             endif
           endif
           if(trimmed)call edisp(iuout,
-     &      'type `p` to pan bitmap (if a large zone).')
+     &      'Type `p` to pan bitmap (if a large zone).')
           NW=0  ! reset number of corners to zero
  246      CALL trackview(iik,iixx,iiyy)
           ixx=int(iixx); iyy=int(iiyy)
@@ -2061,10 +2069,10 @@ C Use logic for creating obstructions (duplicate of izdoor.eq.4)
                 if(xbmgrid)then
                   if(xbmsnap)then
                     call edisp(iuout,
-     &   'type `s` to turn off snap-to grid (before starting block).')
+     &   'Type `s` to turn off snap-to grid (before starting block).')
                   else
                     call edisp(iuout,
-     &   'type `s` to turn on snap-to grid (before starting block).')
+     &   'Type `s` to turn on snap-to grid (before starting block).')
                   endif
                 endif
                 if(trimmed)then
@@ -2087,10 +2095,10 @@ C Use clickobstructions to gather locations & form of obstructions.
               if(xbmgrid)then
                 if(xbmsnap)then
                  call edisp(iuout,
-     &   'type `s` to turn off snap-to grid (before starting block).')
+     &   'Type `s` to turn off snap-to grid (before starting block).')
                 else
               call edisp(iuout,
-     &   'type `s` to turn on snap-to grid (before starting block).')
+     &   'Type `s` to turn on snap-to grid (before starting block).')
                 endif
               endif
               if(trimmed)then
@@ -2120,13 +2128,13 @@ C Toggle on/off the snap-to grid.
             if(xbmgrid)then
               if(xbmsnap)then
                 xbmsnap=.false.
-                call edisp(iuout,'snap-to grid is off...')
+                call edisp(iuout,'Snap-to grid is off...')
               else
                 xbmsnap=.true.
-                call edisp(iuout,'snap-to grid is on...')
+                call edisp(iuout,'Snap-to grid is on...')
               endif
             else
-              call edisp(iuout,'no grid so ingnore `s` keypress...')
+              call edisp(iuout,'No grid so ingnore `s` keypress...')
             endif
             goto 246
           endif
@@ -2432,7 +2440,7 @@ C might not match a previous zone corner.
               if(CLOSEX.and.CLOSEY)unique=.false.
             enddo
             if(.NOT.unique)then
-              call edisp(iuout,'duplicate corner...try again.')
+              call edisp(iuout,'Duplicate corner...try again.')
               goto 246
             endif
           endif
@@ -2574,7 +2582,7 @@ C Refresh the bitmap.
      &         ixo,iyo,completed,other,lastwalllist)
 
 C Reset to enter the clicking.
-              call edisp(iuout,'BEGIN RE-ENTERING POINTS NOW...')
+              call edisp(iuout,'Begin re-entering points now...')
               INO=14+m+n
               goto 29
             endif
@@ -3101,13 +3109,13 @@ C lastly, update the configuration file.
             NCCODE(ICOMP)=NCOMP
             if(OKC)then
               icascf(NCOMP)=0
-              call usrmsg(' updating control for additional zone...',
+              call usrmsg(' Updating control for additional zone...',
      &        ' ','P')
               call CTLWRT(ICTLF,IER)
               call usrmsg(' ',' ','-')
             endif
             CALL EMKCFG('-',IER)
-            call usrmsg(' updating model for additional zone...done.',
+            call usrmsg(' Updating model for additional zone...done.',
      &        ' ','P')
 
 C Save the floor plan base points to the history list. Set iphisznst
@@ -3164,9 +3172,9 @@ C Currently unused option.
 C Error.
   99  if(IOS.eq.2)then
         call edisp(iuout,
-     &    'permissions problem determining bitmap file type.')
+     &    'Permissions problem determining bitmap file type.')
       else
-        call edisp(iuout,'problem determining bitmap file type.')
+        call edisp(iuout,'Problem determining bitmap file type.')
       endif
       goto 3
 
@@ -4816,13 +4824,13 @@ C Toggle on/off the snap-to grid.
         if(xbmgrid)then
           if(xbmsnap)then
             xbmsnap=.false.
-            call edisp(iuout,'snap-to grid is off...')
+            call edisp(iuout,'Snap-to grid is off...')
           else
             xbmsnap=.true.
-            call edisp(iuout,'snap-to grid is on...')
+            call edisp(iuout,'Snap-to grid is on...')
           endif
         else
-          call edisp(iuout,'no grid so ingnore `s` keypress...')
+          call edisp(iuout,'No grid so ingnore `s` keypress...')
         endif
         goto 346
       endif
@@ -5248,13 +5256,13 @@ C Toggle on/off the snap-to grid.
         if(xbmgrid)then
           if(xbmsnap)then
             xbmsnap=.false.
-            call edisp(iuout,'snap-to grid is off...')
+            call edisp(iuout,'Snap-to grid is off...')
           else
             xbmsnap=.true.
-            call edisp(iuout,'snap-to grid is on...')
+            call edisp(iuout,'Snap-to grid is on...')
           endif
         else
-          call edisp(iuout,'no grid so ingnore `s` keypress...')
+          call edisp(iuout,'No grid so ingnore `s` keypress...')
         endif
         goto 346
       endif
@@ -5339,7 +5347,7 @@ C Remember the furniture origin so it can be drawn on refreshes.
 
       if(nboffurnpts+1.gt.40)then
         call usrmsg('At limit of funiture origins.',
-     &    'type `e` to end.','W')
+     &    'Type `e` to end.','W')
         goto 346
       endif
       nboffurnpts=nboffurnpts+1

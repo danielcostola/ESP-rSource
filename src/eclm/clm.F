@@ -91,7 +91,7 @@ C Ask to overwrite flag.
       dimension ITEM(22)
       character LASCI*96,outs*124,outs248*248
       character PERST1*14,PERST2*44,PERST3*44,LCMDFL*144
-      character inf*144,ascif*96,pascif*96,llasci*144
+      character inf*144,ascif*144,pascif*144,llasci*144
       character pact*16,aut*12,paction*16
       character path*72,xfile*144,tg*1,delim*1
       character tab*1,fs*1,OUTSTR*124
@@ -643,7 +643,7 @@ C Setup and pass in parameters to win3d.
           ENDIF
           CALL CLMGRF
         else
-          call edisp(iuout,' Not in graphic window!')
+          call edisp(iuout,' Not in graphic window.')
         endif
 
 C Psychrometric analysis. Enlarge graphics area if small.
@@ -683,7 +683,7 @@ C Setup and pass in parameters to win3d.
           ENDIF
           CALL PSYCHART
         else
-          call edisp(iuout,' Not in graphic window!')
+          call edisp(iuout,' Not in graphic window.')
         endif
 
 C Tabular analysis. Switch to monospace small font in text feedback.
@@ -713,7 +713,7 @@ C Change radiation type.
         CALL EASKI(IANS,' ','Password? ',
      &    0,'-',0,'-',0,'password',IER,nbhelp)
         IF(IANS.NE.101)then
-          call usrmsg(' ','Password incorrect!','-')
+          call usrmsg(' ','Password incorrect.','-')
           goto 3
         endif
 
@@ -743,7 +743,7 @@ C Change radiation type.
           CALL CLMMDN2O
         endif
         goto 3
- 1000   call edisp(iuout,' CLM: weather file read/write error!')
+ 1000   call edisp(iuout,' CLM: weather file read/write error.')
         goto 3
 
 C Edit site attributes.
@@ -809,6 +809,10 @@ C name with the full path.
         endif
         CALL EASKF(LLASCI,' ','ASCII weather file?',
      &    ISTRW,DCLIM,'ASCII weather file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         IF(LLASCI(1:2).EQ.'  '.or.LLASCI(1:4).eq.'UNKN')GOTO 290
 
 C Cast back to 96 char name.

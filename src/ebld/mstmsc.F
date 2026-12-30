@@ -304,7 +304,7 @@ C TCf     - Future time temperature (C).
         ENDIF
       ENDIF
       IF(XIair01.LT.DBLE(SMALL))then
-        write(outs,'(A,A)')'XIair01: small moist. cap for case of:',
+        write(outs,'(A,A)')'XIAIR01: small moist. cap for case of:',
      &   ' Pvp Pvf TCp TCf  RHfp Xp Xf  Pabs iS'
         call edisp(iuout,outs)
         write(outs,'(4(F8.3,1X),3(F8.5,1X),I6,I2,A)')
@@ -334,7 +334,7 @@ C pressure.
       IF(RH.GT.RHmax)RH=RHmax
       XIair02=RATIO*Ps*Pt/(Pt-Ps*RH)**2 ! Unit [-]? Should be kg/m3 !!?
       IF(XIair02.LT.DBLE(SMALL))then
-        call edisp(iuout,'XIair02: very small moisture capacity.')
+        call edisp(iuout,'XIAIR02: very small moisture capacity.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -372,7 +372,7 @@ C Equivalent to XIair02 but based on a numerical approach.
       X2=HUMRT1(TC,RH1002,PATMOS,0)
       XIair03=(X2-X1)/(RH2-RH1)
       IF(XIair03.LT.DBLE(SMALL))then
-        call edisp(iuout,'XIair03: very small moisture capacity.')
+        call edisp(iuout,'XIAIR03: very small moisture capacity.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -545,7 +545,7 @@ C as a function of temperature (C) (Marieke 1994, Ham 1984).
 
       CPair01=1006.0+TC/200.0+TC*TC/7.5E3
       IF(CPair01.LT.0.0)then
-        call edisp(iuout,'CPair01: negative specific heat capacity.')
+        call edisp(iuout,'CPAIR01: negative specific heat capacity.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -564,7 +564,7 @@ C as a function of temperature (C) (Marieke 1994, Ham 1984).
 
       CPvpr01=1858.4+0.10875*TC+3.083E-4*TC*TC
       IF(CPvpr01.LT.0.0)then
-        call edisp(iuout,'CPvpr01: negative specific heat capacity.')
+        call edisp(iuout,'CPVPR01: negative specific heat capacity.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -584,7 +584,7 @@ C (Marieke 1994, Ham 1984).
 
       CPmst01=CPair01(TC)+X*CPvpr01(TC)
       IF(CPmst01.LT.0.0)then
-        call edisp(iuout,'CPvpr01: negative specific heat capacity.')
+        call edisp(iuout,'CPVPR01: negative specific heat capacity.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -607,7 +607,7 @@ C Pdry - Pressure (Pa).
 
       RHOdry01=DENSIT(1,TC)
       IF(RHOdry01.LT.SMALL)then
-        call edisp(iuout,'RHOdry01: very small density.')
+        call edisp(iuout,'RHODRY01: very small density.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -627,7 +627,7 @@ C ******************** RHOdry02 ********************
       TK=TC+273.15
       RHOdry02=Pt/(TK*Ra)
       IF(RHOdry02.LT.SMALL)then
-        call edisp(iuout,'RHOdry02: very small density.')
+        call edisp(iuout,'RHODRY02: very small density.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -659,7 +659,7 @@ C temperature (C) (Marieke 1994, IEA 1991, vol 1, page 4.8).
         Psat01=100.0*SATVP(TC)
       ENDIF
       IF(Psat01.LT.SMALL)then
-        call edisp(iuout,'Psat01: small saturation vapour pressure.')
+        call edisp(iuout,'PSAT01: small saturation vapour pressure.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -680,7 +680,7 @@ C (Pa) and vapour ratio (kg/kg) (Marieke 1994).
       Rv=461.5
       Pvpr01=X*Pt/((Ra/Rv)+X)
       IF(Pvpr01.LT.0.0)then
-        call edisp(iuout,'Pvpr01: negative vapour pressure.')
+        call edisp(iuout,'PVPR01: negative vapour pressure.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -701,7 +701,7 @@ C and relative humidity (-) (Marieke 1994).
       IF(RH.GT.RHmax)RH=RHmax
       Pvpr02=RH*Psat01(TC)
       IF(Pvpr02.LT.0.0)then
-        call edisp(iuout,'Pvpr02: negative vapour pressure.')
+        call edisp(iuout,'PVPR02: negative vapour pressure.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -727,7 +727,7 @@ C Rv - gas constant for water vapour (J/kg K).
       TK=TC+273.15
       RHOmst01=(Pt-Pv)/(Ra*TK)+Pv/(Rv*TK)
       IF(RHOmst01.LT.SMALL)then
-        call edisp(iuout,'RHOmst01: very small density.')
+        call edisp(iuout,'RHOMST01: very small density.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -749,7 +749,7 @@ C (Marieke 1994).
       Pvpr=Pvpr01(X,Pt)
       RHOmst02=RHOmst01(TC,Pvpr,Pt)
       IF(RHOmst02.LT.SMALL)then
-        call edisp(iuout,'RHOmst02: very small density.')
+        call edisp(iuout,'RHOMST02: very small density.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -772,7 +772,7 @@ C temperature (C)and relative humidity (-) (Marieke 1994).
       Pvpr=RH*Psat01(TC)
       RHOmst03=RHOmst01(TC,Pvpr,Pt)
       IF(RHOmst03.LT.SMALL)then
-        call edisp(iuout,'RHOmst03: very small density.')
+        call edisp(iuout,'RHOMST03: very small density.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -802,7 +802,7 @@ C from altitude if not.
       TK=TC+273.15
       Pt01=Pstnd*EXP(-G*H/(Rav*TK))
       IF(Pt01.LT.0.0)then
-        call edisp(iuout,'Pt01: negative total pressure.')
+        call edisp(iuout,'PT01: negative total pressure.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait

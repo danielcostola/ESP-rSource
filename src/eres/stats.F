@@ -335,7 +335,7 @@ C For each selected zone generate energy balance report.
           endif
  65     continue
         if(SNAPSH)then
-          call usrmsg(' switching from snapshot to integration...',
+          call usrmsg(' Switching from snapshot to integration...',
      &        ' ','P')
           call usrmsg(' ',' ','-')
           SNAPSH=.FALSE.
@@ -445,7 +445,7 @@ C For each selected zone and surface generate energy balance report.
           CALL MOSCAS(izone,isfn,IWHICH)
  165    continue
         if(SNAPSH)then
-          call usrmsg(' switching from snapshot to integration...',
+          call usrmsg(' Switching from snapshot to integration...',
      &        ' ','P')
           call usrmsg(' ',' ','-')
           SNAPSH=.FALSE.
@@ -903,14 +903,14 @@ C Toggle single or multiple line headings.
         if(ILFLAG.GT.2)ILFLAG=0
         if(ILFLAG.eq.0)then
           call edisp(iuout,' ')
-          call edisp(iuout,'column labels on multi-lines ')
+          call edisp(iuout,'Column labels on multi-lines ')
         elseif(ILFLAG.eq.1)then
           call edisp(iuout,' ')
-          call edisp(iuout,'column labels on one line (spreadsheets)')
+          call edisp(iuout,'Column labels on one line (spreadsheets)')
         elseif(ILFLAG.eq.2)then
           call edisp(iuout,' ')
           call edisp(iuout,
-     &      'column labels on one line & no # header lines in files')
+     &      'Column labels on one line & no # header lines in files')
         endif
       elseif(INO.EQ.(NITMS-1)) then
 
@@ -3698,7 +3698,7 @@ C Prepare to recover information from results library.
           CALL EROPER(0,iuout,iunit,izone,IER)  ! for older results library
           if(ip3ver(izone).eq.0)then
             write(outs,'(a,i3,a)') 
-     &      'Operation file for zone ',izone,' periods being sorted!'
+     &      'Operation file for zone ',izone,' periods being sorted.'
             call edisp(iuout,outs)
             call PROCESSOLDCAS(izone,0,iuout)
           endif

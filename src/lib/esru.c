@@ -49,6 +49,9 @@ static int ndata = 0;	/* if 1 allow data editing */
 static long int isnap=1;
 static long int igrid=1;
 
+/* X11 only: name of the arrow to the north. */
+void northlbl_(long int *icol) { }
+
 /* ************ Select a font **************** */
 /* select one of the 8 fonts by its index, load it and update the graphic context.
  * for some reason font_0 has been cleared after initial jwinint call and so
@@ -56,6 +59,12 @@ static long int igrid=1;
  * Displays the vetrices in the smallest font avaialble until more fonts are added
  * Surface normals will be displayed in the font selected by user 
  */
+/* graph axis font (X11 only), ignored here */
+void setaxisfnt_(long int *n)
+{
+  return;
+}
+
 void winfnt_(font_index)
  long int *font_index;
 
@@ -199,6 +208,7 @@ void pauses_(is)
 
 
 /* curmodule - pass in info on the current application from fortran */
+extern void esp_crash_init_(void);
 void curmodule_(fcmodule,len_fcmodule)
   char *fcmodule;	/* f77 application name */
   int  len_fcmodule;	/* length of string passed */
@@ -209,6 +219,7 @@ void curmodule_(fcmodule,len_fcmodule)
   strncpy(cappl,"    ",4);
   f_to_c_l(fcmodule,&len_fcmodule,&l_fcmodule); strncpy(cappl,fcmodule,(unsigned int)l_fcmodule);	/* copy to static */
   cappl[l_fcmodule] = '\0';
+  esp_crash_init_();	/* local crash reports (esru_util.c) */
 /* debug   fprintf(stderr,"the current application is %s\n",cappl); */ 
 }
 

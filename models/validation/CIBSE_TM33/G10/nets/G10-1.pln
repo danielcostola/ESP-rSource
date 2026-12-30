@@ -1,0 +1,54 @@
+# Plant component data base:
+../dbs/plantc.db1                                                     
+# Project title:
+                                                                      
+# Total no. of specified components and simulation type
+    6    3
+#->   1, air cooling coil; 1 node model ; flux control                           
+  A_cool_coil        4
+    1        # Component has   1 control variable(s).
+  180000.
+    3
+  15.000       1000.0       3.5000    
+#->   2, air heating coil; 1 node model ; flux control                           
+  B_heat_coil        5
+    1        # Component has   1 control variable(s).
+  34000.
+    3
+  15.000       1000.0       3.5000    
+#->   3, centrifugal fan, 1 node model ; flow control                            
+  C_fan             101
+    1        # Component has   1 control variable(s).
+  7.2
+    6
+  10.000       500.00       7.0000       6736.8       7.2000       1.0000    
+#->   4, air mixing box or converging junction; 1 node model                     
+  off_C_coil         1
+    0        # Component has   0 control variable(s).
+    3
+  1.0000       500.00       3.5000    
+#->   5, air duct; 1 node model                                                  
+  off_H_coil         6
+    0        # Component has   0 control variable(s).
+    6
+  9.2500       500.00       0.0000      0.12500       5.0000      0.12270E-01
+#->   6, air duct; 1 node model                                                  
+  C_coil_bpass       6
+    0        # Component has   0 control variable(s).
+    6
+  9.2500       500.00       0.0000      0.12500       5.0000      0.12270E-01
+# The following is a list of component connections.
+  7          # Total number of connections
+# receiving       node  conncn sending          node  diversion  suppl1   suppl2
+# component              type  component                ratio
+  A_cool_coil       1     4     C_fan             1    0.940     0.00        #  1
+  off_C_coil        1     3     A_cool_coil       1    1.000                 #  2
+  B_heat_coil       1     3     off_C_coil        1    1.000                 #  3
+  off_H_coil        1     3     B_heat_coil       1    1.000                 #  4
+  C_fan             1     3     off_H_coil        1    1.000                 #  5
+  off_C_coil        1     3     C_coil_bpass      1    1.000                 #  6
+  C_coil_bpass      1     4     C_fan             1    0.060     0.00        #  7
+# No containment temperatures defined
+  0
+# No mass flow network defined.
+    0

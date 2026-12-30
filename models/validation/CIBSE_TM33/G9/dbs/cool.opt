@@ -1,0 +1,48 @@
+# optical properties db for transparent,
+# constructions (TMC) and casual gain control
+# 
+# Glazed info follows:
+# 12 char id |  description       | thick | blind
+SG_CEN_shd    :CEN shaded single 6mm glazing
+# def lyr, tmc lyr, vis trn, sol refl, sol absor, U val
+  1   3  0.111  0.503  0.000  5.400
+# direct trn @ 5 angles, total heat gain @ 5 angles
+  0.170 0.161 0.142 0.096 0.044 0.228 0.220 0.201 0.153 0.087
+# refr index, absorption @ 5 angles for each tmc layer
+  1.520 0.310 0.317 0.316 0.305 0.233
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.016 0.017 0.017 0.015 0.011
+# 12 char id |  description       | thick | blind
+DG_CEN_shd    :CEN shaded double 6mm glazing
+# def lyr, tmc lyr, vis trn, sol refl, sol absor, U val
+  1   5  0.102  0.506  0.000  5.400
+# direct trn @ 5 angles, total heat gain @ 5 angles
+  0.145 0.135 0.115 0.069 0.025 0.196 0.187 0.168 0.118 0.062
+# refr index, absorption @ 5 angles for each tmc layer
+  1.520 0.318 0.325 0.325 0.316 0.240
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.017 0.018 0.019 0.018 0.015
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.014 0.014 0.014 0.010 0.006
+# 12 char id |  description       | thick | blind
+DG_CEN        :CEN double 6mm glazing
+# def lyr, tmc lyr, vis trn, sol refl, sol absor, U val
+  1   3  0.800  0.506  0.000  5.400
+# direct trn @ 5 angles, total heat gain @ 5 angles
+  0.710 0.651 0.604 0.441 0.201 0.749 0.731 0.687 0.520 0.265
+# refr index, absorption @ 5 angles for each tmc layer
+  1.520 0.113 0.124 0.134 0.148 0.154
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.087 0.094 0.097 0.087 0.062
+# 12 char id |  description       | thick | blind
+DG_CEN_5l     :CEN 5layer double 6mm glazing
+# def lyr, tmc lyr, vis trn, sol refl, sol absor, U val
+  1   5  0.102  0.506  0.000  5.400
+# direct trn @ 5 angles, total heat gain @ 5 angles
+  0.710 0.651 0.604 0.441 0.201 0.749 0.731 0.687 0.520 0.265
+# refr index, absorption @ 5 angles for each tmc layer
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.113 0.124 0.134 0.148 0.154
+  1.000 0.001 0.001 0.001 0.001 0.001
+  1.520 0.087 0.094 0.097 0.087 0.062

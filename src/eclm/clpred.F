@@ -115,11 +115,11 @@ C PLAST holds previous values of current focus.
       CALL EKPAGE(IPACT)
 
       if(imode.eq.1)then
-        ITEM(1)='1 Change period           '
+        ITEM(1)='1 change period           '
       elseif(imode.eq.2)then
-        ITEM(1)='1 Change transform period '
+        ITEM(1)='1 change transform period '
       elseif(imode.eq.3)then
-        ITEM(1)='1 Change curve-fit period '
+        ITEM(1)='1 change curve-fit period '
       endif
       ITEM(2) ='  ------------------------ '
 
@@ -141,24 +141,24 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN  
         ITEM(M+1)='  ------------------------ '
       ELSE
-        WRITE(ITEM(M+1),'(a8,i2,a4,i2,a)')'0 Page: ',IPM,' of ',MPM,
+        WRITE(ITEM(M+1),'(a8,i2,a4,i2,a)')'0 page: ',IPM,' of ',MPM,
      &    ' --------- '
       ENDIF
 
       IF(imode.EQ.1)ITEM(M+2) =' N/A                     '
-      IF(imode.EQ.2)ITEM(M+2)='* Wind direction & speed  '
-      IF(imode.EQ.3)ITEM(M+2)='* Direct and diffuse model'
+      IF(imode.EQ.2)ITEM(M+2)='* wind direction & speed  '
+      IF(imode.EQ.3)ITEM(M+2)='* direct and diffuse model'
       if(imode.eq.1)then
-        ITEM(M+3)='! Draw data              '
+        ITEM(M+3)='! draw data              '
       elseif(imode.eq.2)then
-        ITEM(M+3)='! Draw transformed data  '
+        ITEM(M+3)='! draw transformed data  '
       elseif(imode.eq.3)then
-        ITEM(M+3)='! Draw curve-fit data    '
+        ITEM(M+3)='! draw curve-fit data    '
       endif
-      ITEM(M+4)='> Save weather data        '
+      ITEM(M+4)='> save weather data        '
       ITEM(M+5)='  ------------------------ '
-      ITEM(M+6)='? Help                     '
-      ITEM(M+7)='- Exit                     '
+      ITEM(M+6)='? help                     '
+      ITEM(M+7)='- exit                     '
 
 C Number of actual items displayed.
       NITMS=M+MCTL

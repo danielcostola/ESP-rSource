@@ -89,7 +89,7 @@ C Compute weighted temperature.
         TMIX=0.5*TFUT+0.5*TMRT
       else
         call edisp(iuout,
-     &    ' zero area associated with the operative temperature!')
+     &    ' zero area associated with the operative temperature.')
         write(outs,'(A,I3)')' Zone',icomp
         call edisp(iuout,outs)
       endif

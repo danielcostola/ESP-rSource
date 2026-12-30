@@ -709,7 +709,7 @@ C conflation type.
         K=0
         CALL EGETW(OUTSTR,K,WORD,'W','conflation tag',IER)
         if (WORD(1:11).ne.'*conflation') then
-          call usrmsg('Cannot read conflation type!',
+          call usrmsg('Cannot read conflation type.',
      &                'Abandoning reading .dfd file.','W')
           IER=1
           CALL ERPFREE(IFL,ISTAT)
@@ -866,7 +866,7 @@ C Set ORTHO and write feedback if required.
 
 C Check for error flag.
       if (IER.ne.0) then
-        call usrmsg('Error reading gridding regions!',
+        call usrmsg('Error reading gridding regions.',
      &              'Abandoning file read.','W')
         IER=1
         CALL ERPFREE(IFL,ISTAT)
@@ -1045,7 +1045,7 @@ C For each region, read: no. of cells, section length and power law coefficient.
 C Check that total number of cells in both Z dirs are the same.
           if (NTCZ.ne.NTCZe) then
             call usrmsg('Total number of cells on East and West',
-     &            'face differ; disallowed in curviliniear mode!','W')
+     &            'face differ; disallowed in curviliniear mode.','W')
             ier=1
             zgrid=.FALSE.
             zegrid=.FALSE.
@@ -2943,6 +2943,10 @@ C Provide a heading string for each different component type.
         ELSE IF(ITPCMP(ICMP).EQ.310) THEN
           call edisp(iuout,
      &  '   Fluid, lower & upper vol rate, flow coef a0 - a3')
+        ELSE IF(ITPCMP(ICMP).EQ.320.OR.ITPCMP(ICMP).EQ.330) THEN
+          call edisp(iuout,
+     &  '   Fluid, lower & upper vol rate, flow coef a0 - a3,')
+          call edisp(iuout,'   heat recovery eff (-), elec eff (Wh/m3)')
         ELSE IF(ITPCMP(ICMP).EQ.410) THEN
           call edisp(iuout,
      &  '   Fluid, density, pres dif, lin/log, open & closed vol flow,')
@@ -2988,7 +2992,7 @@ C Connections data.
   100 RETURN
 
 C Error trap.
-  999 CALL USRMSG(' ',' MFLIST: no more information available!','W')
+  999 CALL USRMSG(' ',' MFLIST: no more information available.','W')
       GOTO 100
 
       END

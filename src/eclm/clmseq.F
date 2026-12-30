@@ -115,7 +115,7 @@ C If no hits then tell user about this
       if(nbhours.eq.0)then
         call edisp(iuout,' ')
         call edisp(iuout,' No days in specified period contain')
-        call edisp(iuout,' values within the given range !')
+        call edisp(iuout,' values within the given range.')
       endif
       RETURN
  

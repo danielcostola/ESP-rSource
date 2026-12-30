@@ -18,6 +18,9 @@ $VERSION/prj -mode text -file test_box_a.cfg<<XXX
 s # save as
 test_box_m.cfg
 test_box_m
+test_box_m.cnn
+b # save with separate cnn file
+
 m # browse edit
 c # zone composition
 a # attribution
@@ -37,17 +40,16 @@ y
 -
 -
 -
-e # air flow
+f # air flow network
 c
 c # scan attributes
-*
+! # proceed with global flow component preferences
+* # all zones
 -
 
 
 minimal network with door crack frame vent crack
-0.34  # discharge coef FrVez01:007
-0.015 # door undercut m
-0.5   # door undercut coef
+y # overwrite ../nets/test_box_m.afn
 a # accept
 ../nets/test_box_m.3dafn
 n # summary

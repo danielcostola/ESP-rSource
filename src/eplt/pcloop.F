@@ -975,7 +975,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCBDAT'
+         WRITE(ITU,*) ' Entering subroutine PCBDAT'
       ENDIF
 
       iunit=ifil+9
@@ -1567,7 +1567,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE CLACDL'
+         WRITE(ITU,*) ' Entering subroutine CLACDL'
       ENDIF
 
 C If iteration in operation, recover CDTSV1(?,?,?,?) values.
@@ -1645,7 +1645,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE CLSNDL'
+         WRITE(ITU,*) ' Entering subroutine CLSNDL'
       ENDIF
 
 C If iteration in operation, recover SVSAV1(?,?) values.
@@ -1776,6 +1776,9 @@ C    or type 10: senses relative humidity
       COMMON/CTLACTN/RINTGRL(MCF,2),DERIV(MCF)
       COMMON/DIGPID/PID(MCF,7)
       COMMON/PCLOP8/LASTOUT(MCF)
+C Implicit output: last applied and previous outputs, sensed value,
+C dSV/dQ estimate and time step of the last update, per loop.
+      COMMON/PCL01I/QRA(MCF),QRB(MCF),SVRA(MCF),SRL(MCF),NSRL(MCF)
 
 C Reversible heat pump common
       common/rev_HP_logic/rev_heat_pump(MPCOM)
@@ -2218,6 +2221,29 @@ C Cooling flux
 C Assign CDATA
        CDATA(IPCMP,IPCVR)=-QC
       ENDIF
+
+C Implicit output across plant iterations. When the sensor sees the
+C actuator within the time step (sensor on or downstream of the actuated
+C node) the plant iteration is a fixed-point loop with gain
+C G = (|QX-QM|/TRC) * dSV/dQ; for G > 1 it does not converge and the
+C output flips between its limits. Newton step from the output QRB that
+C produced the current sensed value: Q = QRB + (Qcalc - QRB)/(1+G), with
+C dSV/dQ estimated from successive iterations (about 0 when the sensor
+C does not see the actuator, leaving the output unchanged).
+      IF(NSRL(ICFP).NE.NSINCP.OR.ABS(SVCTL-SVRA(ICFP)).GT.1.E-6)THEN
+        IF(NSRL(ICFP).EQ.NSINCP)THEN
+          DQ=QRA(ICFP)-QRB(ICFP)
+          IF(ABS(DQ).GT.1.E-3*MAX(ABS(QX-QM),1.))
+     &      SRL(ICFP)=MAX(0.,(SVCTL-SVRA(ICFP))/DQ)
+        ENDIF
+        QRB(ICFP)=QRA(ICFP)
+        SVRA(ICFP)=SVCTL
+        NSRL(ICFP)=NSINCP
+      ENDIF
+      G=ABS(QX-QM)/MAX(TRC,1.E-3)*SRL(ICFP)
+      CDATA(IPCMP,IPCVR)=QRB(ICFP)+
+     &  (CDATA(IPCMP,IPCVR)-QRB(ICFP))/(1.+G)
+      QRA(ICFP)=CDATA(IPCMP,IPCVR)
 
 C Non-ideal actuator characteristics
       ipa4=ipan(icfp,4)
@@ -3022,7 +3048,7 @@ c Trace output
 c Fatal error tests
       if(int(pmiscd(icfp,idtypp,iperp,1)).ne.6)then
         call edisp(iuout,
-     &    ' pcl05: fatal error on number of control data items.')
+     &    ' PCL05: fatal error on number of control data items.')
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)
         call epwait
@@ -3034,7 +3060,7 @@ c Fatal error tests
      &  iclctp.ne.21.and.iclctp.ne.22.and.iclctp.ne.23.and.
      &  iclctp.ne.40)then
          call edisp(iuout,
-     &     ' pcl05: fatal error on controller type control law.')
+     &     ' PCL05: fatal error on controller type control law.')
          close(ieout)
          CALL ERPFREE(ieout,ISTAT)
          call epwait
@@ -3078,7 +3104,7 @@ c is zero, calculate sum of mass diversion ratios.
 
 c Test for 'realistic' values.
       if(sgu.lt.sgl)then
-         call edisp(iuout, ' pcl05: fatal error on signal set point.')
+         call edisp(iuout, ' PCL05: fatal error on signal set point.')
          close(ieout)
          CALL ERPFREE(ieout,ISTAT)
          call epwait
@@ -3234,7 +3260,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE pcl07'
+         WRITE(ITU,*) ' Entering subroutine pcl07'
       ENDIF
 
 C Fatal error test.
@@ -3380,7 +3406,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCL08'
+         WRITE(ITU,*) ' Entering subroutine PCL08'
       ENDIF
 
 C Fatal error test.
@@ -3549,7 +3575,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PCL09'
+         WRITE(ITU,*) ' Entering subroutine PCL09'
       ENDIF
 
 C Fatal error test.
@@ -4777,7 +4803,7 @@ C Trace output.
       IF(ITC.GT.0.AND.NSINC.GE.ITC.AND.NSINC.LE.ITCF.AND.
      &   ITRACE(40).NE.0) THEN
          CALL DAYCLK(IDYP,PTIMEF,ITU)
-         WRITE(ITU,*) ' ENTERING SUBROUTINE PSYSPT'
+         WRITE(ITU,*) ' Entering subroutine PSYSPT'
       ENDIF
 
 C Establish supply enthalpy.

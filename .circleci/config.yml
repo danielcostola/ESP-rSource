@@ -1,0 +1,425 @@
+# ESP-r homologation: build on a clean Ubuntu, then run each test group of
+# tester/ci_tests.sh in its own job, so that GitHub shows one line per group.
+# If a job fails and a GITHUB_TOKEN project variable is set, the tests that
+# failed are listed in a comment on the PR. Logs: "Artifacts" tab of the job.
+# Runs only for a pull request from "dev" into "homologation", before it is
+# merged (result shown on the PR).
+# Release: for a pull request from "homologation" into "pre-release", build the
+# Debian package (amd64, arm64) on Debian unstable, check it with lintian and
+# piuparts, install it and run the tests again. The package is also built,
+# installed and tried on each Ubuntu version (amd64, arm64), with the version in
+# its number (~ubuntu24.04.1). If all jobs pass and a GITHUB_TOKEN project
+# variable is set, the .deb files are attached to a GitHub pre-release named
+# after the file Version. They are not kept as artifacts, to save storage
+# credits.
+# Windows: for a pull request from "homologation" into "pre-release-win", build
+# the Windows installer only and attach it to a pre-release of its own (the same
+# name with -win). It takes long: a final check, when needed. A pull
+# request from "pre-release" into "master" runs nothing: it was all tested.
+# Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
+# pushed to" in Project Settings.
+# Short check: the job dev-check, for a pull request into "dev". Off for now, to
+# save credits: see "workflows" below.
+version: 2.1
+
+orbs:
+  win: circleci/windows@5.0
+
+commands:
+  comment-if-failed:
+    steps:
+      - run:
+          name: Comment on the pull request (if failed; skipped without GITHUB_TOKEN)
+          when: on_fail
+          command: |
+            [ -n "$GITHUB_TOKEN" ] || { echo "No GITHUB_TOKEN project variable: skipped."; exit 0; }
+            command -v gh > /dev/null || apt-get install -y -qq gh > /dev/null
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            pr=$(gh api "repos/$repo/commits/$CIRCLE_SHA1/pulls" \
+              --jq '[.[] | select(.state == "open" and (.base.ref == "homologation" or .base.ref == "pre-release"))][0].number // empty')
+            [ -n "$pr" ] || { echo "No open pull request for $CIRCLE_SHA1."; exit 0; }
+            { echo "CircleCI: **$CIRCLE_JOB** failed ([log and artifacts]($CIRCLE_BUILD_URL))."; echo; echo '```'
+              if [ -s ci_logs/summary.txt ]; then head -40 ci_logs/summary.txt
+              elif [ -f build.log ]; then echo "Build or packaging failed:"; grep -i -m10 'error' build.log || tail -10 build.log
+              else echo "Failed before the tests started (see the log)."; fi
+              echo '```'
+              if [ -s ci_logs/failures.txt ]; then
+                echo; echo '<details><summary>Logs of the failed tests</summary>'; echo; echo '```'
+                head -c 50000 ci_logs/failures.txt | sed 's/```/---/g'
+                echo; echo '```'; echo '</details>'
+              fi; } > comment.md
+            gh pr comment "$pr" --repo "$repo" --body-file comment.md
+  install-packages:
+    steps:
+      - run:
+          name: Install packages
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential gfortran \
+              libx11-dev libxft-dev libxml2-dev libxslt-dev libsqlite3-dev x11-common csh xterm gh > /dev/null
+
+jobs:
+  build:
+    docker:
+      - image: ubuntu:24.04
+    resource_class: large
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - install-packages
+      - checkout
+      - run:
+          name: Build ESP-r
+          no_output_timeout: 60m
+          command: |
+            ./Install --silent -d /opt/esp-r > build.log 2>&1
+            echo "Build OK: $(ls /opt/esp-r/bin | wc -l) executables"
+      - run:
+          name: Build failed
+          when: on_fail
+          command: |
+            echo "Build FAILED. Last lines of build.log:"; tail -25 build.log
+            echo "First compiler errors:"; grep -n -i -m10 'error' build.log || true
+      - comment-if-failed
+      - store_artifacts:
+          path: build.log
+      - persist_to_workspace:
+          root: /opt
+          paths:
+            - esp-r
+
+  dev-check:
+    docker:
+      - image: ubuntu:24.04
+    resource_class: large
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - install-packages
+      - checkout
+      - run:
+          name: Build ESP-r (in parallel, then a normal pass)
+          no_output_timeout: 60m
+          command: |
+            MAKEFLAGS="-j4 -k" ./Install --silent -d /opt/esp-r > /dev/null 2>&1 || true
+            ./Install --silent --quick_rebuild -d /opt/esp-r > build.log 2>&1 || { tail -40 build.log; exit 1; }
+      - run:
+          name: Quick tests
+          no_output_timeout: 20m
+          command: tester/ci_tests.sh quick /opt/esp-r ci_logs
+      - store_artifacts:
+          path: build.log
+      - store_artifacts:
+          path: ci_logs
+
+  tests:
+    parameters:
+      group:   # test group of tester/ci_tests.sh
+        type: string
+      rc:
+        type: string
+        default: medium
+    docker:
+      - image: ubuntu:24.04
+    resource_class: << parameters.rc >>
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - install-packages
+      - checkout
+      - attach_workspace:
+          at: /opt
+      - run:
+          name: "Tests: << parameters.group >>"
+          no_output_timeout: 60m
+          command: tester/ci_tests.sh << parameters.group >> /opt/esp-r ci_logs
+      - run:
+          name: Summary
+          when: always
+          command: |
+            cat ci_logs/summary.txt
+            if [ -s ci_logs/failures.txt ]; then echo; cat ci_logs/failures.txt; fi
+      - comment-if-failed
+      - store_artifacts:
+          path: ci_logs
+
+  windows-installer:
+    executor:
+      name: win/server-2022
+      size: large
+    steps:
+      - run:
+          name: Keep the line ends of the repository
+          command: git config --global core.autocrlf false
+      - checkout
+      - run:
+          name: Install Cygwin with the build and runtime packages
+          no_output_timeout: 60m
+          command: |
+            $ErrorActionPreference = "Stop"
+            # cygwin.com refuses downloads from CircleCI: take its setup program from the Chocolatey package
+            Invoke-WebRequest -UseBasicParsing https://community.chocolatey.org/api/v2/package/cygwin/3.6.12 -OutFile C:\cygwin.zip
+            Expand-Archive C:\cygwin.zip C:\cygwin-setup
+            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,ImageMagick,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
+            Start-Process -Wait -FilePath C:\cygwin-setup\tools\setup-x86_64.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
+      - run:
+          name: Build ESP-r (Cygwin, X11) and the bundle
+          no_output_timeout: 90m
+          command: |
+            $p = (Get-Location).Path
+            $u = '/cygdrive/' + $p.Substring(0,1).ToLower() + $p.Substring(2).Replace('\','/')
+            C:\cygwin64\bin\bash.exe -lc "cd '$u' && ./Install --silent -d /opt/esp-r > build.log 2>&1; tail -30 build.log; windows-cygwin/make_bundle.sh /opt/esp-r /cygdrive/c/esp-r-win"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+      - run:
+          name: Smoke test (text mode, no X)
+          command: |
+            $env:PATH = "C:\esp-r-win\bin;" + $env:PATH
+            C:\esp-r-win\opt\esp-r\bin\bps.exe -mode text -help
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            C:\esp-r-win\bin\magick.exe -version
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+      - run:
+          name: Installer (Inno Setup)
+          command: |
+            choco install innosetup -y --no-progress | Out-Null
+            $v = ((Get-Content Version -TotalCount 1) -split ' ')[1].TrimStart('V')
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win "/DAppVersion=$v" "/O$pwd\output" windows-cygwin\esp-r.iss
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+      - store_artifacts:
+          path: build.log
+      - persist_to_workspace:
+          root: .
+          paths:
+            - output
+            - Version
+
+  debian-package:
+    parameters:
+      arch:
+        type: string
+      rc:
+        type: string
+    docker:
+      - image: debian:sid
+    resource_class: << parameters.rc >>
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - run:
+          name: Install packaging tools
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential > /dev/null
+            # unstable is at times without a package that lintian needs: go on without this check
+            apt-get install -y -qq lintian > /dev/null || echo "lintian cannot be installed now"
+      - checkout
+      - run:
+          name: Build dependencies (debian/control)
+          command: apt-get build-dep -y -qq --no-install-recommends ./ > /dev/null
+      - run:
+          name: Build package
+          no_output_timeout: 60m
+          command: |
+            dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
+            mkdir -p debs/<< parameters.arch >>; cp ../esp-r_*.deb ../esp-r_*.changes debs/<< parameters.arch >>/
+            cp Version debs/<< parameters.arch >>/   # for the job prerelease
+            ls -l debs/<< parameters.arch >>
+      - run:
+          name: lintian (fails on errors; skipped if it could not be installed)
+          command: |
+            command -v lintian > /dev/null || { echo "Skipped: lintian cannot be installed now."; exit 0; }
+            lintian --fail-on error --info debs/<< parameters.arch >>/esp-r_*.deb
+      - run:
+          name: Install package and start each module
+          command: |
+            apt-get install -y -qq ./debs/<< parameters.arch >>/esp-r_*.deb csh xterm > /dev/null
+            for m in prj bps res clm ish mrt; do esp-r $m -mode text -help < /dev/null > /dev/null 2>&1 || { echo "$m failed"; exit 1; }; done
+            echo "esp-r and modules start"
+      - run:
+          name: Tests on the installed package
+          no_output_timeout: 60m
+          command: tester/ci_tests.sh /usr/share/esp-r ci_logs
+      - run:
+          name: Summary
+          when: always
+          command: |
+            if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt; cat ci_logs/failures.txt 2>/dev/null || true
+            else echo "Tests did not run (see the steps above)."; fi
+      - comment-if-failed
+      - store_artifacts:
+          path: ci_logs
+      - persist_to_workspace:
+          root: .
+          paths:
+            - debs/<< parameters.arch >>
+
+  ubuntu-package:
+    parameters:
+      version:
+        type: string
+      rc:
+        type: string
+    docker:
+      - image: ubuntu:<< parameters.version >>
+    resource_class: << parameters.rc >>
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Etc/UTC
+    steps:
+      - run:
+          name: Install packaging tools
+          command: |
+            apt-get update -qq
+            apt-get install -y -qq git openssh-client ca-certificates build-essential devscripts equivs > /dev/null
+            if [ << parameters.version >> = 20.04 ]; then   # debhelper 13 is in the backports
+              apt-get install -y -qq -t focal-backports debhelper > /dev/null
+            fi
+      - checkout
+      - run:
+          name: Build dependencies (debian/control)
+          command: mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control > /dev/null
+      - run:
+          name: Build package
+          no_output_timeout: 60m
+          command: |
+            sed -i '1s/)/~ubuntu<< parameters.version >>.1)/' debian/changelog   # one version number per Ubuntu
+            dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
+            mkdir -p debs/<< parameters.rc >>-ubuntu<< parameters.version >>
+            cp ../esp-r_*.deb debs/<< parameters.rc >>-ubuntu<< parameters.version >>/
+            ls -l debs/*
+      - run:
+          name: Install package and run the quick tests
+          no_output_timeout: 20m
+          command: |
+            apt-get install -y -qq ./debs/*/esp-r_*.deb > /dev/null
+            tester/ci_tests.sh quick /usr/share/esp-r ci_logs
+      - comment-if-failed
+      - store_artifacts:
+          path: ci_logs
+      - persist_to_workspace:
+          root: .
+          paths:
+            - debs/<< parameters.rc >>-ubuntu<< parameters.version >>
+
+  piuparts:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: piuparts (install, upgrade, purge in a clean Debian unstable chroot)
+          no_output_timeout: 60m
+          command: |
+            # in a Debian container: Ubuntu 24.04 has no piuparts
+            docker run --rm --privileged -v "$PWD:/w" -w /w debian:stable bash -ec '
+              apt-get update -qq
+              apt-get install -y -qq piuparts debootstrap > /dev/null
+              piuparts -d sid -m http://deb.debian.org/debian debs/amd64/esp-r_*.deb'
+
+  prerelease:
+    parameters:
+      version:    # file Version in the workspace
+        type: string
+      suffix:     # added to the name of the pre-release
+        type: string
+        default: ""
+      files:
+        type: string
+      notes:
+        type: string
+    docker:
+      - image: debian:sid
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: GitHub pre-release with the installers (skipped without GITHUB_TOKEN)
+          command: |
+            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are not published)."; exit 0; fi
+            apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
+            repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
+            tag=$(awk '{print tolower($2); exit}' << parameters.version >> | tr -d '\r')<< parameters.suffix >>   # ESP-r V13.3.19-pre.1 of ...
+            pre=$(gh release view "$tag" --repo "$repo" --json isPrerelease --jq .isPrerelease 2>/dev/null || true)
+            if [ "$pre" = false ]; then echo "$tag is already released: raise the number in the file Version."; exit 1; fi
+            if [ "$pre" = true ]; then gh release delete "$tag" --repo "$repo" --cleanup-tag --yes; fi   # built again
+            gh release create "$tag" << parameters.files >> --repo "$repo" \
+              --target "$CIRCLE_SHA1" --prerelease --title "ESP-r $tag" \
+              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: << parameters.notes >>."
+
+workflows:
+  # Off for now, to save credits. To use it again, take the "#" out:
+  # dev:
+  #   when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "dev"
+  #   jobs:
+  #     - dev-check
+  homologation:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "homologation" and pipeline.event.github.pull_request.head.ref == "dev"
+    jobs:
+      - build
+      - tests:
+          name: validation-cen
+          group: validation
+          requires: [build]
+      - tests:
+          name: exemplars
+          group: exemplars
+          rc: large
+          requires: [build]
+      - tests:
+          name: prj-menus
+          group: prj-menus
+          requires: [build]
+      - tests:
+          name: documentation
+          group: documentation
+          requires: [build]
+      - tests:
+          name: ashrae140-2023
+          group: ashrae140
+          rc: large
+          requires: [build]
+      - tests:
+          name: cibse-tm33
+          group: tm33
+          requires: [build]
+  release:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release" and pipeline.event.github.pull_request.head.ref == "homologation"
+    jobs:
+      - debian-package:
+          name: debian-amd64
+          arch: amd64
+          rc: large
+      - debian-package:
+          name: debian-arm64
+          arch: arm64
+          rc: arm.large
+      - ubuntu-package:
+          name: ubuntu-<< matrix.version >>-<< matrix.rc >>
+          matrix:
+            alias: ubuntu
+            parameters:
+              rc: [large, arm.large]   # amd64, arm64
+              version: ["20.04", "22.04", "24.04", "26.04"]
+      - piuparts:
+          requires: [debian-amd64]
+      - prerelease:
+          version: debs/amd64/Version
+          files: debs/*/esp-r_*.deb
+          notes: Debian (amd64, arm64) and Ubuntu (20.04, 22.04, 24.04, 26.04; amd64, arm64)
+          requires: [debian-amd64, debian-arm64, piuparts, ubuntu]
+  release-win:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release-win" and pipeline.event.github.pull_request.head.ref == "homologation"
+    jobs:
+      - windows-installer
+      - prerelease:
+          version: Version
+          suffix: -win
+          files: output/*.exe
+          notes: Windows
+          requires: [windows-installer]

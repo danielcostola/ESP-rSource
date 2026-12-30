@@ -602,7 +602,7 @@ C Create menu text.
         NCP=1
       endif
       if (griderr) then
-        ITEM(11+NCP) ='  Gridding incomplete or errors! '
+        ITEM(11+NCP) ='  Gridding incomplete or errors. '
       else
         ITEM(11+NCP) ='g visualise gridding             '
       endif
@@ -1148,7 +1148,7 @@ C Visualize gridding.
 C Exit menu.
       elseif(INO.EQ.NITMS)then
         if (griderr) CALL USRMSG(' ',
-     &    'The current gridding scheme is incomplete!','W')
+     &    'The current gridding scheme is incomplete.','W')
 
 C Check grid definition and current velocity solution requirements are 
 C consistant.
@@ -1501,7 +1501,7 @@ C Now create menu.
         ITEM(24)= 'r buoyancy >> ideal gas'
       elseif (IBUOY(ICFD).eq.2) then
         ITEM(24)= 'r buoyancy >> Boussinesq approx.'
-        write(ITEM(25),'(a,f6.2)')'s Reference temperature: ',
+        write(ITEM(25),'(a,f6.2)')'s reference temperature: ',
      &                                                       TBAR(ICFD)
       endif
       ITEM(26)=' ------- Convergence criteria ------ '
@@ -1985,7 +1985,7 @@ C If a long list include page facility text.
       IF(IPFLG.EQ.0)THEN  
         ITEM(M+1)=' --------------------'
       ELSE
-        WRITE(ITEM(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+        WRITE(ITEM(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &    ' --------'
       ENDIF
       ITEM(M+2)='+ add/ delete boundary definition'
@@ -2921,7 +2921,7 @@ C their parent.
             elseif (ISTAT.eq.4 .or. ISTAT.eq.6) then
               CALL EDISP(IUOUT,'* Surface skipped, but no problems *')            
             else
-              CALL EDISP(IUOUT,'! Problem encountered !')
+              CALL EDISP(IUOUT,'! Problem encountered.')
               ok=.false.
             endif
           enddo
@@ -2948,7 +2948,7 @@ C Create blockages for cells that fall outside the zone.
         if (istat.eq.0) then
           CALL EDISP(IUOUT,'* No problems *')
         else
-          CALL EDISP(IUOUT,'! Problem encountered !')
+          CALL EDISP(IUOUT,'! Problem encountered.')
         endif
         CALL EDISP(IUOUT,' ')
 
@@ -9458,7 +9458,7 @@ C Recalculate gridding in case this has changed.
       IF(VOLNAME(ISB,ICFD)(1:4).EQ.'SRC_')THEN
         helptopic='src_ctmnetwork_warn'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL PHELPD('Warning!',nbhelp,'-',0,0,IER)
+        CALL PHELPD('Warning',nbhelp,'-',0,0,IER)
       ENDIF
 
 C Set fixed width font.
@@ -9499,7 +9499,7 @@ C Set coupling with contaminants network on/off.
      &    'on','cancel',' ',' ',' ',' ',' ',IHOWL,nbhelp)
         IF(IHOWL.EQ.1)THEN
           if (ICTDFAF(ICFD).eq.1) then
-            CALL EASKOK('All linkage data will be cleared!','continue?',
+            CALL EASKOK('All linkage data will be cleared.','Continue?',
      &        OK,nbhelp)
             IF(.NOT.OK)GOTO 144
           endif
@@ -10250,7 +10250,7 @@ C Create a menu showing definitions for different conflation schemes.
         iitms=12
       endif
       ITMSS(iitms+1) =' -----------------------------'
-      ITMSS(iitms+2)='? Help'
+      ITMSS(iitms+2)='? help'
       ITMSS(iitms+3)='- exit'
       NITMS=iitms+3
 

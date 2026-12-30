@@ -1,0 +1,5 @@
+AE201 heat_coil total 8.362 sensible 8.362 latent 0.000 kW | roa 0.3468 fr 56.1 W | msup 0.3253 Tmix 3.95 Tcoil 29.43 Wcoil 0.00160 Wz 0.00231
+AE205 cool_coil total 1.914 sensible 1.914 latent 0.000 kW | roa 0.3295 fr 70.7 W | msup 0.3375 Tmix 24.05 Tcoil 18.48 Wcoil 0.00589 Wz 0.00657
+AE206 cool_coil total 2.706 sensible 1.706 latent 1.000 kW | roa 0.3256 fr 74.5 W | msup 0.3374 Tmix 23.44 Tcoil 18.54 Wcoil 0.01345 Wz 0.01413
+AE245 cool_coil total 2.202 sensible 2.202 latent 0.000 kW | roa 0.9990 fr 0.0 W | msup 0.3375 Tmix 24.90 Tcoil 18.47 Wcoil 0.00450 Wz 0.00518
+AE226 cool_coil total 3.417 sensible 1.556 latent 1.860 kW | roa 0.9990 fr 0.0 W | msup 0.3374 Tmix 23.00 Tcoil 18.54 Wcoil 0.01345 Wz 0.01413

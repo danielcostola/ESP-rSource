@@ -48,16 +48,18 @@ C file to manage the reading and saving of this db.
       CHARACTER GS*52
       DIMENSION OPTITM(35),SALT(9),IVALSS(9),IGSET(MGOPT)
       CHARACTER OPTITM*54,DSOPT*12
-      CHARACTER SOPT*12,GTYPE*12,GDESCR*36,KEY*1,loptdbl*144
+      CHARACTER SOPT*12,GTYPE*12,GDESCR*36,KEY*1,loptdbl*144,
+     &  loptdbs*144
       character cpsopt*12,cpgdescr*36,SALT*48,layout*7
       CHARACTER xfile*144,tg*1,delim*1
       character outs248*248
       character lworking*144,fs*1
 
-      logical moddb,browse,OK,edt
+      logical moddb,browse,OK,edt,dbmodel
       integer lndbp   ! for length of standard database path
       integer IOW     ! for radio button
       logical unixok  ! to check for database path file separators
+      logical ronly   ! true if the file cannot be written
       integer NITMS,INO ! max items and current menu item
 
       helpinsub='edoptic'  ! set for subroutine
@@ -72,6 +74,7 @@ C Set folder separator (fs) to \ or / as required.
 
       IER=0
       moddb = .false.
+      call dbaccess(ipathoptdb,LOPTDB,ronly)
 
 C Create a menu showing the available database items.  Allow user to
 C select one and then edit/list details.  Setup for multi-page menu.
@@ -82,11 +85,12 @@ C select one and then edit/list details.  Setup for multi-page menu.
       CALL EKPAGE(IPACT)
 
 C Remind the user if they are working with a common data file.
-      if(ipathoptdb.eq.0.or.ipathoptdb.eq.1)then
+      if(ipathoptdb.eq.0.or.ipathoptdb.eq.1.or.ronly.or.
+     &   dbmodel())then
         continue
       else
         call usrmsg('You are currently working with a common optical',
-     &    'data file. Take care if you make changes!','W')
+     &    'data file. Take care if you make changes.','W')
       endif
 
 C Initial menu entry setup.
@@ -115,6 +119,7 @@ C If a long list include page facility text.
    15   FORMAT     ('0 -----Page: ',I2,' of ',I2,' -------')
       ENDIF
       OPTITM(M+2)=  '* import/add/delete/copy element '
+      if(ronly)OPTITM(M+2)='  import/add/delete/copy: read only'
       OPTITM(M+3)=  '! list optical properties db.    '
       OPTITM(M+4)=  '? help                           '
       OPTITM(M+5)=  '- exit menu                      '
@@ -183,6 +188,7 @@ C Toggle the export file closed.
       ELSEIF(INO.EQ.NITMS-3)THEN
 
 C Import/Add/Del/Copy if not browsing....
+        if(ronly)goto 2
         if(browse)then
           call usrmsg('Modification facilities not available in',
      &                'browse mode. ','P')
@@ -256,7 +262,7 @@ C Add a new item to the optical db
             SALT(6)='Out |glass|air|glass|air|glass| Inside          '
             SALT(7)='Out |glass|air|glass|air|glass||air|blind Inside'
             SALT(8)='Out |glass|air|glass|air|blind|air|glass| Inside'
-            SALT(9)='Other                                           '
+            SALT(9)='other                                           '
 
             helptopic='manual_optics_layout'
             call gethelptext(helpinsub,helptopic,nbhelp)
@@ -372,7 +378,7 @@ C If there are enough items allow paging control via EKPAGE.
       ELSEIF(INO.GT.MHEAD.AND.INO.LT.(NITMS-MCTL+1))THEN
 
 C Edit item identified by KEYIND - get into common and then into edit common
-        if(.NOT.browse)call OPT2TMP(ier)
+        if(.NOT.browse.and..NOT.ronly)call OPT2TMP(ier)
         CALL KEYIND(NITMS,INO,IFOC,IO)
         write(DSOPT,'(A)')GS(IFOC)(1:12)
         write(SOPT,'(A)')GS(IFOC)(1:12)
@@ -387,6 +393,11 @@ C Edit item identified by KEYIND - get into common and then into edit common
         cpsopt=SOPT
         cpgdescr=GDESCR
         IOW=6
+        if(ronly)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+          moddb=.false.
+          goto 3
+        endif
         if(browse)then
           call usrmsg('In browse mode so no changes made to the',
      &                'optics db. ','P')
@@ -403,6 +414,15 @@ C Edit item identified by KEYIND - get into common and then into edit common
 C Deal with file manipulation (shifting data from temp file to db).
 C Open the file based on the current value of whichdbpath variable.
  99   CALL ERPFREE(IOPTDB,ISTAT)
+      loptdbs=LOPTDB
+      OK=.true.
+      call dbsavewhere('.opticdb',ipathoptdb,LOPTDB,OK)
+      if(.NOT.OK)goto 3
+      if(LOPTDB.ne.loptdbs)then  ! new file in the model
+        loptdbs=LOPTDB
+        loptdbl=LOPTDB
+        goto 98
+      endif
 
 C Check the value of whichdbpath variable to see what to do with
 C this file. If local or absolute path then use efopseq. If in
@@ -424,7 +444,7 @@ C        write(6,*) 'EDOPT working optics ',lworking
       endif
 
       CALL EFDELET(IOPTDB,ISTAT)
-      ioptl=ioptdb
+ 98   ioptl=ioptdb
       ioptdb=ifil+1
       LOPTDB='tmpopt'
 
@@ -500,7 +520,7 @@ C Editing an item.
 C Free the files, restore the optics db name and file unit.
       CALL ERPFREE(ioptl,ISTAT)
       ioptdb=ioptl
-      LOPTDB=loptdbl
+      LOPTDB=loptdbs   ! without the path of the standard folder
       CALL ERPFREE(ioptdb,ISTAT)
       call usrmsg('Updating db...done.',' ','-')
       goto 3

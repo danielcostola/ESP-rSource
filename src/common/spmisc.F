@@ -181,7 +181,7 @@ c              write(*,*)'** found DSC file ',fnamDSCdat(I)
 
  999  write(outs,'(a)')'An error has occurred while reading the '
       call edisp(iuout,outs)
-      write(outs,'(a)')'special materials file - check file format!'
+      write(outs,'(a)')'special materials file - check file format.'
       call edisp(iuout,outs)
       ispmxist=0
       goto 99
@@ -249,7 +249,7 @@ C Determine whether a special materials file is to be created
       lfil=spflnam
       helptopic='spmisc_info'
       call gethelptext(helpinsub,helptopic,nbhelp)
- 4    call easks(lfil,' ','Special materials filename?',72,
+ 4    call easkf(lfil,' ','Special materials filename?',72,
      &  deflnam,' SPM filename',IER,2)
       if(lfil.ne.' ')spflnam=lfil
       if(IER.GT.0) return

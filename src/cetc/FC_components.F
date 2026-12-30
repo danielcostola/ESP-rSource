@@ -281,7 +281,7 @@ C variable.
 C---------------------------------------------------------------------------------
       N_expect = 1
       IF(NCI(IPCOMP) /= N_expect) THEN
-        WRITE(ITU,*) ' FC_static_template warning: incorrect number',
+        WRITE(ITU,*) ' FC_STATIC_TEMPLATE warning: incorrect number',
      &               ' of controlled variables specified.'
       ENDIF
 
@@ -319,9 +319,9 @@ C-----and two connections to node 3 if component code =112.
       endif
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' FC_static_template: incorrect number of'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: incorrect number of'
         WRITE(IUOUT,*) ' connection for component ',IPCOMP
-        STOP ' FC_static_template: unresolvable error'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -345,9 +345,9 @@ C-------------------------------------------------------------------------------
         if( icontp( icondx(ipcomp,3,2) ) .ne. 20 ) mistake = .true.
       endif
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' FC_static_template: incorrect connection type'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: incorrect connection type'
         WRITE(IUOUT,*) ' to node 3 for component ',IPCOMP
-        STOP ' FC_static_template: unresolvable error'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -371,9 +371,9 @@ C-------------------------------------------------------------------------------
      &                    + fuel_molefrac_C2H6 + fuel_molefrac_C3H8
       CALL ECLOSE(fuel_molefrac_total,1.0,0.001,CLOSE)
       IF(.not.CLOSE)THEN
-        WRITE(IUOUT,*) ' FC_static_template: molar fractions of fuel'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: molar fractions of fuel'
         WRITE(IUOUT,*) ' do not sum to unity.'
-        STOP ' FC_static_template: unresolvable error'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -391,7 +391,7 @@ C Assign user-specified heat leakage and ensure the value is reasonable.
 C---------------------------------------------------------------------------------
       q_heatleak = ADATA(IPCOMP,4)
       IF( q_heatleak > 500.)THEN
-        WRITE(IUOUT,*) ' FC_static_template: heat leakage =',q_heatleak
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: heat leakage =',q_heatleak
         WRITE(IUOUT,*) ' This is unrealistic: adjust value.'
       ENDIF
 
@@ -475,8 +475,8 @@ C   Modified by: Alex Ferguson on April 14, 2003.
 C---------------------------------------------------------------------------------
       FC_control = ADATA(IPCOMP,24)
       IF( FC_control<1 .or. FC_control>4 )THEN
-        WRITE(IUOUT,*) ' FC_static_template: invalid control on FC'
-        STOP ' FC_static_template: unresolvable error'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: invalid control on FC'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       ENDIF
 
 C---------------------------------------------------------------------------------
@@ -486,8 +486,8 @@ C-------------------------------------------------------------------------------
       FC_elec_min_output = ADATA(IPCOMP,25)
       FC_elec_max_output = ADATA(IPCOMP,26)
       IF( FC_elec_min_output > FC_elec_max_output )THEN
-        WRITE(IUOUT,*) ' FC_static_template: max & min elec outputs'
-        STOP ' FC_static_template: unresolvable error'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: max & min elec outputs'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       ENDIF
 
 
@@ -510,9 +510,9 @@ C-------------------------------------------------------------------------------
       IF (.NOT.(FC_control==4)) THEN
          CALL FC_eloads_convert
       ELSEIF (iFClds==1) THEN
-        WRITE(IUOUT,*) ' FC_static_template: .fcl file must not be'
+        WRITE(IUOUT,*) ' FC_STATIC_TEMPLATE: .fcl file must not be'
         WRITE(IUOUT,*) ' specified in .cfg when DG controller is used.'
-        STOP ' FC_static_template: unresolvable error'
+        STOP ' FC_STATIC_TEMPLATE: unresolvable error'
       ENDIF
 
 C---------------------------------------------------------------------------------
@@ -883,9 +883,9 @@ C-------------------------------------------------------------------------------
         q_net_elec_kW = q_net_elec/1000.
         eta_fc = eta_0 + eta_1*q_net_elec_kW + eta_2*q_net_elec_kW**2.
         IF( eta_fc <= 0. .or. eta_fc > 1. )THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: FC elec eff =',eta_fc
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: FC elec eff =',eta_fc
           WRITE(IUOUT,*) ' This is unrealistic. Adjust n0, n1, n2.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ENDIF
 
 
@@ -898,10 +898,10 @@ C-------------------------------------------------------------------------------
      &                 + par_2*q_net_elec_kW**2.
      &                 + par_3*q_net_elec_kW**3. ) * 1000.
         IF( q_par_elec < 0. .or. q_par_elec > 5000. )THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: FC parasitic elec'
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: FC parasitic elec'
           WRITE(IUOUT,*) ' losses = ',q_par_elec,' W'
           WRITE(IUOUT,*) ' This is unrealistic. Adjust p0, p1, p2, p3.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ENDIF
 
 
@@ -932,9 +932,9 @@ C               =-99 if no containment defined.
 C---------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: the fuel cell must'
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: the fuel cell must'
           WRITE(IUOUT,*) ' be contained within a room.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ELSE
           T_fuel = PCNTMF(IPCOMP)
         END IF
@@ -992,7 +992,7 @@ C----------Check that Air_sto_error != 0
           IF(.NOT.(CLOSE))THEN
              IF(ABS(1-(stoichs/Air_Sto_error))>0.1) THEN
 C---------------Error has changed by 10%. Warn user
-                WRITE(IUOUT,*) ' FC_coeff_generator: stoichs = ',stoichs
+                WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: stoichs = ',stoichs
                 WRITE(IUOUT,*) ' This is outside expected range.'
 C---------------Update stored Stoichiometry error
                 Air_Sto_error = stoichs
@@ -1002,7 +1002,7 @@ C------------Error has not changed significantly. Do nothing.
           ELSE
 C------------Air_sto_error has not been defined, or is zero. Stoich
 C------------is outside expected range, so warn user.
-             WRITE(IUOUT,*) ' FC_coeff_generator: stoichs = ',stoichs
+             WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: stoichs = ',stoichs
              WRITE(IUOUT,*) ' This is outside expected range.'
 C------------Update stored Stoichiometry error.
              Air_Sto_error = stoichs
@@ -1052,9 +1052,9 @@ C-------not be heated). If not, use 0 oC.
         m_dot_liqwater_kg = Vdot_liqwater * DEN_liqwater / 1000. / 60.
         m_dot_liqwater_kmol = m_dot_liqwater_kg / molW_H2O
         IF( Vdot_liqwater/q_net_elec_kW > 0.1 )THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: water supplied to FC'
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: water supplied to FC'
           WRITE(IUOUT,*) ' is excessive. Adjust f0, f1, f2.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ENDIF
 
 
@@ -1303,9 +1303,9 @@ C-------------------------------------------------------------------------------
         UA_exh_max = m_dot_exh_kmol * (H_exh - H_gas_at_Tm) * 1000.
      &             / (T_exh - Twater_enter)
         IF( UA_exh > UA_exh_max )THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: UA value of heat = '
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: UA value of heat = '
           WRITE(IUOUT,*) ' exchanger unrealistic. Adjust q0, q1, q2.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ENDIF
 
 
@@ -1399,9 +1399,9 @@ C-------------------------------------------------------------------------------
 C-------Node 1
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' FC_coeff_generator: the fuel cell must'
+          WRITE(IUOUT,*) ' FC_COEFF_GENERATOR: the fuel cell must'
           WRITE(IUOUT,*) ' be contained within a room.'
-          STOP ' FC_coeff_generator: unresolvable error'
+          STOP ' FC_COEFF_GENERATOR: unresolvable error'
         ELSE
           T_room = PCNTMF(IPCOMP)
         END IF

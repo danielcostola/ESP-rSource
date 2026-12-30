@@ -103,7 +103,7 @@ C file unit number then reset it to something safe.
 C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
-        call edisp(iuout,'Not a list of weather files!')
+        call edisp(iuout,'Not a list of weather files.')
         ier=1
         return
       endif
@@ -218,6 +218,10 @@ C User supplied file. Use file browser with the GTK version.
         endif
         CALL EASKF(llclmdb,' ','Weather file name?',
      &    ISTRW,DCLIM,'weather file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 42
+        ENDIF
         IF(llclmdb(1:2).EQ.'  ')GOTO 289
 
 C Cast back to clmdb.
@@ -271,10 +275,10 @@ C actreturn 'u' to start clm module.
             elseif(actreturn.eq.'f')then
               if(parent.eq.'p')then
                 CALL ERPFREE(idblfil,ISTAT)
-                call to_session('Climate list scan failed!')
+                call to_session('Climate list scan failed.')
               elseif(parent.eq.'c')then
                 CALL ERPFREE(idblfil,ISTAT)
-                call to_session('Climate list scan failed!')
+                call to_session('Climate list scan failed.')
               endif
               call pauses(3)   ! pause for 3 seconds then abort program.
               CALL EPAGEND
@@ -323,7 +327,7 @@ C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
         call edisp(iuout,' ')
-        call edisp(iuout,' Not a list of weather files!')
+        call edisp(iuout,' Not a list of weather files.')
         ier=1
         return
       endif
@@ -455,7 +459,7 @@ C If fail during file opening.
 C Read the header and see if '*CLIMATE_LIST' is a string.
       CALL STRIPC(idblfil,OUTSTR,0,ND,0,'header',IER)
       if(outstr(1:13).ne.'*CLIMATE_LIST')then
-        call edisp(iuout,' Not a list of weather files!')
+        call edisp(iuout,' Not a list of weather files.')
         ier=1
         ok=.false.
         return
@@ -538,6 +542,7 @@ C Manual inclusion of a parameter from building.h
 
 C Parameters passed.
       character act*1,parent*1,actreturn*1,clmdb*144
+      logical XST
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
 
@@ -776,9 +781,17 @@ C for the line used in EASKOK.
           do 1546 iasth=1,lasth
             call edisp(iuout,clmlhelp(iasth))
  1546     continue
+          call FINDFIL(clmdb,XST)   ! the listed file may be missing
+          if(.NOT.XST)then
+            call usrmsg('The weather file of this entry is missing:',
+     &        clmdb,'W')
+            clmdb='UNKNOWN'
+            actreturn='m'
+            return
+          endif
           if(clmlavail(1:7).eq.'OFFLINE')then
             if(parent(1:1).eq.'c')then
-              call usrmsg('Weather file is offline!',' ','W')
+              call usrmsg('Weather file is offline.',' ','W')
               CALL EASKMBOX(' ','Options:','Exit clm',
      &          'Select another from list',
      &          ' ',' ',' ',' ',' ',' ',IW,nbhelp)
@@ -792,7 +805,7 @@ C for the line used in EASKOK.
                 return
               endif
             elseif(parent(1:1).eq.'p')then
-              call usrmsg('Weather file offline!',' ','W')
+              call usrmsg('Weather file offline.',' ','W')
               CALL EASKMBOX(' ','Options:','continue',
      &          'select another',
      &          ' ',' ',' ',' ',' ',' ',IW,nbhelp)
@@ -820,20 +833,15 @@ C for the line used in EASKOK.
                 return
               endif
             elseif(parent(1:1).eq.'p')then
-              if(IW.eq.2)then
-                clmdb='UNKNOWN'
-                actreturn='m'
-                return
-              elseif(IW.eq.1)then
-                CALL ERPFREE(idblfil,ISTAT)
-                actreturn='s'   ! 
-                return
-              endif
+C No question is asked in prj, so use it (IW was not set here).
+              CALL ERPFREE(idblfil,ISTAT)
+              actreturn='s'
+              return
             endif
           endif
         elseif(act.eq.'s')then
           if(clmlavail(1:7).eq.'OFFLINE')then
-            call usrmsg('Weather file offline!',' ','W')
+            call usrmsg('Weather file offline.',' ','W')
             clmdb='UNKNOWN'
             actreturn='m'
             return

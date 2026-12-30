@@ -182,7 +182,7 @@ C as specified in the .pln file. There should be a single control variable.
 C---------------------------------------------------------------------------------
       N_expect = 1
       IF(NCI(IPCOMP) .ne. N_expect) THEN
-        WRITE(ITU,*) ' AIMS_tank1_fuel_static_temp warning: ',
+        WRITE(ITU,*) ' AIMS_TANK1_FUEL_STATIC_TEMP warning: ',
      &               ' incorrect num of ctl variables specified.'
       ENDIF
 
@@ -213,9 +213,9 @@ C-----There should be no connections to node 3.
       END DO
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' AIMS_tank1_fuel_static_temp: incorrect'
+        WRITE(IUOUT,*) ' AIMS_TANK1_FUEL_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' number of connections for component ',IPCOMP
-        STOP ' AIMS_tank1_fuel_static_temp: unresolvable error'
+        STOP ' AIMS_TANK1_FUEL_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -236,9 +236,9 @@ C-------------------------------------------------------------------------------
       mistake = .false.
       IF( ICONTP( ICONDX(IPCOMP,1,1) ) .ne. 20 ) mistake=.true.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' AIMS_tank1_fuel_static_temp: incorrect'
+        WRITE(IUOUT,*) ' AIMS_TANK1_FUEL_STATIC_TEMP: incorrect'
         WRITE(IUOUT,*) ' connection type to node 1 for comp ',IPCOMP
-        STOP ' AIMS_tank1_fuel_static_temp: unresolvable error'
+        STOP ' AIMS_TANK1_FUEL_STATIC_TEMP: unresolvable error'
       END IF
 
 
@@ -342,10 +342,10 @@ C-------------------------------------------------------------------------------
      &                               + AIMS_tank1_fuel_molefrac_C3H8
       CALL ECLOSE(AIMS_tank1_fuel_molefrac_total,1.0,0.001,CLOSE)
       IF(.not.CLOSE)THEN
-        WRITE(IUOUT,*) ' AIMS_tank1_fuel_static_temp:'
+        WRITE(IUOUT,*) ' AIMS_TANK1_FUEL_STATIC_TEMP:'
         WRITE(IUOUT,*) ' molar fractions of fuel'
         WRITE(IUOUT,*) ' do not sum to unity.'
-        STOP ' AIMS_tank1_fuel_static_temp: unresolvable error.'
+        STOP ' AIMS_TANK1_FUEL_STATIC_TEMP: unresolvable error.'
       END IF
 
 
@@ -674,10 +674,10 @@ C               =-99 if no containment defined.
 C---------------------------------------------------------------------------------
         CALL ECLOSE(PCNTMF(IPCOMP),-99.0,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' AIMS_tank1_fuel_coeff_gen: '
+          WRITE(IUOUT,*) ' AIMS_TANK1_FUEL_COEFF_GEN: '
           WRITE(IUOUT,*) ' the storage tank must be contained within '
           WRITE(IUOUT,*) ' a room.'
-          STOP ' AIMS_tank1_fuel_coeff_gen: unresolvable error'
+          STOP ' AIMS_TANK1_FUEL_COEFF_GEN: unresolvable error'
         ELSE
           Troom_present = PCNTMP(IPCOMP)
           Troom_future  = PCNTMF(IPCOMP)
@@ -1084,9 +1084,9 @@ C-------------------------------------------------------------------------------
         Rinv = tank_UA_future + mdotCp_1a_future
         CALL ECLOSE(Rinv,0.,0.001,CLOSE)
         IF(CLOSE)THEN
-          WRITE(IUOUT,*) ' AIMS_tank1_fuel_coeff_gen: '
+          WRITE(IUOUT,*) ' AIMS_TANK1_FUEL_COEFF_GEN: '
           WRITE(IUOUT,*) ' impossible time constant. '
-          STOP ' AIMS_tank1_fuel_coeff_gen: unresolvable error'
+          STOP ' AIMS_TANK1_FUEL_COEFF_GEN: unresolvable error'
         END IF
         TC(IPCOMP) = AIMS_tank1_mass*AIMS_tank1_Cp / Rinv
 
@@ -1428,9 +1428,9 @@ C-------------------------------------------------------------------------------
 C Other DHW draw profiles not yet implemented.
 C--------------------------------------------------------------------------------------------
         CASE DEFAULT
-          WRITE(IUOUT,*) ' AIMS_DHW_load: '
+          WRITE(IUOUT,*) ' AIMS_DHW_LOAD: '
           WRITE(IUOUT,*) ' DHW draw profile not yet supported. '
-          STOP ' AIMS_DHW_load: unresolvable error'
+          STOP ' AIMS_DHW_LOAD: unresolvable error'
 
 
 C--------------------------------------------------------------------------------------------

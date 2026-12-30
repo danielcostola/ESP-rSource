@@ -268,12 +268,12 @@ C Control options.
         NITEMS=m+MCTL
       endif
 
-      CALL EMENU('Random perturbations',ITEMS,NITEMS,IPICK)
+      CALL EMENUT('Random perturbations',ITEMS,NITEMS,IPICK)
 
 C Exit, offering to save unsaved data.
       if (IPICK.eq.NITEMS) then
         if (.not.saved) then
-          CALL EASKMBOX('Modified data not saved!','Options:',
+          CALL EASKMBOX('Modified data not saved.','Options:',
      &      'save and exit','exit without saving','cancel',
      &      ' ',' ',' ',' ',' ',itmp,nbhelp)
           if (itmp.eq.1) then
@@ -315,7 +315,7 @@ C Add a gremlin at end of list. First check that it doesn't exceed the
 C maximum.
         if (itmp.eq.1) then
           if (NGRM+1.gt.MGRM) then
-            call USRMSG('cannot add another','maximum reached',
+            call USRMSG('Cannot add another','maximum reached',
      &        '-')
             goto 4
           endif
@@ -350,7 +350,7 @@ C after recalculating paging.
 C Delete a gremlin.
         elseif (itmp.eq.2) then
           if (ngrml.eq.0) then
-            CALL USRMSG('None to delete!',' ','-')
+            CALL USRMSG('None to delete.',' ','-')
             goto 4
           endif
           ind=ngrml
@@ -377,7 +377,7 @@ C Copy a gremlin.
             goto 4
           endif
           if (ngrml.eq.0) then
-            CALL USRMSG('None to copy!',' ','-')
+            CALL USRMSG('None to copy.',' ','-')
             goto 4
           endif
           ind=ngrml
@@ -422,17 +422,9 @@ C Set log file.
 C Edit a gremlin.
       elseif (IPICK.gt.MHEAD .and. IPICK.le.(NITEMS-MCTL)) then
 
-C Set variable font.
-        IMFS=IMFS+4
-        call userfonts(IFS,ITFS,IMFS) ! variable font
-
         CALL KEYIND(NITEMS,IPICK,ind,io)
         itmp=indgrm(ind)
         CALL GRM_ED(itmp,saved,IER)
-
-C Return to monospace menu font.
-        IMFS=IMFS-4
-        call userfonts(IFS,ITFS,IMFS)
 
 C If the menu is paged, make sure the menu returns to the current page.
         if (IPFLG.gt.0) then

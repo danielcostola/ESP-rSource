@@ -143,15 +143,15 @@ C Initialise timestep controllers variables.
       jpick=0
 
 C Build main menu for available time-step controllers.
-  210 zitem(1)='0 No time-step control'
-      zitem(2)='1 Boundary condition look ahead'
+  210 zitem(1)='0 no time-step control'
+      zitem(2)='1 boundary condition look ahead'
       zitem(3)='2 time-step reduction by iteration'
-      zitem(4)='3 User specified time-step value'
-      zitem(5)='4 Iteration without time-step reduction'
-      zitem(6)='6 Rewind to period start time'
+      zitem(4)='3 user specified time-step value'
+      zitem(5)='4 iteration without time-step reduction'
+      zitem(6)='6 rewind to period start time'
       zitem(7)='  ....................'
       zitem(8)='? help'
-      zitem(9)='- Exit'
+      zitem(9)='- exit'
 
 C Help text for the menu.
       helptopic='timestep_control_menu'
@@ -193,14 +193,14 @@ C Type 1 is the boundary condition look ahead.
 
 C Build main menu.
 C Menu contains available control variables.
- 1030 zitem1(1)='1 Outside dry bulb temperature'
-      zitem1(2)='2 Direct normal solar radiation'
-      zitem1(3)='3 Diffuse horizontal solar radiation'
-      zitem1(4)='4 Wind speed'
-      zitem1(5)='5 Wind direction'
-      zitem1(6)='6 Relative humidity.'
+ 1030 zitem1(1)='1 outside dry bulb temperature'
+      zitem1(2)='2 direct normal solar radiation'
+      zitem1(3)='3 diffuse horizontal solar radiation'
+      zitem1(4)='4 wind speed'
+      zitem1(5)='5 wind direction'
+      zitem1(6)='6 relative humidity.'
       zitem1(7)='  ....................'
-      zitem1(8)='- Exit'
+      zitem1(8)='- exit'
 
 C Display menu.
       NITEMS = 8
@@ -258,10 +258,10 @@ C Type 2 is the time-step reduction by iteration.
 
 C Build main menu.
 C Menu contains available control variables.
- 1045 zitem1(1)='1 Zone air temperature'
-      zitem1(2)='2 Zone air node energy injection'
+ 1045 zitem1(1)='1 zone air temperature'
+      zitem1(2)='2 zone air node energy injection'
       zitem1(3)='  ....................'
-      zitem1(4)='- Exit'
+      zitem1(4)='- exit'
 
 C Display menu.
       NITEMS = 4

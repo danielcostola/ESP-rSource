@@ -1,0 +1,10 @@
+# site obstruction file defined in ../zones/test_3.obs
+# associated with zone geometry file ../zones/test_3.geo
+ 0. 0.   # dummy values for site position
+    3    # no obstruction blocks
+# origin X Y Z, width, depth, height, rot angle, descr, material
+13.989 0.000 0.000 0.010 0.999 3.000 0.000 left_fn NONE # block 1
+18.001 0.000 0.000 0.010 0.999 3.000 0.000 right_fn NONE # block 2
+13.989 0.000 3.001 4.020 0.999 0.010 0.000 over_hn NONE # block 3
+# grid opq X opq Z win X win Z
+    20    20    10    10

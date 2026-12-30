@@ -1313,7 +1313,7 @@ C-------------------------------------------------------------------------------
 
       N_expect = 0
       IF( NCI(iComp_index) /= N_expect ) THEN
-        WRITE(ITU,*) ' NCHE_static_template warning: incorrect number',
+        WRITE(ITU,*) ' NCHE_STATIC_TEMPLATE warning: incorrect number',
      &               ' of controlled variables specified.'
       ENDIF
 
@@ -1344,9 +1344,9 @@ C-----There should be one connection to node 2.
 
 C-----Write error message if the number of connections to the nodes are incorrect.
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' NCHE_static_template: incorrect number of'
+        WRITE(IUOUT,*) ' NCHE_STATIC_TEMPLATE: incorrect number of'
         WRITE(IUOUT,*) ' connection for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -1370,16 +1370,16 @@ C-------------------------------------------------------------------------------
       IF( ICONTP( ICONDX(iComp_index,1,1) ) /= 20 ) mistake=.true.
       IF( mistake )THEN
         WRITE( IUOUT,* )
-     &   ' NCHE_static_template: incorrect connection type'
+     &   ' NCHE_STATIC_TEMPLATE: incorrect connection type'
         WRITE( IUOUT,* ) ' to node 1 for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
       IF( ICONTP( ICONDX(iComp_index,2,1) ) /= 20 ) mistake=.true.
       IF( mistake )THEN
         WRITE( IUOUT,* )
-     &   ' NCHE_static_template: incorrect connection type'
+     &   ' NCHE_STATIC_TEMPLATE: incorrect connection type'
         WRITE( IUOUT,* ) ' to node 2 for component ',iComp_index
-        STOP ' NCHE_static_template: unresolvable error'
+        STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
       END IF
 
 
@@ -1474,9 +1474,9 @@ C            fTank_Height = fHX_get_in_tank_hx_height( iRecevCompIndex )
          ELSE
 C......Node 2 of the NCHE is not connected to an acceptable storage tank
             WRITE( IUOUT,* )
-     &          ' NCHE_static_template: side-arm heat exchanger '
+     &          ' NCHE_STATIC_TEMPLATE: side-arm heat exchanger '
             WRITE( IUOUT,* ) ' must be connected to a stratified tank '
-            STOP ' NCHE_static_template: unresolvable error'
+            STOP ' NCHE_STATIC_TEMPLATE: unresolvable error'
 
          ENDIF
 
@@ -1510,7 +1510,7 @@ C.....Is HX height close to zero?
      &             close )
       IF ( close ) THEN
          write (itu,*) 'NCHE Error: Specified '
-     &        // 'height is zero!  '
+     &        // 'height is zero.  '
          write (itu,'(A,I2,A,I2)')
      &                 '                 Check misc data item',
      &                 5,' in Component # ', iComp_index
@@ -1520,7 +1520,7 @@ C.....Is HX height close to zero?
       ENDIF
 
       IF (bFatal_error)
-     &   stop 'NCHE_static_template (NCHE.F): Fatal error!'
+     &   stop 'NCHE_STATIC_TEMPLATE (NCHE.F): Fatal error.'
 
       RETURN
 

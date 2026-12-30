@@ -886,13 +886,13 @@ C Read in the header, look for the domain and see if it matches.
           if(.NOT.CONT)then
             IER=0
             write(OUTS,'(A)')
-     &'CDBGetItemData: An error occured during search of the database'
+     &'CDBGETITEMDATA: An error occured during search of the database'
             CALL USRMSG(OUTS,' ','W')  
             RETURN
           endif
         ELSEIF(WORD(1:15).EQ.'*End_components')THEN
           write(outs,'(A,A16,A1,A16,A1,A16)')
-     &'CDBGetItemData: Scanned database and no match was found for: '
+     &'CDBGETITEMDATA: Scanned database and no match was found for: '
      &,domain_s,'*',category_s,'>',item_s
           CALL USRMSG(OUTS,' ','W')
           RETURN
@@ -929,7 +929,7 @@ C If correct category process icons otherwise loop again
         else
           if(WORD(1:15).EQ.'*End_components')THEN
             write(outs,'(A,A16,A1,A16,A1,A16)')
-     &'CDBGetItemData: Scanned database and no match was found for: '
+     &'CDBGETITEMDATA: Scanned database and no match was found for: '
      &,domain_s,'>',category_s,'*',item_s
             CALL USRMSG(OUTS,' ','W')
             RETURN
@@ -941,7 +941,7 @@ C If correct category process icons otherwise loop again
 
 C If no item name is supplied return with error message.
       IF(item_s(1:1).eq.' '.or.item_s(1:1).eq.'-')THEN
-        write(outs,'(A)')'CDBGetItemData: search item not supplied'
+        write(outs,'(A)')'CDBGETITEMDATA: search item not supplied'
         CALL USRMSG(OUTS,' ','W')
         RETURN
       ENDIF
@@ -991,7 +991,7 @@ c          write(88,*) 'description ...  ',s_item_menu
       else
         IF(WORD(1:15).EQ.'*End_components')THEN
             write(outs,'(A,A16,A1,A16,A1,A16,A)')
-     &'CDBGetItemData: Scanned database and no match was found for: '
+     &'CDBGETITEMDATA: Scanned database and no match was found for: '
      &,domain_s,'>',category_s,'>',item_s,'*'
             CALL USRMSG(OUTS,' ','W')
             RETURN
@@ -1023,7 +1023,7 @@ C The 1st word signals which 'group' the attribute is in, the
 C 2nd word the data type (integer/real/text)
           if(natrib+1.gt.Max_Parameters) THEN
             write(outs,*)
-     &'CDBGetItemData: : maximum number of parameters for ',item_s,
+     &'CDBGETITEMDATA: : maximum number of parameters for ',item_s,
      &' exceeded.' 
             RETURN
             

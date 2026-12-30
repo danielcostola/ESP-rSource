@@ -93,9 +93,9 @@ C we are focused on this zone, no origin no grid, no surface normals
 
 C Let the user pick a menu item.
    1  INO=-5
-      ITEM(1) =  'a Plot x-y plane (2D) grid     '
-      ITEM(2) =  'b Plot x-z plane (2D) grid     '
-      ITEM(3) =  'c Plot y-z plane (2D) grid     '
+      ITEM(1) =  'a plot x-y plane (2D) grid     '
+      ITEM(2) =  'b plot x-z plane (2D) grid     '
+      ITEM(3) =  'c plot y-z plane (2D) grid     '
       ITEM(4) =  ' --3D grid options -------     '
       if (.not.HAS_GEOM) then
         ITEM(5)= '  no zone geometry available   '
@@ -138,11 +138,11 @@ C Let the user pick a menu item.
         ITEM(10)='i sources >> on                '
       endif
       ITEM(11)=  '  ------------------------     '
-      ITEM(12)=  'j List x plane coordinates     '
-      ITEM(13)=  'k List y plane coordinates     '
-      ITEM(14)=  'l List z plane coordinates     '
-      ITEM(15)=  '? Help                         '
-      ITEM(16)=  '- Exit                         '
+      ITEM(12)=  'j list x plane coordinates     '
+      ITEM(13)=  'k list y plane coordinates     '
+      ITEM(14)=  'l list z plane coordinates     '
+      ITEM(15)=  '? help                         '
+      ITEM(16)=  '- exit                         '
       NITMS=16
 
 C Help text for menu.

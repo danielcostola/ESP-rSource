@@ -1,0 +1,9 @@
+*connections for zone
+*Date Tue Dec 15 12:00:00 2026
+      6   # number of connections
+   1   1   5   0   0  #    1 adiabatic
+   1   2   5   0   0  #    2 adiabatic
+   1   3   5   0   0  #    3 adiabatic
+   1   4   5   0   0  #    4 adiabatic
+   1   5   5   0   0  #    5 adiabatic
+   1   6   5   0   0  #    6 adiabatic

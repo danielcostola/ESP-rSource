@@ -1,0 +1,93 @@
+ESP-r plant file version 2 written on: Tue Dec 15 12:00:00 2026
+# Project title:
+ASHRAE 140 AE205
+# Total no. of specified components and simulation type
+    8    3
+#->   1, air duct; 1 node model
+  oa_duct          6
+    0        # control variables
+    6
+         1.00000
+       500.00000
+         0.00000
+         0.30000
+         1.00000
+         0.07000
+#->   2, air duct; 1 node model
+  ret_duct         6
+    0        # control variables
+    6
+         1.00000
+       500.00000
+         0.00000
+         0.30000
+         1.00000
+         0.07000
+#->   3, air heating coil; 1 node model ; flux control
+  ret_fan          5
+    1        # control variables
+   70.7030000
+    3
+         2.00000
+       500.00000
+         0.00000
+#->   4, air mixing box or converging junction; 1 node model
+  mix_box          1
+    0        # control variables
+    3
+         2.00000
+       500.00000
+         0.00000
+#->   5, air heating coil; 1 node model ; flux control
+  heat_coil        5
+    1        # control variables
+   0.0000000
+    3
+         2.00000
+       500.00000
+         0.00000
+#->   6, air cooling coil; 1 node model ; flux control
+  cool_coil        4
+    1        # control variables
+   1914.0109
+    3
+         2.00000
+       500.00000
+         0.00000
+#->   7, centrifugal fan, 1 node model ; flow control
+  sup_fan          3
+    1        # control variables
+   0.2831700
+    6
+         2.00000
+       500.00000
+         0.00000
+       201.46000
+         0.28317
+         0.70000
+#->   8, air duct; 1 node model
+  sup_duct         6
+    0        # control variables
+    6
+         1.00000
+       500.00000
+         0.00000
+         0.30000
+         1.00000
+         0.07000
+# The following is a list of component connections.
+  9          # Total number of connections
+# receiving       node  conncn sending          node  diversion  suppl1   suppl2
+  oa_duct           1     4     sup_fan           1    0.32953     0.00        #  1
+  ret_duct          1     4     sup_fan           1    0.67047     1.00        #  2
+  ret_fan           1     3     ret_duct          1    1.000                 #  3
+  mix_box           1     3     oa_duct           1    1.000                 #  4
+  mix_box           1     3     ret_fan           1    1.000                 #  5
+  heat_coil         1     3     mix_box           1    1.000                 #  6
+  cool_coil         1     3     heat_coil         1    1.000                 #  7
+  sup_fan           1     3     cool_coil         1    1.000                 #  8
+  sup_duct          1     3     sup_fan           1    1.000                 #  9
+# The following is a list of containment temperatures.
+  0          # Total number of containments
+# No mass flow network defined.
+    0

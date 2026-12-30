@@ -57,6 +57,9 @@ third_party="no"           # Suggest installation of third party tools at end of
 # Determine computer architecture and availability of stat.
 architecture=`uname -s`	   # Kernel name.
 machine=`uname -m`	   # Hardware name.
+case "$architecture" in   # Windows build number, e.g. CYGWIN_NT-10.0-20348.
+   *_NT-10.0-*) architecture=${architecture%%_NT-*}_NT-10.0;;
+esac
 case $machine in
   x86_64) echo "Detected Intel chipset";;
   arm64)  echo "Detected M1 chipset";;
@@ -83,6 +86,7 @@ if [ $# -ne 0 ]; then
         --debug)        debugging=yes; clean=no;   shift;;
         -d) shift;      DESTdir=$1; input="yes";
                         ESPdir=$DESTdir;           shift;;
+        --destdir) shift; STAGEdir=$1; input="yes"; shift;;
         --force)        preserve_espr_dir="no";    shift;;
         --no_training | --no-training)
                         install_training="no";     shift;;
@@ -207,6 +211,11 @@ if [ $help -eq 1 ]; then
   echo "    -d <PATH>, --destination <PATH>"
   echo "           Install ESP-r components in directory PATH"
   echo "           (default is ${DESTdir})."
+  echo " "
+  echo "    --destdir <DIR>"
+  echo "           Staged install for packaging: files are written to"
+  echo "           DIR/PATH but ESP-r refers to PATH (e.g. --destdir"
+  echo "           debian/esp-r -d /usr/share/esp-r)."
   echo " "
   echo "    --debug"
   echo "           Include debugging symbols in ESP-r binaries"
@@ -905,6 +914,12 @@ case $xLibs in
               X11_found="yes"
               XINSTALLDIR="/usr/lib64"
             fi
+            # Multiarch systems (Debian) may have no lib/X11 directory:
+            # the header shows that the development package is there.
+            if [ -r /usr/include/X11/Xlib.h ] && [ "$X11_found" = "no" ]; then
+              X11_found="yes"
+              XINSTALLDIR="/usr"
+            fi
          ;;
        esac
        # If X11 not found, ask user for location.
@@ -938,7 +953,7 @@ case $xLibs in
          echo " "
          echo "Error: X11 libraries not found ... exiting."
          echo " "
-         exit
+         exit 1
        fi
        # Check if the required include files are installed.
        if [ -r $XINSTALLDIR/include/X11/X.h ]; then
@@ -953,7 +968,7 @@ case $xLibs in
            echo "located at $XINSTALLDIR/include/X11. Please check if"
            echo "the X11 development package is installed (usually called"
            echo "xfree86-devel, xorg-X11-devel or libX11-devel.)"
-           exit
+           exit 1
          fi
        fi
      ;;
@@ -1131,22 +1146,25 @@ ULIBS="$ULIBS -lversion"
 # in lib rather than lib64.
 case $xLibs in
   X11) case $machine in
-         sun4u) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
-         i386) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
-         i86pc) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
-         i686) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
-         armv6l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft";;
-         armv7l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft";;
-         aarch64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft";;
-         arm64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
+         sun4u) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i386) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i86pc) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         i686) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+         armv6l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         armv7l) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         aarch64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR} -lX11 -lXft -lfontconfig -lXrender";;
+         arm64) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
          x86_64) case $platform in
-                 mac) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft";;
-                 *) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib64 -lX11 -lXft";;        
+                 mac) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib -lX11 -lXft -lfontconfig -lXrender";;
+                 *) ULIBS="$ULIBS -lxesru -L${XINSTALLDIR}/lib64 -lX11 -lXft -lfontconfig -lXrender";;        
                  esac;;
        esac;;
   GTK) ULIBS="$ULIBS -lgtkesru -L${XINSTALLDIR}";;
   noX) ULIBS="$ULIBS -lnoxesru";;
 esac
+
+# dlopen (esru_x.c) is a library of its own before glibc 2.34 (Ubuntu 20.04, 21.04).
+if [ "$platform" = linux ]; then ULIBS="$ULIBS -ldl"; fi
 
 # Append XML output libraries (libxml2 and libstdc++) to ULIBS if required. 
 case $xml_support in
@@ -1222,6 +1240,12 @@ esac
        LD_FLAGS="-DMINGW -shared";
     fi
 
+# Extra flags from the environment, appended (e.g. Debian hardening flags
+# passed by debian/rules): ESP_EXTRA_FFLAGS, ESP_EXTRA_CFLAGS, ESP_EXTRA_LDFLAGS.
+[ -n "$ESP_EXTRA_FFLAGS" ] && FFLAGS="$FFLAGS $ESP_EXTRA_FFLAGS"
+[ -n "$ESP_EXTRA_CFLAGS" ] && CFLAGS="$CFLAGS $ESP_EXTRA_CFLAGS"
+[ -n "$ESP_EXTRA_LDFLAGS" ] && LD_FLAGS="$LD_FLAGS $ESP_EXTRA_LDFLAGS"
+
 # EXE: Set exe file extention.
 case $platform in
    sun)      EXE="";;
@@ -1233,6 +1257,15 @@ case $platform in
 esac
 if [ "$enable_cosim" == "yes" ] && [ "$platform" == "mingw" ]; then
    EXE=".dll"
+fi
+
+# Staged install (--destdir): write to STAGEdir/PATH; compiled-in and
+# written paths refer to PATH (RUNdir).
+RUNdir=`echo "$DESTdir" | sed "s/\/$//"`
+if [ -n "${STAGEdir}" ]; then
+  STAGEdir=`echo "$STAGEdir" | sed "s/\/$//"`
+  DESTdir="${STAGEdir}${RUNdir}"; ESPdir=$DESTdir
+  mkdir -p `dirname "${DESTdir}"`
 fi
 
 # Create ESP-r installation directory tree.
@@ -1265,7 +1298,7 @@ if [ ! -d $DESTdir ]; then
   fi
   if [ "$create_espr_dir" = "yes" ]; then
     # Attempt to create directory
-    mkdir ${DESTdir}
+    mkdir -p ${DESTdir}
     if [ ! -d ${DESTdir} ]; then
       # User may not have write permissions, warn and exit.
       echo " "
@@ -1434,7 +1467,7 @@ fi
   echo "c this is where esp-r is installed" 	> ${SRCdir}/include/espinstalldir.h
   echo "       character instpath*60" 		>> ${SRCdir}/include/espinstalldir.h
   echo "       instpath = " 			>> ${SRCdir}/include/espinstalldir.h
-  echo "     & '${ESPdir}'" 			>> ${SRCdir}/include/espinstalldir.h
+  echo "     & '${RUNdir}'" 			>> ${SRCdir}/include/espinstalldir.h
 
 # Initiate make.
 if [ "${make_msg_file}" = "" ]; then
@@ -1680,7 +1713,7 @@ do
         echo " "
         echo " Executable ${target} could not be built!"
         echo " Installation aborted."
-        exit
+        exit 1
       fi
    else
      echo " done."
@@ -1716,6 +1749,8 @@ fi
 
 echo -n "    - installing help files ..."
 cp -r ${SRCdir}/tutorial/*.help ${ESPdir}/lib
+mkdir -p ${ESPdir}/lib/fonts
+cp ${DATdir}/fonts/* ${ESPdir}/lib/fonts
 
 # ESP-r default file.
 echo "*ESP-r Defaults" > ${ESPdir}/default
@@ -1935,7 +1970,7 @@ if [ "$install_training" = "yes" ]; then
 # Special case.
   rm -rf ${ESPdir}/training ${ESPdir}/validation
   cd ${MODdir}/training/Temporal_Clm
-  $CLM -mode text -file 15265.climate -act asci2bin 15265.climate.a >/dev/null
+  $CLM -mode text -file 15265.climate -act asci2bin silent 15265.climate.a >/dev/null
 # Update weather files in validation models.
   cd ${MODdir}/validation/CEN/13791/databases
   $CLM -mode text -file Cond.clm -act asci2bin silent Cond.clm.a >/dev/null
@@ -1944,7 +1979,9 @@ if [ "$install_training" = "yes" ]; then
 # Process all models.
   cp -r ${MODdir}/training ${ESPdir}/training
   sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/training/exemplars > ${ESPdir}/training/exemplars
+  sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/training/exemplars_selftest_list > ${ESPdir}/training/exemplars_selftest_list
   cp -r ${MODdir}/validation ${ESPdir}/validation
+  sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/validation/selftest/selftest_list > ${ESPdir}/validation/selftest/selftest_list
   sed -e 's|/opt/esp-r|'"${ESPdir}"'|' ${MODdir}/validation/stds_list > ${ESPdir}/validation/stds_list
 #  Removing versioning information.
 #  find  ${ESPdir}/training -name "\.svn" | xargs rm -fr
@@ -2072,7 +2109,7 @@ if [ "$install_exes" = "yes" ]; then
   echo " done."
 
 # Makeup an appropriate esp-r script.
-  if [ ${MCTYPE} = sun ]; then
+  if [ ${MCTYPE} = sun ] || [ ${MCTYPE} = lin ] || [ ${MCTYPE} = cygw ] || [ ${MCTYPE} = osx ]; then
     echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
     echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
     echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
@@ -2080,37 +2117,11 @@ if [ "$install_exes" = "yes" ]; then
     echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
     echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
     echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = lin ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
+# esp-r <module> [options] runs that module (e.g. esp-r bps), otherwise prj.
+    echo "if [ \$# -gt 0 ] && [ -f \"${RUNdir}/bin/\$1\" ]; then" >> ${ESPdir}/bin/esp-r
+    echo "      m=\$1; shift; exec \"${RUNdir}/bin/\$m\" \"\$@\"" >> ${ESPdir}/bin/esp-r
     echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = cygw ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
-    echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
-    chmod a+x ${ESPdir}/bin/esp-r
-  elif [ ${MCTYPE} = osx ]; then
-    echo "#!/bin/sh" > ${ESPdir}/bin/esp-r
-    echo "if [ X$EFONT_0 = X ]; then" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_0=6x12" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_1=6x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_2=8x13" >> ${ESPdir}/bin/esp-r
-    echo "      EFONT_3=9x15" >> ${ESPdir}/bin/esp-r
-    echo "fi" >> ${ESPdir}/bin/esp-r
-    echo "prj \$@ &" >> ${ESPdir}/bin/esp-r
+    echo "\"${RUNdir}/bin/prj\" \"\$@\" &" >> ${ESPdir}/bin/esp-r
     chmod a+x ${ESPdir}/bin/esp-r
   elif [ ${MCTYPE} = mingw ]; then
     echo "@rem batch file to start project manager - associate with cfg files" > ${ESPdir}/bin/esp-r.cmd
@@ -2118,8 +2129,15 @@ if [ "$install_exes" = "yes" ]; then
   fi
 
 # Temporary.
-  ln -sf ${ESPdir}/bin/mrt ${ESPdir}/bin/vwf
+  ln -sf mrt ${ESPdir}/bin/vwf
   cp -r ${HOMEdir}/modish ${DESTdir}/bin
+fi
+
+# Staged install: text files written with the staging path refer to RUNdir.
+if [ -n "${STAGEdir}" ] && [ -d "${ESPdir}" ]; then
+  grep -rlI -F "${ESPdir}" "${ESPdir}" | while read -r f; do
+    sed -i "s|${ESPdir}|${RUNdir}|g" "$f"
+  done
 fi
 
 if [ "$third_party" = "yes" ]; then

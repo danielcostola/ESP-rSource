@@ -525,9 +525,11 @@ C Get the name of the configuration file name and read the plant configuration f
           else
             ISTRW=96
           endif
+          call setbrowseext('.cfg')  ! browser shows *.cfg files
           CALL EASKF(longtmp,' ',
      &      'Corresponding system configuration file name?',
      &      ISTRW,' ','configuration file',IER,nbhelp)
+          call setbrowseext(' ')
           if(ier.eq.-3) goto 902  ! cancel detected, pass back -3 in ier.
 
           call fdroot(longtmp,path,LCFGF)
@@ -913,7 +915,7 @@ C Iforce = 1 forces display.
       if(noimg.eq.0)return
       if(imgtyp.eq.0)then
         call edisp(iuout,' ')
-        call edisp(iuout,'Image display application not found!')
+        call edisp(iuout,'Image display application not found.')
         call edisp(iuout,'(Define one via the .esprc file.)')
         return
       endif

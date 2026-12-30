@@ -2217,7 +2217,7 @@ C CFC and CFC2 as opaque surfaces.
 
 C We have a transparent surface.
             WRITE(ioout,'(4a)',iostat=ios,err=6) indent,'Window',com,
-     &        '   !- Surface Type!'
+     &        '   !- Surface Type.'
             WRITE(ioout,'(4a)',iostat=ios,err=6) indent,
      &        SMLCN(mz,is)(1:lnblnk(SMLCN(mz,is))),com,
      &        '   !- Construction Name'
@@ -2469,7 +2469,7 @@ C Adiabatic in E+ points back to itself.
 
 C This surface should be processed as fenistration.
                 WRITE(ioout,'(4a)',iostat=ios,err=6) indent,'Door',
-     &            com,'   !- Surface Type!'
+     &            com,'   !- Surface Type.'
                 WRITE(ioout,'(4a)',iostat=ios,err=6) indent,
      &            SMLCN(mz,is)(1:lnblnk(SMLCN(mz,is))),com,
      &            '   !- Construction Name'

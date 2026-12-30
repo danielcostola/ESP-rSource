@@ -315,7 +315,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=5
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4   ! use a smaller fonts
@@ -504,6 +504,10 @@ C << Note: array index 1 is hard coded below! >>
         ISTRW=72
   289   CALL EASKF(LCFD(1),' ','Domain flow definition file name?',
      &    ISTRW,DFCFD,'Domain flow definition file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
         call usrmsg('File selected is',LCFD(1),'-')
         IF(LCFD(1).EQ.'  ')GOTO 289
         CALL ERPFREE(IFL,ISTAT)
@@ -548,14 +552,14 @@ C Set simulation toggles.
         ENDIF
  62     INOt=-5
         if (ILISOL.eq.3) then
-          ITEM(1) ='a Solver>> default'
+          ITEM(1) ='a solver>> default'
         elseif (ILISOL.eq.4) then
-          ITEM(1) ='a Solver>> bi-c-grad'
+          ITEM(1) ='a solver>> bi-c-grad'
         endif
         if (.not.GGDH) then
-          ITEM(2) ='b Buoy/Turb>> SingleGDH'
+          ITEM(2) ='b buoy/Turb>> SingleGDH'
         else
-          ITEM(2) ='b Buoy/Turb>> GeneralGDH'
+          ITEM(2) ='b buoy/Turb>> GeneralGDH'
         endif
         ITEM(3) =' ___________________'
         ITEM(4) ='? help'
@@ -688,7 +692,7 @@ C Check for model (set bounds on domain for visualisation).
         ITEM(3) ='c MATLAB analysis   '
         ITEM(4) ='d ParaView format file'
         ITEM(5) ='e TECPLOT format file'
-        ITEM(6) ='f Flow visualisation '
+        ITEM(6) ='f flow visualisation '
         ITEM(7) ='- exit menu          '
         NITMS=7
 
@@ -704,8 +708,12 @@ C editor preference specified in the `dot' file.
 C Execute xten.
 C Get logical name of terminal type, expand problem name
 C to include the path and create a string to drive xten.
-  389     CALL EASKS(RESFL,'CFD results file name?',
+  389     CALL EASKF(RESFL,'CFD results file name?',
      &      '  ',72,LPHI(1),' Result file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            GOTO 20
+          ENDIF
           IF(RESFL.EQ.'  ')GOTO 389
           INQUIRE (FILE=RESFL,EXIST=XST)
           IF(.NOT.XST)THEN
@@ -841,7 +849,7 @@ C Check that we have results to visualise.
           if (.not.SIMOK) then
             helptopic='dfs_flow_vectors'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            call EASKMBOX('There are no results to visualise!',
+            call EASKMBOX('There are no results to visualise.',
      &        'Options:','Return to main menu',
      &        'Provide vectors file','Provide library file',
      &        ' ',' ',' ',' ',' ',IW,nbhelp)

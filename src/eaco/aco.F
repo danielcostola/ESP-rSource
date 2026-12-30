@@ -559,7 +559,7 @@ C Main Menu
       endif
       ITEM(18) =              ' --------------------------------- '
       ITEM(19) =              'l export results                   '
-      ITEM(20) =              'm Clear text feedback              '
+      ITEM(20) =              'm clear text feedback              '
       ITEM(21) =              '? help                             '
       ITEM(22) =              '- exit acoustic module             '
       NITEMS = 22
@@ -659,7 +659,7 @@ C coefficient m.
 C If file exists then open it.
              CALL EFOPSEQ(ICLMRF,CLMRF,1,IER)
              IF (IER.LT.0) then
-               WRITE (outs,'(2a)')'Error opening file!',
+               WRITE (outs,'(2a)')'Error opening file',
      &           CLMRF(:lnblnk(CLMRF))
                CALL EDISP(iuout,Outs)
                IER=1
@@ -759,8 +759,12 @@ C Select/change ESP-r configuration file.
         helptopic='model_cfg_file_name'
         call gethelptext(helpinsub,helptopic,nbhelp)
         TTmp=LCFGF
-  289   CALL EASKS(TTmp,'System configuration file name? ',' ',72,DFCFG,
+  289   CALL EASKF(TTmp,'System configuration file name? ',' ',72,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
         LCFGF=TTmp
         IF(LCFGF(1:2).EQ.'  ')GOTO 289
         write(LCMDFL,'(a)') TTmp(1:lnblnk(TTMP))
@@ -864,7 +868,7 @@ C Attempt to read in the BCF file.
           call scnzoneaco(TxtZone,1,IER)
 
           IF (IER .GT. 0) THEN 
-            CALL EDISP(iuout,'Loading constructions not completed!')
+            CALL EDISP(iuout,'Loading constructions not completed.')
             BCFOK=.FALSE.
             BCFNAME='UNKNOWN'
             GOTO 10

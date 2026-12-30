@@ -33,6 +33,7 @@ C geometry.h provides commons G0/G1/G2/G5/c20/precz.
       integer lnblnk  ! function definition
 
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
       common/FILEP/IFIL
       common/caleni/nbdaytype,nbcaldays(MDTY),icalender(365)
       INTEGER NBDAYTYPE,NBCALDAYS,ICALENDER,IDTY
@@ -135,7 +136,7 @@ C been calculated.
           call ercgcf(itrc,iuout,LCGCIN(ICOMP),ICOMP,ier)
           call edisp(iuout,'Opened existing casual gain control file.')
           if (ier.eq.-101) then
-            call usrmsg('Daylight coefficients not yet calculated!',
+            call usrmsg('Daylight coefficients not yet calculated.',
      &        '  ','W')
             ldcoef=.true.
           else
@@ -187,7 +188,7 @@ C Read existing file or setup initial values.
   48      continue
 
           LTMP=DLCGCIN
-  246     CALL EASKS(LTMP,'Zone casual gain control file name.',
+  246     CALL EASKF(LTMP,'Zone casual gain control file name.',
      &      'Specify:',72,DLCGCIN,'cgc control file',IER,nbhelp)
           IF(IER.NE.0)GOTO 246
           IF(LTMP(1:2).NE.'  ')THEN
@@ -213,7 +214,7 @@ C (need to test blind/ shuter control flags).
       else
         write(outs,'(A,I3,A)') 
      &    'WARNING: No zone construction file found in zone ',
-     &    ICOMP,' so blind control tracking not possible!'
+     &    ICOMP,' so blind control tracking not possible.'
          call edisp(iuout,outs)
       endif
       if(ITW(ICOMP).eq.1)then
@@ -221,7 +222,7 @@ C (need to test blind/ shuter control flags).
       else
         write(outs,'(A,I3,A)') 
      &    'WARNING: No zone TMC file found for zone ',ICOMP,
-     &    ' so blind control tracking not possible!'
+     &    ' so blind control tracking not possible.'
         call edisp(iuout,outs)
       endif         
       MODIFYVIEW=.TRUE.
@@ -240,21 +241,21 @@ C Reset all surface lines to standard width and redraw if revised data.
       endif
       NL=NLITZ(ICOMP)
       write(ITEM(1),'(A,A)')     '  Zone: ',zname(ICOMP)
-      write(ITEM(2),'(A,A36)')   'a Desc: ',cgcdesc(ICOMP)(1:36)
+      write(ITEM(2),'(A,A36)')   'a desc: ',cgcdesc(ICOMP)(1:36)
       if(NBDAYTYPE.le.3)then
-        write(ITEM(3),'(A,3i2)') 'b Control daytypes :',NCGTC(ICOMP,1),
+        write(ITEM(3),'(A,3i2)') 'b control daytypes :',NCGTC(ICOMP,1),
      &    NCGTC(ICOMP,2),NCGTC(ICOMP,2)
       else
-        write(ITEM(3),'(A,4i2,a)') 'b Control daytypes :',
+        write(ITEM(3),'(A,4i2,a)') 'b control daytypes :',
      &    NCGTC(ICOMP,1),NCGTC(ICOMP,2),NCGTC(ICOMP,3),NCGTC(ICOMP,4),
      &    '...'
       endif
       if(NBDAYTYPE.le.3)then
-        write(ITEM(4),'(A,6I3)') 'c Control periods  :',ICGCS(ICOMP,1),
+        write(ITEM(4),'(A,6I3)') 'c control periods  :',ICGCS(ICOMP,1),
      &    ICGCF(ICOMP,1),ICGCS(ICOMP,2),ICGCF(ICOMP,2),
      &    ICGCS(ICOMP,3),ICGCF(ICOMP,3)
       else
-        write(ITEM(4),'(A,6I3,a)') 'c Control periods  :',
+        write(ITEM(4),'(A,6I3,a)') 'c control periods  :',
      &    ICGCS(ICOMP,1),ICGCF(ICOMP,1),ICGCS(ICOMP,2),ICGCF(ICOMP,2),
      &    ICGCS(ICOMP,3),ICGCF(ICOMP,3),'...'
       endif
@@ -263,7 +264,7 @@ C Reset all surface lines to standard width and redraw if revised data.
 
 C If we got to this point and no lighting zone then there should be at least one.
       if (N.le.0) N=1 ! bounds error fix
-      write(ITEM(7),'(A,I2)')    'd Lighting zone >> ',N
+      write(ITEM(7),'(A,I2)')    'd lighting zone >> ',N
       info='unknown control'
       if(ICGCFL(ICOMP,N).eq.-1) info='Always On'
       if(ICGCFL(ICOMP,N).eq.0)  info='Always Off'
@@ -273,21 +274,21 @@ C If we got to this point and no lighting zone then there should be at least one
       if(ICGCFL(ICOMP,N).eq.4)  info='On-Off probability'
       if(ICGCFL(ICOMP,N).eq.31) info='Dimming-int. reset'
       if(ICGCFL(ICOMP,N).eq.32) info='Dimming-closd loop'
-      write(ITEM(8),'(A,A)') 'e Control type    : ',info(1:lnblnk(info))
+      write(ITEM(8),'(A,A)') 'e control type    : ',info(1:lnblnk(info))
       if(IDFST(ICOMP,N).eq.1)then
-        write(ITEM(9),'(A)')  'f Calculation type: Analytical DF'
+        write(ITEM(9),'(A)')  'f calculation type: Analytical DF'
       elseif(IDFST(ICOMP,N).eq.2)then
-        write(ITEM(9),'(A)')  'f Calculation type: User defined DF'
+        write(ITEM(9),'(A)')  'f calculation type: User defined DF'
       elseif(IDFST(ICOMP,N).eq.3)then
-        write(ITEM(9),'(A)')  'f Calculation type: External sensor'
+        write(ITEM(9),'(A)')  'f calculation type: External sensor'
       elseif(IDFST(ICOMP,N).eq.4)then
-        write(ITEM(9),'(A)')  'f Calculation type: Time step coupling'
+        write(ITEM(9),'(A)')  'f calculation type: Time step coupling'
       elseif(IDFST(ICOMP,N).eq.5)then
-        write(ITEM(9),'(A)')  'f Calculation type: Daylight coeff.' 
+        write(ITEM(9),'(A)')  'f calculation type: Daylight coeff.' 
       endif
-      write(ITEM(10),'(A,4F6.1,I3)') 'g Control data  :',SETPT(ICOMP,N),
+      write(ITEM(10),'(A,4F6.1,I3)') 'g control data  :',SETPT(ICOMP,N),
      & SOFFLL(ICOMP,N),SMLOUT(ICOMP,N),SMEOUT(ICOMP,N),IOFFDT(ICOMP,N)
-      write(ITEM(11),'(A,F6.2,I3)') 'h Photocell data:',SYSPER(ICOMP,N),
+      write(ITEM(11),'(A,F6.2,I3)') 'h photocell data:',SYSPER(ICOMP,N),
      &                              NDF(ICOMP,N)
 
       if(IDFST(ICOMP,N).EQ.1.OR.IDFST(ICOMP,N).EQ.2.OR.
@@ -312,12 +313,12 @@ C For each sensor for methods 1,2,4.
           tip(3)=CGH(ICOMP,N,J)+UH(ICOMP,N,J)
           CALL VECTRN(tip,TSMAT,COG2,IER)
           call CLIPPT(COG2(1),COG2(2),COG2(3),iclp2)
-          if (iclp1.eq.0 .and. iclp2.eq.0) then
+          if (iclp1.eq.0 .and. iclp2.eq.0 .and. MMOD.eq.8) then
             CALL ecirc(iix,iiy,2,1)
             call arrow(COG1,tip,0.3,0.1,ipoints,'a',1)
           endif
   42    continue
-        call forceflush()
+        if(MMOD.eq.8)call forceflush()
       elseif(IDFST(ICOMP,N).EQ.3)then
 
 C Method 3 (external sensor).
@@ -351,12 +352,12 @@ C Daylight coef method (5).
           tip(3)=CGH(ICOMP,N,J)+UH(ICOMP,N,J)
           CALL VECTRN(tip,TSMAT,COG2,IER)
           call CLIPPT(COG2(1),COG2(2),COG2(3),iclp2)
-          if (iclp1.eq.0 .and. iclp2.eq.0) then
+          if (iclp1.eq.0 .and. iclp2.eq.0 .and. MMOD.eq.8) then
             CALL ecirc(iix,iiy,2,1)
             call arrow(COG1,tip,0.3,0.1,ipoints,'a',1)
           endif
   43    continue
-        call forceflush()
+        if(MMOD.eq.8)call forceflush()
       endif
 
 C In case of user defined daylight factor. At this point still
@@ -522,7 +523,7 @@ C Help.
 
 C Save data.
         LTMP=LCGCIN(ICOMP)
-  247   CALL EASKS(LTMP,' Zone casual gain control file ?',
+  247   CALL EASKF(LTMP,' Zone casual gain control file ?',
      &    ' ',72,DLCGCIN,'cgc control file',IER,nbhelp)
         IF(IER.NE.0)GOTO 247
         IF(LTMP(1:2).NE.'  ')THEN

@@ -1,0 +1,46 @@
+   12   10   10    1.000    (nodes, components, connections, wind reduction)
+ Node         Fld. Type   Height    Temperature    Data_1       Data_2
+ room_3          1    0   1.4000       20.000       0.0000       55.441    
+ room_4          1    0   1.4000       20.000       0.0000       55.441    
+ room_1          1    0   1.4000       20.000       0.0000       55.441    
+ room_2          1    0   1.4000       20.000       0.0000       55.441    
+ r3_south        1    3   1.0000       0.0000       30.000       180.00    
+ r4_south        1    3   1.0000       0.0000       30.000       180.00    
+ r3_west         1    3   1.0000       0.0000       30.000       270.00    
+ r1_west         1    3   1.0000       0.0000       30.000       270.00    
+ r1_north        1    3   1.0000       0.0000       30.000       0.0000    
+ r2_east         1    3   1.0000       0.0000       30.000       90.000    
+ r2_roof         1    3   6.0000       0.0000       31.000       0.0000    
+ r4_roof         1    3   6.0000       0.0000       31.000       0.0000    
+ Component    Type C+ L+ Description
+ B1             10  3  0 Power law vol. flow component       m = rho.a.dP^b          
+  1.  0.01667  0.5
+ B2             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.03333  0.5
+ B3             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.01667  0.5
+ B4             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.03333  0.5
+ B5             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.01667  0.5
+ B6             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.01667  0.5
+ R1             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.01667  0.5
+ R2             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.01667  0.5
+ D1             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.00833  0.5
+ D2             10  3  0 Power law vol. flow component       m = rho.a.dP^b              
+  1.  0.02500  0.5
+ +Node         dHght   -Node         dHght   via Component
+ r1_north      0.000   room_1       -0.400   B1                                      
+ r1_west       0.000   room_1       -0.400   B2                                      
+ room_3       -0.400   room_1       -0.400   D1                                      
+ r2_east       0.000   room_2       -0.400   B6                                      
+ r2_roof       0.000   room_2        4.600   R1                                      
+ r3_west       0.000   room_3       -0.400   B3                                      
+ r3_south      0.000   room_3       -0.400   B4                                      
+ room_4       -0.900   room_3       -0.900   D2                                      
+ r4_roof       0.000   room_4        4.600   R2                                      
+ r4_south      0.000   room_4       -0.400   B5                                      

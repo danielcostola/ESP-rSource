@@ -416,13 +416,17 @@ C The renewables are in the initial 5 categories.
       J=1
       DO 19 I=IMS,IME
         SPSTR(J)=SSTR(I)
-        WRITE(SPITEM(J),'(I2,1X,A)') J,SPSTR(J)(1:28)
+        IF(J.LT.10)THEN   ! number keys, as before
+          WRITE(SPITEM(J),'(I1,1X,A)') J,SPSTR(J)(1:28)
+        ELSE
+          WRITE(SPITEM(J),'(I2,1X,A)') J,SPSTR(J)(1:28)
+        ENDIF
         J=J+1
   19  CONTINUE
-      spitem(NIT+1)=' * user-defined          '
-      spitem(NIT+2)='-------------------------'
-      spitem(NIT+3)=' ? help'
-      spitem(NIT+4)=' - exit menu'
+      spitem(NIT+1)='* user-defined           '
+      spitem(NIT+2)=' ------------------------'
+      spitem(NIT+3)='? help'
+      spitem(NIT+4)='- exit menu'
       nspitm=NIT+4
       imout=-1
 
@@ -457,11 +461,15 @@ C Scan the database and display a menu of the types which fall into the category
 C Variable NIT is overloaded and returns the number of menu items. 
  11   CALL MCDBSCAN(1,2,SSTR,SPVAR,SPMISC,NIT,IER)
       DO 12 J=1,NIT
-        WRITE(SPITEM2(J),'(I2,1X,A)')J,SSTR(J)(1:28)
+        IF(J.LT.10)THEN   ! number keys, as before
+          WRITE(SPITEM2(J),'(I1,1X,A)') J,SSTR(J)(1:28)
+        ELSE
+          WRITE(SPITEM2(J),'(I2,1X,A)') J,SSTR(J)(1:28)
+        ENDIF
  12   CONTINUE
       IF(IER.GT.0) GOTO 8
  14   IF(NIT.GT.0) THEN
-        SPITEM2(NIT+1)='------------------------'
+        SPITEM2(NIT+1)=' -----------------------'
         IF(SPREPT) THEN
           SPITEM2(NIT+2)='>> component info ON  '
         ELSE
@@ -576,7 +584,7 @@ C blank the temporary data description array
            DADESC(J)=' '
   23    CONTINUE
       elseif(ier.ne.0) then
-        call edisp(iuout,'Error occured when reading the data!')
+        call edisp(iuout,'Error occured when reading the data.')
         call edisp(iuout,'Please re-enter.')
         goto 8
       endif
@@ -737,7 +745,7 @@ C Now display the menu.
         CALL EMENU('Pressure Coefficient Sets:',PCITM,NITMS,IVERT)
         IF(IVERT.EQ.NITMS)THEN
           CALL USRMSG(
-     &      'You must select one pressure coefficient set!',' ','W')
+     &      'You must select one pressure coefficient set.',' ','W')
           GOTO 71
         ELSEIF(IVERT.EQ.NITMS-1)THEN
           helptopic='special_file_wind'
@@ -896,7 +904,7 @@ C Now display the menu.
         CALL EMENU('Pressure Coefficient Sets:',PCITM,NITMS,IVERT)
         IF(IVERT.EQ.NITMS)THEN
           CALL USRMSG(
-     &     'You must select one pressure coefficient set!',' ','W')
+     &     'You must select one pressure coefficient set.',' ','W')
           GOTO 70
         ELSEIF(IVERT.EQ.NITMS-1)THEN
           helptopic='special_file_wind'
@@ -959,7 +967,7 @@ C Check composite name of surface with composite name in MLC common.
           endif
   5     continue
         if(imatch.eq.0) then
-          call edisp(iuout,'Error: probably no MLC defined!')
+          call edisp(iuout,'Error: probably no MLC defined.')
           return
         endif
 
@@ -1008,7 +1016,7 @@ C Help text for this menu.
         if(ino.le.header.and.ino.gt.ndisp) ino=-1
         if(ino.gt.header.and.ino.le.ndisp) then
           if(pnam(ino-header)(1:7).eq.'Air gap') then 
-            call edisp(iuout,' Cannot put a solid node here!') 
+            call edisp(iuout,' Cannot put a solid node here.') 
             goto 7
           endif
 
@@ -1032,7 +1040,7 @@ C Check if the node has an existing special component.
               if(iso.eq.ispmloc(k,2).and.iz.eq.ispmloc(k,1).and.nodloc
      &              .eq.ispmloc(k,3).and.k.ne.ispmn) then
                 call easkok(
-     &            'A special component is associated with this node!',
+     &            'A special component is associated with this node.',
      &            'Add another?',OK,nbhelp)
                 if(.not.ok) then
                   ino=-4
@@ -1044,7 +1052,7 @@ C Check if the node has an existing special component.
                 ispmloc(ispmn,3)=nodloc
               endif
               if(nspmnod+1.gt.mspmnod) then 
-                call edisp(iuout,' Maximum number of nodes exceeded!')
+                call edisp(iuout,' Maximum number of nodes exceeded.')
                 ino=-5
                 goto 7
               endif

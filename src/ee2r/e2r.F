@@ -369,7 +369,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts
@@ -553,11 +553,14 @@ C name with the full path.
         CALL EASKF(L144,'Model configuration file.','Confirm:',ISTRW,
      &    dtmp96,'model config file name',IER,nbhelp)
 
-        IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 1289
-        call st2file(L144,LCMDFL)
-        call usrmsg('File selected is',l144,'-')
         XST=.false.
-        INQUIRE (FILE=LCMDFL,EXIST=XST)
+        if(IER.ne.-3)then
+          IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 1289
+          call st2file(L144,LCMDFL)
+          call usrmsg('File selected is',l144,'-')
+          INQUIRE (FILE=LCMDFL,EXIST=XST)
+        endif
+        IER=0
         if (XST)then
           call MODLSU
         endif
@@ -846,6 +849,10 @@ C ESP-r configuration file.
         endif
         CALL EASKF(L144,' Model configuration file?',' ',ISTRW,
      &    dtmp96,'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 289
         call st2file(L144,LCMDFL)
@@ -875,7 +882,7 @@ C Select scene from all available, or edit scene list.
 
 C Sky type.
         call SKYFORM(IER)
-        call edisp(iuout,' updating RIF file to account for zones.')
+        call edisp(iuout,' Updating RIF file to account for zones.')
         IFC=3
         call mkrif(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
 
@@ -915,7 +922,7 @@ C updating rif file upon return.
         if(SCENEGSRC(ISCENE)(1:5).eq.'ESP-r'.or.
      &     SCENEGSRC(ISCENE)(1:7).eq.'UNKNOWN')then
           call E2RFORM('i',IER)
-          call edisp(iuout,' updating RIF file to account for zones.')
+          call edisp(iuout,' Updating RIF file to account for zones.')
           IFC=3
           call mkrif(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
           if (NBSRIF(ISCENE).eq.1) then
@@ -1075,7 +1082,7 @@ C Edit view points.  Save off current views.
           thang=HANG
           itbndt=ITBND
           call VEWFORM(IER)
-          call edisp(iuout,' updating RIF file to account for views.')
+          call edisp(iuout,' Updating RIF file to account for views.')
           IFC=3
           call MKRIF(ITA2,RIFNAME(ISCENE),IFC,0,'-',IER)
 
@@ -1127,7 +1134,7 @@ C Recover previous view.
 C Scene parameter options.
         call RRSKY(ITA2,ga,IER)
         if(IER.LT.0)then 
-          CALL USRMSG(' ',' Please define the sky first!','W')
+          CALL USRMSG(' ',' Please define the sky first.','W')
           GOTO 10
         endif
         call RIFFORM(ier)
@@ -1643,7 +1650,7 @@ C (need to test blind/ shuter control flags).
           else
             write (outs,'(a,a)') ' Could not find construction file: ',
      &        LTHRM(ICOMP)
-            call usrmsg(outs,'blind control tracking not possible!','W')
+            call usrmsg(outs,'blind control tracking not possible.','W')
           endif
 
 C Check if tmc control found.

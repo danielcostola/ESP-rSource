@@ -1,0 +1,12 @@
+# transparent properties of 660 defined in zones/660.tmc
+   9   # surfaces
+# tmc index for each surface
+0,0,0,0,0,1,1,0,0
+   3  lowe-Ar      # layers in tmc type 1
+# Transmission @ 5 angles & visible tr.
+   0.394   0.373   0.332   0.228   0.108   0.870
+# For each layer absorption @ 5 angles
+   0.195   0.211   0.223   0.247   0.213
+   0.000   0.000   0.000   0.000   0.000
+   0.031   0.032   0.032   0.029   0.021
+   0  # optical control flag

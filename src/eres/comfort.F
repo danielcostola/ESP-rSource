@@ -218,7 +218,7 @@ C hash list of zone:time:occupancy.
 
         if (IER.ne.0) then
           call edisp(iuout,' ')
-          call edisp(iuout,'Error setting up comfort parameters!')
+          call edisp(iuout,'Error setting up comfort parameters.')
         endif
         return
       endif
@@ -260,10 +260,10 @@ C Begin with high level menu if in verbose mode.
       ITEMS(14)  =                 '- exit menu'
     3 NITMS=14
       if(ixopen.eq.1)then
-        ITEMS(12)='> Output >> file  '
+        ITEMS(12)='> output >> file  '
         itru = ixunit
       elseif(ixopen.eq.0)then
-        ITEMS(12)='> Output >> screen'
+        ITEMS(12)='> output >> screen'
         itru = icout
       endif
 
@@ -312,12 +312,12 @@ C Find the day to analyse.
         CALL EDAY(IDCO,IMCO,IDAY)
         IF(IDAY.LT.ISDS)THEN
           call edisp(iuout,' ')
-          call edisp(iuout,'Before simulation, try again!')
+          call edisp(iuout,'Before simulation, try again.')
           goto 8
         ENDIF
         IF(IDAY.GT.ISDF)then
           call edisp(iuout,' ')
-          call edisp(iuout,'After simulation, try again!')
+          call edisp(iuout,'After simulation, try again.')
           goto 8
         ENDIF
       elseif(ino.eq.3)then
@@ -503,7 +503,7 @@ C initialise CFD - building domain transformation matrices.
           CALL INIT_CFDTRANS(IER)
           if (IER.ne.0) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Problem reading CFD axis vertices!')
+            call edisp(iuout,'Problem reading CFD axis vertices.')
           else
 
 C Find CFD point closest to MRT sensor.              
@@ -519,7 +519,7 @@ C Find CFD point closest to MRT sensor.
             CALL FDCFDPT(1,XC,YC,ZC,IIX,IIY,IIZ,IER)
             if (IER.ne.0) then
               call edisp(iuout,' ')
-              call edisp(iuout,' Problem finding CFD point!')
+              call edisp(iuout,' Problem finding CFD point.')
             else
               IXCEL(IZONE)=IIX-1
               IYCEL(IZONE)=IIY-1
@@ -657,10 +657,10 @@ C (to test for occupancy in the next pass).
    1  call isunix(unixok)
       if(IOS.eq.2)then
         if(unixok)write(iuout,*)
-     &    'MOCMFT: no permission to write string!'
+     &    'MOCMFT: no permission to write string.'
       else
         if(unixok)write(iuout,*)
-     &    'MOCMFT: internal string handling error!'
+     &    'MOCMFT: internal string handling error.'
       endif
       END
 
@@ -704,7 +704,7 @@ C Range testing.
      &      'zone(',izone,'), day(',iday,'), time step(',istep,').  ',
      &      'Assuming zone is occupied.'
         call usrmsg(
-     &      'getocup: out of range zone/day/step index in:',outs,'W')
+     &      'GETOCUP: out of range zone/day/step index in:',outs,'W')
         ioc=1
         ier=1
         return
@@ -764,7 +764,7 @@ C version 4.
           if(.not.close16) ioc=1
           if(.not.close17) ioc=1
         else
-          write(outs,'(2a)')"getocup: occupancy filtering not ",
+          write(outs,'(2a)')"GETOCUP: occupancy filtering not ",
      &      "available for results libraries before version 4."
           call edisp(iuout,' ')
           call edisp(iuout,outs)
@@ -1164,7 +1164,7 @@ C   izend - z axis end vertex
       CALL EFOPSEQ(IUNIT,LCFD(IZONE),0,IER)
       if (IER.ne.0) then
         call edisp(iuout,' ')
-        call edisp(iuout,'RCFDVRTS: cannot open file!')
+        call edisp(iuout,'RCFDVRTS: cannot open file.')
         return
       endif
       
@@ -1172,7 +1172,7 @@ C   izend - z axis end vertex
         CALL STRIPC(IUNIT,OUTSTR,0,ND,0,'DFD line',IER)
         if (IER.ne.0) then
           call edisp(iuout,' ')
-          call edisp(iuout,'RCFDVRTS: error reading line!')
+          call edisp(iuout,'RCFDVRTS: error reading line.')
           exit
         endif
         K=0
@@ -1251,7 +1251,7 @@ C Find high and low CFD cells.
 
       if (IER.ne.0) then
         write(outs,'(a)')
-     &'VERTdT: Error finding head/foot vertical temperature difference!'
+     &'VERTDT: Error finding head/foot vertical temperature difference.'
         call edisp(iuout,' ')
         call edisp(iuout,outs)
         goto 999
@@ -1260,7 +1260,7 @@ C Find high and low CFD cells.
       if (IHI(1).eq.ILO(1).and.IHI(2).eq.ILO(2).and.IHI(3).eq.ILO(3))
      &  then
         write(outs,'(a,i2,a,i2,a)')
-     &    'VERTdT: The top surface of MRT sensor ',IMRT,
+     &    'VERTDT: The top surface of MRT sensor ',IMRT,
      &    ' is too close to the floor in zone ',IZONE,'.'
         call edisp(iuout,' ')
         call edisp(iuout,outs)

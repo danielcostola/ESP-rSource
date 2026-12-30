@@ -1,3 +1,17 @@
+C This file is part of the ESP-r system.
+C Viewer code originally written at the ABACUS unit, University of
+C Strathclyde (R. P. Parkins, 1977-78; HS 1981-87), distributed with
+C ESP-r under the same licence:
+C ESP-r is free software.  You can redistribute it and/or
+C modify it under the terms of the GNU General Public
+C License as published by the Free Software Foundation
+C (version 2 or later).
+C ESP-r is distributed in the hope that it will be useful
+C but WITHOUT ANY WARRANTY; without even the implied
+C warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+C PURPOSE. See the GNU General Public License for more
+C details.
+
           SUBROUTINE CHAT
 
 C If the plan needs (re-)drawing subroutine plan is called to do so
@@ -192,7 +206,7 @@ C----------------------------------------------------
 C SCREEN, PLOT ON TEKTRONIX
 C IF NOT TEK ,NO PLOTTING ON SCREEN
   39  IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED!')
+        call edisp(IUOUT,' Screen plot not allowed.')
         INO=-1
         GOTO 21
       endif
@@ -204,7 +218,7 @@ C SET PLOT FILE  MODE,WHICH DOESNT PLOT
 C 399  CALL PLTFIL
  399  call ctlexp(xfile,ixopen,ixloc,ixunit,'G','hidden ln',IER)
       IF (MMOD .LT. 0 .AND. MMOD .NE. -6)then
-        call edisp(IUOUT,' SCREEN PLOT NOT ALLOWED!')
+        call edisp(IUOUT,' Screen plot not allowed.')
         INO=-1
         GOTO 21
       endif
@@ -471,7 +485,7 @@ C CALL INPUT AND THEN REINITIALISE
 C ALLOW ADD OF MORE GEOMETRY DATA WITHOUT INITIALISE
  993  helptopic='vew_initialise_replace'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKMBOX('options:',' ','Initialise/replace',
+      CALL EASKMBOX('Options:',' ','Initialise/replace',
      &  'Add new file to','Subtract from existing data',
      &  ' ',' ',' ',' ',' ',IW,nbhelp)
       init=IW-1
@@ -547,7 +561,7 @@ C EYEPT ABOVE
 C WHICH QUADRANT
       helptopic='viewer_quadrant_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKMBOX('quadrant:',' ','+X+Y+Z',
+      CALL EASKMBOX('Quadrant:',' ','+X+Y+Z',
      &      '-X+Y+Z','-X-Y+Z','+X-Y+Z',
      &      ' ',' ',' ',' ',IQUAD,nbhelp)
       GOTO  (734,735,736,737),IQUAD
@@ -584,7 +598,7 @@ C FIND WHICH ELEVATION
       helptopic='viewer_standard_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
       ielev=3
-      CALL EASKMBOX('elevation:',' ','north',
+      CALL EASKMBOX('Elevation:',' ','north',
      &  'east','south','west',' ',' ',' ',' ',IELEV,nbhelp)
 
       GOTO  (744,745,746,747),IELEV
@@ -621,7 +635,7 @@ C WHICH QUADRANT
       helptopic='viewer_quadrant_views'
       call gethelptext(helpinsub,helptopic,nbhelp)
       iquad=3
-      CALL EASKMBOX('quadrant:',' ','+X+Y+Z',
+      CALL EASKMBOX('Quadrant:',' ','+X+Y+Z',
      &  '-X+Y+Z','-X-Y+Z','+X-Y+Z',' ',' ',' ',' ',IQUAD,nbhelp)
 
       GOTO  (754,755,756,757),IQUAD

@@ -46,7 +46,7 @@ C Initialise project data file.
       CALL EFOPSEQ(IUO,bdmds,1,IER)
       IF(IER.NE.0)THEN
         write(outs,'(3a)') 'Dispersed demands file ',
-     &    bdmds(1:lnblnk(bdmds)),' could not be opened!'
+     &    bdmds(1:lnblnk(bdmds)),' could not be opened.'
         call edisp(ioout,' ')
         call edisp(iuout,outs)
         IER=1
@@ -134,7 +134,7 @@ C If radiant plus convective is > 1.0 issue warning..
             RETURN
           endif
           IF(X.LT..95.AND.ITRC.GT.1)call edisp(iuout,
-     &                            'Demand rad+con < 1.0!')
+     &                            'Demand rad+con < 1.0.')
    40   CONTINUE
         IF(IER.NE.0)RETURN
    30 continue

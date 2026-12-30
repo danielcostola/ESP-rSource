@@ -531,7 +531,7 @@ C       No air flow network defined. Use basic Alamdari and Hammond
 C       correlation and issue warning.
           HC=((1.50*((DT/HEIGHT)**0.25))**6.0
      &        +(1.23*((DT)**(1.0/3.0)))**6.0)**(1.0/6.0)
-          write(outs,'(A,A)')' WARNING: Gnielinski: No afn!',
+          write(outs,'(A,A)')' WARNING: Gnielinski: No afn.',
      &            " Standard Alamdari and Hammond corr. used."
           call edisp(itu,outs)
         ENDIF ! afn available
@@ -548,7 +548,7 @@ C Gnielinski model expects air supply from adjacent zone, *not* the
 C ambient! Issue warning and use basic Alamdari and Hammond correlation.
       ELSEIF((ICOR.EQ.18).AND.(IAORZ.EQ.0))THEN
         write(outs,'(A,A)')' WARNING: Gnielinski: expects air from ',
-     &    " adj. zone! Standard Alamdari and Hammond corr. used."
+     &    " adj. zone. Standard Alamdari and Hammond corr. used."
         call edisp(itu,outs)
 
         call eclose(HEIGHT,0.0,0.01,close)

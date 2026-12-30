@@ -523,6 +523,9 @@ C Use specified plant solution parameters.
 C Save computed values for user report. 
       endif UsrPltConfig
 
+C Options set in the cfg file (*sim-toggle) over the defaults above.
+      call USRTOG2
+
 C Initialise reading of vertical solar data.
       VTSOL=.false.
 
@@ -553,7 +556,7 @@ C Set up the menu text.
       elseif(ISAVE.eq.1)then
         ITEM(4)= '* save >> 1 (temps & flux)   '
       elseif(ISAVE.eq.2)then
-        ITEM(4)= '* Save >> 2 (1+ surf temps)  '
+        ITEM(4)= '* save >> 2 (1+ surf temps)  '
       elseif(ISAVE.eq.3)then
         ITEM(4)= '* save >> 3 (2+ node temps)  '
       elseif(ISAVE.eq.4)then
@@ -700,7 +703,7 @@ C Delete last result set.
 
 C Results file has zero result sets.
           call edisp(iuout,' ')
-          call edisp(iuout,'No result sets in library!')
+          call edisp(iuout,'No result sets in library.')
           goto 92
         endif
         write(outs,23)ISIMLB
@@ -1105,7 +1108,7 @@ C This is over-ruled in case of plant fluid simulation
      &     'Plant fluid flow simulation active; fluid flow')
           call edisp(iuout,
      &     'simulation & zone time-step synchronisation')
-          call edisp(iuout,'cannot be reset!')
+          call edisp(iuout,'cannot be reset.')
         ELSE
           CALL EASKMBOX(' ','Fluid flow simulation:',
      &      'per hour','per zone time-step',
@@ -1690,7 +1693,7 @@ C Single year simulation prompt.
 
 C Check start day before finish day.
       IF(ISDS.LE.ISDF)goto 16
-      CALL edisp(iuout,'Start/ finish dates out of order!')
+      CALL edisp(iuout,'Start/ finish dates out of order.')
       if ( .not. autook ) goto 8
 
 C Define startup period.
@@ -1885,19 +1888,19 @@ C values have been set if ICFDYS & ICFDYF are still zero.
      &      ICFDYS,ICFDYF,IFDAY,IER)
           if (ICFDYF.lt.ICFDYS) then
             call edisp(iuout,' ')
-            call edisp(iuout,'Start/ finish days out of order!')
+            call edisp(iuout,'Start/ finish days out of order.')
             goto 40
           endif
           if (ICFDYS.lt.ISDS) then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &        'Start day is before simulation start day!')
+     &        'Start day is before simulation start day.')
             goto 40
           endif
           if (ICFDYF.gt.ISDF) then
             call edisp(iuout,' ')
             call edisp(iuout,
-     &        'Finish day is after simulation finish day!')
+     &        'Finish day is after simulation finish day.')
             goto 40
           endif
 
@@ -2454,7 +2457,7 @@ C Common for libsv3 trace.
       ITEM(27)='3 control functions          '
       ITEM(28)='4 time-step controller       '
       ITEM(29)='5 network flow results       '
-      ITEM(30)='6 Not applicable             '
+      ITEM(30)='6 not applicable             '
       ITEM(31)='7 CFD-MFS iteration          '
       ITEM(32)='  ___________________________'
       ITEM(33)='/ clear trace selections     '
@@ -2577,7 +2580,7 @@ C Shift the menu index back to get trace index.
 
 C Trace output of library save.
         if(IZT.eq.0)then
-          call edisp(iuout,'no zones yet for library save trace...')
+          call edisp(iuout,'No zones yet for library save trace...')
           goto 4
         endif
         call edisp(iuout,'Selected zone & surface flux balance trace.')
@@ -2687,8 +2690,13 @@ C in the pre-simulation period.
         dtrace = 'fort.33'
         ltrace = ' '
         write(ltrace,'(a,a3)') cfgroot(1:lnblnk(cfgroot)),'.33'
-  44    CALL EASKS(ltrace,' ','Trace file name ?',
+  44    CALL EASKF(ltrace,' ','Trace file name ?',
      &    72,dtrace,'scratch file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          ITU=IUOUT
+          RETURN
+        ENDIF
         ITU=33
         call fpopen(itu,istat,1,3,ltrace)
       endif
@@ -2955,3 +2963,36 @@ C Redisplay menu.
       goto 10
       end
  
+
+C ******************** USRTOG2 ********************
+C Applies the further *sim-toggle options of the cfg file (see
+C UserSimulationToggles.h) after the defaults of MZSIML, before its
+C menu, so the menu shows them and can still change them.
+      subroutine USRTOG2
+#include "building.h"
+#include "net_flow.h"
+#include "UserSimulationToggles.h"
+      COMMON/AVRAGE/IDAVER
+      COMMON/PCEQU/IMPEXP,RATIMP
+      COMMON/MFSINC/MFBSNC
+      COMMON/MFCALC/IPSMOD,MSLVTP
+      COMMON/MFLITR/MAXITF,FERREL,FERMFL,PMAX,STEFFR,MFTRAC,ITER,IOK
+      COMMON/CLMFLG/ICLMFL
+      COMMON/Vld30/Tinitial
+      REAL :: Tinitial
+      COMMON/EXLONGWV/iExt_longwave_flg
+      integer iExt_longwave_flg
+
+      if ( bUserAvg ) IDAVER = iUserAvg
+      if ( bUserClmInt ) ICLMFL = iUserClmInt
+      if ( bUserExtLW ) iExt_longwave_flg = iUserExtLW
+      if ( bUserTinit ) Tinitial = fUserTinit
+      if ( bUserPEqu ) IMPEXP = iUserPEqu
+
+C Mass flow options only where a mass flow network is active (0 = NA).
+      if ( bUserPsMod .and. IPSMOD.ne.0 ) IPSMOD = iUserPsMod
+      if ( bUserMSlv .and. MSLVTP.ne.0 ) MSLVTP = iUserMSlv
+      if ( bUserMfTs ) MFBSNC = iUserMfTs
+      if ( bUserMfTrc ) MFTRAC = iUserMfTrc
+      return
+      end

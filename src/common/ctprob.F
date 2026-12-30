@@ -258,7 +258,7 @@ C string variables.
 
 C Error trap on write error
   99  CALL USRMSG(' ',
-     &  ' CTWRIT: error writing contaminant model file!','W')
+     &  ' CTWRIT: error writing contaminant model file.','W')
       CALL USRMSG(' ',' ','-')
       GOTO 100
       END
@@ -464,11 +464,15 @@ C Setup Contaminant Model network
         IF(OK)THEN
           if(NTSTEPC.LE.0)then
             call usrmsg('The contaminant time set is zero.',
-     &      'Please reset before existing.','W')
+     &      'Please reset before exiting.','W')
             goto 2000
           endif
-   81     CALL EASKS(CTMF,'Contaminant model file?',
+   81     CALL EASKF(CTMF,'Contaminant model file?',
      &      ' ',72,' ','contaminant model file',IER,nbhelp)
+          IF(IER.EQ.-3)THEN
+            IER=0
+            RETURN
+          ENDIF
           IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
             CNTMFIL=CTMF
           ELSE
@@ -509,7 +513,7 @@ C Update the configuration file so that contmainant information is known
         CALL CTLIST(INDEX)   ! Display all information.
         GOTO 2000
       ELSEIF(INO.EQ.1) THEN
-        CALL EASKOK('This will overwrite existing data!',
+        CALL EASKOK('This will overwrite existing data.',
      &              'Proceed?',OK,nbhelp)
         IF(.NOT.OK)THEN
           GOTO 2000
@@ -1033,10 +1037,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose source/sink model',ITEMS,NITEMS,INNO)
@@ -1093,10 +1097,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose contaminants',ITEMS,NITEMS,INNO)
@@ -1176,10 +1180,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose source/sink model',ITEMS,NITEMS,INNO)
@@ -1231,10 +1235,10 @@ C If a long list include page facility text.
         IF(IPFLG.EQ.0)THEN  
           ITEMS(M+1)=' ------------------------------- '
         ELSE
-          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 Page: ',IPM,' of ',MPM,
+          WRITE(ITEMS(M+1),'(a,i2,a,i2,a)')'0 page: ',IPM,' of ',MPM,
      &      ' --------------- '
         ENDIF
-        ITEMS(M+2)='? Help'
+        ITEMS(M+2)='? help'
         ITEMS(M+3)='- exit'
 
         CALL EMENU('Choose nodes',ITEMS,NITEMS,INNO)
@@ -1340,7 +1344,7 @@ C editing then also use this facility.
          IF((.NOT.EDIT.AND.(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12))).OR.
      &     (EDIT.AND.(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12)
      &     .AND.ISPMNO.NE.ISPMNU)))THEN
-            CALL EASKOK('Duplicate source/ sink name!',
+            CALL EASKOK('Duplicate source/ sink name.',
      &        'Retry?',OK,nbhelp)
             IF(.NOT.OK)RETURN
             GOTO 141
@@ -1861,7 +1865,7 @@ C Get source/sink name
           CALL ST2NAME(T12,SSID)
           DO 9 ISPMNO=1,NSPMNO
             IF(SSID(1:12).EQ.SSNAME(ISPMNO)(1:12))THEN
-              CALL EASKOK('Suplicate source/ sink name!',
+              CALL EASKOK('Suplicate source/ sink name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 151
@@ -1957,7 +1961,7 @@ C Get Contaminant name and check to be unique
           DO 10 I=1,NCONTM
             IF(CNTMID(1:12).EQ.CONTMNAM(I)(1:12).AND.I.NE.
      &         MEDIT)THEN
-              CALL EASKOK('Duplicate containment name!',
+              CALL EASKOK('Duplicate containment name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 11
@@ -2175,7 +2179,7 @@ C Get Contaminant name and check to be unique
           CALL ST2NAME(T12,CNTMID)
           DO 43 ICONTM=1,NCONTM
             IF(CNTMID(1:12).EQ.CONTMNAM(ICONTM)(1:12))THEN
-              CALL EASKOK('Duplicate containment name!',
+              CALL EASKOK('Duplicate containment name.',
      &          'Retry?',OK,nbhelp)
               IF(.NOT.OK)RETURN
               GOTO 121
@@ -2620,8 +2624,12 @@ C (differienciate between unix and non-unix machine types).
         ENDIF
       ENDIF
       
-   81 CALL EASKS(CTMF,'Contaminant model file?',
+   81 CALL EASKF(CTMF,'Contaminant model file?',
      &  ' ',72,' ','contaminant model file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       IF(CTMF(1:2).NE.'  '.AND.CTMF(1:4).NE.'UNKN')THEN
         CNTMFIL=CTMF
       ELSE

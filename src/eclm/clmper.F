@@ -46,7 +46,7 @@ C puropses.
       CALL EGETWI(HOLD,K,KDS,1,23,'F','start',IER)
       CALL EGETWI(HOLD,K,KDF,KDS,24,'F','end',IER)
       if(ier.ne.0)then
-        call usrmsg(' Problem getting the time!',
+        call usrmsg(' Problem getting the time.',
      &              ' Please try again.','W')
         goto 10
       endif
@@ -117,7 +117,7 @@ C Assume whole day requested.
       ier=0
       IT1=1
       IT2=24
-      pmenu(1) ='a User defined          '
+      pmenu(1) ='a user defined          '
       pmenu(2) ='b January               '
       pmenu(3) ='c February              '
       pmenu(4) ='d March                 '
@@ -134,34 +134,34 @@ C Assume whole day requested.
 
 C Adjust display if in southern hemisphere.
       if(CLAT.lt.0.0)then
-        pmenu(15)='n Typical summer week   '
-        pmenu(16)='o Typical autumn week   '
-        pmenu(17)='p Typical winter week   '
-        pmenu(18)='q Typical spring week   '
-        pmenu(19)='r Typical summer week   '
+        pmenu(15)='n typical summer week   '
+        pmenu(16)='o typical autumn week   '
+        pmenu(17)='p typical winter week   '
+        pmenu(18)='q typical spring week   '
+        pmenu(19)='r typical summer week   '
         pmenu(20)='  _____________________ '
-        pmenu(21)='s Summer (1st) season   '
-        pmenu(22)='t Autumn season         '
-        pmenu(23)='u Winter season         '
-        pmenu(24)='v Spring season         '
-        pmenu(25)='w Summer (2nd) season   '
+        pmenu(21)='s summer (1st) season   '
+        pmenu(22)='t autumn season         '
+        pmenu(23)='u winter season         '
+        pmenu(24)='v spring season         '
+        pmenu(25)='w summer (2nd) season   '
       else
-        pmenu(15)='n Typical winter week   '
-        pmenu(16)='o Typical spring week   '
-        pmenu(17)='p Typical summer week   '
-        pmenu(18)='q Typical autumn week   '
-        pmenu(19)='r Typical winter week   '
+        pmenu(15)='n typical winter week   '
+        pmenu(16)='o typical spring week   '
+        pmenu(17)='p typical summer week   '
+        pmenu(18)='q typical autumn week   '
+        pmenu(19)='r typical winter week   '
         pmenu(20)='  _____________________ '
-        pmenu(21)='s Winter (1st) season   '
-        pmenu(22)='t Spring season         '
-        pmenu(23)='u Summer season         '
-        pmenu(24)='v Autumn season         '
-        pmenu(25)='w Winter (2nd) season   '
+        pmenu(21)='s winter (1st) season   '
+        pmenu(22)='t spring season         '
+        pmenu(23)='u summer season         '
+        pmenu(24)='v autumn season         '
+        pmenu(25)='w winter (2nd) season   '
       endif
-      pmenu(26)='x Whole year            '
+      pmenu(26)='x whole year            '
       pmenu(27)='  _____________________ '
-      pmenu(28)='? Help                  '
-      pmenu(29)='- Exit                  '
+      pmenu(28)='? help                  '
+      pmenu(29)='- exit                  '
       NITEM=29
       INO=-3
    4  CALL EMENU('Set period',pmenu,NITEM,INO)
@@ -431,10 +431,6 @@ C of font for the menu.
         IDS=IIDS
         IDF=IIDF
         lastmenu=IMFS
-        if(IMFS.gt.4)then
-          IMFS=IMFS-1
-          call userfonts(IFS,ITFS,IMFS)
-        endif
 
 C Altering the menu width sometimes causes re-draw issues so
 C comment this out and let the menu cover over part of the graph
@@ -640,6 +636,10 @@ C Installed location of weather file. If GTK then use file browser.
         endif
         CALL EASKF(LLASCI,'Weather file installed location:',
      &    ' ',ISTRW,DCLIM,'weather file location',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         IF(LLASCI(1:2).EQ.'  '.or.LLASCI(1:4).eq.'UNKN')GOTO 290
 
 C Cast back to 72 char name.
@@ -679,7 +679,7 @@ C see if next period overlaps and correct.
 C If first season is not 1 Jan then warn user.
         if(is1wins.ne.1)then
           write(outs,'(3a)') 'First day of season (',descrfn,
-     &      ') is not the first day of the year!'
+     &      ') is not the first day of the year.'
           call edisp(iuout,outs)
         endif 
         call edayr(is1wins,id1,im1)
@@ -1250,7 +1250,7 @@ C Now for the `all line'.
 C Remind the user about saving and editing.
           call usrmsg(
      &      'After generating text entry you should save it to file',
-     &      'prior to editing it!','W')
+     &      'prior to editing it.','W')
         elseif(idw.eq.3)then
 
 C Edit the block of text.
@@ -1305,6 +1305,10 @@ C call mkitemclimatelist and then close file.
         endif
         CALL EASKF(llitem,' Climatelist entry text block?',
      &    ' ',ISTRW,DFILE,'climatelist entry file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 3
+        ENDIF
         iuf=ifil+1
         CALL EFOPSEQ(iuf,llitem,4,IER)
         call mkitemclimatelist(iuf,ier)
@@ -1313,7 +1317,7 @@ C call mkitemclimatelist and then close file.
       elseif(INO.eq.22)then
 
 C Edit the climatelist file. First warn the user.
-        call usrmsg('WARNING: be careful when editing this file!',
+        call usrmsg('WARNING: be careful when editing this file.',
      &    'The tag and data format should be maintained.','W')
         if(unixok)then
           call addpath(cdblfil,longtfile,concat)

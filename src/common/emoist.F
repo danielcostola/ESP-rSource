@@ -398,7 +398,7 @@ c Close zone moisture data file.
 
 c Trace output.
       IF(ITRC.GE.1)THEN
-        CALL EDISP(ITRU,'zone moisture data file successfully saved.')
+        CALL EDISP(ITRU,'Zone moisture data file successfully saved.')
       ENDIF
       RETURN
       END

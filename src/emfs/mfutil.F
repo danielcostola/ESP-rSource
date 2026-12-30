@@ -69,7 +69,7 @@ C Flow network file is 3D.
 
       endif
       IF(IER.NE.0)then
-        call usrmsg(' ','Problem with flow network file!','W')
+        call usrmsg(' ','Problem with flow network file.','W')
         return
       endif
 
@@ -141,7 +141,7 @@ C Check the number of connections
      &   ((ICMPTP.EQ.230.OR.ICMPTP.EQ.250).AND.ICONS(I,K).NE.1).OR.
      &   (ICMPTP.EQ.240.AND.ICONS(L,J).NE.1).OR.
      &   (ICMPTP.EQ.250.AND.ICONS(I,L).NE.1))then
-         call edisp(iuout,'MFLOAD: problem with connections!')
+         call edisp(iuout,'MFLOAD: problem with connections.')
          GOTO 999
       endif
    64 IF (ICNN.LT.NCNN) GOTO 62
@@ -156,14 +156,14 @@ C Read error or corrupt data.
  9993 NCNN=0
 
       call edisp(iuout,' ')
-      call edisp(iuout,'MFLOAD: flow network file error!')
+      call edisp(iuout,'MFLOAD: flow network file error.')
       WRITE(outs,9995) INOD,ICMP,ICNN
  9995 FORMAT('Data OK up to node',I3,' component',I3,
      &       ' connection:',I3)
       call edisp(iuout,outs)
       GOTO 100
 
-  998 write(iuout,*)'MFLOAD: problem rewinding the flow network file!'
+  998 write(iuout,*)'MFLOAD: problem rewinding the flow network file.'
       goto 999
 
       END
@@ -193,7 +193,7 @@ C Air.
         IF(TEMP.LT.-273.14) THEN
           VTEMP=-273.0
           WRITE(outs,*)'DENSIT: temperature [',TEMP,'] outside valid',
-     &       ' range (T > -273.15)!'
+     &       ' range (T > -273.15).'
           call edisp(iuout,outs)
           WRITE(outs,*)'DENSIT: air density evaluated for ',VTEMP,'C.'
           call edisp(iuout,outs)
@@ -225,7 +225,7 @@ C Warn user, but suppress redundant messages
 
           if (bWarn) then
             WRITE(outs,*) 'DENSIT: temperature [',TEMP,'] outside',
-     &                    ' valid range (0 < T < 100)!'
+     &                    ' valid range (0 < T < 100).'
             call edisp(iuout,outs)
             WRITE(outs,*) 'DENSIT: water density evaluated for ',
      &                    VTEMP,'C.'
@@ -235,7 +235,7 @@ C Warn user, but suppress redundant messages
         DENSIT=1001.1-0.082*VTEMP-0.0036*VTEMP*VTEMP
 
       ELSE
-         STOP 'DENSIT: fluid type is not 1 or 2!'
+         STOP 'DENSIT: fluid type is not 1 or 2.'
       ENDIF
 
       RETURN
@@ -265,7 +265,7 @@ C Water.
             VTEMP=100.
           ENDIF
           WRITE(outs,*) 'DYVISC: temperature [',TEMP,'] outside valid',
-     &                 ' range: 0 < T < 100!'
+     &                 ' range: 0 < T < 100.'
           call edisp(iuout,outs)
           WRITE(outs,*) 'DYVISC: water dynamic viscosity',
      &                 ' evaluated for ',VTEMP,'C.'
@@ -277,7 +277,7 @@ C VDI Warmeatlas, 1984, pp. Db1).
         DYVISC=0.17444E-02 -.15885E-03*VTEMP**0.50
 
       ELSE
-         STOP 'DYVISC: unsupported fluid type!'
+         STOP 'DYVISC: unsupported fluid type.'
       ENDIF
 
       RETURN
@@ -324,7 +324,7 @@ C Compare these data with current model description.
       IF(IERL.NE.0.OR.
      &  NDNAM(INOD)(1:12).NE.CHRIN(1)(1:12).OR.NDFLD(INOD).NE.IFLDT.OR.
      &  NDTYP(INOD).NE.INODT)then
-        call edisp(iuout,'MFCRIM: mismatched files!')
+        call edisp(iuout,'MFCRIM: mismatched files.')
         call edisp(iuout,OUTSTR)
         GOTO 999
       endif
@@ -354,7 +354,7 @@ C Compare these data items with current model description.
      &   NDNAM(NODNE(ICNN))(1:12).NE.CHRIN(2)(1:12).OR.
      &   CMNAM(ITPCON(ICNN))(1:12).NE.CHRIN(3)(1:12).OR.
      &   ITPCMP(ITPCON(ICNN)).NE.ICMPT)then
-         call edisp(iuout,'MFCRI: mismatched connections!.')
+         call edisp(iuout,'MFCRI: mismatched connections.')
          call edisp(iuout,OUTSTR)
         GOTO 999
       endif
@@ -364,7 +364,7 @@ C Compare these data items with current model description.
 
   999 IER=1
       call edisp(iuout,'MFCRI: differences detected between the')
-      call edisp(iuout,'flow network description and results files!')
+      call edisp(iuout,'flow network description and results files.')
       GOTO 100
 
       END
@@ -413,7 +413,7 @@ C Calculate day number for last day.
 
   999 IER=1
       call edisp(iuout,
-     &          'MFDAYS: error reading fluid flow results file!')
+     &          'MFDAYS: error reading fluid flow results file.')
       GOTO 100
 
       END
@@ -452,7 +452,7 @@ C Position READ pointer at 1st hour of next day by reading ISKIP days.
   100 RETURN
 
   999 IER=1
-      call edisp(iuout,'MFSKIP: error reading fluid flow results file!')
+      call edisp(iuout,'MFSKIP: error reading fluid flow results file.')
       GOTO 100
 
       END
@@ -490,7 +490,7 @@ C Note that TIME is read in Fn.3 format.
   100 RETURN
 
   999 IER=1
-      call edisp(iuout,'MFTSPH: error reading fluid flow results file!')
+      call edisp(iuout,'MFTSPH: error reading fluid flow results file.')
       GOTO 100
 
       END
@@ -645,7 +645,7 @@ C from ebld/mstmsc.F, lines 541 ff.
       ENDIF
       IF(Psat01m.LT.SMALL)then
         write(outs,'(a,F12.6,a)')
-     &   'Psat01m: small saturation vapour pressure at ',TC,' C!'
+     &   'PSAT01M: small saturation vapour pressure at ',TC,' C.'
         call edisp(iuout,outs)
         close(ieout)
         CALL ERPFREE(ieout,ISTAT)

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Remove the links made by esp-r.postinst.
+set -e
+for f in /usr/lib/esp-r/bin/*; do
+  c="/usr/bin/${f##*/}"
+  if [ "$(readlink "$c")" = esp-r ]; then rm -f "$c"; fi
+done
+#DEBHELPER#

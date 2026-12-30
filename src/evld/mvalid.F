@@ -34,7 +34,7 @@ C The main menu for conduction, BESTEST and self-testing.
       common/Vld10/VlDirR,VlDirL
       common/FILEP/IFIL
 
-      character*25 item(8)
+      character*25 item(9)
       character VlDirR*96,VlDirL*72
       integer MITEM,INO ! max items and current menu item
 
@@ -53,9 +53,12 @@ C  VlDirR='/opt/esp-r/validation'
       ITEM(2)='b BESTEST'
       ITEM(3)='c self-test'
       ITEM(4)='d exemplar-test'
-      ITEM(5)='? help'
-      ITEM(6)='- exit menu'
-      MITEM=6
+      ITEM(5)='e ASHRAE 140-2023'
+      ITEM(6)='f CIBSE TM33'
+      ITEM(7)='g test suite'
+      ITEM(8)='? help'
+      ITEM(9)='- exit menu'
+      MITEM=9
 
       helptopic='validation-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
@@ -63,7 +66,7 @@ C  VlDirR='/opt/esp-r/validation'
 
 C Help.
       IF(INO.EQ.MITEM-1)THEN
-        CALL PHELPD('vld opening',5,'-',0,0,IER)
+        CALL PHELPD('vld opening',nbhelp,'-',0,0,IER)
 
 C Analytical solution for the transient conduction within a
 C multi-layered construction.
@@ -78,6 +81,15 @@ C multi-layered construction.
           
       ELSEIF(INO.EQ.4)THEN  ! exemplar testing.
         call exemplartest
+
+      ELSEIF(INO.EQ.5)THEN  ! ASHRAE 140-2023.
+        call tstmenu(1)
+
+      ELSEIF(INO.EQ.6)THEN  ! CIBSE TM33.
+        call tstmenu(2)
+
+      ELSEIF(INO.EQ.7)THEN  ! All the tests that check their results.
+        call tstmenu(3)
           
       ELSEIF(INO.EQ.MITEM)THEN  ! Exit menu.
         return
@@ -101,7 +113,10 @@ C exfil is the tester_list file name.
       common/FILEP/IFIL
       common/selflst/selflbl,selffl
       character selflbl*20,selffl*96
-      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
+      common/vldlst/vldlbl,vldfl
+      character vldlbl*20,vldfl*96,vldpath*96,fil*96,dfl*96
+      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest,
+     &  nbad
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
 
@@ -127,19 +142,26 @@ C gh() is array of help entries.
 #endif
 
       helpinsub='mvalid'  ! set for subroutine
-      helptopic='self-checks-overview'
+      helptopic='selftest-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
 
 C selffl is located in the source distribution in the file
-C models/validation/selftest/selftest_list.
-      currentfile='  '; selffl='  '
+C models/validation/selftest/selftest_list. Suggest the installed one.
+      call fdroot(vldfl,vldpath,fil)
+      write(dfl,'(2a)') vldpath(1:lnblnk(vldpath)),
+     &  'selftest/selftest_list'
+      currentfile='  '; selffl=dfl
       summary_opnd = .false.; sum_hdr= .false.
-      adiffs = 0; tdiffs = 0; anots = 0
+      adiffs = 0; tdiffs = 0; anots = 0; mtest = 0; nbad = 0
       XST=.false.
       ISTRW=96
       CALL EASKF(selffl,' ','Self test list file?',
-     &   ISTRW,'selftest_list','Self test list',IER,nbhelp)
-      
+     &   ISTRW,dfl,'Self test list',IER,nbhelp)
+      if(IER.eq.-3)then
+        IER=0
+        return
+      endif
+
       if(selffl(1:2).ne.'  '.and.selffl(1:4).ne.'UNKN')then
         INQUIRE (FILE=selffl,EXIST=XST)
         if (.not.XST) then
@@ -169,7 +191,7 @@ C Open the self test models file.
 C Read the header and see if '*SELFTEST'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'selftest header',IER)
       if(outstr(1:9).ne.'*SELFTEST')then
-        call edisp(iuout,' Not a selftest models file!')
+        call edisp(iuout,' Not a selftest models file.')
         ier=1
         return
       endif
@@ -202,7 +224,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups!')
+          call edisp(iuout,' Too many groups.')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -307,15 +329,16 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       common/FILEP/IFIL
       COMMON/exporttg/xfile,tg,delim
       COMMON/exporttgi/ixopen,ixloc,ixunit
-      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
+      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest,
+     &  nbad
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
       
       parameter (MNVCASE=124)
 
       character name(MNVCASE)*36
-      character cfgitem(MNVCASE)*72
-      character rootitem(MNVCASE)*72
+      character cfgitem(MNVCASE)*144
+      character rootitem(MNVCASE)*144
       character spsitem(MNVCASE)*24   ! simulation parameter set name
       character pifitem(MNVCASE)*72   ! PIF directives
       character resitem(MNVCASE,2)*72
@@ -342,8 +365,15 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       character dstmp*24,vmsg*24
       
       logical CLOSE,unixok,same
-      logical xstm,xstA,xstB
+      logical xst,xstm,xstA,xstB
       logical passed_report_name
+      logical hasref      ! there is a version to compare with
+      character refbin*72 ! its programs
+      save hasref,refbin
+      logical installed   ! the list is the one installed with ESP-r
+      character work*72   ! folder where its models are tested
+      common/deflt4/dinstpath
+      character dinstpath*60
       integer irpt  ! for radio button
 
       helpinsub='mvalid'  ! set for subroutine
@@ -351,7 +381,6 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       call isunix(unixok)  ! Detect if linux and find user folder.
       odir=' '
       call usrdir(odir)
-C      write(6,*) 'usrdir is ',odir(1:lnblnk(odir))
 
 C Initialise variables.
       IVFILE=IFIL+1
@@ -381,7 +410,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Standards 1st line',IER)
       if (outstr(1:9).ne.'*SELFTEST') then
-        call edisp(iuout,' Not a selftest models file!')
+        call edisp(iuout,' Not a selftest models file.')
         ier=1
         return
       endif
@@ -416,7 +445,6 @@ C File opened successfully.  Read contents line by line.
           irpt=1
           call egetrm(outstr,K,xfile,'W','output report',IER)
           passed_report_name = .true.
-          write(6,*) 'output ',xfile(1:lnblnk(xfile))
         elseif(vmsg(1:6).eq.'SCREEN'.or.vmsg(1:6).eq.'screen')then
           irpt=2
         endif
@@ -502,13 +530,60 @@ C First close file.
         call usrmsg('No models found',' ','W')
         return
       endif
+
+C Installed list: test a copy of the models, in a folder of the user, with
+C the programs of this ESP-r.
+      ln=lnblnk(dinstpath)
+      installed=LVFILE(1:ln).eq.dinstpath(1:ln)
+      work=' '
+      if(installed)then
+        call usrname(t72)
+        write(work,'(3a)') '/tmp/esp-r_tests_',t72(1:lnblnk(t72)),'/'
+        write(tstbin,'(2a)') dinstpath(1:ln),'/bin/'
+        write(stdrep_path,'(2a)') work(1:lnblnk(work)),'std_reports/'
+        write(tstrep_path,'(2a)') work(1:lnblnk(work)),'tst_reports/'
+        write(xfile,'(2a)') work(1:lnblnk(work)),'all_self.txt'
+        write(doit,'(4a)') 'mkdir -p ',
+     &    stdrep_path(1:lnblnk(stdrep_path)),' ',
+     &    tstrep_path(1:lnblnk(tstrep_path))
+        call runit(doit,'-')
+      endif
+
+C Programs of the version to compare with, asked once.
+      if(mtest.eq.0)then
+        refbin=stdbin
+        INQUIRE(FILE=refbin(1:lnblnk(refbin))//'bps',EXIST=hasref)
+        if(.NOT.hasref)then
+          helptopic='selftest-reference'
+          call gethelptext(helpinsub,helptopic,nbhelp)
+          refbin=' '
+          CALL EASKS(refbin,'Folder with the programs (bin) of the',
+     &      'ESP-r to compare with (blank: only run the tests)?',
+     &      72,' ','reference version',IER,nbhelp)
+          if(IER.eq.-3) refbin=' '
+          IER=0
+          ln=max(1,lnblnk(refbin))
+          if(refbin(ln:ln).ne.'/'.and.ln.lt.72) refbin(ln+1:ln+1)='/'
+          INQUIRE(FILE=refbin(1:lnblnk(refbin))//'bps',EXIST=hasref)
+          if(refbin(1:1).eq.' ')then
+            hasref=.false.
+          elseif(.NOT.hasref)then
+            write(outs,'(2a)') 'No bps in ',refbin(1:lnblnk(refbin))
+            call edisp(iuout,outs)
+          endif
+          if(.NOT.hasref) refbin='none'
+          if(.NOT.hasref) call edisp(iuout,
+     &      'No version to compare with: the tests are only run.')
+        endif
+      endif
+      stdbin=refbin
       
 C Allow model selection if IFLG=0, otherwise all models in group will be 
 C processed.
       INPIC=INM 
 
       if (IFLG.eq.0) then
-        helptopic='self-test-groups'
+        helptopic='selftest-groups'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EPICKS(INPIC,itemval,' ',' Which tests?',
      &    IW,INM,name,'test list',IER,nbhelp)
@@ -520,6 +595,7 @@ C Check models have been selected.
       endif
 
 C Process selected models.
+      call usrmsg(' ','Running the tests, please wait.','-')
       write (outs,'(2a)') 'Selected tests from group: ',
      &  LGROUP(1:lnblnk(LGROUP))
       call edisp(iuout,outs)
@@ -550,7 +626,12 @@ C subsequent use keeps appending more text to it.
  9      itu=ixunit
         if(passed_report_name)then  ! Open only on first pass.
           if(.NOT.summary_opnd)then
-            call ctldumpt(xfile,ixopen,ixloc,ixunit,'exported',IER)
+            CALL ERPFREE(ixunit,ISTAT)
+            open(ixunit,file=xfile,status='UNKNOWN',iostat=ios)
+            if(ios.ne.0)then
+              call usrmsg('Cannot write the report:',xfile,'W')
+              return
+            endif
             summary_opnd=.true.
           endif
         else
@@ -593,7 +674,7 @@ C Echo context to the report if initial pass.
      &    models_path(1:lnblnk(models_path))
         call edisp(itu,outs)
         if(tol.lt.0.1) tol=1.0  ! If not in selftest list file set.
-        write (outs,'(a,f5.2,a,f5.2,a)') 'Tollerance: ',tol,
+        write (outs,'(a,f5.2,a,f5.2,a)') 'Tolerance: ',tol,
      &    ' W or ',tol*0.1,' GJ oC W/m2.'
         call edisp(itu,outs)
         sum_hdr = .true.
@@ -616,26 +697,51 @@ C This will write out the titles for the results.
         write (outs,'(4a)') 'Test: ',LGROUP(1:lnblnk(LGROUP)),
      &    ' - ',name(imod)(1:lnblnk(name(imod)))
         call edisp(itu,outs)
+        mtest = mtest + 1  ! Increment count of tests.
+        write (outs,'(a,i3,a,i3,2a)') 'Test',ipick,' of',INPIC,': ',
+     &    name(imod)(1:lnblnk(name(imod)))
+        if(itu.ne.iuout) call edisp(iuout,outs)
 
 C Change to the directory of the model
         lnmp = lnblnk(models_path)
         lnroot = lnblnk(rootitem(imod))
         write(the_cfg_folder,'(2a)') models_path(1:lnmp),
      &    rootitem(imod)(1:lnroot)
+C The installed models cannot be changed by most users: test a copy.
+        if(installed)then
+          write(doit,'(8a)') 'mkdir -p ',work(1:lnblnk(work)),
+     &      ' && rm -rf ',work(1:lnblnk(work)),
+     &      rootitem(imod)(1:index(rootitem(imod),'/')-1),
+     &      ' && cp -r ',models_path(1:lnblnk(models_path)),
+     &      rootitem(imod)(1:index(rootitem(imod),'/')-1)
+          write(doit(lnblnk(doit)+1:),'(2a)') ' ',work(1:lnblnk(work))
+          call runit(doit,'-')
+          write(the_cfg_folder,'(2a)') work(1:lnblnk(work)),
+     &      rootitem(imod)(1:lnblnk(rootitem(imod)))
+        endif
+        write(files,'(a)') cfgitem(imod)(1:lnblnk(cfgitem(imod)))
+        INQUIRE(FILE=the_cfg_folder(1:lnblnk(the_cfg_folder))//files,
+     &    EXIST=xst)
+        if(.NOT.xst)then
+          call testmsg('  FAILURE: model not found: ',
+     &      the_cfg_folder(1:lnblnk(the_cfg_folder))//files)
+          anots = anots + 1
+          goto 200
+        endif
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Path to cfg ',
-     &      the_cfg_folder(1:lnblnk(the_cfg_folder))
+          call testmsg('Path to cfg ',
+     &      the_cfg_folder(1:lnblnk(the_cfg_folder)))
         endif
         call chdir(the_cfg_folder(1:lnblnk(the_cfg_folder)))
         call usrdir(pwd)
         if(iverb.eq.2)then
-          write(iuout,*) 'Working in folder ',pwd(1:lnblnk(pwd))
+          call testmsg('Working in folder ',
+     &      pwd(1:lnblnk(pwd)))
         endif
 
-        mtest = mtest + 1  ! Increment count of tests.
-
 C Run the std version of bps.
+        filesA=' '; filesAs=' '; filesB=' '; filesBs=' '
+        if(.NOT.hasref)goto 150
         lncfg = lnblnk(cfgitem(imod))
         lnsps = lnblnk(spsitem(imod))
         write (outs,'(4a)') cfgitem(imod)(1:lncfg),
@@ -649,11 +755,8 @@ C Run the std version of bps.
      &      ' >/dev/null 2>&1'
         endif
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Running std: ',doit(1:lnblnk(doit))
-        else
-          write(iuout,*) '  '
-          write(iuout,*) 'Assessing std: ',cfgitem(imod)(1:lncfg)
+          call testmsg('Running std: ',
+     &      doit(1:lnblnk(doit)))
         endif
         call runit(doit,'-')
 
@@ -766,8 +869,8 @@ C Invoke the std version of res with PIF file recovery instructions.
      &        ' >/dev/null 2>&1'
           endif
           if(iverb.eq.2)then
-            write(iuout,*) '  '
-            write(iuout,*) 'Running: ',doit(1:lnblnk(doit))
+              call testmsg('Running: ',
+     &      doit(1:lnblnk(doit)))
           endif
           call runit(doit,'-')
 
@@ -863,7 +966,7 @@ C Clean other extraneous files.
         endif
 
 C Run the tst version of bps.
-        lncfg = lnblnk(cfgitem(imod))
+ 150    lncfg = lnblnk(cfgitem(imod))
         lnsps = lnblnk(spsitem(imod))
         write (outs,'(4a)') cfgitem(imod)(1:lncfg),
      &    ' -p ',spsitem(imod)(1:lnsps),' silent'
@@ -876,11 +979,9 @@ C Run the tst version of bps.
      &      ' >/dev/null 2>&1'
         endif
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Running tst: ',doit(1:lnblnk(doit))
+          call testmsg('Running tst: ',
+     &      doit(1:lnblnk(doit)))
         else
-C          write(iuout,*) '  '
-          write(iuout,*) 'Assessing tst: ',cfgitem(imod)(1:lncfg)
         endif
         call runit(doit,'-')
 
@@ -991,8 +1092,8 @@ C Invoke the tst version of res with PIF file recovery instructions.
      &        ' >/dev/null 2>&1'
           endif
           if(iverb.eq.2)then
-            write(iuout,*) '  '
-            write(iuout,*) 'Running: ',doit(1:lnblnk(doit))
+              call testmsg('Running: ',
+     &      doit(1:lnblnk(doit)))
           endif
           call runit(doit,'-')
 
@@ -1083,6 +1184,27 @@ C Clean other extraneous files.
           call runit(doit,'-')
         endif
 
+C Without a version to compare with check that there are results.
+        nbefore=int(adiffs+tdiffs)
+        if(.NOT.hasref)then
+          INQUIRE (FILE=filesB(1:max(1,lnblnk(filesB))),EXIST=xstB)
+          if(.NOT.xstB)then
+            filesB=filesBs
+            INQUIRE (FILE=filesB(1:max(1,lnblnk(filesB))),EXIST=xstB)
+          endif
+          if(xstB)then
+            write(outs,'(2a)') '  ran, results in ',
+     &        filesB(1:lnblnk(filesB))
+          else
+            write(outs,'(a)') '  FAILURE: no results.'
+            anots = anots + 1
+          endif
+          call edisp(iuout,outs)
+          if(itu.ne.iuout) call edisp(itu,outs)
+          call chdir(odir)
+          goto 200
+        endif
+
 C If save 5 do asci comparison of h3k files if both files exist.
         if(pifitem(imod)(1:3).eq.'SL5')then
           ltf=max(1,LNBLNK(filesA)); xstA=.false.
@@ -1090,16 +1212,14 @@ C If save 5 do asci comparison of h3k files if both files exist.
           ltf=max(1,LNBLNK(filesB)); xstB=.false.
           INQUIRE (FILE=filesB(1:ltf),EXIST=xstB)
           if(xstA.and.xstB)then
-            write(iuout,*) '  '
-            act = 'v'
+              act = 'v'
             call CMPASCI(itu,iunitA,iunitB,filesA,filesB,act,same,
      &        icount,IER)
             if(same)then
               lnh3k = lnblnk(h3kitem(imod,2))
               write(outs,'(3a)') 'Comparing ',h3kitem(imod,1)(1:lnh3k),
      &          ' identical'
-              lnout=lnblnk(outs)
-              write(iuout,*) outs(1:lnout)
+              call edisp(iuout,outs)
               if(itu.ne.iuout)then
                 call edisp(itu,outs)
               endif
@@ -1108,8 +1228,7 @@ C If save 5 do asci comparison of h3k files if both files exist.
               write(outs,'(3a,i5,a)')'Comparing ',
      &          h3kitem(imod,1)(1:lnh3k),
      &          ' differs by ',icount,' lines.'
-              lnout=lnblnk(outs)
-              write(iuout,*) outs(1:lnout)
+              call edisp(iuout,outs)
               if(itu.ne.iuout)then
                 call edisp(itu,outs)
               endif
@@ -1120,8 +1239,7 @@ C If save 5 do asci comparison of h3k files if both files exist.
             lnh3k = lnblnk(h3kitem(imod,2))
             write(outs,'(3a)')'Report ',
      &        h3kitem(imod,1)(1:lnh3k),' not produced.'
-            lnout=lnblnk(outs)
-            write(iuout,*) outs(1:lnout)
+            call edisp(iuout,outs)
             if(itu.ne.iuout)then
               call edisp(itu,outs)
             endif
@@ -1139,16 +1257,14 @@ C Open fileA and fileB via cmpasci to echo the differences found to channel itu.
           ltf=max(1,LNBLNK(filesB)); xstB=.false.
           INQUIRE (FILE=filesB(1:ltf),EXIST=xstB)
           if(xstA.and.xstB)then
-            write(iuout,*) '  '
-            act = 'v'
+              act = 'v'
             call CMPASCI(itu,iunitA,iunitB,filesA,filesB,act,same,
      &        icount,IER)
             if(same)then
               lnrep= lnblnk(repitem(imod,1))
               write(outs,'(3a)') 'Comparing ',repitem(imod,1)(1:lnrep),
      &        ' identical'
-              lnout=lnblnk(outs)
-              write(iuout,*) outs(1:lnout)
+              call edisp(iuout,outs)
               if(itu.ne.iuout)then
                 call edisp(itu,outs)
               endif
@@ -1157,8 +1273,7 @@ C Open fileA and fileB via cmpasci to echo the differences found to channel itu.
               write(outs,'(3a,i5,a)')'Comparing ',
      &          repitem(imod,1)(1:lnrep),
      &          ' differs by ',icount,' lines.'
-              lnout=lnblnk(outs)
-              write(iuout,*) outs(1:lnout)
+              call edisp(iuout,outs)
               if(itu.ne.iuout)then
                 call edisp(itu,outs)
               endif
@@ -1170,8 +1285,7 @@ C Open fileA and fileB via cmpasci to echo the differences found to channel itu.
             lnrep= lnblnk(repitem(imod,1))
             write(outs,'(3a)')'Report ',
      &          repitem(imod,1)(1:lnrep),' not produced.'
-            lnout=lnblnk(outs)
-            write(iuout,*) outs(1:lnout)
+            call edisp(iuout,outs)
             if(itu.ne.iuout)then
               call edisp(itu,outs)
             endif
@@ -1195,9 +1309,8 @@ C via cmpasci to echo the differences found to channel itu.
           if(same)then
             lnsum= lnblnk(smryitem(imod,1))
             write(outs,'(3a)') 'Comparing ',smryitem(imod,1)(1:lnsum),
-     &        ' within tollerance.'
-            lnout=lnblnk(outs)
-            write(iuout,*) outs(1:lnout)
+     &        ' within tolerance.'
+            call edisp(iuout,outs)
             if(itu.ne.iuout)then
               call edisp(itu,outs)
             endif
@@ -1205,9 +1318,8 @@ C via cmpasci to echo the differences found to channel itu.
             lnsum= lnblnk(smryitem(imod,1))
             write(outs,'(2a,i5,a)') 'Comparing ',
      &        smryitem(imod,1)(1:lnsum),icount,
-     &        ' outside tollerance.'
-            lnout=lnblnk(outs)
-            write(iuout,*) outs(1:lnout)
+     &        ' outside tolerance.'
+            call edisp(iuout,outs)
             if(itu.ne.iuout)then
               call edisp(itu,outs)
             endif
@@ -1219,8 +1331,7 @@ C via cmpasci to echo the differences found to channel itu.
           lnsum= lnblnk(smryitem(imod,1))
           write(outs,'(3a)') 'Summary ',
      &        smryitem(imod,1)(1:lnsum),' not produced.'
-          lnout=lnblnk(outs)
-          write(iuout,*) outs(1:lnout)
+          call edisp(iuout,outs)
           if(itu.ne.iuout)then
             call edisp(itu,outs)
           endif
@@ -1230,63 +1341,31 @@ C via cmpasci to echo the differences found to channel itu.
           adiffs = adiffs + 1
         endif
 
+        if(int(adiffs+tdiffs).gt.nbefore) nbad = nbad + 1
         call chdir(odir)
  
 C Add overall differences to report.
  200  continue
-      write(outs,'(a)') ' '
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
+      if(hasref)then
+        write(outs,'(3(a,i4),a)') 'Self tests:',mtest,' run,',nbad,
+     &    ' with differences,',int(anots),' without results.'
+      else
+        write(outs,'(2(a,i4),a)') 'Self tests:',mtest,' run,',
+     &    int(anots),' without results.'
       endif
-      write(outs,'(a,i3)') 'Test cases run: ',mtest
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'ASCII line differences (group)',
-     &  int(agdiffs)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'Tollerance line differences (group)',
-     &  int(tgdiffs)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'ASCII line differences (overall)',
-     &  int(adiffs)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'Tollerance line differences (overall)',
-     &  int(tdiffs)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'Missing reports (overall)',
-     &  int(anots)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
+      call edisp(iuout,' ')
+      call edisp(iuout,outs)
+      if(itu.ne.iuout) call edisp(itu,outs)
 
-C If writing to file close it on last model group.
-      if (irpt.eq.1.and.iflg.eq.-1)then
-        CALL ERPFREE(ixunit,ISTAT)
-      elseif (irpt.eq.-1.and.iflg.eq.-1)then
-        CALL ERPFREE(ixunit,ISTAT)
-      endif
-
-C If writing to file close it if only running one group.
-      if (irpt.eq.1.and.iflg.eq.0)then
-        CALL ERPFREE(ixunit,ISTAT)
-      elseif (irpt.eq.-1.and.iflg.eq.0)then
-        CALL ERPFREE(ixunit,ISTAT)
+C Last (or only) group: end the report and start again next time.
+      if (iflg.ne.1)then
+        call usrmsg(' ',' ','-')
+        if(itu.ne.iuout)then
+          call edisp248(iuout,'Details are in '//xfile,90)
+          CALL ERPFREE(ixunit,ISTAT)
+        endif
+        summary_opnd = .false.; sum_hdr = .false.
+        adiffs = 0; tdiffs = 0; anots = 0; mtest = 0; nbad = 0
       endif
       RETURN
       END
@@ -1318,7 +1397,7 @@ C Open flila on unit iunita.
           OPEN (IUNITA,FILE=LFILA(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPASCI: problem opening file!',LFILA,'W')
+          call usrmsg('CMPASCI: problem opening file.',LFILA,'W')
           same = .false.; icount = icount + 1
           return
         endif
@@ -1347,7 +1426,7 @@ C Open flilB on unit iunitB.
           OPEN (IUNITB,FILE=LFILB(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPASCI: problem opening file!',LFILB,'W')
+          call usrmsg('CMPASCI: problem opening file.',LFILB,'W')
           same = .false.; icount = icount + 1
           return
         endif
@@ -1405,7 +1484,7 @@ C Read a line from each ASCII file.
 
 C End of file encountered, close the files and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','CMPASCI: end of file problem!','-')
+        CALL USRMSG(' ','CMPASCI: end of file problem.','-')
       else
         continue
       endif
@@ -1450,7 +1529,7 @@ C Open flila on unit iunita.
           OPEN (IUNITA,FILE=LFILA(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPSUMRY: problem opening file!',LFILA,'W')
+          call usrmsg('CMPSUMRY: problem opening file.',LFILA,'W')
           same = .false.
           icount = icount +1
           return
@@ -1481,7 +1560,7 @@ C Open flilB on unit iunitB.
           OPEN (IUNITB,FILE=LFILB(1:LN),ACCESS='SEQUENTIAL',
      &              STATUS='OLD',IOSTAT=ISTAT)
         else
-          call usrmsg('CMPSUMRY: problem opening file!',LFILB,'W')
+          call usrmsg('CMPSUMRY: problem opening file.',LFILB,'W')
           same = .false.
           icount = icount +1
           return
@@ -1590,7 +1669,7 @@ C        write(6,*) 'A comparison',VALA,unitA,B comparison',VALB,unitB
 
 C End of file encountered, close the files and return to menu.
   102 if(IOS.eq.2)then
-        CALL USRMSG(' ','CMPSUMRY: end of file problem!','-')
+        CALL USRMSG(' ','CMPSUMRY: end of file problem.','-')
       else
         continue
       endif
@@ -1672,11 +1751,11 @@ C Traverse characters.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       LNM=max(1,lnblnk(STRING))
       if(IOS.eq.2)then
-        write(outs,*) 'findspace: permission error writing warning re:'
+        write(outs,*) 'FINDSPACE: permission error writing warning re:'
         call edisp(iuout,outs)
         call edisp(iuout,STRING(1:LNM))
       else
-        write(outs,*) 'findspace: error writing warning re: '
+        write(outs,*) 'FINDSPACE: error writing warning re: '
         call edisp(iuout,outs)
         call edisp(iuout,STRING(1:LNM))
       endif
@@ -1699,8 +1778,9 @@ C espriou.h provides currentfile.
       common/OUTIN/IUOUT,IUIN,IEOUT
       common/FILEP/IFIL
       common/exemtlst/exemtlbl,exemtfl
-      character exemtlbl*20,exemtfl*96
-      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
+      character exemtlbl*20,exemtfl*96,expath*144,fil*96,dfl*96
+      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest,
+     &  nbad
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
 
@@ -1729,16 +1809,24 @@ C gh() is array of help entries.  Variable names same as in selftest.
       helptopic='exemplar-checks-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
 
-      currentfile='  '; exemtfl='  '
+C Suggest the list installed in the folder of the exemplars.
+      call fdroot(exemfl,expath,fil)
+      write(dfl,'(2a)') expath(1:lnblnk(expath)),
+     &  'exemplars_selftest_list'
+      currentfile='  '; exemtfl=dfl
       summary_opnd = .false.; sum_hdr= .false.
-      adiffs = 0; tdiffs = 0; anots = 0; mtest = 0
+      adiffs = 0; tdiffs = 0; anots = 0; mtest = 0; nbad = 0
       XST=.false.
       ISTRW=96
       CALL EASKF(exemtfl,' ','Exemplar list file?',
-     &   ISTRW,'exemplar_selftest_list','Exemplar list',IER,nbhelp)
-      
-      if(exemfl(1:2).ne.'  '.and.exemfl(1:4).ne.'UNKN')then
-        INQUIRE (FILE=exemfl,EXIST=XST)
+     &   ISTRW,dfl,'Exemplar list',IER,nbhelp)
+      if(IER.eq.-3)then
+        IER=0
+        return
+      endif
+
+      if(exemtfl(1:2).ne.'  '.and.exemtfl(1:4).ne.'UNKN')then
+        INQUIRE (FILE=exemtfl,EXIST=XST)
         if (.not.XST) then
           call edisp(iuout,'No exemplar list available (file missing)')
           call edisp(iuout,'returning to main menu.')
@@ -1766,7 +1854,7 @@ C Open the exemplar models list file.
 C Read the header and see if '*EXEMPLARTEST'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'selftest header',IER)
       if(outstr(1:13).ne.'*EXEMPLARTEST')then
-        call edisp(iuout,' Not a exemplars models list file!')
+        call edisp(iuout,' Not a exemplars models list file.')
         ier=1
         return
       endif
@@ -1799,7 +1887,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups!')
+          call edisp(iuout,' Too many groups.')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -1828,7 +1916,7 @@ C use vwmenu or emenu depeding on graphic or text display.
       NCOG=inl+5
 
 C Help @ validation list file level.
-      helptopic='selftest-overview'
+      helptopic='exemplar-checks-overview'
       call gethelptext(helpinsub,helptopic,nbhelp)
       IW=0
       do 141 ij=1,NCOG
@@ -1860,15 +1948,13 @@ C Display help messages.
 
 C Automatically run all of the available models. Loop thrugh each of
 C the groups in the menu. 
-        mtest = 0
         irpt=0
         if(irpt.ne.3)then
           do 200 IGRP=1,NGR
             TGROUP=group(IGRP)
             IFLG=1
             if (IGRP.eq.NGR) IFLG=-1
-            write(6,*) 'ngr tgroup iflg',ngr,' ',tgroup,iflg
-            call runself(exfil,TGROUP,IFLG,IRPT)  ! [??]
+            call runexemplars(exfil,TGROUP,IFLG,IRPT)
  200      continue
         endif
 
@@ -1876,12 +1962,11 @@ C Select specific models from a group.
       ELSEIF(ICOG.GE.1.AND.ICOG.LT.(NCOG-4))THEN
         if(gitem(ICOG)(1:2).eq.'  ')goto 444
         if(inl2ngr(ICOG).gt.0.and.inl2ngr(ICOG).le.25)then
-          mtest = 0
           igrsel=inl2ngr(ICOG)
           IFLG=0
           IRPT=0
           TGROUP=group(igrsel)
-          call runexemplars(exfil,TGROUP,IFLG,IRPT)  ! [??]
+          call runexemplars(exfil,TGROUP,IFLG,IRPT)
         endif
       endif
 
@@ -1908,15 +1993,16 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       common/FILEP/IFIL
       COMMON/exporttg/xfile,tg,delim
       COMMON/exporttgi/ixopen,ixloc,ixunit
-      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest
+      common/selflstopen/summary_opnd,sum_hdr,adiffs,tdiffs,anots,mtest,
+     &  nbad
       logical summary_opnd,sum_hdr
       real adiffs,tdiffs,anots
       
       parameter (MNVCASE=124)
 
       character name(MNVCASE)*36
-      character cfgitem(MNVCASE)*72
-      character rootitem(MNVCASE)*72
+      character cfgitem(MNVCASE)*144
+      character rootitem(MNVCASE)*144
       character spsitem(MNVCASE)*24   ! simulation parameter set name
       character pifitem(MNVCASE)*72   ! PIF directives
       character resitem(MNVCASE)*72
@@ -1940,6 +2026,10 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       
       logical XST,unixok,same
       logical passed_report_name
+      logical installed   ! the list is the one installed with ESP-r
+      character work*72   ! folder where its models are tested
+      common/deflt4/dinstpath
+      character dinstpath*60
       integer irpt  ! for radio button
 
       helpinsub='mvalid'  ! set for subroutine
@@ -1947,7 +2037,6 @@ C IRPT   - report to file (=1) or screen (=2) or unknown (=0, will ask)
       call isunix(unixok)  ! Detect if linux and find user folder.
       odir=' '
       call usrdir(odir)
-      write(6,*) 'usrdir is ',odir(1:lnblnk(odir))
 
 C Initialise variables. Edit stdbin models_path etc for development testing.
       IVFILE=IFIL+1
@@ -1971,7 +2060,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Exemplars 1st line',IER)
       if (outstr(1:13).ne.'*EXEMPLARTEST') then
-        call edisp(iuout,' Not an exemplars models list file!')
+        call edisp(iuout,' Not an exemplars models list file.')
         ier=1
         return
       endif
@@ -2002,7 +2091,6 @@ C File opened successfully.  Read contents line by line.
           irpt=1
           call egetrm(outstr,K,xfile,'W','output report',IER)
           passed_report_name = .true.
-          write(6,*) 'output ',xfile(1:lnblnk(xfile))
         elseif(vmsg(1:6).eq.'SCREEN'.or.vmsg(1:6).eq.'screen')then
           irpt=2
         endif
@@ -2064,13 +2152,28 @@ C First close file.
         call usrmsg('No models found',' ','W')
         return
       endif
+
+C Installed list: test a copy of the models, in a folder of the user, with
+C the programs of this ESP-r.
+      ln=lnblnk(dinstpath)
+      installed=LVFILE(1:ln).eq.dinstpath(1:ln)
+      work=' '
+      if(installed)then
+        call usrname(t72)
+        write(work,'(3a)') '/tmp/esp-r_tests_',t72(1:lnblnk(t72)),'/'
+        write(stdbin,'(2a)') dinstpath(1:ln),'/bin/'
+        write(stdrep_path,'(a)') work(1:lnblnk(work))
+        write(xfile,'(2a)') work(1:lnblnk(work)),'all_exemplars.txt'
+        write(doit,'(2a)') 'mkdir -p ',work(1:lnblnk(work))
+        call runit(doit,'-')
+      endif
       
 C Allow model selection if IFLG=0, otherwise all models in group will be 
 C processed.
       INPIC=INM 
 
       if (IFLG.eq.0) then
-        helptopic='exemplar-test-groups'
+        helptopic='selftest-groups'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EPICKS(INPIC,itemval,' ',' Which tests?',
      &    IW,INM,name,'test list',IER,nbhelp)
@@ -2082,6 +2185,7 @@ C Check models have been selected.
       endif
 
 C Process selected models.
+      call usrmsg(' ','Running the tests, please wait.','-')
       write (outs,'(2a)') 'Selected tests from group: ',
      &  LGROUP(1:lnblnk(LGROUP))
       call edisp(iuout,outs)
@@ -2098,7 +2202,7 @@ C Process selected models.
         continue
       else
         if (IRPT.eq.0) then
-          helptopic='exemplars-test-reporting'
+          helptopic='selftest-reporting'
           call gethelptext(helpinsub,helptopic,nbhelp)
           irpt=1
           CALL EASKMBOX(' Reporting to:',' ','file',
@@ -2112,7 +2216,12 @@ C subsequent use keeps appending more text to it.
         itu=ixunit
         if(passed_report_name)then  ! Open only on first pass.
           if(.NOT.summary_opnd)then
-            call ctldumpt(xfile,ixopen,ixloc,ixunit,'exported',IER)
+            CALL ERPFREE(ixunit,ISTAT)
+            open(ixunit,file=xfile,status='UNKNOWN',iostat=ios)
+            if(ios.ne.0)then
+              call usrmsg('Cannot write the report:',xfile,'W')
+              return
+            endif
             summary_opnd=.true.
           endif
         else
@@ -2150,7 +2259,7 @@ C Echo context to the report if initial pass.
      &    models_path(1:lnblnk(models_path))
         call edisp(itu,outs)
         if(tol.lt.0.1) tol=1.0  ! If not in exemplars list file set.
-        write (outs,'(a,f5.2,a,f5.2,a)') 'Tollerance: ',tol,
+        write (outs,'(a,f5.2,a,f5.2,a)') 'Tolerance: ',tol,
      &    ' W or ',tol*0.1,' GJ oC W/m2.'
         call edisp(itu,outs)
         sum_hdr = .true.
@@ -2173,22 +2282,46 @@ C This will write out the titles for the results.
         write (outs,'(4a)') 'Test: ',LGROUP(1:lnblnk(LGROUP)),
      &    ' - ',name(imod)(1:lnblnk(name(imod)))
         call edisp(itu,outs)
-        call edisp(iuout,outs)
+        mtest = mtest + 1  ! Increment count of tests.
+        write (outs,'(a,i3,a,i3,2a)') 'Test',ipick,' of',INPIC,': ',
+     &    name(imod)(1:lnblnk(name(imod)))
+        if(itu.ne.iuout) call edisp(iuout,outs)
 
 C Change to the directory of the model
         lnmp = lnblnk(models_path)
         lnroot = lnblnk(rootitem(imod))
         write(the_cfg_folder,'(2a)') models_path(1:lnmp),
      &    rootitem(imod)(1:lnroot)
+C The installed models cannot be changed by most users: test a copy.
+        if(installed)then
+          write(doit,'(8a)') 'mkdir -p ',work(1:lnblnk(work)),
+     &      ' && rm -rf ',work(1:lnblnk(work)),
+     &      rootitem(imod)(1:index(rootitem(imod),'/')-1),
+     &      ' && cp -r ',models_path(1:lnblnk(models_path)),
+     &      rootitem(imod)(1:index(rootitem(imod),'/')-1)
+          write(doit(lnblnk(doit)+1:),'(2a)') ' ',work(1:lnblnk(work))
+          call runit(doit,'-')
+          write(the_cfg_folder,'(2a)') work(1:lnblnk(work)),
+     &      rootitem(imod)(1:lnblnk(rootitem(imod)))
+        endif
+        write(files,'(a)') cfgitem(imod)(1:lnblnk(cfgitem(imod)))
+        INQUIRE(FILE=the_cfg_folder(1:lnblnk(the_cfg_folder))//files,
+     &    EXIST=xst)
+        if(.NOT.xst)then
+          call testmsg('  FAILURE: model not found: ',
+     &      the_cfg_folder(1:lnblnk(the_cfg_folder))//files)
+          anots = anots + 1
+          goto 200
+        endif
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Path to cfg ',
-     &      the_cfg_folder(1:lnblnk(the_cfg_folder))
+          call testmsg('Path to cfg ',
+     &      the_cfg_folder(1:lnblnk(the_cfg_folder)))
         endif
         call chdir(the_cfg_folder(1:lnblnk(the_cfg_folder)))
         call usrdir(pwd)
         if(iverb.eq.2)then
-          write(iuout,*) 'Working in folder ',pwd(1:lnblnk(pwd))
+          call testmsg('Working in folder ',
+     &      pwd(1:lnblnk(pwd)))
         endif
 
 C Scan the cfg file and then loop through the zones to see if shading
@@ -2205,15 +2338,9 @@ C files exist via checkmodel. Run the std version of bps.
      &      'bps -mode text -file ',outs(1:lnblnk(outs)),
      &      ' >/dev/null 2>&1'
         endif
-        write(outs,*) 'Testing: ',name(imod)(1:lnblnk(name(imod))),
-     &    '  ',cfgitem(imod)(1:lncfg)
-        call edisp(iuout,outs)
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Running: ',doit(1:lnblnk(doit))
-        else
-          write(iuout,*) '  '
-          write(iuout,*) 'Assessing: ',cfgitem(imod)(1:lncfg)
+          call testmsg('Running: ',
+     &      doit(1:lnblnk(doit)))
         endif
         call runit(doit,'-')
 
@@ -2234,21 +2361,18 @@ C Invoke the std version of res with PIF file recovery instructions.
      &      ' >/dev/null 2>&1'
         endif
         if(iverb.eq.2)then
-          write(iuout,*) '  '
-          write(iuout,*) 'Running: ',doit(1:lnblnk(doit))
+          call testmsg('Running: ',
+     &      doit(1:lnblnk(doit)))
         endif
         call runit(doit,'-')
 
-C Setup comparison of the output file from the PIF session.
-        lnstdrp=lnblnk(stdrep_path)
+C Stored results (A, in the test folder of the model) and new ones (B).
         lnrep= lnblnk(repitem(imod))
-        write(filesA,'(a)') repitem(imod)(1:lnrep)
-        write(6,*) 'filesA ',filesB(1:lnblnk(filesA))
-
-C This same .dat file should be found in model test folder.
-        lnrep= lnblnk(repitem(imod))
-        write(filesB,'(2a)') '../test/',repitem(imod)(1:lnrep)
-        write(6,*) 'filesB ',filesB(1:lnblnk(filesB))
+        write(filesA,'(4a)') models_path(1:lnblnk(models_path)),
+     &    rootitem(imod)(1:index(rootitem(imod),'/')),'test/',
+     &    repitem(imod)(1:lnrep)
+        write(filesB,'(3a)') pwd(1:lnblnk(pwd)),'/',
+     &    repitem(imod)(1:lnrep)
 
 C If there is an input.xml file in the folder running bps will likely
 C generate an out.xml, out.csv file and out.summary files.
@@ -2261,72 +2385,62 @@ C Also clean up flow results if results.mfr found.
         write(doit,'(2a)') 'rm -f ',t72(1:lnblnk(t72))
         call runit(doit,'-')
 
-C Now compare the report files from save level 4.  Open fileA and fileB.
-C via cmpasci to echo the differences found to channel itu.
-        write(iuout,*) '  '
-        act = 'v'
-        call CMPASCI(itu,iunitA,iunitB,filesA,filesB,act,same,
-     &    icount,IER)
-        if(same)then
-          lnrep= lnblnk(repitem(imod))
-          write(outs,'(3a)') 'Comparing ',repitem(imod)(1:lnrep),
-     &      ' identical'
-          call edisp(iuout,outs)
-          lnout=lnblnk(outs)
-          write(iuout,*) outs(1:lnout)
-          if(itu.ne.iuout)then
-            call edisp(itu,outs)
-          endif
+C Now compare the report files from save level 4, via cmpasci to echo the
+C differences found to channel itu.
+        INQUIRE (FILE=filesB(1:lnblnk(filesB)),EXIST=XST)
+        if(.NOT.XST)then
+          write(outs,'(a)') '  FAILURE: no results.'
+          anots = anots + 1
         else
-          lnrep= lnblnk(repitem(imod))
-          write(outs,'(3a,i5,a)')'Comparing ',
-     &      repitem(imod)(1:lnrep),
-     &        ' differs by ',icount,' lines.'
-          lnout=lnblnk(outs)
-          call edisp(iuout,outs)
-          write(iuout,*) outs(1:lnout)
-          if(itu.ne.iuout)then
-            call edisp(itu,outs)
+          act = 'v'
+          call CMPASCI(itu,iunitA,iunitB,filesA,filesB,act,same,
+     &      icount,IER)
+          if(same)then
+            write(outs,'(a)') '  same as the stored results.'
+          else
+            write(outs,'(a,i5,a)')
+     &        '  differs from the stored results in',icount,' lines.'
+            nbad = nbad + 1
+            adiffs = adiffs + icount
           endif
-          itemadiffs(imod) = itemadiffs(imod) +icount
-          adiffs = adiffs + icount
-          agdiffs = agdiffs + icount
         endif
+        call edisp(iuout,outs)
+        if(itu.ne.iuout) call edisp(itu,outs)
 
         call chdir(odir)
  
 C Add overall differences to report.
  200  continue
-      write(outs,'(a,i5)') 'ASCII line differences (group)',
-     &  int(agdiffs)
+      write(outs,'(4(a,i4),a)') 'Exemplar tests:',mtest,' run,',
+     &  mtest-nbad-int(anots),' same as the stored results,',nbad,
+     &  ' with differences,',int(anots),' without results.'
+      call edisp(iuout,' ')
       call edisp(iuout,outs)
-      write(iuout,*) outs(1:lnblnk(outs))
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
-      write(outs,'(a,i5)') 'ASCII line differences (overall)',
-     &  int(adiffs)
-      call edisp(iuout,outs)
-      if(itu.ne.iuout)then
-        call edisp(itu,outs)
-      endif
+      if(itu.ne.iuout) call edisp(itu,outs)
 
-
-C If writing to file close it on last model group.
-      if (irpt.eq.1.and.iflg.eq.-1)then
-        CALL ERPFREE(ixunit,ISTAT)
-      elseif (irpt.eq.-1.and.iflg.eq.-1)then
-        CALL ERPFREE(ixunit,ISTAT)
-      endif
-
-C If writing to file close it if only running one group.
-      if (irpt.eq.1.and.iflg.eq.0)then
-        CALL ERPFREE(ixunit,ISTAT)
-      elseif (irpt.eq.-1.and.iflg.eq.0)then
-        CALL ERPFREE(ixunit,ISTAT)
+C Last (or only) group: end the report and start again next time.
+      if (iflg.ne.1)then
+        call usrmsg(' ',' ','-')
+        if(itu.ne.iuout)then
+          call edisp248(iuout,'Details are in '//xfile,90)
+          CALL ERPFREE(ixunit,ISTAT)
+        endif
+        summary_opnd = .false.; sum_hdr = .false.
+        adiffs = 0; tdiffs = 0; anots = 0; mtest = 0; nbad = 0
       endif
       RETURN
       END
 
 
       
+
+C *********** TESTMSG ***************
+C A line of progress (text and a command or path) in the text feedback.
+      subroutine testmsg(msg,what)
+      common/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) msg,what
+      character outs248*248
+      write(outs248,'(2a)') msg,what(1:min(lnblnk(what),200))
+      call edisp248(iuout,outs248,90)
+      return
+      end

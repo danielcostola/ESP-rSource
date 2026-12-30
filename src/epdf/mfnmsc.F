@@ -268,7 +268,7 @@ C Ask user for related mass flow network files.
 
       h(1)='This file is assumed to exist. '
       ltmp=laprob
-  220 CALL EASKS(ltmp,' Mass flow network file name? ',' ',
+  220 CALL EASKF(ltmp,' Mass flow network file name? ',' ',
      &      72,' ',' file name',IER,1)
       if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
         laprob=ltmp
@@ -280,7 +280,7 @@ C Ask user for related mass flow network files.
       IF (ISTAT .EQ. 0) THEN
          h(1)='The flow file will be overwritten unless you '
          h(2)='say no and nominate a different file name. '
-         CALL EASKOK('Network file exists!',
+         CALL EASKOK('Network file exists.',
      &               'Overwrite?',OK,2)
       endif
       IF(.not.ok) goto 220

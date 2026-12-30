@@ -96,7 +96,7 @@ C Open the validation models file.
 C Read the header and see if '*VALIDATION'.
       CALL STRIPC(iexfil,outstr,0,ND,0,'validation header',IER)
       if(outstr(1:11).ne.'*VALIDATION')then
-        call edisp(iuout,' Not a validation models file!')
+        call edisp(iuout,' Not a validation models file.')
         ier=1
         return
       endif
@@ -126,7 +126,7 @@ C pointer inl2ngr for menu line inl to ngr value.
           write(gitem(inl),'(a1,1x,a42)') key, group(ngr)(1:42)
           inl2ngr(inl)=ngr
         else
-          call edisp(iuout,' Too many groups!')
+          call edisp(iuout,' Too many groups.')
         endif
       elseif(word(1:6).eq.'*label')then
 
@@ -222,6 +222,7 @@ C LGROUP - name of group
 C IFLG - =1 select all models automatically
 C        =0 allow user selection
 C IRPT - report to file (=1) or screen (=2) or unknown (=0, will ask)
+C        or file already open on unit ixunit (=-1)
       SUBROUTINE RUNSTD(LVFILE,LGROUP,IFLG,IRPT)
 #include "building.h"
 #include "model.h"
@@ -239,6 +240,8 @@ C simdata  - for each recovery option current simulation result
 C recdesc  - for each recovery option descriptive string, data description and 
 C            third slot for description used by res (read from dat file and used
 C            in reporting here.
+C known    - for each recovery option: is it outside the range for a known
+C            reason (word known at the end of the line of the metric)
 C irecdata - zone and surface number for results recovery (=0 if all)
       parameter (MNVCASE=40,MNVOPT=3,MNVRES=40)
       common/vldstd1/nrecdata(MNVCASE),irecdata(MNVCASE,MNVRES,2)
@@ -249,8 +252,8 @@ C irecdata - zone and surface number for results recovery (=0 if all)
 
       character name(MNVCASE)*24,stddesc(MNVCASE)*72
       dimension ncfgitem(MNVCASE)
-      character cfgitem(MNVCASE,MNVOPT)*72
-      character rootitem(MNVCASE,MNVOPT)*72
+      character cfgitem(MNVCASE,MNVOPT)*144
+      character rootitem(MNVCASE,MNVOPT)*144
       character actitem(MNVCASE,MNVOPT)*72
       character recitem(MNVCASE,MNVOPT)*72
       character pathitem(MNVCASE,MNVOPT)*72
@@ -258,6 +261,7 @@ C irecdata - zone and surface number for results recovery (=0 if all)
       character MODE*4
       
       dimension itemval(MNVCASE)
+      logical known(MNVCASE,MNVRES)
 
       character outstr*124,word*20,t24*24,t72*72
       character LVFILE*72,LGROUP*42,tgroup*42
@@ -306,7 +310,7 @@ C Open file.
       call EFOPSEQ(IVFILE,LVFILE,1,IER)
       call STRIPC(IVFILE,outstr,0,ND,0,'Standards 1st line',IER)
       if (outstr(1:11).ne.'*VALIDATION') then
-        call edisp(iuout,' Not a validation models file!')
+        call edisp(iuout,' Not a validation models file.')
         ier=1
         return
       endif
@@ -377,6 +381,7 @@ C Loop through definition of metrics to be recovered.
              irecdata(inm,IR,2)=iv
              call egetwr(outstr,K,xv,0.,0.,'-','std value',IER)
              recdata(inm,IR,3)=xv
+             known(inm,IR)=index(outstr,'known').gt.0
              goto 49
             endif
           elseif(word(1:6).eq.'*group')then
@@ -458,6 +463,8 @@ C Process selected models.
 C Set irpt to -1 so that if running multiple groups this question will 
 C not be asked again.
         irpt=-1
+      elseif (irpt.eq.-1) then
+        itu=ixunit
       elseif (irpt.eq.2) then
         itu=iuout                     
       elseif (irpt.eq.3) then
@@ -580,7 +587,7 @@ C Round results to 4 significant figures and create reporting string.
           NSIG=4
           call sigfig(xd,NSIG,RNO,t12,LSTR)
           xd=RNO
-          if (xd.gt.xmax.or.xd.lt.xmin) then
+          if (.not.(xd.le.xmax.and.xd.ge.xmin)) then  ! also if NaN
             chkresult=' outside'
           else
             chkresult='  inside'
@@ -616,6 +623,8 @@ C Round results to 4 significant figures and create reporting string.
             lout=lend+1
             lend=lout+12
             write (outs(lout:lend),'(a,1x)') t12
+            if(chkresult.eq.' outside'.and.known(imod,ichk))
+     &        outs(lend+1:)='known'
             call edisp(itu,outs)
           endif
  300    continue

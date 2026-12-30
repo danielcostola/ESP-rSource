@@ -125,7 +125,7 @@ C in north or south hemispheres.
 
    14 helptopic='azalt_limits_warning'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Latitude > +/-90.0 or Long. Diff. > +/- 15!',
+      CALL EASKOK('Latitude > +/-90.0 or Long. Diff. > +/- 15.',
      &  'Continue with default values?',OK,2)
       if(.NOT.OK)then
         close(ieout)

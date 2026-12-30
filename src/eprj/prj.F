@@ -183,6 +183,7 @@ C for most topics.
       logical browse,confirm,XST,ckpath
       logical unixok,changedit
       logical itisanexemplar  ! passed to newprb to ensure browse mode.
+      integer iundo           ! undo (-1) / redo (1) requested
 
       character dstmp*24,uname*24
       character LTMP*72
@@ -191,7 +192,7 @@ C for most topics.
 C      character outs248*248
       character path*72,exemplar*144
       character LAPROB*72
-      character ITEMS(28)*34
+      character ITEMS(29)*34
       character ltcmdfl*144
       character ctldoc*248,lctlf*72,ETEXT*82
       character tfile*72
@@ -201,10 +202,13 @@ C      character outs248*248
       character CMDLBL*12,CMDLNAM*80
       CHARACTER topt*72
       character t32*32,DFILE*72,DCNN*72
+      character oldcfg*72,oldroot*32,oldcnn*72  ! to undo a cancelled save as
+      logical cnclsave
       character bidirfile*72,bidirname*12
       CHARACTER dinstpath*60,dirpath*72
       character useraction*8  ! returned from exemplar access call.
       character menu*72       ! model title for pregist call
+      character undomsg*248
       character fs*1
 
 C Passed parameters for pregist.
@@ -461,7 +465,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4   ! use a smaller fonts
@@ -698,7 +702,7 @@ C update document.
           if(XST)then
             nbupdatecomments=0
             CALL EFOPSEQ(iuj,theupdatefile,1,IER)
-  942       CALL STRIPC(iuj,OUTSTR,99,ND,1,'upgrade notes',IER)
+  942       CALL STRIPC(iuj,OUTSTR,99,ND,0,'upgrade notes',IER)  ! EOF ends
             IF(IER.NE.0) goto 943
             if (OUTSTR(1:3).eq.'V13')then
               if(lnblnk(outstr).le.38)then
@@ -1338,22 +1342,24 @@ C      ITRC=1  ! why reset this ?
       ITEMS(22)  =  ' ..... Miscellaneous .....'
       if(CFGOK)then
         ITEMS(23) = 'r save model'
-        ITEMS(24) = 's save model as'
+        ITEMS(24) = 's save cfg file as'
+        ITEMS(25) = 'u save whole model as'
       else
         ITEMS(23) = '  save model'
-        ITEMS(24) = '  save model as'
+        ITEMS(24) = '  save cfg file as'
+        ITEMS(25) = '  save whole model as'
       endif
       IF(ITRC.EQ.0)THEN
-        ITEMS(25) = 'v feedback >> silent'
+        ITEMS(26) = 'v feedback >> silent'
       ELSEIF(ITRC.EQ.1)THEN
-        ITEMS(25) = 'v feedback >> summary'
+        ITEMS(26) = 'v feedback >> summary'
       ELSEIF(ITRC.EQ.2)THEN
-        ITEMS(25) = 'v feedback >> detailed'
+        ITEMS(26) = 'v feedback >> detailed'
       ENDIF
-      ITEMS(26) =   '* preferences'
-      ITEMS(27) =   '? help'
-      ITEMS(28) =   '- quit module'
-      MITEM=28
+      ITEMS(27) =   '* preferences'
+      ITEMS(28) =   '? help'
+      ITEMS(29) =   '- quit module'
+      MITEM=29
 
 C If user has defined model and perhaps resized the display then
 C redraw the model image. If in registration mode do not attempt
@@ -1394,8 +1400,26 @@ C Re-draw the configuration buttons.
 C Use askabout to instantiate the initial help messages (2nd parameter is one).
       call askabout('prj ',1)
 
-C Present opening menu.
+C Present opening menu. Undo/redo of model files (undo / redo buttons,
+C Ctrl+Z / Ctrl+Y) act from this menu; the model is then read again.
+      call undoinit(LCMDFL)
+      call undotop(1)
       CALL EMENU('Model management',ITEMS,MITEM,INO)
+      call undotop(0)
+      call undopending(iundo)
+      if(iundo.ne.0)then
+        call undostep(iundo,undomsg,ier)
+        call edisp248(iuout,undomsg,90)
+        if(ier.eq.0)then
+          CALL ERPFREE(IFCFG,ISTAT)   ! read the model again as at start
+          itisanexemplar=.false.
+          confirm=.false.
+          ckpath=.true.
+          call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+        endif
+        ier=0
+        goto 3
+      endif
       IF(INO.EQ.MITEM)THEN
         if(changedit)then
           helptopic='exit_without_save'
@@ -1469,9 +1493,27 @@ C Open an exemplar or other existing model.
         helptopic='exemplar_or_other'
         call gethelptext(helpinsub,helptopic,nbhelp)
         CALL EASKMBOX(' ','Options:',
-     &    'exemplar','other','cancel',' ',' ',' ',' ',' ',IW,nbhelp)
-        if(iw.eq.3)then
+     &    'exemplar','other','archived','cancel',' ',' ',' ',' ',
+     &    IW,nbhelp)
+        if(iw.eq.4)then
           continue
+        elseif(iw.eq.3)then
+
+C Open an archived model (tar.gz made by `archive model`).
+          call OPENARCH(ltcmdfl,ier)
+          if(ier.eq.0)then
+            write(LCMDFL,'(a)') ltcmdfl(1:lnblnk(ltcmdfl))
+            call fdroot(ltcmdfl,path,LCFGF)
+            itisanexemplar=.false.
+            browse=.false.
+            confirm=.false.
+            ckpath=.true.
+            call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+            if(ier.eq.-3)ier=0
+            call mupdate(ier)
+          endif
+          ier=0
+          goto 3
         elseif(iw.eq.1)then
 
 C Scan exemplars file specified in the user's .esprc file (or from
@@ -1554,7 +1596,7 @@ C used and there is no need to check the path.
               endif
             endif
           else
-            call edisp(iuout,'No exemplars list available!')
+            call edisp(iuout,'No exemplars list available.')
             call edisp(iuout,' ')
             goto 3
           endif
@@ -1655,7 +1697,7 @@ C Synopsis of the model.
           CALL EASKS(ltmp,' ','Model synopsis?',
      &      72,'base case simulation','model description',IER,nbhelp)
           if(ltmp(1:2).eq.'  '.or.ltmp(1:4).eq.'UNKN')then
-            call usrmsg('Blank entry not allowed!',' ','W')
+            call usrmsg('Blank entry not allowed.',' ','W')
             goto 246
           else
             modeltitle=ltmp
@@ -1693,6 +1735,31 @@ C Export, if something other than registration or plant only.
 C Archive model facility.
       ELSEIF(INO.EQ.19)THEN
 
+C Archive the whole model folder as a tar.gz file.
+        if(CFGOK)then
+          call ARCHMODEL(ier)
+          ier=0
+        endif
+        goto 3
+
+C Save the whole model (all files and folders) in a new folder and
+C open the copy.
+      ELSEIF(INO.EQ.25)THEN
+        if(.not.CFGOK)goto 3
+        call SAVEWHOLE(LCFGF,ltcmdfl,ier)
+        if(ier.eq.0)then
+          write(LCMDFL,'(a)') ltcmdfl(1:lnblnk(ltcmdfl))
+          call fdroot(ltcmdfl,path,LCFGF)
+          itisanexemplar=.false.
+          browse=.false.
+          confirm=.false.
+          ckpath=.true.
+          call NEWPRB(ITRC,confirm,ckpath,itisanexemplar,IER)
+          if(ier.eq.-3)ier=0
+        endif
+        ier=0
+        goto 3
+
 C Project folders and files.
       ELSEIF(INO.EQ.21)THEN
         call pfolders(iier)
@@ -1711,8 +1778,14 @@ C Ask for file name. If save as and V4.2 then offer to save as V4.0
           call gethelptext(helpinsub,helptopic,nbhelp)
           DFILE=' '
           ltmp=LCFGF
-   89     CALL EASKS(ltmp,' ','Updated configuration file?',
+          oldcfg=LCFGF; oldroot=cfgroot; oldcnn=LCNN
+          ioldv=icfgv; ioldu=usecurcfg
+   89     CALL EASKF(ltmp,' ','Updated configuration file?',
      &      72,DFILE,'updated configuration file',IER,nbhelp)
+          if(ier.eq.-3)then  ! cancel
+            ier=0
+            goto 3
+          endif
           if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
             LCFGF=ltmp
           else
@@ -1724,9 +1797,12 @@ C Give option to alter the base name of the project files.
           helptopic='model_root_name'
           call gethelptext(helpinsub,helptopic,nbhelp)
           t32=cfgroot
-          CALL EASKS(t32,' ','Base name for project files?',
-     &      32,'project','root name',
-     &      IER,nbhelp)
+          CALL EASKSCNCL(t32,' ','Base name for project files?',
+     &      'cancel',cnclsave,32,'project','root name',IER,nbhelp)
+          if(cnclsave)then
+            LCFGF=oldcfg
+            goto 3
+          endif
           if(t32(1:2).ne.'  '.and.t32(1:4).ne.'UNKN')cfgroot=t32
         endif
 
@@ -1740,8 +1816,13 @@ C Also check about connections file.
               write(DCNN,'(a,a)')cfgroot(1:lnblnk(cfgroot)),'.cnn'
               if(LCNN(1:1).eq.' ')LCNN=DCNN
               ltmp=LCNN
-              CALL EASKS(ltmp,' ','Surface connections file name?',
-     &          72,DCNN,'system connx file name',IER,nbhelp)
+              CALL EASKSCNCL(ltmp,' ','Surface connections file name?',
+     &          'cancel',cnclsave,72,DCNN,'system connx file name',
+     &          IER,nbhelp)
+              if(cnclsave)then
+                LCFGF=oldcfg; cfgroot=oldroot; LCNN=oldcnn
+                goto 3
+              endif
               if(ltmp(1:2).ne.'  '.and.ltmp(1:4).ne.'UNKN')then
                 LCNN=ltmp
               else
@@ -1754,6 +1835,12 @@ C Also check about connections file.
 
         if(INO.EQ.24)then
           CALL EMKCFG('v',IER)  ! Ask user about version as well.
+          if(ier.eq.-3)then     ! cancel
+            LCFGF=oldcfg; cfgroot=oldroot; LCNN=oldcnn
+            icfgv=ioldv; usecurcfg=ioldu
+            ier=0
+            goto 3
+          endif
         else
           CALL EMKCFG('-',IER)
         endif
@@ -1938,7 +2025,7 @@ C constructions are known.
         endif
         if(.NOT.(geofok.AND.confok.AND.oprfok))then
           call edisp(iuout,' ')
-          call edisp(iuout,'Mandatory zone files do not exist!')
+          call edisp(iuout,'Mandatory zone files do not exist.')
         endif
       endif
 
@@ -2381,7 +2468,7 @@ C Scan the IPV description before asking user choice.
               INO=-4
               GOTO 3
             endif
-            CALL EASKOK('IPV description found!',
+            CALL EASKOK('IPV description found.',
      &        'Create matching parameter sets?',OK,nbhelp)
             if(.NOT.OK)then
               INO=-4
@@ -2401,7 +2488,7 @@ C There may be IPV data held in the configuration file.
             endif
             ID=1   ! remember new state
           else
-            CALL EASKOK('IPV description found!',
+            CALL EASKOK('IPV description found.',
      &        'Create matching parameter sets?',OK,nbhelp)
             if(.NOT.OK)then
               INO=-4
@@ -2759,7 +2846,7 @@ C There is temporal data so must save at each timestep.
           t72=selres(isset)
           CALL EASKS(t72,' ','Electrical results library?',72,
      &    'elect.res','electrical results library',IER,nbhelp)
-          selres(isset)=t72
+          if(t72(1:2).ne.'  ')selres(isset)=t72  ! a name is required
           modparms=.true.
         endif
       elseif(MITEM.eq.26.and.INO.EQ.14)then
@@ -3380,7 +3467,7 @@ C At user's request re-display the menu.
             call edisp(iuout,'Base model is')
             call edisp(iuout,basefile)
           else
-            call edisp(iuout,'Problem with base case file!')
+            call edisp(iuout,'Problem with base case file.')
             goto 41
           endif
         endif
@@ -3420,7 +3507,7 @@ C At user's request re-display the menu.
             call edisp(iuout,'Variant model is')
             call edisp(iuout,variantfile)
           else
-            call edisp(iuout,'Problem with variant file!')
+            call edisp(iuout,'Problem with variant file.')
             goto 40
           endif
         endif
@@ -3680,10 +3767,10 @@ C Not one we are intrested in at the moment.
 
 C error state.
   1   call edisp(iuout,' ')
-      call edisp(ieout,'End of file when looking for report!')
+      call edisp(ieout,'End of file when looking for report.')
       goto 39
   2   call edisp(iuout,' ')
-      call edisp(ieout,'End of file when looking for summary!')
+      call edisp(ieout,'End of file when looking for summary.')
       goto 39
    
       end
@@ -3895,7 +3982,7 @@ C constructions known.
  40   continue
       if(.NOT.mlcok)then
         call easkok(
-     &    'Some surfaces not construction attributed!',
+     &    'Some surfaces not construction attributed.',
      &    'View surfaces?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('lacking construction attrib',nbhelp,'-',0,0,IER)
@@ -3919,7 +4006,7 @@ C constructions known.
  41   continue
       if(.NOT.bndryok)then
         call easkok(
-     &    'Some surfaces not boundary condition attributed!',
+     &    'Some surfaces not boundary condition attributed.',
      &    'View surfaces?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('questioned boundary attrib',nbhelp,'-',0,0,IER)
@@ -4089,7 +4176,7 @@ C HOT3000: BASESIMP.
 
       if(.NOT.bndrysxc)then
         call easkok(
-     &    'Some surface boundary conections may be incorrect!',
+     &    'Some surface boundary conections may be incorrect.',
      &    'View connections?',asked,nbhelp)
         if(asked)then
           CALL PHELPD('questioned boundary attrib',nbhelp,'-',0,0,IER)
@@ -4166,7 +4253,7 @@ C Check to see if this connection only pointed to once in the whole list.
         endif
   290 continue
       if(prob)then
-        call usrmsg('Topology found to be inconsistent!',
+        call usrmsg('Topology found to be inconsistent.',
      &  'Resolved before starting a simulation.','W')
         CALL PHELPD('boundary checks',nbhelp,'-',0,0,IER)
       endif
@@ -4798,8 +4885,10 @@ C Ask for changes to be made
       CALL EASKSCMD(APP,' ',
      &  'Specify up to 6 characters to append to project name?',
      &  'cancel',clkok,ISTRW,'_xyz','root name modifier',IER,nbhelp)
-C      call usrmsg(' ',' ','-')
-      if(clkok) return         ! User selected cancel.
+      if(clkok)then            ! User selected cancel.
+        call usrmsg(' ',' ','-')
+        return
+      endif
 
       K=0
       CALL EGETRM(APP,K,NBSTR,'W','cfg modifier ',IER)
@@ -5642,7 +5731,7 @@ C Update the titles.
         ELSE
           if(icfgv.lt.4)then
             CALL EDISP(IUOUT,
-     &        '* IPV file does not exist, creating one!')        
+     &        '* IPV file does not exist, creating one.')        
             WRITE(LIPVDATF,'(2A)')cfgroot(1:lnblnk(cfgroot)),'.ipv'
             CALL FNCNGR(LIPVDATF,APE,EXT,NNAME)
             write(LIPVDATF,'(a)') NNAME(1:lnblnk(NNAME))
@@ -5707,7 +5796,7 @@ C into network flow common blocks.
               CALL NETTOFLW(ier)
               call usrmsg(
      &        'This file is a graphic network file rather than a',
-     &        'flow network file!','W') 
+     &        'flow network file.','W') 
               haveglobal=.TRUE.  ! a graphic network file
               CALL MFWRIT(IUM)
             elseif(OUTSTR(1:13).EQ.'*Flow_network')then
@@ -5791,7 +5880,7 @@ C common block data.
         IUNIT=12
         call FINDFIL(LCTLF,XST)
         IF(.NOT.XST)THEN
-          CALL EDISP(IUOUT,'* Control file does not exist!')
+          CALL EDISP(IUOUT,'* Control file does not exist.')
           RETURN
         ENDIF
         CALL FNCNGR(LCTLF,APE,EXT,NNAME)
@@ -6301,5 +6390,381 @@ C Set folder separator (fs) to \ or / as required.
 
 C Dummy subroutine.
       SUBROUTINE GRAAPH(IDRW1,IDRW2)
+      return
+      end
+
+C ******************** MODFOLD ********************
+C MODFOLD: from the current folder (the model's cfg folder) return the
+C model folder (mdir), its name (mname), the folder holding it (pdir)
+C and the cfg folder name (cname).
+      SUBROUTINE MODFOLD(mdir,mname,pdir,cname)
+      integer lnblnk  ! function definition
+      character*(*) mdir,mname,pdir,cname
+      character cwd*144
+      integer l,i
+      call usrdir(cwd)
+      l=lnblnk(cwd)
+      if(l.gt.1.and.cwd(l:l).eq.'/')l=l-1
+      i=index(cwd(1:l),'/',.true.)
+      cname=cwd(i+1:l)
+      mdir=cwd(1:max(1,i-1))
+      l=lnblnk(mdir)
+      i=index(mdir(1:l),'/',.true.)
+      mname=mdir(i+1:l)
+      pdir=mdir(1:max(1,i-1))
+      return
+      end
+
+C ******************** ARCHMODEL ********************
+C ARCHMODEL: archive the whole model folder (files and sub-folders as
+C they are on disk) as a .tar.gz file chosen by the user.
+      SUBROUTINE ARCHMODEL(ier)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character mdir*144,mname*72,pdir*144,cname*32
+      character afile*144,dfile*144,doit*496,outs*248
+      logical XST,anyc
+      integer ier,ipth(11),i,iw
+      ier=0
+      helpinsub='prj'
+      helptopic='archive_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      call MODFOLD(mdir,mname,pdir,cname)
+
+C Databases and weather taken from the ESP-r install (standard folder)
+C or from elsewhere are not in the archive: keep them so (they are often
+C shared) or copy them into the model first.
+      ipth(1)=ipathmat
+      ipth(2)=ipathmul
+      ipth(3)=ipathoptdb
+      ipth(4)=ipathpcdb
+      ipth(5)=ipathapres
+      ipth(6)=ipathmsc
+      ipth(7)=ipathmould
+      ipth(8)=ipathprodb
+      ipth(9)=ipathclim
+      ipth(10)=ipathcfc
+      ipth(11)=ipathpredef
+      anyc=.false.
+      do i=1,11
+        if(ipth(i).eq.2.or.ipth(i).eq.0)anyc=.true.
+      enddo
+      if(anyc)then
+        CALL EASKMBOX('Databases/weather outside the model folder',
+     &    'are not archived. Before archiving:',
+     &    'keep as they are','copy into the model','cancel',
+     &    ' ',' ',' ',' ',' ',iw,nbhelp)
+        if(iw.eq.3)then
+          ier=-3
+          return
+        elseif(iw.eq.2)then
+          call DBTOMODEL(ier)
+          CALL EMKCFG('s',ier)
+          call edisp(iuout,'Databases copied into the model.')
+        endif
+      endif
+      write(dfile,'(4a)') pdir(1:lnblnk(pdir)),'/',
+     &  mname(1:lnblnk(mname)),'.tar.gz'
+      afile=dfile
+      CALL EASKF(afile,'Archive of the whole model folder',
+     &  '(tar.gz file)?',144,dfile,'archive file',IER,nbhelp)
+      if(ier.ne.0.or.afile(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      write(doit,'(7a)') 'tar -czf "',afile(1:lnblnk(afile)),
+     &  '" -C "',pdir(1:lnblnk(pdir)),'" "',mname(1:lnblnk(mname)),'"'
+      call runit(doit,'-')
+      INQUIRE(FILE=afile,EXIST=XST)
+      if(XST)then
+        write(outs,'(4a)') 'Model folder ',mname(1:lnblnk(mname)),
+     &    ' archived in ',afile(1:lnblnk(afile))
+        call edisp(iuout,outs)
+      else
+        call usrmsg('Could not create the archive',afile,'W')
+        ier=1
+      endif
+      return
+      end
+
+C ******************** OPENARCH ********************
+C OPENARCH: extract a model archive (.tar.gz from ARCHMODEL) into a
+C folder chosen by the user and return the full name of its cfg file.
+      SUBROUTINE OPENARCH(newcfg,ier)
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) newcfg
+      character afile*144,dest*144,doit*496,outs*248,line*144
+      character tlist*144,cwd*144,cfl(40)*72,ddest*144,base*144
+      logical XST,OK
+      integer ier,iuf,ios,ncf,i,ivl(40),ix,is,maxw,ld
+      ier=0
+      newcfg=' '
+      helpinsub='prj'
+      helptopic='open_archived_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      afile=' '
+      CALL EASKF(afile,'Model archive','(tar.gz file)?',144,' ',
+     &  'archive file',IER,nbhelp)
+      if(ier.ne.0.or.afile(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      INQUIRE(FILE=afile,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Archive not found:',afile,'W')
+        ier=1
+        return
+      endif
+
+C List the cfg files in the archive (model/cfg/x.cfg).
+      call usrhome(tlist)
+      tlist=tlist(1:lnblnk(tlist))//'/.esp-r-archive-cfgs'
+      write(doit,'(5a)') 'tar -tzf "',afile(1:lnblnk(afile)),
+     &  '" | grep "^[^/]*/[^/]*/[^/]*\.cfg$" > "',
+     &  tlist(1:lnblnk(tlist)),'"'
+      call runit(doit,'-')
+      iuf=99
+      ncf=0
+      maxw=15
+      open(iuf,file=tlist,status='old',iostat=ios)
+      if(ios.eq.0)then
+   20   read(iuf,'(a)',iostat=ios) line
+        if(ios.eq.0.and.ncf.lt.40)then
+          ncf=ncf+1
+          cfl(ncf)=line
+          maxw=max(maxw,lnblnk(line))
+          goto 20
+        endif
+        close(iuf,status='delete')
+      endif
+      if(ncf.eq.0)then
+        call usrmsg('No model cfg file (model/cfg/*.cfg) found in',
+     &    afile,'W')
+        ier=1
+        return
+      endif
+
+C Several cfg files: list them and ask which one to open.
+      line=cfl(1)
+      if(ncf.gt.1)then
+        maxw=min(maxw,70)
+        call SORTSTRA(cfl,ncf)
+        ix=1
+        CALL EPICKS(ix,ivl,'Model cfg files in the archive.',
+     &    'Which one to open?',maxw,ncf,cfl,'Model cfg files',IER,
+     &    nbhelp)
+        if(ix.ne.1)then
+          ier=-3
+          return
+        endif
+        line=cfl(ivl(1))
+      endif
+
+C Folder for the model: by default the name in the archive. If it
+C exists ask, and if it is not to be overwritten suggest name_1 etc.
+      call usrdir(cwd)
+      is=index(line,'/')
+      ddest=cwd(1:lnblnk(cwd))//'/'//line(1:is-1)
+      i=index(afile,'/',.true.)
+      if(i.gt.0)ddest=afile(1:i)//line(1:is-1)
+      if(i.gt.0.and.afile(1:1).ne.'/')
+     &  ddest=cwd(1:lnblnk(cwd))//'/'//afile(1:i)//line(1:is-1)
+      dest=ddest
+   30 call setbrowseext('/')
+      CALL EASKF(dest,'Extract the model into folder',
+     &  '(it is created if new)?',96,ddest,'model folder',IER,nbhelp)
+      call setbrowseext(' ')
+      if(ier.ne.0.or.dest(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      if(dest(1:1).ne.'/')dest=cwd(1:lnblnk(cwd))//'/'//dest
+      ld=lnblnk(dest)
+      if(ld.gt.1.and.dest(ld:ld).eq.'/')dest(ld:ld)=' '
+      INQUIRE(FILE=dest,EXIST=XST)
+      if(XST)then
+        CALL EASKOK('This folder already exists:',
+     &    dest(1:lnblnk(dest))//'. Overwrite its files?',OK,nbhelp)
+        if(.not.OK)then
+          base=dest
+          i=0
+   31     i=i+1
+          write(dest,'(2a,i0)') base(1:lnblnk(base)),'_',i
+          INQUIRE(FILE=dest,EXIST=XST)
+          if(XST)goto 31
+          goto 30
+        endif
+      endif
+      write(doit,'(7a)') 'mkdir -p "',dest(1:lnblnk(dest)),
+     &  '" && tar -xzf "',afile(1:lnblnk(afile)),
+     &  '" --strip-components=1 -C "',dest(1:lnblnk(dest)),'"'
+      call runit(doit,'-')
+      write(newcfg,'(2a)') dest(1:lnblnk(dest)),line(is:lnblnk(line))
+      INQUIRE(FILE=newcfg,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Could not extract the model into',dest,'W')
+        ier=1
+        return
+      endif
+      write(outs,'(2a)') 'Extracted, opening ',newcfg(1:lnblnk(newcfg))
+      call edisp(iuout,outs)
+      return
+      end
+
+C ******************** SAVEWHOLE ********************
+C SAVEWHOLE: copy the whole model folder (files and sub-folders) to a
+C new folder, optionally rename the cfg file of the copy, and return
+C the full name of the copy's cfg file (which is then opened).
+      SUBROUTINE SAVEWHOLE(oldcfg,newcfg,ier)
+#include "help.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) oldcfg,newcfg
+      character mdir*144,mname*72,pdir*144,cname*32
+      character ndir*144,dndir*144,ncfg*72,doit*496,outs*248
+      logical OK,XST
+      integer ier
+      ier=0
+      newcfg=' '
+      helpinsub='prj'
+      helptopic='save_whole_model'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      call MODFOLD(mdir,mname,pdir,cname)
+      write(outs,'(3a)') 'The whole model folder (',
+     &  mname(1:lnblnk(mname)),
+     &  ', all files and sub-folders) will be copied to a new folder.'
+      CALL EASKOK(outs,
+     &  'Then you can rename its cfg file. Proceed?',
+     &  OK,nbhelp)
+      if(.not.OK)then
+        ier=-3
+        return
+      endif
+      write(dndir,'(3a)') pdir(1:lnblnk(pdir)),'/',
+     &  mname(1:lnblnk(mname))//'_copy'
+   10 ndir=dndir
+      call setbrowseext('/')
+      CALL EASKF(ndir,'New model folder (full path or name next to',
+     &  'the current model)?',96,dndir,'new model folder',IER,nbhelp)
+      call setbrowseext(' ')
+      if(ier.ne.0.or.ndir(1:2).eq.'  ')then
+        ier=-3
+        return
+      endif
+      if(index(ndir(1:lnblnk(ndir)),' ').gt.0)then
+        call usrmsg('Folder names cannot contain blank spaces.',
+     &    'Please re-enter.','W')
+        goto 10
+      endif
+      if(ndir(1:1).ne.'/')then
+        outs=ndir
+        write(ndir,'(3a)') pdir(1:lnblnk(pdir)),'/',outs(1:lnblnk(outs))
+      endif
+      INQUIRE(FILE=ndir,EXIST=XST)
+      if(XST)then
+        call usrmsg('This folder already exists, choose another:',
+     &    ndir,'W')
+        goto 10
+      endif
+      write(doit,'(5a)') 'cp -r "',mdir(1:lnblnk(mdir)),'" "',
+     &  ndir(1:lnblnk(ndir)),'"'
+      call runit(doit,'-')
+      write(outs,'(3a)') ndir(1:lnblnk(ndir)),'/',cname(1:lnblnk(cname))
+      INQUIRE(FILE=outs,EXIST=XST)
+      if(.not.XST)then
+        call usrmsg('Could not copy the model to',ndir,'W')
+        ier=1
+        return
+      endif
+      ncfg=oldcfg
+      CALL EASKS(ncfg,'Name of the cfg file in the copy?',' ',72,
+     &  oldcfg,'copied configuration file',IER,nbhelp)
+      if(ier.ne.0.or.ncfg(1:2).eq.'  ')ncfg=oldcfg
+      if(ncfg.ne.oldcfg)then
+        write(doit,'(9a)') 'mv "',ndir(1:lnblnk(ndir)),'/',
+     &    cname(1:lnblnk(cname)),'/',oldcfg(1:lnblnk(oldcfg)),'" "',
+     &    ndir(1:lnblnk(ndir)),'/'//cname(1:lnblnk(cname))//'/'//
+     &    ncfg(1:lnblnk(ncfg))//'"'
+        call runit(doit,'-')
+      endif
+      write(newcfg,'(5a)') ndir(1:lnblnk(ndir)),'/',
+     &  cname(1:lnblnk(cname)),'/',ncfg(1:lnblnk(ncfg))
+      write(outs,'(2a)') 'Model copied; opening ',
+     &  newcfg(1:lnblnk(newcfg))
+      call edisp(iuout,outs)
+      return
+      end
+
+C ******************** DBTOMODEL ********************
+C DBTOMODEL: copy the databases and weather file that the model takes
+C from the ESP-r install (standard folders) or from other places into
+C the model's databases folder (dbspth) and refer to the local copies.
+      SUBROUTINE DBTOMODEL(ier)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
+      integer ier
+      ier=0
+      call DBCOPY1(LFMAT,ipathmat,0)
+      call DBCOPY1(LFMUL,ipathmul,0)
+      call DBCOPY1(LOPTDB,ipathoptdb,0)
+      call DBCOPY1(LPCDB,ipathpcdb,0)
+      call DBCOPY1(lapres,ipathapres,0)
+      call DBCOPY1(MCMPDBFL,ipathmsc,0)
+      call DBCOPY1(lfmould,ipathmould,0)
+      call DBCOPY1(LPRFDB,ipathprodb,0)
+      call DBCOPY1(LCLIM,ipathclim,1)
+      call DBCOPY1(LCFCDB,ipathcfc,0)
+      call DBCOPY1(LPREDEF,ipathpredef,0)
+      return
+      end
+
+C DBCOPY1: copy one file (name fname, path flag ipath: 2 standard folder,
+C 0 given path) into dbspth; on success fname becomes the local name and
+C ipath 1. isclm 1 = weather file (standard weather folder).
+      SUBROUTINE DBCOPY1(fname,ipath,isclm)
+#include "building.h"
+#include "model.h"
+#include "esprdbfile.h"
+      integer lnblnk  ! function definition
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character*(*) fname
+      integer ipath,isclm,i
+      character src*144,base*72,dest*144,doit*400
+      logical XST
+      if(ipath.ne.2.and.ipath.ne.0)return
+      if(fname(1:2).eq.'  '.or.fname(1:4).eq.'UNKN')return
+      if(ipath.eq.2)then
+        if(isclm.eq.1)then
+          write(src,'(3a)') standardclmpath(1:lnblnk(standardclmpath)),
+     &      '/',fname(1:lnblnk(fname))
+        else
+          write(src,'(3a)') standarddbpath(1:lnblnk(standarddbpath)),
+     &      '/',fname(1:lnblnk(fname))
+        endif
+      else
+        src=fname
+      endif
+      INQUIRE(FILE=src,EXIST=XST)
+      if(.not.XST)return
+      i=index(src(1:lnblnk(src)),'/',.true.)
+      base=src(i+1:lnblnk(src))
+      write(dest,'(3a)') dbspth(1:lnblnk(dbspth)),'/',
+     &  base(1:lnblnk(base))
+      write(doit,'(7a)') 'mkdir -p "',dbspth(1:lnblnk(dbspth)),
+     &  '" && cp "',src(1:lnblnk(src)),'" "',dest(1:lnblnk(dest)),'"'
+      call runit(doit,'-')
+      INQUIRE(FILE=dest,EXIST=XST)
+      if(XST)then
+        fname=dest
+        ipath=1
+        call edisp(iuout,dest)
+      endif
       return
       end

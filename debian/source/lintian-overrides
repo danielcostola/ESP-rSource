@@ -1,0 +1,3 @@
+# ESP-r ASCII weather and profile files use the extension .a (text, not ar
+# archives); lintian tries to unpack them as static libraries.
+esp-r source: unpack-message-for-orig * ar failed for *.a

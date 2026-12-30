@@ -168,7 +168,7 @@ C Fonts 4-7 are proportional and 0-3 are fixed width. Use proportional for menus
 C and dialog.
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
 #ifdef OSX
         IMFS=4
         IFS=4  ! use a smaller fonts
@@ -561,7 +561,7 @@ C New file.
       endif
 
 C Build main menu.
-  210  write(zitem(1),'(a,a)') 'a File: ',LTMP(1:19)
+  210  write(zitem(1),'(a,a)') 'a file: ',LTMP(1:19)
       zitem(2)='  _______________________   '
       zitem(3)='b list & export components  '
       zitem(4)='c insert & import components'
@@ -641,8 +641,8 @@ C and it the identity index of the component.
 C Error handling.
   1   helptopic='pdb_confusion_warning'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      write(outs,'(a)') 'Components database scan error!'
-      call to_session('Components database scan error!')
+      write(outs,'(a)') 'Components database scan error.'
+      call to_session('Components database scan error.')
       iecount=iecount+1  ! retain the log file
       CALL EASKOK(outs,'Exit application?',OK,2)
       if(ok)then
@@ -702,8 +702,8 @@ C Now display the menu.
 
   1   helptopic='pdb_could_not_scan'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      write(outs,'(a)') 'Components database scan error!'
-      call to_session('Components database scan error!')
+      write(outs,'(a)') 'Components database scan error.'
+      call to_session('Components database scan error.')
       CALL EASKOK(outs,'Exit application?',OK,2)
       if(OK)then
         close(ieout)    ! retain the error log file

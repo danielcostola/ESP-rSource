@@ -1382,7 +1382,7 @@ C Now proceed to read vertices on one or more lines.
          DO 12 KV=1,nbanyv(nedge)
            CALL EGETWI(LOUTSTR,K,IVAL,0,MOTV,'F','vertex',IERV)
            IF(IERV.NE.0) THEN
-             call edisp(ITRU,' reading continuation line...')
+             call edisp(ITRU,' Reading continuation line...')
              CALL LSTRIPC(IUNIT,LOUTSTR,0,ND,0,'vertex XYZ',IER)
              IF(IER.NE.0)goto 1002
              K=0

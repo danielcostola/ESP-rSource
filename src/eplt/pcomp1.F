@@ -1063,8 +1063,21 @@ C Set up implicit/explicit weighting factor ALPHA (1 = fully implicit)
             ALPHA=1.
          END IF
 
+C When condensing, the condensation rate depends on the node temperature
+C (saturation at the leaving air temperature). Linearise it about the most
+C recent values, cond = cond0 - m.dXs/dT.(T - T0), and treat the T term
+C implicitly: an explicit condensation term makes the iteration between
+C energy and vapour balances oscillate when latent loads are large.
+         CNDSLP=0.
+         IF(PCDATF(IPCOMP,1).GT.SMALL.AND.
+     &      CONVAR(ICON1,2).GT.SMALL) THEN
+            CNDSLP=PCONDR(ICON1)*CONVAR(ICON1,2)*
+     &        (HUMRT1(CSVF(INOD1,1)+0.05,100.,PATMOS,IOPT)-
+     &         HUMRT1(CSVF(INOD1,1)-0.05,100.,PATMOS,IOPT))/0.1
+         ENDIF
+
 C Establish matrix equation self- and cross-coupling coefficients
-         COUT(1)=ALPHA*(-C1-UA)-CM/TIMSEC
+         COUT(1)=ALPHA*(-C1-UA-CNDSLP*RW)-CM/TIMSEC
          COUT(2)=ALPHA*C1
 C and then present-time coefficient (ie. right hand side)
          COUT(3)=((1.-ALPHA)*(PCRP(ICON1)+PUAP(INOD1))
@@ -1073,7 +1086,7 @@ C and then present-time coefficient (ie. right hand side)
      &             -ALPHA*UA*PCNTMF(IPCOMP)
      &             -(1.-ALPHA)*PUAP(INOD1)*PCNTMP(IPCOMP)
      &             -ALPHA*Q-(1.-ALPHA)*PCQP(INOD1)
-     &             -ALPHA*PCDATF(IPCOMP,1)*RW
+     &             -ALPHA*(PCDATF(IPCOMP,1)+CNDSLP*CSVF(INOD1,1))*RW
      &             -(1.-ALPHA)*PCDATP(IPCOMP,1)*RW
 
 C Store "environment" variables future values
@@ -2283,7 +2296,7 @@ C Issue non-fatal warning if cooling coil in heating mode
             IF(TW.GT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP10C: component ',IPCOMP,
-     &            ' will heat',' air, based on cooling coil model !'
+     &            ' will heat',' air, based on cooling coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -2557,7 +2570,7 @@ C Issue non-fatal warning if coil in cooling mode
             IF(TW.LT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP11C: component ',IPCOMP,' will cool',
-     &                        ' air, based on heating coil model !!'
+     &                        ' air, based on heating coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -3390,7 +3403,7 @@ C Calculate the NTUr
           ELSE
             WRITE(outs,*) 'NTUr ',NTUR, ' NTUa ',NTUA, ' T ',TWEXI
             call edisp(iuout,outs)
-            call edisp(iuout,'maximum number of iterations exceeded.')
+            call edisp(iuout,'Maximum number of iterations exceeded.')
           ENDIF
 
 C Store the value of TWEX            
@@ -3875,7 +3888,7 @@ C Issue non-fatal warning if cooling coil in heating mode
             IF(TW.GT.TA) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP40C: component ',IPCOMP,' will heat',
-     &                        ' air, based on cooling coil model !'
+     &                        ' air, based on cooling coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)
@@ -4235,7 +4248,7 @@ C Issue non-fatal warning if coil in cooling mode
             IF(TW.LT.TA.and.iwmoff.eq.0) THEN
                CALL DAYCLK(IDYP,PTIMEF,ICOUT)
                WRITE(outs,*) ' CMP41C: component ',IPCOMP,' will cool',
-     &                        ' air, based on heating coil model !!'
+     &                        ' air, based on heating coil model.'
                call edisp(iuout,outs)
             END IF
             AMFR=PCONDR(ICON1)*CONVAR(ICON1,2)

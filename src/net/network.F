@@ -187,6 +187,8 @@ C Grid commons
       character ICONDBFL*72
       COMMON/DEFLT3/DFCFD,DECMPDBFL,DICONDBFL
       character DFCFD*72,DECMPDBFL*72,DICONDBFL*72
+      character dinstpath*60   ! install folder (set in ESCDEF)
+      common/deflt4/dinstpath
 
 C Icon rotation angle and grid common blocks.
       COMMON/IROT/ROTA
@@ -330,7 +332,7 @@ C courier font.
         IMFS=0
         IMFS=5
         IFS=4
-        ITFS=4
+        ITFS=5
         call userfonts(IFS,ITFS,IMFS)
         call defaultfonts(IFS,ITFS,IMFS)  ! and remember these as defaults
       ELSE
@@ -458,7 +460,7 @@ C NETREAD figures out NBFNODES and NBFCOMP.
         CALL NETREAD(INUNIT,'S',IER)
         if(IER.NE.0)then
           CALL EDISP(IUOUT,' ')
-          CALL EDISP(IUOUT,'NWKLOAD: ERROR trying to read network!')
+          CALL EDISP(IUOUT,'NWKLOAD: ERROR trying to read network.')
         endif
 
 C If a flow network also build standard flow common blocks. If there
@@ -791,21 +793,26 @@ C Set the network type
 
       ELSEIF(INO.EQ.5)THEN
 
-C Option to read another icon file name. << hardcoded >>
+C Option to read another icon file name (flow icons in the install folder).
         if(INWKTYP.eq.2.and.NWKTYPSTR(INWKTYP)(1:4).eq.'Flow')then
-          DFILE='/opt/esp-r/databases/icons.db1'
+          write(DFILE,'(2a)') dinstpath(1:lnblnk(dinstpath)),
+     &      '/databases/icons.db1'
         else
           DFILE=DICONDBFL
         endif
         ltmp=ICONDBFL
-  2     CALL EASKS(ltmp,'icon database filename ?',
+  2     CALL EASKF(ltmp,'icon database filename ?',
      &    ' ',72,DFILE,'ecomp dbnam',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 5
+        ENDIF
         if(LTMP(1:2).ne.'  '.and.LTMP(1:4).ne.'UNKN') ICONDBFL=ltmp
 
         ICONFIL=IFIL+1
         CALL EFOPSEQ(ICONFIL,ICONDBFL,1,IER)
         IF(IER.NE.0) THEN
-          CALL EASKOK('Problem locating icons database!',
+          CALL EASKOK('Problem locating icons database.',
      &      'Retry?',OK,8)
           IF(.NOT.OK) THEN 
             IER=1
@@ -1185,7 +1192,7 @@ C the screen.  << ?? do we need without fill common blocks ?? >>
           goto 5
         endif
         OK=.FALSE.
-        CALL EASKOK('Reading network file will clear current one!',
+        CALL EASKOK('Reading network file will clear current one.',
      &    'OK to proceed?',OK,nbhelp)
         IF(.NOT.OK) GOTO 5
         CALL NWKINIT
@@ -2155,12 +2162,12 @@ C Let the user select an icon to delete (all calls to netwmic have
 C had imode set to zero).
           if(iglib.eq.1)then
             if(INWKTYP.eq.1.or.INWKTYP.eq.3.or.INWKTYP.eq.6)then
-             CALL USRMSG(' click on the component to delete',' ','-')
+             CALL USRMSG(' Click on the component to delete',' ','-')
             elseif(INWKTYP.eq.2)then
-             CALL USRMSG(' click on the node/component to delete',' ',
+             CALL USRMSG(' Click on the node/component to delete',' ',
      &         '-')
             elseif(INWKTYP.eq.4)then
-             CALL USRMSG(' click on the control entity to delete',' ',
+             CALL USRMSG(' Click on the control entity to delete',' ',
      &         '-')
             endif
             CALL TRACKVIEW(iii,iix,iiy)
@@ -3063,7 +3070,7 @@ C Reset the line colour to standard.
 
       RETURN
 
-  99  call edisp(iuout,'error composing attribute for editing.')
+  99  call edisp(iuout,'Error composing attribute for editing.')
       return
       END
 

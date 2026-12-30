@@ -140,7 +140,7 @@ C For each day type, read the number of control intervals.
       do L=1,NCHDT(ICOMP)
         CALL STRIPC(iunit,OUTSTR,1,num1,1,'htc periods',IER)
         K=0
-        CALL EGETWI(OUTSTR,K,N,1,MBP,'F','htc periods',IER)
+        CALL EGETWI(OUTSTR,K,N,0,MBP,'F','htc periods',IER)  ! 0: default hc
         if(ier.ne.0) goto 390
         NHCFP(ICOMP,L)=N
 
@@ -302,7 +302,7 @@ C Trace output ?
       write(outs,7)ICOMP
     7 format(' Zone',I3,' convective regime file error.')
       call edisp(iuout,outs)
-      CALL edisp(iuout,' run being terminated.')
+      CALL edisp(iuout,' Run being terminated.')
       goto 8
  1001 CALL edisp(iuout,' Convective regime file read error.')
       goto 1000
@@ -506,7 +506,7 @@ C blank binary and import the ASCII data as done in prj.F ~4023.
      &      (ishd(ij),ij=1,12),(isadd(ij),ij=1,12)
           irec=4
           write(IUNIT,rec=irec,iostat=istat,err=1001)
-     &      (idum(ij),ij=1,nzsur(i))
+     &      (idum(ij),ij=1,nzsur(icomp))
           ifstat=1  ! signal new file
 
           write(outs,'(3a)') 
@@ -740,7 +740,7 @@ c Transfer VEWF array to CFB.
           CFB(ICOMP,I,J)=VEWF(I,J)
           if(CFB(ICOMP,I,J).LT.0..OR.CFB(ICOMP,I,J).GT.1.)then
             write(outs,'(A,I3,A,I3,A)')
-     &    'View factor between surfaces ',I,' &',J,' out of range!'
+     &    'View factor between surfaces ',I,' &',J,' out of range.'
             call edisp(iuout,' ')
             call edisp(iuout,outs)
             goto  1000

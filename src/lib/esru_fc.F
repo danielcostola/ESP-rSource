@@ -170,6 +170,10 @@ C      end
       return
       end
 
+      subroutine setaxisfnt(n)
+      return
+      end
+
       subroutine feedbox(menu_char,id_lines,igw,igh)
       return
       end
@@ -216,6 +220,74 @@ C      end
       end
 
       subroutine forceflush
+      return
+      end
+
+C Undo/redo of model files: X11 only (esru_x.c).
+      subroutine undoinit(cfg)
+      character*(*) cfg
+      return
+      end
+
+      subroutine egbold()
+      return
+      end
+
+      subroutine undotop(it)
+      integer it
+      return
+      end
+
+      subroutine undopending(iu)
+      integer iu
+      iu=0
+      return
+      end
+
+      subroutine undostep(iu,msg,ier)
+      integer iu,ier
+      character*(*) msg
+      msg=' '
+      ier=1
+      return
+      end
+
+      subroutine lblbox(id,ix,iy,t)
+      integer id,ix,iy
+      character*(*) t
+      return
+      end
+
+      subroutine northlbl(icol)
+#ifdef OSI
+      integer icol
+#else
+      integer*8 icol
+#endif
+      return
+      end
+
+      subroutine lblmoved(id)
+      integer id
+      id=0
+      return
+      end
+
+      subroutine capwin(id,ix,iy,iw,ih)
+#ifdef OSI
+      integer id,ix,iy,iw,ih
+#else
+      integer*8 id,ix,iy,iw,ih
+#endif
+      id=0; ix=0; iy=0; iw=0; ih=0
+      return
+      end
+
+      subroutine greymenuon
+      return
+      end
+
+      subroutine greymenuoff
       return
       end
 
@@ -654,6 +726,7 @@ C      end
 
       subroutine curmodule(fcmodule)
       character*(*) fcmodule
+      call esp_crash_init()  ! local crash reports (esru_util.c)
       return
       end
 
@@ -792,8 +865,22 @@ C      end
 
 C File selection dialog box.
 
+      subroutine xbrowsefile(fret,ext,ier)
+      character*(*) fret,ext
+      integer ier
+      ier=-3
+      return
+      end
+
       subroutine xdialogfilebox(file_return,argc,argv)
       character*(*) file_return
 	    write(*,*) 'file_return-fc=', file_return
+      return
+      end
+
+C notifydismiss: text-only version of the X11 message window.
+      subroutine notifydismiss(msg)
+      character*(*) msg
+      call usrmsg(msg,'Please re-enter.','W')
       return
       end

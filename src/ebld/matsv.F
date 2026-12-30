@@ -72,13 +72,13 @@ C Write dummy values for default doors and windows to results library.
     5 return
 
  1000 write(outs,'(A,2I5,A)')
-     &  'mzwdar: results library error at record',irec,nst,
+     &  'MZWDAR: results library error at record',irec,nst,
      &  ' while reading for default window and door areas.'
       call edisp(iuout,outs)
       call epwait
       goto 5
  1001 write(outs,'(A,2I5,A)')
-     &  'mzwdar: results library error at record',irec,iresrv,
+     &  'MZWDAR: results library error at record',irec,iresrv,
      &  ' while writing default window and door areas.'
       call edisp(iuout,outs)
       call epwait
@@ -2052,7 +2052,7 @@ C Mixed injection.
 
  9998 return
    14 write(outs,'(a,4i3)')
-     &  'mzpst1: problem with flux assignments zn icf ian1 ian2 ',
+     &  'MZPST1: problem with flux assignments zn icf ian1 ian2 ',
      &  icomp,icf,ian1,ian2
       call edisp(iuout,outs)
       call epwait

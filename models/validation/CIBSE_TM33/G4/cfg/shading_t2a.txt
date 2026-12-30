@@ -1,0 +1,41 @@
+ Shading information for Jul
+Jul hourly shading for south
+   1  Sun not up
+   5  Surface fully shaded
+   6  Surface fully shaded
+   7  Surface fully shaded
+   8     52
+   9     39
+  10     28
+  11     15
+  12  Surface not shaded
+  13     10
+  14     26
+  15     36
+  16     49
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for south sun-up hours =  59
+Jul hourly shading for window
+   1  Sun not up
+   5  Surface fully shaded
+   6  Surface fully shaded
+   7  Surface fully shaded
+   8     56
+   9     26
+  10      3
+  11  Surface not shaded
+  12  Surface not shaded
+  13  Surface not shaded
+  14  Surface not shaded
+  15     22
+  16     50
+  17  Surface fully shaded
+  18  Surface fully shaded
+  19  Surface fully shaded
+  20  Surface fully shaded
+  24  Sun not up
+Jul overall shading for window sun-up hours =  53

@@ -168,7 +168,7 @@ C Calculate connections stack pressure based on previous flow direction.
      &      ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &      +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
         ELSE
-          STOP 'MFBNDR: unresolvable error!'
+          STOP 'MFBNDR: unresolvable error.'
         END IF
  5011 CONTINUE
 
@@ -490,7 +490,7 @@ C flow direction.
      &      ((RHON(IDPS)+RHON(IDNE))*(HNOD(IDPS,3)-HNOD(IDNE,3))
      &      +(HGTNE(ICNN)+HGTPS(ICNN))*(RHON(IDNE)-RHON(IDPS)))
         ELSE
-          STOP ' MFSCORR: unresolvable error !'
+          STOP ' MFSCORR: unresolvable error.'
         END IF
    50 CONTINUE
 
@@ -532,9 +532,9 @@ C Trace output.
      &      ' mass flow rate, current less previous = ',rtmp
           if (rtmp.gt.TOLM) then
             JCHK=1
-            write(ITRC,'(a)')'* NOT WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Not within tolerance'
           else
-            write(ITRC,'(a)')'* WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Within tolerance'
           endif
         else
           if(rtmp.gt.TOLM)JCHK=1
@@ -555,9 +555,9 @@ C Trace output.
      &      ' pressure, current less previous = ',rtmp
           if (rtmp.gt.TOLP) then
             JCHK=1
-            write(ITRC,'(a)')'* NOT WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Not within tolerance'
           else
-            write(ITRC,'(a)')'* WITHIN TOLERANCE'
+            write(ITRC,'(a)')'* Within tolerance'
           endif
         else
           if(rtmp.gt.TOLP)JCHK=1

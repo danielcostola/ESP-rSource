@@ -1937,11 +1937,11 @@ C >= 21 this section is relocated to ~line 1508.
       RETURN
 
  1    if(IOS.eq.2)then
-        call usrmsg(' No permission to write operations file!',
-     &            ' returning to menu...','W')
+        call usrmsg(' No permission to write operations file.',
+     &            ' Returning to menu...','W')
       else
-        call usrmsg(' Operations file transfer error !',
-     &            ' returning to menu...','W')
+        call usrmsg(' Operations file transfer error.',
+     &            ' Returning to menu...','W')
       endif
       RETURN
       END

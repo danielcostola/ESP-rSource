@@ -86,7 +86,8 @@ C   `jsn` .json files.
 
       integer ivlist
       dimension ivlist(MFFOLD)
-      character where*3,what*3,sfile*72,snpfile*72,tsfile*72
+      character where*3,what*3,tsfile*144
+      character*(*) sfile,snpfile  ! callers may pass long paths (patterns)
       character path*72
       character fs*1,act*1
       character dinstpath*60
@@ -100,7 +101,7 @@ C Array for browse menu.
 
 C relative is the portion of the path which needs to be prepended
 C to the selected file to have it relative to the cfg folder.
-      character action*3,outs*248,relative*60
+      character action*3,outs*248,relative*144
       character subpath*84   ! combined path
       character subpathd*84  ! to use for native windows
       character odir*84      ! the directory executable was started from
@@ -414,11 +415,11 @@ C          write(sfile,'(a)')relative(1:lnblnk(relative))
 
 C Errors when creating string buffers.
    1  if(IOS.eq.2)then
-        write(outs,*)'browsefilelist: no permission to make subpath: ',
+        write(outs,*)'BROWSEFILELIST: no permission to make subpath: ',
      &    subpath
         call edisp(iuout,outs)
       else
-        write(outs,*)'browsefilelist: error creating subpath: ',subpath
+        write(outs,*)'BROWSEFILELIST: error creating subpath: ',subpath
         call edisp(iuout,outs)
       endif
       ier=2
@@ -426,11 +427,11 @@ C Errors when creating string buffers.
 
    2  if(IOS.eq.2)then
         write(outs,*)
-     &    'browsefilelist: no permission to create relative path: ',
+     &    'BROWSEFILELIST: no permission to create relative path: ',
      &    relative
         call edisp(iuout,outs)
       else
-        write(outs,*) 'browsefilelist: error creating relative path: ',
+        write(outs,*) 'BROWSEFILELIST: error creating relative path: ',
      &    relative
         call edisp(iuout,outs)
       endif
@@ -857,11 +858,11 @@ C (which is sorted the same way) to select up to nboflistf.
 
 C Errors when creating string buffers.
    1  if(IOS.eq.2)then
-        write(outs,*)'browsefilelist: no permission to make subpath: ',
+        write(outs,*)'BROWSEFILELIST: no permission to make subpath: ',
      &    subpath
         call edisp(iuout,outs)
       else
-        write(outs,*)'browsefilelist: error creating subpath: ',subpath
+        write(outs,*)'BROWSEFILELIST: error creating subpath: ',subpath
         call edisp(iuout,outs)
       endif
       ier=2
@@ -869,11 +870,11 @@ C Errors when creating string buffers.
 
    2  if(IOS.eq.2)then
         write(outs,*)
-     &    'browsefilelist: no permission to create relative path: ',
+     &    'BROWSEFILELIST: no permission to create relative path: ',
      &    relative
         call edisp(iuout,outs)
       else
-        write(outs,*) 'browsefilelist: error creating relative path: ',
+        write(outs,*) 'BROWSEFILELIST: error creating relative path: ',
      &    relative
         call edisp(iuout,outs)
       endif

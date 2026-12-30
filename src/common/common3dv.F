@@ -65,6 +65,9 @@ C Common HOLDVW remembers linescale parameters, so that we can display
 C something else (say a graph) and then return to static view bounds in
 C the same position as we left it.
       COMMON/HOLDVW/iglhld,igbhld,Xaddhld,Yaddhld,scahld
+      integer icx,icy   ! pixels that centre the image
+      save icx,icy
+      data icx,icy/0,0/
 
       character ETEXT*82
 #ifdef OSI
@@ -149,7 +152,7 @@ C If viewpoint or bounds changed then recalculate viewing parameters.
           ELSE
             ier=1
             CALL USRMSG(' ',
-     &       ' The eye and viewed position are too close!','W')
+     &       ' The eye and viewed position are too close.','W')
             RETURN
           ENDIF
           CALL LENS(IER)
@@ -178,13 +181,18 @@ C If optimal view bounds, reset scaling ratios.
           CALL SITE2D(SXMX,SXMN,SYMX,SYMN,ier)
           CALL axiscale(igwid,igheight,SXMN,SXMX,SYMN,SYMX,xsc,ysc,sca,
      &      Xadd,Yadd)
+
+C One scale is used for both axes: centre the image in the space left.
+          icx=max(0,int((real(igw)-(SXMX-SXMN)*sca)/2.0))
+          icy=max(0,int((real(igwh)-(SYMX-SYMN)*sca)/2.0))
+          iigl=iigl+icx; iigb=iigb-icy
           call linescale(iigl,Xadd,sca,iigb,Yadd,sca)
           iglhld=igl; Xaddhld=Xadd; igbhld=igb; Yaddhld=Yadd; scahld=sca ! remember values
 
 C If static bounds, reset linescale in case we have returned from
 C something else that changed it.
         ELSE
-          iigl=igl; iigb=igb
+          iigl=igl+icx; iigb=igb-icy
           call linescale(iigl,Xaddhld,scahld,iigb,Yaddhld,scahld)
         ENDIF
 
@@ -3206,6 +3214,7 @@ C Parameters
       integer isymbol ! symbol index to pass to esymbol
                       ! 8 is 2x3 block 32 is 2x2 block
                       ! 33 is 4x4 block
+                      ! 34 is diamond with a ring (selected item)
       common/appcols/mdispl,nifgrey,ncset,ngset,nzonec
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
 
@@ -3238,6 +3247,10 @@ C Parameters
           call esymbol(iix,iiy,8,0)  ! draw 2x2 dot
         elseif(isymbol.eq.33)then
           call esymbol(iix,iiy,8,2)  ! draw 4x4 dot
+        elseif(isymbol.eq.34)then
+          call esymbol(iix,iiy,24,1)  ! diamond and a 2 pixel ring
+          call ecirc(iix,iiy,7,0)
+          call ecirc(iix,iiy,8,0)
         else
           call esymbol(iix,iiy,isymbol,1)  ! draw the symbol
         endif
@@ -3246,6 +3259,8 @@ C Parameters
           call esymbolwwc(iix,iiy,8,0)  ! draw 2x2 dot
         elseif(isymbol.eq.33)then
           call esymbolwwc(iix,iiy,8,2)  ! draw 4x4 dot
+        elseif(isymbol.eq.34)then
+          call esymbolwwc(iix,iiy,24,1)  ! diamond (no ring in wwc)
         else
           call esymbolwwc(iix,iiy,isymbol,1)  ! draw the symbol
         endif

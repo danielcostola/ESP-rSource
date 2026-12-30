@@ -123,20 +123,20 @@ C Initialize print list array INDXPR.
 
 C Build menu list options.
         if(IUCHAN.eq.IUOUT)then
-          zitem(1) ='a List >> feedback      '
+          zitem(1) ='a list >> feedback      '
         else
-          zitem(1) ='a List >> file          '
+          zitem(1) ='a list >> file          '
         endif
         zitem(2) ='  ------------------------'
-        zitem(3) ='b In numerical order      '
-        zitem(4) ='c In alphabetical order   '
-        zitem(5) ='d In user defined order   '
-        zitem(6) ='e Unordered (as in file)  '
-        zitem(7) ='f Export to new format '
-        zitem(8) ='g Summary of entries   '
+        zitem(3) ='b in numerical order      '
+        zitem(4) ='c in alphabetical order   '
+        zitem(5) ='d in user defined order   '
+        zitem(6) ='e unordered (as in file)  '
+        zitem(7) ='f export to new format '
+        zitem(8) ='g summary of entries   '
         zitem(9) ='  ---------------------'
-        zitem(10)='? Help                 '
-        zitem(11)='- Return to main menu  '
+        zitem(10)='? help                 '
+        zitem(11)='- return to main menu  '
 
 C Display menu and interpret pick.
   110   if(IUCHAN.ne.IUOUT)then
@@ -180,7 +180,7 @@ C If user cancel display the menu without loading file.
           IF (ISTAT .LT. 0)then
             helptopic='pdb_list_ascii_fail'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Unable to open ascii file!',
+            CALL EASKOK('Unable to open ascii file.',
      &                  'Retry?',OK,nbhelp)
             IF(OK)GOTO 210
             return
@@ -188,7 +188,7 @@ C If user cancel display the menu without loading file.
           IF (ISTAT .EQ. 0) THEN
             helptopic='pdb_list_ascii_overwrite'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('ASCII file exists!',
+            CALL EASKOK('ASCII file exists.',
      &                  'Overwrite?',OK,nbhelp)
             IF(OK)GOTO 250
             GOTO 130
@@ -402,7 +402,7 @@ C Error handling.
   1   INDXPC = -1
       helptopic='pdb_is_confused'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Component database read error!',
+      CALL EASKOK('Component database read error.',
      &            'Exit application?',OK,nbhelp)
       if(OK)then
         close(ieout)
@@ -516,7 +516,7 @@ C << ncode not defined >>
 C Error handling.
   1   helptopic='pdb_is_confused'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Component database write error!',
+      CALL EASKOK('Component database write error.',
      &           'Exit application?',OK,nbhelp)
       if(OK)then
         close(ieout)
@@ -739,7 +739,7 @@ C Error handling
 C Error handling.
   1   helptopic='pdb_is_confused'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Component database read error!',
+      CALL EASKOK('Component database read error.',
      &           'Exit application?',OK,nbhelp)
       if(OK)then
         close(ieout)
@@ -1075,7 +1075,7 @@ C Return
 C Error handling
   1   helptopic='pdb_is_confused'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Components database compacting error!',
+      CALL EASKOK('Components database compacting error.',
      &           'Exit application?',OK,2)
       if(OK)then
         close(ieout)
@@ -1138,7 +1138,7 @@ C Return
 C Error handling
   1   helptopic='pdb_is_confused'
       call gethelptext(helpinsub,helptopic,nbhelp)
-      CALL EASKOK('Components database updating error!',
+      CALL EASKOK('Components database updating error.',
      &            'Exit application?',OK,nbhelp)
       if(OK)then
         close(ieout)

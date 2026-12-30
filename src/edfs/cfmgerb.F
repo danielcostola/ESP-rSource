@@ -231,7 +231,7 @@ C One way conflation.
 
 C This code should never execute.
           CALL EDISP(IUOUT,
-     &      'CFMNGE: Error configuring mfs-cfd conflation!')
+     &      'CFMNGE: Error configuring mfs-cfd conflation.')
           GOTO 258
         ENDIF
       ELSE
@@ -816,7 +816,7 @@ C Read cells: get current index for K & J.
       goto 42
 
 C Errors for loutstr reads.
- 1002 write(outs,'(3a)') 'readcfd3dascii: conversion error in...',
+ 1002 write(outs,'(3a)') 'READCFD3DASCII: conversion error in...',
      &  LOUTSTR(1:50),'...'
       
       end

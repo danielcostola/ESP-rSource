@@ -79,6 +79,10 @@ C << to be done >>
       ISTRW=LLEN
       CALL EASKF(ltmp,'Electrical library name?',' ',ISTRW,DFILE,
      &  'electrical library file',IER,nbhelp)
+      IF(IER.EQ.-3)THEN
+        IER=0
+        RETURN
+      ENDIF
       ELRFLNAM=LTMP(1:LNBLNK(LTMP))
       CALL USRMSG(' ',' ','-')
       IER=0 
@@ -96,7 +100,7 @@ C Open the electrical simulation results file
          IF(IER.LT.0) then
            helptopic='res_electrical_res_lib'
            call gethelptext(helpinsub,helptopic,nbhelp)
-           CALL EASKOK('Error opening electrical results library!',
+           CALL EASKOK('Error opening electrical results library.',
      &        'Retry?',OK,nbhelp)
           IF(OK)THEN
             GOTO 1
@@ -105,7 +109,7 @@ C Open the electrical simulation results file
           ENDIF
         ENDIF
       ELSE
-        CALL EASKOK('Cannot locate file!','Retry?',OK,nbhelp)
+        CALL EASKOK('Cannot locate file.','Retry?',OK,nbhelp)
         IF(.NOT.OK)RETURN
         GOTO 1
       ENDIF
@@ -130,7 +134,7 @@ C Set the focus for results analysis an initial parameters
 C Setup for menu text.
     2 ITEM(1)   ='1 result db             '
       ITEM(2)   ='                        '
-      ITEM(3)   ='3 Output period         '
+      ITEM(3)   ='3 output period         '
       ITEM(4)   ='  --------------------- '
       ITEM(5)   ='a graph                 '
       ITEM(6)   ='b tabular report        '
@@ -470,18 +474,18 @@ C 3=components, 4=CHP, otherwise whole network.
         ITEM(1)   =' Focus >> Nodes          '
         ITEM(2)   =' ----------------------- '
         ITEM(3)   =' Voltage ...             '
-        ITEM(4)   ='a Phasor voltage         '
+        ITEM(4)   ='a phasor voltage         '
         ITEM(5)   =' ----------------------- '
         ITEM(6)   =' Power flow ...          '
-        ITEM(7)   ='b Loading                '
-        ITEM(8)   ='c Generation             '
-        ITEM(9)   ='d Transmission           '
-        ITEM(10)  ='d Grid import            '
+        ITEM(7)   ='b loading                '
+        ITEM(8)   ='c generation             '
+        ITEM(9)   ='d transmission           '
+        ITEM(10)  ='d grid import            '
         ITEM(11)  =' ----------------------- '
         ITEM(12)  =' Power factor (p.f.) ..  '
-        ITEM(13)  ='e Load p.f.              '
-        ITEM(14)  ='f Generation p.f.        '
-        ITEM(15)  ='g Import power p.f.      '
+        ITEM(13)  ='e load p.f.              '
+        ITEM(14)  ='f generation p.f.        '
+        ITEM(15)  ='g import power p.f.      '
         ITEM(16)  =' ----------------------- '
 
         WRITE(ITEM(17),'(A,I3,A)')
@@ -492,14 +496,14 @@ C 3=components, 4=CHP, otherwise whole network.
         ITEM(1)   =' Focus >> Lines/cables.. '
         ITEM(2)   =' ----------------------- '
         ITEM(3)   =' Current ...             '
-        ITEM(4)   ='a Phasor current         '
+        ITEM(4)   ='a phasor current         '
         ITEM(5)   =' ----------------------- '
         ITEM(6)   =' Power flow ...          '
-        ITEM(7)   ='b Transmitted power      '
-        ITEM(8)   ='c Power loss             '
+        ITEM(7)   ='b transmitted power      '
+        ITEM(8)   ='c power loss             '
         ITEM(9)   =' ----------------------  '
         ITEM(10)  =' Power factor (p.f.) ..  '
-        ITEM(11)  ='d Transmission p.f.      '
+        ITEM(11)  ='d transmission p.f.      '
         ITEM(12)  =' ----------------------- '
         WRITE(ITEM(13),'(A,I3,A)')
      &             ' Selected ... (',IEGET,')'
@@ -509,10 +513,10 @@ C 3=components, 4=CHP, otherwise whole network.
         ITEM(1)   =' Focus >> Power comps.   '
         ITEM(2)   =' ----------------------- '
         ITEM(3)   =' Power flow ...          '
-        ITEM(4)   ='a Component power flow   '
+        ITEM(4)   ='a component power flow   '
         ITEM(5)   =' ----------------------- '
         ITEM(6)   =' Miscellaneous ...       '
-        ITEM(7)   ='b Additional output N/A  '
+        ITEM(7)   ='b additional output N/A  '
         ITEM(8)   =' ----------------------- '
         WRITE(ITEM(9),'(A,I3,A)')
      &             ' Selected ...(',IEGET,') '
@@ -522,10 +526,10 @@ C 3=components, 4=CHP, otherwise whole network.
         ITEM(1)   =' Focus >> HVAC/PV/CHP..  '
         ITEM(2)   =' ----------------------- '
         ITEM(3)   =' Power flow ...          '
-        ITEM(4)   ='a Component power flow   '
+        ITEM(4)   ='a component power flow   '
         ITEM(5)   =' ----------------------- '
         ITEM(6)   =' Miscellaneous ...       '
-        ITEM(7)   ='b Additional output  N/A '
+        ITEM(7)   ='b additional output  N/A '
         ITEM(8)   =' ----------------------- '
         WRITE(ITEM(9),'(A,I3,A)')
      &             ' Selected ...  (',IEGET,')'
@@ -535,20 +539,20 @@ C 3=components, 4=CHP, otherwise whole network.
         ITEM(1)   =' Focus >> Whole network  '
         ITEM(2)   =' ----------------------- '
         ITEM(3)   =' Power flow ...          '
-        ITEM(4)   ='a Total loading          '
-        ITEM(5)   ='b Total generation       '
-        ITEM(6)   ='c Total grid import      '
-        ITEM(7)   ='d Total losses           '
+        ITEM(4)   ='a total loading          '
+        ITEM(5)   ='b total generation       '
+        ITEM(6)   ='c total grid import      '
+        ITEM(7)   ='d total losses           '
         ITEM(8)   =' ----------------------- '
         ITEM(9)   =' Power factor (p.f.) ..  '
-        ITEM(10)  ='e Loading p.f.           '      
-        ITEM(11)  ='f Generation p.f.        '
-        ITEM(12)  ='g Import power p.f.      '
+        ITEM(10)  ='e loading p.f.           '      
+        ITEM(11)  ='f generation p.f.        '
+        ITEM(12)  ='g import power p.f.      '
         ITEM(13)  =' ----------------------- '
         ITEM(14)  =' Miscellaneous ...       '
-        ITEM(15)  ='h Loading by phase       '
-        ITEM(16)  ='i Generation by phase    '
-        ITEM(17)  ='j Import by phase        '
+        ITEM(15)  ='h loading by phase       '
+        ITEM(16)  ='i generation by phase    '
+        ITEM(17)  ='j import by phase        '
         ITEM(18)  =' ----------------------- '
         WRITE(ITEM(19),'(A,I3,A)')
      &             ' Selected ...  (',IEGET,')'
@@ -559,61 +563,61 @@ C 3=components, 4=CHP, otherwise whole network.
 C Write out the the menu tail.     
       IF(MODE.EQ.'G')THEN
         HEADER='Graphical output '
-        ITEM(NBITM+1)   ='/ Clear all selections   '
-        ITEM(NBITM+2)   ='@ Set axis scale         '
-        ITEM(NBITM+3)   ='+ Add another profile    '
-        ITEM(NBITM+4)   ='^ Change to tabular/stats'
+        ITEM(NBITM+1)   ='/ clear all selections   '
+        ITEM(NBITM+2)   ='@ set axis scale         '
+        ITEM(NBITM+3)   ='+ add another profile    '
+        ITEM(NBITM+4)   ='^ change to tabular/stats'
         ITEM(NBITM+5)   ='# Hide/show output       '
-        ITEM(NBITM+6)   ='! Draw graph             '
+        ITEM(NBITM+6)   ='! draw graph             '
         ITEM(NBITM+7)   ='                         '
-        ITEM(NBITM+8)   ='? Help                   '
-        ITEM(NBITM+9)   ='- Exit                   ' 
+        ITEM(NBITM+8)   ='? help                   '
+        ITEM(NBITM+9)   ='- exit                   ' 
         NITEMS=NBITM+9
       ELSEIF(MODE.EQ.'T')THEN
         HEADER='Tabular output '
-        ITEM(NBITM+1)   ='/ Clear all selections   '
+        ITEM(NBITM+1)   ='/ clear all selections   '
         IF(IXOPEN.EQ.1)then
-          ITEM(NBITM+2) ='> Display to >> file     '
+          ITEM(NBITM+2) ='> display to >> file     '
         ELSEIF(IXOPEN.EQ.0)then
-          ITEM(NBITM+2) ='> Display to >> screen   '
+          ITEM(NBITM+2) ='> display to >> screen   '
         ENDIF
         IF(IHFLAG.EQ.0)THEN  
-          ITEM(NBITM+3)  ='* Time >> 10h30m11s     '
+          ITEM(NBITM+3)  ='* time >> 10h30m11s     '
         ELSEIF(IHFLAG.EQ.1)THEN
-          ITEM(NBITM+3)  ='* Time >> 0.4375        '
+          ITEM(NBITM+3)  ='* time >> 0.4375        '
         ENDIF
         IF(DELIM.EQ.'-'.OR.DELIM.EQ.'N')then
-          ITEM(NBITM+4) ='^ Delim >> normal        '
+          ITEM(NBITM+4) ='^ delim >> normal        '
         ELSEIF(DELIM.EQ.'T')then             
-          ITEM(NBITM+4) ='^ Delim >> tab           '
+          ITEM(NBITM+4) ='^ delim >> tab           '
         ELSEIF(DELIM.EQ.'C')then
-          ITEM(NBITM+4) ='^ Delim >> comma         '
+          ITEM(NBITM+4) ='^ delim >> comma         '
         ELSEIF(DELIM.EQ.'S')then
-          ITEM(NBITM+4) ='^ Delim >> space         '
+          ITEM(NBITM+4) ='^ delim >> space         '
         elseif(delim.eq.'X')then
           ITEM(NBITM+4) ='^ delim >> tagged        '
         ENDIF
-        ITEM(NBITM+5)   ='+ Change to graph/stats  '
+        ITEM(NBITM+5)   ='+ change to graph/stats  '
         ITEM(NBITM+6)   ='# Hide/show output       '
-        ITEM(NBITM+7)   ='! List output            '
+        ITEM(NBITM+7)   ='! list output            '
         ITEM(NBITM+8)   ='                         '
-        ITEM(NBITM+9)   ='? Help                   '
-        ITEM(NBITM+10)  ='- Exit                   ' 
+        ITEM(NBITM+9)   ='? help                   '
+        ITEM(NBITM+10)  ='- exit                   ' 
         NITEMS=NBITM+10
       ELSEIF(MODE.EQ.'S')THEN
         HEADER='Statistical output '
-        ITEM(NBITM+1)   ='/ Clear all selections   '
+        ITEM(NBITM+1)   ='/ clear all selections   '
         IF(IXOPEN.EQ.1)then
-          ITEM(NBITM+2) ='> Display to >> file     '
+          ITEM(NBITM+2) ='> display to >> file     '
         ELSEIF(IXOPEN.EQ.0)then
-          ITEM(NBITM+2) ='> Display to >> screen   '
+          ITEM(NBITM+2) ='> display to >> screen   '
         ENDIF
-        ITEM(NBITM+3)   ='+ Change to graph/tabular'
+        ITEM(NBITM+3)   ='+ change to graph/tabular'
         ITEM(NBITM+4)   ='# Hide/show output       '
-        ITEM(NBITM+5)   ='! List output            '
+        ITEM(NBITM+5)   ='! list output            '
         ITEM(NBITM+6)   ='                         '
-        ITEM(NBITM+7)   ='? Help                   '
-        ITEM(NBITM+8)   ='- Exit                   ' 
+        ITEM(NBITM+7)   ='? help                   '
+        ITEM(NBITM+8)   ='- exit                   ' 
         NITEMS=NBITM+8
       ENDIF
 
@@ -749,7 +753,7 @@ C Toggle time format and day separators.
             IF(IHFLAG.GT.1)IHFLAG=0
             IF(IHFLAG.EQ.0)THEN
               CALL EDISP(IUOUT,' ')
-              CALL EDISP(IUOUT,'standard display time = 10h30 set ')
+              CALL EDISP(IUOUT,'Standard display time = 10h30 set ')
             ELSEIF(IHFLAG.EQ.1)THEN
               CALL EDISP(IUOUT,' ')
               CALL EDISP(IUOUT,

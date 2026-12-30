@@ -86,7 +86,8 @@ C Declare  calling parameter types
       real, intent(out)     ::  data1,data2,data3
       character(144), intent(out)  :: inf, inf2
       character(16), intent(out)   :: zone,act
-      character(96), intent(out)   :: actf,ascif
+      character(96), intent(out)   :: actf
+      character(144), intent(out)  :: ascif
       character(12), intent(out)   :: aut,aim
       character(4), intent(out)    :: browse
       character(30), intent(out)    :: sps
@@ -107,6 +108,9 @@ C Variable declaration
 C Function definitions      
       integer :: lnblnk
       integer :: iargc
+
+C Local crash reports (C, lib/esru_util.c): install the handler once.
+      call esp_crash_init()
 
 C Variable initialisation
       argument = ' '
@@ -677,7 +681,8 @@ C Declare  calling parameter types
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -703,7 +708,8 @@ C Declare  calling parameter types
       integer :: module, iverb, ikey
       real ::  data1,data2,data3
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -735,7 +741,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aim
       character(4) :: browse
       character(30) :: sps
@@ -758,7 +764,7 @@ C Declare  calling parameter types
       character(144), intent(inout)  :: inf
       character(16), intent(inout) :: act
       character(12), intent(inout) :: aut
-      character(96), intent(inout) :: ascif
+      character(144), intent(inout) :: ascif
 
 C Local variables for GetCommandLineArguments.
       integer :: module, iverb, ikey
@@ -796,7 +802,8 @@ C Declare  calling parameter types.
 C Local variables for GetCommandLineArguments.
       integer :: module
       character(144) :: inf2
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aim, aut
       character(4) :: browse
       character(30) :: sps
@@ -825,7 +832,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -852,7 +860,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -881,7 +890,8 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: actf,ascif
+      character(96) :: actf
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -913,7 +923,7 @@ C Local variables for GetCommandLineArguments.
       integer :: module, iverb, ikey
       real ::  data1,data2,data3
       character(144) :: inf2
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aut
       character(30) :: sps
 
@@ -944,7 +954,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone,act
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aim
 
       module = CONST_PARSIM
@@ -973,7 +983,7 @@ C Local variables for GetCommandLineArguments.
       real ::  data1,data2,data3
       character(144) :: inf2
       character(16) :: zone
-      character(96) :: ascif
+      character(144) :: ascif
       character(12) :: aut,aim
       character(4) :: browse
       character(30) :: sps
@@ -1030,7 +1040,7 @@ C If islash = 0 then no root.
 
 C If islash > 0 then root and file name
         is=islash+1
-        write(appn,'(a)') string(is:lnblnk(string))
+        appn=string(is:lnblnk(string))   ! truncates long names
       endif
 
       RETURN
@@ -1106,7 +1116,8 @@ C Where validation tests are kept.
       character replbl*20,repexe*20
       character gprlbl*20,gprcmd*48
       character gxwdlbl*20,gxwdcmd*60
-      character tprlbl*20,tprcmd*48
+      character tprlbl*20,tprcmd*144
+      character tprtmp*96  ! for reading *tprn (line is 124 char)
       character tedlbl*20,teditor*20
       character tprevlbl*20,tpreview*48
       character figlbl*20,figexe*48
@@ -1208,10 +1219,10 @@ C Read '*ESPRC' tag.
       if(OUTSTR(1:6).ne.'*ESPRC')then
         if(localdot)then
           write(outs248,'(2a)')LFDEF(:lnblnk(LFDEF)),
-     &      ' not an .esprc file!'
+     &      ' not an .esprc file.'
         else
           write(outs248,'(2a)')altdot(:lnblnk(altdot)),
-     &      ' not a .esprc file!'
+     &      ' not a .esprc file.'
         endif
         if(itrc.ge.1)then
           call edisp(iuout,OUTSTR)
@@ -1251,9 +1262,11 @@ C Screen capture commands - dump whole screem via capexall in wwlib.c
 
 C Caputre text buffer to a file, capextf is in wwlib.c
         CALL EGETP(OUTSTR,K,tprlbl,'W','text print lbl',IER)
-        CALL EGETP(OUTSTR,K,tprcmd,'W','text print file',IER)
-        write(outs,'(a,a,2x,a)')'Local text print: ',tprlbl,tprcmd
-        if(itrc.gt.1)call edisp(iuout,outs)
+        CALL EGETP(OUTSTR,K,tprtmp,'W','text print file',IER)
+        tprcmd=tprtmp
+        write(outs248,'(4a)')'Local text print: ',tprlbl,'  ',
+     &    tprcmd(1:lnblnk(tprcmd))
+        if(itrc.gt.1)call edisp248(iuout,outs248,100)
         call capextf(tprcmd)
       elseif(WORD(1:4).eq.'*cad')then
         CALL EGETP(OUTSTR,K,cadlbl,'W','cad lbl',IER)

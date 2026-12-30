@@ -222,7 +222,7 @@ C Display the materials of the classification in a menu.
     3   PDBM(1)= '  Units:  Conductivity W/(m deg.C), Density kg/m**3'
         PDBM(2)= '          Specific Heat J/(kg deg.C) '
         WRITE(PDBM(3),33)matcatname(IC)(1:lnblnk(matcatname(IC))),IC
-   33   FORMAT    ('a Classification: ',A,' (',I2,')')
+   33   FORMAT    ('a classification: ',A,' (',I2,')')
         WRITE(PDBM(4),'(A,I3)')'  Number of materials:',matcatitems(IC)
         PDBM(5)=   '  ___________________________________'
 
@@ -306,7 +306,7 @@ C Make up help text for the various dialogs.
 
         IF(INO.EQ.NITMS.OR.INO.EQ.0)THEN
           IF(MODDB.and.ACTION.eq.'M')THEN
-            CALL EASKOK('Changes made!','Update database?',OK,nbhelp)
+            CALL EASKOK('Changes made.','Update database?',OK,nbhelp)
             IF(.NOT.OK)GOTO 4
             chgdb=.true.
             CALL ERPFREE(IFMUL,ISTAT)  ! in case other unit is still open
@@ -556,7 +556,7 @@ C and then resetn MODDB and chgdb if mod is true.
                 endif
               endif
             ELSE
-              CALL USRMSG(' ','Exceeds classification limit!','W')
+              CALL USRMSG(' ','Exceeds classification limit.','W')
               GOTO 3
             ENDIF
           ELSEIF(IW.EQ.3)THEN
@@ -698,7 +698,7 @@ C Two zones cannot have the same number.
             J1=NZNOG(I)
             J2=NZNOG(J)
             IF(J1.EQ.J2)then
-              call edisp(iuout,'Two zones cannot have the same number!')
+              call edisp(iuout,'Two zones cannot have the same number.')
               goto 7
             endif
  30       continue
@@ -872,7 +872,7 @@ C If a long list include page facility text.
         VERT(M+1)='  _____________________________   '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page ---- Part: ',I2,' of ',I2,' -----')
+   15   FORMAT   ('0 page ---- Part: ',I2,' of ',I2,' -----')
       ENDIF
       VERT(M+2)  ='* browse construction details     '
       VERT(M+3)  ='? help                            '
@@ -892,7 +892,7 @@ C Now display the menu.
 C IF EXIT
       ELSEIF(IVERT.EQ.MVERT)THEN
         if (SelSurf(Icomp) .eqv. .FALSE.) then
-          CALL EDISP(iuout,'No selected surface(s) !')
+          CALL EDISP(iuout,'No selected surface(s).')
         endif
         return
       ELSEIF(IVERT.EQ.(MVERT-1))THEN
@@ -995,7 +995,7 @@ C Read database if not already done.
         IF(IER.NE.0)THEN
           CALL USRMSG(
      &    ' Error in reading construction.',
-     &    ' Unable to create zone construction file!','W')
+     &    ' Unable to create zone construction file.','W')
           RETURN
         ELSE
           MLDBOK=.TRUE.
@@ -1057,7 +1057,7 @@ C Two composites cannot have the same number.
           J2=LstComp(J)
           IF(J1.EQ.J2)then
             call edisp(iuout,
-     &        ' Two composites cannot have the same number!')
+     &        ' Two composites cannot have the same number.')
             goto 7
           endif
  30     continue
@@ -2886,7 +2886,7 @@ C Display stage title
         ENDIF
         if ((ICalType.eq.1).AND.(NbZones.gt.1)) then
           CALL edisp(Ichanel,
-     &       ' Total for zone does not include contiguous surfaces !')
+     &       ' Total for zone does not include contiguous surfaces.')
         endif
 C Display the column labels for stage and zone level
         IF (itrc .EQ. 1) THEN

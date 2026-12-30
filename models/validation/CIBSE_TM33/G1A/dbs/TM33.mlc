@@ -1,0 +1,205 @@
+# composite construction db defined in ../dbs/TM33.mlc
+# based on materials db ../dbs/TM33.pdb
+   24     # no of composites 
+# layers  description   optics name   symmetry tag
+    4    Type_n.1      OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   21    0.1150  Brick
+   22    0.0600  Insulation 1
+   23    0.1750  Masonry
+   24    0.0150  Plaster 1
+# layers  description   optics name   symmetry tag
+    3    Type_n.2      OPAQ  OPAQUE        SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   25    0.0120  Plaster 2
+   22    0.1000  Insulation 1
+   25    0.0120  Plaster 2
+# layers  description   optics name   symmetry tag
+    5    Type_n.3      OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   26    0.0040  Covering
+   27    0.0600  Cement screed
+   30    0.0400  Insulation 2
+   31    0.0900  Concrete
+   31    0.0900  Concrete
+# layers  description   optics name   symmetry tag
+    7    Type_n.4      OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   26    0.0040  Covering
+   27    0.0600  Cement screed
+   30    0.0400  Insulation 2
+   31    0.0900  Concrete
+   31    0.0900  Concrete
+   30    0.1000  Insulation 2
+   28    0.0200  Acoustic tile
+# layers  description   optics name   symmetry tag
+    4    Type_n.5      OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   29    0.0040  Tiles (0e)
+   30    0.0800  Insulation 2
+   31    0.1000  Concrete
+   31    0.1000  Concrete
+# layers  description   optics name   symmetry tag
+    5    dbl_glz_shd   TRAN  DG_CIBSE_5l   NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   32    0.0020  2mm shade
+    0    0.0060  air  0.080 0.080 0.080
+   33    0.0060  6mm glass
+    0    0.0060  air  0.173 0.173 0.173
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    dbl_glz_A     TRAN  2DG_CIBSE-cl  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   36    0.0060  6mm glass (zero ext ir)
+    0    0.0120  air  0.340 0.340 0.340
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    3    dbl_glz_B     TRAN  DG_CIBSE-hp-  NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   36    0.0060  6mm glass (zero ext ir)
+    0    0.0120  air  0.450 0.450 0.450
+   33    0.0060  6mm glass
+# layers  description   optics name   symmetry tag
+    8    External      OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   34    0.0550  Brick (zero ext ir)
+   34    0.0600  Brick (zero ext ir)
+   22    0.0600  Insulation 1
+   23    0.0300  Masonry
+   23    0.0600  Masonry
+   23    0.0600  Masonry
+   23    0.0250  Masonry
+   24    0.0150  Plaster 1
+# layers  description   optics name   symmetry tag
+    3    Internal_1    OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   22    0.0300  Insulation 1
+   22    0.0200  Insulation 1
+   25    0.0120  Plaster 2
+# layers  description   optics name   symmetry tag
+    4    Internal_2    OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   23    0.0325  Masonry
+   23    0.0300  Masonry
+   23    0.0250  Masonry
+   25    0.0120  Plaster 2
+# layers  description   optics name   symmetry tag
+    5    Internal_1al  OPAQ  OPAQUE        SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   25    0.0120  Plaster 2
+   22    0.0200  Insulation 1
+   22    0.0600  Insulation 1
+   22    0.0200  Insulation 1
+   25    0.0120  Plaster 2
+# layers  description   optics name   symmetry tag
+    7    Internal_2al  OPAQ  OPAQUE        SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   25    0.0120  Plaster 2
+   23    0.0250  Masonry
+   23    0.0300  Masonry
+   23    0.0650  Masonry
+   23    0.0300  Masonry
+   23    0.0250  Masonry
+   25    0.0120  Plaster 2
+# layers  description   optics name   symmetry tag
+    8    int_floor     OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   28    0.0200  Acoustic tile
+   30    0.1000  Insulation 2
+   31    0.0600  Concrete
+   31    0.0600  Concrete
+   31    0.0600  Concrete
+   30    0.0400  Insulation 2
+   27    0.0600  Cement screed
+   26    0.0040  Covering
+# layers  description   optics name   symmetry tag
+    7    floor_1       OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   30    0.5000  Insulation 2
+   30    0.5000  Insulation 2
+   31    0.0500  Concrete
+   31    0.0500  Concrete
+   31    0.0500  Concrete
+   31    0.0400  Concrete
+   31    0.0100  Concrete
+# layers  description   optics name   symmetry tag
+    6    floor_2       OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   30    0.2500  Insulation 2
+   30    0.2500  Insulation 2
+   30    0.2500  Insulation 2
+   30    0.2300  Insulation 2
+   30    0.0200  Insulation 2
+   37    0.0250  Timber
+# layers  description   optics name   symmetry tag
+    8    ceiling       OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   26    0.0040  Covering
+   27    0.0600  Cement screed
+   30    0.0400  Insulation 2
+   31    0.0600  Concrete
+   31    0.0600  Concrete
+   31    0.0600  Concrete
+   30    0.1000  Insulation 2
+   28    0.0200  Acoustic tile
+# layers  description   optics name   symmetry tag
+    6    roof          OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   29    0.0040  Tiles (0e)
+   30    0.0800  Insulation 2
+   38    0.0500  Concrete roof
+   38    0.0500  Concrete roof
+   38    0.0500  Concrete roof
+   38    0.0500  Concrete roof
+# layers  description   optics name   symmetry tag
+    6    roof_2        OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   29    0.0040  Tiles (0e)
+   30    0.0800  Insulation 2
+   38    0.1000  Concrete roof
+   38    0.1000  Concrete roof
+    0    0.2000  air  0.180 0.180 0.180
+   28    0.0200  Acoustic tile
+# layers  description   optics name   symmetry tag
+    8    test_G1A_1st  OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+    1    0.0100  cast_concrete_CIBSE_GuideA
+    2    0.0100  Outer_brick_CIBSE_GuideA
+    3    0.0100  Medium_weight_concrete_BS_EN1745
+    4    0.0100  Medium_no2_weight_concrete_BS_EN1745
+    5    0.0100  Mineral_fibre_CIBSE_GuideA
+    6    0.0100  Expanded_polysterene_CIBSE_GuideA
+    7    0.0100  Plywood_sheathing_CIBSE_GuideA
+    8    0.0100  Timber_board_BS_EN1745
+# layers  description   optics name   symmetry tag
+    8    test_G1A_2nd  OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+    9    0.0100  Timber_no2_board_BS_EN1745
+   10    0.0100  Asbestos_cement_iSBEM
+   11    0.0100  Brick_inner_leaf_iSBEM
+   12    0.0100  Carpet_iSBEM
+   13    0.0500  EPS_insul_50mm_iSBEM
+   14    0.0100  Sandstone_iSBEM
+   21    0.0100  Brick
+   22    0.0100  Insulation 1
+# layers  description   optics name   symmetry tag
+    8    test_G1A_3rd  OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   23    0.0100  Masonry
+   24    0.0100  Plaster 1
+   25    0.0100  Plaster 2
+   26    0.0100  Covering
+   27    0.0100  Cement screed
+   28    0.0100  Acoustic tile
+   29    0.0100  Tiles (0e)
+   30    0.0100  Insulation 2
+# layers  description   optics name   symmetry tag
+    3    test_G1A_4th  OPAQ  OPAQUE        NONSYMMETRIC  
+# mat ref thickness (m) mat descr & air gap R
+   31    0.0100  Concrete
+   37    0.0100  Timber
+   34    0.0100  Brick (zero ext ir)
+# layers  description   optics name   symmetry tag
+    1    test_G1A_5th  OPAQ  OPAQUE        SYMMETRIC     
+# mat ref thickness (m) mat descr & air gap R
+   33    0.0180  6mm glass

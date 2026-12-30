@@ -815,7 +815,7 @@ C        ENDIF
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok) WRITE(IUOUT,55,iostat=ios,err=1)LASTS(1:last)
             if(last.lt.144)then
@@ -825,7 +825,7 @@ C wishes to use prior/existing string.
             endif
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -900,7 +900,7 @@ C wishes to use prior/existing file name.
             write(FILEN,'(a)',iostat=ios,err=3) LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG('Current file name is blank!',
+            CALL USRMSG('Current file name is blank.',
      &                  'Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -977,6 +977,8 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
 
       COMMON/SPAD/MMOD,LIMIT,LIMTTY
       COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      common/curfile/currentfile   ! file being read (see espriou.h)
+      character currentfile*144
 
       CHARACTER*(*) PROMP1,PROMP2,ERMSG,STRVAL,DSTR
       CHARACTER WORD*96,A*1,LASTS*96,OUTSTR*124,outs*124
@@ -984,6 +986,8 @@ C        CALL USRMSG(' ',' selected string is:'//XNAME,'-')
       LOGICAL OK,unixok
       integer last    ! last blank (or one) in the string.
 
+C A reply is being asked for: parse errors are not from a file.
+      currentfile=' '
    20 WORD=' '
       last=max(1,lnblnk(STRVAL))
       LASTS=STRVAL(1:last)
@@ -1065,7 +1069,7 @@ C wishes to use prior/existing string.
             call usrmsg('  ','  ','-')
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1129,7 +1133,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1281,7 +1285,7 @@ C wishes to use prior/existing string.
             call usrmsg(' ',' ','-')
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1505,7 +1509,7 @@ C wishes to use prior/existing string.
             call usrmsg(' ',' ','-')
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1763,7 +1767,7 @@ C A cancel answer detected, set ier to -3 and return.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               call isunix(unixok)
               if(unixok) WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
@@ -1782,14 +1786,14 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok) WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CMDACT=.FALSE.
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1803,7 +1807,14 @@ C Must have input a character string.
 
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
+        IF(CMD.NE.' ')CALL EDISP(IUOUT,   ! button as a typed word
+     &    ' (or type `'//CMD(1:LNBLNK(CMD))//'`)')
         READ(IUIN,'(A72)',END=666)WORD
+        IF(CMD.NE.' '.AND.WORD.EQ.CMD)THEN
+          STRVAL=LASTS(1:last)
+          CMDACT=.TRUE.
+          RETURN
+        ENDIF
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -1837,7 +1848,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok)then
               WRITE(IUOUT,55)LASTS(1:last)
@@ -1846,7 +1857,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -1961,14 +1972,14 @@ C leading blanks from string returned.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok) WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             CNCLACT=.FALSE.
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2016,7 +2027,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok)then
               WRITE(IUOUT,55)LASTS(1:last)
@@ -2025,7 +2036,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2148,7 +2159,7 @@ C A cancel answer detected, set ier to -3 and return.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               call isunix(unixok)
               if(unixok) WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
@@ -2166,7 +2177,7 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-            IF(LASTS(1:2).NE.'  ')THEN
+            IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
               call isunix(unixok)
               if(unixok) WRITE(IUOUT,55)LASTS(1:last)
               STRVAL=LASTS(1:last)
@@ -2184,14 +2195,14 @@ C Must have input a character string.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok) WRITE(IUOUT,55)LASTS(1:last)
             STRVAL=LASTS(1:last)
             ICACT=0
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2205,7 +2216,19 @@ C Must have input a character string.
 
 C Text mode.
         CALL USRMSG(PROMP1,PROMP2,'?')
+        IF(CMD.NE.' ')CALL EDISP(IUOUT,   ! buttons as typed words
+     &    ' (or type `'//CMD(1:LNBLNK(CMD))//'` or `'//
+     &    CMD2(1:LNBLNK(CMD2))//'`)')
         READ(IUIN,'(A72)',END=666)WORD
+        IF(CMD.NE.' '.AND.WORD.EQ.CMD)THEN
+          STRVAL=LASTS(1:last)
+          ICACT=1
+          RETURN
+        ELSEIF(CMD2.NE.' '.AND.WORD.EQ.CMD2)THEN
+          STRVAL=LASTS(1:last)
+          ICACT=2
+          RETURN
+        ENDIF
         A=WORD(1:1)
         IF(lnblnk(WORD).EQ.1)THEN
           IF(A.EQ.'D'.OR.A.EQ.'d')THEN
@@ -2239,7 +2262,7 @@ C requested.
 
 C A blank, carriage return or line feed encountered, assume user
 C wishes to use prior/existing string.
-          IF(LASTS(1:2).NE.'  ')THEN
+          IF(LASTS.NE.' ')THEN  ! numbers may start with blanks
             call isunix(unixok)
             if(unixok)then
               WRITE(IUOUT,55)LASTS(1:last)
@@ -2248,7 +2271,7 @@ C wishes to use prior/existing string.
             STRVAL=LASTS(1:last)
             RETURN
           ELSE
-            CALL USRMSG(' The current string is blank!',
+            CALL USRMSG(' The current string is blank.',
      &                  ' Please re-enter.','W')
             GOTO 20
           ENDIF
@@ -2393,11 +2416,11 @@ C many items can be selected.
 
 C Include 'ALL' as the final item.
         IF(ISTRW.LE.8)THEN
-          LISTA(M+1) ='* All  '
+          LISTA(M+1) ='* all  '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.18)THEN
-          LISTA(M+1) ='* All items  '
+          LISTA(M+1) ='* all items  '
         ELSEIF(ISTRW.GT.18)THEN
-          LISTA(M+1) ='* All items in list    '
+          LISTA(M+1) ='* all items in list    '
         ENDIF
         ALL=.TRUE.
       ELSEIF(IALLOW.EQ.1)THEN
@@ -2427,16 +2450,16 @@ C If a long list include page facility text.
         LISTA(M+2)='  _____________________________________________ '
       ELSE
         IF(ISTRW.LE.8)THEN
-          LISTA(M+2)='0 Page '
+          LISTA(M+2)='0 page '
         ELSEIF(ISTRW.GT.8.AND.ISTRW.LE.16)THEN
           WRITE(LISTA(M+2),114)IPM,MPM
-  114     FORMAT   ('0 Page: ',I2,':',I2)
+  114     FORMAT   ('0 page: ',I2,':',I2)
         ELSEIF(ISTRW.GT.16.AND.ISTRW.LE.28)THEN
           WRITE(LISTA(M+2),115)IPM,MPM
-  115     FORMAT   ('0 Page part: ',I2,' of ',I2)
+  115     FORMAT   ('0 page part: ',I2,' of ',I2)
         ELSEIF(ISTRW.GT.28)THEN
           WRITE(LISTA(M+2),116)IPM,MPM
-  116     FORMAT   ('0 Page --- part: ',I2,' of ',I2,' ---')
+  116     FORMAT   ('0 page --- part: ',I2,' of ',I2,' ---')
         ENDIF
       ENDIF
       if(MMOD.EQ.8)then
@@ -2445,7 +2468,11 @@ C If a long list include page facility text.
         LISTA(M+3)='< index select                                  '
       endif
       LISTA(M+4)  ='? help                                          '
-      LISTA(M+5)  ='- exit menu'
+      if(INPICK.GT.0)then
+        LISTA(M+5)='- proceed'    ! something is selected
+      else
+        LISTA(M+5)='- exit menu'
+      endif
 
 C Now display the menu (depending on the width of the strings).
       IF(MMOD.EQ.8)THEN
@@ -2830,7 +2857,7 @@ C Querry yes or no.
         ELSEIF(DEFLT.and.(ANS(1:1).EQ.'D'.OR.ANS(1:1).EQ.'d'))THEN
           OK=DOK
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -2966,7 +2993,7 @@ C Querry yes or no.
         ELSEIF(ANS(1:1).EQ.'N'.OR.ANS(1:1).EQ.'n')THEN
           OK=.FALSE.
         ELSE
-          CALL USRMSG(' ','You must make a selection!','-')
+          CALL USRMSG(' ','You must make a selection.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3164,11 +3191,11 @@ C of help supplied and then provide the prompt again.
            CALL PHELPD('multi-choice dialog',newnbhelp,'-',0,0,IER)
            GOTO 21
         elseif(ANS(1:2).eq.'  ')then
-          call usrmsg('The current answer is blank!',
+          call usrmsg('The current answer is blank.',
      &                'Please re-enter.','W')
           goto 21
         ELSE
-          CALL USRMSG(' ','You must make a choice!','-')
+          CALL USRMSG(' ','You must make a choice.','-')
           GOTO 21
         ENDIF
       ELSEIF(MMOD.EQ.8)THEN
@@ -3470,6 +3497,28 @@ C Open the dialogue box and begin message.
       END
 
 
+C ******************** EMENUT ********************
+C EMENU with the fixed width font, for a menu with columns. The current
+C menu font is restored once a choice is made.
+
+      SUBROUTINE EMENUT(NAME,ITEMS,NITMS,INO)
+      COMMON/GFONT/IFS,ITFS,IMFS
+      COMMON/SPAD/MMOD,LIMIT,LIMTTY
+      CHARACTER*(*) NAME,ITEMS(NITMS)
+
+      last=IMFS
+      if(MMOD.eq.8.and.IMFS.ge.4.and.IMFS.le.7)then
+        IMFS=IMFS-4
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      CALL EMENU(NAME,ITEMS,NITMS,INO)
+      if(IMFS.ne.last)then
+        IMFS=last
+        call userfonts(IFS,ITFS,IMFS)
+      endif
+      return
+      end
+
 C++++++++++ EMENU +++++++++++++++++++++++++++++++++++++++++++++
 C EMENU: Control menu display on various terminals.  Name is a character
 C string to form the heading of menu, ITEMS is an array of character
@@ -3516,7 +3565,7 @@ C to define std upper right position, IRPX,IRPY not used.
         CALL EWMENU(NAME,ITEMS,NITMS,impx,impy,irpx,irpy,INO)
         return
       else
-        IF(INO.GE.-1)GO TO 20
+  10    CONTINUE   ! text mode: always list the options
 
 C Print out the menu. If text is > 36 char or there are few items
 C then restrict to a single column. If less than 36 characters
@@ -3573,17 +3622,24 @@ C TEST REPLY IS IN MENU
           INO=JNO
           IF(ICUR-32.EQ.IFIRST(ITEMS(JNO)))RETURN
         ENDDO
+
+C Key not in the menu: a blank returns the last item as before, any
+C other key is reported and the menu is shown again.
+        IF(JJ.EQ.' ')RETURN
+        call edisp(IUOUT,'Key '//JJ//' is not in this menu.')
+        INO=-3
+        GOTO 10
       ENDIF
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing prompt.')
+        call edisp(IUOUT,'EMENU: permission error composing prompt.')
       else
-        call edisp(IUOUT,'emenu: error composing prompt.')
+        call edisp(IUOUT,'EMENU: error composing prompt.')
       endif
       return
    2  if(IOS.eq.2)then
-        call edisp(IUOUT,'emenu: permission error composing item.')
+        call edisp(IUOUT,'EMENU: permission error composing item.')
       else
-        call edisp(IUOUT,'emenu: error composing item.')
+        call edisp(IUOUT,'EMENU: error composing item.')
       endif
       return
       
@@ -3735,7 +3791,7 @@ C Single line prompt.
           WRITE(outs,'(A)',iostat=ios,err=1)MSG1(1:LN1)
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -3809,9 +3865,9 @@ C Place in text window since about to exit from program.
       ENDIF
 
    1  if(IOS.eq.2)then
-        call edisp(IUOUT,'USRMSG: permission error composing prompt!')
+        call edisp(IUOUT,'USRMSG: permission error composing prompt.')
       else
-        call edisp(IUOUT,'USRMSG: error composing prompt!')
+        call edisp(IUOUT,'USRMSG: error composing prompt.')
       endif
       return
       END
@@ -3888,7 +3944,7 @@ C Single line prompt.
           endif
           call edisp(iuout,outs)
         ELSE
-          call edisp(iuout,' Incorrect syntax in USRMSG!')
+          call edisp(iuout,' Incorrect syntax in USRMSG.')
         ENDIF
 
         IF(MSG2(1:LN2).NE.' ')THEN
@@ -4050,24 +4106,24 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! If DOS, return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
    2  call isunix(unixok)
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
-        write(6,*) 'edisp: permission error writing text: ',WWMSG
+        write(6,*) 'EDISP: permission error writing text: ',WWMSG
       else
-        write(6,*) 'edisp: error writing text: ',WWMSG
+        write(6,*) 'EDISP: error writing text: ',WWMSG
       endif
       return
       END
@@ -4149,24 +4205,24 @@ c.......write console output (ITRU=6) to file
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: permission error writing blank/null!'
+          write(6,*) 'EDISPXTR: permission error writing blank/null.'
         else
-          write(6,*) 'edispxtr: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edispxtr: error writing blank/null!'
+          write(6,*) 'EDISPXTR: error writing blank/null.'
         else
-          write(6,*) 'edispxtr: error writing text ',MSG,'!'
+          write(6,*) 'EDISPXTR: error writing text ',MSG,'!'
         endif
       endif
       return
    2  call isunix(unixok)
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
-        write(6,*) 'edisp: permission error writing text: ',WWMSG
+        write(6,*) 'EDISP: permission error writing text: ',WWMSG
       else
-        write(6,*) 'edisp: error writing text: ',WWMSG
+        write(6,*) 'EDISP: error writing text: ',WWMSG
       endif
       return
       END
@@ -4250,24 +4306,24 @@ C Write console output (ITRU=6) to file.
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
         if(lnm.le.1)then
-          write(6,*) 'edisp: permission error writing blank/null!'
+          write(6,*) 'EDISP: permission error writing blank/null.'
         else
-          write(6,*) 'edisp: permission error writing text ',MSG,'!'
+          write(6,*) 'EDISP: permission error writing text ',MSG,'!'
         endif
       else
         if(lnm.le.1)then
-          write(6,*) 'edisp: error writing blank/null!'
+          write(6,*) 'EDISP: error writing blank/null.'
         else
-          write(6,*) 'edisp: error writing text ',MSG,'!'
+          write(6,*) 'EDISP: error writing text ',MSG,'!'
         endif
       endif
       return
    2  call isunix(unixok)
       if(.NOT.unixok) return  ! if DOS return because of lack of I/O channel
       if(IOS.eq.2)then
-        write(6,*) 'edisp: permission error writing text: ',WWMSG
+        write(6,*) 'EDISP: permission error writing text: ',WWMSG
       else
-        write(6,*) 'edisp: error writing text: ',WWMSG
+        write(6,*) 'EDISP: error writing text: ',WWMSG
       endif
       return
       END
@@ -5018,7 +5074,7 @@ C If a long list include page facility text and info on portion seen.
 C If groups defined.
       if(nzgroup.gt.0)then
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif
@@ -5029,10 +5085,14 @@ C If groups defined.
         endif
         VERT(M+4)  ='! via group-of-zones  '
         VERT(M+5)  ='? help                '
-        VERT(M+6)  ='- exit menu'
+        if(INPIC.GT.0)then
+          VERT(M+6)='- proceed'    ! something is selected
+        else
+          VERT(M+6)='- exit menu'
+        endif
       else
         if(maxinpic.eq.NCOMP)then
-          VERT(M+2)='* All                 '
+          VERT(M+2)='* all                 '
         else
           VERT(M+2)='                      '
         endif
@@ -5042,7 +5102,11 @@ C If groups defined.
           VERT(M+3)='< index select        '
         endif
         VERT(M+4)  ='? help                '
-        VERT(M+5)  ='- exit menu'
+        if(INPIC.GT.0)then
+          VERT(M+5)='- proceed'    ! something is selected
+        else
+          VERT(M+5)='- exit menu'
+        endif
       endif
       write(prompt2,'(a)') ' select one or more...'
 

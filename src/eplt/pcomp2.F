@@ -6037,7 +6037,7 @@ C Set limits on calculated values of COP
         ELSE
           HeatOutput=COP*CompPower
           IF(HeatOutput.LT.0) THEN
-            write(*,*) "Error-5920: heat output < 0! ",HeatOutput, COP,
+            write(*,*) "Error-5920: heat output < 0 ",HeatOutput, COP,
      &CompPower
             STOP
           ENDIF
@@ -7355,11 +7355,11 @@ C     or user defined ground temperature profile from ugrdtp(12,mgrdp).
         if (GroundSourceModel.eq.2) then
           if (NGRDP.le.0) then
             write(*,*) "Error GSHP: Option 2 requires user defined",
-     &             " ground temperature profile! "
+     &             " ground temperature profile. "
             STOP
           elseif (GroundSourceCoeff.gt.NGRDP) then
             write(*,*) "Error GSHP: Ground temperature profile #",
-     &             GroundSourceCoeff," not available! "
+     &             GroundSourceCoeff," not available. "
             STOP
           endif
         endif
@@ -7402,12 +7402,12 @@ C       Calculate ground source temperature in desired depth GroundSourceCoeff
 cx        CALL GTCALC(GroundSourceCoeff,'-',IER)
 cx        Tgrnd=??
         write(*,*) "Error GSHP: Option 3 for ground temperature",
-     &               " not available to date! "
+     &               " not available to date. "
         STOP
       else
 C       Ground source temperature option invalid
         write(*,*) "Error GSHP: Option for ground temperature",
-     &               " invalid! "
+     &               " invalid. "
         STOP
       endif
 
@@ -7542,13 +7542,13 @@ C===
         GroundHeatInput=-HeatOutput+CompPower*CompressPf
 
         IF(HeatOutput.LT.0) THEN
-          write(*,*) "Error-7374: heat output < 0! ",
+          write(*,*) "Error-7374: heat output < 0 ",
      &                 HeatOutput, COP, CompPower
           STOP
         ENDIF
 
         IF(GroundHeatInput.GT.0) THEN
-          write(*,*) "Error-7380: ground heat input > 0! ",
+          write(*,*) "Error-7380: ground heat input > 0 ",
      &                 GroundHeatInput, HeatOutput, COP, CompPower
           STOP
         ENDIF
@@ -8203,13 +8203,13 @@ C===
         GroundHeatInput=-HeatOutput+CompPower*CompressPf
 
         IF(HeatOutput.LT.0) THEN
-          write(*,*) "Error-7979: heat output < 0! ",HeatOutput, COP,
+          write(*,*) "Error-7979: heat output < 0 ",HeatOutput, COP,
      &                                                     CompPower
           STOP
         ENDIF
 
         IF(GroundHeatInput.GT.0) THEN
-          write(*,*) "Error-7985: ground heat input > 0! ",
+          write(*,*) "Error-7985: ground heat input > 0 ",
      &                   GroundHeatInput,HeatOutput, COP, CompPower
           STOP
         ENDIF
@@ -8875,7 +8875,7 @@ C             Set compressor frequency value to CDATA.
           endif
 
         else
-          write(*,*)"Error icGSHP: CTLmode for DHW not in valid range!"
+          write(*,*)"Error icGSHP: CTLmode for DHW not in valid range."
           STOP
         endif
 
@@ -8939,7 +8939,7 @@ C             Set compressor frequency value to CDATA.
           endif
 
         else
-          write(*,*)"Error icGSHP: CTLmode for SH not in valid range!"
+          write(*,*)"Error icGSHP: CTLmode for SH not in valid range."
           STOP
         endif
 
@@ -8954,11 +8954,11 @@ C     or user defined ground temperature profile from ugrdtp(12,mgrdp).
         if (GroundSourceModel.eq.2) then
           if (NGRDP.le.0) then
             write(*,*) "Error icGSHP: Option 2 requires user defined",
-     &             " ground temperature profile! "
+     &             " ground temperature profile. "
             STOP
           elseif (GroundSourceCoeff.gt.NGRDP) then
             write(*,*) "Error icGSHP: Ground temperature profile #",
-     &             GroundSourceCoeff," not available! "
+     &             GroundSourceCoeff," not available. "
             STOP
           endif
         endif
@@ -9001,12 +9001,12 @@ C     Calculate ground source temperature in desired depth GroundSourceCoeff
 cx      CALL GTCALC(GroundSourceCoeff,'-',IER)
 cx      Tgrnd=??
         write(*,*) "Error icGSHP: Option 3 for ground temperature",
-     &               " not available to date! "
+     &               " not available to date. "
         STOP
       else
 C     Ground source temperature option invalid
         write(*,*) "Error icGSHP: Option for ground temperature",
-     &               " invalid! "
+     &               " invalid. "
         STOP
       endif
 
@@ -9238,13 +9238,13 @@ C Final heat output and ground heat extraction in (W)
         GroundHeatInput=-1000.*CP
 
         IF(HeatOutput.LT.0) THEN
-          write(*,*) "Error-8374: heat output < 0! ",
+          write(*,*) "Error-8374: heat output < 0 ",
      &                   HeatOutput, COP, CompPower
           STOP
         ENDIF
 
         IF(GroundHeatInput.GT.0) THEN
-          write(*,*) "Error-8380: ground heat input > 0! ",
+          write(*,*) "Error-8380: ground heat input > 0 ",
      &                 GroundHeatInput, HeatOutput, COP, CompPower
           STOP
         ENDIF
@@ -10713,11 +10713,11 @@ C     or user defined ground temperature profile from ugrdtp(12,mgrdp).
           if (GroundSourceModel.eq.2) then
             if (NGRDP.le.0) then
               write(*,*) "Error DHWdraw: Option 2 requires user",
-     &               " defined ground temperature profile! "
+     &               " defined ground temperature profile. "
               STOP
             elseif (GroundSourceCoeff.gt.NGRDP) then
               write(*,*) "Error DWHdraw: Ground temperature profile #",
-     &               GroundSourceCoeff," not available! "
+     &               GroundSourceCoeff," not available. "
               STOP
             endif
           endif
@@ -10758,12 +10758,12 @@ C        Calculate ground source temperature in desired depth GroundSourceCoeff
 cx         CALL GTCALC(GroundSourceCoeff,'-',IER)
 cx         Tgrnd=??
           write(*,*) "Error DHWdraw: Option 3 for ground temperature",
-     &                  " not available to date! "
+     &                  " not available to date. "
           STOP
         else
 C        Ground source temperature option invalid
           write(*,*) "Error DHWdraw: Option for ground temperature",
-     &                  " invalid! "
+     &                  " invalid. "
           STOP
         endif
 
@@ -10794,7 +10794,7 @@ C to be calculated if timestep > 1 min.
             WRITE(IUOUT,*)' WARNING:CMP79C [DHW] requires the plant'
             WRITE(IUOUT,*)' time step (s) to be an integer multiple or'
             WRITE(IUOUT,*)' divisor of 60. Adjust the plant time   '
-            WRITE(IUOUT,*)' step accordingly to avoid errors!'
+            WRITE(IUOUT,*)' step accordingly to avoid errors.'
           endif
         ELSE
           DHWSubmin=.false.
@@ -10805,7 +10805,7 @@ C to be calculated if timestep > 1 min.
             WRITE(IUOUT,*)' WARNING:CMP79C [DHW] requires the plant'
             WRITE(IUOUT,*)' time step (s) to be an integer multiple or'
             WRITE(IUOUT,*)' divisor of 60. Adjust the plant time      '
-            WRITE(IUOUT,*)' step accordingly to avoid errors!'
+            WRITE(IUOUT,*)' step accordingly to avoid errors.'
           endif
         ENDIF
 
@@ -11726,7 +11726,7 @@ C------------------------------------------------------------------------
           if (den.eq.0.) then ! pause 'failure in polint'
 C           This error can occur only if two input xa's are (to within
 C           roundoff) identical.
-            WRITE(IUOUT,'(a,f10.4,a)')' *** Failure in polint!'
+            WRITE(IUOUT,'(a,f10.4,a)')' *** Failure in polint.'
           endif
           den=w/den
           d(i)=hp*den ! Here the c's and d's are updated.

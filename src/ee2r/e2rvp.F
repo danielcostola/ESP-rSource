@@ -288,6 +288,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,' rvu view file?',' ',ISTRW,dtmp96,
      &    'view file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 334
+        ENDIF
 
         IF(L144(1:2).EQ.'  '.or.L144(1:4).eq.'UNKN')GOTO 142
         call st2file(L144,lltmp)
@@ -409,7 +413,7 @@ C This option only recommended for internal views.
           helptopic='ext_MRTview'
           call gethelptext(helpinsub,helptopic,nbhelp)
           write(outs,'(a)')
-     &      'This option not recommended for external views!'
+     &      'This option not recommended for external views.'
           call EASKOK(outs,'Continue?',ok,nbhelp)
           if (.not.ok) goto 10
         endif
@@ -1138,7 +1142,7 @@ C Exit.
         else
           helptopic='e2r_remind_to_save'
           call gethelptext(helpinsub,helptopic,nbhelp)
-          CALL EASKOK('View information not saved!',
+          CALL EASKOK('View information not saved.',
      &      'OK to exit?',OK,nbhelp)
           IF(OK)return
         endif

@@ -1072,8 +1072,8 @@ C Add the control data to the menu.
    15   FORMAT   ('0 page: ',I2,' of ',I2,' ----')
       ENDIF
       VERT(M+2)='  '
-      VERT(M+3)='? Help                   '
-      VERT(M+4)='- Exit                   '
+      VERT(M+3)='? help                   '
+      VERT(M+4)='- exit                   '
       IVERT=-4
 
 C Help text for menu.

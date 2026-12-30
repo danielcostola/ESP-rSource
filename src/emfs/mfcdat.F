@@ -123,6 +123,14 @@ C      123456789 123456789 123456789 123456789 123456789 1234567890
       LVALCM(25)=
      &'Multi configuration component                               '
       LTVALCM(25)='Multi configuration component '
+      IVALCM(26)=320
+      LVALCM(26)=
+     &'MVHR inlet-side (fan + unit losses) dP= a0+Sai(m/rho)^i     '
+      LTVALCM(26)='MVHR inlet-side               '
+      IVALCM(27)=330
+      LVALCM(27)=
+     &'MVHR outlet-side (fan + unit losses) dP= a0+Sai(m/rho)^i    '
+      LTVALCM(27)='MVHR outlet-side              '
 
       RETURN
       END

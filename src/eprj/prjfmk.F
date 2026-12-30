@@ -80,7 +80,7 @@ C updated when the user exits).
 
       CHARACTER tcname*248
       CHARACTER ITEM(14)*33,choices(26)*32,LTMP*72,GFILE*72
-      character sfile*72,snpfile*72,fs*1,outs*124,louts*248
+      character sfile*144,snpfile*72,fs*1,outs*124,louts*248
       character priorname*72
       integer lnprior,lnoprf
       character act*8,iwatt*8,afact*8,iflow*8,vflow*8
@@ -158,12 +158,12 @@ C Operations file not known, allow user to give name or browse.
         iglib = igraphiclib()  ! find out if X11 or GTK or text support only.
         if(iglib.eq.2)then
           ISTRW=72
-          CALL EASKSCMD(LTMP,' ','Zone operations file options:',
+          CALL EASKSCMD(LTMP,' ','Zone operations file name?',
      &      'browse',clkok,ISTRW,GFILE,'operations file',ISER,nbhelp)
           if(clkok)iclkok=1   ! notice browse button
           if(iser.eq.-3)iclkok=2  ! notice cancel button
         else
-          CALL EASKS2CMD(LTMP,' ','Zone operations file options:',
+          CALL EASKS2CMD(LTMP,' ','Zone operations file name?',
      &      'browse','cancel',iclkok,72,GFILE,
      &      'operations file',IER,nbhelp)
         endif
@@ -514,8 +514,9 @@ C flows are to preserve ach or volume of flow.
  38         isource=0
             izdef=0
             call askzone(isource,izdef,'Source Zone',
-     &        '-','Air flow import requires a zone.',33,ier)
-            if (IER.ne.0.or.isource.eq.ICOMP) then
+     &        'c','Air flow import requires a zone.',33,ier)
+            if(IER.ne.0.or.isource.eq.0)goto 19   ! cancelled
+            if (isource.eq.ICOMP) then
               write (OUTS,'(3a)')  'the current (',
      &          zname(ICOMP)(1:lnzname(ICOMP)),').'
               call USRMSG('The selected zone should be different from',
@@ -645,8 +646,9 @@ C Ask which zone, then confirm whether absolute W values are to be scaled.
  39         isource=0
             izdef=0
             call askzone(isource,izdef,'Source Zone',
-     &        '-','Casual gain import requires a zone.',33,ier)
-            if (IER.ne.0.or.isource.eq.ICOMP) then
+     &        'c','Casual gain import requires a zone.',33,ier)
+            if(IER.ne.0.or.isource.eq.0)goto 19   ! cancelled
+            if (isource.eq.ICOMP) then
               write (OUTS,'(3a)')  'the current (',
      &          zname(ICOMP)(1:lnzname(ICOMP)),').'
               call USRMSG('The selected zone should be different from',
@@ -873,8 +875,12 @@ C Edit or browse for operations file name.
           LTMP=LPROJ(ICOMP)
         endif
 
-    8   CALL EASKS(LTMP,' ','Zone operations file name?',
+    8   CALL EASKF(LTMP,' ','Zone operations file name?',
      &        72,GFILE,'operations file',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 20
+        ENDIF
         IF(LTMP(1:2).NE.'  ')THEN
           LPROJ(ICOMP)=LTMP
         ELSE
@@ -888,7 +894,7 @@ C and rewrite the system configuration file.
           IF(IER.LT.0)THEN
             helptopic='operations_save_error'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EASKOK('Problem saving data!',
+            CALL EASKOK('Problem saving data.',
      &                  'Retry?',OK,nbhelp)
             IF(OK)THEN
               GOTO 11
@@ -902,7 +908,7 @@ C and rewrite the system configuration file.
           CALL EMKCFG('s',IER)
         else
           call usrmsg('Cannot save problem while in browse',
-     &                'mode. You must first `own` the model!','W')
+     &                'mode. You must first `own` the model.','W')
           goto 20
         endif
         MODOPR=.false.
@@ -935,8 +941,10 @@ C << must be revised for multiple day types and periods. >>
       character ALTS*31
       character vctlstr*24,comment*76
       integer iwhich,iwhich2  ! for user choices
+      integer itctl0  ! control type on entry, kept if cancelled
 
       helpinsub='prjfmk'  ! set for subroutine
+      itctl0=ITCTL(ICOMP)
        
 C Flow control browse & editing.
       helptopic='zone_flow_menu_summary'
@@ -974,10 +982,13 @@ C Flow control browse & editing.
       ALTS(2)='ventilation only'
       ALTS(3)='infiltration & ventilation'
       IX=1
-   12 CALL EPICKS(IX,IVALS,' ','Air flow control scope:',
+      CALL EPICKS(IX,IVALS,' ','Air flow control scope:',
      &  31,3,ALTS,'air flow scope',IER,nbhelp)
 
-      IF(IX.EQ.0) goto 12
+      IF(IX.EQ.0)then   ! cancelled, keep the previous control type
+        ITCTL(ICOMP)=itctl0
+        return
+      endif
       ISCOPE=IVALS(1)
       IF(ISCOPE.EQ.1)THEN
         IMULTI=-10
@@ -1184,7 +1195,7 @@ C      integer lnblnk  ! function definition
       character vert(35)*33,KEY*1,title*33
       character vctlstr*24,comment*76
       character LTMP*72,louts*248
-      character afact*8,iflow*8,vflow*8,outs*124,sfile*72,snpfile*72
+      character afact*8,iflow*8,vflow*8,outs*124,sfile*144,snpfile*72
       logical XST,closezero,closeone,closetwo
       integer KSTR(MDTY),ix,iy
       integer IW  ! for radio button
@@ -1269,7 +1280,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1319,7 +1330,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -1355,9 +1366,10 @@ C flows are to preserve ac/h or volume of flow.
  38         isource=0
             izdef=0
             call askzone(isource,izdef,
-     &        'Source Zone','-','Ventilation import requires a zone.',
+     &        'Source Zone','c','Ventilation import requires a zone.',
      &        33,ier)
-            if (IER.ne.0.or.isource.eq.ICOMP) then
+            if(IER.ne.0.or.isource.eq.0)goto 5   ! cancelled
+            if (isource.eq.ICOMP) then
               write (OUTS,'(3a)')  'the current zone (',
      &          zname(ICOMP)(1:lnzname(ICOMP)),').'
               call USRMSG('The selected zone should be different from',
@@ -1549,7 +1561,7 @@ C of one signals m3/h and a value of 2 signals m3/s.
 
       character vert(35)*33,KEY*1,title*33
       character LTMP*72,louts*248
-      character afact*8,iflow*8,vflow*8,outs*124,sfile*72,snpfile*72
+      character afact*8,iflow*8,vflow*8,outs*124,sfile*144,snpfile*72
       character vctlstr*24,comment*76
       logical XST,closezero,closeone,closetwo
       integer KSTR(MDTY)
@@ -1644,7 +1656,7 @@ C If a long list include page facility text.
         VERT(M+1)=           '  -----------------------------'
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT             ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT             ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2) = '+ add/delete/copy/import flows '
       VERT(M+3) = '! list current information     '
@@ -1692,7 +1704,7 @@ C Add period
             IX=1
             CALL EPICKS(IX,KSTR,' ','choose daytype to add period in'
      &      ,12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
-            call edisp(iuout,'choose daytype to add period in')
+            call edisp(iuout,'Choose daytype to add period in')
             IDT=KSTR(1)
             idtyp=idt
             IF(NAC(IDT).EQ.MA)THEN
@@ -1732,9 +1744,10 @@ C flows are to preserve ac/h or volume of flow.
  38         isource=0
             izdef=0
             call askzone(isource,izdef,
-     &        'Source Zone','-','Ventilation import requires a zone.',
+     &        'Source Zone','c','Ventilation import requires a zone.',
      &        33,ier)
-            if (IER.ne.0.or.isource.eq.ICOMP) then
+            if(IER.ne.0.or.isource.eq.0)goto 5   ! cancelled
+            if (isource.eq.ICOMP) then
               write (OUTS,'(3a)')  'the current zone (',
      &          zname(ICOMP)(1:lnzname(ICOMP)),').'
               call USRMSG('The selected zone should be different from',
@@ -2283,7 +2296,7 @@ C Delete items in IVERT array. Sort IVERT first.
 
 C Copy periods.
         IX=1
-        CALL EDISP(IUOUT,'choose daytype to copy periods from')
+        CALL EDISP(IUOUT,'Choose daytype to copy periods from')
         CALL EPICKS(IX,KSTR,' ','choose daytype to copy periods from',
      &    12,nbdaytype,calentag,'Choose daytype',IER,nbhelp)
         IDTY=KSTR(1)
@@ -3276,7 +3289,7 @@ C How many of each gain type is there each zone/gaintype/daytype.
       integer ICGTS,IW  ! casual slot for radio buttons
       integer MVERT,IVERT ! max items and current menu item
 
-      CHARACTER vert(35)*36,outs*144,KEY*1,sfile*72,snpfile*72
+      CHARACTER vert(35)*36,outs*144,KEY*1,sfile*144,snpfile*72
       character typstr*14,caskeyt*16
       character title*28,louts*248
       character*12 ll1,ll2,ll3,ll4
@@ -3340,10 +3353,6 @@ C Plot casual gains and set to fixed width menu font.
       if (MMOD.eq.8)then
 C        write(6,'(a,3i2)') 'EDCAS IFS,ITFS,IMFS',IFS,ITFS,IMFS
         lastmenufont=IMFS
-        if(IMFS.eq.4) IMFS=0
-        if(IMFS.eq.5) IMFS=1
-        if(IMFS.eq.6) IMFS=2
-        if(IMFS.eq.7) IMFS=3
         lastbuttonfont=IFS
         lasttextfont=ITFS
         call userfonts(IFS,ITFS,IMFS)
@@ -3452,7 +3461,7 @@ C If a long list include page facility text.
         VERT(M+1)='  ----------------------------- '
       ELSE
         WRITE(VERT(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       VERT(M+2)  ='@ edit casual gain labels:types'
       VERT(M+3)  ='+ add/delete/copy/import gains '
@@ -3477,7 +3486,7 @@ C Now display the menu.
       else
         write(title,'(2a)') 'Gains: ',zname(ICOMP)(1:lnzname(ICOMP))
       endif
-      CALL EMENU(title,VERT,MVERT,IVERT)
+      CALL EMENUT(title,VERT,MVERT,IVERT)
       if (IVERT.EQ.1)THEN
 
 C Import profile.
@@ -3760,8 +3769,9 @@ C confirm whether absolute W values are to be scaled.
  39         isource=0
             izdef=0
             call askzone(isource,izdef,'Source Zone',
-     &        '-','Casual import requires a zone.',36,ier)
-            if (IER.ne.0.or.isource.eq.ICOMP) then
+     &        'c','Casual import requires a zone.',36,ier)
+            if(IER.ne.0.or.isource.eq.0)goto 5   ! cancelled
+            if (isource.eq.ICOMP) then
               write (OUTS,'(3a)')  'the current zone (',
      &          zname(ICOMP)(1:lnzname(ICOMP)),').'
               call USRMSG('The selected zone should be different from',
@@ -4063,7 +4073,7 @@ C << and small power can be entered in terms of W/m2.
       SUM = RAD + CON
       IF (SUM .LT. 0.98 .OR. SUM .GT. 1.02)then
         call easkok(
-     &    'Sum of radiant and convective fractions not close to 1.0!',
+     &    'Sum of radiant and convective fractions not close to 1.0.',
      &    'Accept?',OK,nbhelp)
        if(.NOT.ok)goto 100
       ENDIF
@@ -6578,13 +6588,14 @@ C Make up an editing string for the start of each period.
    60 CONTINUE
       write(msg,'(3a)') 'Start time for each ',
      &  label(1:lnblnk(label)),' period.'
-      CALL EASKS(CSTR,msg,'Confirm:',72,' 0  5  6  8 ','time starts',
+   59 CALL EASKS(CSTR,msg,'Confirm:',72,' 0  5  6  8 ','time starts',
      &  IER,nbhelp)
 
 C Extract the start timings and then sort out the finishes.
       K=0
       DO 61 J=1,nper
         CALL EGETWI(cstr,K,IR,0,23,'W','event start',IER)
+        if(IER.ne.0)goto 59   ! ask again
         iper(J)=IR
    61 CONTINUE
       DO 62 J=1,nper

@@ -1,0 +1,59 @@
+*connections  for test_G7subu_lay
+*Date Mon Jul 24 15:53:26 2006
+     56   # number of connections
+   1   1   0   0   0  #   1  Surf-1 in T7a_conH_glA is External
+   1   2   3   2   4  #   2  Surf-2 in T7a_conH_glA >|< Surf-4 in T7b_conH_glA
+   1   3   0   0   0  #   3  Surf-3 in T7a_conH_glA is External
+   1   4   0   0   0  #   4  Surf-4 in T7a_conH_glA is External
+   1   5   0   0   0  #   5  Surf-5 in T7a_conH_glA is External
+   1   6   4   0   1  #   6  Surf-6 in T7a_conH_glA >|< user def ground profile 1
+   1   7   0   0   0  #   7  window in T7a_conH_glA is External
+   2   1   0   0   0  #   8  Surf-1 in T7b_conH_glA is External
+   2   2   0   0   0  #   9  Surf-2 in T7b_conH_glA is External
+   2   3   0   0   0  #  10  Surf-3 in T7b_conH_glA is External
+   2   4   3   1   2  #  11  Surf-4 in T7b_conH_glA >|< Surf-2 in T7a_conH_glA
+   2   5   0   0   0  #  12  Surf-5 in T7b_conH_glA is External
+   2   6   4   0   1  #  13  Surf-6 in T7b_conH_glA >|< user def ground profile 1
+   2   7   0   0   0  #  14  window in T7b_conH_glA is External
+   3   1   0   0   0  #  15  Surf-1 in T7a_conH_glB is External
+   3   2   3   4   4  #  16  Surf-2 in T7a_conH_glB >|< Surf-4 in T7b_conH_glB
+   3   3   0   0   0  #  17  Surf-3 in T7a_conH_glB is External
+   3   4   0   0   0  #  18  Surf-4 in T7a_conH_glB is External
+   3   5   0   0   0  #  19  Surf-5 in T7a_conH_glB is External
+   3   6   4   0   1  #  20  Surf-6 in T7a_conH_glB >|< user def ground profile 1
+   3   7   0   0   0  #  21  window in T7a_conH_glB is External
+   4   1   0   0   0  #  22  Surf-1 in T7b_conH_glB is External
+   4   2   0   0   0  #  23  Surf-2 in T7b_conH_glB is External
+   4   3   0   0   0  #  24  Surf-3 in T7b_conH_glB is External
+   4   4   3   3   2  #  25  Surf-4 in T7b_conH_glB >|< Surf-2 in T7a_conH_glB
+   4   5   0   0   0  #  26  Surf-5 in T7b_conH_glB is External
+   4   6   4   0   1  #  27  Surf-6 in T7b_conH_glB >|< user def ground profile 1
+   4   7   0   0   0  #  28  window in T7b_conH_glB is External
+   5   1   0   0   0  #  29  Surf-1 in T7a_conL_glA is External
+   5   2   3   6   4  #  30  Surf-2 in T7a_conL_glA >|< Surf-4 in T7b_conL_glA
+   5   3   0   0   0  #  31  Surf-3 in T7a_conL_glA is External
+   5   4   0   0   0  #  32  Surf-4 in T7a_conL_glA is External
+   5   5   0   0   0  #  33  Surf-5 in T7a_conL_glA is External
+   5   6   4   0   1  #  34  Surf-6 in T7a_conL_glA >|< user def ground profile 1
+   5   7   0   0   0  #  35  window in T7a_conL_glA is External
+   6   1   0   0   0  #  36  Surf-1 in T7b_conL_glA is External
+   6   2   0   0   0  #  37  Surf-2 in T7b_conL_glA is External
+   6   3   0   0   0  #  38  Surf-3 in T7b_conL_glA is External
+   6   4   3   5   2  #  39  Surf-4 in T7b_conL_glA >|< Surf-2 in T7a_conL_glA
+   6   5   0   0   0  #  40  Surf-5 in T7b_conL_glA is External
+   6   6   4   0   1  #  41  Surf-6 in T7b_conL_glA >|< user def ground profile 1
+   6   7   0   0   0  #  42  window in T7b_conL_glA is External
+   7   1   0   0   0  #  43  Surf-1 in T7a_conL_glB is External
+   7   2   3   8   4  #  44  Surf-2 in T7a_conL_glB >|< Surf-4 in T7b_conL_glB
+   7   3   0   0   0  #  45  Surf-3 in T7a_conL_glB is External
+   7   4   0   0   0  #  46  Surf-4 in T7a_conL_glB is External
+   7   5   0   0   0  #  47  Surf-5 in T7a_conL_glB is External
+   7   6   4   0   1  #  48  Surf-6 in T7a_conL_glB >|< user def ground profile 1
+   7   7   0   0   0  #  49  window in T7a_conL_glB is External
+   8   1   0   0   0  #  50  Surf-1 in T7b_conL_glB is External
+   8   2   0   0   0  #  51  Surf-2 in T7b_conL_glB is External
+   8   3   0   0   0  #  52  Surf-3 in T7b_conL_glB is External
+   8   4   3   7   2  #  53  Surf-4 in T7b_conL_glB >|< Surf-2 in T7a_conL_glB
+   8   5   0   0   0  #  54  Surf-5 in T7b_conL_glB is External
+   8   6   4   0   1  #  55  Surf-6 in T7b_conL_glB >|< user def ground profile 1
+   8   7   0   0   0  #  56  window in T7b_conL_glB is External

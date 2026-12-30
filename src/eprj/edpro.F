@@ -59,6 +59,7 @@ C   control information to the configuration control file.
       character fs*1
 
       logical asciupdate   ! to signal if user has edited data.
+      logical ronly        ! true if the file cannot be written
       logical unixok    ! to check for database path file separators
       integer MVERT,INO ! max items and current menu item
 
@@ -71,6 +72,8 @@ C Set folder separator (fs) to \ or / as required.
       else
         fs = char(92)
       endif
+
+      call dbaccess(ipathprodb,LPRFDB,ronly)
 
 C If there is at least one profile then the common blocks have
 C been filled. 
@@ -124,6 +127,7 @@ C If a long list include page facility text.
    15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       ITEM(M+2)  ='* add a profile                   '
+      if(ronly)ITEM(M+2)='  add a profile: read only        '
       ITEM(M+3)  ='! list profiles in database       '
       ITEM(M+4)  ='? help                            '
       ITEM(M+5)  ='- exit                            '
@@ -132,6 +136,7 @@ C If a long list include page facility text.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       CALL EMENU(' Event profiles',ITEM,MVERT,INO)
+      if(ronly.and.INO.EQ.(MVERT-3))goto 92   ! cannot be saved
       IF(INO.EQ.MVERT)THEN
         return
       ELSEIF(INO.EQ.(MVERT-1))THEN
@@ -183,6 +188,8 @@ C can be filled in.
           lndbp=lnblnk(standarddbpath)
           asciupdate=.true.
           CALL EDPROF(NPDBITEMS,'N',asciupdate,IER)
+          if(asciupdate)call dbsavewhere('.eventdb.a',ipathprodb,
+     &      LPRFDB,asciupdate)
           if(asciupdate)then
 
 C If update needed write ascii file from commons and
@@ -233,7 +240,11 @@ C Edit profile identified by KEYIND.
         CALL EPMENSV
         asciupdate=.false.
         CALL EDPROF(IFOC,'E',asciupdate,IER)
-        if(asciupdate)then
+        if(asciupdate.and..NOT.ronly)call dbsavewhere('.eventdb.a',
+     &    ipathprodb,LPRFDB,asciupdate)
+        if(asciupdate.and.ronly)then
+          call edisp(iuout,'Changes were not saved (read only file).')
+        elseif(asciupdate)then
 
 C If update needed write ascii file from common blocks
 C then jump back to 77 to rescan the header of the database.
@@ -312,6 +323,8 @@ C << as multiple casual gain types
       character outs*124   ! string buffer for messages
       character fs*1       ! file separator
       logical asciupdate   ! signal if user edits data
+      logical ronly        ! true if the file cannot be written
+      logical OK
       logical unixok    ! to check for database path file separators
       integer MVERT,INO ! max items and current menu item
 
@@ -335,6 +348,7 @@ C Set folder separator (fs) to \ or / as required.
 
 C Initailly set asciupdate toggle to false (no changes made yet).
       asciupdate=.false.
+      call dbaccess(ipathprodb,LPRFDB,ronly)
 
 C If existing - use data in common block for the profile and display.
       if(NFLAG.EQ.'E')then
@@ -430,7 +444,7 @@ C If a long list include page facility text.
         ITEM(M+1)=           '  _______________________________'
       ELSE
         WRITE(ITEM(M+1),15)IPM,MPM 
-   15   FORMAT   ('0 Page --- Part: ',I2,' of ',I2,' ---')
+   15   FORMAT   ('0 page --- Part: ',I2,' of ',I2,' ---')
       ENDIF
       ITEM(M+2)  ='! list current profile          '
 
@@ -441,6 +455,7 @@ C data file.
       else
         ITEM(M+3)  ='> save profile to common file '
       endif
+      if(ronly)ITEM(M+3)='  save: read only              '
       ITEM(M+4)  ='? help                          '
       ITEM(M+5)  ='- exit                          '
 
@@ -455,6 +470,7 @@ C Help text for this menu.
       call gethelptext(helpinsub,helptopic,nbhelp)
 
       CALL EMENU('  Profile editing',ITEM,MVERT,INO)
+      if(ronly.and.INO.EQ.(MVERT-2))goto 92   ! cannot be saved
       IF(INO.EQ.MVERT)THEN
 
 C If in graphic mode restore the standard win3d values for prj.
@@ -478,6 +494,9 @@ C HELP information.
       ELSEIF(INO.EQ.(MVERT-2))THEN
 
 C Update the events file in all cases.
+        OK=.true.
+        call dbsavewhere('.eventdb.a',ipathprodb,LPRFDB,OK)
+        if(.NOT.OK)goto 92
         lndbp=lnblnk(standarddbpath)
         llt=lnblnk(LPRFDB)
         if(LPRFDB(llt-1:llt).eq.'.a')then
@@ -660,7 +679,7 @@ C Free file unit
 C Open the ASCII file for reading.
       CALL EFOPSEQ(IFA,LLASCI,1,IER)
       IF(IER.NE.0)THEN
-        CALL USRMSG(' ',' ASCII file does not exist!','W')
+        CALL USRMSG(' ',' ASCII file does not exist.','W')
         IER=1
         RETURN
       ENDIF
@@ -724,7 +743,7 @@ C << to pack the output.
       IER =0
 
       IF(NPDBITEMS.LE.0)THEN
-        CALL USRMSG(' ',' Events profiles db is empty !','W') 
+        CALL USRMSG(' ',' Events profiles db is empty.','W') 
         IER=1
         RETURN
       ENDIF
@@ -732,7 +751,7 @@ C << to pack the output.
 C Open or overwrite the ASCII file.
       CALL EFOPSEQ(IFA,LLASCI,4,IER)
       IF(IER.NE.0)THEN
-        CALL LUSRMSG(' Could not open ASCII file!',LLASCI,'W')
+        CALL LUSRMSG(' Could not open ASCII file.',LLASCI,'W')
         IER=1
         RETURN
       ENDIF

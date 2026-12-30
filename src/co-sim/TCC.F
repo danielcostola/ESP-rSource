@@ -176,7 +176,7 @@ C as specified in the .pln file. This component cannot be controlled.
 C---------------------------------------------------------------------------------
       N_expect = 0
       IF(NCI(IPCOMP) /= N_expect) THEN
-        WRITE(ITU,*) ' TCC_static: incorrect number',
+        WRITE(ITU,*) ' TCC_STATIC: incorrect number',
      &               ' of controlled variables specified.'
       ENDIF
 
@@ -202,8 +202,8 @@ C-------------------------------------------------------------------------------
       END IF
 
       IF(mistake)THEN
-        WRITE(IUOUT,*) ' TCC_static: incorrect connection type',IPCOMP
-        STOP ' TCC_static: unresolvable error'
+        WRITE(IUOUT,*) ' TCC_STATIC: incorrect connection type',IPCOMP
+        STOP ' TCC_STATIC: unresolvable error'
       END IF
 
 

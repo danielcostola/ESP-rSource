@@ -1,0 +1,78 @@
+# materials db defined in ../dbs/G3_2.mdb.a
+   15    #  number of classifications
+# class|no materials|description
+    1    9   Brick
+    1   G3_2_1ext
+        1.200, 2000.000, 1000.000,  0.000,  0.000,     12.000
+    2   G3_2_1int
+        1.200, 2000.000, 1000.000,  1.000,  0.000,     12.000
+    3   G3_2_2ext
+        0.040,   50.000, 1000.000,  0.000,  0.000,     12.000
+    4   G3_2_2int
+        0.040,   50.000, 1000.000,  1.000,  0.000,     12.000
+    5   G3_2_3ext
+        1.200, 2000.000, 1000.000,  0.000,  0.000,     12.000
+    6   G3_2_3and4mid
+        0.040,   50.000, 1000.000,  0.000,  0.000,     12.000
+    7   G3_2_3int
+        0.140,  800.000, 1500.000,  1.000,  0.000,     12.000
+    8   G3_2_4int
+        1.200, 2000.000, 1000.000,  1.000,  0.000,     12.000
+    9   G3_2_4ext
+        0.140,  800.000, 1500.000,  0.000,  0.000,     12.000
+# class|no materials|description
+    2    1   Concrete
+   21   Light mix conc
+        0.380, 1200.000,  653.000,  0.900,  0.650,      6.000
+# class|no materials|description
+    3    1   Metal
+   41   Copper
+      200.000, 8900.000,  418.000,  0.720,  0.650,  19200.000
+# class|no materials|description
+    4    1   Wood
+   61   Wood block
+        0.160,  800.000, 2093.000,  0.900,  0.650,     11.000
+# class|no materials|description
+    5    1   Stone
+   81   Sandstone
+        1.830, 2200.000,  712.000,  0.900,  0.600,     29.000
+# class|no materials|description
+    6    1   Plaster
+  101   Dense plaster
+        0.500, 1300.000, 1000.000,  0.910,  0.500,     11.000
+# class|no materials|description
+    7    1   Screeds and renders
+  121   Ltwt concrete screed
+        0.410, 1200.000,  840.000,  0.900,  0.800,     30.000
+# class|no materials|description
+    8    1   Tiles
+  141   Clay tile
+        0.850, 1900.000,  837.000,  0.900,  0.600,     52.000
+# class|no materials|description
+    9    1   Asphalt and bitumen
+  161   Bitumen felt
+        0.500, 1700.000, 1000.000,  0.900,  0.900,   1000.000
+# class|no materials|description
+   10    1   Fabric
+  181   wool
+        0.060,  198.000, 1360.000,  0.900,  0.600,     10.000
+# class|no materials|description
+   11    1   Insulation
+  201   Fibreboard
+        0.060,  300.000, 1000.000,  0.900,  0.500,     13.000
+# class|no materials|description
+   12    1   Carpet
+  221   Wilton
+        0.060,  186.000, 1360.000,  0.900,  0.600,     10.000
+# class|no materials|description
+   13    1   Glass
+  241   Glass block
+        0.700, 3500.000,  837.000,  0.830,  0.050,  19200.000
+# class|no materials|description
+   14    1   Earth
+  261   Infusorial (9% mc)
+        0.090,  480.000,  180.000,  0.900,  0.850,      5.000
+# class|no materials|description
+   15    1   Plastic
+  281   Plastic tile
+        0.500, 1050.000,  837.000,  0.900,  0.400,   1000.000

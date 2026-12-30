@@ -561,7 +561,7 @@ C Display menu
         write(ITEM(7),'(A,F8.3)') '  total mass (kg): ',WeigtMat
       endif
       ITEM(8) =                '  ----------Options-------------'
-      write(ITEM(9),'(2a)')'1 Calculation level >> ',TxtReport(1:10)
+      write(ITEM(9),'(2a)')'1 calculation level >> ',TxtReport(1:10)
       if(IRep.eq.1)then
         ITEM(10)=              '2 reporting level >> summary '
       else
@@ -750,6 +750,10 @@ C name with the full path.
         endif
         CALL EASKF(L144,'Problem name? ',' ',ISTRW,DFCFG,
      &    'config file name',IER,nbhelp)
+        IF(IER.EQ.-3)THEN
+          IER=0
+          GOTO 10
+        ENDIF
 
         IF(L144.EQ.' ')GOTO 289
         LCMDFL=L144
@@ -795,7 +799,7 @@ C Attempt to read in the BCF file.
             call usrmsg(outs,' ','P')
           ENDIF
         ELSE
-          CALL usrmsg('File does not exist!','Reselect','W')
+          CALL usrmsg('File does not exist.','Reselect','W')
           GOTO 288
         ENDIF
         GOTO 10
@@ -817,7 +821,7 @@ C Display Zones list if project loaded and wait for INIPIC item selected.
 C << update zoneslist to also ask for surfaces >>
           CALL Zoneslist
           IF (izgfoc.EQ.0) THEN
-            CALL USRMSG('No zone selected!',' ','-')
+            CALL USRMSG('No zone selected.',' ','-')
             GOTO 10
           ELSE
 
@@ -864,7 +868,7 @@ C Update menu text.
             WRITE(TxtLCA,'(a)')' of all zones'
           ENDIF          
         ELSE
-          CALL USRMSG(' ','No project has been loaded!','-')        
+          CALL USRMSG(' ','No project has been loaded.','-')        
         ENDIF
         GOTO 10
  
@@ -877,7 +881,7 @@ C << needs to be converted to material.h >>
 
         CALL CompoList
         IF (NComPik .EQ. 0) THEN
-          CALL USRMSG(' ','No composite has been selected!','-')
+          CALL USRMSG(' ','No composite has been selected.','-')
           GOTO 10
         ELSEIF (NComPik .EQ. MMLC) THEN
           CALL USRMSG(' ','All composites have been selected.','-')        
