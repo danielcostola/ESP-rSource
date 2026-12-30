@@ -46,7 +46,9 @@ cp -aL /etc/fonts/. "$OUT/etc/fonts/"
 for d in dejavu TTF misc; do [ -d /usr/share/fonts/$d ] && cp -aL /usr/share/fonts/$d "$OUT/usr/share/fonts/"; done
 
 # Minimal /etc so cygwin1.dll and the shells start quietly.
-printf 'none /cygdrive cygdrive binary,posix=0,user,noacl 0 0\n' > "$OUT/etc/fstab"
+# /tmp is the temporary folder of the user: the installation folder is read-only for
+# users without administrator rights.
+printf 'none /cygdrive cygdrive binary,posix=0,user,noacl 0 0\nnone /tmp usertemp binary,posix=0 0 0\n' > "$OUT/etc/fstab"
 echo "ESP-r bundle from $(uname -a)" > "$OUT/etc/esp-r-bundle.txt"
 cp "$(dirname "$0")/esp-r.bat" "$OUT/"
 du -sh "$OUT"
