@@ -103,10 +103,11 @@ foreach ($step in $Steps) {
       $mb = { param($d) [int]((Get-ChildItem $d -Recurse -Force -File | Measure-Object Length -Sum).Sum / 1MB) }
       $esp = & $mb "$Bundle\cygwin\opt"; $all = & $mb $Bundle
       $sign = @(if ($SignCommand) { "/Sespr=$SignCommand", "/DSign" })           # the installer and the uninstaller
-      & $iscc /Qp @sign "/DBundle=$Bundle" "/DAppVersion=$v" "/DEspMB=$esp" "/DCygwinMB=$($all - $esp)" "/O$Out" "$PSScriptRoot\esp-r.iss"
+      & $iscc /Qp @sign "/DBundle=$Bundle" "/DAppVersion=$v" "/DEspMB=$esp" "/DCygwinMB=$($all - $esp)" "/O$work\output" "$PSScriptRoot\esp-r.iss"
       if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
-      if ($SignCommand -and (Get-AuthenticodeSignature "$Out\ESP-r_X11-$v-setup.exe").Status -ne "Valid") { throw "The installer is not signed" }
-      $exe = "$Out\ESP-r_X11-$v-setup.exe"
+      # made in a local folder: an antivirus of another computer that shares $Out can disturb Inno Setup
+      if ($SignCommand -and (Get-AuthenticodeSignature "$work\output\ESP-r_X11-$v-setup.exe").Status -ne "Valid") { throw "The installer is not signed" }
+      $exe = "$Out\ESP-r_X11-$v-setup.exe"; Move-Item -Force "$work\output\ESP-r_X11-$v-setup.exe" $exe
       "$((Get-FileHash $exe -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $exe)" | Set-Content -Encoding ascii "$exe.sha256"
       "installer $([int]((Get-Item $exe).Length/1MB)) MB; installed: ESP-r $esp MB + Cygwin $($all - $esp) MB = $all MB"
       Get-Content "$exe.sha256"
