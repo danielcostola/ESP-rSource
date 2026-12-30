@@ -461,15 +461,63 @@ static int xrt_width, xrt_height;  /* same as xsh.width and xsh.height */
 extern void esp_error_report(const char *what);   /* esru_util.c */
 static int gui_scale_env = 0;   /* 1: fonts get an explicit dpi (scale not from Xft.dpi) */
 
+#ifdef __CYGWIN__
+/* Windows: one button of the taskbar per module. Each has its colour in the
+ * icon (the text stays white); prj and modules not listed keep the blue one. */
+static const struct { const char *name; unsigned char r, g, b; } esp_tint[] = {
+  {"bps", 0xc8,0x55,0x1e}, {"res", 0x1c,0x8c,0x5a}, {"clm", 0x0c,0x92,0xac}, {"pdb", 0x7d,0x50,0xc4},
+  {"cdb", 0xb8,0x3c,0x74}, {"mfs", 0x6a,0x94,0x1c}, {"dfs", 0xbe,0x32,0x32}, {"dfv", 0xe0,0x6c,0x6c},
+  {"grd", 0x5a,0x64,0xd2}, {"enet",0xc4,0x96,0x08}, {"ish", 0xe0,0x8a,0x10}, {"mrt", 0x96,0x5a,0x32},
+  {"viewer",0x50,0x70,0x80}, {"aco", 0xa0,0x34,0xa6}, {"e2r", 0xd8,0xa0,0x30}, {"mld", 0x4c,0x82,0x68},
+  {"eco", 0x46,0xa0,0x3c}, {"ecnv",0x14,0x7c,0x7c}, {"b2e", 0x86,0x74,0x5c}, {"c2e", 0x68,0x58,0x90}};
+
+/* number of this module in esp_tint, or -1 */
+extern const char *getprogname(void);
+static int esp_module(void) {
+  int i;
+  const char *p = getprogname();
+  size_t n = p ? strcspn(p, ".") : 0;   /* without .exe */
+  for (i = 0; i < (int)(sizeof(esp_tint)/sizeof(esp_tint[0])); i++)
+    if (n == strlen(esp_tint[i].name) && !strncmp(p, esp_tint[i].name, n)) return i;
+  return -1;
+}
+
+/* pixel of the blue icon in the colour of module m: the red part of the icon is
+ * its white text, what is left of the blue part is the shade of the background */
+static unsigned long esp_tinted(unsigned int p, int m) {
+  int w = (p >> 16) & 255, s = (int)(p & 255) - w, r, g, b;
+  if (s < 0) s = 0;
+  r = w + esp_tint[m].r * s / 128; g = w + esp_tint[m].g * s / 128; b = w + esp_tint[m].b * s / 128;
+  if (r > 255) r = 255;
+  if (g > 255) g = 255;
+  if (b > 255) b = 255;
+  return (p & 0xff000000u) | ((unsigned)r << 16) | ((unsigned)g << 8) | (unsigned)b;
+}
+#endif
+
 /* icon and class of a window (the class ties it to esp-r.desktop) */
 void esp_icon(Display *d, Window w) {
   unsigned long a[sizeof(esp_icon_data)/sizeof(esp_icon_data[0])];
   int i, n = sizeof(a)/sizeof(a[0]);
   XClassHint ch;
   for (i = 0; i < n; i++) a[i] = esp_icon_data[i];
+#ifdef __CYGWIN__
+  char cls[32] = "ESP-r";
+  int m = esp_module(), k;
+  if (m >= 0) {
+    snprintf(cls, sizeof(cls), "ESP-r-%s", esp_tint[m].name);
+    for (i = 0; i + 1 < n; i += 2 + k) {   /* width, height, pixels; for each size */
+      int j; k = (int)(a[i] * a[i+1]);
+      for (j = i + 2; j < i + 2 + k && j < n; j++) a[j] = esp_tinted(esp_icon_data[j], m);
+    }
+  }
+#endif
   XChangeProperty(d, w, XInternAtom(d, "_NET_WM_ICON", False), XA_CARDINAL, 32,
                   PropModeReplace, (unsigned char *) a, n);
   ch.res_name = "esp-r";  ch.res_class = "ESP-r";
+#ifdef __CYGWIN__
+  ch.res_class = cls;
+#endif
   XSetClassHint(d, w, &ch);
 }
 
