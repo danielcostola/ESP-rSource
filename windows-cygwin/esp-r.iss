@@ -33,6 +33,11 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; For all users, as administrator. Only with /CURRENTUSER: a private copy of one user.
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=commandline
+; build_installer.ps1 -SignCommand
+#ifdef Sign
+SignTool=espr
+SignedUninstaller=yes
+#endif
 ; Nothing to choose: an earlier, unprotected folder is not used again
 DisableDirPage=yes
 DisableProgramGroupPage=yes

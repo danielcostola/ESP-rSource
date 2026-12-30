@@ -40,6 +40,13 @@ $i = Get-ItemProperty $key; $names = (Get-ChildItem $menu | Sort-Object Name | F
 Check ($names -eq 'ESP-r, Terminal (Cygwin), Uninstall ESP-r') "Start menu: $names"
 Check (-not (Get-ChildItem "$env:PUBLIC\Desktop", "$env:USERPROFILE\Desktop" -Filter 'ESP-r*' -ErrorAction SilentlyContinue)) 'no desktop icon'
 Check ($i.Publisher -eq 'ESRU' -and (Test-Path $i.DisplayIcon) -and $i.UninstallString -match '/SILENT') "Installed apps: $($i.DisplayName), $($i.Publisher), $([int]($i.EstimatedSize / 1024)) MB, with icon"
+if ((Get-AuthenticodeSignature $Setup).Status -eq "Valid") {
+  $f = @(Get-Item "$app\*.exe") + @(Get-ChildItem "$cyg\opt" -Recurse -Filter *.exe)
+  $u = @($f | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne "Valid" })
+  Check ($u.Count -eq 0) "signed: the installer, the uninstaller and the programs of ESP-r ($($f.Count) files) $($u.Name -join " ")"
+  $f = @(Get-ChildItem "$cyg\bin" -File | Where-Object Extension -in ".exe", ".dll")
+  "     Cygwin files signed: $(@($f | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -eq "Valid" }).Count) of $($f.Count)"
+} else { "     the installer is not signed" }
 
 # ---- ESP-r test suite, one ordinary account per group
 if ($todo -contains 'suite') {

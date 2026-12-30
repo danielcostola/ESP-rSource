@@ -21,6 +21,21 @@ Clone with `git -c core.autocrlf=false clone ...`, to a path without spaces.
 Both end with exit code 0 only if all is well. `build_installer.ps1 -Steps` and
 `test_installer.ps1 -Parts` or `-Groups` repeat one part after a failure.
 
+## Digital signature
+
+Windows 11 with Smart App Control only runs programs that it knows or that are
+signed, and it checks every `.exe` and `.dll`. Give the command that signs one file
+(`$f`); it needs a certificate from an authority that Windows trusts:
+
+    build_installer.ps1 -SignCommand 'signtool sign /a /fd sha256 /tr <time server> /td sha256 $f'
+
+It signs `ESP-r.exe`, the ESP-r modules, the uninstaller and the installer. The files
+of Cygwin, which are not made here, are only signed with `-SignCygwin`: some
+certificates do not allow it (SignPath Foundation), and who signs answers for them.
+Without a command nothing is signed. In a CI job, put the command in the variable
+`ESPR_SIGN_COMMAND`, and any password in a secret of the job, never in this repository.
+`test_installer.ps1` checks the signatures of an installed copy.
+
 ## Files
 
 | File | What it does |

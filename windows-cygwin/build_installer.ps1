@@ -6,11 +6,13 @@
 # Result: <Out>\esp-r-<version>-setup.exe and its .sha256. After a failure, repeat one
 # step only with -Steps, e.g. -Steps bundle,installer
 param(
-  [string[]]$Steps = @('cygwin','build','bundle','installer'),
+  [string[]]$Steps = @('cygwin','build','bundle','sign','installer'),
   [string]$Cygwin = 'C:\cygwin64',            # build tools, not what is delivered
   [string]$Cache  = 'C:\cygwin-packages',     # downloaded Cygwin packages
   [string]$Bundle = 'C:\esp-r-win',           # what goes into the installer
   [string]$Out    = '',                       # default: folder "output" of the source tree
+  [string]$SignCommand = $env:ESPR_SIGN_COMMAND,   # signs a file, as in Inno Setup: signtool sign /a /fd sha256 /tr <time server> /td sha256 $f
+  [switch]$SignCygwin,                        # sign the files of Cygwin too, not only those made here
   [int]$Jobs      = [int]$env:NUMBER_OF_PROCESSORS
 )
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
@@ -75,6 +77,22 @@ foreach ($step in $Steps) {
       & $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32icon:$Bundle\esp-r.ico" "/out:$Bundle\ESP-r.exe" "$PSScriptRoot\launcher.cs"
       if ($LASTEXITCODE -ne 0) { throw 'The launcher did not compile' }
     }
+    'sign' {
+      if (-not $SignCommand) { 'not signed: there is no -SignCommand'; break }
+      if ($SignCommand.Contains('"') -or -not $SignCommand.Contains('$f')) { throw '-SignCommand: $f is the file, and $q a quote (") if you need one' }
+      $files = @(Get-Item "$Bundle\ESP-r.exe") + @(Get-ChildItem "$Bundle\cygwin\opt" -Recurse -File | Where-Object Extension -in '.exe', '.dll')
+      if ($SignCygwin) { $files += Get-ChildItem "$Bundle\cygwin\bin", "$Bundle\cygwin\lib" -Recurse -File | Where-Object Extension -in '.exe', '.dll', '.so' }
+      $n = 0
+      foreach ($f in $files) {
+        if ((Get-AuthenticodeSignature $f.FullName).Status -eq 'Valid') { continue }
+        $c = $SignCommand.Replace('$f', "`"$($f.FullName)`"").Replace('$q', '"')
+        $p = Start-Process -Wait -PassThru -NoNewWindow cmd.exe "/s /c `"$c`""
+        $s = (Get-AuthenticodeSignature $f.FullName).Status
+        if ($p.ExitCode -ne 0 -or $s -ne 'Valid') { throw "Not signed: $($f.FullName) (exit $($p.ExitCode), signature $s)" }
+        $n++
+      }
+      "$n files signed, $($files.Count - $n) were signed already"
+    }
     'installer' {
       $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
       if (-not (Test-Path $iscc)) {
@@ -84,8 +102,10 @@ foreach ($step in $Steps) {
       $v = ((Get-Content "$src\Version" -TotalCount 1) -split ' ')[1].TrimStart('V')
       $mb = { param($d) [int]((Get-ChildItem $d -Recurse -Force -File | Measure-Object Length -Sum).Sum / 1MB) }
       $esp = & $mb "$Bundle\cygwin\opt"; $all = & $mb $Bundle
-      & $iscc /Qp "/DBundle=$Bundle" "/DAppVersion=$v" "/DEspMB=$esp" "/DCygwinMB=$($all - $esp)" "/O$Out" "$PSScriptRoot\esp-r.iss"
+      $sign = @(if ($SignCommand) { "/Sespr=$SignCommand", "/DSign" })           # the installer and the uninstaller
+      & $iscc /Qp @sign "/DBundle=$Bundle" "/DAppVersion=$v" "/DEspMB=$esp" "/DCygwinMB=$($all - $esp)" "/O$Out" "$PSScriptRoot\esp-r.iss"
       if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
+      if ($SignCommand -and (Get-AuthenticodeSignature "$Out\esp-r-$v-setup.exe").Status -ne "Valid") { throw "The installer is not signed" }
       $exe = "$Out\esp-r-$v-setup.exe"
       "$((Get-FileHash $exe -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $exe)" | Set-Content -Encoding ascii "$exe.sha256"
       "installer $([int]((Get-Item $exe).Length/1MB)) MB; installed: ESP-r $esp MB + Cygwin $($all - $esp) MB = $all MB"
