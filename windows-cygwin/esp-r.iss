@@ -26,3 +26,6 @@ Name: "{group}\Uninstall ESP-r"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\ESP-r"; Filename: "{app}\esp-r.bat"; WorkingDir: "{userdocs}"; Flags: runminimized; Tasks: desktopicon
 [Tasks]
 Name: desktopicon; Description: "Desktop shortcut"; Flags: unchecked
+[UninstallRun]
+; The X server stays open after ESP-r is closed: stop it (only the one of this folder), or its files are not deleted.
+Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-Process XWin -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -eq '{app}\bin\XWin.exe' } | Stop-Process -Force -PassThru | Wait-Process"""; Flags: runhidden; RunOnceId: "StopXWin"
