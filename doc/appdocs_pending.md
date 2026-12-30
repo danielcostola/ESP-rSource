@@ -26,17 +26,34 @@ Format: one heading per online page; one line per change:
 ### Changing climate data and HVAC controls
 - (PR #60, #61) image of the weather list: shows the old list; new entries are TMYx (e.g. `q USA, Chicago IL, TMYx 2009-2023`).
 
-### Introduction to ESP-r / Tips for new Linux users
-- New section at the end, "More than one ESP-r on the same computer":
-  If ESP-r was compiled from the source code before, and is now installed with the Ubuntu
-  package, the commands prj, bps, res, ... may still start the old version: its links in
-  /usr/local/bin come first. To see which one a command starts: `type -a prj` (the first line
-  is the one used). To start the version of the package: `/usr/bin/esp-r prj`,
-  `/usr/bin/esp-r bps`, ... (`esp-r prj` is enough if there is no old esp-r command). To use it
-  always, remove the old links, e.g. `sudo rm /usr/local/bin/prj`; the end of the package
-  installation lists them all. Then open a new terminal. If the first line of `type -a prj` is
-  /opt/esp-r/bin/prj, remove that folder from the PATH in ~/.bashrc instead.
+### Introduction to ESP-r / Installing ESP-r
+- New page "Ubuntu: install the package (recommended)": `sudo add-apt-repository ppa:esru/esp-r`,
+  `sudo apt install esp-r`; start with `prj` or from the applications menu (#50, #163, #164).
+  Once the PPA has the release.
+- New page "Windows: install without WSL": the Windows installer (#73). Once it is released.
+- "Before installing ESP-r" and "Install using the pre-compiled installer": point to these two pages.
+- (PR #145) "Linux: Install compiling from source code": python3 is a dependency.
+
+### Introduction to ESP-r / Validation
+- (PR #144, #151) self testing: the test suite, ASHRAE 140-2023 and CIBSE TM33 run from prj, on a
+  copy of the models, with the report in the text feedback.
+
+### Introduction to ESP-r / Exploring a thermal model (new features to describe)
+- (PR #106, #107, #108, #143) undo and redo of changes to the model files: buttons and Ctrl+Z / Ctrl+Y;
+  right click for the list of changes.
+- (PR #93, #94, #105, #158, #174) image control: right click on the image; restore default view; the blue
+  arrow is North.
+- (PR #100, #101) drag the bars to resize the image, text feedback and menu areas.
+- (PR #109, #124) prompts for files have a browse button.
+- (PR #133) saving a standard database offers a copy in the model folder.
+
+### Introduction to ESP-r / Exploring results of a thermal model
+- (PR #42, #43, #157) graph: right click on a line for its colour, style and markers; move and edit labels.
+
+### All pages with images of ESP-r windows
+- (PR #134, #135, #140, #141) images: new look of the windows, menu options in lower case.
 
 ## Released
 
 - (PR #69) Changing climate data and HVAC controls: "select u Chicago" -> "select q USA, Chicago IL, TMYx 2009-2023" (applied 18 Dec 2026, revision 36).
+- (PR #175) Tips for new Linux users: new section at the end, "More than one ESP-r on the same computer" (applied 30 Dec 2026).
