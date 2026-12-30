@@ -394,6 +394,6 @@ workflows:
       - prerelease:
           version: Version
           suffix: -win
-          files: output/*.exe
+          files: output/*.exe output/*.sha256
           notes: Windows
           requires: [windows-installer]
