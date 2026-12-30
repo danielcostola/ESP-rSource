@@ -3,7 +3,7 @@
 # the window, installs again over it, uninstalls it and looks for anything left behind.
 # It installs, removes and makes accounts: only for a throwaway machine (a CI runner, or
 # Windows Sandbox, see sandbox.ps1), hence the switch -Throwaway.
-#   powershell -ExecutionPolicy Bypass -File windows-cygwin\test_installer.ps1 -Setup esp-r-13.3.19-setup.exe -Throwaway
+#   powershell -ExecutionPolicy Bypass -File windows-cygwin\test_installer.ps1 -Setup ESP-r_X11-13.3.19-setup.exe -Throwaway
 # Exit code 0: all passed. Logs: folder -Log (summary.txt, failures.txt, one folder per test group).
 param(
   [Parameter(Mandatory = $true)][string]$Setup,
@@ -19,9 +19,9 @@ if (-not $Throwaway) { 'This changes the machine: add -Throwaway if it is a CI r
 New-Item -ItemType Directory -Force $Log | Out-Null; $Log = (Resolve-Path $Log).Path
 . "$PSScriptRoot\test_common.ps1"
 '' | Set-Content "$Log\failures.txt"; Remove-Item "$Log\summary.txt" -ErrorAction SilentlyContinue
-$Setup = (Resolve-Path $Setup).Path; $todo = $Parts -split ','; $app = "$env:ProgramFiles\ESP-r"; $cyg = "$app\cygwin"
-$menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ESP-r"
-$key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ESP-r_is1'
+$Setup = (Resolve-Path $Setup).Path; $todo = $Parts -split ','; $app = "$env:ProgramFiles\ESP-r_X11"; $cyg = "$app\cygwin"
+$menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ESP-r for Windows (X11 edition)"
+$key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ESP-r_X11_is1'
 $silent = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
 function Invoke-Setup($options, $name) { (Start-Process -Wait -PassThru $Setup "$silent /LOG=`"$Log\$name.log`" $options").ExitCode }
 
@@ -37,9 +37,9 @@ $t = Get-Date; $x = Invoke-Setup '' 'setup'
 Check ($x -eq 0 -and (Test-Path "$cyg\opt\esp-r\bin\prj.exe")) "install: silent, exit $x, $([int]((Get-Date) - $t).TotalSeconds) s"
 if ($x -ne 0) { exit 1 }
 $i = Get-ItemProperty $key; $names = (Get-ChildItem $menu | Sort-Object Name | ForEach-Object BaseName) -join ', '
-Check ($names -eq 'ESP-r, Terminal (Cygwin), Uninstall ESP-r') "Start menu: $names"
+Check ($names -eq 'ESP-r for Windows (X11 edition), Terminal (Cygwin), Uninstall ESP-r for Windows (X11 edition)') "Start menu: $names"
 Check (-not (Get-ChildItem "$env:PUBLIC\Desktop", "$env:USERPROFILE\Desktop" -Filter 'ESP-r*' -ErrorAction SilentlyContinue)) 'no desktop icon'
-Check ($i.Publisher -eq 'ESRU' -and (Test-Path $i.DisplayIcon) -and $i.UninstallString -match '/SILENT') "Installed apps: $($i.DisplayName), $($i.Publisher), $([int]($i.EstimatedSize / 1024)) MB, with icon"
+Check ($i.Publisher -eq 'ESRU' -and (Test-Path $i.DisplayIcon) -and $i.DisplayName -eq 'ESP-r for Windows (X11 edition)' -and $i.UninstallString -match '/SILENT') "Installed apps: $($i.DisplayName) $($i.DisplayVersion), $($i.Publisher), $([int]($i.EstimatedSize / 1024)) MB, with icon"
 if ((Get-AuthenticodeSignature $Setup).Status -eq "Valid") {
   $f = @(Get-Item "$app\*.exe") + @(Get-ChildItem "$cyg\opt" -Recurse -Filter *.exe)
   $u = @($f | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne "Valid" })

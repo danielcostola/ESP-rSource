@@ -1,13 +1,14 @@
-# ESP-r Windows installer, Cygwin build (no WSL)
+# ESP-r for Windows (X11 edition): installer
 
-This folder is the Cygwin/X11 route. It is separate from the native Windows
-port (MinGW + GTK) found elsewhere in the source tree.
+This folder makes the X11 edition, which uses Cygwin (no WSL). The native Windows
+port (MinGW + GTK), found elsewhere in the source tree, is the GTK edition. The names,
+folders and entries in the list of apps differ, so that both can be installed.
 
 ESP-r runs on Windows as a Cygwin X11 build. Instead of a full Cygwin
 installation, the installer carries a minimal Cygwin root with only what ESP-r
 needs: cygwin1.dll and the DLLs of the ESP-r modules, `sh`/`bash`/`tcsh` and
 the few tools ESP-r calls, a terminal, the X server (XWin, multi-window mode)
-and its fonts. Everything goes to `C:\Program Files\ESP-r`.
+and its fonts. Everything goes to `C:\Program Files\ESP-r_X11`.
 
 ## Build and test, with no questions
 

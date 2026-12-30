@@ -16,8 +16,8 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("ESP-r")]
-[assembly: AssemblyProduct("ESP-r")]
+[assembly: AssemblyTitle("ESP-r for Windows (X11 edition)")]
+[assembly: AssemblyProduct("ESP-r for Windows (X11 edition)")]
 [assembly: AssemblyCompany("ESRU")]
 
 static class EspR {

@@ -21,7 +21,7 @@ if ('@JOB@' -eq 'build') {
   powershell -NoProfile -ExecutionPolicy Bypass -File $w\build_installer.ps1 -Cache C:\work\cygwin-packages -Out C:\work\output *> C:\work\build.txt; $x = $LASTEXITCODE
   Copy-Item C:\ESP-r-source\build*.log C:\work -Force
 } else {
-  $s = (Get-ChildItem C:\work\output\esp-r-*-setup.exe | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+  $s = (Get-ChildItem C:\work\output\ESP-r_X11-*-setup.exe | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
   powershell -NoProfile -ExecutionPolicy Bypass -File $w\test_installer.ps1 -Setup $s -Throwaway -Log C:\work\test_logs @OPT@ *> C:\work\test.txt; $x = $LASTEXITCODE
 }
 Set-Content C:\work\@JOB@.exit $x

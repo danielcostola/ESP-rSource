@@ -5,7 +5,7 @@
 #                                   attack the installation and each other, and deletes them at the end.
 #                                   For a test computer.
 # Exit code: number of failed checks. -Log: folder for summary.txt
-param([string]$App = "$env:ProgramFiles\ESP-r", [switch]$TwoUsers, [string]$Log = '')
+param([string]$App = "$env:ProgramFiles\ESP-r_X11", [switch]$TwoUsers, [string]$Log = '')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\test_common.ps1"
 $cyg = "$App\cygwin"
@@ -44,7 +44,7 @@ Check (-not (Get-ScheduledTask | Where-Object { $_.Actions.Execute -match 'ESP-r
 $run = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run' | ForEach-Object { (Get-ItemProperty $_ -ErrorAction SilentlyContinue).PSObject.Properties.Value }
 Check (-not ($run -match 'ESP-r|cygwin')) 'nothing starts with Windows'
 Check ([Environment]::GetEnvironmentVariable('Path', 'Machine') -notmatch 'ESP-r|cygwin') 'the PATH of Windows was not changed'
-$sh = New-Object -ComObject WScript.Shell; $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ESP-r"
+$sh = New-Object -ComObject WScript.Shell; $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ESP-r for Windows (X11 edition)"
 $lnk = @(Get-ChildItem $menu -Filter *.lnk | ForEach-Object { $sh.CreateShortcut($_.FullName) })
 Check ($lnk.Count -eq 3 -and -not ($lnk | Where-Object { -not $_.TargetPath.StartsWith("$App\") -or -not $_.WorkingDirectory.StartsWith($App) -and $_.WorkingDirectory })) "Start menu: $(($lnk | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_.FullName) }) -join ', '), all in $App"
 

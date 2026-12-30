@@ -1,5 +1,5 @@
 ; Inno Setup script for the ESP-r Windows installer (bundle from make_bundle.sh; run by
-; build_installer.ps1). One page, no questions; silent: esp-r-<version>-setup.exe /VERYSILENT
+; build_installer.ps1). One page, no questions; silent: ESP-r_X11-<version>-setup.exe /VERYSILENT
 ; How the installation is protected: see SECURITY.md.
 #ifndef AppVersion
   #define AppVersion "dev"
@@ -14,15 +14,17 @@
   #define CygwinMB 0
 #endif
 [Setup]
-AppId=ESP-r
-AppName=ESP-r
+; The GTK edition has a name, folder and AppId of its own, so that both can be installed
+AppId=ESP-r_X11
+AppName=ESP-r for Windows (X11 edition)
+UninstallDisplayName=ESP-r for Windows (X11 edition)
 AppVersion={#AppVersion}
 AppPublisher=ESRU
 AppCopyright=ESRU, University of Strathclyde (GNU GPL)
 VersionInfoCompany=ESRU
-DefaultDirName={autopf}\ESP-r
-DefaultGroupName=ESP-r
-OutputBaseFilename=esp-r-{#AppVersion}-setup
+DefaultDirName={autopf}\ESP-r_X11
+DefaultGroupName=ESP-r for Windows (X11 edition)
+OutputBaseFilename=ESP-r_X11-{#AppVersion}-setup
 SetupIconFile={#Bundle}\esp-r.ico
 UninstallDisplayIcon={app}\esp-r.ico
 Compression=lzma2/max
@@ -51,21 +53,21 @@ Name: "{app}"; Flags: uninsalwaysuninstall
 [Files]
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 [Icons]
-Name: "{group}\ESP-r"; Filename: "{app}\ESP-r.exe"; WorkingDir: "{app}"
+Name: "{group}\ESP-r for Windows (X11 edition)"; Filename: "{app}\ESP-r.exe"; WorkingDir: "{app}"
 Name: "{group}\Terminal (Cygwin)"; Filename: "{app}\ESP-r.exe"; Parameters: "--terminal"; WorkingDir: "{app}"
-Name: "{group}\Uninstall ESP-r"; Filename: "{uninstallexe}"; Parameters: "/SILENT"; IconFilename: "{app}\esp-r.ico"
+Name: "{group}\Uninstall ESP-r for Windows (X11 edition)"; Filename: "{uninstallexe}"; Parameters: "/SILENT"; IconFilename: "{app}\esp-r.ico"
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\cygwin"
 Type: dirifempty; Name: "{app}"
 [Code]
 const
-  UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\ESP-r_is1';
+  UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\ESP-r_X11_is1';
   Installations = 'SOFTWARE\Cygwin\Installations';
 
 function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
   MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
 begin
-  Result := 'ESP-r {#AppVersion}' + NewLine + NewLine +
+  Result := 'ESP-r for Windows (X11 edition) {#AppVersion}' + NewLine + NewLine +
     'Folder:' + NewLine + Space + ExpandConstant('{app}') + NewLine + NewLine +
     'Disk space: {#EspMB + CygwinMB} MB' + NewLine +
     Space + 'ESP-r {#EspMB} MB, Cygwin (included, only used by ESP-r) {#CygwinMB} MB' + NewLine;

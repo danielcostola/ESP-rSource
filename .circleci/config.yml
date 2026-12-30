@@ -185,7 +185,7 @@ jobs:
           name: Install ESP-r and test the installed copy
           no_output_timeout: 120m
           command: |
-            $setup = (Get-ChildItem output\esp-r-*-setup.exe).FullName
+            $setup = (Get-ChildItem output\ESP-r_X11-*-setup.exe).FullName
             powershell -NoProfile -ExecutionPolicy Bypass -File windows-cygwin\test_installer.ps1 -Setup $setup -Throwaway -Log ci_logs
             exit $LASTEXITCODE
       - store_artifacts:

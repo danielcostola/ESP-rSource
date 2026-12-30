@@ -1,10 +1,10 @@
-# ESP-r for Windows: safety of the installation
+# ESP-r for Windows (X11 edition): safety of the installation
 
 For system administrators who install ESP-r on shared or managed computers, for example across a university campus or a company. ESP-r is a program for building simulation written for Linux; on Windows it runs with a small copy of Cygwin that comes inside the installer.
 
 ## In short
 
-- One installation per computer, in `C:\Program Files\ESP-r`. ESP-r and its Cygwin are both in that folder, about 700 MB in total.
+- One installation per computer, in `C:\Program Files\ESP-r_X11`. ESP-r and its Cygwin are both in that folder, about 650 MB in total.
 - Only administrators can change it. Users can read and run it. They do not need administrator rights to use ESP-r.
 - Each user's models, settings and temporary files are in their own Windows profile.
 - It adds no services, scheduled tasks, drivers or programs that start with Windows, and does not change the PATH.
@@ -14,13 +14,13 @@ For system administrators who install ESP-r on shared or managed computers, for 
 
 | Task | Command (as administrator or SYSTEM) |
 |---|---|
-| Install or upgrade | `esp-r-<version>-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="C:\Windows\Temp\esp-r.log"` |
-| Uninstall | `"C:\Program Files\ESP-r\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` |
+| Install or upgrade | `ESP-r_X11-<version>-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="C:\Windows\Temp\esp-r.log"` |
+| Uninstall | `"C:\Program Files\ESP-r_X11\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` |
 | Check an installed copy | `test_security.ps1` (in `windows-cygwin` of the source code; with no options it only reads) |
 
 Exit code 0 means success; with any other code, the log gives the reason. Setup downloads nothing. An upgrade closes ESP-r if it is open, so run it when nobody is working.
 
-**Check the file first.** The installer does not have a digital signature yet. Compare `Get-FileHash esp-r-<version>-setup.exe` with the SHA256 published with the release, and keep the installer in a folder that users cannot write to.
+**Check the file first.** The installer does not have a digital signature yet. Compare `Get-FileHash ESP-r_X11-<version>-setup.exe` with the SHA256 published with the release, and keep the installer in a folder that users cannot write to.
 
 ## How it is protected
 

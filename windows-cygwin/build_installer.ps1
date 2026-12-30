@@ -3,7 +3,7 @@
 # it installs Cygwin (in its own folder) and Inno Setup. Best on a throwaway machine:
 # a CI runner, or Windows Sandbox (sandbox.ps1).
 #   powershell -ExecutionPolicy Bypass -File windows-cygwin\build_installer.ps1
-# Result: <Out>\esp-r-<version>-setup.exe and its .sha256. After a failure, repeat one
+# Result: <Out>\ESP-r_X11-<version>-setup.exe and its .sha256. After a failure, repeat one
 # step only with -Steps, e.g. -Steps bundle,installer
 param(
   [string[]]$Steps = @('cygwin','build','bundle','sign','installer'),
@@ -105,8 +105,8 @@ foreach ($step in $Steps) {
       $sign = @(if ($SignCommand) { "/Sespr=$SignCommand", "/DSign" })           # the installer and the uninstaller
       & $iscc /Qp @sign "/DBundle=$Bundle" "/DAppVersion=$v" "/DEspMB=$esp" "/DCygwinMB=$($all - $esp)" "/O$Out" "$PSScriptRoot\esp-r.iss"
       if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
-      if ($SignCommand -and (Get-AuthenticodeSignature "$Out\esp-r-$v-setup.exe").Status -ne "Valid") { throw "The installer is not signed" }
-      $exe = "$Out\esp-r-$v-setup.exe"
+      if ($SignCommand -and (Get-AuthenticodeSignature "$Out\ESP-r_X11-$v-setup.exe").Status -ne "Valid") { throw "The installer is not signed" }
+      $exe = "$Out\ESP-r_X11-$v-setup.exe"
       "$((Get-FileHash $exe -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $exe)" | Set-Content -Encoding ascii "$exe.sha256"
       "installer $([int]((Get-Item $exe).Length/1MB)) MB; installed: ESP-r $esp MB + Cygwin $($all - $esp) MB = $all MB"
       Get-Content "$exe.sha256"
