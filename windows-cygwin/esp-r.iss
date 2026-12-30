@@ -53,9 +53,10 @@ Name: "{app}"; Flags: uninsalwaysuninstall
 [Files]
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 [Icons]
-Name: "{group}\ESP-r for Windows (X11 edition)"; Filename: "{app}\ESP-r.exe"; WorkingDir: "{app}"
-Name: "{group}\Terminal (Cygwin)"; Filename: "{app}\ESP-r.exe"; Parameters: "--terminal"; WorkingDir: "{app}"
-Name: "{group}\Uninstall ESP-r for Windows (X11 edition)"; Filename: "{uninstallexe}"; Parameters: "/SILENT"; IconFilename: "{app}\esp-r.ico"
+; The flag: Start would show new entries a second time, outside the folder of ESP-r
+Name: "{group}\ESP-r for Windows (X11 edition)"; Filename: "{app}\ESP-r.exe"; WorkingDir: "{app}"; Flags: excludefromshowinnewinstall
+Name: "{group}\Terminal (Cygwin)"; Filename: "{app}\ESP-r.exe"; Parameters: "--terminal"; WorkingDir: "{app}"; Flags: excludefromshowinnewinstall
+Name: "{group}\Uninstall ESP-r for Windows (X11 edition)"; Filename: "{uninstallexe}"; Parameters: "/SILENT"; IconFilename: "{app}\esp-r.ico"; Flags: excludefromshowinnewinstall
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\cygwin"
 Type: dirifempty; Name: "{app}"
