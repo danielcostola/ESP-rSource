@@ -10,7 +10,7 @@ param(
   [string]$Parts = 'suite,security,upgrade,uninstall',
   [string]$Groups = 'validation,exemplars,prj-menus,documentation,ashrae140,tm33',   # of ci_tests.sh
   [string]$Log = "$PWD\windows_test_logs",
-  [int]$Parallel = [Math]::Max(1, [int]$env:NUMBER_OF_PROCESSORS),   # test groups at the same time
+  [int]$Parallel = 0,                                     # test groups at the same time; 0: what the memory allows
   [int]$Minutes = 120,                                    # limit for the test suite
   [switch]$Throwaway
 )
@@ -45,11 +45,20 @@ Check ($i.Publisher -eq 'ESRU' -and (Test-Path $i.DisplayIcon) -and $i.Uninstall
 if ($todo -contains 'suite') {
   $Shared = "$env:ProgramData\esp-r-test"; New-Item -ItemType Directory -Force $Shared | Out-Null
   Copy-Item -Recurse -Force (Join-Path (Split-Path $PSScriptRoot) 'tester') "$Shared\tester"
+  # Windows reserves all the memory of a program when it starts (bps 1.3 GB, prj 0.9 GB, twice while it
+  # starts another one): count 4 GB per group with one simulation at a time, and 1.5 GB per simulation more.
+  $gb = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB; $cpu = [int]$env:NUMBER_OF_PROCESSORS
+  if (-not $Parallel) { $Parallel = [Math]::Max(1, [Math]::Min([Math]::Min($cpu, ($Groups -split ',').Count), [Math]::Floor($gb / 4))) }
+  $sims = [int][Math]::Max(1, [Math]::Min([Math]::Floor($cpu / $Parallel), 1 + [Math]::Floor(($gb / $Parallel - 4) / 1.5)))
+  "suite: $Parallel groups at a time, $sims simulations each ($([int]$gb) GB can be reserved)"
+  # short folders: ESP-r does not take paths over 72 characters. OMP_NUM_THREADS: the answer of nproc
+  [IO.File]::WriteAllText("$Shared\group.sh", "export OMP_NUM_THREADS=$sims`nS=/cygdrive/c/ProgramData/esp-r-test`n" +
+    '$S/tester/ci_tests.sh $1 /opt/esp-r /tmp/l; x=$?; cp -r /tmp/l $S/$1/logs; exit $x' + "`n")
   $wait = [Collections.Queue]@($Groups -split ','); $on = @(); $done = @(); $k = 0; $end = (Get-Date).AddMinutes($Minutes)
   while ($wait.Count -or $on.Count) {
     while ($wait.Count -and $on.Count -lt $Parallel) {
       $g = $wait.Dequeue(); $k++; $c = New-TestUser "esprsuite$k"
-      $j = Start-As $c $g "`"$cyg\bin\bash.exe`" /etc/esp-r/start.sh bash /cygdrive/c/ProgramData/esp-r-test/tester/ci_tests.sh $g /opt/esp-r /cygdrive/c/ProgramData/esp-r-test/$g/logs"
+      $j = Start-As $c $g "`"$cyg\bin\bash.exe`" /etc/esp-r/start.sh bash /cygdrive/c/ProgramData/esp-r-test/group.sh $g"
       $j | Add-Member Started (Get-Date); $on += $j
     }
     Start-Sleep 2; $still = @()
