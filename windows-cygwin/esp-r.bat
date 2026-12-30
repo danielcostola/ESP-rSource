@@ -9,7 +9,7 @@ set "HOME=%USERPROFILE%"
 set CYGWIN=nodosfilewarning
 tasklist /FI "IMAGENAME eq XWin.exe" 2>nul | find /I "XWin.exe" >nul
 if errorlevel 1 (
-  start "" /B "%ROOT%bin\XWin.exe" :0 -multiwindow -nolisten tcp -noclipboardprimary -silent-dup-error -logfile "%TEMP%\esp-r-xwin.log"
+  start "" /B "%ROOT%bin\XWin.exe" :0 -multiwindow -nolisten tcp -noprimary -silent-dup-error -logfile "%TEMP%\esp-r-xwin.log"
   "%SystemRoot%\System32\timeout.exe" /t 2 /nobreak >nul
 )
 set "MOD=%~1"
