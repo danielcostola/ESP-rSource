@@ -3608,11 +3608,11 @@ static void row_draw(void)
     row_arrows(&azibx,&aziminus,&aziplus,&x,names ? "azimuth" : "","lr");
   }
   undo_buttons();
-  if (north_on) {   /* name of the blue arrow of the site origin, after the place of redo, if there is room */
-    int xn = left + btn_wid("undo",4) + btn_wid("redo",4) + U(24);
+  if (north_on) {   /* name of the blue arrow of the site origin, midway between redo and the next button, if there is room */
+    int w = txt_w("North",5), xn = left + btn_wid("undo",4) + btn_wid("redo",4) + U(6);
     winfnt_(&butn_fnt);
-    if (xn + txt_w("North",5) <= x)
-      put_text(fst,&xft_zscale[NORTH_COL],xn,mid_base(row_base-btn_h(),row_base),"North",5);
+    if (xn + w + U(24) <= x + U(6))
+      put_text(fst,&xft_zscale[NORTH_COL],(xn+x+U(6)-w)/2,mid_base(row_base-btn_h(),row_base),"North",5);
   }
   box_out = ui_bg;
   winfnt_(&sf);

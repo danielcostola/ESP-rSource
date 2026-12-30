@@ -8,8 +8,13 @@
 # Debian package (amd64, arm64) on Debian unstable, check it with lintian and
 # piuparts, install it and run the tests again. The package is also built,
 # installed and tried on each Ubuntu version (amd64, arm64), with the version in
-# its number (~ubuntu24.04.1). The .deb files and the Windows installer are kept as artifacts and, if a GITHUB_TOKEN project variable is
-# set, attached to a GitHub pre-release named after the file Version. A pull
+# its number (~ubuntu24.04.1). If all jobs pass and a GITHUB_TOKEN project
+# variable is set, the .deb files are attached to a GitHub pre-release named
+# after the file Version. They are not kept as artifacts, to save storage
+# credits.
+# Windows: for a pull request from "homologation" into "pre-release-win", build
+# the Windows installer only and attach it to a pre-release of its own (the same
+# name with -win). It takes long: a final check, when needed. A pull
 # request from "pre-release" into "master" runs nothing: it was all tested.
 # Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
 # pushed to" in Project Settings.
@@ -174,6 +179,8 @@ jobs:
             $env:PATH = "C:\esp-r-win\bin;" + $env:PATH
             C:\esp-r-win\opt\esp-r\bin\bps.exe -mode text -help
             if ($LASTEXITCODE -ne 0) { exit 1 }
+            C:\esp-r-win\bin\magick.exe -version
+            if ($LASTEXITCODE -ne 0) { exit 1 }
       - run:
           name: Installer (Inno Setup)
           command: |
@@ -181,8 +188,6 @@ jobs:
             $v = ((Get-Content Version -TotalCount 1) -split ' ')[1].TrimStart('V')
             & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win "/DAppVersion=$v" "/O$pwd\output" windows-cygwin\esp-r.iss
             if ($LASTEXITCODE -ne 0) { exit 1 }
-      - store_artifacts:
-          path: output
       - store_artifacts:
           path: build.log
       - persist_to_workspace:
@@ -221,6 +226,7 @@ jobs:
           command: |
             dpkg-buildpackage -us -uc -b > build.log 2>&1 || { tail -40 build.log; exit 1; }
             mkdir -p debs/<< parameters.arch >>; cp ../esp-r_*.deb ../esp-r_*.changes debs/<< parameters.arch >>/
+            cp Version debs/<< parameters.arch >>/   # for the job prerelease
             ls -l debs/<< parameters.arch >>
       - run:
           name: lintian (fails on errors; skipped if it could not be installed)
@@ -244,8 +250,6 @@ jobs:
             if [ -f ci_logs/summary.txt ]; then cat ci_logs/summary.txt; cat ci_logs/failures.txt 2>/dev/null || true
             else echo "Tests did not run (see the steps above)."; fi
       - comment-if-failed
-      - store_artifacts:
-          path: debs
       - store_artifacts:
           path: ci_logs
       - persist_to_workspace:
@@ -295,8 +299,6 @@ jobs:
             tester/ci_tests.sh quick /usr/share/esp-r ci_logs
       - comment-if-failed
       - store_artifacts:
-          path: debs
-      - store_artifacts:
           path: ci_logs
       - persist_to_workspace:
           root: .
@@ -321,24 +323,34 @@ jobs:
               piuparts -d sid -m http://deb.debian.org/debian debs/amd64/esp-r_*.deb'
 
   prerelease:
+    parameters:
+      version:    # file Version in the workspace
+        type: string
+      suffix:     # added to the name of the pre-release
+        type: string
+        default: ""
+      files:
+        type: string
+      notes:
+        type: string
     docker:
       - image: debian:sid
     steps:
       - attach_workspace:
           at: .
       - run:
-          name: GitHub pre-release with the .deb files and the Windows installer (skipped without GITHUB_TOKEN)
+          name: GitHub pre-release with the installers (skipped without GITHUB_TOKEN)
           command: |
-            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are in the artifacts)."; exit 0; fi
+            if [ -z "$GITHUB_TOKEN" ]; then echo "No GITHUB_TOKEN project variable: skipped (packages are not published)."; exit 0; fi
             apt-get update -qq && apt-get install -y -qq gh ca-certificates > /dev/null
             repo="$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME"
-            tag=$(awk '{print tolower($2); exit}' Version | tr -d '\r')   # ESP-r V13.3.19-pre.1 of ...
+            tag=$(awk '{print tolower($2); exit}' << parameters.version >> | tr -d '\r')<< parameters.suffix >>   # ESP-r V13.3.19-pre.1 of ...
             pre=$(gh release view "$tag" --repo "$repo" --json isPrerelease --jq .isPrerelease 2>/dev/null || true)
             if [ "$pre" = false ]; then echo "$tag is already released: raise the number in the file Version."; exit 1; fi
             if [ "$pre" = true ]; then gh release delete "$tag" --repo "$repo" --cleanup-tag --yes; fi   # built again
-            gh release create "$tag" debs/*/esp-r_*.deb output/*.exe --repo "$repo" \
+            gh release create "$tag" << parameters.files >> --repo "$repo" \
               --target "$CIRCLE_SHA1" --prerelease --title "ESP-r $tag" \
-              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: Debian (amd64, arm64), Ubuntu (20.04, 22.04, 24.04, 26.04; amd64, arm64) and Windows."
+              --notes "Built and tested from homologation, commit ${CIRCLE_SHA1:0:8}. Installers: << parameters.notes >>."
 
 workflows:
   # Off for now, to save credits. To use it again, take the "#" out:
@@ -379,7 +391,6 @@ workflows:
   release:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
-      - windows-installer
       - debian-package:
           name: debian-amd64
           arch: amd64
@@ -398,4 +409,17 @@ workflows:
       - piuparts:
           requires: [debian-amd64]
       - prerelease:
-          requires: [debian-amd64, debian-arm64, piuparts, ubuntu, windows-installer]
+          version: debs/amd64/Version
+          files: debs/*/esp-r_*.deb
+          notes: Debian (amd64, arm64) and Ubuntu (20.04, 22.04, 24.04, 26.04; amd64, arm64)
+          requires: [debian-amd64, debian-arm64, piuparts, ubuntu]
+  release-win:
+    when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release-win" and pipeline.event.github.pull_request.head.ref == "homologation"
+    jobs:
+      - windows-installer
+      - prerelease:
+          version: Version
+          suffix: -win
+          files: output/*.exe
+          notes: Windows
+          requires: [windows-installer]
