@@ -1640,15 +1640,24 @@ C that is outside its range for a known reason.
       character vldlbl*20,vldfl*96
       common/FILEP/IFIL
       common/exporttgi/ixopen,ixloc,ixunit
-      character group(15)*42,line*200,msg*100,res*4,fil*80
+      character group(15)*42,line*200,msg*100,res*4,fil*80,lst*72
       integer iu,ios,i,ng,nin,nout,nknown,iflg,irpt
 
       call tssay(' ')
       call tssay('CEN standards')
       call usrmsg('Running the tests, please wait.',' ','-')
       iu=IFIL+2
+
+C The installed models cannot be changed by most users: test a copy, with
+C a list of the models that has its folders and short names of the cfg.
+      call tscmd('.','cp -r '''//vld(1:lnblnk(vld))//'CEN'' .',' ',
+     &  'cp.log',300,ios)
+      call tscmd('.','sed -e ''/^.cfg/s|/.*/||'' -e ''/^.root/s|/.*'//
+     &  '/validation/|'//work(1:lnblnk(work))//'|'' '''//
+     &  vld(1:lnblnk(vld))//'stds_list''',' ','stds_list',60,ios)
+      lst=work(1:lnblnk(work))//'stds_list'
       ng=0
-      open(iu,file=vldfl,status='OLD',iostat=ios)
+      open(iu,file=lst,status='OLD',iostat=ios)
   10  if(ios.eq.0)then
         read(iu,'(a)',iostat=ios) line
         if(line(1:6).eq.'*group'.and.index(line,'EN').gt.0.and.
@@ -1666,7 +1675,7 @@ C that is outside its range for a known reason.
       do 20 i=1,ng
         iflg=1
         if(i.eq.ng)iflg=-1
-        call RUNSTD(vldfl,group(i),iflg,irpt)
+        call RUNSTD(lst,group(i),iflg,irpt)
   20  continue
 
 C Copy the report and count the results.

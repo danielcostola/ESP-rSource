@@ -13,7 +13,8 @@
 # after the file Version. They are not kept as artifacts, to save storage
 # credits.
 # Windows: for a pull request from "homologation" into "pre-release-win", build
-# the Windows installer only and attach it to a pre-release of its own (the same
+# the Windows installer only (its tests are run locally: windows-cygwin/README.md)
+# and attach it to a pre-release of its own (the same
 # name with -win). It takes long: a final check, when needed. A pull
 # request from "pre-release" into "master" runs nothing: it was all tested.
 # Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
@@ -156,38 +157,11 @@ jobs:
           command: git config --global core.autocrlf false
       - checkout
       - run:
-          name: Install Cygwin with the build and runtime packages
-          no_output_timeout: 60m
-          command: |
-            $ErrorActionPreference = "Stop"
-            # cygwin.com refuses downloads from CircleCI: take its setup program from the Chocolatey package
-            Invoke-WebRequest -UseBasicParsing https://community.chocolatey.org/api/v2/package/cygwin/3.6.12 -OutFile C:\cygwin.zip
-            Expand-Archive C:\cygwin.zip C:\cygwin-setup
-            $pk = "gcc-core,gcc-g++,gcc-fortran,make,libX11-devel,libXft-devel,libxml2-devel,libxslt-devel,libsqlite3-devel,xorg-server,xinit,xkbcomp,xterm,tcsh,ImageMagick,dejavu-fonts,xorg-x11-fonts-misc,fontconfig,gzip,tar,cygutils-extra"
-            Start-Process -Wait -FilePath C:\cygwin-setup\tools\setup-x86_64.exe -ArgumentList "-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin -P $pk"
-      - run:
-          name: Build ESP-r (Cygwin, X11) and the bundle
+          name: Install Cygwin, build ESP-r, make the installer
           no_output_timeout: 90m
           command: |
-            $p = (Get-Location).Path
-            $u = '/cygdrive/' + $p.Substring(0,1).ToLower() + $p.Substring(2).Replace('\','/')
-            C:\cygwin64\bin\bash.exe -lc "cd '$u' && ./Install --silent -d /opt/esp-r > build.log 2>&1; tail -30 build.log; windows-cygwin/make_bundle.sh /opt/esp-r /cygdrive/c/esp-r-win"
-            if ($LASTEXITCODE -ne 0) { exit 1 }
-      - run:
-          name: Smoke test (text mode, no X)
-          command: |
-            $env:PATH = "C:\esp-r-win\bin;" + $env:PATH
-            C:\esp-r-win\opt\esp-r\bin\bps.exe -mode text -help
-            if ($LASTEXITCODE -ne 0) { exit 1 }
-            C:\esp-r-win\bin\magick.exe -version
-            if ($LASTEXITCODE -ne 0) { exit 1 }
-      - run:
-          name: Installer (Inno Setup)
-          command: |
-            choco install innosetup -y --no-progress | Out-Null
-            $v = ((Get-Content Version -TotalCount 1) -split ' ')[1].TrimStart('V')
-            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DBundle=C:\esp-r-win "/DAppVersion=$v" "/O$pwd\output" windows-cygwin\esp-r.iss
-            if ($LASTEXITCODE -ne 0) { exit 1 }
+            powershell -NoProfile -ExecutionPolicy Bypass -File windows-cygwin\build_installer.ps1
+            exit $LASTEXITCODE
       - store_artifacts:
           path: build.log
       - persist_to_workspace:
@@ -420,6 +394,6 @@ workflows:
       - prerelease:
           version: Version
           suffix: -win
-          files: output/*.exe
+          files: output/*.exe output/*.sha256
           notes: Windows
           requires: [windows-installer]

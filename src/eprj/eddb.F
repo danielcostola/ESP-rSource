@@ -328,6 +328,12 @@ C No model yet so reset to the default names and exit.
           write(lfmould,'(a)') dmdbnam(1:lnblnk(dmdbnam))
           write(LCFCDB,'(a)') DCFCDB(1:lnblnk(DCFCDB))
           write(LPREDEF,'(a)') DPREDEF(1:lnblnk(DPREDEF))
+
+C The default names have a full path: clear the `standard folder' marks set
+C above by findwhichdbpath, or a new model adds the folder a second time.
+          ipathapres=0; ipathoptdb=0; ipathpcdb=0; ipathprodb=0
+          ipathmat=0; ipathmul=0; ipathclim=0; ipathsbem=0
+          ipathmsc=0; ipathmould=0; ipathcfc=0; ipathpredef=0
           return
         endif
 

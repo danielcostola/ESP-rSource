@@ -30,7 +30,33 @@ Format: one heading per online page; one line per change:
 - New page "Ubuntu: install the package (recommended)": `sudo add-apt-repository ppa:esru/esp-r`,
   `sudo apt install esp-r`; start with `prj` or from the applications menu (#50, #163, #164).
   Once the PPA has the release.
-- New page "Windows: install without WSL": the Windows installer (#73). Once it is released.
+- New page "Windows: install without WSL" (PR #73, #181). Once the installer is released. To cover:
+  - Install: download `ESP-r_X11-<version>-setup.exe` from the GitHub releases; administrator needed; one page, nothing
+    to choose. Compare `Get-FileHash` with the `.sha256` file. Say what Windows shows if the installer is not signed.
+  - Start menu: ESP-r, Terminal (Cygwin), Uninstall. Each module has its own icon colour. From a command prompt,
+    in the current folder: `"C:\Program Files\ESP-r_X11\esp-r.bat" bps -file model.cfg -mode text`.
+  - Upgrade: run the new installer; models and settings stay. Test versions before PR #181 (folder
+    `C:\Program Files\ESP-r`) are not replaced: uninstall them first.
+  - What Cygwin is: a library and tools that let programs written for Linux run on Windows. It comes inside the
+    installer, only for ESP-r: not WSL, not a virtual machine, and apart from any other Cygwin of the computer.
+  - Where files live: ESP-r shows one tree, as on Linux, but its folders are in two places of Windows, the programs
+    (same for all users, read only) and the files of each user. Include this table:
+
+    | In ESP-r | In Windows | |
+    |---|---|---|
+    | `/` | `C:\Program Files\ESP-r_X11\cygwin` | read only |
+    | `/opt/esp-r` (programs, databases, climate, training models) | `C:\Program Files\ESP-r_X11\cygwin\opt\esp-r` | read only |
+    | `/home/<name>` | `C:\Users\<name>` | your files |
+    | `/home/<name>/ESP-r` (ESP-r starts here) | `C:\Users\<name>\ESP-r` | your models |
+    | `/tmp` | `%TEMP%` | your temporary files |
+    | `/cygdrive/c` | `C:\` | the whole disk |
+
+  - Tips: use `/` and not `\` in the file names typed in ESP-r; `cygpath -w <file>` and `cygpath -u '<file>'` in the
+    terminal change one form into the other; avoid folders with spaces and paths over 72 characters; open the models
+    in File Explorer from `C:\Users\<name>\ESP-r`; copy a training model or a database there to change it.
+  - Uninstall: from the Start menu or Settings; removes ESP-r and its Cygwin, not the folder of the models.
+  - System administrators: silent install and how the installation is protected, link to `windows-cygwin/SECURITY.md`.
+  - Images: installer, Start menu, ESP-r window, and the folder `ESP-r` in File Explorer next to the same folder in ESP-r.
 - "Before installing ESP-r" and "Install using the pre-compiled installer": point to these two pages.
 - (PR #145) "Linux: Install compiling from source code": python3 is a dependency.
 
