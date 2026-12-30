@@ -54,5 +54,5 @@ Without a command nothing is signed. In a CI job, put the command in the variabl
 | `SECURITY.md` | for system administrators: how the installation is protected |
 
 In CircleCI (pull requests homologation -> pre-release-win), the job
-`windows-installer` builds the installer and the job `windows-tests` tests it on
-a new machine. It is attached to a GitHub pre-release of its own when both pass.
+`windows-installer` only builds the installer and attaches it to a GitHub
+pre-release of its own. Run the tests on your computer before (`sandbox.ps1`).

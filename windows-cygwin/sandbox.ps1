@@ -2,7 +2,7 @@
 # with no questions. This computer only gets the results, in -Work.
 # Needs Windows 10/11 Pro, Enterprise or Education with the feature "Windows Sandbox" on, and
 # about 8 GB of free memory. (A CI runner is already a throwaway machine: call
-# build_installer.ps1 and test_installer.ps1 there, as .circleci/config.yml does.)
+# build_installer.ps1 and test_installer.ps1 there.)
 #   powershell -ExecutionPolicy Bypass -File windows-cygwin\sandbox.ps1 [-Do build|test|build,test]
 param([string]$Do = 'build,test', [string]$Work = '', [int]$MemoryMB = 6144, [int]$Minutes = 240, [string]$TestOptions = '')
 $ErrorActionPreference = 'Stop'

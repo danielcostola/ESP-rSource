@@ -13,8 +13,8 @@
 # after the file Version. They are not kept as artifacts, to save storage
 # credits.
 # Windows: for a pull request from "homologation" into "pre-release-win", build
-# the Windows installer, test it installed on a new machine (test suite, security,
-# upgrade, uninstall) and attach it to a pre-release of its own (the same
+# the Windows installer only (its tests are run locally: windows-cygwin/README.md)
+# and attach it to a pre-release of its own (the same
 # name with -win). It takes long: a final check, when needed. A pull
 # request from "pre-release" into "master" runs nothing: it was all tested.
 # Needs the CircleCI GitHub App integration and a GitHub trigger "PR opened or
@@ -169,27 +169,6 @@ jobs:
           paths:
             - output
             - Version
-
-  windows-tests:   # the installer, on a new machine: test suite, security, upgrade, uninstall
-    executor:
-      name: win/server-2022
-      size: large
-    steps:
-      - run:
-          name: Keep the line ends of the repository
-          command: git config --global core.autocrlf false
-      - checkout
-      - attach_workspace:
-          at: .
-      - run:
-          name: Install ESP-r and test the installed copy
-          no_output_timeout: 120m
-          command: |
-            $setup = (Get-ChildItem output\ESP-r_X11-*-setup.exe).FullName
-            powershell -NoProfile -ExecutionPolicy Bypass -File windows-cygwin\test_installer.ps1 -Setup $setup -Throwaway -Log ci_logs
-            exit $LASTEXITCODE
-      - store_artifacts:
-          path: ci_logs
 
   debian-package:
     parameters:
@@ -412,11 +391,9 @@ workflows:
     when: pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "pre-release-win" and pipeline.event.github.pull_request.head.ref == "homologation"
     jobs:
       - windows-installer
-      - windows-tests:
-          requires: [windows-installer]
       - prerelease:
           version: Version
           suffix: -win
           files: output/*.exe
           notes: Windows
-          requires: [windows-tests]
+          requires: [windows-installer]
