@@ -27,7 +27,7 @@ function Remove-TestUser($name) {
 function Start-As($cred, $tag, $text) {
   $d = "$Shared\$tag"; New-Item -ItemType Directory -Force $d | Out-Null
   icacls $d /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
-  Set-Content -Encoding ascii "$d\run.cmd" ("@echo off`r`n" + ($text -replace "`r?`n", "`r`n") + "`r`necho %errorlevel%> `"$d\exit.txt`"")
+  Set-Content -Encoding ascii "$d\run.cmd" ("@echo off`r`n" + ($text -replace "`r?`n", "`r`n") + "`r`n> `"$d\exit.txt`" echo %errorlevel%")
   $p = Start-Process cmd.exe "/c `"`"$d\run.cmd`" > `"$d\out.txt`" 2>&1`"" -Credential $cred -LoadUserProfile -WorkingDirectory $d -WindowStyle Hidden -PassThru
   [pscustomobject]@{ Process = $p; Dir = $d; Tag = $tag }
 }
