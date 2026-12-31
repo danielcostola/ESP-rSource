@@ -5,6 +5,7 @@
 #   powershell -ExecutionPolicy Bypass -File windows-cygwin\build_installer.ps1
 # Result: <Out>\ESP-r_X11-<version>-setup.exe and its .sha256. After a failure, repeat one
 # step only with -Steps, e.g. -Steps bundle,installer
+# The step msix, only when asked for, makes <Out>\ESP-r_X11-<version>.msix for the Microsoft Store.
 param(
   [string[]]$Steps = @('cygwin','build','bundle','sign','installer'),
   [string]$Cygwin = 'C:\cygwin64',            # build tools, not what is delivered
@@ -13,6 +14,9 @@ param(
   [string]$Out    = '',                       # default: folder "output" of the source tree
   [string]$SignCommand = $env:ESPR_SIGN_COMMAND,   # signs a file, as in Inno Setup: signtool sign /a /fd sha256 /tr <time server> /td sha256 $f
   [switch]$SignCygwin,                        # sign the files of Cygwin too, not only those made here
+  # step msix: the identity that the Microsoft Store gives to the app (Partner Center, Product identity)
+  [string]$MsixName = 'ESP-r.X11.Test', [string]$MsixPublisher = 'CN=ESP-r test', [string]$MsixPublisherName = 'ESRU',
+  [string]$MsixVersion = '',                  # default: numbers of the file Version and .0; each one sent to the Store must be higher
   [int]$Jobs      = [int]$env:NUMBER_OF_PROCESSORS
 )
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
@@ -27,8 +31,8 @@ if ([IO.File]::ReadAllText("$PSScriptRoot\make_bundle.sh").Contains("`r")) { thr
 
 function Get-Checked($url, $file, $sha256) {  # download; stop if it is not the expected file
   for ($i = 1; ; $i++) { try { Invoke-WebRequest -UseBasicParsing $url -OutFile $file; break } catch { if ($i -ge 5) { throw }; Start-Sleep (10 * $i) } }
-  $h = (Get-FileHash $file -Algorithm SHA256).Hash
-  if ($h -ne $sha256) { Remove-Item $file; throw "$url is not the expected file (SHA256 $h)" }
+  $h = (Get-FileHash $file -Algorithm $(if ($sha256.Length -eq 128) { 'SHA512' } else { 'SHA256' })).Hash
+  if ($h -ne $sha256) { Remove-Item $file; throw "$url is not the expected file ($h)" }
 }
 function Invoke-Cygwin($command) {
   & "$Cygwin\bin\bash.exe" -lc $command
@@ -111,6 +115,39 @@ foreach ($step in $Steps) {
       "$((Get-FileHash $exe -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $exe)" | Set-Content -Encoding ascii "$exe.sha256"
       "installer $([int]((Get-Item $exe).Length/1MB)) MB; installed: ESP-r $esp MB + Cygwin $($all - $esp) MB = $all MB"
       Get-Content "$exe.sha256"
+    }
+    'msix' {
+      # makeappx comes from the package of build tools of Microsoft; nothing is installed
+      $kit = "$work\sdk-buildtools"
+      if (-not (Test-Path $kit)) {
+        Get-Checked 'https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.buildtools/10.0.28000.3231/microsoft.windows.sdk.buildtools.10.0.28000.3231.nupkg' "$work\sdk.zip" '7e327450dc134a1f8d2f16e69b011a4e353f70df856314745da9d6a866795f5203bf40773335e2214fc41533f26f7ceaec62c7b86b875760b3007043120d3d37'
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory("$work\sdk.zip", $kit)
+      }
+      $makeappx = (Get-ChildItem $kit -Recurse -Filter makeappx.exe | Where-Object { $_.Directory.Name -eq 'x64' } | Select-Object -First 1).FullName
+      $v = ((Get-Content "$src\Version" -TotalCount 1) -split ' ')[1].TrimStart('V')
+      if (-not $MsixVersion) { $MsixVersion = (($v -split '-')[0] -replace '[^0-9.]') + '.0' }
+      if ($MsixVersion -notmatch '^[1-9]\d*\.\d+\.\d+\.0$') { throw "Version $MsixVersion`: the Store wants four numbers, the last one 0" }
+      $m = "$work\msix"; Remove-Item -Recurse -Force $m -ErrorAction SilentlyContinue; New-Item -ItemType Directory "$m\Assets" | Out-Null
+      $x = [IO.File]::ReadAllText("$PSScriptRoot\AppxManifest.xml")
+      foreach ($k in @(('NAME', $MsixName), ('PUBLISHER', $MsixPublisher), ('PUBLISHERNAME', $MsixPublisherName), ('VERSION', $MsixVersion))) {
+        $x = $x.Replace("@$($k[0])@", [Security.SecurityElement]::Escape($k[1])) }
+      [IO.File]::WriteAllText("$m\AppxManifest.xml", $x)
+      Add-Type -AssemblyName System.Drawing
+      $icon = [Drawing.Image]::FromFile("$src\src\bitmaps\hicolor\192x192\apps\esp-r.png")
+      foreach ($a in @(('StoreLogo', 50), ('Square44x44Logo', 44), ('Square150x150Logo', 150))) {
+        $b = New-Object Drawing.Bitmap $a[1], $a[1]; $g = [Drawing.Graphics]::FromImage($b); $g.InterpolationMode = 'HighQualityBicubic'
+        $g.DrawImage($icon, 0, 0, $a[1], $a[1]); $g.Dispose(); $b.Save("$m\Assets\$($a[0]).png", [Drawing.Imaging.ImageFormat]::Png); $b.Dispose() }
+      $icon.Dispose()
+      # The list of files: the same bundle as the installer, which stays as it is
+      $list = @('[Files]')
+      foreach ($d in $Bundle, $m) { $d = (Resolve-Path $d).Path.TrimEnd('\')
+        $list += Get-ChildItem $d -Recurse -Force -File | ForEach-Object { "`"$($_.FullName)`" `"$($_.FullName.Substring($d.Length + 1))`"" } }
+      [IO.File]::WriteAllLines("$work\msix.txt", [string[]]$list)
+      $f = "$Out\ESP-r_X11-$v.msix"
+      & $makeappx pack /o /h SHA256 /f "$work\msix.txt" /p $f > "$work\msix.log"
+      if ($LASTEXITCODE -ne 0) { Get-Content "$work\msix.log" -Tail 20; throw 'makeappx failed' }
+      "msix $([int]((Get-Item $f).Length/1MB)) MB, $MsixName $MsixVersion, $MsixPublisher; not signed: the Store signs it"
     }
     default { throw "Unknown step: $step" }
   }

@@ -37,6 +37,25 @@ Without a command nothing is signed. In a CI job, put the command in the variabl
 `ESPR_SIGN_COMMAND`, and any password in a secret of the job, never in this repository.
 `test_installer.ps1` checks the signatures of an installed copy.
 
+## Package for the Microsoft Store (MSIX)
+
+The same files as in the installer, in the format of the Store. It is made only when asked for,
+after the step `bundle`:
+
+    build_installer.ps1 -Steps msix
+    test_msix.ps1 -Package output\ESP-r_X11-<version>.msix -Throwaway
+
+- Send the package not signed: the Store signs it. For the Store, build it with the identity shown
+  in Partner Center (Product identity): `-MsixName`, `-MsixPublisher` (`CN=...`) and
+  `-MsixPublisherName`. Without them it has a test identity, which the Store refuses.
+- The Store takes only numbers as version, and each package sent must have a higher one:
+  13.3.19-pre.1 and 13.3.19 are both 13.3.19.0. `-MsixVersion` gives another one.
+- Partner Center asks why ESP-r needs `runFullTrust`: it is an ordinary desktop program that starts
+  its modules and an X server, and works on the model files of the user. It never needs an administrator.
+- Windows keeps the programs, read-only, in `C:\Program Files\WindowsApps`; models and temporary files
+  are where the installer has them. There is no `esp-r.bat` for the command prompt: use the terminal.
+- The programs of a package do not look for DLLs in `PATH`: `AppxManifest.xml` names the folder.
+
 ## Files
 
 | File | What it does |
@@ -48,8 +67,10 @@ Without a command nothing is signed. In a CI job, put the command in the variabl
 | `curl.sh` | lets ESP-r use the curl of Windows |
 | `esp-r.bat` | text mode from a command prompt: `esp-r.bat bps -file model.cfg -mode text` |
 | `esp-r.iss` | Inno Setup script: permissions, Start menu, upgrade, uninstall |
+| `AppxManifest.xml` | the package for the Microsoft Store: names, icons, permissions |
 | `test_installer.ps1` | installs, runs `tester/ci_tests.sh` and the checks below, upgrades, uninstalls |
 | `test_security.ps1` | checks an installed copy against other users of the computer |
+| `test_msix.ps1` | signs a copy of the package for the test, installs it, runs the checks and the test suite, uninstalls it |
 | `sandbox.ps1` | runs the build and the tests in Windows Sandbox |
 | `SECURITY.md` | for system administrators: how the installation is protected |
 
