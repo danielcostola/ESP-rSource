@@ -22,7 +22,7 @@ $Shared = "$env:ProgramData\esp-r-test"; New-Item -ItemType Directory -Force $Sh
 # ---- Sign a copy and install it
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $Package).Path)
-$r = New-Object IO.StreamReader $z.GetEntry('AppxManifest.xml').Open(); $id = ([xml]$r.ReadToEnd()).Package.Identity; $r.Close(); $z.Dispose()
+$r = New-Object IO.StreamReader $z.GetEntry('AppxManifest.xml').Open(); $x = ([xml]$r.ReadToEnd()).Package; $id = $x.Identity; $r.Close(); $z.Dispose()
 $copy = "$env:TEMP\esp-r-test.msix"; Copy-Item -Force $Package $copy
 $cert = New-SelfSignedCertificate -Type Custom -Subject $id.Publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\LocalMachine\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
 Export-Certificate -Cert $cert -FilePath "$env:TEMP\esp-r-test.cer" | Out-Null
@@ -34,7 +34,7 @@ $t = Get-Date; Add-AppxPackage $copy
 $p = Get-AppxPackage $id.Name; $f = $p.PackageFamilyName; $cyg = "$($p.InstallLocation)\cygwin"
 Check ($p.Status -eq 'Ok') "install: $($p.Name) $($p.Version), $([int]((Get-Date) - $t).TotalSeconds) s"
 $names = (Get-StartApps | Where-Object AppID -like "$f!*" | Sort-Object Name | ForEach-Object Name) -join ', '
-Check ($names -eq 'ESP-r for Windows (X11 edition), Terminal (Cygwin)') "Start menu: $names"
+Check ($names -eq "$($x.Properties.DisplayName), Terminal (Cygwin)") "Start menu: $names"
 
 # ---- The window, opened as from the Start menu; the X server stops with it
 $running = { param($n) @(Get-Process $n -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$($p.InstallLocation)\*" }) }

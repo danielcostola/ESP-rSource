@@ -45,11 +45,11 @@ after the step `bundle`:
     build_installer.ps1 -Steps msix
     test_msix.ps1 -Package output\ESP-r_X11-<version>.msix -Throwaway
 
-- Send the package not signed: the Store signs it. For the Store, build it with the identity shown
-  in Partner Center (Product identity): `-MsixName`, `-MsixPublisher` (`CN=...`) and
-  `-MsixPublisherName`. Without them it has a test identity, which the Store refuses.
+- Send the package not signed: the Store signs it. The identity in `build_installer.ps1` and the name in
+  `AppxManifest.xml` are the ones that Partner Center gave to ESP-r (Product identity): do not change them.
 - The Store takes only numbers as version, and each package sent must have a higher one:
-  13.3.19-pre.1 and 13.3.19 are both 13.3.19.0. `-MsixVersion` gives another one.
+  13.3.19-pre.1 and 13.3.19 are both 13.3.19.0. `-MsixVersion` gives another one
+  (four numbers, the last one 0).
 - Partner Center asks why ESP-r needs `runFullTrust`: it is an ordinary desktop program that starts
   its modules and an X server, and works on the model files of the user. It never needs an administrator.
 - Windows keeps the programs, read-only, in `C:\Program Files\WindowsApps`; models and temporary files

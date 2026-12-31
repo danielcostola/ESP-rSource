@@ -14,8 +14,9 @@ param(
   [string]$Out    = '',                       # default: folder "output" of the source tree
   [string]$SignCommand = $env:ESPR_SIGN_COMMAND,   # signs a file, as in Inno Setup: signtool sign /a /fd sha256 /tr <time server> /td sha256 $f
   [switch]$SignCygwin,                        # sign the files of Cygwin too, not only those made here
-  # step msix: the identity that the Microsoft Store gives to the app (Partner Center, Product identity)
-  [string]$MsixName = 'ESP-r.X11.Test', [string]$MsixPublisher = 'CN=ESP-r test', [string]$MsixPublisherName = 'ESRU',
+  # step msix: the identity that the Microsoft Store gave to ESP-r (Partner Center, Product identity); not secret
+  [string]$MsixName = 'ESRU-EnergySystemsResearc.ESP-rforWindowsX11Editio',
+  [string]$MsixPublisher = 'CN=762E0AD5-23AA-4D6B-A92E-21810F4BEAD7', [string]$MsixPublisherName = 'ESRU - Energy Systems Research Unit',
   [string]$MsixVersion = '',                  # default: numbers of the file Version and .0; each one sent to the Store must be higher
   [int]$Jobs      = [int]$env:NUMBER_OF_PROCESSORS
 )
