@@ -52,6 +52,7 @@ after the step `bundle`:
   (four numbers, the last one 0).
 - Partner Center asks why ESP-r needs `runFullTrust`: it is an ordinary desktop program that starts
   its modules and an X server, and works on the model files of the user. It never needs an administrator.
+- The texts and images of the page in the Store are in `store`: `store\listing.md` says what goes in each field.
 - Windows keeps the programs, read-only, in `C:\Program Files\WindowsApps`; models and temporary files
   are where the installer has them. There is no `esp-r.bat` for the command prompt: use the terminal.
 - The programs of a package do not look for DLLs in `PATH`: `AppxManifest.xml` names the folder.
@@ -68,6 +69,7 @@ after the step `bundle`:
 | `esp-r.bat` | text mode from a command prompt: `esp-r.bat bps -file model.cfg -mode text` |
 | `esp-r.iss` | Inno Setup script: permissions, Start menu, upgrade, uninstall |
 | `AppxManifest.xml` | the package for the Microsoft Store: names, icons, permissions |
+| `store/` | texts and images of the page in the Microsoft Store |
 | `test_installer.ps1` | installs, runs `tester/ci_tests.sh` and the checks below, upgrades, uninstalls |
 | `test_security.ps1` | checks an installed copy against other users of the computer |
 | `test_msix.ps1` | signs a copy of the package for the test, installs it, runs the checks and the test suite, uninstalls it |
