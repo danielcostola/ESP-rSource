@@ -629,7 +629,8 @@ static void layout_save(void)       /* at exit */
 }
 
 /* Round the lower corners of the window, as window managers do with the upper ones: the X shape
-   extension cuts them (libXext is loaded at run time). A window as wide as the screen is left square. */
+   extension cuts them (libXext is loaded at run time). A window as wide as the screen is left square,
+   and so are all on WSLg, which shows the cut corners in black. */
 static void round_window(void)
 {
   static void (*shape)(Display *, Window, int, int, int, XRectangle *, int, int, int) = NULL;
@@ -641,7 +642,7 @@ static void round_window(void)
     int (*has)(Display *, int *, int *) = h ? (int (*)(Display *, int *, int *)) dlsym(h, "XShapeQueryExtension") : NULL;
     int a, b;
     if (h) shape = (void (*)(Display *, Window, int, int, int, XRectangle *, int, int, int)) dlsym(h, "XShapeCombineRectangles");
-    ok = (has != NULL && shape != NULL && has(theDisp,&a,&b));
+    ok = (has != NULL && shape != NULL && has(theDisp,&a,&b) && access("/mnt/wslg", F_OK) != 0);
   }
   if (!ok) return;
   if (r > 39) r = 39;
