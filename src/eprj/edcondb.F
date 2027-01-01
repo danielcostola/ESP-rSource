@@ -5747,6 +5747,22 @@ C an outer or inner gap layer.
             goto 3
           endif
 
+C If transparent the layers must still match its optical set.
+          SOPT=mlcoptical(ifoc)
+          if(moddb.and.mlctype(ifoc)(1:4).eq.'TRAN'.and.
+     &       SOPT(1:2).ne.'  '.and.SOPT(1:4).ne.'UNKN'.and.
+     &       SOPT(1:4).ne.'OPAQ')then
+            CALL EROPTDB(0,iuout,SOPT,GDESCR,IER)
+            if(IER.eq.0.and.NTL.ne.LAYERS(IFOC))then
+              write(outs,'(3a,i2,a,i2,a)') 'The optical set ',
+     &          SOPT(1:lnblnk(SOPT)),' has',NTL,
+     &          ' layers and the construction has',LAYERS(IFOC),'.'
+              call usrmsg(outs,
+     &          'Surfaces cannot use it until they are the same.','W')
+            endif
+            IER=0
+          endif
+
 C After editing MLC, re-check to see if construction is symmetric
 C and then if it is linked to another `inverted` MLC save it as well.
           if(moddb)then
@@ -6617,10 +6633,19 @@ C and reference for materials matches.
             CALL EASKOK('Not found.','Retry?',OK,nbhelp)
             IF(OK)GOTO 777
           ENDIF
+          if(IER.ne.0.or.SOPT(1:4).eq.'UNKN')then
+            IER=0
+            goto 3
+          endif
+          IF(LAYERS(IFOC).NE.NTL)THEN
+            write(outs,'(3a,i2,a,i2,a)') 'The optical set ',
+     &        SOPT(1:lnblnk(SOPT)),' has',NTL,
+     &        ' layers and the construction has',LAYERS(IFOC),'.'
+            CALL EASKOK(outs,'Select another one?',OK,nbhelp)
+            IF(OK)GOTO 777
+            goto 3
+          ENDIF
           write(mlcoptical(ifoc),'(a)') SOPT(1:lnblnk(SOPT))
-          IF(LAYERS(IFOC).NE.NTL) CALL USRMSG(
-     &      ' The number of layers in the optical and ',
-     &      ' construction databases differ.','W')
         ENDIF
         moddb = .true.
 

@@ -24,6 +24,10 @@ C  MKTWIN: Create a transparent construction file based on information
 C          currently held in common blocks.
 C  EDTWIN: Edit/configure transparent construction common block data.
 C  EOPTKS: Edits optical properties of a transparent surface..
+C  FINDLOCAL: Finds surfaces with their own layer properties.
+C  KEEPLOCAL: Asks whether an update keeps them.
+C  LOCALOK: Warns before the properties of one surface are changed.
+C  ADDTMC: Gives a surface its optical set, if the layers match.
 C MATCHDB: Takes an existing zone construction file and scans the
 C          constructions database to confirm matching vaules.
 C SCNTCNST: Scan model for current maximum time constant.
@@ -74,6 +78,11 @@ C Version of construction file. If not specified set at 21 (2.1)
       LOGICAL browse,savereturn
 
       DIMENSION VERT(35),libcmt(MTMC)
+
+C Surfaces with their own layer properties (construction UNKNOWN).
+      logical lkeep(MS)
+      integer nloc
+      COMMON/T1/NE(MS),NAIRG(MS),IPAIRG(MS,MGP),RAIRG(MS,MGP)
 
       CHARACTER*72 CFILE
       CHARACTER*72 DFILE
@@ -152,6 +161,9 @@ C Refresh the index of the MLC which matches each surface.
         endif
       enddo
 
+C Surfaces with their own properties are attributed, not forgotten.
+      call FINDLOCAL(ICOMP,lkeep,nloc)
+
 C Scan through the geometry file and if more than 3 construction
 C attributes have not been set then advise the user to use the
 C geometry facility first.
@@ -161,7 +173,8 @@ C geometry facility first.
         if(icn1.eq.0)then
           ig=ig+1
         else
-          if(SMLCN(icomp,i)(1:4).EQ.'UNKN')ig=ig+1
+          if(SMLCN(icomp,i)(1:4).EQ.'UNKN'.and.
+     &       (.NOT.lkeep(i)))ig=ig+1
         endif
   11  CONTINUE
       if(ig.gt.3)then
@@ -219,7 +232,11 @@ C Construction file name not yet specified.
       call FINDFIL(LTHRM(ICOMP),XST)
       if(XST)then
         IF(QUIET) THEN   ! Ask EDZCON to do the upgrade.
-          CALL EDZCON(ICOMP,MODGEO,MODCON,IER)
+          if(nloc.gt.0)then
+            call KEEPLOCAL(ITRC,ICOMP,lkeep,nloc,OK)
+            if(.NOT.OK)return
+          endif
+          CALL EDZCON(ICOMP,lkeep,MODGEO,MODCON,IER)
         ELSE
           write(outs,'(3a)') 'Found an existing constructions file: ',
      &            LTHRM(ICOMP)(1:lnblnk(LTHRM(ICOMP))),'.'
@@ -251,6 +268,10 @@ C Construction file name not yet specified.
               endif
             endif
           elseif(IWA.EQ.2)then
+            if(nloc.gt.0)then
+              call KEEPLOCAL(ITRC,ICOMP,lkeep,nloc,OK)
+              if(.NOT.OK)return
+            endif
             if(izconstv(ICOMP).eq.21)then
               continue
             else
@@ -266,7 +287,7 @@ C Construction file name not yet specified.
                 iztmcv(ICOMP)=21
               endif
             endif
-            CALL EDZCON(ICOMP,MODGEO,MODCON,IER)
+            CALL EDZCON(ICOMP,lkeep,MODGEO,MODCON,IER)
           elseif(IWA.eq.3)then
             return
           ENDIF
@@ -299,7 +320,7 @@ C If in quiet mode: the file should exist => error if we are here.
           izconstv(ICOMP)=21
           iztmcv(ICOMP)=21
         endif
-        CALL EDZCON(ICOMP,MODGEO,MODCON,IER)
+        CALL EDZCON(ICOMP,lkeep,MODGEO,MODCON,IER)
       endif
       if(IER.NE.0)then
         again=.true.
@@ -382,6 +403,7 @@ C call to EDTWIN.
             NTMC=0
           endif
           CALL EDTWIN(ITRC,ITRU,ICOMP,IER)
+          if(IER.eq.2)return   ! layers and optics differ: not saved
           warn_ctl=.false.
           do ix=1,ntmc
             IBCMT(ICOMP,ix)=libcmt(ix)
@@ -411,10 +433,12 @@ C If TMC file exists read it, otherwise create one.
               endif
             else
               CALL EDTWIN(ITRC,ITRU,ICOMP,IER)
+              if(IER.eq.2)return
               ITW(ICOMP)=1
             endif
           elseif(ITW(ICOMP).eq.2)then
             CALL EDTWIN(ITRC,ITRU,ICOMP,IER)
+            if(IER.eq.2)return
           endif
         ENDIF
       ENDIF
@@ -656,6 +680,29 @@ C Not one of the legal menu choices.
 
   43  continue
 
+C Each transparent surface needs optical data for each of its layers:
+C the simulator does not accept a file where they differ.
+      do IS=1,NZSUR(icomp)
+        itm=ITMCFL(ICOMP,IS)
+        if(itm.gt.0.and.SOTF(icomp,is)(1:3).ne.'CFC')then
+          if(NGLAZ(itm).ne.NE(IS))then
+            write(outs,'(3a,i2,3a,i2,a)') 'Not saved: ',
+     &        SNAME(icomp,is)(1:lnblnk(SNAME(icomp,is))),' has',NE(IS),
+     &        ' layers and its optical set ',
+     &        TOPTIC(ICOMP,itm)(1:lnblnk(TOPTIC(ICOMP,itm))),
+     &        ' has',NGLAZ(itm),'.'
+            call edisp(iuout,outs)
+            call usrmsg(outs,
+     &        'Select a construction whose optics match.','W')
+            if(QUIET)then
+              return
+            else
+              goto 777
+            endif
+          endif
+        endif
+      enddo
+
 C Save...
       helptopic='zone_constructions_menu'
       call gethelptext(helpinsub,helptopic,nbhelp)
@@ -810,7 +857,13 @@ C If geometry info has changed then save it as well.
       IF(MODGEO)THEN
         helptopic='attribute_recent_change'
         call gethelptext(helpinsub,helptopic,nbhelp)
-        CALL EASKOK(' ','Save zone geometry?',OK,nbhelp)
+
+C Surfaces with local properties must be UNKNOWN in both files.
+        OK=(nloc.gt.0)
+        do I=1,NZSUR(icomp)
+          if(SMLCN(icomp,i)(1:4).eq.'UNKN')OK=.true.
+        enddo
+        if(.NOT.OK)CALL EASKOK(' ','Save zone geometry?',OK,nbhelp)
         if(OK)then
           call eclose(gversion(ICOMP),1.1,0.01,newgeo)
           if(igupgrade.eq.2.and.(.NOT.newgeo))then
@@ -886,14 +939,19 @@ C CFClayers db properties
       integer cfcarrayindex
       logical closecfc1,closecfc2
 
+      logical OK,changed  ! go on with a local change, something changed
+      integer igap        ! index of the gap if the layer is air
+      real VAL,VAL2
+
       DIMENSION ISD(25)
       CHARACTER ISD*56
-      CHARACTER KEY*1,HOLD*48,optic*24
+      CHARACTER KEY*1,HOLD*48,HOLDWAS*48,optic*24,tgap*6
       integer ISDN,INODA ! max items and current menu item
 
 C Thermal property checking values follow.
       DATA CONCH/250./,DENCH/4000./,SHTCH/3000./,THKCH/0.5/
       helpinsub='edcon'  ! set for subroutine
+      changed=.false.
 
 C Establish if material data arrays have been filled. If not return
 C with ier=1.
@@ -931,9 +989,20 @@ C Switch to fixed width font for both the menu and text feedback.
       if(ITFS.eq.7) ITFS=3
       call userfonts(IFS,ITFS,IMFS)
 
-C Setup text for menu.
+C Setup text for menu. If a property was changed the surface no longer
+C follows its construction in the database, so it loses the name.
    12 INODA=-3
-   13 write(ISD(1),'(A,A)') '  surface name    : ',SNAME(icomp,isur)
+   13 if(changed)then
+        changed=.false.
+        MODCON=.TRUE.
+        if(SMLCN(icomp,isur)(1:4).ne.'UNKN'.and.
+     &     SOTF(icomp,isur)(1:3).ne.'CFC')then
+          SMLCN(icomp,isur)='UNKNOWN'
+          smlcindex(icomp,isur)=0
+          MODGEO=.TRUE.
+        endif
+      endif
+      write(ISD(1),'(A,A)') '  surface name    : ',SNAME(icomp,isur)
       if(SOTF(icomp,isur)(1:4).eq.'OPAQ'.or.
      &   SOTF(icomp,isur)(1:4).eq.'TRAN'.or.
      &   SOTF(icomp,isur)(1:3).eq.'CFC')then
@@ -989,10 +1058,15 @@ C For each layer.
         CALL EMKEY(M,KEY,IER)
         IF(ICF.EQ.-1)THEN
 
-C Multilayer construction has not been defined.
+C Not linked to a multilayer construction.
+          tgap=' '
+          DO IGG=1,NAIRG(ISUR)
+            IF(IPAIRG(ISUR,IGG).EQ.IE)
+     &        WRITE(tgap,'(F6.2)')RAIRG(ISUR,IGG)
+          ENDDO
           WRITE(ISD(M),346)KEY,IE,THK(ISUR,IE),CON(ISUR,IE),
-     &                     DEN(ISUR,IE),SHT(ISUR,IE)
- 346      FORMAT(A1,I4,'  --   ',F6.3,3F8.2)
+     &                     DEN(ISUR,IE),SHT(ISUR,IE),tgap
+ 346      FORMAT(A1,I3,'  --',F6.3,3F8.2,A)
         ELSE
 
           check_CFC2_or_MLC:
@@ -1132,6 +1206,18 @@ C the OPAQUE/TRANSPARENT flag as well.
           RETURN
         ENDIF
         IF(IC.GT.0)THEN
+
+C A transparent one needs an optical set with the same layers.
+          if(mlctype(IC)(1:4).EQ.'TRAN'.and.
+     &       mlcoptical(IC)(1:2).ne.'  '.and.
+     &       mlcoptical(IC)(1:4).ne.'UNKN'.and.
+     &       mlcoptical(IC)(1:4).ne.'OPAQ')then
+            CALL ADDTMC(ICOMP,isur,mlcoptical(IC),LAYERS(IC),IER)
+            if(IER.ne.0)then
+              IER=0
+              goto 12
+            endif
+          endif
           WRITE(SMLCN(icomp,isur),'(A)') 
      &      mlcname(IC)(1:lnblnk(mlcname(IC)))
           smlcindex(icomp,isur)=IC   ! update array
@@ -1257,31 +1343,58 @@ C Assign surface properties.
         IF(SOTF(icomp,isur)(1:3).NE.'CFC') THEN
 C Emissivity.
 C << todo take advantage of the out/in data within the material arrays. >>
+          CALL LOCALOK(ICOMP,ISUR,OK)
+          if(.NOT.OK)goto 12
+          VAL=EMISI(ISUR); VAL2=EMISE(ISUR)
           CALL EASKR(EMISI(ISUR),' ','Inside emissivity  ?',
      &    0.01,'W',0.99,'W',0.8,'inside emissivity',IER,nbhelp)
           CALL EASKR(EMISE(ISUR),' ','Outside emissivity ?',
      &    0.01,'W',0.99,'W',0.8,'outside emissivity',IER,nbhelp)
-          MODCON=.TRUE.
+          changed=(abs(VAL-EMISI(ISUR)).gt.1.E-5.or.
+     &             abs(VAL2-EMISE(ISUR)).gt.1.E-5)
         ENDIF
       ELSEIF(INODA.EQ.7)THEN
         IF(SOTF(icomp,isur)(1:3).NE.'CFC') THEN
 C Absorptivity.
 C << todo take advantage of the out/in data within the material arrays. >>
+          CALL LOCALOK(ICOMP,ISUR,OK)
+          if(.NOT.OK)goto 12
+          VAL=ABSI(ISUR); VAL2=ABSE(ISUR)
           CALL EASKR(ABSI(ISUR),' ',' Inside absorptivity ? ',
      &    0.01,'W',0.99,'W',0.8,'inside absorptivity',IER,nbhelp)
           CALL EASKR(ABSE(ISUR),' ',' Outside absorptivity? ',
      &    0.01,'W',0.99,'W',0.8,'outside absorptivity',IER,nbhelp)
-          MODCON=.TRUE.
+          changed=(abs(VAL-ABSI(ISUR)).gt.1.E-5.or.
+     &             abs(VAL2-ABSE(ISUR)).gt.1.E-5)
         ENDIF
       ELSEIF(INODA.GT.10.AND.INODA.LT.IPT1)THEN
 
-C Edit thermophysical properties. Inform caviats on
-C first pass.
+C Edit thermophysical properties of this surface only.
+        CALL LOCALOK(ICOMP,ISUR,OK)
+        if(.NOT.OK)goto 12
         IE=INODA-10
-        MODCON=.TRUE.
+
+C An air layer stays one: only its resistance can change.
+        igap=0
+        DO IGG=1,NAIRG(ISUR)
+          IF(IPAIRG(ISUR,IGG).EQ.IE)igap=IGG
+        ENDDO
+        if(igap.gt.0.and.SOTF(icomp,isur)(1:3).ne.'CFC')then
+          VAL=RAIRG(ISUR,igap)
+          CALL EASKR(VAL,' ',' Air gap resistance ? ',
+     &      0.001,'F',9.99,'W',0.17,'air gap R',IER,nbhelp)
+          if(IER.eq.0.and.abs(VAL-RAIRG(ISUR,igap)).gt.1.E-5)then
+            RAIRG(ISUR,igap)=VAL
+            changed=.true.
+          endif
+          IER=0
+          INODA=-4
+          goto 13
+        endif
   42    HOLD=' '
-        WRITE(HOLD,'(1x,f7.3,3f11.3)')THK(ISUR,IE),CON(ISUR,IE),
+        WRITE(HOLD,'(1x,f8.4,f11.4,2f11.3)')THK(ISUR,IE),CON(ISUR,IE),
      &                             DEN(ISUR,IE),SHT(ISUR,IE)
+        HOLDWAS=HOLD
         CALL EASKS(HOLD,
      &    ' Layer thickness(m), conductivitiy, density, specific heat:',
      &    '  ',48,' 0.025 1.0 100. 100. ','thk con den spht',
@@ -1292,10 +1405,21 @@ C first pass.
         CALL EGETWR(HOLD,K,YO,0.1,DENCH,'W','density',IER)
         CALL EGETWR(HOLD,K,ZO,0.1,SHTCH,'W','specific heat',IER)
         if(ier.ne.0)goto 42
-        CON(ISUR,IE)=XO
-        DEN(ISUR,IE)=YO
-        SHT(ISUR,IE)=ZO
-        THK(ISUR,IE)=ZZ
+
+C Nor can another layer become air, which is what zeros mean.
+        if(SOTF(icomp,isur)(1:3).ne.'CFC'.and.
+     &     (ZZ.le.0.0.or.XO.le.0.0.or.YO.le.0.0.or.ZO.le.0.0))then
+          call usrmsg('The values must be above zero. To add or move',
+     &    'an air layer change the construction in the database.','W')
+          goto 42
+        endif
+        if(HOLD.ne.HOLDWAS)then
+          CON(ISUR,IE)=XO
+          DEN(ISUR,IE)=YO
+          SHT(ISUR,IE)=ZO
+          THK(ISUR,IE)=ZZ
+          changed=.true.
+        endif
 
 C Find air gap resistance for this layer.
         DO 147 IGG=1,NAIRG(ISUR)
@@ -1305,6 +1429,7 @@ C Find air gap resistance for this layer.
             CALL EASKR(VAL,' ',' Air gap resistance ? ',
      &        0.001,'W',9.99,'W',0.017,'air gap R',IER,nbhelp)
             RAIRG(ISUR,IGG)=VAL
+            changed=.true.
           ENDIF
  147    CONTINUE
       ELSE
@@ -1320,8 +1445,10 @@ C ****************** EDZCON
 C EDZCON takes the information in the composite construction db and the
 C zone geometry file (surface attributes) and attempts to construct a
 C zone construction file with minimum intervention by the user.
+C Surfaces marked in lkeep have their own properties, which are already
+C in the common blocks (see KEEPLOCAL) and stay as they are.
 
-      SUBROUTINE EDZCON(ICOMP,MODGEO,MODCON,IER)
+      SUBROUTINE EDZCON(ICOMP,lkeep,MODGEO,MODCON,IER)
       use CFC_Module, Only: ITMCFCDB, cfcver, cfcdbcon, cfcdbden,
      & cfcdbsht, CFCshdtp
 #include "building.h"
@@ -1332,6 +1459,7 @@ C zone construction file with minimum intervention by the user.
 
 C Parameters
       integer icomp  ! zone number
+      logical lkeep(MS) ! surfaces which keep their own properties
       logical MODGEO ! return true if altered geometry
       logical MODCON ! return true if altered construction
       integer ier    ! zero is ok
@@ -1430,6 +1558,10 @@ C Take the construction name associated with this surface and find the
 C equivalent MLC in the array. If name is UNKN then ask user to select.
 
 C << The logic for dealing with TRAN/OPAQ needs to be updated! >>
+        if(lkeep(IS))then
+          MODCON=.TRUE.
+          goto 10
+        endif
         NAIRG(IS)=0
         IF(SMLCN(ICOMP,is)(1:4).EQ.'UNKN')THEN
   245     WRITE(outs,'(3A)')' Composition of ',
@@ -1846,6 +1978,7 @@ C through each of the existing surfaces and finds unique optical types.
       COMMON/PRECT2/TMCT2(MCOM,MTMC,5),TMCA2(MCOM,MTMC,ME,5),
      &              TVTR2(MCOM,MTMC)
       COMMON/TMCO1/IOTMCFL(MCOM,MS)
+      COMMON/T1/NE(MS),NAIRG(MS),IPAIRG(MS,MGP),RAIRG(MS,MGP)
 
       COMMON/PRECT3/NTMC,NGLAZ(MTMC)
       CHARACTER TOPTIC*24
@@ -1863,12 +1996,13 @@ C Configuration control.
       common/caleni/nbdaytype,nbcaldays(MDTY),icalender(365)
       INTEGER nbdaytype,nbcaldays,icalender
 
-      LOGICAL found,OK,XST,QUIET
+      LOGICAL OK,XST,QUIET
       logical canceled   ! toggle set if user interupts an edit session.
       logical modmlc     ! for selecting MLC
       integer IRT        ! for radio button
 
-      CHARACTER OPT*24,lastopt*24,GDESCR*36
+      CHARACTER OPT*24,soptic(MS)*24
+      integer nlay       ! number of layers of the surface
       CHARACTER outs*124
       CHARACTER msg*28
 
@@ -1881,7 +2015,13 @@ C a display of the current data.
 C Loop through each surface and if not opaque get its composite
 C description (mlcname) and remember its index ICF, otherwise set ITMCFL
 C to 0.
-      lastopt='  '
+C Surfaces with their own properties keep the optics they had.
+      do IS=1,NZSUR(icomp)
+        soptic(IS)='  '
+        itm=ITMCFL(ICOMP,IS)
+        if(SMLCN(icomp,is)(1:4).eq.'UNKN'.and.itm.gt.0)
+     &    soptic(IS)=TOPTIC(ICOMP,itm)
+      enddo
       DO 10 IS=1,NZSUR(icomp)
         IF(SOTF(icomp,is)(1:4).EQ.'OPAQ'.OR.
      &     SOTF(icomp,is)(1:3).EQ.'CFC')THEN
@@ -1893,6 +2033,11 @@ C to 0.
 C Use smlcindex to get matching MLC index
  246    ICF=-1
         if(smlcindex(icomp,is).ne.0) ICF=smlcindex(icomp,is)
+        IF(ICF.EQ.-1.and.soptic(IS)(1:2).ne.'  ')THEN
+          OPT=soptic(IS)
+          nlay=NE(IS)
+          goto 247
+        ENDIF
         IF(ICF.EQ.-1)THEN
           WRITE(outs,'(A,A12)')
      &    ' select a transparent one for: ',SNAME(icomp,is)
@@ -1982,7 +2127,7 @@ C Check to see if this new construction has a known set of opticals.
 
 C << todo consider how one might treat a cancel request within eoptks
             NTL=LAYERS(ICF)
-            CALL EOPTKS(ITRC,ITRU,'T',IER)
+            CALL EOPTKS(ITRC,ITRU,'T',LAYERS(ICF),IER)
           ELSEIF(IW.EQ.2)THEN
             GOTO 246
           else
@@ -1994,45 +2139,12 @@ C << todo consider how one might treat a cancel request within eoptks
           ENDIF
         ENDIF
 
-C Optical properties known so grab from db. If new then add data from
-C common GOPT to the current TMC type.
-        if(lastopt(1:12).ne.OPT(1:12))then
-          CALL EROPTDB(ITRC,ITRU,OPT,GDESCR,IER)
-          IF(IER.NE.0)GOTO 98
-        else
-          if(ITRC.gt.1)call edisp(iuout,'Using previous optics.')
-        endif
-
-C Save ITMCFL.
-        lastopt=OPT
-        found=.FALSE.
-        IF(NTMC.GT.0)THEN
-          DO 16 IJJ=1,NTMC
-           if(TOPTIC(ICOMP,IJJ)(1:12).EQ.OPT(1:12))then
-              found=.TRUE.
-              ITMCFL(ICOMP,IS)=IJJ
-            endif
-16        CONTINUE
-        ENDIF
-        IF(.NOT.found)THEN
-          NTMC=NTMC+1
-          IF(NTMC.GT.MTMC.OR.NTMC.EQ.0)GOTO 94
-          write(TOPTIC(ICOMP,NTMC),'(a)') OPT(1:lnblnk(OPT))
-          ITMCFL(ICOMP,IS)=NTMC
-          DO 12 ID=1,5
-            TMCT(ICOMP,NTMC,ID)=DG(ID)
-   12     CONTINUE
-          TVTR(ICOMP,NTMC)=VTRN
-          NGLAZ(NTMC)=LAYERS(ICF)
-          DO 14 J=1,LAYERS(ICF)
-            TMCA(ICOMP,NTMC,J,1)=AB(J,1)
-            TMCA(ICOMP,NTMC,J,2)=AB(J,2)
-            TMCA(ICOMP,NTMC,J,3)=AB(J,3)
-            TMCA(ICOMP,NTMC,J,4)=AB(J,4)
-            TMCA(ICOMP,NTMC,J,5)=AB(J,5)
-   14     CONTINUE
-          IBCMT(ICOMP,NTMC)=0
-        ENDIF
+C Optical properties known so find them or add them to this zone.
+        nlay=LAYERS(ICF)
+ 247    CALL ADDTMC(ICOMP,IS,OPT,nlay,IER)
+        if(IER.eq.1)GOTO 98
+        if(IER.eq.2)GOTO 200
+        if(IER.eq.3)GOTO 94
    10 CONTINUE
 
   200 RETURN
@@ -2170,7 +2282,7 @@ C Accept current alt optics or pick alternative optical properties.
             if(iwb.eq.1)then
               goto 22
             elseif(iwb.eq.2)then
-              CALL EOPTKS(ITRC,ITRU,'T',IER)
+              CALL EOPTKS(ITRC,ITRU,'T',NGLAZ(IT),IER)
               do ID=1,5
                 TMCT2(ICOMP,IT,ID)=DG(ID)
               enddo
@@ -2348,7 +2460,7 @@ C dummy values for tmc legacy control variables.
 C Pick the alternative optical properties.
             helptopic='optical_control_summary'
             call gethelptext(helpinsub,helptopic,nbhelp)
-            CALL EOPTKS(ITRC,ITRU,'T',IER)
+            CALL EOPTKS(ITRC,ITRU,'T',NGLAZ(IT),IER)
             do ID=1,5
               TMCT2(ICOMP,IT,ID)=DG(ID)
             enddo
@@ -2497,7 +2609,7 @@ C the number of layers should match that of the base case.
 
 C << todo: consider how to react to a cancel request within eoptks
 
-          CALL EOPTKS(ITRC,ITRU,'T',IER)
+          CALL EOPTKS(ITRC,ITRU,'T',NGLAZ(IT),IER)
           do ID=1,5
             TMCT2(ICOMP,IT,ID)=DG(ID)
           enddo
@@ -2530,7 +2642,8 @@ C ************* EOPTKS
 C Edits optical properties associated with a transparent surface.
 C Takes in and returns data via common block GOPT. If WHICH='T' for
 C transparent construction data editing.
-      SUBROUTINE EOPTKS(ITRC,ITRU,WHICH,IER)
+C NEEDED is the number of layers of the construction.
+      SUBROUTINE EOPTKS(ITRC,ITRU,WHICH,NEEDED,IER)
 #include "building.h"
 #include "help.h"
 
@@ -2540,7 +2653,7 @@ C transparent construction data editing.
       CHARACTER SOPT*12,GDESCR*36,HOLD*42
       CHARACTER WHICH*1,outs*124
 
-      integer ntlt   ! for local editing.
+      integer NEEDED ! layers the optical set must have.
 
       helpinsub='edcon'  ! set for subroutine
 
@@ -2559,6 +2672,13 @@ C << todo: consider adding a cancel option >>
         CALL EDWINO(SOPT,IER)
         IF(SOPT.EQ.'UNKNOWN')RETURN
         CALL EROPTDB(ITRC,ITRU,SOPT,GDESCR,IER)
+        if(IER.eq.0.and.NTL.ne.NEEDED)then
+          write(outs,'(3a,i2,a,i2,a)') 'The optical set ',
+     &      SOPT(1:lnblnk(SOPT)),' has',NTL,
+     &      ' layers and the construction has',NEEDED,'.'
+          call usrmsg(outs,'Please select another one.','W')
+          goto 77
+        endif
         RETURN
       ENDIF
 
@@ -2585,14 +2705,7 @@ C << todo: consider adding a cancel option >>
       ELSEIF(WHICH.EQ.'t'.OR.WHICH.EQ.'T')THEN
 
 C For each of the layers provide the absorptions.
-        ntlt=ntl
-        CALL EASKI(NTLT,' ',
-     &    ' Current no. of layers (including air gaps)? ',
-     &    1,'F',ME,'F',1,'layers in tmc',IERI,nbhelp)
-        if(ieri.eq.-3)then
-          goto 77
-        endif
-        ntl=ntlt
+        ntl=NEEDED
 
         DO 10 I=1,NTL
   44      HOLD=' '
@@ -2613,6 +2726,223 @@ C For each of the layers provide the absorptions.
   10    CONTINUE
       ENDIF
 
+      RETURN
+      END
+
+C ************* ADDTMC
+C Gives surface IS of a zone the optical set OPT. Uses the set if the
+C zone has it, otherwise takes it from the optical database. NLAY is
+C the number of layers of the surface. Returns IER: 0 ok, 1 not found,
+C 2 the number of layers differs (reported), 3 too many sets.
+      SUBROUTINE ADDTMC(ICOMP,IS,OPT,NLAY,IER)
+#include "building.h"
+#include "geometry.h"
+
+      integer lnblnk  ! function definition
+      integer ICOMP,IS,NLAY,IER
+      character*(*) OPT
+
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      COMMON/GOPT/DG(5),HG(5),UVAL,VTRN,NTL,AB(ME,5),RF(ME),SRF,SAB
+      COMMON/PRECTC/ITMCFL(MCOM,MS),TMCT(MCOM,MTMC,5),
+     &       TMCA(MCOM,MTMC,ME,5),TMCREF(MCOM,MTMC),TVTR(MCOM,MTMC)
+      COMMON/PRECT3/NTMC,NGLAZ(MTMC)
+      CHARACTER TOPTIC*24
+      common/PRECT4/TOPTIC(MCOM,MTMC)
+      COMMON/TMCB1/IBCMT(MCOM,MTMC)
+
+      character SOPT*12,GDESCR*36,outs*124
+      integer itm,nhas
+
+      IER=0
+      SOPT=OPT
+      itm=0
+      do I=1,NTMC
+        if(TOPTIC(ICOMP,I)(1:12).eq.SOPT)itm=I
+      enddo
+      if(itm.gt.0)then
+        nhas=NGLAZ(itm)
+      else
+        CALL EROPTDB(0,IUOUT,SOPT,GDESCR,IER)
+        if(IER.ne.0)then
+          IER=1
+          return
+        endif
+        nhas=NTL
+      endif
+      if(nhas.ne.NLAY)then
+        write(outs,'(2a,i2,3a,i2,a)')
+     &    SNAME(ICOMP,IS)(1:lnblnk(SNAME(ICOMP,IS))),': construction of'
+     &    ,NLAY,' layers, optical set ',SOPT(1:lnblnk(SOPT)),' of',
+     &    nhas,'.'
+        call edisp(iuout,outs)
+        call usrmsg(outs,
+     &    'They must be the same: correct it in the databases.','W')
+        IER=2
+        return
+      endif
+      if(itm.eq.0)then
+        if(NTMC+1.gt.MTMC)then
+          IER=3
+          return
+        endif
+        NTMC=NTMC+1
+        itm=NTMC
+        TOPTIC(ICOMP,itm)=SOPT
+        TVTR(ICOMP,itm)=VTRN
+        NGLAZ(itm)=NLAY
+        IBCMT(ICOMP,itm)=0
+        do ID=1,5
+          TMCT(ICOMP,itm,ID)=DG(ID)
+          do J=1,NLAY
+            TMCA(ICOMP,itm,J,ID)=AB(J,ID)
+          enddo
+        enddo
+      endif
+      ITMCFL(ICOMP,IS)=itm
+      RETURN
+      END
+
+C ************* LOCALOK
+C Warns that the properties of a single surface are about to be changed
+C while its construction is in the database. OK is false to cancel.
+      SUBROUTINE LOCALOK(ICOMP,ISUR,OK)
+#include "building.h"
+#include "geometry.h"
+#include "help.h"
+
+      integer ICOMP,ISUR,IW
+      logical OK
+
+      OK=.true.
+      if(SMLCN(ICOMP,ISUR)(1:4).eq.'UNKN'.or.
+     &   SOTF(ICOMP,ISUR)(1:3).eq.'CFC')return
+      helpinsub='edcon'  ! set for subroutine
+      helptopic='local_properties'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      IW=1
+      CALL EASKMBOX(
+     &  'This changes one surface only. It will no longer follow the',
+     &  'constructions and materials databases.',
+     &  'proceed','cancel',' ',' ',' ',' ',' ',' ',IW,nbhelp)
+      OK=(IW.eq.1)
+      RETURN
+      END
+
+C ************* FINDLOCAL
+C Finds the surfaces of a zone with their own properties: construction
+C UNKNOWN in the geometry and in the zone construction file, where the
+C properties are. lkeep marks them and nloc is how many there are.
+      SUBROUTINE FINDLOCAL(ICOMP,lkeep,nloc)
+#include "building.h"
+#include "model.h"
+#include "geometry.h"
+
+      integer lnblnk  ! function definition
+      integer ICOMP,nloc
+      logical lkeep(MS)
+
+      COMMON/FILEP/IFIL
+      character line*248,SN*12
+      logical XST
+      integer iuf,ios,ix,j,ier,istat
+
+      nloc=0
+      do I=1,MS
+        lkeep(I)=.false.
+      enddo
+      IX=0
+      do I=1,NZSUR(ICOMP)
+        if(SMLCN(ICOMP,I)(1:4).eq.'UNKN'.and.
+     &     SOTF(ICOMP,I)(1:3).ne.'CFC')IX=1
+      enddo
+      if(IX.eq.0)return
+      if(LTHRM(ICOMP)(1:2).eq.'  '.or.
+     &   LTHRM(ICOMP)(1:7).eq.'UNKNOWN')return
+      call FINDFIL(LTHRM(ICOMP),XST)
+      if(.NOT.XST)return
+
+C The comment of each surface has: index, surface name, construction.
+      iuf=IFIL+1
+      ier=0
+      CALL EFOPSEQ(iuf,LTHRM(ICOMP),1,ier)
+      if(ier.ne.0)return
+  10  read(iuf,'(a)',iostat=ios)line
+      if(ios.eq.0)then
+        ix=index(line,'#')
+        if(ix.gt.1.and.line(1:max(ix-1,1)).ne.' ')then
+          read(line(ix+1:),*,iostat=ios)j,SN
+          if(ios.eq.0.and.j.ge.1.and.j.le.NZSUR(ICOMP))then
+            if(SN.eq.SNAME(ICOMP,j).and.
+     &         SMLCN(ICOMP,j)(1:4).eq.'UNKN'.and.
+     &         SOTF(ICOMP,j)(1:3).ne.'CFC'.and.
+     &         line(max(lnblnk(line)-7,1):lnblnk(line))
+     &         .eq.' UNKNOWN'.and.(.NOT.lkeep(j)))then
+              lkeep(j)=.true.
+              nloc=nloc+1
+            endif
+          endif
+        endif
+        goto 10
+      endif
+      CALL ERPFREE(iuf,istat)
+      RETURN
+      END
+
+C ************* KEEPLOCAL
+C Before the constructions of a zone are made again from the databases
+C asks what to do with the surfaces marked in lkeep. To keep them their
+C properties are read from the zone construction file. OK is false if
+C the zone is to be left as it is.
+      SUBROUTINE KEEPLOCAL(ITRC,ICOMP,lkeep,nloc,OK)
+#include "building.h"
+#include "model.h"
+#include "geometry.h"
+#include "help.h"
+
+      integer ITRC,ICOMP,nloc,IW,IER
+      logical lkeep(MS),OK
+
+      COMMON/FILEP/IFIL
+      COMMON/OUTIN/IUOUT,IUIN,IEOUT
+      character outs*124
+
+      helpinsub='edcon'  ! set for subroutine
+      OK=.true.
+      write(outs,'(3a)')'In zone ',zname(ICOMP)(1:lnzname(ICOMP)),
+     &  ' these surfaces have local properties (UNKNOWN construction):'
+      call edisp(iuout,outs)
+      do I=1,NZSUR(ICOMP)
+        if(lkeep(I))then
+          write(outs,'(2a)')'  ',SNAME(ICOMP,I)
+          call edisp(iuout,outs)
+        endif
+      enddo
+      helptopic='local_properties'
+      call gethelptext(helpinsub,helptopic,nbhelp)
+      write(outs,'(i3,3a)')nloc,' surface(s) of ',
+     &  zname(ICOMP)(1:lnzname(ICOMP)),' have local properties.'
+      IW=1
+      CALL EASKMBOX(outs,'In this update:','keep them',
+     &  'replace them by constructions','cancel',
+     &  ' ',' ',' ',' ',' ',IW,nbhelp)
+      if(IW.eq.1)then
+        IER=0
+        CALL ECONST(LTHRM(ICOMP),IFIL+1,ICOMP,0,IUOUT,IER)
+        if(IER.eq.0.and.ITW(ICOMP).eq.1)
+     &    CALL ERTWIN(ITRC,IUOUT,IFIL+2,LTWIN(ICOMP),ICOMP,IER)
+        if(IER.ne.0)then
+          call usrmsg('Could not read the local properties.',
+     &      'The zone was not updated.','W')
+          OK=.false.
+        endif
+      elseif(IW.eq.2)then
+        do I=1,MS
+          lkeep(I)=.false.
+        enddo
+      else
+        OK=.false.
+      endif
       RETURN
       END
 

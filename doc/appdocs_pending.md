@@ -73,6 +73,12 @@ Format: one heading per online page; one line per change:
 - (PR #109, #124) prompts for files have a browse button.
 - (PR #133) saving a standard database offers a copy in the model folder.
 
+### Introduction to ESP-r / Changing model geometry and materials
+- Surface construction attributes: changing a property of a layer there affects that surface only. ESP-r asks
+  first, and the construction of the surface becomes UNKNOWN. Best way: copy the databases to the model. `# update
+  all zones` asks whether to keep these surfaces. Only the resistance of an air layer can be changed there.
+- Transparent constructions: the optical set must have the same number of layers, air layers included.
+
 ### Introduction to ESP-r / Exploring results of a thermal model
 - (PR #42, #43, #157) graph: right click on a line for its colour, style and markers; move and edit labels.
 
