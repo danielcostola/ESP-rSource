@@ -461,8 +461,7 @@ static int xrt_width, xrt_height;  /* same as xsh.width and xsh.height */
 extern void esp_error_report(const char *what);   /* esru_util.c */
 static int gui_scale_env = 0;   /* 1: fonts get an explicit dpi (scale not from Xft.dpi) */
 
-#ifdef __CYGWIN__
-/* Windows: one button of the taskbar per module. Each has its colour in the
+/* One button of the taskbar or dock per module. Each has its colour in the
  * icon (the text stays white); prj and modules not listed keep the blue one. */
 static const struct { const char *name; unsigned char r, g, b; } esp_tint[] = {
   {"bps", 0xc8,0x55,0x1e}, {"res", 0x1c,0x8c,0x5a}, {"clm", 0x0c,0x92,0xac}, {"pdb", 0x7d,0x50,0xc4},
@@ -472,10 +471,20 @@ static const struct { const char *name; unsigned char r, g, b; } esp_tint[] = {
   {"eco", 0x46,0xa0,0x3c}, {"ecnv",0x14,0x7c,0x7c}, {"b2e", 0x86,0x74,0x5c}, {"c2e", 0x68,0x58,0x90}};
 
 /* number of this module in esp_tint, or -1 */
+#ifdef __linux__
+extern char *program_invocation_short_name;   /* glibc */
+#else
 extern const char *getprogname(void);
+#endif
 static int esp_module(void) {
   int i;
+#ifdef __linux__
+  const char *p = program_invocation_short_name;
+#elif defined(MINGW)
+  const char *p = NULL;
+#else
   const char *p = getprogname();
+#endif
   size_t n = p ? strcspn(p, ".") : 0;   /* without .exe */
   for (i = 0; i < (int)(sizeof(esp_tint)/sizeof(esp_tint[0])); i++)
     if (n == strlen(esp_tint[i].name) && !strncmp(p, esp_tint[i].name, n)) return i;
@@ -493,17 +502,15 @@ static unsigned long esp_tinted(unsigned int p, int m) {
   if (b > 255) b = 255;
   return (p & 0xff000000u) | ((unsigned)r << 16) | ((unsigned)g << 8) | (unsigned)b;
 }
-#endif
 
-/* icon and class of a window (the class ties it to esp-r.desktop) */
+/* icon and class of a window (the class of prj ties it to esp-r.desktop) */
 void esp_icon(Display *d, Window w) {
   unsigned long a[sizeof(esp_icon_data)/sizeof(esp_icon_data[0])];
   int i, n = sizeof(a)/sizeof(a[0]);
   XClassHint ch;
-  for (i = 0; i < n; i++) a[i] = esp_icon_data[i];
-#ifdef __CYGWIN__
   char cls[32] = "ESP-r";
   int m = esp_module(), k;
+  for (i = 0; i < n; i++) a[i] = esp_icon_data[i];
   if (m >= 0) {
     snprintf(cls, sizeof(cls), "ESP-r-%s", esp_tint[m].name);
     for (i = 0; i + 1 < n; i += 2 + k) {   /* width, height, pixels; for each size */
@@ -511,13 +518,9 @@ void esp_icon(Display *d, Window w) {
       for (j = i + 2; j < i + 2 + k && j < n; j++) a[j] = esp_tinted(esp_icon_data[j], m);
     }
   }
-#endif
   XChangeProperty(d, w, XInternAtom(d, "_NET_WM_ICON", False), XA_CARDINAL, 32,
                   PropModeReplace, (unsigned char *) a, n);
-  ch.res_name = "esp-r";  ch.res_class = "ESP-r";
-#ifdef __CYGWIN__
-  ch.res_class = cls;
-#endif
+  ch.res_name = "esp-r";  ch.res_class = cls;
   XSetClassHint(d, w, &ch);
 }
 
