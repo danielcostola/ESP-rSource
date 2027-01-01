@@ -21,6 +21,8 @@ Format: one heading per online page; one line per change:
 
 ### Introduction to ESP-r / text feedback area (where described)
 - (PR #68) select text with the mouse to copy it.
+- Copy and paste work the same everywhere: text feedback, help and dialog boxes. Copy: Ctrl+C or the right
+  button. Paste in a dialog box: Ctrl+V or the middle button.
 - (PR #79) the mouse wheel scrolls the text feedback area.
 
 ### Changing climate data and HVAC controls

@@ -3880,6 +3880,7 @@ static void edit_copy(const char *txt, int n, int clip)
 }
 
 /* Fetch CLIPBOARD (or PRIMARY) text (UTF8_STRING or STRING) into out, at most max chars.
+   If nobody offers that one the other is used, so Ctrl+V and the middle button both work.
    Returns the number of chars, 0 if none within about a second. */
 static int edit_paste(char *out, int max, int primary)
 {
@@ -3888,7 +3889,10 @@ static int edit_paste(char *out, int max, int primary)
   Atom utf8 = XInternAtom(theDisp, "UTF8_STRING", False);
   Atom type; int fmt, k, n = 0; unsigned long nitems, after; unsigned char *data = NULL;
   XEvent ev;
-  if (XGetSelectionOwner(theDisp, clip) == None) return 0;
+  if (XGetSelectionOwner(theDisp, clip) == None) {
+    clip = primary ? XInternAtom(theDisp, "CLIPBOARD", False) : XA_PRIMARY;
+    if (XGetSelectionOwner(theDisp, clip) == None) return 0;
+  }
   XConvertSelection(theDisp, clip, utf8, prop, win, CurrentTime);
   XFlush(theDisp);
   for (k = 0; k < 100; k++) {             /* up to ~1 s */
@@ -3905,6 +3909,26 @@ static int edit_paste(char *out, int max, int primary)
     XFree(data);
   }
   return n;
+}
+
+/* Text highlighted in the text feedback area, or NULL. It is copied when selected; Ctrl+C and
+   the right button copy it again. Redrawing the area removes the highlight and this text. */
+static char *fb_sel = NULL;
+static int fb_nsel = 0;
+
+/* Copy the highlighted text of the feedback area. Returns 0 if there is none. */
+static int fb_copy(void)
+{
+  if (fb_sel == NULL) return 0;
+  edit_copy(fb_sel, fb_nsel, 1);
+  return 1;
+}
+
+/* True if a key is Ctrl+C. */
+static int is_ctrl_c(XKeyEvent *ev)
+{
+  KeySym ks = XLookupKeysym(ev, 0);
+  return ((ev->state & ControlMask) && (ks == XK_c || ks == XK_C));
 }
 
 /* *************** ESRU help message update. *************** */
@@ -4328,6 +4352,7 @@ static int ask_key(XKeyEvent *ev){
   } else if (ctrl && (ks==XK_a || ks==XK_A)) {
     asked.anc = 0; asked.cur = asked.len;
   } else if (ctrl && (ks==XK_c || ks==XK_C || ks==XK_x || ks==XK_X)) {
+    if (!sel && (ks==XK_c || ks==XK_C) && fb_copy()) return 0;   /* text feedback selected */
     if (!sel) { a = 0; b = asked.len; }     /* nothing selected: the whole text */
     edit_copy(asked.s+a,b-a,1);
     if (ks==XK_x || ks==XK_X) { asked.anc = a; asked.cur = b; ask_replace("",0); }
@@ -4434,6 +4459,10 @@ static void ask_run(char *sstr,int *id,int f_len){
             k = edit_paste(pb,511,1);
             if (k > 0) ask_replace(pb,k);
             ask_text();
+          } else if (event.xbutton.button == 3) {   /* copy the selected text, or all of it */
+            k = (asked.cur < asked.anc) ? asked.cur : asked.anc;
+            if (asked.cur == asked.anc) edit_copy(asked.s,asked.len,1);
+            else edit_copy(asked.s+k,abs(asked.cur-asked.anc),1);
           }
         } else if ((k = dbtn_at(askb,(int) strlen(askb_id),x,y)) >= 0) {
           ask_press(askb_id[k]);
@@ -4577,6 +4606,7 @@ static int choice_run(char *msg1, int lm1, char *msg2, int lm2, dbtn *d, int n, 
         }
         break;
       case KeyPress:
+        if (is_ctrl_c((XKeyEvent*)&event)) { fb_copy(); break; }
         k = XLookupString((XKeyEvent*)&event,buf,80,&ks,(XComposeStatus *) NULL);
         if (anykey) ans = 1;
         else if (k > 0) {
@@ -4825,6 +4855,7 @@ void disptext()
   int j,jstart; 	/* variables for text feedback redisplay */
   char msg2[145];
 
+  free(fb_sel);  fb_sel = NULL;   /* the highlight goes */
   saved_font = current_font;   /* save existing font  */
   if (disp_fnt != saved_font) winfnt_(&disp_fnt);
 
@@ -7516,6 +7547,9 @@ int		len_title;
           } else if (buf[0] == '\033') {
             XBell(theDisp, 50);
    	    break;
+          } else if (buf[0] == '\003') {   /* Ctrl+C: text selected in the feedback area */
+            fb_copy();
+   	    break;
           } else if (buf[0] == '\032' || buf[0] == '\031') {   /* Ctrl+Z undo, Ctrl+Y redo */
             if (undo_request(buf[0] == '\032' ? -1 : 1)) {
               if (undo_unwind && !undo_unwind_menu(m_lines,ino)) break;   /* this menu: its exit item */
@@ -8148,8 +8182,8 @@ static int fb_select_copy(int x, int y)
       if (i < el) buf[k++] = '\n';
     }
     buf[k] = '\0';
-    edit_copy(buf, k, 1);
-    free(buf);
+    fb_sel = buf;  fb_nsel = k;
+    fb_copy();
   }
   if (disp_fnt != saved_font) winfnt_(&saved_font);
   return (k >= 0);
@@ -8601,8 +8635,9 @@ point*/
         return (but_rlse);
       } else if (disp_opened && xboxinside(disp,x,y)) {
 
-/* drag in the text feedback area: select text and copy it */
-        fb_select_copy(x,y);
+/* drag in the text feedback area: select text and copy it; right button: copy it again */
+        if (butid == 3) fb_copy();
+        else if (butid == 1) fb_select_copy(x,y);
         but_rlse = 2;
         return (but_rlse);
       } else if (xboxinside(scrollv,x,y)) {
