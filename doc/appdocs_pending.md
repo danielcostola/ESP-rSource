@@ -78,6 +78,7 @@ Format: one heading per online page; one line per change:
 
 ### All pages with images of ESP-r windows
 - (PR #134, #135, #140, #141) images: new look of the windows, menu options in lower case.
+- Each module has its own icon colour in the taskbar or dock (prj blue, bps orange, res green).
 
 ## Released
 
