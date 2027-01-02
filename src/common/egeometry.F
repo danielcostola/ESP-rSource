@@ -1752,6 +1752,10 @@ C Find the optical name within the common constructions file.
                 if(ICF.gt.0)then
                   lno=lnblnk(mlcoptical(ICF))
                   write(OPT,'(a)') mlcoptical(ICF)(1:lno)
+                elseif(SMLCN(ICOMP,NS)(1:4).eq.'UNKN')then
+
+C The surface has its own layer properties: it keeps its optics.
+                  OPT=WORD
                 else
                   OPT='OPAQUE'
                 endif

@@ -767,7 +767,16 @@ C Write layer thermophysical properties.
         imatc=0
         call matchmlcdesc(SMLCN(icomp,i),imatc)
         DO 1210 J = 1,NE(I)
-          matarrayindex=IPRMAT(imatc,J)   ! which array index
+          if(imatc.eq.0)then   ! not linked to a construction
+            matarrayindex=-1
+            if(J.EQ.1)THEN
+              write(comment,'(i3,i4,a)') I,J,' local properties'
+            else
+              write(comment,'(i7,a)') J,' local properties'
+            endif
+          else
+            matarrayindex=IPRMAT(imatc,J)   ! which array index
+          endif
           if(matarrayindex.ge.0)then
 
 C And if matarrayindex is zero then establish NAM.
@@ -1094,12 +1103,15 @@ C Find matching MLC index in ii and assign to imatch array.
         call matchmlcdesc(SMLCN(icomp,i),ii)
         imatch(i)=ii          
         if(imatch(i).eq.0) then
-          call edisp(iuout,'Warning: no matching MLC defined.')
+          write(outs,'(3a)') SNAME(icomp,i)(1:lnblnk(SNAME(icomp,i))),
+     &      ' is not linked to a construction of the database.'
+          call edisp(iuout,outs)
           OPT(i)='UNKNOWN'
           NELT=NE(I)
           DO 155, IL=1,NELT
             PNAM(i,IL)='user defined'
             iprtext(i,IL)='  - '
+            if(CON(I,IL).gt.0.0)RT(I)=RT(I)+THK(I,IL)/CON(I,IL)
   155     CONTINUE
 
 C Get the air gap contribution to U value for reporting.

@@ -425,6 +425,7 @@ C multilayered construction at any user-specified time.
 
       SUBROUTINE MOINTC(IZ)
 #include "building.h"
+#include "geometry.h"
 #include "esprdbfile.h"
 #include "material.h"
 #include "help.h"
@@ -456,6 +457,15 @@ C VDIF is diffusion res, IPRZ is material array index for each layer.
 
 C Request surface for output.
     5 CALL ASKSUR(IZ,ISUR)
+
+C The vapour resistance of local layer properties is not known.
+      if(ISUR.gt.0)then
+        if(SMLCN(IZ,ISUR)(1:4).eq.'UNKN')then
+          call usrmsg('This surface has local properties (UNKNOWN):',
+     &      'its vapour resistance is not known.','W')
+          return
+        endif
+      endif
 
 C Get element thicknesses for this construction.
       CALL MOTHKE(IZ,ISUR)
@@ -956,6 +966,14 @@ C For each surface.
       do 20 ISUR=1,NZSUR(ICOMP)
         CALL SURADJ(ICOMP,ISUR,IE,T,IZC,ISC,ICN,CSTR)
         SN=SNAME(IC1(icn),IE1(icn))
+
+C The vapour resistance of local layer properties is not known.
+        if(SMLCN(ICOMP,ISUR)(1:4).eq.'UNKN')then
+          write(outs,'(3a)') ' ',SNAME(ICOMP,ISUR),
+     &      ' not included: it has local properties (UNKNOWN).'
+          call edisp(iuout,outs)
+          goto 20
+        endif
 
 C Determine diffusion resistance factor for each element
 C check if gap via materials array and compute layer thickness.

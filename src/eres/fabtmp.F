@@ -127,6 +127,8 @@ C LFMAT,IFMAT,LFMUL,IFMUL (for materials and constructions database)
 
 C IPRZ is materials array for each layer.
       common/T8/IPRZ(MS,ME)
+      COMMON/RECV3/NCONST(MCOM),NELTS(MCOM,MS),NGAPS(MCOM,MS),
+     &             NPGAP(MCOM,MS,MGP)
 
       integer matarrayindex ! the indes within matdatarray
       logical closemat1,closemat2
@@ -163,10 +165,19 @@ C Find matching MLC. Gather materials array index for each
 C layer of each surface in the zone. IPRZ is used elsewhere.
         call matchmlcdesc(SMLCN(ICOMP,ISUR),ic)
 
-        ICKNE=LAYERS(IC)
-        DO 23 IL=1,LAYERS(IC)
-          IPRZ(ISUR,IL)=IPRMAT(IC,IL)
-   23   CONTINUE
+        if(IC.gt.0)then
+          ICKNE=LAYERS(IC)
+          DO 23 IL=1,LAYERS(IC)
+            IPRZ(ISUR,IL)=IPRMAT(IC,IL)
+   23     CONTINUE
+        elseif(SMLCN(ICOMP,ISUR)(1:4).eq.'UNKN')then
+
+C Local properties: the layers are known, their materials are not.
+          ICKNE=NELTS(ICOMP,ISUR)
+          do IL=1,NGAPS(ICOMP,ISUR)
+            IPRZ(ISUR,NPGAP(ICOMP,ISUR,IL))=0
+          enddo
+        endif
         if(ICKNE.eq.0)then
           lml=lnblnk(SMLCN(ICOMP,ISUR))
           write(outs,'(5A)') ' The construction ',
